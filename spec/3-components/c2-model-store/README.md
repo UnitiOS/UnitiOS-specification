@@ -1,6 +1,6 @@
 # C2 — Model store (the graph)
 
-*Component file, started 29 Oct 2026. Its place in the system: [§2 Components](../../2-architecture.md#components) (D-20). Its relation to the kernel: [C1 Relation to the model](../c1-kernel.md#relation-to-the-model) (D-46).*
+*Component file, started 29 Oct 2026. Its place in the system: [§2 Components](../../2-architecture.md#components) (D-20). Its relation to the kernel: [C1 Relation to the model](../c1-kernel/03-content.md#relation-to-the-model) (D-46).*
 
 ## Contents
 

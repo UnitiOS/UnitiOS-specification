@@ -91,6 +91,11 @@ def check_links(files):
                 report("link", where, f"missing file: {link}")
             elif anchor and target_path.endswith(".md") and anchor not in anchors(target_path):
                 report("link", where, f"missing anchor: {link}")
+        # Relative paths written as code, such as `../../archived/06-SPEK-KERNEL.md`
+        for m in re.finditer(r"`((?:\.\./)+[^`\s]*)`", text):
+            target_path = os.path.normpath(os.path.join(os.path.dirname(path), m.group(1)))
+            if not os.path.exists(target_path):
+                report("link", f"{rel(path)}:{line_of(text, m.start())}", f"missing path in code: {m.group(1)}")
 
 
 # 2–4. IDs -----------------------------------------------------------------

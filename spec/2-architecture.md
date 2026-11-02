@@ -38,7 +38,7 @@
 |---|---|---|
 | I-S1 | The approver is always a person. For work done with no person present (for example at capability level 6), a person may give the approval in advance, within limits; the gate checks that this approval exists. This is stricter than the standard, which does not require the approver to be a person. How it is recorded and checked: [Approval](#approval) (D-21) | D-19 |
 | I-S2 | Every component declares what it offers and what it uses. The form of the declaration: Q-19 | D-10 |
-| I-S3 | The actor is always taken from the login, never from the content of a request. *Only exception:* an example kernel takes the actor, the approver, and the recorded time as an example states them, since it holds no testimony ([C1](3-components/c1-kernel.md#action-and-fact), D-88) | D-21, D-88 |
+| I-S3 | The actor is always taken from the login, never from the content of a request. *Only exception:* an example kernel takes the actor, the approver, and the recorded time as an example states them, since it holds no testimony ([C1](3-components/c1-kernel/03-content.md#action-and-fact), D-88) | D-21, D-88 |
 | I-S4 | **Mechanisms now; procedures as content later.** The system provides the mechanisms likely to be needed; procedures and policies (migration steps, recovery steps, retention, governance, the law) are content in modules, adjusted when the need is known | D-53 |
 
 ### Places of content and mechanisms
@@ -70,8 +70,8 @@ Plus one **build tool**, not part of the running system: a checker that compares
 
 *(D-09)*
 
-- **Every organisation has its own kernel.** Community OS / the MVP is itself an organisation, with its own kernel. An organisation is one account in Community OS, with one main kernel ([C1](3-components/c1-kernel.md#what-one-organisation-is), D-38).
-- **Example, scenario, and test data** live in kernels of their own kind, never in the main kernel (PROOF-8; [C1](3-components/c1-kernel.md#kinds-of-kernel), D-40).
+- **Every organisation has its own kernel.** Community OS / the MVP is itself an organisation, with its own kernel. An organisation is one account in Community OS, with one main kernel ([C1](3-components/c1-kernel/02-boundaries-and-life-cycle.md#what-one-organisation-is), D-38).
+- **Example, scenario, and test data** live in kernels of their own kind, never in the main kernel (PROOF-8; [C1](3-components/c1-kernel/02-boundaries-and-life-cycle.md#kinds-of-kernel), D-40).
 - **Derived tables, operational data, and clusters of data** are projections: derived from the kernel by the shape of the installed modules, bound to the module versions, and disposable and rebuildable. The facts are never touched (CALC-45..47).
 - **Modules live in Community OS** / the collaboration platform. People install or download them from there into their own Uniti OS.
 - **v1 defines the form of a module package and a door to install it.** A package may come from any source; Community OS will be one of them, and v1 does not depend on it *(D-13)*.
@@ -153,7 +153,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 | In advance | The approver records an approval with limits, for example an amount, a list of suppliers, an end date. The gate checks that it exists and was recorded by that person; a rule in the module checks the limits |
 
 - **An advance approval covers the change of a setting only if it names that setting explicitly** — closed unless opened (D-79, [C2](3-components/c2-model-store/06-settings.md#the-marker-for-settings)).
-- Approvals and proposals live in **one shared base module** that every organisation uses; the gate depends on its form. It is one of the base modules installed by the birth action ([C1](3-components/c1-kernel.md#relation-to-the-model), D-46).
+- Approvals and proposals live in **one shared base module** that every organisation uses; the gate depends on its form. It is one of the base modules installed by the birth action ([C1](3-components/c1-kernel/03-content.md#relation-to-the-model), D-46).
 - Candidate for the standard: approval as a recorded act, not only a name (CF-07).
 
 ### Outgoing effects and outside systems
@@ -200,7 +200,7 @@ Installation in three phases:
 | Clean-up | Old projections dropped; reactions take a baseline | No |
 
 - **The person who installs a version gives the advance approval for every effect of the reactions in that version**, while it is installed. Before installing, the system **must** show the behaviour-change report and the list of all outgoing effects the version can send, with reactions that record facts automatically and incoming mappings shown apart (D-80, D-81) (the standard only says SHOULD, PROOF-23).
-- **Freezing refuses a module whose properties do not each state whether their value is personal data** (CONCEPT-20), so that personal values can be protected later ([C1](3-components/c1-kernel.md#personal-data-and-redaction), D-42).
+- **Freezing refuses a module whose properties do not each state whether their value is personal data** (CONCEPT-20), so that personal values can be protected later ([C1](3-components/c1-kernel/02-boundaries-and-life-cycle.md#personal-data-and-redaction), D-42).
 - **Chained installs:** C10 computes the install plan — every version that must change with it. If a module of another author has no matching version yet, the install is refused, naming that module (`form/07` §2.5, CHANGE-16).
 - Recording installations as facts with two times answers which rules applied at a past time, as known then: an open question of the standard (`form/06` §8, question 8). The PoC did the same (`PoC/README.md` §1.4). Candidate: CF-08.
 
@@ -405,7 +405,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 ### C4 Write gate
 
 - **From mappings (D-81):** "find the entity" — an outside identifier → the entity that holds it — needs an index on such properties or kernel door 3 with a filter; zero or two matches reject with a reason.
-- **From the kernel–graph paper test:** storing is always one at a time; only checking runs in parallel; hot items are the real risk ([C1 notes](3-components/c1-kernel.md#from-the-kernelgraph-paper-test)).
+- **From the kernel–graph paper test:** storing is always one at a time; only checking runs in parallel; hot items are the real risk ([C1 notes](3-components/c1-kernel/README.md#from-the-kernelgraph-paper-test)).
 
 - **Flows are written in modules,** using `form/06` §2.12 ("Reading the action"): `before_action(…)` reads the state before the action, so status transitions can be written as constraints; `this_action.actor` and `this_action.approver` read who records and who approves. A flow is made of events (facts), state (computed values), and transition rules (constraints). What the standard does not have is "and then the system does what" — that is a reaction (C5).
 - **Constraints** are checked before and after every action, for the entities and times it touches (CALC-38, §2.12); every rejected action is recorded as a rejection record (CALC-42, §2.13). Every fact is recorded by exactly one action, all or nothing (FACT-18).

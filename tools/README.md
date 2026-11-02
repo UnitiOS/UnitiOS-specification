@@ -12,7 +12,7 @@ Standard library only. Exit code 0 when nothing is found. Run it at the end of e
 
 | # | Check |
 |---|---|
-| 1 | Every relative link points to a file that exists, and every anchor to a heading |
+| 1 | Every relative link points to a file that exists, and every anchor to a heading; relative paths written as code, starting with `../`, point to a file that exists |
 | 2 | Decisions: one line each in [`log.md`](../log.md), in order, no gaps; every decision mentioned anywhere is logged |
 | 3 | Open questions: no gaps; each is either closed in the log or listed under an **Open** section — never both, never neither |
 | 4 | Candidate findings: no gaps; every one mentioned exists in [`standard-findings.md`](../standard-findings.md) |

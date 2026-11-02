@@ -1,6 +1,6 @@
 # Paper Test: The Kernel, the Graph, and Their Boundary
 
-*29–30 Oct 2026. Tests the kernel's decisions ([C1](../spec/3-components/c1-kernel.md), D-32 – D-48) and the boundary between the graph and the kernel ([C2](../spec/3-components/c2-model-store/01-concept.md#the-boundary-with-the-kernel), D-51). The boundary and the disciplines it tests are D-51 and D-52; the decisions it led to are D-53 – D-58 in [`log.md`](../log.md).*
+*29–30 Oct 2026. Tests the kernel's decisions ([C1](../spec/3-components/c1-kernel/README.md), D-32 – D-48) and the boundary between the graph and the kernel ([C2](../spec/3-components/c2-model-store/01-concept.md#the-boundary-with-the-kernel), D-51). The boundary and the disciplines it tests are D-51 and D-52; the decisions it led to are D-53 – D-58 in [`log.md`](../log.md).*
 
 ## 0. What is tested
 

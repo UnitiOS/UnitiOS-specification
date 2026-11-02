@@ -1,0 +1,29 @@
+# C1 — Kernel: Doors
+
+*Part of [C1 — Kernel](README.md). Specification only: open questions and notes are in the README.*
+
+## Specification
+
+### Doors
+
+*(D-48)* What the kernel offers to other components. Only C4, C3, and C9 call it for facts, and C10 for installation facts when resolving a module set (D-65); doors, identity, the read gate, reactions, and the rest never touch it directly (D-30). Each door also states its **load**, as the first entry of the load map (D-49). The numbers are **assumptions** for Nusantara (about 6,000 actions and 150,000 facts a day).
+
+| # | Door | Callers | In → out | Load (assumed) |
+|---|---|---|---|---|
+| 1 | **Add an action** | C4 | An action with its facts, and the order number it follows → its order number, or an error | About 6,000 a day; peaks perhaps ten times that; migration 40 a second (Q-25); about 25 facts per action on average |
+| 2 | **Facts that hold** | C4, C3; C10 for installation facts (D-65) | Entity, property, *T*, *R* → the facts in force with their provenance (D-45). Also **in batches**: many questions at once | **The most frequent.** Every check of a rule reads several; a report reads thousands |
+| 3 | **Scan one property** | C3 | Property, *T*, *R*, optionally a filter on the value → every entity with its facts in force | **The heaviest.** Example: every receipt in the Surabaya warehouse. Mostly served through projections |
+| 4 | **History** | C3 | Entity, property, a range of valid time, *R* → the values in order across the range | Medium; for computations over a period, such as a price across a month |
+| 5 | **Whole entity** | C4, C3 | Entity, *T*, *R* → all its properties in force | Frequent; for example checking required properties, or showing one customer |
+| 6 | **Stream of changes** | C9, projections (C3), C5, export | From order number *N* → actions and facts in order | Continuous but light: each action is read once by each follower |
+| 7 | **Attachments** | C6, C4, the read path | Store a file → its fingerprint; fetch a file; does it exist (D-34) | Rare, but large data |
+| 8 | **Rejections** | C4; audit | Record a rejection; read rejections (CALC-42, CALC-43) | Rare, except when migrating dirty data |
+| 9 | **Managing kernels** | C10, C7, operator procedures | Give birth to a kernel of a kind; discard a test or scenario kernel; export; relocate; destroy (D-40, D-41); write the register of the number of values (D-46) | Very rare |
+| 10 | **Who refers to this entity** | C4, C3, C12, redaction, migration | Entity *E*, *T*, *R*, optionally properties → every fact in force that refers to *E*, with its provenance; also in batches (D-56) | Medium; an index on reference values, updated with every reference fact; read often by agents |
+
+- **A scenario kernel answers through the same doors.** The asker does not need to know that a scenario is a layer over the main kernel; the kernel joins them (D-40).
+- **Door 3 is the largest risk.** "Every receipt of liquid soap in Surabaya" needs two properties at once (item and warehouse). Joining them is the most expensive work in storage by fact, as the evaluation of the PoC showed. Whether the kernel or the evaluator joins is decided in the joint session on storage and speed (D-47).
+- **The order guard.** C4 checks an action against the state up to the action before it; if another action slipped in between, its check would be stale. So C4 adds an action saying **"this follows order number *N*"**, and the kernel accepts it only if its last action is *N*; otherwise it returns an error and C4 checks again. The order is then **guaranteed by the kernel**, not only hoped for, and C4 may check several actions in parallel for speed, since the standard allows any method that gives the same result as checking one at a time (`form/06` §2.12; CALC-19).
+- **Finding an action by its request key**, so that C4 can return the first result to a request sent again (D-28).
+- **Door 10 makes references readable both ways.** Reading forward (from an order to its customer) is reading the value; door 10 reads backward, at any two times, by the same reading steps, and stays free of meaning. Chaining steps (customer → orders → items) is C3's work. Its results, **their existence included**, always pass the read gate. The standard relies on this: it leaves out the relation "inverse of" because the question from the opposite direction can be answered by reading references (`form/05` §2.6).
+- **The doors are logical**: "which facts hold", not "run this SQL". If the joint session decides that part of the evaluator's work must run inside the database for speed, the kernel **adds one door for it** without changing the others, so a large decision about the evaluator does not force the kernel to be rebuilt.
