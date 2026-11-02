@@ -339,7 +339,7 @@ The order runs from the abstract to the concrete — concept → boundaries → 
 
 ### Sources for the kernel
 
-- **The first kernel design** (Aug 2026, the basis of PoC 1): `../../../archived/06-SPEK-KERNEL.md`, `01-ARSITEKTUR.md`, `07-LAPISAN-DAN-BI.md`. History, not a source of truth ([AGENTS](../../AGENTS.md#2-sources-of-truth)); read for the reasons behind the design.
+- **The first kernel design** (Aug 2026, the basis of PoC 1): `../../../archived/06-SPEK-KERNEL.md`, `01-ARSITEKTUR.md`, `07-LAPISAN-DAN-BI.md`. History, not a source of truth ([CLAUDE.md](../../CLAUDE.md#2-sources-of-truth)); read for the reasons behind the design.
 - **What P2 carried over from P1:** `PoC/P2.md` §2.
 
 ### From the kernel–graph paper test

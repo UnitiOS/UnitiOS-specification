@@ -1,6 +1,6 @@
 # System Design — The First System Built on the Uniti Standard
 
-This directory produces one thing: **the specification and implementation guide** for the first system built on the [Uniti Standard](../uniti-standard/README.md) ([D-01](log.md)). Working rules are in [`AGENTS.md`](AGENTS.md).
+This directory produces one thing: **the specification and implementation guide** for the first system built on the [Uniti Standard](../uniti-standard/README.md) ([D-01](log.md)). Working rules are in [`CLAUDE.md`](CLAUDE.md).
 
 *Status on 2 Nov 2026: §1 and §2 done. Kernel (C1): parts A–D decided (D-32 – D-48); parts E–F wait for a joint session on storage and speed with the evaluator (D-47, D-49). Graph (C2): part A, the concept (D-50 – D-52); part B, the shape — four layers, compiler, doors (D-60 – D-66); part C, the content, C0–C5 (D-67 – D-77), with paper test A passed (D-78), C6, the marker for settings (D-79), C7, the four new forms (D-80 – D-83), and C8, base modules, the application, and the birth package (D-84 – D-88). Across the system: keep, extend, propose (D-59, D-74, D-75). Paper test B passed (D-89); part C closed with the concrete doors (D-90). Next: C2 part D, agents.*
 
@@ -8,11 +8,12 @@ This directory produces one thing: **the specification and implementation guide*
 
 | Place | Contents |
 |---|---|
-| [`AGENTS.md`](AGENTS.md) | Working rules: sources of truth, accuracy, where things go, how the directory may grow |
+| [`CLAUDE.md`](CLAUDE.md) | Working rules: sources of truth, accuracy, where things go, how the directory may grow |
 | [`log.md`](log.md) | One line per decision (D-xx), withdrawn questions, and points settled that must not be revisited |
 | [`spec/`](spec/) | **The specification** — one file per section; component files are created when their discussion starts |
 | [`appendix/`](appendix/) | Supporting analyses that a specification section cites |
 | [`test/`](test/README.md) | Short, time-boxed checks allowed by D-03 |
+| [`tools/`](tools/README.md) | Scripts that check the directory itself: links, IDs, statuses. Not part of the specification |
 | [`standard-findings.md`](standard-findings.md) | Candidate *findings* for the Uniti Standard |
 | [`ecosystem.md`](ecosystem.md) | Notes on ownership and value in the ecosystem around modules; not decisions, not part of the specification |
 
@@ -33,6 +34,6 @@ Statuses: **Not started**, **In discussion**, **Done**. A section is done when i
 
 ## Related directories
 
-- [`uniti-standard/`](../uniti-standard/README.md) — the standard this system is built on. Where it defines a result, the system follows it; where it is silent or has holes, the system decides and records a candidate finding ([`AGENTS.md`](AGENTS.md) §2).
+- [`uniti-standard/`](../uniti-standard/README.md) — the standard this system is built on. Where it defines a result, the system follows it; where it is silent or has holes, the system decides and records a candidate finding ([`CLAUDE.md`](CLAUDE.md) §2).
 - [`PoC/`](../PoC/README.md) — the closed prototypes: a source of lessons, not a code base.
 - [`doc/`](../doc/) — vision documents (PDF).
