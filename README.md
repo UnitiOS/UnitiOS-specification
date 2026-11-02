@@ -32,6 +32,78 @@ Statuses: **Not started**, **In discussion**, **Done**. A section is done when i
 
 **Order of work:** §1 → §2 → components, most impact first *(D-47, which replaced D-31)*: (1) C1 kernel parts A–D, then C2 model store (the graph); (2) C4 write gate, C3 evaluator, C9 change tracker, then C1 parts E–F together with C3 as one session on storage and speed; (3) C10 module lifecycle, C7 identity, C12 read gate; (4) C5 reactions and clock, C6 doors in, C11 doors out → §4 → §5 → §6.
 
+## Map of topics
+
+Where each topic is decided: **one main place** per topic. Search [`log.md`](log.md) for the decisions behind it. When a section or a part file is added, it is added here ([`CLAUDE.md`](CLAUDE.md) §5).
+
+**The whole system**
+
+| Topic | Main place |
+|---|---|
+| Purpose, scope, users, when v1 is done | [§1 Scope](spec/1-scope.md) |
+| What content can and cannot express in the standard's v0.1 | [§1](spec/1-scope.md#what-content-can-express-in-standard-v01) |
+| Principles and invariants — keep, extend, propose; no logic in code | [§2](spec/2-architecture.md#principles-and-invariants) |
+| The components and their duties | [§2](spec/2-architecture.md#components) |
+| The five main paths: write, read, reaction, an agent's request, installing | [§2](spec/2-architecture.md#main-paths) |
+| Agents: one universal agent outside v1, its four roles | [§2](spec/2-architecture.md#agents) |
+| Approval: at once, later by proposal, in advance | [§2](spec/2-architecture.md#approval) |
+| Module lifecycle; Community OS and organisations; the Studio as a meta module | [§2](spec/2-architecture.md#module-lifecycle) |
+| Outgoing effects as facts; channels | [§2](spec/2-architecture.md#outgoing-effects-and-outside-systems) |
+| Identity across organisations | [§2](spec/2-architecture.md#identity-across-organisations) |
+| Migration | [§2](spec/2-architecture.md#migration) |
+| Request keys, rejection records, projections, the simulated clock | [§2](spec/2-architecture.md#smaller-boundary-decisions) |
+| Component declarations (manifests) | [§2](spec/2-architecture.md#component-declarations) |
+| Testing; speed and load; the four reference loads | [§6](spec/6-implementation.md#testing) |
+
+**The kernel** — [folder](spec/3-components/c1-kernel/README.md)
+
+| Topic | Main place |
+|---|---|
+| What the kernel is; what may enter; files; a small kernel | [01 concept](spec/3-components/c1-kernel/01-concept.md) |
+| One organisation; kinds of kernel (main, test, scenario, example) | [02](spec/3-components/c1-kernel/02-boundaries-and-life-cycle.md#kinds-of-kernel) |
+| Birth, relocation, export, destruction, recovery | [02](spec/3-components/c1-kernel/02-boundaries-and-life-cycle.md#life-cycle) |
+| Personal data and redaction | [02](spec/3-components/c1-kernel/02-boundaries-and-life-cycle.md#personal-data-and-redaction) |
+| The parts of an action and a fact; values; entities | [03 content](spec/3-components/c1-kernel/03-content.md) |
+| Reading at two times; corrections and retractions | [03](spec/3-components/c1-kernel/03-content.md#reading-at-two-times) |
+| The kernel's doors | [04 doors](spec/3-components/c1-kernel/04-doors.md) |
+| Storage and speed — **not decided yet**; material for parts E–F | [README notes](spec/3-components/c1-kernel/README.md#inputs-for-part-e-storage-and-speed) |
+
+**The graph** — [folder](spec/3-components/c2-model-store/README.md)
+
+| Topic | Main place |
+|---|---|
+| What the graph is; the boundary with the kernel; its disciplines | [01 concept](spec/3-components/c2-model-store/01-concept.md) |
+| Module text, module store, compiled model, compiler | [02 shape](spec/3-components/c2-model-store/02-shape.md) |
+| The graph's doors — the 46 concrete doors | [03 doors](spec/3-components/c2-model-store/03-doors.md) |
+| Values, units, choice lists | [04](spec/3-components/c2-model-store/04-vocabulary.md#values) |
+| Concepts and properties; kinds of action; bridges | [04 vocabulary](spec/3-components/c2-model-store/04-vocabulary.md) |
+| Calculation rules, constraints, extensions of the language, the meta view | [05](spec/3-components/c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints) |
+| The module header; examples as proof, contract, teaching material | [05](spec/3-components/c2-model-store/05-rules-and-examples.md#the-module-as-a-whole-and-its-examples) |
+| Settings | [06](spec/3-components/c2-model-store/06-settings.md) |
+| Reactions | [07](spec/3-components/c2-model-store/07-reactions.md) |
+| Mappings (outside systems, Uniti to Uniti) | [08](spec/3-components/c2-model-store/08-mappings.md) |
+| Read rules (who may know what) | [09](spec/3-components/c2-model-store/09-read-rules.md) |
+| Agent workflows (an agent's fence and brief) | [10](spec/3-components/c2-model-store/10-agent-workflows.md) |
+| Base modules, the application, the birth package | [11](spec/3-components/c2-model-store/11-base-modules.md) |
+| Agents reading and building the graph; the learning loop — **next: part D** | [README open](spec/3-components/c2-model-store/README.md#open) |
+
+**Components not designed yet** — what has been gathered for them, waiting until their discussion starts
+
+| Component | Gathered in |
+|---|---|
+| C3 Evaluator | [§2 notes](spec/2-architecture.md#c3-evaluator) |
+| C4 Write gate | [§2 notes](spec/2-architecture.md#c4-write-gate) |
+| C5 Reactions and clock | [§2 notes](spec/2-architecture.md#c5-reaction-engine-and-scheduler) |
+| C6 Doors in (API and MCP) | [§2 notes](spec/2-architecture.md#c6-doors-api-and-mcp); [agents notes](spec/2-architecture.md#agents-notes) |
+| C7 Identity | [§2 notes](spec/2-architecture.md#c7-identity) |
+| C9 Change tracker | Only its duties in [§2 Components](spec/2-architecture.md#components) |
+| C10 Module lifecycle | [§2 notes](spec/2-architecture.md#c10-module-lifecycle) |
+| C11 Doors out | [§2 notes](spec/2-architecture.md#c11-doors-out) |
+| C12 Read gate | [§2 Read permissions](spec/2-architecture.md#read-permissions); what read rules defer to it in [graph 09](spec/3-components/c2-model-store/09-read-rules.md) |
+| Open questions by component | [§2 Open](spec/2-architecture.md#open) |
+
+**Outside the specification:** candidate findings for the standard — [`standard-findings.md`](standard-findings.md); ownership and value — [`ecosystem.md`](ecosystem.md); paper tests — [`appendix/`](appendix/).
+
 ## Related directories
 
 - [`uniti-standard/`](../uniti-standard/README.md) — the standard this system is built on. Where it defines a result, the system follows it; where it is silent or has holes, the system decides and records a candidate finding ([`CLAUDE.md`](CLAUDE.md) §2).
