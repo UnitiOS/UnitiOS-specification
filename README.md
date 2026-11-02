@@ -1,0 +1,38 @@
+# System Design — The First System Built on the Uniti Standard
+
+This directory produces one thing: **the specification and implementation guide** for the first system built on the [Uniti Standard](../uniti-standard/README.md) ([D-01](log.md)). Working rules are in [`AGENTS.md`](AGENTS.md).
+
+*Status on 2 Nov 2026: §1 and §2 done. Kernel (C1): parts A–D decided (D-32 – D-48); parts E–F wait for a joint session on storage and speed with the evaluator (D-47, D-49). Graph (C2): part A, the concept (D-50 – D-52); part B, the shape — four layers, compiler, doors (D-60 – D-66); part C, the content, C0–C5 (D-67 – D-77), with paper test A passed (D-78), C6, the marker for settings (D-79), C7, the four new forms (D-80 – D-83), and C8, base modules, the application, and the birth package (D-84 – D-88). Across the system: keep, extend, propose (D-59, D-74, D-75). Paper test B passed (D-89); part C closed with the concrete doors (D-90). Next: C2 part D, agents.*
+
+## Structure
+
+| Place | Contents |
+|---|---|
+| [`AGENTS.md`](AGENTS.md) | Working rules: sources of truth, accuracy, where things go, how the directory may grow |
+| [`log.md`](log.md) | One line per decision (D-xx), withdrawn questions, and points settled that must not be revisited |
+| [`spec/`](spec/) | **The specification** — one file per section; component files are created when their discussion starts |
+| [`appendix/`](appendix/) | Supporting analyses that a specification section cites |
+| [`test/`](test/README.md) | Short, time-boxed checks allowed by D-03 |
+| [`standard-findings.md`](standard-findings.md) | Candidate *findings* for the Uniti Standard |
+| [`ecosystem.md`](ecosystem.md) | Notes on ownership and value in the ecosystem around modules; not decisions, not part of the specification |
+
+## Sections
+
+Statuses: **Not started**, **In discussion**, **Done**. A section is done when it has no open items.
+
+| § | Section | File | Status | Open questions |
+|---|---|---|---|---|
+| 1 | Scope of v1 — purpose, in and out of scope, users, when v1 is done | [`spec/1-scope.md`](spec/1-scope.md) | Done | — |
+| 2 | Architecture — places of content, mechanisms, principles, components and their boundaries, main paths | [`spec/2-architecture.md`](spec/2-architecture.md) | Done; its component questions move to the component files | Q-05 – Q-07, Q-13, Q-19, Q-25, Q-27, Q-30, by component |
+| 3 | Components — one file per component | `spec/3-components/` — [C1 kernel](spec/3-components/c1-kernel.md), [C2 model store](spec/3-components/c2-model-store.md) | C1 kernel: parts A–D decided, E–F after the graph and the evaluator. C2 model store (the graph): in discussion — parts A and B decided, parts A–C decided and closed; part D (agents) next | Q-03, Q-26 |
+| 4 | Cross-cutting — refusals and errors, versions, observability, performance targets, personal data (CONCEPT-20) | `spec/4-cross-cutting.md` | Not started; created when discussed | — |
+| 5 | Technology | [`spec/5-technology.md`](spec/5-technology.md) | Not started | Q-15, Q-16 |
+| 6 | Implementation — stages, testing, change control | [`spec/6-implementation.md`](spec/6-implementation.md) | In discussion (testing decided, D-03, D-14) | Q-23 |
+
+**Order of work:** §1 → §2 → components, most impact first *(D-47, which replaced D-31)*: (1) C1 kernel parts A–D, then C2 model store (the graph); (2) C4 write gate, C3 evaluator, C9 change tracker, then C1 parts E–F together with C3 as one session on storage and speed; (3) C10 module lifecycle, C7 identity, C12 read gate; (4) C5 reactions and clock, C6 doors in, C11 doors out → §4 → §5 → §6.
+
+## Related directories
+
+- [`uniti-standard/`](../uniti-standard/README.md) — the standard this system is built on. Where it defines a result, the system follows it; where it is silent or has holes, the system decides and records a candidate finding ([`AGENTS.md`](AGENTS.md) §2).
+- [`PoC/`](../PoC/README.md) — the closed prototypes: a source of lessons, not a code base.
+- [`doc/`](../doc/) — vision documents (PDF).
