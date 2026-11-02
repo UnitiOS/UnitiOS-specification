@@ -35,7 +35,7 @@ Only when questions 1 and 2 are both yes is something testimony. Question 1 alon
 | Proposals, approvals, installations of versions, decisions to send and their results | Log (D-21 – D-23) |
 | Stock, balances, statuses | Computed (C3) |
 | Clicks, successful logins | Technical logs, not the kernel |
-| A rejected action | The rejection area (CALC-43) |
+| A rejected action | Rejection records, kept apart from the facts (CALC-43; D-40) |
 | A request key | A technical detail attached to its action, not a claim |
 | A sensor reading every 10 seconds | A future observation store |
 
@@ -104,7 +104,7 @@ Only when questions 1 and 2 are both yes is something testimony. Question 1 alon
 
 - **The kind is mechanism:** set by the system when a kernel is born and **never changed**, because the difference between real and not real is a safety guarantee (PROOF-8). **Modules decide the use:** which application is installed in which kernel, how scenarios are made, what is computed from them.
 - **Only the main kernel holds testimony;** the rule of what may enter (D-33) is about it. The other kinds are not evidence, so a whole test, scenario, or example kernel may be thrown away. Inside them the mechanism is the same (only ever added), so they behave like the real thing.
-- **Each kernel has its own installations.** A test kernel can run application version 5 while the main kernel runs version 4 (staging); a scenario can use a draft module on real data (a preview before freezing; CHANGE-4 forbids only recording facts with a draft).
+- **Each kernel has its own installations.** A test kernel can run application version 5 while the main kernel runs version 4 (staging); a scenario can use a draft module on real data (a preview before freezing; CHANGE-4 is read as being about testimony, D-59, so facts with a draft are allowed only in scenario and example kernels, D-57 — see Drafts below).
 - **Scenarios** are saved, shared according to read rules, and inherit their creator's read permissions (D-25). Applying a scenario means recording its actions again through the write gate, with approval. A long-lived scenario can serve as a **training space** on real data, since no effect leaves it (answers Q-17).
 - **Examples** run wherever the module lifecycle runs (D-24): in Community OS or in an organisation's environment.
 - **Drafts:** facts using a draft are allowed **only in scenario and example kernels**, which are not testimony and may be discarded; a scenario holding such facts cannot be applied to the main kernel before the draft is frozen. A test kernel may not, since it must behave exactly like the main kernel (D-57; CF-14).
@@ -352,7 +352,7 @@ The order runs from the abstract to the concrete — concept → boundaries → 
 
 Found by the consistency check of D-90; for the kernel and C5, not decided:
 
-- The text of [Doors](#doors) says reactions never touch the kernel directly, while door 6 (stream of changes) lists C5 as a caller; §2's main path 3 starts from "C9 or C5". To align when C5 and the joint session on storage and speed are discussed.
+- The text of [Doors](#doors) says only C4, C3, C9, and C10 call the kernel, and that doors, identity, the read gate, and reactions never touch it directly. The table of doors names more callers: C5 and export (door 6, stream of changes; §2's main path 3 also starts from "C9 or C5"); C6 and "the read path" (door 7, attachments); C7 and operator procedures (door 9, managing kernels); C12, redaction, and migration (door 10, who refers to this entity); audit (door 8). Some are procedures, not components. To align when C5, C6, C7, C12 and the joint session on storage and speed are discussed: either the text widens, or those callers go through C3 or C4. *(Widened on 3 Nov 2026 by a consistency check; first noted for C5 only.)*
 - Q-05 and Q-25 (speed of the kernel and the write gate) are still under Open in [§2](../2-architecture.md#open), though this file exists; they move here, or to C4, when part E starts.
 
 ### How sure we are (29 Oct 2026)

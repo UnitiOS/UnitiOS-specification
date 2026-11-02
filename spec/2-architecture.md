@@ -1,6 +1,6 @@
 # §2 — Architecture
 
-**Status: In discussion.**
+**Status: Done** (27 Oct 2026). Its remaining questions belong to components and move to their files ([Open](#open)).
 
 ## Specification
 
@@ -61,6 +61,8 @@
 | Reaction trigger | Starts something when a condition becomes true, from data or from time |
 | Identity | Authentication, kept outside the kernel; maps a session to the acting entity |
 | Doors | API and MCP generated from the graph, in and out, including calls to outside systems |
+
+This table is the first summary (D-06). The components that carry these mechanisms are listed in [Components](#components) (D-20), which adds two that this table does not name: the **change tracker** (C9) and the **model store** with its one compiler (C2, D-60).
 
 Plus one **build tool**, not part of the running system: a checker that compares component declarations with the code (see Component declarations).
 

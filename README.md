@@ -25,7 +25,7 @@ Statuses: **Not started**, **In discussion**, **Done**. A section is done when i
 |---|---|---|---|---|
 | 1 | Scope of v1 — purpose, in and out of scope, users, when v1 is done | [`spec/1-scope.md`](spec/1-scope.md) | Done | — |
 | 2 | Architecture — places of content, mechanisms, principles, components and their boundaries, main paths | [`spec/2-architecture.md`](spec/2-architecture.md) | Done; its component questions move to the component files | Q-05 – Q-07, Q-13, Q-19, Q-25, Q-27, Q-30, by component |
-| 3 | Components — one file per component | `spec/3-components/` — [C1 kernel](spec/3-components/c1-kernel.md), [C2 model store](spec/3-components/c2-model-store.md) | C1 kernel: parts A–D decided, E–F after the graph and the evaluator. C2 model store (the graph): in discussion — parts A and B decided, parts A–C decided and closed; part D (agents) next | Q-03, Q-26 |
+| 3 | Components — one file per component | `spec/3-components/` — [C1 kernel](spec/3-components/c1-kernel.md), [C2 model store](spec/3-components/c2-model-store.md) | C1 kernel: parts A–D decided, E–F after the graph and the evaluator. C2 model store (the graph): in discussion — parts A–C decided and closed; part D (agents) next | Q-03, Q-26 |
 | 4 | Cross-cutting — refusals and errors, versions, observability, performance targets, personal data (CONCEPT-20) | `spec/4-cross-cutting.md` | Not started; created when discussed | — |
 | 5 | Technology | [`spec/5-technology.md`](spec/5-technology.md) | Not started | Q-15, Q-16 |
 | 6 | Implementation — stages, testing, change control | [`spec/6-implementation.md`](spec/6-implementation.md) | In discussion (testing decided, D-03, D-14) | Q-23 |
