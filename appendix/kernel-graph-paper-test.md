@@ -1,6 +1,6 @@
 # Paper Test: The Kernel, the Graph, and Their Boundary
 
-*29–30 Oct 2026. Tests the kernel's decisions ([C1](../spec/3-components/c1-kernel.md), D-32 – D-48) and the boundary between the graph and the kernel ([C2](../spec/3-components/c2-model-store.md#the-boundary-with-the-kernel), D-51). The boundary and the disciplines it tests are D-51 and D-52; the decisions it led to are D-53 – D-58 in [`log.md`](../log.md).*
+*29–30 Oct 2026. Tests the kernel's decisions ([C1](../spec/3-components/c1-kernel.md), D-32 – D-48) and the boundary between the graph and the kernel ([C2](../spec/3-components/c2-model-store/01-concept.md#the-boundary-with-the-kernel), D-51). The boundary and the disciplines it tests are D-51 and D-52; the decisions it led to are D-53 – D-58 in [`log.md`](../log.md).*
 
 ## 0. What is tested
 
@@ -27,7 +27,7 @@ The sales module offers the setting "approval limit"; Andi records 100 million f
 
 - **Edge A:** the limit is set to 1 trillion, switching approvals off in practice. Guards come from the module (who may change it, sensible bounds) and the change is fully recorded. ✔ But **the system cannot tell which properties are settings**: the standard has no such notion, so the freeze judge cannot warn about a setting with no rule on who may change it. ✘
 - **Edge B:** on 20 Nov the limit is set to 50 million **from 1 Nov**, while orders of 70 million were accepted without approval in between. The gate checks rules at the action's valid time and every later time (`form/06` §2.12 step 2), so the change is **rejected**. ✔ Right behaviour, but the rejection must name the orders affected, and one setting change may re-check thousands of actions (load).
-  - *Corrected 1 Nov 2026 ([D-79](../spec/3-components/c2-model-store.md#the-marker-for-settings)):* the change is **accepted**. An approval rule reads the action (it reads the approver), so it is checked only for the entities the action touches (`form/06` §2.12 step 1); a change of a setting touches only the organisation's entity, and old orders are not judged again. Many actions are re-checked only through constraints on state that read the setting.
+  - *Corrected 1 Nov 2026 ([D-79](../spec/3-components/c2-model-store/06-settings.md#the-marker-for-settings)):* the change is **accepted**. An approval rule reads the action (it reads the approver), so it is checked only for the entities the action touches (`form/06` §2.12 step 1); a change of a setting touches only the organisation's entity, and old orders are not judged again. Many actions are re-checked only through constraints on state that read the setting.
 
 ### Case 3 — A tax rate rises by law
 

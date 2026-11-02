@@ -1,0 +1,94 @@
+# C2 — Model store (the graph): Base modules, the application, and the birth package
+
+*Part of [C2 — Model store](README.md). Specification only: open questions and notes are in the README.*
+
+## Specification
+
+### Base modules, the application, and the birth package
+
+Content shipped with the system, built from the forms above — no new form. Three groups: the **configuration layer** of the birth package (modules the mechanisms depend on), its **capability layer** (useful from the first day, not depended on), and **the application** (each organisation's private module that assembles). For each module: what it holds, who depends on it, and how it may change.
+
+**Principles** *(D-84)*
+
+1. **The test for the configuration layer:** a module belongs there if (a) **mechanism code knows its addresses** — it reads them directly, not through rules — or (b) **safety must hold from the first action**. Every other module belongs to the capability layer.
+2. **Code's dependence on content is declared and guarded.** Every component declares the content addresses it relies on, with its component declaration (D-10, I-S2), so the list is visible and kept as small as possible. A module of the configuration layer **may only grow**: at freezing, the one judge checks a new version against that list, and a missing address or a changed shape of a property refuses it — stricter than the standard's rule that addresses never disappear or change meaning (CHANGE-6, CHANGE-7), since mechanisms must run with **every version still installed somewhere**.
+3. **The configuration layer cannot be uninstalled**; organisations still extend it in their own modules (constraints, choices, read rules, settings), never change it (ADDRESS-6). Capability modules may be removed, replaced, or moved to new versions at any time.
+4. **The system's base modules have an owner account of their own**, apart from the standard's owner `uniti`, whose content follows the standard's governance; mixing them would blur keep and extend (D-74). The name is chosen later. Kept tightly, mainly by Fareza (D-66).
+5. **The birth package is an application**: a set of module versions frozen together, owned by the base modules' owner — no new notion.
+6. **The lists may change** as other components are designed (I-S4): the capability layer freely; the configuration layer by adding only, so it is kept as small as possible now.
+7. **A configuration module never uses a capability module** (D-89, [paper test B](../../../appendix/graph-paper-test-b.md), F3), since a capability module may be removed. The reaction sending the summary of a task lives in the capability layer with the mapping "e-mail a person"; without them the summary is shown in the application as a computed notice.
+
+**The configuration layer** *(D-85)*
+
+| Module | Owner | Why it passes the test |
+|---|---|---|
+| **System** | Base owner | Birth records the organisation, its founder, and its time zone; reading at two times uses the time zone; C10's set resolver reads installations (D-65) |
+| **Permissions** | Base owner | Birth knows the administrator role; "always at least one administrator" must hold from the first action (D-54) |
+| **Approvals and proposals** | Base owner | C4 reads the proof of approval and records approved proposals automatically (D-21, §2 main path 4) |
+| **Documents** | Base owner | C12 must know which property refers to a file, so that files follow the read rules of the facts that refer to them (D-34); redaction of files likewise (D-55) |
+| **Mandatory quality rules** | Base owner | Rules that refuse freezing must never disappear (D-86) |
+| **Meta vocabulary** | Base owner | The compiler emits it; the Studio reads it (D-73); its detail with the intermediate representation (D-64) |
+| **Units** (`uniti/unit`) | Standard | The compiler reads it for the algebra of units (D-68, D-78) — **moved from content to the configuration layer** |
+| **Parties** (`uniti/party`) | Standard | Human actors are its *Person*; C4 must tell a person from an agent or an outside system, since only a person may be responsible alone (FACT-20) |
+
+Two modules of the standard sit in the configuration layer; safe, since the standard only adds (decision 0059).
+
+| Item gathered in part C | Home |
+|---|---|
+| A concept for **the organisation itself**, apart from the *Organization* of `uniti/party` used for customers and suppliers, and the helper "this organisation" (D-79) | System |
+| **Agent** and **outside system** as kinds of actor (D-26, D-81), never a *Person*, so always with an approver | System |
+| **Task** — its subject, workflow, origin, and life (D-26, D-83) | System |
+| The kinds of action **"change a setting"** (D-79) and **"restore the previous value"** (D-76) | System |
+| **Kinds of action for acts the mechanisms record themselves** — starting a task, the decision to send, the result of sending (D-22, D-26, D-83) — added by D-89 | System |
+| **Default read rules** for the model and for outside parties (D-82) | Permissions |
+| Proposals linked to their task, reaction, and subject; the advance approvals given by installers (D-80, D-81, D-83) | Approvals and proposals |
+
+- **Generic kinds of action** (extends D-71): "change a setting" and "restore the previous value" must serve **any** property; one kind per property would multiply MCP tools. A kind of action may have a part of the type **"which property"**, limited to "properties carrying the setting marker" or "any property"; since C4 must check it in a special way, **generic kinds exist only in the configuration layer**.
+- **"Stale" is computed, never recorded** (changes the deferred item of D-80): whether the condition that set off a proposal still holds is a computed value; recording it would make a computed value a fact (I-A3). A proposal keeps only its links to the reaction and its subject; **C5 computes "does the condition still hold" when the proposal is read** and shows it to the approver.
+
+Tested on five cases (1 Nov 2026): the birth of a kernel (the organisation itself, the founder as *Person* and administrator, the time zone — from the first action); an agent woken by a reaction proposes a purchase (actor *Agent*, its task recorded, the proposal linked, the approver sees whether the condition still holds); Stripe records a payment (actor an outside system, with the installer's advance approval); restoring a wrongly corrected value on any property (one generic kind, reason required); erasing an employee's scanned identity card (through Documents). ✓ all.
+
+**The capability layer** *(D-86)* — the minimum for an organisation to work, be safe, and build from the first day; the rest comes from the community (D-69).
+
+| Module | Why from birth |
+|---|---|
+| **Studio** (D-66) | People and agents can build modules from the first day |
+| **Calculation library** (`uniti/calc`, standard) | Almost every module that computes uses it |
+| **First vocabulary: items and payments** (`uniti/item`, `uniti/payment`, standard) | A shared base, so modules of different authors fit |
+| **Mapping "e-mail a person"** (D-81), with the reaction sending summaries (D-89) | Summaries to responsible persons and notices need a way out from the start |
+| **Units helper** (D-89) — converting packaging units by a fact per item, as `convert_money` does for currency (D-78) | The standard's library converts only currency (CF-18) |
+
+- **Not included:** vocabulary of domains (clinic, school, rental) and mappings to a particular agent platform — they come from the community.
+- **The Studio's rules are split.** A rule that **refuses freezing** must hold everywhere, so it lives in the configuration layer, in **mandatory quality rules** — first among them, every setting has a rule on who may change it (changes D-79, decision 2). **Advice** stays in the Studio, with the workflow "build or fix a module" (its "may do" C10's draft operations, D-83, D-89) and the measures of a graph's health (part E). Both run inside the one judge (D-52).
+- **The Studio's first warnings**, gathered from part C: comparisons with an optional value not guarded (D-78); a constraint on state reading a setting, and a rule reading a setting at the asked time (D-79); a reaction recording what could be computed (D-80); an outgoing message reading personal data (D-81); a concept no rule opens to anyone (D-82); a direct action with no limit (D-83); the map of coverage — rules with no example (D-77). The list grows or shrinks as components are designed.
+- **Whose rules judge a freeze:** those installed at the module's home — Community OS for community modules, the organisation for private ones (D-62). For C10.
+
+Tested on five cases (1 Nov 2026): an organisation removes the Studio and its developer edits module documents directly (the setting rule still holds; only advice is gone); Community OS updates the Studio's warnings weekly (a new version, no machine change); a module uses the library v1 while the organisation has v2 (one version per module per kernel, planned by C10); a new clinic needs *Patient* (a community module, not the birth package); an organisation on its own servers with no e-mail (summaries stay as computed notices; the mapping can be removed). ✓ all.
+
+**The application** *(D-87)*
+
+1. **The application holds only what changes no computed result:** its modules and their versions; examples, run as acceptance tests before installing (D-77); and read rules, closing included (D-82). Calculation rules, constraints, reactions, mappings, and workflows go into a **private module**. This states precisely "it only assembles and adds no meaning" (D-39).
+2. **The birth package is the first application**, installed at birth. When the organisation freezes its own application, **it replaces the birth package** as the installed application (D-46). **Every application installed must hold every module of the configuration layer.** The rule that no module may use an application (D-39, D-77) holds.
+3. **An organisation aligning two vendors' concepts** (answers Q-31): **no new extension in v1.** The way now is a **private glue module** with contributions, constraints, and computed properties reading both concepts — shared availability through contributions to one open property, no double renting across both, revenue joined; the way for the long term is the community, a vendor adopting a shared concept. *Not chosen:* an organisation stating a new parent for a vendor's concept in its kernel — it breaks the rule that only the owner of a child concept states its parent (`form/05` §2.3), and it changes the behaviour of both vendors' rules unproved by their examples. *Accepted limit:* a rule written for one vendor's concept (a late fee on *Rental*) does not apply to the other's; it is written again in the glue module if needed. The question stays a candidate for the standard (CF-27).
+
+Tested on five cases (1 Nov 2026): Nusantara's first application (the birth package's configuration modules, community sales and inventory, its credit rule in a private module); closing directors' salaries (a read rule in the application); an acceptance example "an order of 120 million needs the credit manager" before a new sales version; a shop with QuickRent and Happy Camp's rental module (a glue module); application v8 tried in a test kernel first (D-40). ✓ all.
+
+**The birth package as a whole** *(D-88)*
+
+1. **Content:** the configuration layer — System, Permissions, Approvals and proposals, Documents, mandatory quality rules, meta vocabulary, units, parties (D-85) — and the capability layer — Studio, calculation library, items and payments, the mapping "e-mail a person" (D-86).
+2. **The birth action of a main kernel** installs the birth package as the first application; records the organisation itself and its time zone; records the founder as a *Person* and administrator, whose login C7 maps to that entity; and records the defaults of the settings of the modules installed (D-79). Quality rules and default read rules come as module content; nothing is recorded for them. The two exceptions of the birth action stay (D-41).
+3. **Versions:** new organisations are born with the latest version; an existing organisation never changes because of a new version (I-A11) and moves when it chooses. *Assumption (a procedure, I-S4):* a release of the mechanisms runs with every version of the configuration modules still installed; a feature needing a newer version stays off in a kernel until it installs that version.
+4. **Per kind of kernel** (D-40):
+
+| Kind | Birth |
+|---|---|
+| **Main** | The full birth above |
+| **Test** | Installs one application chosen by its creator — by default **the main kernel's current application**, so that the test kernel mirrors the main one; its creator is administrator |
+| **Scenario** | **No birth action of its own:** a layer on the main kernel, inheriting its facts and installations (changes the text of D-41) |
+| **Example** | **A bare birth:** it installs **exactly the module's own set** (`form/08` §2.6) — the birth package only as far as the module uses it — and takes its time zone from the example (`form/08` §2.2) |
+
+5. **An example kernel accepts the actor, the approver, and the recorded time as an example states them** (widens D-40, which accepted recorded times). Otherwise the standard's examples would fail: in its example "a large purchase approved by a manager" the approver is only named, while the system requires the approver to record the approval (D-21), and the actor comes from the login (I-S3). Safe, since an example kernel holds no testimony and sends nothing (D-40, D-57); main and test kernels never do it.
+
+Tested on five cases (2 Nov 2026): Nusantara is born (the organisation, its time zone, the founder as administrator, the defaults of settings — from the first action); a test kernel to try application v5 (born with the main kernel's application, then installs v5); a scenario "prices up 10%" (no birth; a layer on the main kernel, a draft allowed); the standard's example "a large purchase approved by a manager" (passes only with decision 5; the result equals the standard's); a release adds a property to *Task* while an organisation still has package v1 (the mechanisms run; the new feature stays off until it moves). ✓ all, decision 5 found by the test.
+
+Three goal questions, for parts 1–5: **held?** the four kinds of kernel are born fittingly and conformance holds; what the mechanisms need has a home, every item deferred in part C is placed, organisations work and build from the first day, and they assemble, test, close access, and join vendors; **easy?** a new organisation is ready at once, a test kernel mirrors the main one, examples are written as in the standard; one test decides where a module belongs; one generic tool changes any setting; the line between application and private module is "does it change a result"; **impact?** content cannot break the machine, content grows without touching code, the code's dependence on content is visible and checked, mandatory quality cannot vanish with one module removed.

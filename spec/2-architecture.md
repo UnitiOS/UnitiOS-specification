@@ -95,7 +95,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 
 - **An agent is an entity of its own, not a person**, like a service account.
 - **An agent acts only through kinds of action** (D-71) at the outside doors: one MCP tool per kind, and its fences stated by kind. The general door "add facts" stays for imports, migration, and authorised people.
-- **With no person present, an agent may do only what its workflow module states explicitly:** what it may read, what it may write, and its limits on value, number of actions, and time — the cost of the AI is the outside platform's (D-83). **The form of a workflow is decided in [C2](3-components/c2-model-store.md#agent-workflows)** (D-83): authority = the rights of the party represented ∩ the workflow; limits as settings; a summary computed from the actions recorded; every chat session within a workflow opens a task.
+- **With no person present, an agent may do only what its workflow module states explicitly:** what it may read, what it may write, and its limits on value, number of actions, and time — the cost of the AI is the outside platform's (D-83). **The form of a workflow is decided in [C2](3-components/c2-model-store/10-agent-workflows.md#agent-workflows)** (D-83): authority = the rights of the party represented ∩ the workflow; limits as settings; a summary computed from the actions recorded; every chat session within a workflow opens a task.
 - **Every wake-up by a reaction is one task with a one-time permission** that is limited to that task and expires. Every action of the agent in that task names the task as its source. *Assumption:* the outside agent platform can carry such a permission into the agent's session; if not, the fallback is a wider permission per workflow module, with more risk.
 - **An approval is never recorded through an agent's door**, not even when the agent uses the person's token. Identity tells the client apart from the person (D-12); approvals are accepted only from doors a person uses directly, for example a tap in an app or an approval link.
 
@@ -116,7 +116,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 *(D-10)*
 
 - Every component of v1 and its code is declared, so that a graph of the system can be derived from the declarations.
-- **Every component also declares the content addresses it relies on** (D-84), so that the code's dependence on content is visible, as small as possible, and checked when a base module is frozen ([C2](3-components/c2-model-store.md#base-modules-the-application-and-the-birth-package)).
+- **Every component also declares the content addresses it relies on** (D-84), so that the code's dependence on content is visible, as small as possible, and checked when a base module is frozen ([C2](3-components/c2-model-store/11-base-modules.md#base-modules-the-application-and-the-birth-package)).
 - The interface that shows and works with that graph (combining code hosting, boards, discussion) belongs to Community OS.
 
 ### Components
@@ -152,7 +152,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 | Later | The actor records a **proposal** (a fact). The approver approves it. The action is then recorded **exactly as proposed**; it cannot be changed after approval |
 | In advance | The approver records an approval with limits, for example an amount, a list of suppliers, an end date. The gate checks that it exists and was recorded by that person; a rule in the module checks the limits |
 
-- **An advance approval covers the change of a setting only if it names that setting explicitly** — closed unless opened (D-79, [C2](3-components/c2-model-store.md#the-marker-for-settings)).
+- **An advance approval covers the change of a setting only if it names that setting explicitly** — closed unless opened (D-79, [C2](3-components/c2-model-store/06-settings.md#the-marker-for-settings)).
 - Approvals and proposals live in **one shared base module** that every organisation uses; the gate depends on its form. It is one of the base modules installed by the birth action ([C1](3-components/c1-kernel.md#relation-to-the-model), D-46).
 - Candidate for the standard: approval as a recorded act, not only a name (CF-07).
 
@@ -175,7 +175,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 
 - **Outgoing:** a message is a computed value, written with ordinary computed properties. No new transformation language.
 - **Incoming:** a mapping names which field of an incoming message becomes which property of an action. The action goes through the write gate as usual; if it cannot be mapped or breaks a rule, it is rejected and the reason goes back to the sender. The source of the action names the outside system and its message number.
-- The only new form is the mapping itself: field ↔ property. **Its form is decided in [C2](3-components/c2-model-store.md#mappings)** (D-81): outgoing and incoming mappings, six fixed changes on the way in ("find or create" added by D-89), repeating parts in kinds of action, the outside system as actor with the installer's advance approval.
+- The only new form is the mapping itself: field ↔ property. **Its form is decided in [C2](3-components/c2-model-store/08-mappings.md#mappings)** (D-81): outgoing and incoming mappings, six fixed changes on the way in ("find or create" added by D-89), repeating parts in kinds of action, the outside system as actor with the installer's advance approval.
 - **Secrets** (passwords, API keys for outside systems) are kept in a vault held by C7, used by C11. Content names a secret, never holds it.
 - **v1 core:** HTTP both ways and e-mail; the mapping form; the vault. First uses: waking an agent, and Uniti to Uniti.
 - **Showcase modules after the core is stable,** for a global audience of enterprises and developers: payments (Stripe), spreadsheets (Google Sheets), chat notices (Slack). Built as modules on the general channels, ideally by a non-programmer with an agent in Community OS. If one needs code beyond the channels, the channels or the mapping form are not enough. Availability of test modes is checked when they are chosen.
@@ -251,7 +251,7 @@ Installation in three phases:
 - **Traces are shown only as far as the reader may read.** A hidden part is marked "exists, but closed to you", never silently dropped.
 - History, rejection records, and scenarios follow the rules of the facts inside them. **A scenario inherits its creator's read permissions.**
 - The system enforces the rules exactly; it does **not** promise to prevent every inference. Module authors design what is readable by whom.
-- **A read rule is a new form of content:** a yes/no rule in the standard's rule language that can refer to the reader. Proven in v1 first, then proposed to the standard, like reactions (CF-06). **Its form is decided in [C2](3-components/c2-model-store.md#read-rules)** (D-82): the reader and the time of the question; one rule per concept, personal properties named; three layers, only the organisation may close; rights judged when reading.
+- **A read rule is a new form of content:** a yes/no rule in the standard's rule language that can refer to the reader. Proven in v1 first, then proposed to the standard, like reactions (CF-06). **Its form is decided in [C2](3-components/c2-model-store/09-read-rules.md#read-rules)** (D-82): the reader and the time of the question; one rule per concept, personal properties named; three layers, only the organisation may close; rights judged when reading.
 - **Closed unless opened.** Every module brings its own default read rules, so that installing it gives a sensible division of access. Properties marked as personal data (CONCEPT-20) stay closed unless opened explicitly.
 - **An agent reads with the narrowest rights** of the party it acts for and the limits of its workflow module.
 - C12 never reuses a result filtered for one reader for another reader.
@@ -414,7 +414,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 ### C5 Reaction engine and scheduler
 
 - **From base modules (D-85):** whether the condition that set off a proposal still holds is computed by C5 when the proposal is read, and shown to the approver; it is never recorded.
-- **The form of a reaction is decided in [C2](3-components/c2-model-store.md#reactions)** (D-80); the form in the paper test below is an earlier proposal. Left to C5: **a firing log with both times** — the basis of once per, of auditing, and of the list of firings set off by knowledge later corrected.
+- **The form of a reaction is decided in [C2](3-components/c2-model-store/07-reactions.md#reactions)** (D-80); the form in the paper test below is an earlier proposal. Left to C5: **a firing log with both times** — the basis of once per, of auditing, and of the list of firings set off by knowledge later corrected.
 - **The problem:** the graph can write the flows and logic for reactions, but events go into the kernel, and the kernel knows nothing about the graph. The PoC had no reactions; other systems usually hard-code them. See [log](../log.md#settled--do-not-revisit) for what is and is not new.
 - **The bridge is half there:** the gate already reads the graph at every action. A constraint refuses when its condition changes from *yes* to *no*; a reaction carries something out when its condition changes from *no* to *yes*. The kernel does not need to learn the graph: the bridge is the **gate** (for actions) plus a **time scheduler** (for time).
 - **Paper test** ([appendix](../appendix/reactions-paper-test.md)): an enterprise distributor, seven scenarios, all passed on paper. Main findings:
@@ -460,7 +460,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 | Authentication (identities, passwords, tokens) | A common authentication system, as in standard practice; the session reads it *(concept stated by Fareza)* | Its result: this session belongs to entity *X* |
 | Who someone is, which role they have, what they may access, what they may do | Content in the graph and the kernel; every access is checked against the session and its role *(concept stated by Fareza, not yet discussed in detail)* | The standard separates type from role (`form/04` §2.5, CONCEPT-13) |
 | Write authorisation | Constraints in the graph, run by the gate (C4) | Example in the standard: a purchase above 10 million must be approved by someone else who is a manager (`form/06` §2.12) |
-| Read authorisation | Decided in [Read permissions](#read-permissions) (D-25); enforced by C12 | The form of a read rule: [C2](3-components/c2-model-store.md#read-rules) (D-82) |
+| Read authorisation | Decided in [Read permissions](#read-permissions) (D-25); enforced by C12 | The form of a read rule: [C2](3-components/c2-model-store/09-read-rules.md#read-rules) (D-82) |
 
 Every action has an actor, a recorded time, and a source (FACT-19); an AI or a machine acting for someone else must name an approver (FACT-20).
 
@@ -475,7 +475,7 @@ The agent runs outside v1 (D-08); these notes inform the doors (C6) and identity
 - **From the PoC:** a builder agent put together modules from business language; a separate accountant agent worked out the expected numbers without seeing the model; a person approved every step. Realistic sessions were more honest than scripted evals. Prototype 1 had an MCP connector with 11 tools for outside AI (tag `p1-final`), not carried over to P2.
 - **To specify:** the read and write tools exposed through MCP (Q-13); how an agent states uncertainty, using results that are not computable with their reasons (CALC-28..30); mechanical checks that the tools and permissions are enforced (D-03). *Who may see and do what, and the limits enforced by the system, were decided by read rules and agent workflows (D-82, D-83).*
 - **What MCP allows** (checked on 26 Oct 2026 against the MCP specification, SEP-2260): a server cannot start an agent session on its own; requests from a server to a client (sampling, elicitation) may only be sent inside a request the client started. So v1 cannot wake an outside agent through MCP; it can only call out (for example to a webhook or a scheduled task of the agent platform), after which the agent connects to v1's MCP. Asking a person for input in the middle of a session (elicitation) is possible while the session runs; support in clients is uneven.
-- **What a workflow module states** is decided in [C2](3-components/c2-model-store.md#agent-workflows) (D-83); the proposal first noted here (purpose, trigger, reading, writing, instructions, approvers, proposal or direct, limits) became that form.
+- **What a workflow module states** is decided in [C2](3-components/c2-model-store/10-agent-workflows.md#agent-workflows) (D-83); the proposal first noted here (purpose, trigger, reading, writing, instructions, approvers, proposal or direct, limits) became that form.
 - **Safeguard** (proposal): the independent check (the PoC's accountant) runs as a separate session with narrower read permissions — for example, it may not read the draft it checks.
 - **Possibility map — what the standard gives agents:**
 
