@@ -36,7 +36,7 @@
 | 5 | **One reading of the language.** Reads only the compiler's intermediate representation, never interprets rules on its own; may compute in any way if the result is exactly the same, measured against the conformance cases and the reference calculator | D-64; CALC-19 |
 | 6 | **Names its sources and its formula.** Every answer names what, for which entity, *T*, *R*, the module set, and how fresh it is; a free question also names its formula | CALC-44, CALC-47 |
 | 7 | **Honest.** Empty or not computable, with a reason, never a guess; an estimate is not a computed value but a fact with an actor and an approver | CALC-28..30; D-15 |
-| 8 | **What judges or acts comes only from frozen rules.** Constraints, conditions of reactions, and read rules are frozen and proved by examples; a free question only answers | The read gate judges a free question **before** it is computed, and it reads only details the asker may read (below) |
+| 8 | **What judges or acts comes only from frozen rules.** Constraints, conditions of reactions, and read rules are frozen and proved by examples; a free question only answers | The read gate judges a free question **before** it is computed, and it reads only details the asker may read (sharpened by D-101, point 5) |
 
 **The direction of speed.** The evaluator is fast because it **keeps results ready and updates them step by step**, per action — not because of where the arithmetic runs. Computing outside the database does not make it faster by itself: data must still be brought to it. The numbers are measured in the joint session on storage and speed (D-49, D-91), including a scale that does not fit in memory (the large insurer).
 
@@ -86,6 +86,77 @@ A free question is **only an answer**: never used by a constraint, a reaction, o
 | 7 | School | A teacher's agent asks the average grade per class, with no formula in any module | ✓ With discipline 8: the teacher may read only the grades of their own class, so the averages of other classes are refused, not summarised |
 | 8 | Insurance | A policy's cap read by every claim, at scale | ✓ In principle: the cap kept ready and updated per claim. The numbers in the joint session |
 
+### The questions that can be asked
+
+*(D-101)* Root question: **what can be asked of the evaluator, and how does every question stay deterministic?**
+
+**From the standard.** The standard knows one form of question: a property of one entity, at (*T*, *R*), with parameters if any (`form/06` §2.3; `form/08` §2.1). Lists, reports, and free questions are not questions there — collecting entities exists only inside a rule (`all`, `group`, `form/06` §2.5). So they **extend** the standard. A rule never reads facts as of another *R* (CALC-16), so "what we knew last month" and "what we know now" cannot be compared in one formula.
+
+1. **One form of question:** **a formula + the points of asking + the asker.**
+
+| Part | Content |
+|---|---|
+| **Formula** | In the standard's language. The smallest is "property *P* of entity *E*"; a list or a report is a formula whose result is a collection — rows per entity or per group |
+| **Point of asking** | *T*, *R*, the module set, which kernel (main, scenario, test, example; D-40), and parameters |
+| **Asker** | For the read gate (C12) |
+
+Ordinary questions and free questions run on the same machinery; they differ only in whether the formula reads values that exist or also computes something new.
+
+2. **One question may be asked at several points at once** — two *R*, the rules of then and of today, the main kernel and a scenario. Each point is computed on its own; the evaluator shows the results side by side, with their difference. The formula itself **never reads two *R*** (CALC-16 kept), yet comparison is possible.
+
+3. **The kinds of question, in that one form:**
+
+| Kind | How | Note |
+|---|---|---|
+| One value | The smallest formula | Exactly as the standard |
+| Lists and reports | A formula whose result is a collection | The answer is **a table**: rows, columns, and every cell may be empty or not computable with its own reason. The bridge between the prototypes' tables and the standard's values per entity |
+| History over a range | Recorded properties: `history`; computed values: `split` and `at` (`form/06` §2.7) | For example, stock per day in October |
+| A future *T* | *T* after *R* | The answer is marked **"based on the plans and promises recorded, not a forecast"** |
+| Inside a scenario | The point of asking names a scenario kernel | A scenario has its own installations; a draft only there (D-40, D-57) |
+| Comparison | One formula, several points | Last month and now; old rules and new; the real kernel and a scenario |
+| Free question | A formula composed for the question | Point 6 |
+
+***R* is never later than the latest knowledge**: nothing can be known that is not yet recorded. *T* is free, past or future.
+
+4. **The module set for a question about the past.** Installing is a cut in the kernel's order (D-23), so **at every *R* there is exactly one module set**, the set installed as known at *R* (decides the proposal of D-63, decision 6):
+
+| What is wanted | How it is asked |
+|---|---|
+| The past as understood today (normal reports) | *R* = now; today's rules follow by themselves |
+| Exactly what was computed then (audit) | *R* = then; the rules of then follow by themselves |
+| The knowledge of then with today's rules (a restatement) | *R* = then, with the choice **"with today's rules"**, always marked |
+
+These are the first design's two ways of computing again (`../../../archived/01-ARSITEKTUR.md` §5.5), with no added mechanism. **Guideline for module authors:** a rule that changes by law from a date is written as **a dated rule** ("11% before 1 January, 12% from it"), never only as a changed value in a new version — otherwise a question about December asked in February is computed with the new rate (the guideline in [the boundary with the kernel](c2-model-store/01-concept.md#the-boundary-with-the-kernel), now with its reason).
+
+5. **What a question may read.** **Every value a formula reads must be readable by the asker, values used to filter included; a computed property of a module counts as one value, under its own read rule.** So "a summary open while its details are closed" (D-25) holds where the module's owner made the summary a computed property; a free question cannot make a new summary over closed details; and filtering is reading ("employees with a salary above 20 million" reveals salaries even if they are not shown). Enforced by C12, before computing (D-100).
+
+6. **Free questions — five conditions:**
+
+| # | Condition | Detail |
+|---|---|---|
+| 1 | A formula tree in the standard's closed language — no SQL, no code, no text run as a formula ([discipline 3 of the graph](c2-model-store/01-concept.md#disciplines)) | May name intermediate results (`let`); **may not** use the operations of constraints (`before_action`, `this_action`; `form/06` §2.5) |
+| 2 | Reads only the content of the module set at its point of asking | A helper of a calculation library only if that library is in the set (as CALC-17) |
+| 3 | *T* and *R* stated; "now" fixed at the moment of asking | |
+| 4 | Checked by the same compiler: value types, units, direction | A name not in the set → the answer **"not in the model"** |
+| 5 | The answer names its formula and its points of asking | So that it can be asked again exactly |
+
+**The evaluator cannot tell the five kinds of question of D-100 apart:** it sees only formulas. Outside knowledge (kind 4) and estimates (kind 5) are recognised by the agent, at the level of language; the evaluator's one signal is "this formula names something not in the model". This keeps the evaluator small.
+
+7. **Two sources in one formula.** A formula may read facts in the kernel and facts about modules through the meta view (D-73) together; the meta view's entities are read like any entities, and its module set follows *R*. For example, the prototype's health report: "properties with facts in the kernel that no rule in the set reads" (`PoC/DESIGN_NOTES.md` §8.4).
+
+**Tested on eight cases** (4 Nov 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Rental (conformance 03) | The total due of one rental | ✓ The smallest formula, as the standard |
+| 2 | Finance (conformance 01) | Balances of all accounts at month end, as known at the close and as known now | ✓ A list at two points, with the difference; the formula reads one *R* |
+| 3 | Tax | An invoice of 3 January read today, and as known when it was sent ([kernel–graph paper test](../../appendix/kernel-graph-paper-test.md), case 3) | ✓ The set follows *R*. *Found:* a rule set by law must be dated (point 4) |
+| 4 | Inventory (conformance 02) | Stock per warehouse per day in October | ✓ The range split per day. Heavy → part G |
+| 5 | Clinic (conformance 07) | "Patients with no follow-up in 30 days", as a free question | ✓ A doctor may; the receptionist is refused, since **the filter reads personal data** (point 5) |
+| 6 | Subscription (conformance 05) | Subscription revenue next month; and "who will stop" | ✓ The first: a future *T*, marked "based on what is recorded". The second: an estimate, not computed |
+| 7 | Studio | Properties with facts that no rule reads | ✓ Two sources in one formula |
+| 8 | Scenario | "If prices rise 10%", compared with reality | ✓ One formula, two points: the main kernel and a scenario |
+
 ## Open
 
 ### Discussion plan
@@ -95,7 +166,7 @@ Agreed by Fareza on 4 Nov 2026, after studying the first design and both prototy
 | Part | Main question |
 |---|---|
 | **A. Concept, role, and boundaries** | **Decided (D-100)**; see Specification |
-| **B. The questions that can be asked** | Kinds of question: one value, lists and reports, history over a range, a future *T*, inside a scenario, "with today's rules"; **free questions** (kind 2 of D-100) and their conditions; honest answers for what is outside the model; the module set for questions about the past; the two sources (the kernel and the meta view) |
+| **B. The questions that can be asked** | **Decided (D-101)**; see Specification |
 | **C. Honest answers** | The parts of an answer; empty or not computable, with its reason; how fresh an answer is; limits on cost; the extensions of the language of rules (D-73); the gaps of the standard left in the reference calculator |
 | **D. Traces and explanations** | What a trace holds and how detailed; from a trace to an explanation for people and agents; the formula used always visible; filtering |
 | **E. Yes/no questions** | Constraints, conditions of reactions, conditions of read rules, "when does this change again", "does it still hold" — all from frozen rules only |
@@ -106,21 +177,20 @@ Agreed by Fareza on 4 Nov 2026, after studying the first design and both prototy
 
 ## Notes
 
-### Inputs for part B — free questions
+### Inputs for later parts — free questions
 
-Proposed by Claude on 4 Nov 2026 and discussed; not decided.
+Proposed by Claude on 4 Nov 2026, not decided. The five conditions and what a question may read were decided by D-101.
 
-- **Five conditions that keep a free question deterministic:** (1) written as a formula tree in the standard's closed language — no SQL, no code, no text run as a formula (D-52, fence 3 of the graph's disciplines); (2) reads only content of the installed set, with exact versions (CALC-17); (3) *T* and *R* stated, "now" fixed at the moment of asking; (4) checked by the same compiler — value types, units, direction; (5) the answer names its formula, the module set, *T*, and *R*, so that the same question can be asked again exactly.
-- **The one point that is not deterministic lies outside the evaluator:** the agent turning a person's sentence into a formula. Hence the answer always shows the formula used, so that people correct the definition, not the number (the first design, `../../../archived/01-ARSITEKTUR.md` §5.6).
-- **Three risks:** (1) **leaks** — a free question has no read rule of its own, so "a summary open while its details are closed" (D-25) does not apply to it ("the average salary of a department of one" reveals a salary); (2) **competing definitions** — an ad hoc "active customer" beside the module's; answers marked "an ad hoc formula, not the organisation's definition", and formulas in the graph preferred; (3) **cost** — one question may scan everything; a limit per question (`form/06` §8, question 6).
-- **An opportunity:** a free question asked again and again can be proposed as a formula in a module — capability L3 in the [catalogue of §1](../1-scope.md#notes), "learning from repeated questions", and a door into the graph's learning loop (Q-26).
+- **Competing definitions** (part D): an ad hoc "active customer" beside the module's; answers marked "an ad hoc formula, not the organisation's definition", and formulas in the graph preferred.
+- **Cost** (part C): one question may scan everything; a limit per question (`form/06` §8, question 6).
+- **Repeated questions** (part G, and the learning loop, Q-26): a free question asked again and again can be proposed as a formula in a module — capability L3 in the [catalogue of §1](../1-scope.md#notes). The first design kept a log of query events to choose which pre-computed results to build (`../../../archived/02-KERNEL-DAN-KOMPONEN.md` §5).
 - **Precedents:** the first design let a language model write SQL against a slice of the schema, and returned the definition used (`../../../archived/01-ARSITEKTUR.md` §5.6; never built). Prototype 1 let an agent run the compiled tables at two times with simple filters, see the SQL, and trace provenance (MCP, tag `p1-final`).
 
 ### From the first design and the prototypes
 
 Studied on 4 Nov 2026. Lessons, not decisions.
 
-- **Two ways of computing again** (first design, `../../../archived/01-ARSITEKTUR.md` §5.5): with today's definitions for normal reports, with the definitions of the time for audit; "with only the first, old reports cannot be accounted for; with only the second, definitions can never really be fixed". → part B, with D-63, decision 6.
+- **Two ways of computing again** (first design, `../../../archived/01-ARSITEKTUR.md` §5.5): with today's definitions for normal reports, with the definitions of the time for audit; "with only the first, old reports cannot be accounted for; with only the second, definitions can never really be fixed". → decided by D-101, point 4.
 - **Two loops** (`../../../archived/07-LAPISAN-DAN-BI.md` §2): a short loop that serves work and a long loop that changes meaning; the evaluator is in both. → parts F and G.
 - **Scale** (same, §8): what survives at every scale is **reproducing** an old number; what does not is the speed of **updating** after definitions change. → part G and the joint session.
 - **Prototype 1:** the graph's annotations translated into SQL that built tables in a separate database; speed depended on hints to the database's planner (50 s to 0.05 s) — fast but fragile; the graph was shaped to fit the compiler.
@@ -132,7 +202,6 @@ Studied on 4 Nov 2026. Lessons, not decisions.
 
 *Moved from [§2 Notes](../2-architecture.md#notes) when this file was created.*
 
-- **Which module set computes a question about a past time:** C2 compiles any set (D-63). Proposed default: the set installed as known at *R*; "with today's rules" as an explicit, marked choice (D-63, decision 6). The kernel only stores installations as facts (CF-05, CF-08).
 - **Load (paper test A, F12):** a `fold` per policy read by every claim (an insurer's cap) is heavy at scale — a projection.
 - **Rejections carry the place they failed**, from the trace, and messages may hold values (D-78).
 - **Reads the same intermediate representation as the compiler** and never interprets rules on its own; its meaning must not change silently either (D-64). Now discipline 5 of D-100.

@@ -56,7 +56,7 @@ Three test questions, in order:
 | A module draft | Neither — the draft space | — |
 | Examples of proof | Part of the module, with no real personal data (PROOF-9) | — |
 
-- **Tax rates set by law** are a dated rule in a community tax module (the rule picks the rate by date; a new law → a new version). A tax facility that only one organisation has is a fact. This case is the main test of the parked question of the module set for a past question (D-46).
+- **Tax rates set by law** are a dated rule in a community tax module (the rule picks the rate by date; a new law → a new version). A tax facility that only one organisation has is a fact. This case was the main test of the module set for a past question, decided by D-101: the set follows *R*, so a rule set by law is written as a dated rule ([C3](../c3-evaluator.md#the-questions-that-can-be-asked), point 4).
 - **Rules disguised as settings** — a setting can change behaviour without proof or freezing (for example an approval limit set to 1 trillion). Four guards:
   1. A module **declares its settings** with a mark on the property card and an optional default; **who may change them** and their **sensible bounds** are ordinary constraints, required by a rule of the mandatory quality rules in the configuration layer (changed by D-79 and D-86; see [the marker for settings](06-settings.md#the-marker-for-settings)).
   2. **Every change of a setting is a fact**, with history, actor, reason, and two times — through the base kind of action "change a setting", which requires the reason (D-79).
