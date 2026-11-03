@@ -127,7 +127,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 |---|---|---|---|
 | C1 | Kernel | The record of an organisation's testimony: facts and actions with two times, only ever added (D-32) | Its rejection records, kept apart from the facts; the attachment store (D-34); the kinds of kernel and their life cycle (D-40, D-41) |
 | C2 | Model store | Holds the graph — the model of how the organisation works (D-50): the store of frozen module versions, the one compiler, the compiled models in memory, and the doors (D-60) | Compiles any module set, a draft included, but never stores a draft (D-60) |
-| C3 | Evaluator | Computes values and constraints at (*T*, *R*), with traces | Projections: builds, stores, refreshes, and drops them, including a bulk mode |
+| C3 | Evaluator | Computes values and constraints at (*T*, *R*), with traces; **the one place where formulas run**, for reading, judging, reacting, and anticipating (D-100) | Projections: builds, stores, refreshes, and drops them, including a bulk mode |
 | C4 | Write gate | The one path for facts: checks every action in order and records it, or its rejection | The proof of approval (D-21); repeated request keys (D-28); checking that an action's attachments exist (D-34); filling in identifiers, order number, recorded time, and version used, and every rule of fact form (D-43, D-44); checks references from other entities when a type is corrected (D-56) |
 | C5 | Reactions and clock | Detects when a reaction's condition becomes true, from data or from time; holds the clock | Remembers how far it has run; a simulated clock per scenario |
 | C6 | Doors in (API and MCP) | Generated from the graph: input, import, reads | Serving the model to agents; no display or visualisation (D-07) |
@@ -310,7 +310,7 @@ Installation in three phases:
 | 5 | C12 | Filters the result and the trace, marking closed parts "closed to you" |
 | 6 | C6 | Answers, stating *R* (CALC-47) |
 
-- **The read gate filters the output.** A summary may be open while its details are closed (D-25), so the evaluator reads everything and is fully trusted. The filter also covers error messages and the reasons of results that are not computable, because both may name a closed value.
+- **The read gate filters the output.** A summary may be open while its details are closed (D-25), so the evaluator reads everything and is fully trusted. *Except free questions* (D-100): C12 judges a free question before it is computed, and it reads only details the asker may read. The filter also covers error messages and the reasons of results that are not computable, because both may name a closed value.
 
 **3. Reaction**
 
@@ -347,7 +347,7 @@ Nothing is left to decide for the architecture itself. Questions that belong to 
 | Q-19 | What counts as one component, what technical form the manifest takes, and what is the best way to declare and check it? To be discussed in technical detail | Component declarations |
 | Q-27 | **Authenticity of module packages:** a fingerprint proves a package is whole, not that its owner froze it. Are versions signed by their home store, and how is a signature checked when a package comes from any source (D-24, D-62)? | §4 (security) |
 
-*Moved:* Q-03 to [C2](3-components/c2-model-store/README.md#open) (D-90); Q-25 and Q-30 to [C4](3-components/c4-write-gate.md#open), when its file was created (3 Nov 2026); Q-30 answered there by D-96, with the notes gathered for C4.
+*Moved:* Q-03 to [C2](3-components/c2-model-store/README.md#open) (D-90); Q-25 and Q-30 to [C4](3-components/c4-write-gate.md#open), when its file was created (3 Nov 2026); Q-30 answered there by D-96, with the notes gathered for C4. The notes gathered for C3 moved to [C3](3-components/c3-evaluator.md#notes) when its file was created (4 Nov 2026).
 
 ## Notes
 
@@ -389,18 +389,6 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - The system is made of clear components: one job, one owner, a declared boundary.
 - The structure of the code should be turnable into a graph shown in Community OS, so that the map of the system is **derived from the system itself**, not drawn by hand. One practical coding standard for all contributors.
 - From *Community OS MVP: Direction and Plan*: the map must be derived from its sources, never drawn by hand. An experiment on the PoC code showed that reading the code alone gives a wrong map; components must **declare** their connections (*component manifest*, *declared doors*), and those declarations must be checked automatically.
-
-### C3 Evaluator
-
-- **Which module set computes a question about a past time:** C2 compiles any set (D-63). Proposed default for C3: the set installed as known at *R*; "with today's rules" as an explicit, marked choice (D-63, decision 6). The kernel only stores installations as facts (CF-05, CF-08).
-- **Load (paper test A, F12):** a `fold` per policy read by every claim (an insurer's cap) is heavy at scale — a projection.
-- **Rejections carry the place they failed**, from the trace, and messages may hold values (D-78).
-- **Reads the same intermediate representation as the compiler** and never interprets rules on its own; its meaning must not change silently either (D-64).
-- Computes with exact decimals (D-44, VALUE-4).
-
-- Works at a given (*T*, *R*); every computed value names its parts and its trace can be shown on request (CALC-44, `form/06` §2.14).
-- Shares Q-05 with C1. The dependency index and incremental evaluation are described in the [paper test](../appendix/reactions-paper-test.md) §4.
-- Standard: `form/06-calculation-rules.md` (CALC-1..58); `form/03-values.md`.
 
 ### C5 Reaction engine and scheduler
 

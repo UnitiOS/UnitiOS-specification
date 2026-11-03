@@ -12,7 +12,7 @@
 
 | The write gate does | The write gate does not (whose it is) |
 |---|---|
-| Gives the order and the recorded time | Compute values and constraints (C3; the write gate asks) |
+| Gives the order and the recorded time | Compute values, constraints, and the totals of limits (C3; the write gate asks; D-100) |
 | Checks that an action fits the model: form, kind of action, values | Establish who acts (C7; the write gate receives it) |
 | Asks C3 to check constraints before and after the action | Store (C1, which re-checks integrity, D-44) |
 | Proves approvals and enforces workflows' fences | Decide who may do what (content in modules) |
@@ -119,7 +119,7 @@
 
 1. **Every action of an agent names its task**, filled in by the door from the one-time permission (D-26). Stage 3 checks: the task exists; it belongs to this agent; it is alive at the recorded time; the kind of action is in "may do" of the workflow version in force at the frame (D-93). The recorded time is the gate's own, so the outcome stays deterministic.
 2. **Tasks are opened only by mechanisms**: by the system when a reaction wakes an agent, or from a person's door when a chat session starts (D-83). **An agent never opens a task**, or it could reset its limits per task at will. A task ends when its life runs out (computed), or when a person or the system ends it. An advance approval given for one task ends with it (D-94).
-3. **Limits are counted from the actions recorded that name the task**, never from rejections (CALC-43). A proposal counts as one action; its value does not count against value limits, since a person approves it. Attempts rejected again and again are a matter for the doors' rate limits (C6).
+3. **Limits are counted from the actions recorded that name the task**, never from rejections (CALC-43). *Sharpened by D-100:* the totals are fixed formulas of the mechanism, computed by C3; the gate only decides. A proposal counts as one action; its value does not count against value limits, since a person approves it. Attempts rejected again and again are a matter for the doors' rate limits (C6).
 4. **Every check of limits is a fence** (stage 3, stop): the workflow's limits and those of an advance approval alike. Stage 6 checks only that the approval is real. An agent over its limit learns nothing of the constraints. *Changes* D-94, point 4, which placed the limits in stage 6.
 5. **One approval per workflow:** the installer's advance approval **points to** the workflow's limits instead of copying them, so no two sets of limits can disagree. Answers the hole "the overlap of a workflow's limits with advance approvals" (D-83).
 6. **A new kind of limit: per period, across all tasks of a workflow** (for example at most 200 actions a day), so that a reaction firing often cannot open a thousand tasks a day, each within its own limits. **The period is a fixed window by recorded time, in the organisation's time zone** (D-54), so the outcome stays deterministic.
