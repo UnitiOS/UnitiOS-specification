@@ -289,13 +289,13 @@ Installation in three phases:
 | 1 | C6 | A request comes in with a unique key |
 | 2 | C7 | The actor is taken from the login; the client and the person are recognised |
 | 3 | C4 | A key seen before returns the first result |
-| 4 | C4 | Checks the form of the facts against the model; puts the action in order and **gives it its recorded time** |
+| 4 | C4 | Takes the frame; checks the form of the facts, the fences, and the structure against the model (D-93) |
 | 5 | C9 | Names the constraints, entities, and times touched |
 | 6 | C3 | Evaluates every constraint before and after the action |
 | 7 | C4 | Checks the proof of approval (D-21) |
-| 8 | C1 | Stores all facts at once, or the rejection record |
+| 8 | C4, C1 | The action takes its place in the order and **its recorded time**; checked again if an action before it touched what it read (D-97); C1 stores all facts at once, or the rejection record |
 | 9 | C9 | Tells projections and reaction conditions what is affected |
-| 10 | C6 | Answers: accepted, or rejected with its reasons |
+| 10 | C6 | Answers: accepted, or rejected with its reasons, filtered by C12 (D-98) |
 
 - **The write gate gives the recorded time** when the action takes its place in the order, and the recorded time never goes back compared with the action before it. Actions are checked in the order they are recorded (`form/06` §2.12).
 
@@ -328,7 +328,7 @@ Installation in three phases:
 
 - *Used by a person:* the agent comes in through MCP (C6); C7 recognises the agent and the person; it reads with the narrowest rights (C12); it writes through C4 as actor, on behalf of that person. An approval is given by the person from a door they use directly, never through the agent (D-26).
 - *Woken by a reaction:* the reaction records the decision (one task); C11 calls the agent platform with a one-time permission; the agent comes in through MCP with it and may do only what its workflow module states; every action names the task.
-- **An approved proposal is recorded by the write gate automatically when the approval comes in**, with the proposer as actor and the approver as approver. All constraints are checked at that moment. If it is rejected (for example the stock is gone), the proposer and the approver are told.
+- **An approved proposal is recorded by the write gate automatically when the approval comes in**, with the proposer as actor and the approver as approver. All constraints are checked at that moment. If it is rejected (for example the stock is gone), the proposer and the approver are told; the proposal is then ended, and trying again is a new proposal (D-94).
 
 **5. Installing a version**
 
@@ -434,6 +434,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 
 ### C6 Doors (API and MCP)
 
+- **From the write gate (D-93 – D-98):** the form of a request carrying several actions, with "stop" or "continue" and the answer "not tried"; the five answers and errors at the door; rate limits, also for attempts rejected again and again; a request key per action and its fingerprint; the door "check only", only through doors a person uses directly.
 - **From paper test B (F10):** agents need the rejection records through MCP, under the read gate, to find patterns (the learning loop, Q-26).
 - **From read rules (D-82):** the schema of the API and MCP per reader, so that an agent sees only the tools and fields it may read.
 - **From agent workflows (D-83):** the list of MCP tools per workflow.

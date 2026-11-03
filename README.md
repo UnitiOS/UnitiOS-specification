@@ -2,7 +2,7 @@
 
 This directory produces one thing: **the specification and implementation guide** for the first system built on the [Uniti Standard](../uniti-standard/README.md) ([D-01](log.md)). Working rules are in [`CLAUDE.md`](CLAUDE.md).
 
-*Status on 3 Nov 2026: §1 and §2 done. Kernel (C1): parts A–D decided (D-32 – D-48); parts E–F wait for a joint session on storage and speed with the evaluator (D-47, D-49). Graph (C2): part A, the concept (D-50 – D-52); part B, the shape — four layers, compiler, doors (D-60 – D-66); part C, the content, C0–C5 (D-67 – D-77), with paper test A passed (D-78), C6, the marker for settings (D-79), C7, the four new forms (D-80 – D-83), and C8, base modules, the application, and the birth package (D-84 – D-88). Across the system: keep, extend, propose (D-59, D-74, D-75). Paper test B passed (D-89); part C closed with the concrete doors (D-90). The order of work reviewed for the whole system (D-91): the graph paused after part C. Write gate (C4): in discussion — parts A–G decided (D-92 – D-98); next: closing the write gate.*
+*Status on 4 Nov 2026: §1 and §2 done. Kernel (C1): parts A–D decided (D-32 – D-48); parts E–F wait for a joint session on storage and speed with the evaluator (D-47, D-49). Graph (C2): part A, the concept (D-50 – D-52); part B, the shape — four layers, compiler, doors (D-60 – D-66); part C, the content, C0–C5 (D-67 – D-77), with paper test A passed (D-78), C6, the marker for settings (D-79), C7, the four new forms (D-80 – D-83), and C8, base modules, the application, and the birth package (D-84 – D-88). Across the system: keep, extend, propose (D-59, D-74, D-75). Paper test B passed (D-89); part C closed with the concrete doors (D-90). The order of work reviewed for the whole system (D-91): the graph paused after part C. Write gate (C4): parts A–G decided (D-92 – D-98) and closed after a blind paper test (D-99). Next: C3 evaluator (D-91).*
 
 ## Structure
 
@@ -25,7 +25,7 @@ Statuses: **Not started**, **In discussion**, **Done**. A section is done when i
 |---|---|---|---|---|
 | 1 | Scope of v1 — purpose, in and out of scope, users, when v1 is done | [`spec/1-scope.md`](spec/1-scope.md) | Done | — |
 | 2 | Architecture — places of content, mechanisms, principles, components and their boundaries, main paths | [`spec/2-architecture.md`](spec/2-architecture.md) | Done; its component questions move to the component files | Q-05 – Q-07, Q-13, Q-19, Q-27, by component |
-| 3 | Components — one file or folder per component | `spec/3-components/` — [C1 kernel](spec/3-components/c1-kernel/README.md), [C2 model store](spec/3-components/c2-model-store/README.md), [C4 write gate](spec/3-components/c4-write-gate.md) | C1 kernel: parts A–D decided, E–F in the joint session on storage and speed. C2 model store (the graph): parts A–C decided and closed; paused — part D with doors in, E with module lifecycle, F in the joint session (D-91). C4 write gate: in discussion — parts A–G decided; closing next | Q-03, Q-25, Q-26 |
+| 3 | Components — one file or folder per component | `spec/3-components/` — [C1 kernel](spec/3-components/c1-kernel/README.md), [C2 model store](spec/3-components/c2-model-store/README.md), [C4 write gate](spec/3-components/c4-write-gate.md) | C1 kernel: parts A–D decided, E–F in the joint session on storage and speed. C2 model store (the graph): parts A–C decided and closed; paused — part D with doors in, E with module lifecycle, F in the joint session (D-91). C4 write gate: parts A–G decided and closed (D-99) | Q-03, Q-25, Q-26 |
 | 4 | Cross-cutting — refusals and errors, versions, observability, performance targets, personal data (CONCEPT-20) | `spec/4-cross-cutting.md` | Not started; created when discussed | — |
 | 5 | Technology | [`spec/5-technology.md`](spec/5-technology.md) | Not started | Q-15, Q-16 |
 | 6 | Implementation — stages, testing, change control | [`spec/6-implementation.md`](spec/6-implementation.md) | In discussion (testing decided, D-03, D-14) | Q-23 |
@@ -91,7 +91,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 
 | Topic | Main place |
 |---|---|
-| Discussion plan, parts A–G; duties already decided elsewhere; speed target — **closing next** | [C4](spec/3-components/c4-write-gate.md#open) |
+| Discussion plan, parts A–G; duties already decided elsewhere; speed target — **closed** | [C4](spec/3-components/c4-write-gate.md#open) |
 | What the write gate is and is not; its six disciplines; where an attempt starts | [C4](spec/3-components/c4-write-gate.md#concept-and-boundaries) |
 | The seven stages of checking one action; what stops and what is gathered; several actions in one request | [C4](spec/3-components/c4-write-gate.md#checking-one-action) |
 | Four kinds of actor, the system among them; agents acting for a person; the proof of approval; one fixed list of limits; a proposal that fails to record | [C4](spec/3-components/c4-write-gate.md#who-acts-and-approval) |
@@ -99,6 +99,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | The closed list of special actions; retracting a type; "find or create" in the gate; merging duplicate entities | [C4](spec/3-components/c4-write-gate.md#special-actions) |
 | Order and parallel checking; read sets; hot items; request keys | [C4](spec/3-components/c4-write-gate.md#order-and-actions-at-the-same-time) |
 | Rejection records and the three sources of a reason; answers and warnings; "check only"; the gate's doors | [C4](spec/3-components/c4-write-gate.md#rejections-answers-and-doors) |
+| The blind test of closing and its eleven fixes | [C4](spec/3-components/c4-write-gate.md#closing) |
 
 **Components not designed yet** — what has been gathered for them, waiting until their discussion starts
 

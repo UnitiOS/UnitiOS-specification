@@ -30,7 +30,7 @@
 | 5 | **Deterministic.** The same action, on the same state, with the same module set and the same recorded time, always gets the same outcome | Which of two actions comes first is a fact the gate gives, not a result; the outcome follows from it. Needed for scenarios, conformance, and sending rejected actions again in a scenario (Q-26) |
 | 6 | **One order per kernel; the recorded time never goes back** (D-43, D-48) | The valid time may go back; only the recorded time may not |
 
-**Where an attempt starts.** A request with **a known actor that reads as an action** is an attempt: if refused, a rejection record is kept, also for a wrong form. A request with no login, or one that cannot be read as an action, is **an error at the door**, not recorded, so the kernel cannot be flooded.
+**Where an attempt starts.** A request with **a known actor that reads as an action** is an attempt (in an example kernel, the actor the example names, D-99): if refused, a rejection record is kept, also for a wrong form. A request with no login, or one that cannot be read as an action, is **an error at the door**, not recorded, so the kernel cannot be flooded.
 
 **Tested on six cases** (3 Nov 2026), chosen before the test:
 
@@ -53,12 +53,12 @@
 |---|---|---|
 | **0. Admission** | A request key seen before → the first result (D-28); not an attempt → an error at the door (D-92) | No new record |
 | **1. Frame** | The place in the order, the recorded time, the module set in force at that place (D-46), the kind of kernel (the exceptions of birth and examples, D-41, D-88) | — |
-| **2. Fact form and fit of values** | The standard's rules of fact form; a new entity's identifier never used (FACT-5); source and reason where required (FACT-19, FACT-21); a value fits its property — type, unit, choice list, direction (D-44) | **Stop**; report only these |
-| **3. Fences** | The kind of action exists and the action fits it (D-71); attachments exist (D-34); a workflow's fences — kind allowed, the task alive, limits per task, not its own settings (D-83); **every check of limits, also an advance approval's** (D-95); no approval through an agent's door (D-26) | **Stop**; report only these |
+| **2. Fact form and fit of values** | The standard's rules of fact form; a new entity's identifier never used (FACT-5); source and reason where required (FACT-19, FACT-21; in an example kernel only for examples in the system's structured form, D-99); an approver where required (FACT-20), through the kinds of actor (D-94); a value fits its property — type, unit, choice list, direction (D-44); the concept referred to belongs to stage 4 (D-99) | **Stop**; report only these |
+| **3. Fences** | The kind of action, if one is named, exists and the action fits it (D-71, D-99); attachments exist (D-34); a workflow's fences — kind allowed, the task alive, limits per task, not its own settings (D-83); **every check of limits, also an advance approval's** (D-95); no approval through an agent's door (D-26) | **Stop**; report only these |
 | **4. Structure** | Properties apply to the entity's type; references point to the right concept; required properties at every time touched (`form/04` §2.7); a type correction leaves no reference broken (D-56) | Continue; gather |
 | **5. Constraints** | C9 names the entities and times touched; C3 reads every constraint before and after, by the standard's steps (`form/06` §2.12) | Continue; gather |
 | **6. Proof of approval** | A named approver approved from their own login, in one of the three forms (D-21); the closed list in D-94; its limits are checked at stage 3 (D-95) | Continue; gather |
-| **7. Outcome** | All passed: the system's parts filled in, added through the order guard (D-48), C9 told, warnings returned (D-76). Otherwise: one rejection record with every reason gathered | Exactly one outcome |
+| **7. Outcome** | All passed: the system's parts filled in, added through the order guard (D-48), C9 told, warnings returned (D-76, D-98). Otherwise: one rejection record with every reason gathered | Exactly one outcome |
 
 1. **Fences stop before constraints, so nothing leaks.** An agent trying an action outside its authority must not learn "the stock would become negative". Whoever may not try need not learn the result of checking the content. The stage is also cheap.
 2. **Rejected, never turned into a proposal.** A direct action of a kind that the workflow marks "as a proposal" is rejected; the agent must send the action "propose" (discipline 3).
@@ -107,7 +107,7 @@
 | # | Domain | Case | Result |
 |---|---|---|---|
 | 1 | Organisation | A purchase of 12 million approved by a manager, by a staff member, by the actor themselves (conformance 10) | ✓ The manager's approval accepted; the staff member and the actor themselves rejected **by the constraint**, as the conformance results. In an example kernel the approver is only named. *Found:* the gate adds no "approver differs from actor" → stated under "Kept" |
-| 2 | Sales | Sari gives her agent an advance approval for one chat task: "record a quotation", at most 5 million each, one hour | ✓ Three quotations accepted; a fourth of 7 million rejected at stage 6. A rule written with "the responsible party" reads Sari, so what Sari may not do, her agent may not either |
+| 2 | Sales | Sari gives her agent an advance approval for one chat task: "record a quotation", at most 5 million each, one hour | ✓ Three quotations accepted; a fourth of 7 million rejected at stage 6 (at stage 3 since D-95). A rule written with "the responsible party" reads Sari, so what Sari may not do, her agent may not either |
 | 3 | Purchasing | An agent woken by a reaction proposes an order; the manager taps "approve" twice; variant: the action fails to record | ✓ The same request key → the first result; another key → rejected by the Approvals module's rule and by "used once". Variant: "failed to record", then "propose again" |
 | 4 | Payroll | The director's advance approval: "raises of at most 10%, until 31 December" | ✓ With the pattern of point 6. *Found:* a relative limit is not in the list → point 6 |
 | 5 | Subscriptions | A reaction records monthly invoices; later its installer leaves the organisation | ✓ Actor the system, approver the installer. A module requiring an approver who is still a manager rejects the next invoice — failing safely. *Found:* the responsible person is the same one who left, so no one is told → handing over (C7) |
@@ -124,7 +124,7 @@
 5. **One approval per workflow:** the installer's advance approval **points to** the workflow's limits instead of copying them, so no two sets of limits can disagree. Answers the hole "the overlap of a workflow's limits with advance approvals" (D-83).
 6. **A new kind of limit: per period, across all tasks of a workflow** (for example at most 200 actions a day), so that a reaction firing often cannot open a thousand tasks a day, each within its own limits. **The period is a fixed window by recorded time, in the organisation's time zone** (D-54), so the outcome stays deterministic.
 7. **An approved proposal is not checked against the life and limits of its task.** Those fences guard what an agent does alone; the approval is a person's act. The kind of action, structure, constraints, and the proof of approval are still checked (D-93, point 5).
-8. **In an example kernel, the actor is only a name** (D-88): no approver is required by kind of actor, and no fence of agents applies. Otherwise the standard's examples with a machine actor and no approver fail (conformance 13, `b1_sales_forecast`).
+8. **In an example kernel, the actor is only a name** (D-88): no approver is required by kind of actor, and no fence of agents applies. *Stated by D-99:* the gate enforces FACT-20 through the kinds of actor, so FACT-20 is not checked there. Otherwise the standard's examples with a machine actor and no approver fail (conformance 13, `b1_sales_forecast`).
 
 **Tested on six cases** (3 Nov 2026), chosen before the test:
 
@@ -149,13 +149,13 @@
 | Birth action | The kernel's life cycle | Its two exceptions (D-41); once only, into an empty kernel |
 | Cut of an installation | The module lifecycle (D-23) | The cut names **the state of installations its preparation was built on**; rejected if another cut has entered since. New constraints do not judge the old state: an old violation does not block and is reported apart (`form/06` §2.12 step 4; `form/04` §2.7) |
 | Import and migration | — | **None.** Ordinary actions with the source "import" (D-29) |
-| Example kernel | The kinds of kernel | Times, actor, and approver as stated; the actor only a name (D-88, D-95) |
+| Example kernel | The kinds of kernel | Times, actor, and approver as stated; the actor only a name (D-88, D-95). **Starting facts loaded unchecked** (PROOF-30): only the action passes the gate; FACT-19 – FACT-21 checked only for examples in the system's structured form; no request key; the bare birth records only installations (D-99) |
 | Scenario | The kinds of kernel | **Every check as in the main kernel**, so that it behaves like the real thing; applying it means recording again (D-40) |
 | Incoming mapping | The form of mappings (D-81) | "Find (or create)" resolved **inside the gate** (point 3) |
 | Merge of duplicate entities | A generic kind of action in the configuration layer | No check of its own: the rule for retracting a type proves it complete (point 4) |
 
 1. **Facts of a property no longer in the model** — a module uninstalled, a property removed — may still be **retracted and redacted**, since neither states a value; **not corrected**, since a new value must fit a property in force. The standard checks "the property applies to the type" only for facts that state a value (`form/04` §2.7). Otherwise wrong or personal data could be locked in forever.
-2. **Retracting a type** (widens D-56 from correcting a type): accepted only if, after the action, **no fact of another entity refers to it and no other fact of it stays in force**; door 10 finds the references. **An extension, stated openly:** the standard checks only entities the action touches, so its text would leave such references hanging; no conformance example rests on it, and retracting a whole wrong record in one action still passes (conformance 19, `wrong_record_retracted_entirely`). Widens CF-11.
+2. **Retracting a type** (widens D-56 from correcting a type): accepted only if, after the action, **no fact of another entity refers to it and no other fact of it stays in force**; the kernel's door 10 finds the references. **An extension, stated openly:** the standard checks only entities the action touches, so its text would leave such references hanging; no conformance example rests on it, and retracting a whole wrong record in one action still passes (conformance 19, `wrong_record_retracted_entirely`). Widens CF-11.
 3. **"Find (or create)" is resolved inside the gate, at the action's place in the order**, with the state before the action — not in the mapping before the gate (changes D-81, D-89). Two messages for one new customer arriving together would otherwise each find nothing and create two entities. Preventing duplicates is cheaper than merging them.
 4. **Merging duplicate entities** (answers Q-30): one action of the generic kind **"merge entities"**, using **only the standard's kinds of fact** — every reference to B corrected to A; B's facts retracted and, where A lacks them, stated on A with the same valid time; B's type retracted; B's identifier kept on A as **a former identifier**, so that links from outside still resolve. A reason and a person present. The gate does not build the action — a tool or an agent's proposal does — and checks it with point 2. **No new rule of reading**, so every defined result stays (CF-15). Reading "as known before the merge" still shows two entities, which is true.
 5. **Patterns for those who write merges and modules:** merge into the **older** entity, or move A's type earlier in the same action, or references at earlier times are rejected (VALUE-16). A constraint such as "open invoices within the credit limit" may reject a merge, rightly: the merged truth breaks it. The person raises the limit in the same action, or the constraint exempts the kind "merge entities" by reading the kind of action (D-89).
@@ -214,7 +214,7 @@
 
 **Kept from the standard:** a rejection record holds the action tried with its facts, the actor and the approver, when it was tried, and **every** rejection (`form/06` §2.13, CALC-42); every rejection by a constraint names the constraint and its address, its module with the exact version, the entity and valid time, and its message (CALC-41); a rejection record is not a fact (CALC-43); a reject example passes only if every rejection comes from the rule named (PROOF-32).
 
-1. **The content of a rejection record:** the standard's parts, plus the system's: the order number of the state it was checked against (D-97), the kind of action, the task, on behalf of, the request key and its fingerprint, and **the stage where checking stopped** (D-93).
+1. **The content of a rejection record:** the standard's parts, plus the system's: the order number of the state it was checked against (D-97), the kind of action, the task, on behalf of, the request key and its fingerprint, and **the stage of each reason**, with where checking stopped if it stopped (D-93; sharpened by D-99).
 2. **Every reason has one of three sources, each with a stable identifier** (answers D-92, case 4):
 
 | Source | Identifier | Example |
@@ -223,8 +223,8 @@
 | A rule of the standard | **Its rule ID exactly as in the standard**, as conformance results name it | VALUE-16, FACT-14, CONCEPT-18 |
 | A check of the system | **A code from the gate's closed list**, published and versioned with the system | the proof of approval; a workflow's fence; retracting a type (D-96) |
 
-   Each also holds the entity, the valid time, a message in human words, and the reason when not computable. The closed list of discipline 2 is thus visible to everyone. *Noted:* conformance results name a constraint by its short name; the record keeps the full address, so the test runner matches its last part.
-3. **The answer to the writer** is one of five: **recorded** — the action's identifier, order number, recorded time, and warnings; **rejected** — every reason; **the first result for this key** (D-97); **not tried** (D-93); **an error at the door**, not recorded (D-92). **Warnings are never recorded:** retracting a correction (D-76), and **an old violation** — a constraint already not met before the action, which the standard reports apart (`form/06` §2.12 step 4); old violations at installing are also listed in the behaviour-change report (C10).
+   Each also holds the entity and the valid time — for a rule of the standard, the subject of the fact and its valid time; for a constraint, the time at which it was read and failed (`form/06` §2.12 steps 1 – 2) (D-99) — a message in human words, and the reason when not computable. The closed list of discipline 2 is thus visible to everyone. *Noted:* conformance results name a constraint by its short name; the record keeps the full address, so the test runner matches its last part.
+3. **The answer to the writer** is one of five: **recorded** — the action's identifier, order number, recorded time, and warnings; **rejected** — every reason; **the first result for this key** (D-97); **not tried** (D-93); **an error at the door**, not recorded (D-92). **Warnings are never recorded:** retracting a correction (D-76); **an old gap in a required property** (`form/04` §2.7, added by D-99); and **an old violation** — a constraint already not met before the action, which the standard reports apart (`form/06` §2.12 step 4); old violations at installing are also listed in the behaviour-change report (C10).
 4. **The answer is filtered.** The record is kept whole; the answer, and every later reading of the record, pass the read gate (C12): entities, times, and values the reader may not read are marked **"closed to you"** (D-30, path 2). **A constraint's address and message stay**, so the writer knows which rule refused. Module authors are guided to put no data in messages. Closes the leak noted in D-93.
 5. **A door "check only"** — "would this be accepted now?": the same stages, no place in the order, nothing recorded; the answer names the state *N* and promises nothing. **Only through doors a person uses directly**, as approvals (D-26); never an agent's door (found in case 3). Used by forms, before saving, and by **the approver**, to see whether a proposal would still pass now.
 6. **The gate has three doors:** submit (one or several actions, D-93); the result by request key (D-97); check only. The cut and the birth action come through submit as kinds of their own (D-96). Rejection records are read **through the kernel's door under the read gate, not through the gate**.
@@ -241,6 +241,57 @@
 | 4 | Purchasing | A manager opens a proposal two days old, after a stricter version was installed | ✓ The approver's screen shows "would be rejected now"; fewer proposals that fail to record (D-94) |
 | 5 | Sales | A new version requires a phone; 37 old customers have none; a cashier then corrects one name | ✓ The cut accepted, the 37 listed once in the report; the correction accepted (`form/04` §2.7) with a warning, not recorded |
 | 6 | Personal data | A customer asks for erasure; the phone appears in 3 rejection records and in 1 proposal | ✓ Rejection records redacted (D-55). *Found:* a proposal must keep its proposed facts in a form that keeps the marks of their properties, or redaction cannot reach them (Approvals, C2) |
+
+### Closing
+
+*(D-99)* **A blind paper test** (3 – 4 Nov 2026). A fresh agent, without this discussion, traced 14 examples of the standard's conformance cases through this specification, reading only the system's specification and the standard's normative text — not the conformance files, the reference calculator, the guides, or the decisions. The examples were given **without** their kind, title, explanation, or result. The expected results came from the conformance files, each confirmed by running the reference calculator (all passed). Chosen before the test, across domains; the standard has no example that names several reasons at once, so an example of an old violation took that place.
+
+| # | Example (conformance) | Standard | Traced by the specification as written | Same? |
+|---|---|---|---|---|
+| 1 | `unbalanced_journal` (01) | Rejected by `balanced` | The same | ✓ |
+| 2 | `violating_backdated_correction` (14) | Rejected by `stock_not_negative`, t4, 5 Oct | Rejected by FACT-21: a correction with no reason | ✗ → fix 1 |
+| 3 | `old_violation_does_not_block` (14) | Accepted | Accepted, with a warning | ✓ |
+| 4 | `wrong_record_retracted_entirely` (19) | Accepted | Rejected by FACT-21 | ✗ → fix 1 |
+| 5 | `reference_to_item_not_yet_there` (19) | Rejected by VALUE-16, j5, 15 Oct | The same | ✓ |
+| 6 | `last_tent_same_moment` (21) | Rejected by `no_overlap`, r2 | The same, and also at r1 — allowed: every rejection comes from the rule named (PROOF-32) | ✓ |
+| 7 | `correct_name_of_old_record` (21) | Accepted | Rejected by FACT-21 | ✗ → fix 1 |
+| 8 | `large_approved_by_manager` (10) | Accepted | The same | ✓ |
+| 9 | `large_approved_by_self` (10) | Rejected by `approved_if_large` | The same; the gate adds no rule of its own | ✓ |
+| 10 | `draft_straight_to_posted` (10) | Rejected by `ordered_status` | The same | ✓ |
+| 11 | `return_through_other_cashier` (18) | Rejected by VALUE-16, x1 | The same | ✓ |
+| 12 | `second_statement_of_the_phone` (22) | Rejected by FACT-14, c1, 1 Nov | The same | ✓ |
+| 13 | `state_the_phone_again` (22) | Accepted | The same | ✓ |
+| 14 | `b1_sales_forecast` (13) | Accepted | The same | ✓ |
+
+**11 of 14 as written; 14 of 14 with fix 1.** Fixed by this decision, in the texts named:
+
+| # | Gap found | Fix |
+|---|---|---|
+| 1 | **The rules of source, approver, and reason (FACT-19 – FACT-21) in an example kernel:** an example in the standard's notation cannot carry a source or a reason (`form/08` §2.3), and the reference calculator does not check them; stage 2 did, so every correction or retraction in a conformance example would fail | In an example kernel they are checked **only for examples in the system's structured form**, which carry them (C2 rules and examples, point 3); not for examples in the standard's notation, as the reference calculator |
+| 2 | The starting facts of an example were not said to be unchecked (PROOF-30) | They are loaded unchecked; only the action passes the gate |
+| 3 | A warning for an old gap in a required property was in a test case of D-98, not in its list | A third kind of warning (`form/04` §2.7) |
+| 4 | Which entity and time a rule of the standard names | The subject of the fact and its valid time, as the reference calculator |
+| 5 | The concept referred to (VALUE-16) sat in two stages | Stage 4, with the structure — the reference calculator gathers it with CONCEPT-6, CONCEPT-18, and the constraints; the kernel's text made precise |
+| 6 | The time a rejection names: "the action's time" (D-78) against "where the constraint failed" (CALC-41; 5 Oct in conformance 14) | The time at which the constraint was read and failed — a time the action touches or a later valid time (`form/06` §2.12 steps 1 – 2); D-78's text corrected |
+| 7 | Whether a kind of action and a request key are required; "a known actor" in an example kernel | A kind of action is checked if named (the general door stays, D-71); no request key in an example kernel; there the known actor is the name the example states |
+| 8 | "Door 10" could be the kernel's or the graph's | The kernel's door 10 |
+| 9 | "The stage where checking stopped" for reasons gathered | The stage of **each** reason, and where checking stopped if it stopped |
+| 10 | FACT-20 in an example kernel only implied | Stated: the gate enforces FACT-20 through the kinds of actor (D-94), so it is not checked there (CF-30) |
+| 11 | What the bare birth of an example kernel records | Only its installations: no organisation, founder, or system entity |
+
+**Consistency check** (4 Nov 2026). Six texts left behind by the decisions above were fixed: the stage in D-94's case 2; main path 1 in §2 (the frame, fences, and structure before constraints; the place and recorded time given at storing, D-97; the answer filtered, D-98); main path 4 (an approved proposal rejected is ended, D-94); the kernel's door for request keys (also rejection records, D-97); the note on "find the entity" (D-96); and the hand-offs to C6 gathered in its notes in §2. Every open question has its place: Q-25 in the joint session on storage and speed; Q-30 answered (D-96); the hand-offs noted in C5, C6, C7, C10, C12, the joint session, and the graph's Approvals.
+
+**Compared with the plan.** All seven parts were discussed as planned, and every question "to answer" was answered. Decided outside the plan, each named openly when proposed, with the texts it changed fixed when recorded:
+
+| Part | Outside the plan | Changed or widened |
+|---|---|---|
+| C | The system as a fourth kind of actor; one fixed list of limits checked by the gate; "the responsible party"; a handover list | D-80 (the reaction as actor), D-21 (limits checked by a rule); base modules; a note for C7 |
+| D | A limit per period across tasks | D-83, the form of a workflow |
+| E | Retracting a type; "find (or create)" inside the gate | D-56; D-81 and D-89 |
+| G | The door "check only" | — |
+| Closing | A blind test by a fresh agent, at Fareza's request | D-78's text on the time a rejection names |
+
+**The write gate is closed** (D-99).
 
 ## Open
 
@@ -261,7 +312,7 @@ Agreed by Fareza on 3 Nov 2026. One part at a time, closed with clear decisions;
 | **E. Special actions** | **Decided (D-96)**; see Specification. Q-30 answered |
 | **F. Order and actions at the same time** | **Decided (D-97)**; see Specification. Both questions answered: rules b and a of request keys |
 | **G. Rejections, answers, and doors** | **Decided (D-98)**; see Specification. The three sources answered by point 2 |
-| **Closing** | A small test on accept and reject examples from the standard's conformance cases, across domains; a consistency check; what was decided compared with this plan |
+| **Closing** | **Done (D-99)**: blind test, consistency check, and comparison with this plan; see Specification |
 
 ## Notes
 
@@ -290,7 +341,7 @@ Gathered when this file was created, so that the discussion starts from them. No
 
 *Moved from [§2 Notes](../2-architecture.md#notes) when this file was created.*
 
-- **From mappings (D-81):** "find the entity" — an outside identifier → the entity that holds it — needs an index on such properties or kernel door 3 with a filter; zero or two matches reject with a reason.
+- **From mappings (D-81):** "find the entity" — an outside identifier → the entity that holds it — zero or two matches reject with a reason; resolved inside the gate (D-96). Its index on such properties, or kernel door 3 with a filter, goes to the joint session on storage and speed.
 - **Flows are written in modules,** using `form/06` §2.12 ("Reading the action"): `before_action(…)` reads the state before the action, so status transitions can be written as constraints; `this_action.actor` and `this_action.approver` read who records and who approves. A flow is made of events (facts), state (computed values), and transition rules (constraints). What the standard does not have is "and then the system does what" — that is a reaction (C5).
 - **Constraints** are checked before and after every action, for the entities and times it touches (CALC-38, §2.12); every rejected action is recorded as a rejection record (CALC-42, §2.13). Every fact is recorded by exactly one action, all or nothing (FACT-18).
 - **Human approval at two levels:** (1) when the graph or a module is built — people approve a module version, and the module states what agents may do and which actions need an approver; (2) at run time — the graph decides; an action that needs approval is refused until there is a valid approver. Approval rules are data that people approved, not hidden code.

@@ -45,7 +45,7 @@
 - **The system's additions are parts of the action, not facts about it.** On behalf of, the reference to the proof of approval, the agent task, the request key, and the attachments are provenance, not claims about the world, and C4 needs them while checking. *Cost:* a system that follows only the standard may not read them after an export. The standard has no form for facts about facts yet (`form/01` §8, question 3). Candidate for the standard: CF-10.
 - **New entity identifiers** may be made by the writer (random, so that sending again gives the same identifier and a writer may work offline) or by the door, which turns temporary names such as "c1" into identifiers. C4 checks that the identifier of a new entity has never been used (FACT-5).
 - **Order number and recorded time are both kept, both given by C4.** The standard allows actions with the same recorded time but needs a definite order; the order number gives it. A higher number never has an earlier time.
-- **An example kernel accepts recorded times stated by its module's examples**, as the conformance examples do; main and test kernels never do (D-40, FACT-15). **Widened by D-88:** it also accepts the **actor** and the **approver** as an example states them, with no proof of approval, so that the standard's examples pass. *Sharpened by D-95:* the actor is only a name there — no approver is required by kind of actor, and no fence of agents applies (conformance 13).
+- **An example kernel accepts recorded times stated by its module's examples**, as the conformance examples do; main and test kernels never do (D-40, FACT-15). **Widened by D-88:** it also accepts the **actor** and the **approver** as an example states them, with no proof of approval, so that the standard's examples pass. *Sharpened by D-99:* its starting facts are loaded unchecked (PROOF-30), and FACT-19 – FACT-21 are checked only for examples in the system's structured form. *Sharpened by D-95:* the actor is only a name there — no approver is required by kind of actor, and no fence of agents applies (conformance 13).
 - **The organisation's default time zone** (VALUE-10) is recorded in the birth action (D-41).
 
 ### Fact kinds, values, and entities
@@ -62,7 +62,7 @@
 **Values.** The seven value types of the standard (`form/03` §2.1): text (with an optional language code), number (exact, with an optional unit), yes/no, date, instant (always with a time zone), choice (the address of a choice), reference (the identifier of an entity).
 
 - C1 checks that a value is **well formed**: a number is an exact decimal, an instant has a time zone, a reference has the form of an identifier, a choice has the form of an address.
-- C4 checks that a value **fits its property**, which needs the model: the value type (VALUE-2), the quantity and unit (VALUE-5), the direction (VALUE-18), the choice list (VALUE-14), the concept referred to (VALUE-16).
+- C4 checks that a value **fits its property**, which needs the model: the value type (VALUE-2), the quantity and unit (VALUE-5), the direction (VALUE-18), the choice list (VALUE-14), the concept referred to (VALUE-16; checked with the structure, at the write gate's stage 4, D-99).
 - **Numbers are kept as exact decimals** (VALUE-4), unlike the PoC, which kept every value as text. C3 also computes with exact decimals.
 
 **Entities.**

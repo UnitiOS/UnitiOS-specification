@@ -86,7 +86,7 @@ Tested on five cases (1 Nov 2026): Nusantara's first application (the birth pack
 | **Main** | The full birth above |
 | **Test** | Installs one application chosen by its creator — by default **the main kernel's current application**, so that the test kernel mirrors the main one; its creator is administrator |
 | **Scenario** | **No birth action of its own:** a layer on the main kernel, inheriting its facts and installations (changes the text of D-41) |
-| **Example** | **A bare birth:** it installs **exactly the module's own set** (`form/08` §2.6) — the birth package only as far as the module uses it — and takes its time zone from the example (`form/08` §2.2) |
+| **Example** | **A bare birth:** it installs **exactly the module's own set** (`form/08` §2.6) — the birth package only as far as the module uses it — and takes its time zone from the example (`form/08` §2.2); it records nothing else — no organisation, founder, or system entity (D-99) |
 
 5. **An example kernel accepts the actor, the approver, and the recorded time as an example states them** (widens D-40, which accepted recorded times). Otherwise the standard's examples would fail: in its example "a large purchase approved by a manager" the approver is only named, while the system requires the approver to record the approval (D-21), and the actor comes from the login (I-S3). Safe, since an example kernel holds no testimony and sends nothing (D-40, D-57); main and test kernels never do it.
 
