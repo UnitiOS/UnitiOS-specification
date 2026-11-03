@@ -45,7 +45,7 @@
 - **The system's additions are parts of the action, not facts about it.** On behalf of, the reference to the proof of approval, the agent task, the request key, and the attachments are provenance, not claims about the world, and C4 needs them while checking. *Cost:* a system that follows only the standard may not read them after an export. The standard has no form for facts about facts yet (`form/01` §8, question 3). Candidate for the standard: CF-10.
 - **New entity identifiers** may be made by the writer (random, so that sending again gives the same identifier and a writer may work offline) or by the door, which turns temporary names such as "c1" into identifiers. C4 checks that the identifier of a new entity has never been used (FACT-5).
 - **Order number and recorded time are both kept, both given by C4.** The standard allows actions with the same recorded time but needs a definite order; the order number gives it. A higher number never has an earlier time.
-- **An example kernel accepts recorded times stated by its module's examples**, as the conformance examples do; main and test kernels never do (D-40, FACT-15). **Widened by D-88:** it also accepts the **actor** and the **approver** as an example states them, with no proof of approval, so that the standard's examples pass.
+- **An example kernel accepts recorded times stated by its module's examples**, as the conformance examples do; main and test kernels never do (D-40, FACT-15). **Widened by D-88:** it also accepts the **actor** and the **approver** as an example states them, with no proof of approval, so that the standard's examples pass. *Sharpened by D-95:* the actor is only a name there — no approver is required by kind of actor, and no fence of agents applies (conformance 13).
 - **The organisation's default time zone** (VALUE-10) is recorded in the birth action (D-41).
 
 ### Fact kinds, values, and entities
@@ -70,7 +70,7 @@
 - An identifier is random, unique in the whole world, permanent, and meaningless (FACT-5). Codes such as a customer number are properties (FACT-6).
 - **An entity exists from its type fact on** (FACT-7). C4 makes sure the first action of every new entity carries its type fact.
 - **The kernel enforces no uniqueness except its own identifiers.** "An invoice number may not repeat" is a rule of a module, checked by C4; otherwise the kernel would start to understand the business.
-- **A hole: correcting a type.** A type is a fact and can be corrected, but the standard does not say what happens to facts whose properties apply only to the old type. Safe rule for v1: a correction of a type is accepted only if it leaves no fact whose property does not apply to the new type; such facts must be retracted in the same action. Checked by C4. Candidate for the standard: CF-11. **Extended by D-56:** the check also covers **references from other entities** — a correction is accepted only if no fact of another entity refers to this one through a property that requires the old type, unless that fact is retracted or corrected in the same action. C4 finds them through door 10.
+- **A hole: correcting a type.** A type is a fact and can be corrected, but the standard does not say what happens to facts whose properties apply only to the old type. Safe rule for v1: a correction of a type is accepted only if it leaves no fact whose property does not apply to the new type; such facts must be retracted in the same action. Checked by C4. Candidate for the standard: CF-11. **Extended by D-56:** the check also covers **references from other entities** — a correction is accepted only if no fact of another entity refers to this one through a property that requires the old type, unless that fact is retracted or corrected in the same action. C4 finds them through door 10. **Widened by D-96 to retracting a type:** accepted only if no reference to the entity and no other fact of it stays in force ([C4](../c4-write-gate.md#special-actions)).
 
 ### Reading at two times
 
@@ -100,7 +100,7 @@
 
 | Base module | Holds | Used by |
 |---|---|---|
-| System | The organisation, its founder, its time zone, installations | Birth (D-54), C10 |
+| System | The organisation, its founder, its time zone, the system entity (D-94), installations | Birth (D-54), C10 |
 | Permissions | Roles, who may install, recovery contacts; the constraint **"there is always at least one administrator"** (D-54) | C4, birth |
 | Approvals and proposals | Approval at once, later, and in advance (D-21) | C4 |
 | Documents | The meaning of files and attachments (D-34) | C4, navigating the archive |

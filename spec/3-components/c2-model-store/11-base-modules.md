@@ -36,7 +36,8 @@ Two modules of the standard sit in the configuration layer; safe, since the stan
 | Item gathered in part C | Home |
 |---|---|
 | A concept for **the organisation itself**, apart from the *Organization* of `uniti/party` used for customers and suppliers, and the helper "this organisation" (D-79) | System |
-| **Agent** and **outside system** as kinds of actor (D-26, D-81), never a *Person*, so always with an approver | System |
+| **Agent** and **outside system** as kinds of actor (D-26, D-81), never a *Person*, so always with an approver; **the system**, one entity per kernel recorded by the birth action, the actor of reactions' own actions (D-94) | System |
+| The helper **"the responsible party"** — the approver if there is one, otherwise the actor (D-94) | Permissions |
 | **Task** — its subject, workflow, origin, and life (D-26, D-83) | System |
 | The kinds of action **"change a setting"** (D-79) and **"restore the previous value"** (D-76) | System |
 | **Kinds of action for acts the mechanisms record themselves** — starting a task, the decision to send, the result of sending (D-22, D-26, D-83) — added by D-89 | System |

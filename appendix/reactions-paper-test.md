@@ -104,7 +104,7 @@ reaction Order.notify_credit_hold
 | `late` | What happens when a condition **turns out to have been true in the past** but is only learned now (see S5). |
 | `once per` | The "exactly once" key: one reaction per entity while its condition stays true. It is armed again once the condition becomes false. |
 
-**Actor and source.** Every fact recorded by a reaction has the actor "reaction `<name>` in module `<version>`" and the source "set off by action `<id>` at (*T*, *R*)". When the consequence is not certain, it must have an approver (FACT-20).
+**Actor and source.** Every fact recorded by a reaction has the actor "reaction `<name>` in module `<version>`" (*changed by D-94:* the actor is the system entity; the reaction is named as basis of authority) and the source "set off by action `<id>` at (*T*, *R*)". When the consequence is not certain, it must have an approver (FACT-20).
 
 ---
 

@@ -30,7 +30,7 @@ Moved from [§2](../../2-architecture.md#open) by D-90. Narrowed by D-61: no sep
 
 How does an agent understand the organisation's logic as a whole and propose improvements — capability level 6, "Act & Learn": X3 and L1 – L4 in the [catalogue of §1](../../1-scope.md#purpose), all as proposals a person approves? None of the five main paths (D-30) covers it, so it must be traced end to end, or it falls between components. Four steps, each in a different component: (1) **understand** — read the graph (C2 doors); (2) **see evidence** — facts, rejections, corrections, traces (C1, C3, C12); (3) **propose and test** — a draft tested in a scenario kernel over real data, with the behaviour-change report (C10, C2's compiler, D-40); (4) **a person decides** — approve, freeze, install (C10, C4). Three kinds of proposal take different paths: a **setting** is an ordinary fact with approval, not through C10; a rule or choice in **the organisation's own module** goes draft → scenario → frozen → installed; a fix to **another owner's module** can only be proposed to its owner or patched in one's own module (ADDRESS-6, D-24).
 
-Where: inputs to the shape now (B2 readable by a language model, B5 doors for agents); reading and building in part D; the draft side in C10; then **one paper test of the whole loop** after C10, to show it is assembled from the mechanisms with no special one (D-05).
+Where: inputs to the shape now (B2 readable by a language model, B5 doors for agents); reading and building in part D, with C6 (D-91); the draft side in C10; then **one paper test of the whole loop** after C10, to show it is assembled from the mechanisms with no special one (D-05).
 
 
 ### Discussion plan
@@ -81,13 +81,13 @@ Precedents (checked 30 Oct 2026): Salesforce's metadata-driven kernel and its me
 | C7. The four new forms | **Reactions decided (D-80)**; **mappings decided (D-81)**; **read rules decided (D-82)**; **agent workflows decided (D-83)** — C7 closed — order changed on 1 Nov 2026: mappings follow reactions, whose outgoing side they carry. Each form goes through seven steps: root question; keep; holes; the form with its fences; four boxes; kind of example; a small test (at most five cases, chosen before) with the three goal questions. Decided at the level of form and principle; the runners belong to their components. |
 | C8. Base modules, the application, the birth package | **Decided (D-84 – D-88)**: principles, the configuration layer, the capability layer, the application (Q-31 answered), the birth package as a whole. Paper test B done (D-89) |
 
-**Part C closed (D-90)**, 2 Nov 2026: the concrete doors collected in [Doors](03-doors.md#doors), and a consistency check across part C made. **Next: part D, agents.**
+**Part C closed (D-90)**, 2 Nov 2026: the concrete doors collected in [Doors](03-doors.md#doors), and a consistency check across part C made. **Paused after part C** (D-91, 3 Nov 2026): the order of work was reviewed for the whole system; parts D, E, and F move to the places below.
 
-**D. Agents** — reading (a compact slice; which form suits a language model, Q-03); building (closed steps, proposals, a person freezes); fences (workflow modules); the learning loop (Q-26); building through the Studio module (D-66).
+**D. Agents** — *with C6 doors in, after C10, C7, C12, and C5 (D-91).* Reading (a compact slice; which form suits a language model, Q-03); building (closed steps, proposals, a person freezes); fences (workflow modules); the learning loop (Q-26); building through the Studio module (D-66).
 
-**E. Quality** — examples as contracts (`form/08`); health of the graph (the PoC's six diagnoses, P2 §2.7, and what else is needed); where the one judge sits, and the boundary with C10.
+**E. Quality** — *with C10 module lifecycle (D-91).* Examples as contracts (`form/08`); health of the graph (the PoC's six diagnoses, P2 §2.7, and what else is needed); where the one judge sits, and the boundary with C10.
 
-**F. Load and closing** — load map (D-49); **technology** (graph database or structures in memory, where the store lives; measured where needed); what the PoC leaves (the file store, the seal, the transcript, the computed catalog); minimal mechanical tests; recording.
+**F. Load and closing** — *load and technology in the joint session on storage and speed with C1 and C3; closing after part E (D-91).* Load map (D-49); **technology** (graph database or structures in memory, where the store lives; measured where needed); what the PoC leaves (the file store, the seal, the transcript, the computed catalog); minimal mechanical tests; recording.
 
 **Not graph topics** — parked when they come up: the procedures of drafting, freezing, and installing (C10); running rules (C3); tracking changes at run time (C9); enforcing read rules (C12); the detail of generating the API and MCP (C6); governance of the community (D-24).
 
@@ -135,8 +135,11 @@ Proposed by Claude and agreed by Fareza as the starting point, not as a decision
 
 ### From the kernel–graph paper test
 
-- **Duplicate entities** (one customer recorded twice) cannot be joined: bridges exist between concepts, not between entities (CF-15).
 - **Identifiers of entities moved to another kernel** (selling a subsidiary, D-38): may they stay the same? Touches the standard's open question on entities across organisations (CF-16).
+
+### From the write gate (3 Nov 2026)
+
+- **Approvals and proposals (D-98, case 6):** a proposal keeps its proposed facts in a form that keeps the marks of their properties (personal data among them), so that redaction reaches them — never as one block of text.
 
 ### Understanding the graph (29 Oct 2026)
 

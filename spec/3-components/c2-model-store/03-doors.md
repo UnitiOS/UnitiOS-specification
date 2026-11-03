@@ -40,7 +40,7 @@
 | 10 | C4 | Is a fact a change of a setting; which settings belong to the workflow running | c | D-79, D-83 |
 | 11 | C4 | A workflow's fences: kinds of action and draft operations allowed, direct or proposal, limits and their settings, settings named | c | D-83, D-89 |
 | 12 | C4 | The kind of action of an incoming mapping; the properties for "find (or create) the entity" | c | D-81, D-89 |
-| 13 | C4 | The kind of an actor: *Person*, agent, or outside system | c | D-85 |
+| 13 | C4 | The kind of an actor: *Person*, agent, outside system, or the system (D-94) | c | D-85 |
 | 14 | C3 | Computing plans: typed formula trees, contributions per open property, levels | c | D-73 |
 | 15 | C3 | Which part of a trace belongs to which readable thing | c | D-82 |
 | 16 | C3 | A module's examples, with the module's own set | c | D-77 |

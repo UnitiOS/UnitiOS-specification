@@ -29,7 +29,7 @@ The order runs from the abstract to the concrete — concept → boundaries → 
 
 **D. Doors** — decided on 29 Oct 2026 (D-48); see Specification.
 
-**E. Physical form and scale** — postponed by D-47: discussed after the graph and the evaluator, as one session on storage and speed for the kernel and the evaluator. Before the physical design is locked, a **thin slice** (the kernel, the write gate, and a little of the evaluator) is measured with data of Nusantara's size and then of a large insurer (D-49).
+**E. Physical form and scale** — postponed by D-47: discussed after the graph and the evaluator, as one session on storage and speed for the kernel and the evaluator; the graph's part F (load, technology) joins it (D-91). Before the physical design is locked, a **thin slice** (the kernel, the write gate, and a little of the evaluator) is measured with data of Nusantara's size and then of a large insurer (D-49).
 
 | Topic | Main question |
 |---|---|
@@ -67,8 +67,8 @@ The order runs from the abstract to the concrete — concept → boundaries → 
 
 ### From the kernel–graph paper test
 
-- **Storing is always one at a time; only checking runs in parallel.** Every store changes the last order number, so the order guard (D-48) serialises appends. For unrelated actions C4 need not re-check fully: it asks C9 whether the action before touched what it read. Hot items (a flash sale) are the real risk. For the design of C4 and the thin slice ([paper test](../../../appendix/kernel-graph-paper-test.md) X1).
-- **Load notes:** a backdated change of a setting re-checks many actions only through constraints on state that read it; approval rules read the action and are checked only for the entities it touches (D-79); long histories per entity (insurance policies living for years) matter for indexes; reading through a long-lived scenario layer has a cost.
+- **Storing one at a time, checking in parallel, hot items:** decided in [C4](../c4-write-gate.md#order-and-actions-at-the-same-time) (D-97), from this paper test (X1). Left to the joint session: the grain of the read set, when hot items are queued, and the numbers.
+- **Load notes:** a backdated change of a setting re-checks many actions only through constraints on state that read it; approval rules read the action and are checked only for the entities it touches (D-79); long histories per entity (insurance policies living for years) matter for indexes; reading through a long-lived scenario layer has a cost; backdated actions have wide read sets and collide more often (D-97, case 2).
 - **Testing needs synthetic data**, since a test kernel never copies real data.
 
 ### From closing the graph's part C (2 Nov 2026)
@@ -76,7 +76,7 @@ The order runs from the abstract to the concrete — concept → boundaries → 
 Found by the consistency check of D-90; for the kernel and C5, not decided:
 
 - The text of [Doors](04-doors.md#doors) says only C4, C3, C9, and C10 call the kernel, and that doors, identity, the read gate, and reactions never touch it directly. The table of doors names more callers: C5 and export (door 6, stream of changes; §2's main path 3 also starts from "C9 or C5"); C6 and "the read path" (door 7, attachments); C7 and operator procedures (door 9, managing kernels); C12, redaction, and migration (door 10, who refers to this entity); audit (door 8). Some are procedures, not components. To align when C5, C6, C7, C12 and the joint session on storage and speed are discussed: either the text widens, or those callers go through C3 or C4. *(Widened on 3 Nov 2026 by a consistency check; first noted for C5 only.)*
-- Q-05 and Q-25 (speed of the kernel and the write gate) are still under Open in [§2](../../2-architecture.md#open), though this file exists; they move here, or to C4, when part E starts.
+- Q-05 (speed of the kernel) is still under Open in [§2](../../2-architecture.md#open), though this file exists; it moves here, or to C3, when part E starts. Q-25 (speed of the write gate and the kernel) moved to [C4](../c4-write-gate.md#open) on 3 Nov 2026.
 
 ### How sure we are (29 Oct 2026)
 

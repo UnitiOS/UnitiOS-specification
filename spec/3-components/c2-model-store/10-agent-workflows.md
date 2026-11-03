@@ -12,7 +12,7 @@ A workflow touches more components than any other form: C5 wakes it through a re
 
 **Kept:** one universal agent on an outside platform as an MCP client (D-08); four roles, the agent an entity of its own, only what its workflow states with no person present, one task and a one-time permission per wake-up, approvals never through an agent's door (D-26); the approver always a person, advance approvals with limits (I-S1, D-21); agents act only through kinds of action (D-71); settings named in advance approvals (D-79); a reaction names a workflow (D-80); the narrowest rights (D-82); the Studio as content used by agents (D-66); an agent never proves itself (D-77); MCP cannot wake an agent, so v1 calls out ([§2, agents notes](../../2-architecture.md#agents-notes)).
 
-**Holes:** the standard knows no authority of agents, only the approver (FACT-20); which costs can be enforced; the overlap of a workflow's limits with advance approvals; the brief is text, while no form may run text (D-52); whether a workflow applies with a person present; which writes are direct and which wait for a person; the responsible person and the summary.
+**Holes:** the standard knows no authority of agents, only the approver (FACT-20); which costs can be enforced; the overlap of a workflow's limits with advance approvals (answered by D-95: the installer's approval points to the workflow's limits); the brief is text, while no form may run text (D-52); whether a workflow applies with a person present; which writes are direct and which wait for a person; the responsible person and the summary.
 
 **The form**
 
@@ -21,7 +21,7 @@ A workflow touches more components than any other form: C5 wakes it through a re
 | **Card** | Address, label, purpose | "Purchasing agent: propose orders to suppliers" |
 | **May see** | Written in **the form of read rules** (D-82), with one more value usable only here: **the subject of the task** — the entity that set off the reaction, or **a group of entities with its grouping key** when the reaction gathers (D-89) | Items, suppliers, purchase prices, stock — **for the items of this task** |
 | **May do** | A list of kinds of action, each marked **direct** or **as a proposal**, and **draft operations** from C10's closed list (D-89: editing a draft is not an action in the kernel, D-60); a workflow allowed the generic kind "change a setting" **names the settings** it may change, and the installer's advance approval names them too (D-79, D-89) | "Propose a purchase order" (proposal); "record a task note" (direct) |
-| **Limits** | Kinds of limit from a **fixed list** — value per action, total per task, number of actions per task, life of a task; their values are **settings** (D-79) | 50 million per task; the task expires after 2 hours |
+| **Limits** | Kinds of limit from a **fixed list** — value per action, total per task, number of actions per task, life of a task; the list is shared with advance approvals and widened by "only for these entities" (D-94) and "per period, across all tasks of the workflow" (D-95); their values are **settings** (D-79) | 50 million per task; the task expires after 2 hours |
 | **Used by a person?** | Whether people may also use it in a chat | Yes, by purchasing staff |
 | **Brief** | Instructions for the language model, with its language | "Group by supplier, respect minimum order quantities…" |
 

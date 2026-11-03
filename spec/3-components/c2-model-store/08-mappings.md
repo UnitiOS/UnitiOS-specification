@@ -41,7 +41,7 @@ A mapping travels through many components, none designed yet: C11 runs outgoing 
 | Scale and unit | Changes a number and gives it its unit | 1500000 cents → 15,000 IDR |
 | Time format | Text → a date or an instant | "1730419200" → 1 Nov 2026 |
 | **Find the entity** | An outside identifier → our entity that holds it | `cus_123` → the customer whose "Stripe ID" is `cus_123` |
-| **Find or create** (D-89) | As above, or a new entity with that identifier, created in the same action, when none holds it | a web shop's new customer |
+| **Find or create** (D-89) | As above, or a new entity with that identifier, created in the same action, when none holds it. **Resolved inside the write gate**, at the action's place in the order (D-96) | a web shop's new customer |
 
 - **Not chosen:** recording the raw message as facts first and deriving its meaning by rules — two steps, raw outside data (personal data included) piling up in the kernel, and facts born from facts. Instead **the raw message may be attached to the action** as evidence (attachments, D-34).
 - **Repeating parts in kinds of action** (changes D-71): a part may be a repeating group with parts of its own (the lines of an order); an incoming mapping pairs a list in the message with it, and MCP tools for agents gain the same ability. See [kinds of action](04-vocabulary.md#kinds-of-action).

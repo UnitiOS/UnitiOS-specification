@@ -90,7 +90,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 |---|---|---|
 | Actor | The agent | The agent |
 | On behalf of | That person | The organisation, through the workflow module |
-| Approver | That person, at that moment | An advance approval (the installer, or a specific approval with limits) |
+| Approver | That person, at that moment, or by an advance approval for the task (D-94) | An advance approval (the installer, or a specific approval with limits) |
 | Responsible person | That person | One person named when the workflow module is installed (by default the installer); receives a summary of what the agent did |
 
 - **An agent is an entity of its own, not a person**, like a service account.
@@ -148,9 +148,9 @@ Plus one **build tool**, not part of the running system: a checker that compares
 
 | Form | How |
 |---|---|
-| At once | The approver confirms from their own login; the approval and the action are recorded together |
+| At once | The approver confirms from their own login: **a proposal approved at once**, the same path as "later" (D-94) |
 | Later | The actor records a **proposal** (a fact). The approver approves it. The action is then recorded **exactly as proposed**; it cannot be changed after approval |
-| In advance | The approver records an approval with limits, for example an amount, a list of suppliers, an end date. The gate checks that it exists and was recorded by that person; a rule in the module checks the limits |
+| In advance | The approver records an approval with limits, for example an amount, a list of suppliers, an end date. The gate checks that it exists, was recorded by that person, and that the action stays within its limits — kinds of limit from **one fixed list, shared with workflows** (changed by D-94: a rule cannot read which approval an action uses) |
 
 - **An advance approval covers the change of a setting only if it names that setting explicitly** — closed unless opened (D-79, [C2](3-components/c2-model-store/06-settings.md#the-marker-for-settings)).
 - Approvals and proposals live in **one shared base module** that every organisation uses; the gate depends on its form. It is one of the base modules installed by the birth action ([C1](3-components/c1-kernel/03-content.md#relation-to-the-model), D-46).
@@ -262,7 +262,7 @@ Installation in three phases:
 
 *(D-28)*
 
-- **Repeated requests in:** every write request carries a unique key from the sender. When the same key comes again, the write gate returns the first result instead of an error, so retrying is always safe. The key is kept with the action. Between organisations the key is the identity of the decision fact (D-22).
+- **Repeated requests in:** every write request carries a unique key from the sender (*sharpened by D-97:* one key per action, unique per actor, the same key with other content an error at the door; [C4](3-components/c4-write-gate.md#order-and-actions-at-the-same-time)). When the same key comes again, the write gate returns the first result instead of an error, so retrying is always safe. The key is kept with the action. Between organisations the key is the identity of the decision fact (D-22).
 - **Rejection records** are kept by every kernel apart from its facts (D-40), only ever added to, never read with the facts (CALC-43). Their personal data can be redacted in v1 (D-55, which answered Q-24); how long they are kept comes later as modules and procedures (see `form/06` §8, question 9).
 - **Projections** are owned by C3; C9 says what to refresh. Each projection names its *R* (CALC-45, CALC-47) and can be dropped at any time. Read permissions are applied when reading.
 - **Chained installs** are planned by C10 (D-23).
@@ -318,7 +318,7 @@ Installation in three phases:
 |---|---|---|
 | 1 | C9 or C5 | A condition may have changed: an action happened, or a time arrived |
 | 2 | C5 | Evaluates the condition through C3: did it change from no to yes? |
-| 3 | C4 | The reaction records **its own action**: the decision to send, or facts recorded automatically. Actor: the reaction; approver: the installer of the version (D-23) |
+| 3 | C4 | The reaction records **its own action**: the decision to send, or facts recorded automatically. Actor: **the system**, one entity per kernel, with the reaction named as basis of authority (D-94); approver: the installer of the version (D-23) |
 | 4 | C11 | Sends; the result is recorded through C4 (D-22) |
 
 - **Reactions run after the action that set them off is stored, and the writer does not wait for them.** State (stock, balances, status) is a computed value and is right at once; reactions are only for what must happen.
@@ -346,8 +346,8 @@ Nothing is left to decide for the architecture itself. Questions that belong to 
 | Q-13 | The exact read and write tools exposed through MCP, and how the identity of an agent limits them (roles: D-08) | C6, C7 |
 | Q-19 | What counts as one component, what technical form the manifest takes, and what is the best way to declare and check it? To be discussed in technical detail | Component declarations |
 | Q-27 | **Authenticity of module packages:** a fingerprint proves a package is whole, not that its owner froze it. Are versions signed by their home store, and how is a signature checked when a package comes from any source (D-24, D-62)? | §4 (security) |
-| Q-30 | **Duplicate entities:** one customer recorded twice cannot be joined — bridges join content, not entities (CF-15). How is a merge recorded as facts (correcting references, helped by door 10), and does the system extend the standard here (D-74)? | C4 |
-| Q-25 | The speed target for the write gate and the kernel. Proposed reference: three years of Nusantara-scale data (about 6.5 million actions, an assumption) migrated in one weekend, about 40 actions per second sustained (D-29) | C4, C1 |
+
+*Moved:* Q-03 to [C2](3-components/c2-model-store/README.md#open) (D-90); Q-25 and Q-30 to [C4](3-components/c4-write-gate.md#open), when its file was created (3 Nov 2026); Q-30 answered there by D-96, with the notes gathered for C4.
 
 ## Notes
 
@@ -402,17 +402,10 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - Shares Q-05 with C1. The dependency index and incremental evaluation are described in the [paper test](../appendix/reactions-paper-test.md) §4.
 - Standard: `form/06-calculation-rules.md` (CALC-1..58); `form/03-values.md`.
 
-### C4 Write gate
-
-- **From mappings (D-81):** "find the entity" — an outside identifier → the entity that holds it — needs an index on such properties or kernel door 3 with a filter; zero or two matches reject with a reason.
-- **From the kernel–graph paper test:** storing is always one at a time; only checking runs in parallel; hot items are the real risk ([C1 notes](3-components/c1-kernel/README.md#from-the-kernelgraph-paper-test)).
-
-- **Flows are written in modules,** using `form/06` §2.12 ("Reading the action"): `before_action(…)` reads the state before the action, so status transitions can be written as constraints; `this_action.actor` and `this_action.approver` read who records and who approves. A flow is made of events (facts), state (computed values), and transition rules (constraints). What the standard does not have is "and then the system does what" — that is a reaction (C5).
-- **Constraints** are checked before and after every action, for the entities and times it touches (CALC-38, §2.12); every rejected action is recorded as a rejection record (CALC-42, §2.13). Every fact is recorded by exactly one action, all or nothing (FACT-18).
-- **Human approval at two levels:** (1) when the graph or a module is built — people approve a module version, and the module states what agents may do and which actions need an approver; (2) at run time — the graph decides; an action that needs approval is refused until there is a valid approver. Approval rules are data that people approved, not hidden code.
-
 ### C5 Reaction engine and scheduler
 
+- **From the write gate (D-97, case 6):** a reaction's own action carries a request key derived from its firing — the reaction, the action that set it off, the time of the condition — so that a firing repeated after a restart gets the first result.
+- **From the write gate (D-95, case 2):** when a workflow's limit per period is reached, reactions should not wake its agent again in that period — the count is a computed value, readable before waking — and the responsible person is told once, not once per rejection.
 - **From base modules (D-85):** whether the condition that set off a proposal still holds is computed by C5 when the proposal is read, and shown to the approver; it is never recorded.
 - **The form of a reaction is decided in [C2](3-components/c2-model-store/07-reactions.md#reactions)** (D-80); the form in the paper test below is an earlier proposal. Left to C5: **a firing log with both times** — the basis of once per, of auditing, and of the list of firings set off by knowledge later corrected.
 - **The problem:** the graph can write the flows and logic for reactions, but events go into the kernel, and the kernel knows nothing about the graph. The PoC had no reactions; other systems usually hard-code them. See [log](../log.md#settled--do-not-revisit) for what is and is not new.
@@ -436,6 +429,8 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - **From paper test B (F5):** installing one module means freezing a new version of the application (D-87); a closed step "add to the application and install" would make it easy.
 - **From base modules (D-86):** whose rules judge a freeze — those installed at the module's home (Community OS for community modules, the organisation for private ones).
 - **From agent workflows (D-89):** the closed list of draft operations that a workflow's "may do" may name.
+- **From the write gate (D-96, case 6):** a cut rejected because another cut entered since its preparation is prepared again automatically, and the person installing is told.
+- **From the write gate (D-93, case 5):** proposals still waiting for approval that a new version would affect are named in the behaviour-change report, since an approved proposal is checked with the module set in force at approval.
 
 ### C6 Doors (API and MCP)
 
@@ -455,6 +450,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 
 - **From agent workflows (D-83):** the one-time permission names its workflow and task; every chat session within a workflow opens a task.
 - **From mappings (D-81):** an outside system is an entity of its own and the actor of its incoming messages; making sure a message really comes from its sender (for example a signature) belongs here and to §4.
+- **From the write gate (D-94, case 5):** when a person leaves, a **handover list** — the approvals they gave, the work they are the responsible person for, the versions they installed — so that advance approvals do not lapse unseen and someone is told.
 | Part | Where | Note |
 |---|---|---|
 | Authentication (identities, passwords, tokens) | A common authentication system, as in standard practice; the session reads it *(concept stated by Fareza)* | Its result: this session belongs to entity *X* |
@@ -467,6 +463,10 @@ Every action has an actor, a recorded time, and a source (FACT-19); an AI or a m
 Decided in [§1](1-scope.md#users) (D-12): identity recognises both the **client** and the **person** on whose behalf it acts. How it does so is Q-07. One login may be mapped to a different entity in each kernel it enters (see [Identity across organisations](#identity-across-organisations), D-17).
 
 **Suggestion by Claude, not decided:** a person's record in each kernel can keep **identifiers from outside** — an e-mail address, an account ID, a tax number for an organisation — as ordinary properties. This needs no new mechanism or form, only a content convention, as ordinary systems do. It lets two organisations recognise each other when they exchange data, without sharing internal identifiers; and if v0.2 of the standard, or a digital identity across organisations, comes later, old records can be linked without being changed — which matters because a defined result may never change ([decision 0059](../../uniti-standard/decisions/0059-compatibility-promise.md)).
+
+### C12 Read gate
+
+- **From the write gate (D-98):** the answer to a writer and every reading of a rejection record are filtered — entities, times, and values the reader may not read marked "closed to you"; a constraint's address and message stay.
 
 ### Agents (notes)
 
