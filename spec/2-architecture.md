@@ -420,10 +420,12 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - **From agent workflows (D-89):** the closed list of draft operations that a workflow's "may do" may name.
 - **From the write gate (D-96, case 6):** a cut rejected because another cut entered since its preparation is prepared again automatically, and the person installing is told.
 - **From the write gate (D-93, case 5):** proposals still waiting for approval that a new version would affect are named in the behaviour-change report, since an approved proposal is checked with the module set in force at approval.
+- **From the evaluator (D-105, D-106):** the behaviour-change report gains the numbers of the impact on real data — computed by C3 in the background during preparation, complete or openly partial; in the same preparation C3 builds the kept values of the next set, ready at the cut.
 
 ### C6 Doors (API and MCP)
 
 - **From the write gate (D-93 – D-98):** the form of a request carrying several actions, with "stop" or "continue" and the answer "not tried"; the five answers and errors at the door; rate limits, also for attempts rejected again and again; a request key per action and its fingerprint; the door "check only", only through doors a person uses directly.
+- **From the evaluator (D-105):** the rate limits of an agent's doors also count its attempts in scenarios, so a scenario is never a cheaper door than the real one.
 - **From paper test B (F10):** agents need the rejection records through MCP, under the read gate, to find patterns (the learning loop, Q-26).
 - **From read rules (D-82):** the schema of the API and MCP per reader, so that an agent sees only the tools and fields it may read.
 - **From agent workflows (D-83):** the list of MCP tools per workflow.

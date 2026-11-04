@@ -125,6 +125,7 @@ Ordinary questions and free questions run on the same machinery; they differ onl
 | The past as understood today (normal reports) | *R* = now; today's rules follow by themselves |
 | Exactly what was computed then (audit) | *R* = then; the rules of then follow by themselves |
 | The knowledge of then with today's rules (a restatement) | *R* = then, with the choice **"with today's rules"**, always marked |
+| A draft on real data (a preview) | A chosen module set, always marked "preview" (*widened by D-105*) |
 
 These are the first design's two ways of computing again (`../../../archived/01-ARSITEKTUR.md` §5.5), with no added mechanism. **Guideline for module authors:** a rule that changes by law from a date is written as **a dated rule** ("11% before 1 January, 12% from it"), never only as a changed value in a new version — otherwise a question about December asked in February is computed with the new rate (the guideline in [the boundary with the kernel](c2-model-store/01-concept.md#the-boundary-with-the-kernel), now with its reason).
 
@@ -335,6 +336,107 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 | 8 | Loans (conformance 06) | Running interest passing a threshold | ✓ The bound is "tomorrow", from the unit of days |
 | 9 | Billing | A payment imported after the reminder | ✓ Two *R* at a past *T*; the policy is the reaction's |
 
+### Anticipating and testing
+
+*(D-105)* Root question: **how can consequences be seen before they are real** — of time passing, of assumptions, of a change of rules — **with nothing leaking into the real record?** One machine; only the point of asking differs. No result of anticipating judges or acts (D-100, discipline 8).
+
+1. **Four kinds of anticipating, in one form:**
+
+| Kind | What changes in the point of asking | Status |
+|---|---|---|
+| A future *T* | *T* | Decided by D-101: marked "not a forecast" |
+| What-if | The kernel: a scenario layer holding facts of assumption | The mechanism exists (D-40) |
+| **A preview of a draft rule** | The module set: a chosen set holding a draft, on real facts | Point 2 |
+| **The impact of a change** | Two module sets: the one installed and the next | Point 3 |
+
+**Forecasts:** an AI guesses the inputs — a sales forecast — as **estimated facts** in a scenario, with an actor and an approver (`form/06` §2.1); the evaluator computes their consequences exactly, such as the cash needed. *Anticipate* works **without an AI owning a number** (D-32).
+
+2. **A preview of a draft on real data** — prototype 2's most important property: real numbers change while a rule is typed; "a graph is not verified by reading it, but by running it" (`PoC/DESIGN_NOTES.md` §8.3). **The point of asking may name "a chosen module set"** holding drafts, and the answer is marked **"preview"**. **No scenario kernel is needed**, since no fact is added — fast enough for a loop while typing. *Widens D-101, point 4* — one module set per *R* — with a marked exception, like "with today's rules".
+
+| Fence | Why |
+|---|---|
+| Only answers; never judges or acts | Only frozen rules do (D-100) |
+| **Read rules always from the installed set, never from the draft** | Otherwise a draft could open salaries |
+| The draft's formula reads only what the asker may read | As for free questions (D-101, point 5) |
+| The evaluator's own limit on cost applies | As for reports asked ad hoc (D-102) |
+| A draft that needs new facts (a new property) → a scenario | Facts with drafts only in scenario and example kernels (D-57) |
+
+3. **The impact of a change on real data.** The graph compares two sets statically — which rules changed (the graph's door d, D-65). The evaluator adds **the numbers**: the same questions at two sets, *R* now — for the computed properties the change reaches (by the dependency index), how many entities differ and the largest differences; constraints that would **newly** fail; conditions of reactions that would change from no to yes, for information only, since installing fires none (D-23). It is heavy, so it runs **in the background, in the preparation phase of installing** (D-23), with the behaviour-change report of C10. Its result is **complete, or openly partial** ("covers 30,000 of 50,000 entities") — never partial silently.
+
+4. **Running examples.** Each example runs in its own example kernel with exactly its module's set (D-40, D-88). The evaluator computes **and compares** with the expected result, by the standard's rules of equality (`form/08` §2.4: unordered collections, reason kinds) — it knows what equal means; the freeze gate (C10) decides. The same machinery runs an organisation's examples as acceptance tests before installing (D-77), and **the standard's conformance cases as the evaluator's own tests** (D-13).
+
+5. **An agent testing its proposals.** An agent may preview, run examples, make scenarios, and see the impact. **A run is evidence, not proof:** expected results written by an agent stay proposals until a person agrees (D-77). *Hole found:* an agent could try actions in a scenario — "buy 10 million: rejected? 5 million?" — and since the constraints there read real facts, the search by halves that closed "check only" to agents (D-98) would open again. **So an agent's attempts in a scenario leave rejection records the person responsible for it can see, and count against the rate limits of the agent's doors, together with real attempts** (C6; [C4](c4-write-gate.md#agents-and-workflows-at-the-gate), D-95 point 3) — never against the limits of its workflow, which count only actions recorded in the main kernel. **A scenario is never a cheaper door than the real one.**
+
+**Tested on nine cases** (5 Nov 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Rental | "If prices rise 10%" | ✓ A scenario layer with facts of assumption, compared with reality |
+| 2 | Subscription (conformance 05) | Revenue next month | ✓ A future *T*, marked |
+| 3 | Outside calculation (conformance 13) | A sales forecast | ✓ An AI's estimated facts in a scenario; the cash needed computed exactly |
+| 4 | Studio | An author types a new discount rule | ✓ The numbers of real invoices shown at once, marked "preview" |
+| 5 | Payroll | An agent drafts a rule that reads salaries closed to it | ✓ Refused before computing |
+| 6 | Tax | A new version with a 12% rate | ✓ Impact: how many invoices change and by how much, constraints newly failing; the organisation's examples run |
+| 7 | Module swap (conformance 18) | A new inventory module | ✓ Impact: stock values that differ, per item |
+| 8 | Sales, an agent | Searching a credit limit through a scenario | ✓ Recorded, seen by the person responsible, counted against the rate limits of its doors |
+| 9 | The standard | The conformance cases | ✓ Run in example kernels, compared by the standard's rules of equality |
+
+### What is kept ready
+
+*(D-106)* Root question: **how to answer fast without ever answering differently** from computing from the facts? The shape only; numbers, where values are stored, and technology go to the joint session on storage and speed (D-91).
+
+**From the standard.** A kept value may be discarded and rebuilt at any time; if it differs from a calculation from the facts, the facts win (CALC-46); it names the last fact taken into account (CALC-45); any way of computing is allowed if the result is exactly the same (CALC-19). **Lessons:** prototype 1 was fast but fragile, on hints to the database's planner; prototype 2's stale table was silent (`PoC/P2.md` §6.1); the reactions paper test found that the cost is **one evaluation**, not the number of reactions — a dependency index plus step-by-step updates ([paper test](../../appendix/reactions-paper-test.md) §4).
+
+1. **What is kept:**
+
+| Kind | Example |
+|---|---|
+| A value per entity, for the latest knowledge | A balance, a credit exposure, the cap of claims per policy |
+| **A timeline** — a value as a function of *T*, kept only at its points of change | Stock per day, availability of a tent per day |
+| Intermediate summaries used again | Totals per account per month |
+| The dependency index and the schedule of "when may this change" | D-73, D-104 |
+
+**Only for the latest *R*:** a past *R* is never stale (`form/06` §2.15), so questions about the past are computed from the facts, or kept at closes if often asked. **Kept before filtering:** filtering per reader happens on the way out, since a result filtered for one reader is never used for another (D-25). **A timeline solves "*T* keeps moving":** a value is updated only at its points of change, not every day.
+
+**Who chooses what is kept** — keeping changes no result, so it is not meaning:
+
+| Source | Role |
+|---|---|
+| Values read by what judges or acts — constraints, reactions, read rules | **Always kept** |
+| A hint from the module's author ("often used") | Advice |
+| A log of use (the first design, `../../../archived/02-KERNEL-DAN-KOMPONEN.md` §5) | The system chooses |
+| The organisation | May pin |
+
+2. **Updated per action.** The gate records an action at position *N*; C9 names what it touches; the dependency index finds the kept values that read it; each is updated **by adding a difference** where its operation allows (sum, count), or **computed again from the facts** (a minimum after a fact is retracted). A backdated correction updates a timeline from its *T* on.
+
+**The guarantee for what judges:** the write gate **never uses a kept value behind the latest position**. Values read by constraints are updated in order; if one has not caught up, the gate computes from the facts ([C4](c4-write-gate.md#checking-one-action)). For people and agents, the rules of freshness hold (D-102).
+
+**A change of module set:** the values for the next set are **built in the background during the preparation of installing** — with the machinery of the impact report (D-105) — so at the cut they are ready and the old ones are discarded. **Redaction:** a kept value that used a redacted value is discarded (`form/06` §2.15).
+
+3. **Proof that a kept value equals a calculation from the facts — four layers:**
+
+| Layer | Content |
+|---|---|
+| One path | The rules for adding a difference come from the meaning of the operation itself, never written by hand per property |
+| Checks at random, in the background | Some kept values computed again from the facts; a difference is **a fault of the system, shown**, and the value discarded and rebuilt (as D-103) |
+| A double run | **The standard's conformance cases run twice**, with and without kept values, and must give identical results; plus random sequences of actions comparing step-by-step updates with a calculation from the start |
+| Always discardable | Rebuilding from the facts is always possible |
+
+4. **Not kept:** **free questions** only for a while, keyed by the fingerprint of the formula and the points of asking — safe, since the result is always the same; one asked again and again becomes material for a formula proposed in a module, through the learning loop (Q-26). **Kept values are not facts**, so they are not exported as facts.
+
+**Tested on eight cases** (5 Nov 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Inventory (conformance 02) | Stock per item per warehouse | ✓ A timeline; a sale adds a difference; a correction of last month's receipt updates from *T* on |
+| 2 | Insurance (paper test A, F12) | The cap of claims per policy, read by every claim | ✓ Kept per policy, since a constraint reads it; each claim adds a difference |
+| 3 | Sales ([reactions paper test](../../appendix/reactions-paper-test.md) §4) | Credit exposure, 6,000 actions a day | ✓ Step by step; the gate never reads a value behind |
+| 4 | Rental (conformance 03) | Availability per day | ✓ A timeline per tent; one booking updates one range |
+| 5 | Finance (conformance 01) | Balances for the month-end report | ✓ A past *R* is not stale; from the facts, or kept at the close |
+| 6 | Billing | The status "overdue" | ✓ From the schedule of "when may this change"; no daily sweep |
+| 7 | Installing | A new version | ✓ The next set's values built during preparation; the old discarded at the cut |
+| 8 | A fault | A wrong update of a minimum after a retraction | ✓ Caught by a check at random, shown, rebuilt |
+
 ## Open
 
 ### Discussion plan
@@ -348,8 +450,8 @@ Agreed by Fareza on 4 Nov 2026, after studying the first design and both prototy
 | **C. Honest answers** | **Decided (D-102)**; see Specification |
 | **D. Traces and explanations** | **Decided (D-103)**; see Specification |
 | **E. Yes/no questions** | **Decided (D-104)**; see Specification |
-| **F. Anticipating and testing** | A future *T* and what-if; **a preview of draft rules on real data**; the impact of a change to the graph; running examples; an agent testing its proposals |
-| **G. What is kept ready: projections and step-by-step updates** | What is kept ready; how it is updated per action; proof that it equals a recalculation from the facts. The shape only; numbers in the joint session |
+| **F. Anticipating and testing** | **Decided (D-105)**; see Specification |
+| **G. What is kept ready: projections and step-by-step updates** | **Decided (D-106)**; see Specification |
 | **H. The evaluator's doors** | Concrete doors, callers, and load |
 | **Closing** | A blind paper test with the standard's conformance cases, plus one content-only example per capability level the evaluator carries (D-13, criterion 7); the proof that every formula has a bound for "when may this change" (D-104); a consistency check; a comparison with this plan |
 
@@ -357,9 +459,8 @@ Agreed by Fareza on 4 Nov 2026, after studying the first design and both prototy
 
 ### Inputs for later parts — free questions
 
-Proposed by Claude on 4 Nov 2026, not decided. The five conditions and what a question may read were decided by D-101; the cost of a question by D-102; competing definitions and every failing part by D-103.
+Proposed by Claude on 4 Nov 2026, not decided. The five conditions and what a question may read were decided by D-101; the cost of a question by D-102; competing definitions and every failing part by D-103; repeated questions by D-106.
 
-- **Repeated questions** (part G, and the learning loop, Q-26): a free question asked again and again can be proposed as a formula in a module — capability L3 in the [catalogue of §1](../1-scope.md#notes). The first design kept a log of query events to choose which pre-computed results to build (`../../../archived/02-KERNEL-DAN-KOMPONEN.md` §5).
 - **Precedents:** the first design let a language model write SQL against a slice of the schema, and returned the definition used (`../../../archived/01-ARSITEKTUR.md` §5.6; never built). Prototype 1 let an agent run the compiled tables at two times with simple filters, see the SQL, and trace provenance (MCP, tag `p1-final`).
 
 ### From the first design and the prototypes
@@ -367,8 +468,8 @@ Proposed by Claude on 4 Nov 2026, not decided. The five conditions and what a qu
 Studied on 4 Nov 2026. Lessons, not decisions.
 
 - **Two ways of computing again** (first design, `../../../archived/01-ARSITEKTUR.md` §5.5): with today's definitions for normal reports, with the definitions of the time for audit; "with only the first, old reports cannot be accounted for; with only the second, definitions can never really be fixed". → decided by D-101, point 4.
-- **Two loops** (`../../../archived/07-LAPISAN-DAN-BI.md` §2): a short loop that serves work and a long loop that changes meaning; the evaluator is in both. → parts F and G.
-- **Scale** (same, §8): what survives at every scale is **reproducing** an old number; what does not is the speed of **updating** after definitions change. → part G and the joint session.
+- **Two loops** (`../../../archived/07-LAPISAN-DAN-BI.md` §2): a short loop that serves work and a long loop that changes meaning; the evaluator is in both. → decided by D-105 and D-106.
+- **Scale** (same, §8): what survives at every scale is **reproducing** an old number; what does not is the speed of **updating** after definitions change. → D-106 (the next set built during preparation); numbers in the joint session.
 - **Prototype 1:** the graph's annotations translated into SQL that built tables in a separate database; speed depended on hints to the database's planner (50 s to 0.05 s) — fast but fragile; the graph was shaped to fit the compiler.
 - **Prototype 2** (`PoC/README.md` §1.4, `PoC/DESIGN_NOTES.md` §8.3): two shapes of table — a grouped summary, and a list of entities with their values at two clocks; a column the compiler could not compute yet marked "awaiting" and left empty, never zero; a cell opened onto its statements; **a preview — real numbers from an unfrozen rule on real data while a person types — "a graph is not verified by reading it, but by running it"**; examples run in a scratch log through the same gate and compiler. → parts B, D, F.
 - **Prototype 2's open limits** (`PoC/P2.md` §6.1): no total over values that meet a condition, no grouping two references away, no total over a computed table, no values held several times; **after a module swap an old stock table kept showing a wrong number, silently**. → decided by D-102, point 5; the missing operations are within the standard's levels and D-73.
@@ -378,7 +479,7 @@ Studied on 4 Nov 2026. Lessons, not decisions.
 
 *Moved from [§2 Notes](../2-architecture.md#notes) when this file was created.*
 
-- **Load (paper test A, F12):** a `fold` per policy read by every claim (an insurer's cap) is heavy at scale — a projection.
+- **Load (paper test A, F12):** a `fold` per policy read by every claim (an insurer's cap) is heavy at scale — a projection. → D-106, case 2.
 - **Rejections carry the place they failed**, from the trace, and messages may hold values (D-78).
 - **Reads the same intermediate representation as the compiler** and never interprets rules on its own; its meaning must not change silently either (D-64). Now discipline 5 of D-100.
 - Computes with exact decimals (D-44, VALUE-4).
