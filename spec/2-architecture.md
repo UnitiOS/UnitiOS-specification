@@ -306,7 +306,7 @@ Installation in three phases:
 | 1 | C6 | A request comes in; without times, *T* is now and *R* is the latest knowledge |
 | 2 | C7 | The reader is recognised |
 | 3 | C12 | May this be asked at all? |
-| 4 | C3 | Uses a projection if it fits, or computes directly; builds the trace |
+| 4 | C3 | Uses a projection if it fits, or computes directly; builds the trace only on request, by computing again (D-103) |
 | 5 | C12 | Filters the result and the trace, marking closed parts "closed to you" |
 | 6 | C6 | Answers, stating *R* (CALC-47) |
 
@@ -397,6 +397,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - **From base modules (D-85):** whether the condition that set off a proposal still holds is computed by C5 when the proposal is read, and shown to the approver; it is never recorded.
 - **From the evaluator (D-104):** a condition not computable or empty does not fire, **and goes on a list of conditions that cannot be computed**, for the installer and agents; "does it still hold" not computable shows as "cannot tell"; C3 answers "when may this change" for every formula, so C5 schedules instead of checking periodically, and asks again when C9 names a new fact.
 - **From the evaluator (D-107):** the list of conditions that cannot be computed is kept by C5; the evaluator only answers, with its reason.
+- **From the evaluator (D-108):** **the clock gives *T* only on its tick**, so that "when may this change" always has a bound — at worst the next tick; the size of the tick is decided here. A condition whose bound is only the next tick is checked at every tick, and is shown before installing. **The list of conditions that cannot be computed conflicts with the Studio's warning** to guard optional values with `exists` ([C2 rules](3-components/c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints)): a guarded condition turns a missing value into a silent "no" — to be resolved here, with the Studio's quality rules. Whether reactions run in a scenario kernel is decided here.
 - **The form of a reaction is decided in [C2](3-components/c2-model-store/07-reactions.md#reactions)** (D-80); the form in the paper test below is an earlier proposal. Left to C5: **a firing log with both times** — the basis of once per, of auditing, and of the list of firings set off by knowledge later corrected.
 - **The problem:** the graph can write the flows and logic for reactions, but events go into the kernel, and the kernel knows nothing about the graph. The PoC had no reactions; other systems usually hard-code them. See [log](../log.md#settled--do-not-revisit) for what is and is not new.
 - **The bridge is half there:** the gate already reads the graph at every action. A constraint refuses when its condition changes from *yes* to *no*; a reaction carries something out when its condition changes from *no* to *yes*. The kernel does not need to learn the graph: the bridge is the **gate** (for actions) plus a **time scheduler** (for time).
@@ -423,12 +424,14 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - **From the write gate (D-96, case 6):** a cut rejected because another cut entered since its preparation is prepared again automatically, and the person installing is told.
 - **From the write gate (D-93, case 5):** proposals still waiting for approval that a new version would affect are named in the behaviour-change report, since an approved proposal is checked with the module set in force at approval.
 - **From the evaluator (D-105, D-106):** the behaviour-change report gains the numbers of the impact on real data — computed by C3 in the background during preparation, complete or openly partial; in the same preparation C3 builds the kept values of the next set, ready at the cut.
+- **From the evaluator (D-108):** examples of the kinds accept and reject are submitted by C10 through C4 in their example kernel, and compared by the evaluator; the decision to install comes after the preparation, so that the impact report is seen first.
 - **From the evaluator (D-107):** C10 calls the evaluator's doors 6 – 8 (examples, impact, the next set) and door 4 for quality rules over the meta view of a draft; the impact and the next set's values are computed in one pass, and during the preparation the evaluator keeps both sets up to date; the impact report shown to the person installing passes C12.
 
 ### C6 Doors (API and MCP)
 
 - **From the write gate (D-93 – D-98):** the form of a request carrying several actions, with "stop" or "continue" and the answer "not tried"; the five answers and errors at the door; rate limits, also for attempts rejected again and again; a request key per action and its fingerprint; the door "check only", only through doors a person uses directly.
 - **From the evaluator (D-105):** the rate limits of an agent's doors also count its attempts in scenarios, so a scenario is never a cheaper door than the real one.
+- **From the evaluator (D-108):** the mechanical explanation in words — a trace with the graph's labels (D-103, point 6) — is produced at the doors; how an outside AI or system writes into a scenario kernel, assumptions in bulk included ("every price +10%"), with the graph's part D.
 - **From the evaluator (D-107):** the doors in never call the evaluator's answering doors directly; every reading by people and agents goes through C12 (only pinning kept values reaches the evaluator from the doors in). Limits on the number of questions an agent asks are the doors' rate limits.
 - **From paper test B (F10):** agents need the rejection records through MCP, under the read gate, to find patterns (the learning loop, Q-26).
 - **From read rules (D-82):** the schema of the API and MCP per reader, so that an agent sees only the tools and fields it may read.

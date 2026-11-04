@@ -102,7 +102,7 @@ A free question is **only an answer**: never used by a constraint, a reaction, o
 
 Ordinary questions and free questions run on the same machinery; they differ only in whether the formula reads values that exist or also computes something new.
 
-2. **One question may be asked at several points at once** — two *R*, the rules of then and of today, the main kernel and a scenario. Each point is computed on its own; the evaluator shows the results side by side, with their difference. The formula itself **never reads two *R*** (CALC-16 kept), yet comparison is possible.
+2. **One question may be asked at several points at once** — two *R*, the rules of then and of today, the main kernel and a scenario. Each point is computed on its own; the evaluator shows the results side by side, with their difference. *Added by D-108:* a scenario is compared with the main kernel at the same position of the main kernel. The formula itself **never reads two *R*** (CALC-16 kept), yet comparison is possible.
 
 3. **The kinds of question, in that one form:**
 
@@ -116,7 +116,7 @@ Ordinary questions and free questions run on the same machinery; they differ onl
 | Comparison | One formula, several points | Last month and now; old rules and new; the real kernel and a scenario |
 | Free question | A formula composed for the question | Point 6 |
 
-***R* is never later than the latest knowledge**: nothing can be known that is not yet recorded. *T* is free, past or future.
+***R* is never later than the latest knowledge**: nothing can be known that is not yet recorded. *T* is free, past or future. *Sharpened by D-108:* an *R* given as a clock time is resolved to the position of the last action recorded at or before it, so an *R* after the last action but not after the present asks the latest knowledge, as the standard requires; **only an *R* after the present is refused**, as a malformed question. An example kernel has no present, so there no *R* is refused.
 
 4. **The module set for a question about the past.** Installing is a cut in the kernel's order (D-23), so **at every *R* there is exactly one module set**, the set installed as known at *R* (decides the proposal of D-63, decision 6):
 
@@ -170,9 +170,9 @@ These are the first design's two ways of computing again (`../../../archived/01-
 |---|---|
 | ***R* named as an exact position in the kernel's order**, not a clock time | Two facts may be recorded in the same second; with a position the answer can be asked again exactly |
 | **The formula, for a free question** | It has no property name; its formula is its identity (D-101, point 6, condition 5) |
-| **Marks:** "not a forecast" for a future *T* (D-101), "with today's rules" for a restatement (D-101), and "from a kept result" (point 5) | The reader sees what kind of answer it is |
+| **Marks:** "not a forecast" for a future *T* (D-101), "with today's rules" for a restatement (D-101), and "from a kept result" (point 5); *added by D-108:* **"what-if"** for an answer from a scenario kernel, and **"rests on estimates"** when a value read an estimated fact (`form/06` §2.1) | The reader sees what kind of answer it is |
 
-A table has **one head** — *T*, *R*, the module set — shared by every cell; **each cell has its own result**.
+A table has **one head** — *T*, *R*, the module set, and *(added by D-108)* the kernel — shared by every cell; **each cell has its own result**.
 
 2. **Four outcomes, not three:**
 
@@ -270,7 +270,7 @@ The default for people and agents: **the latest state when it is cheap; otherwis
 |---|---|---|
 | A structured trace | The evaluator | Every node has an address, so it can be cited |
 | Labels and text | The graph | Names of properties in the business's language, explanations of rules, messages |
-| A narrative | Doors out and agents | **Every number in it comes from the trace and cites its node**; an AI may phrase, never compute (D-32) |
+| A narrative | Doors out and agents | **Every number in it comes from the trace and cites its node**; an AI may phrase, never compute (D-32). *Stated by D-108:* for outside agents (D-08) this is a requirement of the agent's test ([§6](../6-implementation.md#open), Q-23), not something the system can enforce |
 
 A mechanical explanation from the trace and the labels is always available and always the same; an AI's narrative is only a view on top of it. **The evaluator stops at the structured trace.**
 
@@ -303,6 +303,7 @@ A mechanical explanation from the trace and the labels is always available and a
 | Condition of a reaction | Does not fire, **and goes on a list of conditions that cannot be computed** | New |
 | Read rule | Closed | New — fails safe |
 | "Does it still hold?" | **"Cannot tell"**, never "still holds" | New |
+| A limit of a workflow or an advance approval — a fixed formula of the mechanism | **The limit counts as reached**: the action is rejected at the fences, with the reason (*added by D-108*) | New — fails safe |
 
 Without the list, a reorder reaction whose reorder point was never filled **never fires, silently** — the kind of lie of prototype 2's stale table (D-102).
 
@@ -316,7 +317,7 @@ Without the list, a reorder reaction whose reorder point was never filled **neve
 | A fact valid from a future time | A cancellation of a subscription valid from the first of next month |
 | The smallest unit used with *T* | Daily interest compared with a threshold: at the earliest, tomorrow |
 
-So **every formula has a bound that can be computed** — at worst "tomorrow" for a formula in days; C5 schedules instead of checking periodically. A new fact makes C9 ask again. "**May**" on purpose: the value may turn out the same at that point. Used by C5's schedule, by statuses on a screen ("valid until …"), and by the freshness of kept results (part G). *The claim that every formula has a bound* — the core operations and the extensions of D-73, bounded iteration included — **is proved in the closing paper test**.
+So **every formula has a bound that can be computed** — at worst "tomorrow" for a formula in days; C5 schedules instead of checking periodically. A new fact makes C9 ask again. "**May**" on purpose: the value may turn out the same at that point. Used by C5's schedule, by statuses on a screen ("valid until …"), and by the freshness of kept results (part G). *The claim that every formula has a bound* — the core operations and the extensions of D-73, bounded iteration included — **is proved by D-108** ([Closing](#closing)), on one condition: time has a smallest step — C5's clock gives *T* only on its tick.
 
 4. **Knowledge that arrives late** — a condition found true in the past, such as a payment imported after the reminder was sent — is **one question at two points**: the past *T*, at *R* before and *R* after (D-101, point 2). The evaluator only answers; the policy "late" is the reaction's (D-80).
 
@@ -351,7 +352,7 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 
 **Forecasts:** an AI guesses the inputs — a sales forecast — as **estimated facts** in a scenario, with an actor and an approver (`form/06` §2.1); the evaluator computes their consequences exactly, such as the cash needed. *Anticipate* works **without an AI owning a number** (D-32).
 
-2. **A preview of a draft on real data** — prototype 2's most important property: real numbers change while a rule is typed; "a graph is not verified by reading it, but by running it" (`PoC/DESIGN_NOTES.md` §8.3). **The point of asking may name "a chosen module set"** holding drafts, and the answer is marked **"preview"**. **No scenario kernel is needed**, since no fact is added — fast enough for a loop while typing. *Widens D-101, point 4* — one module set per *R* — with a marked exception, like "with today's rules".
+2. **A preview of a draft on real data** — prototype 2's most important property: real numbers change while a rule is typed; "a graph is not verified by reading it, but by running it" (`PoC/DESIGN_NOTES.md` §8.3). **The point of asking may name "a chosen module set"** holding drafts, and the answer is marked **"preview"**. **No scenario kernel is needed**, since no fact is added — fast enough for a loop while typing. *Widens D-101, point 4* — one module set per *R* — with a marked exception, like "with today's rules". *Added by D-108:* **a draft with holes** is previewed where the compiler accepts it; a value whose formula has a hole is "not answered", naming the hole (the graph's door 44).
 
 | Fence | Why |
 |---|---|
@@ -361,9 +362,9 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 | The evaluator's own limit on cost applies | As for reports asked ad hoc (D-102) |
 | A draft that needs new facts (a new property) → a scenario | Facts with drafts only in scenario and example kernels (D-57) |
 
-3. **The impact of a change on real data.** The graph compares two sets statically — which rules changed (the graph's door d, D-65). The evaluator adds **the numbers**: the same questions at two sets, *R* now — for the computed properties the change reaches (by the dependency index), how many entities differ and the largest differences; constraints that would **newly** fail; conditions of reactions that would change from no to yes, for information only, since installing fires none (D-23). It is heavy, so it runs **in the background, in the preparation phase of installing** (D-23), with the behaviour-change report of C10. Its result is **complete, or openly partial** ("covers 30,000 of 50,000 entities") — never partial silently.
+3. **The impact of a change on real data.** The graph compares two sets statically — which rules changed (the graph's door d, D-65). The evaluator adds **the numbers**: the same questions at two sets, *R* now and *T* the valid time planned for the installation (*added by D-108*) — for the computed properties the change reaches (by the dependency index), how many entities differ and the largest differences; constraints that would **newly** fail; conditions of reactions that would change from no to yes, for information only, since installing fires none (D-23). It is heavy, so it runs **in the background, in the preparation phase of installing** (D-23), with the behaviour-change report of C10. Its result is **complete, or openly partial** ("covers 30,000 of 50,000 entities") — never partial silently.
 
-4. **Running examples.** Each example runs in its own example kernel with exactly its module's set (D-40, D-88). The evaluator computes **and compares** with the expected result, by the standard's rules of equality (`form/08` §2.4: unordered collections, reason kinds) — it knows what equal means; the freeze gate (C10) decides. The same machinery runs an organisation's examples as acceptance tests before installing (D-77), and **the standard's conformance cases as the evaluator's own tests** (D-13).
+4. **Running examples.** Each example runs in its own example kernel with exactly its module's set (D-40, D-88). The evaluator computes **and compares** with the expected result, by the standard's rules of equality (`form/08` §2.4: unordered collections, reason kinds) — it knows what equal means; the freeze gate (C10) decides. The same machinery runs an organisation's examples as acceptance tests before installing (D-77), and **the standard's conformance cases as the evaluator's own tests** (D-13). *Sharpened by D-108:* an example of the kinds accept and reject is an action: C10 submits it through C4 in the example kernel, and the evaluator compares the outcome with the expected one (PROOF-32). **The evaluator never calls C4.**
 
 5. **An agent testing its proposals.** An agent may preview, run examples, make scenarios, and see the impact. **A run is evidence, not proof:** expected results written by an agent stay proposals until a person agrees (D-77). *Hole found:* an agent could try actions in a scenario — "buy 10 million: rejected? 5 million?" — and since the constraints there read real facts, the search by halves that closed "check only" to agents (D-98) would open again. **So an agent's attempts in a scenario leave rejection records the person responsible for it can see, and count against the rate limits of the agent's doors, together with real attempts** (C6; [C4](c4-write-gate.md#agents-and-workflows-at-the-gate), D-95 point 3) — never against the limits of its workflow, which count only actions recorded in the main kernel. **A scenario is never a cheaper door than the real one.**
 
@@ -475,7 +476,7 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 | 4 | **Compute a frozen rule** | C4 (the totals of limits); C5 (conditions of reactions, the totals before waking an agent, "does it still hold"); C12 (conditions of read rules); C11 (the content and the recipient of a message); C10 (quality rules over the meta view of a draft) | A frozen formula, its entity and parameters, a point of asking → the honest answer (D-104), which each caller maps | **The most frequent**: conditions of reactions alone about 60,000 a day ([reactions paper test](../../appendix/reactions-paper-test.md) §4), plus the conditions of read rules for every answer, more with layer 2. Each call light, from kept values |
 | 5 | **When may this change** | C5; the evaluator itself, for kept values; people and agents through C12 ("valid until …") | A formula, an entity, *R* → the earliest *T* at which its result may change (D-104) | About as often as conditions of reactions; light |
 | | ***Modules*** | | | |
-| 6 | **Run examples** | C10 (the freeze gate; an organisation's acceptance tests); the Studio and agents through C12 | Examples → their results, equal or not by the standard's rules of equality (D-105) | At every freeze; small each, but many |
+| 6 | **Run examples** | C10 (the freeze gate; an organisation's acceptance tests); the Studio and agents through C12 | Compute examples → their results; accept and reject examples → the outcome C4 gave; each equal or not to the expected result by the standard's rules of equality (D-105, D-108) | At every freeze; small each, but many |
 | 7 | **The impact of a change** | C10 | The installed set and the next → the numbers of the impact (D-105), complete or openly partial | At every installation; **the heaviest single job** — the insurer's 3 million policies, at two sets |
 | 8 | **Prepare the next set** | C10 | The next set → its kept values built (D-106); at the cut the old ones discarded | At every installation; heavy |
 | | ***Upkeep*** | | | |
@@ -510,6 +511,80 @@ Not a door of the evaluator: an agent's attempts in a scenario go through C4 (D-
 | 7 | Clinic | A critical lab result sent to the doctor on duty | ✓ The condition and the content through door 4; the content filtered by the doctor's read rules. *Found:* the content is computed at the position of the decision to send, not at the latest state |
 | 8 | Payroll (conformance 04) | A manager asks the total of a department's salaries as a free question; each salary is closed to that person, the module's open "total of the department" is not | ⚠️ Refused at layer 1, though the answer is readable. *Found:* a free question identical to a computed property is judged by its read rule |
 
+### Closing
+
+*(D-108)* Four parts: a blind paper test, the proof of "when may this change", a consistency check, and a comparison with the plan.
+
+**1. A blind paper test** (5 Nov 2026). A fresh agent, without this discussion, traced 16 examples of the standard's conformance cases and four stories, one per capability level the evaluator carries (D-13, criterion 7), reading only the system's specification and the standard's normative text — not the conformance files, the reference calculator, the guides, or the decisions. The examples were given **without** their kind, title, explanation, result, or name. The expected results came from the conformance files, each confirmed by running the reference calculator (16 of 16 passed).
+
+| # | Example (conformance) | Standard | Traced by the specification as written | Same? |
+|---|---|---|---|---|
+| 1 | `september_revenue` (01) | Not computable: not single | The same | ✓ |
+| 2 | `cap_not_recorded` (00) | Not computable: empty value | The same | ✓ |
+| 3 | `total_without_item_is_not_zero` (21) | Not computable: empty value | 150,000 IDR — **the agent misread the facts**, giving the rental the tent it does not have; read as written, `form/06` §2.5 and §2.9 give the standard's result | ✓ (a slip, not a gap) |
+| 4 | `cyclic_structure` (09) | Not computable: cycle | The same | ✓ |
+| 5 | `rate_has_two_codes` (21) | Not computable: unit mismatch | The same | ✓ |
+| 6 | `promised_return_old_rental` (15) | Empty | The same | ✓ |
+| 7 | `balance_per_records_7_oct` (01) | 5,750,000 IDR | The same | ✓ |
+| 8 | `balance_per_records_8_oct` (01) | 4,550,000 IDR | The same | ✓ |
+| 9 | `june_change_learned_late` (19) | 120 IDR | The same | ✓ |
+| 10 | `june_change_before_it_was_known` (19) | 100 IDR | The same | ✓ |
+| 11 | `march_accumulated_remainder_first` (15) | 1,000,011 IDR | The same; unsure which version the example belonged to, since the test gave both — a fault of the test's input | ✓ |
+| 12 | `rank_nina` (08) | 2 | The same | ✓ |
+| 13 | `balance_on_expiry_day` (11) | 0 | The same | ✓ |
+| 14 | `tents_out_two_modules` (18) | 3 | The same | ✓ |
+| 15 | `stock_short_one_day` (02) | Rejected by `enough_stock`, r2, 15 Oct 2026 | The same, and also at s0 — allowed (PROOF-32) | ✓ |
+| 16 | `violating_backdated_correction` (14) | Rejected by `stock_not_negative`, t4, 5 Oct 2026 | The same | ✓ |
+
+| Story | Capability level | Content only? |
+|---|---|---|
+| A | Answer & Explain — "why is this bill 1,350,000", "why can't this total be computed", the same asked by an agent with the cost price closed to it | ✓ |
+| B | Notice — "overdue" and a reminder after 15 days with no daily sweep; a payment on day 14; a reorder point never filled | ✓, with the bound proved in point 2 |
+| C | Anticipate — revenue next month; prices +10% in a scenario; an outside AI's forecast | ✓ |
+| D | Act & Learn — an agent's limit per task; a preview of a draft rule; the impact before installing | ✓ |
+
+**16 of 16 as written**, and no story needs code beyond the mechanisms. The agent found 21 gaps. Fixed by this decision, in the texts named:
+
+| # | Gap found | Fix |
+|---|---|---|
+| 1 | "*R* is never later than the latest knowledge" could refuse a lawful question: an *R* after the last action, as in most conformance examples | An *R* as a clock time is resolved to a position; only an *R* after the present is refused (D-101, point 3) |
+| 2 | Who runs an accept or reject example: the outcome is C4's, and the evaluator cannot call C4 | C10 submits the action through C4; the evaluator compares (D-105, point 4; door 6) |
+| 3 | An answer from a scenario was not marked | The head names the kernel; the mark "what-if" (D-102, point 1) |
+| 4 | No mark for an answer that rests on estimated facts | The mark "rests on estimates" (D-102, point 1) |
+| 5 | What a preview of a draft with holes returns | Previewed where the compiler accepts it; a value with a hole is "not answered" (D-105, point 2) |
+| 6 | No mapping for a limit whose total cannot be computed (a purchase in USD against a limit in IDR) | The limit counts as reached — fails safe (D-104, point 1) |
+| 7 | The *T* of the impact report; the *R* of a comparison with a scenario | *T* the valid time planned for the installation (D-105, point 3); the same position of the main kernel (D-101, point 2) |
+| 8 | "Every number cites its node" cannot be enforced on an outside agent | A requirement of the agent's test (D-103, point 6) |
+| 9 | **The order of starting facts in an example kernel**: they state different recorded times, and an action has one. *Outside this plan*: a gap of the write gate's closing (D-99), fixed here because v1 must pass the conformance cases | One action per recorded time, in their order, at the birth of the example kernel ([C4](c4-write-gate.md#special-actions); [C1 content](c1-kernel/03-content.md)) |
+
+**Handed to others** ([§2 Notes](../2-architecture.md#notes)): C9 is not designed yet; the mechanical explanation in words — C6; **the list of conditions that cannot be computed against the Studio's warning to guard optional values with `exists`** — a guard turns a missing value into a silent "no" — C5 and the Studio; whether reactions run in a scenario — C5; how an outside AI writes into a scenario, assumptions in bulk included — C6 and the graph's part D; the decision to install after the preparation — C10; C12 and the MCP tools are not designed yet. **To the standard:** `each` is not listed among the operations that keep order, though `allocate` in `uniti/calc` folds over `each(split(…))` without `order_by` (CF-37); PROOF-3 asks a compute example to name a computed property, though a conformance example asks a recorded one (CF-38). **Not gaps:** which module an example belongs to (the test's input); that the meaning lives only in `form/06` (disciplines 5 and 7, as intended).
+
+**2. "When may this change" — the proof** (D-104, point 3). **The path argument:** computing a formula at *T* follows one path — the facts read, the branches chosen, the members gone through, the steps repeated. **While nothing read on that path changes, the path and its result stay the same.** So the bound is the earliest point at which something read on the path may change. Only three things read on a path change as *T* moves:
+
+| Read on the path | The earliest change | Computable? |
+|---|---|---|
+| A fact of a property | The next start or end of validity among the facts known at *R* — finitely many | ✓ Always |
+| The members of `all(K, …)` | The next start or end of a type fact of *K* — finitely many | ✓ Always |
+| *T* itself | Compared with a value (`T > due date`, `T in r`): that value. Measured in a unit (`difference`, `span`, `split`, `+ n months`): the next step of the unit. With an instant in a fine unit: **the next smallest step of time** | ✓ **if time has a smallest step** |
+
+Branches not taken, `let` names not used, and members not reached cannot change the result before something on the path changes. Levels 2 and 3 and the extensions of D-73 (bounded iteration, roots and functions with a written precision, text operations, descending order, filters) only work on values read on the path, so they add no source of change; recursion and iteration are finite. **The bound is computed together with the value, along the same path, as a trace is** — no second computation.
+
+*Hole found* — a question no one has answered: the standard does not fix the smallest step of an instant (its format allows any fraction of a second), so for a formula that measures *T* in seconds there may be no "next" step. **Closed by the system:** C5's clock gives *T* only on its tick, so the bound is at worst the next tick; this changes no result, only when the system asks. The size of the tick is C5's. A reaction condition whose bound is only "the next tick" is in effect checked at every tick, so it is **shown before installing**, with the other effects (D-80). Proposed to the standard by widening CF-34.
+
+**3. Consistency check** (5 Nov 2026). Two texts left behind were fixed: main path 2 in §2 (the trace is built on request, D-103); and this file's notes, decided by parts B – H, removed. The decisions of D-107 and this one were carried into §2, the graph's doors and rules, the write gate, the kernel's content, and §6, as named in each. Every open question has its place: Q-05 in §2 until the joint session on storage and speed; the hand-offs above in the notes of their components.
+
+**4. Compared with the plan.** All eight parts were discussed as planned, and the closing did what the plan asked. Decided outside the plan, each named openly when proposed:
+
+| Part | Outside the plan | Changed or widened |
+|---|---|---|
+| A | The fixed formulas of mechanisms in the evaluator | D-95 (the gate only decides) |
+| E | "Plus this action being checked" | D-101, point 1 |
+| F | An agent's attempts in a scenario counted against the rate limits of its doors | D-95, point 3; C6 |
+| H | Reading rights in two layers; the read set naming collections | D-100, D-101; D-97 |
+| Closing | The order of starting facts in an example kernel; the tick of C5's clock | D-99; C5 |
+
+**The evaluator is closed** (D-108).
+
 ## Open
 
 ### Discussion plan
@@ -526,36 +601,10 @@ Agreed by Fareza on 4 Nov 2026, after studying the first design and both prototy
 | **F. Anticipating and testing** | **Decided (D-105)**; see Specification |
 | **G. What is kept ready: projections and step-by-step updates** | **Decided (D-106)**; see Specification |
 | **H. The evaluator's doors** | **Decided (D-107)**; see Specification |
-| **Closing** | A blind paper test with the standard's conformance cases, plus one content-only example per capability level the evaluator carries (D-13, criterion 7); the proof that every formula has a bound for "when may this change" (D-104); a consistency check; a comparison with this plan |
+| **Closing** | **Decided (D-108)**; see Specification |
 
 ## Notes
 
-### Inputs for later parts — free questions
+### For the joint session on storage and speed
 
-Proposed by Claude on 4 Nov 2026, not decided. The five conditions and what a question may read were decided by D-101; the cost of a question by D-102; competing definitions and every failing part by D-103; repeated questions by D-106.
-
-- **Precedents:** the first design let a language model write SQL against a slice of the schema, and returned the definition used (`../../../archived/01-ARSITEKTUR.md` §5.6; never built). Prototype 1 let an agent run the compiled tables at two times with simple filters, see the SQL, and trace provenance (MCP, tag `p1-final`).
-
-### From the first design and the prototypes
-
-Studied on 4 Nov 2026. Lessons, not decisions.
-
-- **Two ways of computing again** (first design, `../../../archived/01-ARSITEKTUR.md` §5.5): with today's definitions for normal reports, with the definitions of the time for audit; "with only the first, old reports cannot be accounted for; with only the second, definitions can never really be fixed". → decided by D-101, point 4.
-- **Two loops** (`../../../archived/07-LAPISAN-DAN-BI.md` §2): a short loop that serves work and a long loop that changes meaning; the evaluator is in both. → decided by D-105 and D-106.
-- **Scale** (same, §8): what survives at every scale is **reproducing** an old number; what does not is the speed of **updating** after definitions change. → D-106 (the next set built during preparation); numbers in the joint session.
-- **Prototype 1:** the graph's annotations translated into SQL that built tables in a separate database; speed depended on hints to the database's planner (50 s to 0.05 s) — fast but fragile; the graph was shaped to fit the compiler.
-- **Prototype 2** (`PoC/README.md` §1.4, `PoC/DESIGN_NOTES.md` §8.3): two shapes of table — a grouped summary, and a list of entities with their values at two clocks; a column the compiler could not compute yet marked "awaiting" and left empty, never zero; a cell opened onto its statements; **a preview — real numbers from an unfrozen rule on real data while a person types — "a graph is not verified by reading it, but by running it"**; examples run in a scratch log through the same gate and compiler. → parts B, D, F.
-- **Prototype 2's open limits** (`PoC/P2.md` §6.1): no total over values that meet a condition, no grouping two references away, no total over a computed table, no values held several times; **after a module swap an old stock table kept showing a wrong number, silently**. → decided by D-102, point 5; the missing operations are within the standard's levels and D-73.
-- **The main tension:** the prototypes thought in **tables**, which applications and people need (lists, reports); the standard thinks in **one value per entity** at (*T*, *R*). The system bridges both: meaning per value, speed for thousands of values at once. → parts B and G, and the joint session.
-
-### From the architecture discussion
-
-*Moved from [§2 Notes](../2-architecture.md#notes) when this file was created.*
-
-- **Load (paper test A, F12):** a `fold` per policy read by every claim (an insurer's cap) is heavy at scale — a projection. → D-106, case 2.
-- **Rejections carry the place they failed**, from the trace, and messages may hold values (D-78).
-- **Reads the same intermediate representation as the compiler** and never interprets rules on its own; its meaning must not change silently either (D-64). Now discipline 5 of D-100.
-- Computes with exact decimals (D-44, VALUE-4).
-- Works at a given (*T*, *R*); every computed value names its parts and its trace can be shown on request (CALC-44, `form/06` §2.14).
-- Shares Q-05 with C1. The dependency index and incremental evaluation are described in the [paper test](../../appendix/reactions-paper-test.md) §4.
-- Standard: `form/06-calculation-rules.md` (CALC-1..58); `form/03-values.md`.
+- Shares Q-05 with C1 ([§2 Open](../2-architecture.md#open)): the numbers of what is kept ready (D-106) and of the doors' load (D-107), including the cost of the second layer of reading rights. The dependency index and step-by-step updates are described in the [reactions paper test](../../appendix/reactions-paper-test.md) §4.
