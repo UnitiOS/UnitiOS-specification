@@ -456,6 +456,8 @@ Decided in [§1](1-scope.md#users) (D-12): identity recognises both the **client
 ### C12 Read gate
 
 - **From the evaluator (D-101):** every value a question reads must be readable by the asker, values used to filter included; a computed property of a module counts as one value, under its own read rule; judged before computing (D-100).
+- **From the evaluator (D-102):** a refusal is never shown as empty or 0; whether an unreadable row is marked or left out of a list is for C12 to decide.
+- **From the evaluator (D-103):** inference by subtraction — a total open while some of its details are open reveals the rest, with or without a trace (payroll: the total of ten salaries and nine of them).
 - **From the write gate (D-98):** the answer to a writer and every reading of a rejection record are filtered — entities, times, and values the reader may not read marked "closed to you"; a constraint's address and message stay.
 
 ### Agents (notes)

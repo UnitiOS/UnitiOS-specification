@@ -157,6 +157,137 @@ These are the first design's two ways of computing again (`../../../archived/01-
 | 7 | Studio | Properties with facts that no rule reads | ✓ Two sources in one formula |
 | 8 | Scenario | "If prices rise 10%", compared with reality | ✓ One formula, two points: the main kernel and a scenario |
 
+### Honest answers
+
+*(D-102)* Root question: **when is an answer honest?** When it claims no more than it knows, and its reader can judge it.
+
+**From the standard.** Every expression gives a value, empty, or not computable with a reason kind from a closed list, a description, and its location — rule, entity, and *T*; not computable never silently becomes 0 or empty, and it spreads (`form/06` §2.9). A computed value names the computed property and entity, parameters, *T* and *R*, the module set, the result, and a trace that can be shown on request (`form/06` §2.14, CALC-44). A value kept to speed up reading names the last fact taken into account, and its reader must be able to know whether it is current (`form/06` §2.15). Whether a limit on resources is needed that is the same in every implementation is open (`form/06` §8, question 6).
+
+1. **The parts of an answer:** the standard's parts, **plus three:**
+
+| Added | Why |
+|---|---|
+| ***R* named as an exact position in the kernel's order**, not a clock time | Two facts may be recorded in the same second; with a position the answer can be asked again exactly |
+| **The formula, for a free question** | It has no property name; its formula is its identity (D-101, point 6, condition 5) |
+| **Marks:** "not a forecast" for a future *T* (D-101), "with today's rules" for a restatement (D-101), and "from a kept result" (point 5) | The reader sees what kind of answer it is |
+
+A table has **one head** — *T*, *R*, the module set — shared by every cell; **each cell has its own result**.
+
+2. **Four outcomes, not three:**
+
+| Outcome | A result of the formula? | Kept, or used as a value? |
+|---|---|---|
+| A value | Yes | Yes |
+| Empty | Yes | Yes |
+| Not computable, with its reason kind and location | Yes | Yes — always the same |
+| **Not answered** — refused by a read rule, or too costly for the evaluator | **No** | **Never** |
+
+"Not answered" **extends** the standard: a failure that is not a property of the facts never passes for a result. Were a refusal for cost reported as not computable, the result would differ from one machine to another, against discipline 4 of D-100. **A refusal is never shown as empty or 0**; whether an unreadable row is marked or left out of a list is C12's.
+
+3. **New reason kinds from the extensions of the language** (D-73). Both are deterministic, so both are results — not computable:
+
+| Extension | New reason kind |
+|---|---|
+| Level 4, bounded iteration (IRR, solving an instalment) | **Limit of steps reached** — the condition still not met after the written limit |
+| Roots, exponent, logarithm, trigonometry; text operations | **Outside the domain of the function** — the logarithm of 0, the root of a negative number, cutting text beyond its length |
+
+4. **Limits on cost — two kinds:**
+
+| Limit | Its nature | Outcome |
+|---|---|---|
+| **Written in the formula** (the limit of steps of level 4) | Part of the meaning | Not computable, "limit of steps reached" |
+| **The evaluator's own** | Not part of the meaning | Not answered, "too costly". **Measured in counts of work** — facts read, members gone through — never in seconds, so the same question on the same facts is always refused in the same way |
+
+**The evaluator's own limit applies only to free questions and to reports asked ad hoc.** **Frozen rules that judge or act are never cut** — otherwise the write gate would reject an action because the machine is slow, not because of a rule. Their cost is a matter of speed (part G): the standard already allows computing only where a value changes (CALC-19), as for a daily constraint on a rental of one hundred years (`form/06` §8, question 6). If the evaluator still cannot finish a frozen rule, it is **a fault of the system**: the write gate does not take the action up, and never reports it as a rejection by the rule ([C4](c4-write-gate.md#rejections-answers-and-doors), D-102). **The answer to the standard's question:** a limit the same in every implementation is not needed for meaning, provided no limit ever becomes a value.
+
+5. **How fresh an answer is — two axes:**
+
+| Axis | Rule |
+|---|---|
+| **New facts** | What judges or acts — the write gate, reactions, read rules — **always reads the latest state**. People and agents may be served a kept result, marked "computed as of position *X*; *n* relevant new facts since" — **relevant** by the dependency index (D-73), not every new fact, or the mark would always show |
+| **The module set** | A kept result of another module set **is never served** — prototype 2's stock table that kept showing an old number, silently, after a module swap (`PoC/P2.md` §6.1) |
+
+The default for people and agents: **the latest state when it is cheap; otherwise a kept result, marked**. What is cheap is set in the joint session on storage and speed (D-91). An answer at an *R* already past is never stale (`form/06` §2.15); the exception is redaction **[provisional]**: a kept result that used a redacted value is discarded.
+
+**The standard's gaps left in the reference calculator** (`../../../uniti-standard/reference/README.md`, Findings): almost all are decided in the standard. What is left belongs elsewhere, or here:
+
+| Left | Belongs to |
+|---|---|
+| The reports before freezing — a zero with no unit (CALC-55), a comparison of an optional value without `exists` (finding A32) | The compiler (C2) |
+| The history of a computed property (`form/06` §8, question 2) | Answered by D-101: `split` and `at` |
+| Different rules for child concepts (`form/06` §8, question 5) | The graph (C2) |
+| **Limits on cost; the new reason kinds; "not answered"** | **Here**; proposed to the standard ([CF-32](../../standard-findings.md)) |
+
+**Tested on seven cases** (4 Nov 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Finance (conformance 01) | September revenue in rupiah, with no exchange rate yet | ✓ Not computable, "not single", with the rule, the entity, and *T* — as the standard |
+| 2 | Loans (conformance 06) | An IRR not found within 50 steps | ✓ Not computable, "limit of steps reached"; always the same |
+| 3 | Rental (conformance 03) | A daily constraint on a rental of one hundred years | ✓ Never cut; computed only on the days that change |
+| 4 | Module swap (conformance 18) | Stock after a module is replaced | ✓ A kept result of the old set is not served |
+| 5 | Clinic (conformance 07) | A list of patients, with the diagnosis closed to the asker | ✓ Refused, never empty; how it is shown is C12's |
+| 6 | Logistics, an agent | "The average delivery time of every shipment ever", as a free question | ✓ Not answered, "too costly", with a hint to narrow it |
+| 7 | Inventory, a dashboard | Stock on the screen | ✓ "Computed as of position *X*; 3 relevant new facts since" |
+
+### Traces and explanations
+
+*(D-103)* Root question: **why is this number what it is** — answered from evidence, never made up.
+
+**From the standard.** A trace is "the facts that formed it"; it does not have to be stored, but must be possible to show on request (`form/06` §2.14, CALC-44). A list of facts does not say how they were combined, so it is not yet an explanation. **From prototype 2:** no second path of computing for explaining a cell; a mismatch must show on the screen, not be hidden (`PoC/DESIGN_NOTES.md` §11).
+
+1. **A trace is a tree that follows the formula:**
+
+| Part | Content |
+|---|---|
+| Root | The answer, with its points of asking (*T*, *R*, module set) |
+| Node | One step of the formula with its value — named intermediate values included; for an `if`, the branch chosen |
+| A node for another computed property | Can be opened: its own trace |
+| Leaf | A fact with its provenance — who, source, valid time, recorded time, action, position in the order (from the kernel, D-45) — or a value from the content of a module, with its version |
+
+2. **Rebuilt, not stored.** Since the result is always the same at the same points of asking, a trace is made by computing again **along the same path**, with recording turned on. So it costs no storage; the trace of a report sent last month can be made at any time; and **if computing again differs from a kept result, it is a fault of the system, shown** — never hidden. A redacted value shows as "redacted".
+
+3. **Depth in levels:** first the answer and its formula, with the value of each input ("1,350,000 = 3 nights × 450,000"); any node opened on request; **a large collection** shown as its count, its largest contributors, and a list opened page by page. For people and for an agent's context alike.
+
+4. **The formula is always visible.** A trace names its rule exactly — module, version, fingerprint (D-73) — shown in the standard's notation. A formula closed to the reader still shows **that there is a formula**, and from which module and version, marked "closed to you" (D-82). **A free question** is marked "an ad hoc formula, not the organisation's definition"; if its formula is **identical** to a computed property of a module, by fingerprint, the answer says "this equals property *X*". Similar meaning is not judged by the evaluator; that is the agent's.
+
+5. **Five kinds of explanation, from the same machinery:**
+
+| Kind | Example |
+|---|---|
+| Why this value | The total due of a rental |
+| **Why not computable — every part** | "Three items have no price: A, B, C" — every part that failed among those the formula computes; the reason reported stays the first (CALC-52) |
+| **Why not** | "Why is visit *V* not in this month's bill?" — the filter's condition computed for *V* alone: it was cancelled |
+| **Why it changed** | One question at two points (D-101, point 2) and the difference of their traces — facts added, corrected, or retracted, and a change of module set ("differs from the October report by a correction by Alex on 3 Nov, +500,000") |
+| Why rejected | Decided: a rejection carries the place it failed, from the trace (D-78); yes/no questions in part E |
+
+"Why not", "why it changed", and every failing part **extend** the standard; none changes a result.
+
+6. **From a trace to words — three layers:**
+
+| Layer | Who | Rule |
+|---|---|---|
+| A structured trace | The evaluator | Every node has an address, so it can be cited |
+| Labels and text | The graph | Names of properties in the business's language, explanations of rules, messages |
+| A narrative | Doors out and agents | **Every number in it comes from the trace and cites its node**; an AI may phrase, never compute (D-32) |
+
+A mechanical explanation from the trace and the labels is always available and always the same; an AI's narrative is only a view on top of it. **The evaluator stops at the structured trace.**
+
+7. **Filtering** (decided: D-25, D-82): the evaluator computes everything; C12 filters the trace, marking closed parts "exists, but closed to you". The evaluator's part: **every node is tagged with the readable thing it belongs to** (the graph's door 15), so that C12 can cut in the right place. *Not the evaluator's:* a total open while some of its details are open may reveal the rest by subtraction, with or without a trace — for C12 ([§2 Notes](../2-architecture.md#notes)).
+
+**Tested on eight cases** (4 Nov 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Rental (conformance 03) | The total due | ✓ The formula and its inputs; the rate from a dated price fact |
+| 2 | Finance, tax (`form/06` §2.16) | Today's number differs from the report already sent | ✓ "Why it changed": one correction, by whom, when |
+| 3 | Inventory ([component map paper test](../../appendix/component-map-paper-test.md)) | The head of a warehouse asks the value of stock in Medan; cost prices are closed to that person | ✓ The trace stops at "made from 120 items, cost price closed to you" |
+| 4 | Sales ([read rules](c2-model-store/09-read-rules.md#read-rules), case 5) | A private price formula | ✓ The price visible; the formula closed, its module and version named |
+| 5 | Invoicing | Three items with no price | ✓ All three named; the reason reported stays the first |
+| 6 | Clinic (conformance 07) | A visit not in the bill | ✓ "Why not", by the filter's condition for one member |
+| 7 | An agent | "Active customers" as a free question | ✓ Identical to a module's property → named; otherwise marked "ad hoc" |
+| 8 | Payroll (conformance 04) | The total of salaries open, the details closed | ⚠️ The trace is safe; inference by subtraction passed to C12 |
+
 ## Open
 
 ### Discussion plan
@@ -167,8 +298,8 @@ Agreed by Fareza on 4 Nov 2026, after studying the first design and both prototy
 |---|---|
 | **A. Concept, role, and boundaries** | **Decided (D-100)**; see Specification |
 | **B. The questions that can be asked** | **Decided (D-101)**; see Specification |
-| **C. Honest answers** | The parts of an answer; empty or not computable, with its reason; how fresh an answer is; limits on cost; the extensions of the language of rules (D-73); the gaps of the standard left in the reference calculator |
-| **D. Traces and explanations** | What a trace holds and how detailed; from a trace to an explanation for people and agents; the formula used always visible; filtering |
+| **C. Honest answers** | **Decided (D-102)**; see Specification |
+| **D. Traces and explanations** | **Decided (D-103)**; see Specification |
 | **E. Yes/no questions** | Constraints, conditions of reactions, conditions of read rules, "when does this change again", "does it still hold" — all from frozen rules only |
 | **F. Anticipating and testing** | A future *T* and what-if; **a preview of draft rules on real data**; the impact of a change to the graph; running examples; an agent testing its proposals |
 | **G. What is kept ready: projections and step-by-step updates** | What is kept ready; how it is updated per action; proof that it equals a recalculation from the facts. The shape only; numbers in the joint session |
@@ -179,10 +310,8 @@ Agreed by Fareza on 4 Nov 2026, after studying the first design and both prototy
 
 ### Inputs for later parts — free questions
 
-Proposed by Claude on 4 Nov 2026, not decided. The five conditions and what a question may read were decided by D-101.
+Proposed by Claude on 4 Nov 2026, not decided. The five conditions and what a question may read were decided by D-101; the cost of a question by D-102; competing definitions and every failing part by D-103.
 
-- **Competing definitions** (part D): an ad hoc "active customer" beside the module's; answers marked "an ad hoc formula, not the organisation's definition", and formulas in the graph preferred.
-- **Cost** (part C): one question may scan everything; a limit per question (`form/06` §8, question 6).
 - **Repeated questions** (part G, and the learning loop, Q-26): a free question asked again and again can be proposed as a formula in a module — capability L3 in the [catalogue of §1](../1-scope.md#notes). The first design kept a log of query events to choose which pre-computed results to build (`../../../archived/02-KERNEL-DAN-KOMPONEN.md` §5).
 - **Precedents:** the first design let a language model write SQL against a slice of the schema, and returned the definition used (`../../../archived/01-ARSITEKTUR.md` §5.6; never built). Prototype 1 let an agent run the compiled tables at two times with simple filters, see the SQL, and trace provenance (MCP, tag `p1-final`).
 
@@ -195,7 +324,7 @@ Studied on 4 Nov 2026. Lessons, not decisions.
 - **Scale** (same, §8): what survives at every scale is **reproducing** an old number; what does not is the speed of **updating** after definitions change. → part G and the joint session.
 - **Prototype 1:** the graph's annotations translated into SQL that built tables in a separate database; speed depended on hints to the database's planner (50 s to 0.05 s) — fast but fragile; the graph was shaped to fit the compiler.
 - **Prototype 2** (`PoC/README.md` §1.4, `PoC/DESIGN_NOTES.md` §8.3): two shapes of table — a grouped summary, and a list of entities with their values at two clocks; a column the compiler could not compute yet marked "awaiting" and left empty, never zero; a cell opened onto its statements; **a preview — real numbers from an unfrozen rule on real data while a person types — "a graph is not verified by reading it, but by running it"**; examples run in a scratch log through the same gate and compiler. → parts B, D, F.
-- **Prototype 2's open limits** (`PoC/P2.md` §6.1): no total over values that meet a condition, no grouping two references away, no total over a computed table, no values held several times; **after a module swap an old stock table kept showing a wrong number, silently**. → part C.
+- **Prototype 2's open limits** (`PoC/P2.md` §6.1): no total over values that meet a condition, no grouping two references away, no total over a computed table, no values held several times; **after a module swap an old stock table kept showing a wrong number, silently**. → decided by D-102, point 5; the missing operations are within the standard's levels and D-73.
 - **The main tension:** the prototypes thought in **tables**, which applications and people need (lists, reports); the standard thinks in **one value per entity** at (*T*, *R*). The system bridges both: meaning per value, speed for thousands of values at once. → parts B and G, and the joint session.
 
 ### From the architecture discussion
