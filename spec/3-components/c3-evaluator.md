@@ -97,7 +97,7 @@ A free question is **only an answer**: never used by a constraint, a reaction, o
 | Part | Content |
 |---|---|
 | **Formula** | In the standard's language. The smallest is "property *P* of entity *E*"; a list or a report is a formula whose result is a collection — rows per entity or per group |
-| **Point of asking** | *T*, *R*, the module set, which kernel (main, scenario, test, example; D-40), and parameters |
+| **Point of asking** | *T*, *R*, the module set, which kernel (main, scenario, test, example; D-40), and parameters; for the write gate only, "plus this action being checked" (*sharpened by D-104*) |
 | **Asker** | For the read gate (C12) |
 
 Ordinary questions and free questions run on the same machinery; they differ only in whether the formula reads values that exist or also computes something new.
@@ -288,6 +288,53 @@ A mechanical explanation from the trace and the labels is always available and a
 | 7 | An agent | "Active customers" as a free question | ✓ Identical to a module's property → named; otherwise marked "ad hoc" |
 | 8 | Payroll (conformance 04) | The total of salaries open, the details closed | ⚠️ The trace is safe; inference by subtraction passed to C12 |
 
+### Yes/no questions
+
+*(D-104)* Root question: **what is special about a yes/no question?** Its formula is ordinary — a formula whose result is yes or no. What is special is that **its answer judges or acts**: it rejects an action, sets off a reaction, closes data. A small mistake becomes a wrong deed at once.
+
+**From the standard and earlier decisions.** A constraint is read before and after an action, for the entities and times of `form/06` §2.12 steps 1 – 2, and one not computable or empty is not met (step 5, CALC-39); a reaction is judged "from no to yes" by C5 (D-80); a read rule reads the reader and the time of the question (D-82); "does it still hold" is computed when read, never recorded (D-85); what judges or acts comes only from frozen rules (D-100, discipline 8).
+
+1. **The evaluator always answers honestly; each user maps the answer.** A yes/no formula gives yes, no, empty, or not computable; **the evaluator never turns not computable into no.** The mapping is fixed per user:
+
+| User | Empty or not computable means | Source |
+|---|---|---|
+| Constraint | Not met, with its reason | The standard (`form/06` §2.12 step 5) |
+| Condition of a reaction | Does not fire, **and goes on a list of conditions that cannot be computed** | New |
+| Read rule | Closed | New — fails safe |
+| "Does it still hold?" | **"Cannot tell"**, never "still holds" | New |
+
+Without the list, a reorder reaction whose reorder point was never filled **never fires, silently** — the kind of lie of prototype 2's stale table (D-102).
+
+2. **Before and after an action not yet recorded.** A constraint needs the value **after** an action that is not in the kernel yet. **The point of asking may carry "plus this action being checked"** — a layer over the kernel for one action, not a scenario kernel (sharpens D-101, point 1). Used **only by the write gate**, when checking and through the door "check only" ([C4](c4-write-gate.md#rejections-answers-and-doors)); only in this mode may a formula use `before_action` and `this_action` (`form/06` §2.12). Which entities and times are read is named by C9; the evaluator **may skip** an entity whose result is surely the same before and after (`form/06` §2.12, decision 0047) **only when the dependency index proves it** — how fast, in part G.
+
+3. **"When may this change?"** — a question the evaluator answers for **every formula**: **the earliest *T* at which its result may change, under what is known at *R*.** Sources of a point of change:
+
+| Source | Example |
+|---|---|
+| *T* compared with a date | "Overdue" changes at the due date + 1 day |
+| A fact valid from a future time | A cancellation of a subscription valid from the first of next month |
+| The smallest unit used with *T* | Daily interest compared with a threshold: at the earliest, tomorrow |
+
+So **every formula has a bound that can be computed** — at worst "tomorrow" for a formula in days; C5 schedules instead of checking periodically. A new fact makes C9 ask again. "**May**" on purpose: the value may turn out the same at that point. Used by C5's schedule, by statuses on a screen ("valid until …"), and by the freshness of kept results (part G). *The claim that every formula has a bound* — the core operations and the extensions of D-73, bounded iteration included — **is proved in the closing paper test**.
+
+4. **Knowledge that arrives late** — a condition found true in the past, such as a payment imported after the reminder was sent — is **one question at two points**: the past *T*, at *R* before and *R* after (D-101, point 2). The evaluator only answers; the policy "late" is the reaction's (D-80).
+
+5. **Only frozen rules, and one bit.** What judges or acts comes only from frozen rules; drafts only in a preview (part F). A free yes/no question about a hidden value — searching by halves, "above 10 million? above 5?" — is refused before computing, since its formula reads a closed value (D-101, point 5); "check only" is a door for people only (D-98). What is left is the one bit of a rejection, stated openly at the write gate.
+
+**Tested on nine cases** (4 Nov 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Rental (conformance 03) | Two cashiers rent out the last tent | ✓ The second action checked with "plus this action" over the first, and rejected; the failing day in the trace (D-103) |
+| 2 | Inventory (conformance 02) | A receipt of last month corrected; a later sale now makes stock negative | ✓ The later valid times read again; other entities skipped only when proved the same |
+| 3 | Finance | Staged dunning | ✓ "May change" at the due date + 1, then + 15; a payment on day 14 makes C9 ask again, and the schedule is gone |
+| 4 | Inventory | A reorder point never filled | ✓ The reaction does not fire, **and is on the list** |
+| 5 | HR | "A manager sees the salaries of their team"; an employee with no department yet | ✓ Closed |
+| 6 | Purchasing | A proposal two days old; its price list since removed | ✓ "Cannot tell", not "still holds" |
+| 7 | Subscription (conformance 05) | A cancellation valid from next month already recorded | ✓ The point of change is that fact's valid time |
+| 8 | Loans (conformance 06) | Running interest passing a threshold | ✓ The bound is "tomorrow", from the unit of days |
+| 9 | Billing | A payment imported after the reminder | ✓ Two *R* at a past *T*; the policy is the reaction's |
+
 ## Open
 
 ### Discussion plan
@@ -300,11 +347,11 @@ Agreed by Fareza on 4 Nov 2026, after studying the first design and both prototy
 | **B. The questions that can be asked** | **Decided (D-101)**; see Specification |
 | **C. Honest answers** | **Decided (D-102)**; see Specification |
 | **D. Traces and explanations** | **Decided (D-103)**; see Specification |
-| **E. Yes/no questions** | Constraints, conditions of reactions, conditions of read rules, "when does this change again", "does it still hold" — all from frozen rules only |
+| **E. Yes/no questions** | **Decided (D-104)**; see Specification |
 | **F. Anticipating and testing** | A future *T* and what-if; **a preview of draft rules on real data**; the impact of a change to the graph; running examples; an agent testing its proposals |
 | **G. What is kept ready: projections and step-by-step updates** | What is kept ready; how it is updated per action; proof that it equals a recalculation from the facts. The shape only; numbers in the joint session |
 | **H. The evaluator's doors** | Concrete doors, callers, and load |
-| **Closing** | A blind paper test with the standard's conformance cases, plus one content-only example per capability level the evaluator carries (D-13, criterion 7); a consistency check; a comparison with this plan |
+| **Closing** | A blind paper test with the standard's conformance cases, plus one content-only example per capability level the evaluator carries (D-13, criterion 7); the proof that every formula has a bound for "when may this change" (D-104); a consistency check; a comparison with this plan |
 
 ## Notes
 
