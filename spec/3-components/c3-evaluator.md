@@ -36,7 +36,7 @@
 | 5 | **One reading of the language.** Reads only the compiler's intermediate representation, never interprets rules on its own; may compute in any way if the result is exactly the same, measured against the conformance cases and the reference calculator | D-64; CALC-19 |
 | 6 | **Names its sources and its formula.** Every answer names what, for which entity, *T*, *R*, the module set, and how fresh it is; a free question also names its formula | CALC-44, CALC-47 |
 | 7 | **Honest.** Empty or not computable, with a reason, never a guess; an estimate is not a computed value but a fact with an actor and an approver | CALC-28..30; D-15 |
-| 8 | **What judges or acts comes only from frozen rules.** Constraints, conditions of reactions, and read rules are frozen and proved by examples; a free question only answers | The read gate judges a free question **before** it is computed, and it reads only details the asker may read (sharpened by D-101, point 5) |
+| 8 | **What judges or acts comes only from frozen rules.** Constraints, conditions of reactions, and read rules are frozen and proved by examples; a free question only answers | The read gate judges a free question **before** it is computed, and it reads only details the asker may read (sharpened by D-101, point 5) — *sharpened by D-107:* in two layers, before computing and, before anything is released, on what was really read |
 
 **The direction of speed.** The evaluator is fast because it **keeps results ready and updates them step by step**, per action — not because of where the arithmetic runs. Computing outside the database does not make it faster by itself: data must still be brought to it. The numbers are measured in the joint session on storage and speed (D-49, D-91), including a scale that does not fit in memory (the large insurer).
 
@@ -68,10 +68,10 @@ A free question is **only an answer**: never used by a constraint, a reaction, o
 | C2 Model store (the compiler) | Judges whether every formula is valid, a free question included | Only runs formulas |
 | C9 Change tracker | Says what an action or the passing of time affects | Updates what it keeps ready |
 | C4 Write gate | Decides the outcome: recorded or rejected | Computes constraints and the fixed formulas of limits |
-| C12 Read gate | Filters the output; judges a free question before it is computed | Computes everything for frozen rules |
+| C12 Read gate | Alone calls the evaluator for outside askers; judges a question before it is computed and on what it really read; filters the output (D-107) | Computes everything for frozen rules |
 | C5 Reactions and clock | Holds the clock and gives *T* | Never knows "now" |
 | C10 Module lifecycle | Decides freezing and installing | Computes the preview, the examples, and the behaviour change |
-| Agents and people | Reach it only through the doors (C6), under the read gate | Is never called directly |
+| Agents and people | Reach it only through the doors (C6) and the read gate, which alone calls it for them (D-107) | Is never called directly |
 
 **Tested on eight cases** (4 Nov 2026), chosen before the test:
 
@@ -129,7 +129,7 @@ Ordinary questions and free questions run on the same machinery; they differ onl
 
 These are the first design's two ways of computing again (`../../../archived/01-ARSITEKTUR.md` §5.5), with no added mechanism. **Guideline for module authors:** a rule that changes by law from a date is written as **a dated rule** ("11% before 1 January, 12% from it"), never only as a changed value in a new version — otherwise a question about December asked in February is computed with the new rate (the guideline in [the boundary with the kernel](c2-model-store/01-concept.md#the-boundary-with-the-kernel), now with its reason).
 
-5. **What a question may read.** **Every value a formula reads must be readable by the asker, values used to filter included; a computed property of a module counts as one value, under its own read rule.** So "a summary open while its details are closed" (D-25) holds where the module's owner made the summary a computed property; a free question cannot make a new summary over closed details; and filtering is reading ("employees with a salary above 20 million" reveals salaries even if they are not shown). Enforced by C12, before computing (D-100).
+5. **What a question may read.** **Every value a formula reads must be readable by the asker, values used to filter included; a computed property of a module counts as one value, under its own read rule.** So "a summary open while its details are closed" (D-25) holds where the module's owner made the summary a computed property; a free question cannot make a new summary over closed details; and filtering is reading ("employees with a salary above 20 million" reveals salaries even if they are not shown). Enforced by C12, before computing (D-100) — *sharpened by D-107:* and, before anything is released, on what was really read, per cell.
 
 6. **Free questions — five conditions:**
 
@@ -320,7 +320,7 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 
 4. **Knowledge that arrives late** — a condition found true in the past, such as a payment imported after the reminder was sent — is **one question at two points**: the past *T*, at *R* before and *R* after (D-101, point 2). The evaluator only answers; the policy "late" is the reaction's (D-80).
 
-5. **Only frozen rules, and one bit.** What judges or acts comes only from frozen rules; drafts only in a preview (part F). A free yes/no question about a hidden value — searching by halves, "above 10 million? above 5?" — is refused before computing, since its formula reads a closed value (D-101, point 5); "check only" is a door for people only (D-98). What is left is the one bit of a rejection, stated openly at the write gate.
+5. **Only frozen rules, and one bit.** What judges or acts comes only from frozen rules; drafts only in a preview (part F). A free yes/no question about a hidden value — searching by halves, "above 10 million? above 5?" — is refused, since its formula reads a closed value (D-101, point 5; in two layers, D-107); "check only" is a door for people only (D-98). What is left is the one bit of a rejection, stated openly at the write gate.
 
 **Tested on nine cases** (4 Nov 2026):
 
@@ -437,6 +437,79 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 | 7 | Installing | A new version | ✓ The next set's values built during preparation; the old discarded at the cut |
 | 8 | A fault | A wrong update of a minimum after a retraction | ✓ Caught by a check at random, shown, rebuilt |
 
+### The evaluator's doors
+
+*(D-107)* Root question: **who asks the evaluator what, and how often?** As the kernel's doors (D-48) and the graph's (D-65, D-90): logical, each with its callers and its load (D-49).
+
+1. **Two groups of callers.** The rules decided in parts C, E, and G split exactly along them:
+
+| | **From outside** — people and agents | **From inside** — frozen rules and mechanisms |
+|---|---|---|
+| Formulas | Ordinary readings, reports asked ad hoc, free questions, drafts in a preview | Only frozen rules and the fixed formulas of mechanisms (D-100) |
+| Limit on cost | Applies: "not answered, too costly" (D-102) | Never cut (D-102) |
+| Freshness | A kept result may be served, marked (D-102) | What judges — constraints, conditions of reactions, read rules, "does it still hold" — always reads the latest state. **The content of an outgoing message is computed at the position of the decision to send it**, so that it can be produced again exactly (D-22; found in case 7) |
+| Reading rights | Checked in two layers (point 3) | Everything computed; the output filtered on its way out (D-25) |
+
+2. **The read gate wraps the evaluator.** For outside askers every door that answers — 1, 2, and 5 and 6 when people or agents ask — is called **only by C12**; the doors in (C6) never call them directly, and reach only door 10, for managing. As the write gate is the one path for facts in, the read gate is the one path for meaning out. The rule is stated in the components' manifests, so that the checker in CI can enforce it ([§2, Component declarations](../2-architecture.md#component-declarations)), and does not rest on discipline alone. Components inside call the evaluator directly. **The graph and the kernel never call it**: quality rules over the meta view are computed at the call of C10, otherwise the graph and the evaluator would each depend on the other.
+
+3. **Reading rights in two layers** — *sharpens discipline 8 of D-100 and point 5 of D-101.* "Judged before computing" alone cannot decide a read rule that depends on the entity: a teacher who may read only the grades of their own class asks the average grade per class, and before computing it is not known which classes the formula will touch.
+
+| Layer | When | Who | What |
+|---|---|---|---|
+| 1 | Before computing | The compiler names what a formula **may** read (the graph's door 44); C12 judges | Refused at once if something it reads is wholly closed to the asker |
+| 2 | After computing, **before anything is released** | The evaluator reports, **per cell**, the readable things it **really** read — from the tags of its trace (D-103, point 7); C12 judges | A cell that read something closed is "not answered" (D-102); the others are answered |
+
+- **What was read stops at a computed property of a module**, which counts as one value under its own read rule (D-101, point 5); otherwise the read gate would refuse a summary the module's owner opened on purpose, such as a student's rank (found in case 2).
+- **A free question identical to a computed property of a module**, by fingerprint (D-103, point 4), is judged by that property's read rule. Similar meaning is not enough (found in case 8).
+- **Not the way of row-level security in databases**, which leaves closed rows out silently: an average over part of the rows, unmarked, would break honest answers (D-102).
+
+4. **Ten doors:**
+
+| # | Door | Callers | In → out | Load (assumed, Nusantara) |
+|---|---|---|---|---|
+| | ***From outside*** | | | |
+| 1 | **Ask** | C12 only | A formula, one or several points of asking (D-101), the asker → a value or a table, with its head, marks, and freshness (D-102); for C12 alone, per cell, the readable things read (point 3) | **Unknown** (point 5). From very light — a number on a screen, kept — to heavy — a large report. **A person waits** |
+| 2 | **Trace and explanation** | C12 only | An answer, a kind of explanation, a depth (D-103) → a tree, every node tagged with its readable thing | Rare, on request; costs about as much as computing the question again. A person waits |
+| | ***From inside*** | | | |
+| 3 | **Check constraints, plus this action** | C4 only, "check only" included (D-98) | An action not yet recorded, the entities and times C9 names, position *N* → per constraint: met or not, its reason, the place it failed (D-78); and **the read set** (D-97): entities and times, **the collections gone through with their condition** ("every rental whose item is this tent"), and conditions with their outcome ("stock ≥ 0: yes"). Never a kept value behind *N* (D-106) | Once per action: about 6,000 a day — about 0.2 a second over a working day of ten hours, peaks about 2, migration 40; the insurer about 15, peaks about 150. **The writer waits** |
+| 4 | **Compute a frozen rule** | C4 (the totals of limits); C5 (conditions of reactions, the totals before waking an agent, "does it still hold"); C12 (conditions of read rules); C11 (the content and the recipient of a message); C10 (quality rules over the meta view of a draft) | A frozen formula, its entity and parameters, a point of asking → the honest answer (D-104), which each caller maps | **The most frequent**: conditions of reactions alone about 60,000 a day ([reactions paper test](../../appendix/reactions-paper-test.md) §4), plus the conditions of read rules for every answer, more with layer 2. Each call light, from kept values |
+| 5 | **When may this change** | C5; the evaluator itself, for kept values; people and agents through C12 ("valid until …") | A formula, an entity, *R* → the earliest *T* at which its result may change (D-104) | About as often as conditions of reactions; light |
+| | ***Modules*** | | | |
+| 6 | **Run examples** | C10 (the freeze gate; an organisation's acceptance tests); the Studio and agents through C12 | Examples → their results, equal or not by the standard's rules of equality (D-105) | At every freeze; small each, but many |
+| 7 | **The impact of a change** | C10 | The installed set and the next → the numbers of the impact (D-105), complete or openly partial | At every installation; **the heaviest single job** — the insurer's 3 million policies, at two sets |
+| 8 | **Prepare the next set** | C10 | The next set → its kept values built (D-106); at the cut the old ones discarded | At every installation; heavy |
+| | ***Upkeep*** | | | |
+| 9 | **News of a change** | C9; the procedure of redaction (D-42) | "The action at *N* touches X" → kept values updated; a kept value that used a redacted value discarded | Once per action, continuous; light, except a backdated correction, updated from its *T* on |
+| 10 | **Manage kept values** | The organisation, pinning (through the doors in; a request to manage, which answers no question); operator procedures | Pin, discard, rebuild; **a bulk mode** (point 5) → a status | Very rare |
+
+Not a door of the evaluator: an agent's attempts in a scenario go through C4 (D-105).
+
+5. **What the load shows** (assumptions from the reference loads, [§6](../6-implementation.md#testing); measured in the joint session on storage and speed, D-91):
+
+| Point | Rule |
+|---|---|
+| **The speed felt** | Decided by two doors: 3 (the writer waits) and 1 (a person waits). The others may be slower, provided they never fall behind |
+| **Door 9 guards door 3** | It must keep up with the pace of writing, peaks and migration included; otherwise the write gate computes from the facts (D-106) and the writer waits longer |
+| **Doors 7 and 8 in one pass** | The impact needs the next set's values anyway. **During the preparation, door 9 updates both sets**, the installed and the next; otherwise the next set's values are behind at the cut, and writing slows after every installation (found in case 3) |
+| **The impact report is filtered** | It holds real numbers, so the report shown to the person installing passes C12 by that person's read rules |
+| **A bulk mode for migration** | Values read by constraints are still updated per action; the others are built at the end (the duty "a bulk mode" in [§2, Components](../2-architecture.md#components); found in case 5) |
+| **Unknown** | How many questions a day people and agents ask; an agent may ask dozens in one task. Added to the reference loads, set in the joint session. Also the cost of layer 2 — many checks of read rules for a large report |
+
+6. **Handed to others:** the list of conditions of reactions that cannot be computed (D-104) is kept by C5; the evaluator reports **a fault of the system** — a kept value that differs from computing again (D-103, D-106), a frozen rule it cannot finish (D-102) — and who receives it belongs to §4, observability.
+
+**Tested on eight cases** (5 Nov 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Rental (conformance 21) | Alex and Sam rent out the last tent at the same moment | ✓ Both checked through door 3; Alex stored first; Sam's read set touched, checked again, rejected — as the conformance result. *Found:* Alex's rental is a new member, not an entity Sam read, so the read set names **the collections gone through with their condition** |
+| 2 | School (conformance 08) | A teacher who may read only their own class asks the average grade per class | ✓ Layer 1 passes; layer 2 makes the other classes "not answered". *Found:* what was read stops at a computed property of a module, such as a rank opened to the student |
+| 3 | Depreciation (conformance 15, U3) | A new version changes where the remainder goes | ✓ Door 6: the old example fails and is marked replaced; doors 7 and 8 in one pass; the impact filtered for the person installing. *Found:* door 9 updates both sets during the preparation |
+| 4 | Inventory (conformance 14) | A receipt corrected back to 9 October while a sale of 10 October is checked | ✓ As decided; backdated corrections are heavy on doors 3 and 9, already in the load map ([C4](c4-write-gate.md#order-and-actions-at-the-same-time)) |
+| 5 | Migration | Three years of Nusantara's data at 40 actions a second | ✓ *Found:* a bulk mode in door 10 |
+| 6 | Logistics, an agent | Forty questions in one task, among them "the average delivery time of every shipment ever" | ✓ "Not answered, too costly", with a hint to narrow it; repeated questions served from the short-lived store (D-106); limits on the number of questions are the doors' (C6) |
+| 7 | Clinic | A critical lab result sent to the doctor on duty | ✓ The condition and the content through door 4; the content filtered by the doctor's read rules. *Found:* the content is computed at the position of the decision to send, not at the latest state |
+| 8 | Payroll (conformance 04) | A manager asks the total of a department's salaries as a free question; each salary is closed to that person, the module's open "total of the department" is not | ⚠️ Refused at layer 1, though the answer is readable. *Found:* a free question identical to a computed property is judged by its read rule |
+
 ## Open
 
 ### Discussion plan
@@ -452,7 +525,7 @@ Agreed by Fareza on 4 Nov 2026, after studying the first design and both prototy
 | **E. Yes/no questions** | **Decided (D-104)**; see Specification |
 | **F. Anticipating and testing** | **Decided (D-105)**; see Specification |
 | **G. What is kept ready: projections and step-by-step updates** | **Decided (D-106)**; see Specification |
-| **H. The evaluator's doors** | Concrete doors, callers, and load |
+| **H. The evaluator's doors** | **Decided (D-107)**; see Specification |
 | **Closing** | A blind paper test with the standard's conformance cases, plus one content-only example per capability level the evaluator carries (D-13, criterion 7); the proof that every formula has a bound for "when may this change" (D-104); a consistency check; a comparison with this plan |
 
 ## Notes

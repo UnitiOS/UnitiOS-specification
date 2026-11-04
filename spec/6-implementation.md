@@ -38,6 +38,7 @@ Still to answer in this section:
 
 Proposed during the discussion, not decided:
 
+- **From the evaluator (D-107):** the reference loads have no number yet for **how many questions a day people and agents ask** — an agent may ask dozens in one task. To be added to the reference loads and set in the joint session on storage and speed, with the cost of checking read rules on what a large report really read.
 - The specification is corrected first, through a new decision, and only then is the code changed. A finding about the standard itself goes through the standard's *findings gate*.
 - A new idea during implementation goes to the out-of-scope list in [§1](1-scope.md#out-of-scope), not into the current stage.
 - The first stage cuts through every layer, agents included, instead of building the foundation first and agents last.

@@ -310,7 +310,7 @@ Installation in three phases:
 | 5 | C12 | Filters the result and the trace, marking closed parts "closed to you" |
 | 6 | C6 | Answers, stating *R* (CALC-47) |
 
-- **The read gate filters the output.** A summary may be open while its details are closed (D-25), so the evaluator reads everything and is fully trusted. *Except free questions* (D-100): C12 judges a free question before it is computed, and it reads only details the asker may read. The filter also covers error messages and the reasons of results that are not computable, because both may name a closed value.
+- **The read gate filters the output.** A summary may be open while its details are closed (D-25), so the evaluator reads everything and is fully trusted. *Except free questions* (D-100): C12 judges a free question before it is computed, and it reads only details the asker may read — *sharpened by D-107:* C12 alone calls the evaluator for people and agents, and judges in two layers, before computing and, before anything is released, on what was really read. The filter also covers error messages and the reasons of results that are not computable, because both may name a closed value.
 
 **3. Reaction**
 
@@ -396,6 +396,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - **From the write gate (D-95, case 2):** when a workflow's limit per period is reached, reactions should not wake its agent again in that period — the count is a computed value, readable before waking — and the responsible person is told once, not once per rejection.
 - **From base modules (D-85):** whether the condition that set off a proposal still holds is computed by C5 when the proposal is read, and shown to the approver; it is never recorded.
 - **From the evaluator (D-104):** a condition not computable or empty does not fire, **and goes on a list of conditions that cannot be computed**, for the installer and agents; "does it still hold" not computable shows as "cannot tell"; C3 answers "when may this change" for every formula, so C5 schedules instead of checking periodically, and asks again when C9 names a new fact.
+- **From the evaluator (D-107):** the list of conditions that cannot be computed is kept by C5; the evaluator only answers, with its reason.
 - **The form of a reaction is decided in [C2](3-components/c2-model-store/07-reactions.md#reactions)** (D-80); the form in the paper test below is an earlier proposal. Left to C5: **a firing log with both times** — the basis of once per, of auditing, and of the list of firings set off by knowledge later corrected.
 - **The problem:** the graph can write the flows and logic for reactions, but events go into the kernel, and the kernel knows nothing about the graph. The PoC had no reactions; other systems usually hard-code them. See [log](../log.md#settled--do-not-revisit) for what is and is not new.
 - **The bridge is half there:** the gate already reads the graph at every action. A constraint refuses when its condition changes from *yes* to *no*; a reaction carries something out when its condition changes from *no* to *yes*. The kernel does not need to learn the graph: the bridge is the **gate** (for actions) plus a **time scheduler** (for time).
@@ -411,6 +412,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 ### C11 Doors out
 
 - **From reactions and read rules (D-80, D-82):** the content of an outgoing message follows the read rules of its recipient (a critical lab result sent to a doctor holds a patient's personal data); **a message holding a part closed to its recipient is not sent** — the failure is recorded as a fact and the responsible person told. The detail belongs here.
+- **From the evaluator (D-107):** the content and the recipient of a message are computed at the position of the decision to send it, not at the latest state, so that the body can be produced again exactly.
 - **A crack in D-22:** a message body is produced again from the facts, the module version, and the times. If the compiler or the evaluator changed meaning, a body produced again could differ from what was really sent. Closed for now by D-64 (meaning never changes silently); to be checked when C11 is discussed.
 
 ### C10 Module lifecycle
@@ -421,11 +423,13 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - **From the write gate (D-96, case 6):** a cut rejected because another cut entered since its preparation is prepared again automatically, and the person installing is told.
 - **From the write gate (D-93, case 5):** proposals still waiting for approval that a new version would affect are named in the behaviour-change report, since an approved proposal is checked with the module set in force at approval.
 - **From the evaluator (D-105, D-106):** the behaviour-change report gains the numbers of the impact on real data — computed by C3 in the background during preparation, complete or openly partial; in the same preparation C3 builds the kept values of the next set, ready at the cut.
+- **From the evaluator (D-107):** C10 calls the evaluator's doors 6 – 8 (examples, impact, the next set) and door 4 for quality rules over the meta view of a draft; the impact and the next set's values are computed in one pass, and during the preparation the evaluator keeps both sets up to date; the impact report shown to the person installing passes C12.
 
 ### C6 Doors (API and MCP)
 
 - **From the write gate (D-93 – D-98):** the form of a request carrying several actions, with "stop" or "continue" and the answer "not tried"; the five answers and errors at the door; rate limits, also for attempts rejected again and again; a request key per action and its fingerprint; the door "check only", only through doors a person uses directly.
 - **From the evaluator (D-105):** the rate limits of an agent's doors also count its attempts in scenarios, so a scenario is never a cheaper door than the real one.
+- **From the evaluator (D-107):** the doors in never call the evaluator's answering doors directly; every reading by people and agents goes through C12 (only pinning kept values reaches the evaluator from the doors in). Limits on the number of questions an agent asks are the doors' rate limits.
 - **From paper test B (F10):** agents need the rejection records through MCP, under the read gate, to find patterns (the learning loop, Q-26).
 - **From read rules (D-82):** the schema of the API and MCP per reader, so that an agent sees only the tools and fields it may read.
 - **From agent workflows (D-83):** the list of MCP tools per workflow.
@@ -458,10 +462,11 @@ Decided in [§1](1-scope.md#users) (D-12): identity recognises both the **client
 
 ### C12 Read gate
 
-- **From the evaluator (D-101):** every value a question reads must be readable by the asker, values used to filter included; a computed property of a module counts as one value, under its own read rule; judged before computing (D-100).
+- **From the evaluator (D-101):** every value a question reads must be readable by the asker, values used to filter included; a computed property of a module counts as one value, under its own read rule; judged before computing (D-100) — *sharpened by D-107:* and on what was really read, per cell, before release.
 - **From the evaluator (D-102):** a refusal is never shown as empty or 0; whether an unreadable row is marked or left out of a list is for C12 to decide.
 - **From the evaluator (D-103):** inference by subtraction — a total open while some of its details are open reveals the rest, with or without a trace (payroll: the total of ten salaries and nine of them).
 - **From the evaluator (D-104):** a read rule whose condition is not computable or empty means closed.
+- **From the evaluator (D-107):** C12 alone calls the evaluator for outside askers ([C3 doors](3-components/c3-evaluator.md#the-evaluators-doors), doors 1 and 2) — the one path for meaning out; it judges in two layers, the second on the readable things the evaluator reports it really read per cell, stopping at a computed property of a module; a free question identical to a computed property, by fingerprint, is judged by that property's read rule; the impact report shown to the person installing is filtered by that person's read rules; the cost of the second layer for a large report is measured in the joint session on storage and speed.
 - **From the write gate (D-98):** the answer to a writer and every reading of a rejection record are filtered — entities, times, and values the reader may not read marked "closed to you"; a constraint's address and message stay.
 
 ### Agents (notes)
