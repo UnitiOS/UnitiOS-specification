@@ -46,7 +46,7 @@ The order runs from the abstract to the concrete — concept → boundaries → 
 | F2. Minimal mechanical tests | Conformance examples, guard tests, a replay that gives identical results |
 | F3. Recording | This file complete; questions moved here answered |
 
-**Not kernel topics** — parked when they come up, and noted for their owner: the current state, projections, and the speed of computing reports (C3 evaluator); what a change affects (C9 change tracker); judging business rules and proof of approval (C4 write gate); who may read what (C12 read gate); login and secrets (C7 identity).
+**Not kernel topics** — parked when they come up, and noted for their owner: the current state, projections, and the speed of computing reports (C3 evaluator); what a change affects (C3 evaluator, D-109; C9 withdrawn); judging business rules and proof of approval (C4 write gate); who may read what (C12 read gate); login and secrets (C7 identity).
 
 **Rules of the discussion:** one part at a time, each closed with a clear list of decisions; every proposal checked against the standard and against the reasons of the first kernel design, with facts and assumptions marked; recorded at the end of each part when Fareza asks.
 
@@ -57,7 +57,7 @@ The order runs from the abstract to the concrete — concept → boundaries → 
 - **The PoC kernel** (`PoC/README.md` §1.1): three PostgreSQL tables (`intent`, `entity`, `assertion`), with triggers and permissions that refuse `UPDATE`, `DELETE`, and `TRUNCATE`. `perform()` is the only write path. Derived tables are built from the log by the calculator, and can be dropped and rebuilt. It is the most stable component of the PoC.
 - **Room the standard gives:** any method of calculation if the result is exactly the same (CALC-19); a rule's result depends only on the facts, the module set, parameters, *T*, and *R* (CALC-14); computed results may be stored as projections, but recalculation from the facts always wins (CALC-45..47); the scale test and the measurement of constraint cost are done in the first system (decision 0052 item 5; [ROADMAP](../../../../uniti-standard/ROADMAP.md) §3).
 - **Where the load comes from:** see [log](../../../log.md#settled--do-not-revisit). The solution space lies in incremental evaluation, snapshots, and time indexes.
-- **From the paper test:** the dependency index plus incremental evaluation needed for performance is the same mechanism the reaction engine needs (C5). One investment, two benefits.
+- **From the paper test:** the dependency index plus incremental evaluation needed for performance is the same mechanism the reaction engine needs (C5). One investment, two benefits. *Since D-109* both are in C3.
 - Standard: `form/01-facts.md` (FACT-1..25; the parts of a fact in FACT-1).
 
 ### Sources for the kernel
@@ -75,7 +75,7 @@ The order runs from the abstract to the concrete — concept → boundaries → 
 
 Found by the consistency check of D-90; for the kernel and C5, not decided:
 
-- The text of [Doors](04-doors.md#doors) says only C4, C3, C9, and C10 call the kernel, and that doors, identity, the read gate, and reactions never touch it directly. The table of doors names more callers: C5 and export (door 6, stream of changes; §2's main path 3 also starts from "C9 or C5"); C6 and "the read path" (door 7, attachments); C7 and operator procedures (door 9, managing kernels); C12, redaction, and migration (door 10, who refers to this entity); audit (door 8). Some are procedures, not components. To align when C5, C6, C7, C12 and the joint session on storage and speed are discussed: either the text widens, or those callers go through C3 or C4. *(Widened on 3 Nov 2026 by a consistency check; first noted for C5 only.)*
+- The text of [Doors](04-doors.md#doors) says only C4, C3, C9, and C10 call the kernel, and that doors, identity, the read gate, and reactions never touch it directly. The table of doors names more callers: C5 and export (door 6, stream of changes; §2's main path 3 also starts from "C9 or C5"); C6 and "the read path" (door 7, attachments); C7 and operator procedures (door 9, managing kernels); C12, redaction, and migration (door 10, who refers to this entity); audit (door 8). Some are procedures, not components. To align when C5, C6, C7, C12 and the joint session on storage and speed are discussed: either the text widens, or those callers go through C3 or C4. *(Widened on 3 Nov 2026 by a consistency check; first noted for C5 only.)* *Since D-109:* door 6 is followed by C3 alone for meaning, and by export; C5 gets changes of conditions from C3, and main path 3 starts from C3.
 - Q-05 (speed of the kernel) is still under Open in [§2](../../2-architecture.md#open), though this file exists; it moves here, or to C3, when part E starts. Q-25 (speed of the write gate and the kernel) moved to [C4](../c4-write-gate.md#open) on 3 Nov 2026.
 
 ### How sure we are (29 Oct 2026)
@@ -94,7 +94,7 @@ Material from the discussion of 28 Oct 2026, kept for the joint session with the
 
 **From mappings (D-81):** C4 must find an entity by an outside identifier (a Stripe customer number) — an index on such properties, or door 3 with a filter on the value, which today lists only C3 as caller.
 
-**From the evaluator (D-106):** the shape of what is kept ready is decided — values per entity and timelines for the latest *R* only, updated per action through C9 and the dependency index, the gate never reading a value behind, four layers of proof. Left for this session: where they are stored, the numbers, and the technology.
+**From the evaluator (D-106):** the shape of what is kept ready is decided — values per entity and timelines for the latest *R* only, updated per action as the evaluator follows the kernel's stream (D-109), the gate never reading a value behind, four layers of proof. Left for this session: where they are stored, the numbers, and the technology.
 
 **How databases work, in short.** Data sits on disk in pages; an index is the table of contents, and most of speed is "which index answers this question". Two families of storage: B-trees change data in place and favour reading (PostgreSQL, MySQL); LSM-trees always append and tidy up in the background, and favour writing (RocksDB, Cassandra) — an append-only kernel resembles the second. Every serious database keeps a **write-ahead log that is only appended to** and recovers from it after a crash: the heart of a database is the same idea as the kernel, hidden instead of readable. Row storage suits transactions, column storage suits reports; an ERP needs both. Databases keep versions internally so readers do not block writers.
 

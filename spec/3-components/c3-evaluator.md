@@ -12,7 +12,7 @@
 
 **The picture** (stated by Fareza): **the standard is the language; the graph holds the rules, the logic, and how the organisation works; the kernel is the book of record; the evaluator is the one that reads the book through the rules** — the place of thinking and computing, in the brain metaphor of D-50.
 
-**Definition.** The evaluator is **the one component that runs formulas** — for reading, judging, reacting, and anticipating. What counts as a formula:
+**Definition.** The evaluator is **the one component that runs formulas** — for reading, judging, reacting, and anticipating. *Widened by D-109:* it also knows when their results change, as time passes and as knowledge grows ([knowing what changed](#knowing-what-changed)). What counts as a formula:
 
 | Formulas — run by the evaluator | Not formulas — stay where they are |
 |---|---|
@@ -56,7 +56,7 @@ A free question is **only an answer**: never used by a constraint, a reaction, o
 
 | For | The evaluator's role |
 |---|---|
-| **Capability levels** (D-05) | Remember: reading at two times. Understand: facts turned into meaning — stock, balances, statuses. **Answer & Explain: almost wholly** — answers with their trace, reasons for what cannot be computed (D-14). Notice: computes conditions of reactions, statuses such as "overdue", and "still holds?" of proposals. **Anticipate: almost wholly** — a future *T*, what-if in scenario kernels, the impact of a change to the graph; estimates are not its own. Act & Learn: constraints that judge agents' actions, summaries computed from actions recorded, evidence for learning (traces, rejections), quality of the graph |
+| **Capability levels** (D-05) | Remember: reading at two times. Understand: facts turned into meaning — stock, balances, statuses. **Answer & Explain: almost wholly** — answers with their trace, reasons for what cannot be computed (D-14). Notice: computes conditions of reactions and keeps them as timelines, reporting when they change (D-109), statuses such as "overdue", and "still holds?" of proposals. **Anticipate: almost wholly** — a future *T*, what-if in scenario kernels, the impact of a change to the graph; estimates are not its own. Act & Learn: constraints that judge agents' actions, summaries computed from actions recorded, evidence for learning (traces, rejections), quality of the graph |
 | **People at the end** (through applications built by others, D-07, D-11) | Every number shown; every rejection message; "why is this number so" (the trace); honesty ("not computable, because…", "computed as of 09:15, 3 new facts since"); the content of messages they receive; what-if and the preview before installing; speed as felt |
 | **Agents** (D-08) | An agent reasons on the graph and asks the evaluator to compute from the facts; it never owns a number. The evaluator is its calculator and its source of evidence, how it knows what it does not know (results not computable), where it tests its proposals (examples, scenarios; an agent never proves itself, D-77), and a fence it feels (constraints, traces filtered by its narrowest rights, D-25) |
 
@@ -66,10 +66,10 @@ A free question is **only an answer**: never used by a constraint, a reaction, o
 |---|---|---|
 | C1 Kernel | Returns the facts that hold, and filters values as written | Gives them meaning |
 | C2 Model store (the compiler) | Judges whether every formula is valid, a free question included | Only runs formulas |
-| C9 Change tracker | Says what an action or the passing of time affects | Updates what it keeps ready |
+| ~~C9 Change tracker~~ | Withdrawn by D-109; its duty is the evaluator's | Knows what an action affects ([knowing what changed](#knowing-what-changed)) |
 | C4 Write gate | Decides the outcome: recorded or rejected | Computes constraints and the fixed formulas of limits |
 | C12 Read gate | Alone calls the evaluator for outside askers; judges a question before it is computed and on what it really read; filters the output (D-107) | Computes everything for frozen rules |
-| C5 Reactions and clock | Holds the clock and gives *T* | Never knows "now" |
+| C5 Reactions and clock | Holds the clock and gives *T*; decides what fires (D-109) | Never knows "now"; keeps the conditions of reactions as timelines and reports their changes (D-109) |
 | C10 Module lifecycle | Decides freezing and installing | Computes the preview, the examples, and the behaviour change |
 | Agents and people | Reach it only through the doors (C6) and the read gate, which alone calls it for them (D-107) | Is never called directly |
 
@@ -307,7 +307,7 @@ A mechanical explanation from the trace and the labels is always available and a
 
 Without the list, a reorder reaction whose reorder point was never filled **never fires, silently** — the kind of lie of prototype 2's stale table (D-102).
 
-2. **Before and after an action not yet recorded.** A constraint needs the value **after** an action that is not in the kernel yet. **The point of asking may carry "plus this action being checked"** — a layer over the kernel for one action, not a scenario kernel (sharpens D-101, point 1). Used **only by the write gate**, when checking and through the door "check only" ([C4](c4-write-gate.md#rejections-answers-and-doors)); only in this mode may a formula use `before_action` and `this_action` (`form/06` §2.12). Which entities and times are read is named by C9; the evaluator **may skip** an entity whose result is surely the same before and after (`form/06` §2.12, decision 0047) **only when the dependency index proves it** — how fast, in part G.
+2. **Before and after an action not yet recorded.** A constraint needs the value **after** an action that is not in the kernel yet. **The point of asking may carry "plus this action being checked"** — a layer over the kernel for one action, not a scenario kernel (sharpens D-101, point 1). Used **only by the write gate**, when checking and through the door "check only" ([C4](c4-write-gate.md#rejections-answers-and-doors)); only in this mode may a formula use `before_action` and `this_action` (`form/06` §2.12). Which entities and times are read is decided by the evaluator itself (*changed by D-109*; before, named by C9); the evaluator **may skip** an entity whose result is surely the same before and after (`form/06` §2.12, decision 0047) **only when the dependency index proves it** — how fast, in part G.
 
 3. **"When may this change?"** — a question the evaluator answers for **every formula**: **the earliest *T* at which its result may change, under what is known at *R*.** Sources of a point of change:
 
@@ -317,7 +317,7 @@ Without the list, a reorder reaction whose reorder point was never filled **neve
 | A fact valid from a future time | A cancellation of a subscription valid from the first of next month |
 | The smallest unit used with *T* | Daily interest compared with a threshold: at the earliest, tomorrow |
 
-So **every formula has a bound that can be computed** — at worst "tomorrow" for a formula in days; C5 schedules instead of checking periodically. A new fact makes C9 ask again. "**May**" on purpose: the value may turn out the same at that point. Used by C5's schedule, by statuses on a screen ("valid until …"), and by the freshness of kept results (part G). *The claim that every formula has a bound* — the core operations and the extensions of D-73, bounded iteration included — **is proved by D-108** ([Closing](#closing)), on one condition: time has a smallest step — C5's clock gives *T* only on its tick.
+So **every formula has a bound that can be computed** — at worst "tomorrow" for a formula in days; C5 schedules instead of checking periodically — *changed by D-109:* the evaluator keeps conditions as timelines, and C5 keeps no schedule; a new fact changes a timeline. "**May**" on purpose: the value may turn out the same at that point. Used by the timelines of conditions (D-109), by statuses on a screen ("valid until …"), and by the freshness of kept results (part G). *The claim that every formula has a bound* — the core operations and the extensions of D-73, bounded iteration included — **is proved by D-108** ([Closing](#closing)), on one condition: time has a smallest step — C5's clock gives *T* only on its tick.
 
 4. **Knowledge that arrives late** — a condition found true in the past, such as a payment imported after the reminder was sent — is **one question at two points**: the past *T*, at *R* before and *R* after (D-101, point 2). The evaluator only answers; the policy "late" is the reaction's (D-80).
 
@@ -329,7 +329,7 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 |---|---|---|---|
 | 1 | Rental (conformance 03) | Two cashiers rent out the last tent | ✓ The second action checked with "plus this action" over the first, and rejected; the failing day in the trace (D-103) |
 | 2 | Inventory (conformance 02) | A receipt of last month corrected; a later sale now makes stock negative | ✓ The later valid times read again; other entities skipped only when proved the same |
-| 3 | Finance | Staged dunning | ✓ "May change" at the due date + 1, then + 15; a payment on day 14 makes C9 ask again, and the schedule is gone |
+| 3 | Finance | Staged dunning | ✓ "May change" at the due date + 1, then + 15; a payment on day 14 changes the condition's timeline, and day 15 is gone (*D-109*) |
 | 4 | Inventory | A reorder point never filled | ✓ The reaction does not fire, **and is on the list** |
 | 5 | HR | "A manager sees the salaries of their team"; an employee with no department yet | ✓ Closed |
 | 6 | Purchasing | A proposal two days old; its price list since removed | ✓ "Cannot tell", not "still holds" |
@@ -395,7 +395,8 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 | A value per entity, for the latest knowledge | A balance, a credit exposure, the cap of claims per policy |
 | **A timeline** — a value as a function of *T*, kept only at its points of change | Stock per day, availability of a tent per day |
 | Intermediate summaries used again | Totals per account per month |
-| The dependency index and the schedule of "when may this change" | D-73, D-104 |
+| **Timelines of the conditions of reactions**, per entity (*changed by D-109*, which replaced the schedule of "when may this change") | "INV-7 is overdue": no until 31 Oct, yes from 1 Nov |
+| The dependencies of the data: which kept value read which facts (*D-109*; the dependencies of the model are the graph's, D-73) | The exposure of a customer, and the invoices it read |
 
 **Only for the latest *R*:** a past *R* is never stale (`form/06` §2.15), so questions about the past are computed from the facts, or kept at closes if often asked. **Kept before filtering:** filtering per reader happens on the way out, since a result filtered for one reader is never used for another (D-25). **A timeline solves "*T* keeps moving":** a value is updated only at its points of change, not every day.
 
@@ -408,7 +409,7 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 | A log of use (the first design, `../../../archived/02-KERNEL-DAN-KOMPONEN.md` §5) | The system chooses |
 | The organisation | May pin |
 
-2. **Updated per action.** The gate records an action at position *N*; C9 names what it touches; the dependency index finds the kept values that read it; each is updated **by adding a difference** where its operation allows (sum, count), or **computed again from the facts** (a minimum after a fact is retracted). A backdated correction updates a timeline from its *T* on.
+2. **Updated per action.** The gate records an action at position *N*; the evaluator reads it from the kernel's stream (*changed by D-109*; before, C9 named what it touches); the dependencies find the kept values that read it; each is updated **by adding a difference** where its operation allows (sum, count), or **computed again from the facts** (a minimum after a fact is retracted). A backdated correction updates a timeline from its *T* on.
 
 **The guarantee for what judges:** the write gate **never uses a kept value behind the latest position**. Values read by constraints are updated in order; if one has not caught up, the gate computes from the facts ([C4](c4-write-gate.md#checking-one-action)). For people and agents, the rules of freshness hold (D-102).
 
@@ -434,7 +435,7 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 | 3 | Sales ([reactions paper test](../../appendix/reactions-paper-test.md) §4) | Credit exposure, 6,000 actions a day | ✓ Step by step; the gate never reads a value behind |
 | 4 | Rental (conformance 03) | Availability per day | ✓ A timeline per tent; one booking updates one range |
 | 5 | Finance (conformance 01) | Balances for the month-end report | ✓ A past *R* is not stale; from the facts, or kept at the close |
-| 6 | Billing | The status "overdue" | ✓ From the schedule of "when may this change"; no daily sweep |
+| 6 | Billing | The status "overdue" | ✓ A timeline of the status, changing at the due date + 1; no daily sweep (no schedule apart since D-109) |
 | 7 | Installing | A new version | ✓ The next set's values built during preparation; the old discarded at the cut |
 | 8 | A fault | A wrong update of a minimum after a retraction | ✓ Caught by a check at random, shown, rebuilt |
 
@@ -464,7 +465,7 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 - **A free question identical to a computed property of a module**, by fingerprint (D-103, point 4), is judged by that property's read rule. Similar meaning is not enough (found in case 8).
 - **Not the way of row-level security in databases**, which leaves closed rows out silently: an average over part of the rows, unmarked, would break honest answers (D-102).
 
-4. **Ten doors:**
+4. **Ten doors** (*D-109:* door 9 withdrawn, doors 11 and 12 added):
 
 | # | Door | Callers | In → out | Load (assumed, Nusantara) |
 |---|---|---|---|---|
@@ -472,16 +473,19 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 | 1 | **Ask** | C12 only | A formula, one or several points of asking (D-101), the asker → a value or a table, with its head, marks, and freshness (D-102); for C12 alone, per cell, the readable things read (point 3) | **Unknown** (point 5). From very light — a number on a screen, kept — to heavy — a large report. **A person waits** |
 | 2 | **Trace and explanation** | C12 only | An answer, a kind of explanation, a depth (D-103) → a tree, every node tagged with its readable thing | Rare, on request; costs about as much as computing the question again. A person waits |
 | | ***From inside*** | | | |
-| 3 | **Check constraints, plus this action** | C4 only, "check only" included (D-98) | An action not yet recorded, the entities and times C9 names, position *N* → per constraint: met or not, its reason, the place it failed (D-78); and **the read set** (D-97): entities and times, **the collections gone through with their condition** ("every rental whose item is this tent"), and conditions with their outcome ("stock ≥ 0: yes"). Never a kept value behind *N* (D-106) | Once per action: about 6,000 a day — about 0.2 a second over a working day of ten hours, peaks about 2, migration 40; the insurer about 15, peaks about 150. **The writer waits** |
-| 4 | **Compute a frozen rule** | C4 (the totals of limits); C5 (conditions of reactions, the totals before waking an agent, "does it still hold"); C12 (conditions of read rules); C11 (the content and the recipient of a message); C10 (quality rules over the meta view of a draft) | A frozen formula, its entity and parameters, a point of asking → the honest answer (D-104), which each caller maps | **The most frequent**: conditions of reactions alone about 60,000 a day ([reactions paper test](../../appendix/reactions-paper-test.md) §4), plus the conditions of read rules for every answer, more with layer 2. Each call light, from kept values |
-| 5 | **When may this change** | C5; the evaluator itself, for kept values; people and agents through C12 ("valid until …") | A formula, an entity, *R* → the earliest *T* at which its result may change (D-104) | About as often as conditions of reactions; light |
+| 3 | **Check constraints, plus this action** | C4 only, "check only" included (D-98) | An action not yet recorded and position *N*; the evaluator decides the entities and times to read (*changed by D-109*) → per constraint: met or not, its reason, the place it failed (D-78); and **the read set** (D-97): entities and times, **the collections gone through with their condition** ("every rental whose item is this tent"), and conditions with their outcome ("stock ≥ 0: yes"). Never a kept value behind *N* (D-106) | Once per action: about 6,000 a day — about 0.2 a second over a working day of ten hours, peaks about 2, migration 40; the insurer about 15, peaks about 150. **The writer waits** |
+| 4 | **Compute a frozen rule** | C4 (the totals of limits); C5 (the totals before waking an agent, "does it still hold"; no longer conditions of reactions, D-109); C12 (conditions of read rules); C11 (the content and the recipient of a message); C10 (quality rules over the meta view of a draft) | A frozen formula, its entity and parameters, a point of asking → the honest answer (D-104), which each caller maps | **The most frequent**: the conditions of read rules for every answer, more with layer 2. Each call light, from kept values. *Since D-109* the about 60,000 conditions of reactions a day ([reactions paper test](../../appendix/reactions-paper-test.md) §4) are updates of timelines inside, not calls |
+| 5 | **When may this change** | The evaluator itself, for kept values and timelines; people and agents through C12 ("valid until …"); no longer C5 (D-109) | A formula, an entity, *R* → the earliest *T* at which its result may change (D-104) | Light; mostly inside the evaluator |
 | | ***Modules*** | | | |
 | 6 | **Run examples** | C10 (the freeze gate; an organisation's acceptance tests); the Studio and agents through C12 | Compute examples → their results; accept and reject examples → the outcome C4 gave; each equal or not to the expected result by the standard's rules of equality (D-105, D-108) | At every freeze; small each, but many |
 | 7 | **The impact of a change** | C10 | The installed set and the next → the numbers of the impact (D-105), complete or openly partial | At every installation; **the heaviest single job** — the insurer's 3 million policies, at two sets |
 | 8 | **Prepare the next set** | C10 | The next set → its kept values built (D-106); at the cut the old ones discarded | At every installation; heavy |
 | | ***Upkeep*** | | | |
-| 9 | **News of a change** | C9; the procedure of redaction (D-42) | "The action at *N* touches X" → kept values updated; a kept value that used a redacted value discarded | Once per action, continuous; light, except a backdated correction, updated from its *T* on |
+| ~~9~~ | ~~**News of a change**~~ | *Withdrawn by D-109:* the evaluator follows the kernel's stream itself, redactions included; the number is not reused | | |
 | 10 | **Manage kept values** | The organisation, pinning (through the doors in; a request to manage, which answers no question); operator procedures | Pin, discard, rebuild; **a bulk mode** (point 5) → a status | Very rare |
+| | ***Changes*** *(added by D-109)* | | | |
+| 11 | **Still valid?** | C4 only | A read set returned by door 3, a range of positions → still valid, or check again; reads the actions in the range from the kernel, never waits for kept values ([knowing what changed](#knowing-what-changed), point 4) | Only when other actions entered between the check and storing; light. **The writer waits** |
+| 12 | **Changes of conditions** | C5 only | How far C5 has run (a position and a tick), its present tick → the changes of the timelines of conditions, in order, one entry per action and per tick, each with its cause ([knowing what changed](#knowing-what-changed), point 6) | At every tick; light, from the timelines |
 
 Not a door of the evaluator: an agent's attempts in a scenario go through C4 (D-105).
 
@@ -490,13 +494,13 @@ Not a door of the evaluator: an agent's attempts in a scenario go through C4 (D-
 | Point | Rule |
 |---|---|
 | **The speed felt** | Decided by two doors: 3 (the writer waits) and 1 (a person waits). The others may be slower, provided they never fall behind |
-| **Door 9 guards door 3** | It must keep up with the pace of writing, peaks and migration included; otherwise the write gate computes from the facts (D-106) and the writer waits longer |
-| **Doors 7 and 8 in one pass** | The impact needs the next set's values anyway. **During the preparation, door 9 updates both sets**, the installed and the next; otherwise the next set's values are behind at the cut, and writing slows after every installation (found in case 3) |
+| **Following the stream guards door 3** (door 9 until D-109) | It must keep up with the pace of writing, peaks and migration included; otherwise the write gate computes from the facts (D-106) and the writer waits longer; reactions wait too |
+| **Doors 7 and 8 in one pass** | The impact needs the next set's values anyway. **During the preparation, following the stream updates both sets** (door 9 until D-109), the installed and the next; otherwise the next set's values are behind at the cut, and writing slows after every installation (found in case 3) |
 | **The impact report is filtered** | It holds real numbers, so the report shown to the person installing passes C12 by that person's read rules |
 | **A bulk mode for migration** | Values read by constraints are still updated per action; the others are built at the end (the duty "a bulk mode" in [§2, Components](../2-architecture.md#components); found in case 5) |
 | **Unknown** | How many questions a day people and agents ask; an agent may ask dozens in one task. Added to the reference loads, set in the joint session. Also the cost of layer 2 — many checks of read rules for a large report |
 
-6. **Handed to others:** the list of conditions of reactions that cannot be computed (D-104) is kept by C5; the evaluator reports **a fault of the system** — a kept value that differs from computing again (D-103, D-106), a frozen rule it cannot finish (D-102) — and who receives it belongs to §4, observability.
+6. **Handed to others:** the list of conditions of reactions that cannot be computed (D-104) is kept by C5 — *changed by D-109:* kept by the evaluator, as a reading of the timelines of conditions; the evaluator reports **a fault of the system** — a kept value that differs from computing again (D-103, D-106), a frozen rule it cannot finish (D-102) — and who receives it belongs to §4, observability.
 
 **Tested on eight cases** (5 Nov 2026), chosen before the test:
 
@@ -504,8 +508,8 @@ Not a door of the evaluator: an agent's attempts in a scenario go through C4 (D-
 |---|---|---|---|
 | 1 | Rental (conformance 21) | Alex and Sam rent out the last tent at the same moment | ✓ Both checked through door 3; Alex stored first; Sam's read set touched, checked again, rejected — as the conformance result. *Found:* Alex's rental is a new member, not an entity Sam read, so the read set names **the collections gone through with their condition** |
 | 2 | School (conformance 08) | A teacher who may read only their own class asks the average grade per class | ✓ Layer 1 passes; layer 2 makes the other classes "not answered". *Found:* what was read stops at a computed property of a module, such as a rank opened to the student |
-| 3 | Depreciation (conformance 15, U3) | A new version changes where the remainder goes | ✓ Door 6: the old example fails and is marked replaced; doors 7 and 8 in one pass; the impact filtered for the person installing. *Found:* door 9 updates both sets during the preparation |
-| 4 | Inventory (conformance 14) | A receipt corrected back to 9 October while a sale of 10 October is checked | ✓ As decided; backdated corrections are heavy on doors 3 and 9, already in the load map ([C4](c4-write-gate.md#order-and-actions-at-the-same-time)) |
+| 3 | Depreciation (conformance 15, U3) | A new version changes where the remainder goes | ✓ Door 6: the old example fails and is marked replaced; doors 7 and 8 in one pass; the impact filtered for the person installing. *Found:* door 9 (since D-109, following the stream) updates both sets during the preparation |
+| 4 | Inventory (conformance 14) | A receipt corrected back to 9 October while a sale of 10 October is checked | ✓ As decided; backdated corrections are heavy on door 3 and on following the stream (door 9 until D-109), already in the load map ([C4](c4-write-gate.md#order-and-actions-at-the-same-time)) |
 | 5 | Migration | Three years of Nusantara's data at 40 actions a second | ✓ *Found:* a bulk mode in door 10 |
 | 6 | Logistics, an agent | Forty questions in one task, among them "the average delivery time of every shipment ever" | ✓ "Not answered, too costly", with a hint to narrow it; repeated questions served from the short-lived store (D-106); limits on the number of questions are the doors' (C6) |
 | 7 | Clinic | A critical lab result sent to the doctor on duty | ✓ The condition and the content through door 4; the content filtered by the doctor's read rules. *Found:* the content is computed at the position of the decision to send, not at the latest state |
@@ -557,7 +561,7 @@ Not a door of the evaluator: an agent's attempts in a scenario go through C4 (D-
 | 8 | "Every number cites its node" cannot be enforced on an outside agent | A requirement of the agent's test (D-103, point 6) |
 | 9 | **The order of starting facts in an example kernel**: they state different recorded times, and an action has one. *Outside this plan*: a gap of the write gate's closing (D-99), fixed here because v1 must pass the conformance cases | One action per recorded time, in their order, at the birth of the example kernel ([C4](c4-write-gate.md#special-actions); [C1 content](c1-kernel/03-content.md)) |
 
-**Handed to others** ([§2 Notes](../2-architecture.md#notes)): C9 is not designed yet; the mechanical explanation in words — C6; **the list of conditions that cannot be computed against the Studio's warning to guard optional values with `exists`** — a guard turns a missing value into a silent "no" — C5 and the Studio; whether reactions run in a scenario — C5; how an outside AI writes into a scenario, assumptions in bulk included — C6 and the graph's part D; the decision to install after the preparation — C10; C12 and the MCP tools are not designed yet. **To the standard:** `each` is not listed among the operations that keep order, though `allocate` in `uniti/calc` folds over `each(split(…))` without `order_by` (CF-37); PROOF-3 asks a compute example to name a computed property, though a conformance example asks a recorded one (CF-38). **Not gaps:** which module an example belongs to (the test's input); that the meaning lives only in `form/06` (disciplines 5 and 7, as intended).
+**Handed to others** ([§2 Notes](../2-architecture.md#notes)): C9 is not designed yet (*withdrawn by D-109*: its duty joined the evaluator); the mechanical explanation in words — C6; **the list of conditions that cannot be computed against the Studio's warning to guard optional values with `exists`** — a guard turns a missing value into a silent "no" — C5 and the Studio; whether reactions run in a scenario — C5; how an outside AI writes into a scenario, assumptions in bulk included — C6 and the graph's part D; the decision to install after the preparation — C10; C12 and the MCP tools are not designed yet. **To the standard:** `each` is not listed among the operations that keep order, though `allocate` in `uniti/calc` folds over `each(split(…))` without `order_by` (CF-37); PROOF-3 asks a compute example to name a computed property, though a conformance example asks a recorded one (CF-38). **Not gaps:** which module an example belongs to (the test's input); that the meaning lives only in `form/06` (disciplines 5 and 7, as intended).
 
 **2. "When may this change" — the proof** (D-104, point 3). **The path argument:** computing a formula at *T* follows one path — the facts read, the branches chosen, the members gone through, the steps repeated. **While nothing read on that path changes, the path and its result stay the same.** So the bound is the earliest point at which something read on the path may change. Only three things read on a path change as *T* moves:
 
@@ -585,11 +589,113 @@ Branches not taken, `let` names not used, and members not reached cannot change 
 
 **The evaluator is closed** (D-108).
 
+### Knowing what changed
+
+*(D-109)* Opened again after the closing (D-108), as a part added to the plan, when the discussion of the change tracker (C9) started. Root question: **when does an answer change, and who must know?**
+
+**Why the change tracker is withdrawn** (discussed on 6 Nov 2026). Knowing what a change affects is the other side of knowing what a formula reads, and only the component that runs formulas knows what a formula really read — as the engine of a spreadsheet knows which cells to compute again. C9 owned nothing of its own: the dependencies of the model are the graph's (D-73, D-78); what a computation really read (D-97, D-107), the bound of "when may this change" (D-104), and updating kept values (D-106) were already the evaluator's. A tracker apart would either run formulas, against discipline 1, or read dependencies roughly from the structure — a second judge of what was read, the lesson of the prototypes (D-52). Its six users were a count of callers, not a duty of its own. So **C9 is withdrawn**, its ID not reused, and its duty joins the evaluator (changes D-20, which rejected the lean map for that reason). By the same reasoning, **detecting when the condition of a reaction changes** moves here from C5: a condition is a formula, and its value was already kept (D-106). C5 keeps the clock and decides what fires.
+
+1. **Two axes of change.** An answer depends on *T* and *R*, so it changes in two ways:
+
+| Axis | Example | How the evaluator knows |
+|---|---|---|
+| Time passes — *T* moves | An invoice becomes overdue | "When may this change" (D-104) and timelines (D-106) |
+| Knowledge grows — *R* moves | A payment; a correction of stock | It follows the order of actions (point 2) |
+
+**The definition widens** (D-100): the evaluator is the one component that runs formulas, **and knows when their results change, along both axes**.
+
+2. **Following the order of actions.** The evaluator alone follows the kernel's stream of changes (kernel door 6) for meaning; export reads it directly, since it needs no meaning. A redaction is an action through the write gate (D-55), so it comes in the same stream. The evaluator names the position it has reached, and resumes from it after a crash; what it keeps can always be discarded and rebuilt (D-106). Kept values and timelines of conditions are updated **in order, one action at a time**, as in point 2 of [what is kept ready](#what-is-kept-ready).
+
+3. **Dependencies in two layers:**
+
+| Layer | Content | Owner |
+|---|---|---|
+| The model | Which rule reads which property, in both shapes of path | The graph: built by the compiler per set (D-73, D-78), read through the graph's doors 17 – 19 |
+| The data | Which kept value really read which facts | The evaluator, with the kept value |
+
+The layer of the data finds every kept value that used a redacted value, so that it is discarded (`form/06` §2.15).
+
+4. **For the write gate:**
+
+- **Door 3 decides what is read.** The gate gives the action and position *N*; the evaluator decides which constraints, entities, and times to read, by `form/06` §2.12 steps 1 – 2, and skips only what the dependencies prove the same (decision 0047). The gate no longer receives them from C9 (changes D-104, point 2).
+- **A new door, "still valid?"** (door 11), used when an action checked at *N* is to be stored after other actions entered (D-97, point 3): the read set returned by door 3, and the range of positions → "still valid" or "check again". **It reads the actions in the range from the kernel directly, and never waits for kept values to catch up.** "Check again" when an action in the range wrote an entity and time that was read; added a member to a collection gone through, or changed a member's condition; or changed a condition kept with its outcome so that the outcome differs ("stock ≥ 0: yes", computed again). A cut of an installation in the range always answers "check again" (D-97, point 3).
+
+5. **Conditions of reactions as timelines.** For every installed reaction, its condition is kept **per entity, as a timeline of its honest value** — yes, no, empty, or not computable (D-104) — for the latest *R*; always kept, since it acts (D-106). For example, "INV-7 is overdue":
+
+| From | Until | Value |
+|---|---|---|
+| 1 Oct | 31 Oct | No |
+| 1 Nov | — | Yes |
+
+A payment changes the timeline. The passing of time changes nothing in it: the clock only reaches its points.
+
+6. **One door for C5: changes of conditions** (door 12). C5 gives how far it has run — a position and a tick of its clock (D-108) — and its present tick. The evaluator returns **the changes of the timelines of conditions, in order, one entry per action and per tick, never as a net difference**:
+
+| Source of a change | What it returns |
+|---|---|
+| An action at position *N* | Changes at a *T* up to the action's recorded time. A *T* before the tick C5 had reached is knowledge that arrived late (D-104, point 4) |
+| A tick of the clock | Points of timelines reached since the last tick, as known from the actions recorded up to that tick |
+
+- Each entry names the reaction, the entity, the range of *T*, the value before and after, and **its cause**: an action, time reached, a new module set (the cut), or a redaction.
+- **In order, not net:** a condition that is yes after action 101 and no again after action 102 would otherwise fire or not depending on how often C5 asks — against "always the same" (discipline 4).
+- A change at a future *T* is not returned until a tick reaches it, so **C5 keeps no schedule**.
+- **The evaluator only reports, honestly; what fires is C5's** — "from no to yes", once per, late, gather, the baseline at a cut (D-80, D-23). It still never knows "now": the tick is given by C5. A change of a timeline is not a fact (discipline 3).
+
+7. **The list of conditions that cannot be computed** (D-104) is a reading of these timelines, **kept by the evaluator** (changes D-107, point 6, which gave it to C5). Its conflict with the Studio's warning on `exists` stays with C5 and the Studio (D-108).
+
+8. **Three parts inside, one component:**
+
+| Part | Work |
+|---|---|
+| Computing | A formula at one point of asking, with its trace and its bound of "when may this change" (parts B – F) |
+| Keeping and following | Following the order of actions; updating kept values, timelines of conditions, and the dependencies of the data (part G and this part) |
+| Answering | The doors (part H and this part) |
+
+A division of the work inside one component, not new components. How it is built belongs to §5 and the joint session on storage and speed.
+
+9. **The doors changed** (changes D-107, point 4):
+
+| Door | Change |
+|---|---|
+| 3. Check constraints, plus this action | In: the action and position *N*; the evaluator decides the entities and times (point 4) |
+| 4. Compute a frozen rule | C5 no longer computes conditions of reactions through it; it still asks the totals before waking an agent and "does it still hold" (D-85) |
+| 5. When may this change | For the evaluator itself, and "valid until …" through C12; no longer a schedule of C5 |
+| 9. News of a change | **Withdrawn:** the evaluator follows the stream itself, redactions included. The number is not reused |
+| **11. Still valid?** | New (point 4) |
+| **12. Changes of conditions** | New (point 6) |
+
+**The load moves; it does not grow.** The about 60,000 evaluations of conditions a day ([reactions paper test](../../appendix/reactions-paper-test.md) §4) become updates of timelines while following the stream, with no calls. Door 12 is asked by C5 at every tick; it is light, from the timelines. **Following the stream guards door 3** (before, door 9): if it falls behind writing, the gate computes from the facts (D-106) and the writer waits longer; reactions wait too.
+
+10. **Tested on seven cases** (6 Nov 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Rental (conformance 21) | Alex and Sam rent out the last tent at the same moment | ✓ Door 3 decides what is read; Alex is stored first; "still valid?" for Sam: Alex's rental is a new member of "every rental whose item is this tent" → check again → rejected, as the conformance result. *Found:* fix 1 |
+| 2 | Inventory (conformance 14) | A receipt corrected back to 9 October while a sale of 10 October is checked | ✓ Stock read from 9 October on (step 2); the sale checked again; the timeline of stock updated from 9 October |
+| 3 | Finance | Staged dunning; paid on day 14 | ✓ Timelines "yes from day 1" and "yes from day 15"; the first reminder fires when a tick reaches day 1; the payment removes "yes from day 15"; C5 keeps no schedule. *Found:* fix 2 |
+| 4 | Billing | A payment imported after the reminder was sent | ✓ The past "yes" becomes "no", caused by an action, at a *T* before the tick reached; the firing goes on C5's list of firings set off by knowledge later corrected (D-80). *Found:* fix 3 |
+| 5 | Inventory | A reorder point never filled; then filled while stock is already below it | ✓ Not computable: no firing, on the list; then the change "not computable → yes" is reported as it is. *Found:* fix 4 |
+| 6 | Installing | A new version | ✓ The timelines of the next set prepared with its kept values (D-106); the changes at the cut marked "a new module set"; C5 takes a baseline (D-23) |
+| 7 | Personal data | A redaction | ✓ It comes in the stream; the dependencies of the data find the kept values that used the value; they are discarded and rebuilt. Answers which kept values used a redacted value. *Found:* fix 3 |
+
+**Four fixes:**
+
+| # | Gap found | Fix |
+|---|---|---|
+| 1 | The gate asks "still valid?" right after another action is stored, when kept values may not have caught up | The door reads the actions in the range from the kernel directly (point 4) |
+| 2 | A net difference would make firing depend on how often C5 asks | Changes in order, one entry per action and per tick (point 6) |
+| 3 | Changes have different causes, which deserve different treatment | Every change names its cause; the treatment is C5's (point 6) |
+| 4 | Does "not computable → yes" fire? | Reported as it is; decided by C5 |
+
+**Handed to C5** ([§2 Notes](../2-architecture.md#c5-reaction-engine-and-scheduler)), as material, not decided: the treatment per cause — proposed that **a redaction does not fire**, since it changes neither the world nor what is known of it, only what can be read; and that **"not computable → yes" fires as "no → yes" does**, since the need is real (a reorder).
+
+**Outside the plan, named openly:** this part, opened after the closing; the withdrawal of C9 (changes D-20); and the narrowing of C5's duty in [§2 Components](../2-architecture.md#components) — both reach beyond the evaluator, and are decided at the level of principle and shape ([CLAUDE.md](../../CLAUDE.md) §8.12). The boundaries of all components are reviewed after this part (agreed by Fareza).
+
 ## Open
 
 ### Discussion plan
 
-Agreed by Fareza on 4 Nov 2026, after studying the first design and both prototypes. One part at a time, closed with clear decisions; from first principles, tested on cases from several domains, the standard's conformance cases first ([CLAUDE.md](../../CLAUDE.md) §8). **Boundary:** the evaluator does not store facts (C1), does not decide what a change affects (C9), does not decide who may read (C12), and does not record actions (C4). **Not here:** the split of work between the kernel and the evaluator (in memory, or translated for the database), technology, and target numbers — in the joint session on storage and speed (D-91); how the MCP tools present all this to agents — C6 and the graph's part D. Q-05 (speed as facts grow) stays in [§2](../2-architecture.md#open) until that session.
+Agreed by Fareza on 4 Nov 2026, after studying the first design and both prototypes. One part at a time, closed with clear decisions; from first principles, tested on cases from several domains, the standard's conformance cases first ([CLAUDE.md](../../CLAUDE.md) §8). **Boundary:** the evaluator does not store facts (C1), does not decide what a change affects (C9 — *changed by D-109:* it does, since C9 was withdrawn; [knowing what changed](#knowing-what-changed)), does not decide who may read (C12), and does not record actions (C4). **Not here:** the split of work between the kernel and the evaluator (in memory, or translated for the database), technology, and target numbers — in the joint session on storage and speed (D-91); how the MCP tools present all this to agents — C6 and the graph's part D. Q-05 (speed as facts grow) stays in [§2](../2-architecture.md#open) until that session.
 
 | Part | Main question |
 |---|---|
@@ -602,9 +708,10 @@ Agreed by Fareza on 4 Nov 2026, after studying the first design and both prototy
 | **G. What is kept ready: projections and step-by-step updates** | **Decided (D-106)**; see Specification |
 | **H. The evaluator's doors** | **Decided (D-107)**; see Specification |
 | **Closing** | **Decided (D-108)**; see Specification |
+| **I. Knowing what changed** | **Decided (D-109)**, opened after the closing; see Specification |
 
 ## Notes
 
 ### For the joint session on storage and speed
 
-- Shares Q-05 with C1 ([§2 Open](../2-architecture.md#open)): the numbers of what is kept ready (D-106) and of the doors' load (D-107), including the cost of the second layer of reading rights. The dependency index and step-by-step updates are described in the [reactions paper test](../../appendix/reactions-paper-test.md) §4.
+- Shares Q-05 with C1 ([§2 Open](../2-architecture.md#open)): the numbers of what is kept ready (D-106) and of the doors' load (D-107), including the cost of the second layer of reading rights. The dependency index and step-by-step updates are described in the [reactions paper test](../../appendix/reactions-paper-test.md) §4. Since D-109, also the load of following the stream and of doors 11 and 12.

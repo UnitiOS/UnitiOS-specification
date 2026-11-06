@@ -62,7 +62,7 @@
 | Identity | Authentication, kept outside the kernel; maps a session to the acting entity |
 | Doors | API and MCP generated from the graph, in and out, including calls to outside systems |
 
-This table is the first summary (D-06). The components that carry these mechanisms are listed in [Components](#components) (D-20), which adds two that this table does not name: the **change tracker** (C9) and the **model store** with its one compiler (C2, D-60).
+This table is the first summary (D-06). The components that carry these mechanisms are listed in [Components](#components) (D-20), which adds one that this table does not name: the **model store** with its one compiler (C2, D-60). *The change tracker (C9), once a second, was withdrawn by D-109; its duty joined the evaluator.*
 
 Plus one **build tool**, not part of the running system: a checker that compares component declarations with the code (see Component declarations).
 
@@ -121,19 +121,19 @@ Plus one **build tool**, not part of the running system: a checker that compares
 
 ### Components
 
-*(D-20)* The full map. Checked in a [paper test](../appendix/component-map-paper-test.md) of eight cases: no component is missing, none is unused. The lean map (C9 inside C3, C12 inside the read path) was rejected: the change tracker has six users, and the read gate's rules have no form in the standard yet.
+*(D-20)* The full map. Checked in a [paper test](../appendix/component-map-paper-test.md) of eight cases: no component is missing, none is unused. The lean map (C9 inside C3, C12 inside the read path) was rejected: the change tracker has six users, and the read gate's rules have no form in the standard yet. *Changed by D-109:* C9 withdrawn and its duty joined C3 — it owned nothing of its own, and a count of users is not a duty ([C3](3-components/c3-evaluator.md#knowing-what-changed)).
 
 | ID | Component | Responsibility | Also owns |
 |---|---|---|---|
 | C1 | Kernel | The record of an organisation's testimony: facts and actions with two times, only ever added (D-32) | Its rejection records, kept apart from the facts; the attachment store (D-34); the kinds of kernel and their life cycle (D-40, D-41) |
 | C2 | Model store | Holds the graph — the model of how the organisation works (D-50): the store of frozen module versions, the one compiler, the compiled models in memory, and the doors (D-60) | Compiles any module set, a draft included, but never stores a draft (D-60) |
-| C3 | Evaluator | Computes values and constraints at (*T*, *R*), with traces; **the one place where formulas run**, for reading, judging, reacting, and anticipating (D-100) | Projections: builds, stores, refreshes, and drops them, including a bulk mode |
+| C3 | Evaluator | Computes values and constraints at (*T*, *R*), with traces; **the one place where formulas run**, for reading, judging, reacting, and anticipating (D-100); **knows when results change**, as time passes and as knowledge grows — following the order of actions, keeping the conditions of reactions as timelines (D-109) | Projections: builds, stores, refreshes, and drops them, including a bulk mode |
 | C4 | Write gate | The one path for facts: checks every action in order and records it, or its rejection | The proof of approval (D-21); repeated request keys (D-28); checking that an action's attachments exist (D-34); filling in identifiers, order number, recorded time, and version used, and every rule of fact form (D-43, D-44); checks references from other entities when a type is corrected (D-56) |
-| C5 | Reactions and clock | Detects when a reaction's condition becomes true, from data or from time; holds the clock | Remembers how far it has run; a simulated clock per scenario |
+| C5 | Reactions and clock | Holds the clock and decides what fires, from the changes of conditions that C3 reports (*changed by D-109*; before, it detected when a condition becomes true) | Remembers how far it has run; a simulated clock per scenario |
 | C6 | Doors in (API and MCP) | Generated from the graph: input, import, reads | Serving the model to agents; no display or visualisation (D-07) |
 | C7 | Identity | Authentication; maps a session to the client and the person (D-12) | The list of organisations and routing to the right kernel; the vault for secrets (D-27); secrets kept per kind of kernel (D-57); the vault and the login map move with a relocation and go with a destruction (D-58) |
 | ~~C8~~ | ~~Agent runtime~~ | Withdrawn by D-08. The ID is not reused | |
-| C9 | Change tracker | Knows which values, constraints, projections, and reaction conditions an action or the passing of time affects | Used by C3, C4, C5, and C10 |
+| ~~C9~~ | ~~Change tracker~~ | Withdrawn by D-109: it owned nothing of its own; its duty joined C3. The ID is not reused | |
 | C10 | Module lifecycle | Draft → freezing → installation (D-23); owns the draft workspace and the freeze gate, the one judge (D-60) | The install plan for chained versions; the behaviour-change report and the list of outgoing effects shown before installing; writing the kernel's register of the number of values (D-46) |
 | C11 | Doors out | Carries out outgoing effects: calls to outside systems, waking an agent, e-mail | Retries; never sends twice; runs the mappings (D-27); refuses every effect from a scenario; uses only secrets registered for its kernel's kind (D-57) |
 | C12 | Read gate | Enforces who may read what, at every door | Filters traces; the narrowest rights for agents (D-25) |
@@ -195,7 +195,7 @@ Installation in three phases:
 
 | Phase | What happens | Holds up other actions? |
 |---|---|---|
-| Preparation | New projections, dependency index, and API built beside the old ones | No |
+| Preparation | New projections and kept values, the compiled model with its dependency index, and API built beside the old ones (*made precise by D-109*) | No |
 | Cut | One fact "version 4 installed" enters the order. Actions before it use the old version, after it the new | A moment |
 | Clean-up | Old projections dropped; reactions take a baseline | No |
 
@@ -264,7 +264,7 @@ Installation in three phases:
 
 - **Repeated requests in:** every write request carries a unique key from the sender (*sharpened by D-97:* one key per action, unique per actor, the same key with other content an error at the door; [C4](3-components/c4-write-gate.md#order-and-actions-at-the-same-time)). When the same key comes again, the write gate returns the first result instead of an error, so retrying is always safe. The key is kept with the action. Between organisations the key is the identity of the decision fact (D-22).
 - **Rejection records** are kept by every kernel apart from its facts (D-40), only ever added to, never read with the facts (CALC-43). Their personal data can be redacted in v1 (D-55, which answered Q-24); how long they are kept comes later as modules and procedures (see `form/06` §8, question 9).
-- **Projections** are owned by C3; C9 says what to refresh. Each projection names its *R* (CALC-45, CALC-47) and can be dropped at any time. Read permissions are applied when reading.
+- **Projections** are owned by C3, which also knows what to refresh (*changed by D-109*; before, C9). Each projection names its *R* (CALC-45, CALC-47) and can be dropped at any time. Read permissions are applied when reading.
 - **Chained installs** are planned by C10 (D-23).
 - **Simulated clock:** C5 keeps a clock of its own for every scenario. The real clock applies only to real facts.
 
@@ -290,11 +290,11 @@ Installation in three phases:
 | 2 | C7 | The actor is taken from the login; the client and the person are recognised |
 | 3 | C4 | A key seen before returns the first result |
 | 4 | C4 | Takes the frame; checks the form of the facts, the fences, and the structure against the model (D-93) |
-| 5 | C9 | Names the constraints, entities, and times touched |
+| 5 | C3 | Decides which constraints, entities, and times the action touches (*changed by D-109*; before, C9) |
 | 6 | C3 | Evaluates every constraint before and after the action |
 | 7 | C4 | Checks the proof of approval (D-21) |
-| 8 | C4, C1 | The action takes its place in the order and **its recorded time**; checked again if an action before it touched what it read (D-97); C1 stores all facts at once, or the rejection record |
-| 9 | C9 | Tells projections and reaction conditions what is affected |
+| 8 | C4, C1 | The action takes its place in the order and **its recorded time**; checked again if an action before it touched what it read (D-97), asked of C3 (D-109); C1 stores all facts at once, or the rejection record |
+| 9 | C3 | Follows the kernel's stream: updates kept values and the timelines of the conditions of reactions (*changed by D-109*; before, C9) |
 | 10 | C6 | Answers: accepted, or rejected with its reasons, filtered by C12 (D-98) |
 
 - **The write gate gives the recorded time** when the action takes its place in the order, and the recorded time never goes back compared with the action before it. Actions are checked in the order they are recorded (`form/06` §2.12).
@@ -316,8 +316,8 @@ Installation in three phases:
 
 | # | Component | What happens |
 |---|---|---|
-| 1 | C9 or C5 | A condition may have changed: an action happened, or a time arrived |
-| 2 | C5 | Evaluates the condition through C3: did it change from no to yes? |
+| 1 | C3 | Keeps every condition as a timeline: an action changes it; time only reaches its points (*changed by D-109*) |
+| 2 | C5 | Asks C3 for the changes of conditions since the position and tick it reached — in order, with their cause — and decides what fires: from no to yes (*changed by D-109*) |
 | 3 | C4 | The reaction records **its own action**: the decision to send, or facts recorded automatically. Actor: **the system**, one entity per kernel, with the reaction named as basis of authority (D-94); approver: the installer of the version (D-23) |
 | 4 | C11 | Sends; the result is recorded through C4 (D-22) |
 
@@ -332,7 +332,7 @@ Installation in three phases:
 
 **5. Installing a version**
 
-Preparation (C10, C3, C9, C6) → the cut, one fact in the order of C4 → clean-up (C3, C5). See [Module lifecycle](#module-lifecycle) (D-23).
+Preparation (C10, C3, C6) → the cut, one fact in the order of C4 → clean-up (C3, C5). See [Module lifecycle](#module-lifecycle) (D-23).
 
 ## Open
 
@@ -395,12 +395,13 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - **From the write gate (D-97, case 6):** a reaction's own action carries a request key derived from its firing — the reaction, the action that set it off, the time of the condition — so that a firing repeated after a restart gets the first result.
 - **From the write gate (D-95, case 2):** when a workflow's limit per period is reached, reactions should not wake its agent again in that period — the count is a computed value, readable before waking — and the responsible person is told once, not once per rejection.
 - **From base modules (D-85):** whether the condition that set off a proposal still holds is computed by C5 when the proposal is read, and shown to the approver; it is never recorded.
-- **From the evaluator (D-104):** a condition not computable or empty does not fire, **and goes on a list of conditions that cannot be computed**, for the installer and agents; "does it still hold" not computable shows as "cannot tell"; C3 answers "when may this change" for every formula, so C5 schedules instead of checking periodically, and asks again when C9 names a new fact.
-- **From the evaluator (D-107):** the list of conditions that cannot be computed is kept by C5; the evaluator only answers, with its reason.
+- **From the evaluator (D-104):** a condition not computable or empty does not fire, **and goes on a list of conditions that cannot be computed**, for the installer and agents; "does it still hold" not computable shows as "cannot tell"; C3 answers "when may this change" for every formula, so C5 schedules instead of checking periodically, and asks again when C9 names a new fact. *Changed by D-109:* C3 keeps conditions as timelines and C5 keeps no schedule.
+- **From the evaluator (D-107):** the list of conditions that cannot be computed is kept by C5; the evaluator only answers, with its reason. *Changed by D-109:* kept by C3, as a reading of the timelines of conditions.
 - **From the evaluator (D-108):** **the clock gives *T* only on its tick**, so that "when may this change" always has a bound — at worst the next tick; the size of the tick is decided here. A condition whose bound is only the next tick is checked at every tick, and is shown before installing. **The list of conditions that cannot be computed conflicts with the Studio's warning** to guard optional values with `exists` ([C2 rules](3-components/c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints)): a guarded condition turns a missing value into a silent "no" — to be resolved here, with the Studio's quality rules. Whether reactions run in a scenario kernel is decided here.
+- **From the evaluator (D-109):** C5 **holds the clock and decides what fires**; detecting when a condition changes is C3's ([knowing what changed](3-components/c3-evaluator.md#knowing-what-changed)). C5 asks C3's door 12 with the position and the tick it reached, and gets the changes of the timelines of conditions in order, one entry per action and per tick, each with its cause — an action, time reached, a new module set, or a redaction. C5 keeps no schedule. **Material, not decided** — the treatment per cause: proposed that a redaction does not fire, since it changes neither the world nor what is known of it, only what can be read; and that "not computable → yes" fires as "no → yes" does, since the need is real (a reorder).
 - **The form of a reaction is decided in [C2](3-components/c2-model-store/07-reactions.md#reactions)** (D-80); the form in the paper test below is an earlier proposal. Left to C5: **a firing log with both times** — the basis of once per, of auditing, and of the list of firings set off by knowledge later corrected.
 - **The problem:** the graph can write the flows and logic for reactions, but events go into the kernel, and the kernel knows nothing about the graph. The PoC had no reactions; other systems usually hard-code them. See [log](../log.md#settled--do-not-revisit) for what is and is not new.
-- **The bridge is half there:** the gate already reads the graph at every action. A constraint refuses when its condition changes from *yes* to *no*; a reaction carries something out when its condition changes from *no* to *yes*. The kernel does not need to learn the graph: the bridge is the **gate** (for actions) plus a **time scheduler** (for time).
+- **The bridge is half there:** the gate already reads the graph at every action. A constraint refuses when its condition changes from *yes* to *no*; a reaction carries something out when its condition changes from *no* to *yes*. The kernel does not need to learn the graph: the bridge is the **gate** (for actions) plus a **time scheduler** (for time). *Changed by D-109:* the bridge is the evaluator, which keeps conditions as timelines; C5 holds the clock.
 - **Paper test** ([appendix](../appendix/reactions-paper-test.md)): an enterprise distributor, seven scenarios, all passed on paper. Main findings:
   - F1 — most ERP automation is really computed values plus constraints (CALC-5); reactions are only for things that must *happen*: notifying, proposing, calling an outside system;
   - F6–F7 — rules do not read "now" (`form/06` §2.7), so the reaction engine holds the clock; most time conditions can compute when they will change;

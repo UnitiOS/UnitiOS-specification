@@ -89,7 +89,7 @@ Precedents (checked 30 Oct 2026): Salesforce's metadata-driven kernel and its me
 
 **F. Load and closing** — *load and technology in the joint session on storage and speed with C1 and C3; closing after part E (D-91).* Load map (D-49); **technology** (graph database or structures in memory, where the store lives; measured where needed); what the PoC leaves (the file store, the seal, the transcript, the computed catalog); minimal mechanical tests; recording.
 
-**Not graph topics** — parked when they come up: the procedures of drafting, freezing, and installing (C10); running rules (C3); tracking changes at run time (C9); enforcing read rules (C12); the detail of generating the API and MCP (C6); governance of the community (D-24).
+**Not graph topics** — parked when they come up: the procedures of drafting, freezing, and installing (C10); running rules (C3); tracking changes at run time (C3, D-109; C9 withdrawn); enforcing read rules (C12); the detail of generating the API and MCP (C6); governance of the community (D-24).
 
 **Rules of the discussion:** as for the kernel — one part at a time, closed with clear decisions; every proposal checked against the standard and the PoC without trusting either fully; **from first principles** (agreed 30 Oct 2026): derive each form from the root question it answers, test it against cases from several domains (the standard's conformance cases first), and use a story only to explain; recorded at the end of each part when Fareza asks.
 

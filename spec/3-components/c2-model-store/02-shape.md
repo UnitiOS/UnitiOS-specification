@@ -116,7 +116,7 @@ Compared with other systems (31 Oct 2026): Salesforce keeps metadata per tenant 
 | 2. **Intermediate representation** | The meaning, in one canonical structure; **the only thing fingerprinted** | **Only grows.** The one part that is hard to change later, like the kernel's log format |
 | 3. **Checks** | Small checks, one per rule of the standard, each with its rule ID and a structured finding; **never stop at the first** — every hole is reported at once, as data (the PoC had 121 refusal codes) | Added often |
 | 4. **Linker** | Per set: "applies to" across modules, contributions, inheritance, dependencies | Follows the standard's rules on module sets |
-| 5. **Emitters** | One per caller: C4, C3, C9, C5, C6 (API and MCP), C7, C10, C11, C12, agents, views for people, the behaviour-change report (C7, C10, C11 added by D-90) | **Free**: they only read the intermediate representation and never change meaning |
+| 5. **Emitters** | One per caller: C4, C3, C5, C6 (API and MCP), C7, C10, C11, C12, agents, views for people, the behaviour-change report (C7, C10, C11 added by D-90; C9 withdrawn by D-109) | **Free**: they only read the intermediate representation and never change meaning |
 
 **Robust:** never stuck on bad input (a half-done draft is compiled as far as possible, its holes reported as data); **deterministic** (no clock, no randomness, a fixed order); **incremental** (only what changed is computed again, as with stored queries in rust-analyzer); **tested in layers** — the conformance tests, the **fingerprint test** (every set ever used compiled again, identical), random input.
 

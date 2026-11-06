@@ -2,7 +2,7 @@
 
 This directory produces one thing: **the specification and implementation guide** for the first system built on the [Uniti Standard](../uniti-standard/README.md) ([D-01](log.md)). Working rules are in [`CLAUDE.md`](CLAUDE.md).
 
-*Status on 5 Nov 2026: §1 and §2 done. Kernel (C1): parts A–D decided (D-32 – D-48); parts E–F wait for a joint session on storage and speed with the evaluator (D-47, D-49). Graph (C2): part A, the concept (D-50 – D-52); part B, the shape — four layers, compiler, doors (D-60 – D-66); part C, the content, C0–C5 (D-67 – D-77), with paper test A passed (D-78), C6, the marker for settings (D-79), C7, the four new forms (D-80 – D-83), and C8, base modules, the application, and the birth package (D-84 – D-88). Across the system: keep, extend, propose (D-59, D-74, D-75). Paper test B passed (D-89); part C closed with the concrete doors (D-90). The order of work reviewed for the whole system (D-91): the graph paused after part C. Write gate (C4): parts A–G decided (D-92 – D-98) and closed after a blind paper test (D-99). Evaluator (C3): discussion plan agreed; part A, concept, role, and boundaries, decided (D-100); part B, the questions that can be asked, decided (D-101); part C, honest answers, decided (D-102); part D, traces and explanations, decided (D-103); part E, yes/no questions, decided (D-104); part F, anticipating and testing, decided (D-105); part G, what is kept ready, decided (D-106); part H, the evaluator's doors, decided (D-107); closed after a blind paper test (D-108). Next: C9 change tracker.*
+*Status on 6 Nov 2026: §1 and §2 done. Kernel (C1): parts A–D decided (D-32 – D-48); parts E–F wait for a joint session on storage and speed with the evaluator (D-47, D-49). Graph (C2): part A, the concept (D-50 – D-52); part B, the shape — four layers, compiler, doors (D-60 – D-66); part C, the content, C0–C5 (D-67 – D-77), with paper test A passed (D-78), C6, the marker for settings (D-79), C7, the four new forms (D-80 – D-83), and C8, base modules, the application, and the birth package (D-84 – D-88). Across the system: keep, extend, propose (D-59, D-74, D-75). Paper test B passed (D-89); part C closed with the concrete doors (D-90). The order of work reviewed for the whole system (D-91): the graph paused after part C. Write gate (C4): parts A–G decided (D-92 – D-98) and closed after a blind paper test (D-99). Evaluator (C3): discussion plan agreed; part A, concept, role, and boundaries, decided (D-100); part B, the questions that can be asked, decided (D-101); part C, honest answers, decided (D-102); part D, traces and explanations, decided (D-103); part E, yes/no questions, decided (D-104); part F, anticipating and testing, decided (D-105); part G, what is kept ready, decided (D-106); part H, the evaluator's doors, decided (D-107); closed after a blind paper test (D-108). Change tracker (C9): withdrawn when its discussion started — it owned nothing of its own; its duty, and detecting when the conditions of reactions change, joined the evaluator as part I, knowing what changed (D-109). Next: a review of the boundaries of all components, then the joint session on storage and speed.*
 
 ## Structure
 
@@ -25,12 +25,12 @@ Statuses: **Not started**, **In discussion**, **Done**. A section is done when i
 |---|---|---|---|---|
 | 1 | Scope of v1 — purpose, in and out of scope, users, when v1 is done | [`spec/1-scope.md`](spec/1-scope.md) | Done | — |
 | 2 | Architecture — places of content, mechanisms, principles, components and their boundaries, main paths | [`spec/2-architecture.md`](spec/2-architecture.md) | Done; its component questions move to the component files | Q-05 – Q-07, Q-13, Q-19, Q-27, by component |
-| 3 | Components — one file or folder per component | `spec/3-components/` — [C1 kernel](spec/3-components/c1-kernel/README.md), [C2 model store](spec/3-components/c2-model-store/README.md), [C3 evaluator](spec/3-components/c3-evaluator.md), [C4 write gate](spec/3-components/c4-write-gate.md) | C1 kernel: parts A–D decided, E–F in the joint session on storage and speed. C2 model store (the graph): parts A–C decided and closed; paused — part D with doors in, E with module lifecycle, F in the joint session (D-91). C3 evaluator: parts A–H decided and closed (D-108). C4 write gate: parts A–G decided and closed (D-99) | Q-03, Q-25, Q-26 |
+| 3 | Components — one file or folder per component | `spec/3-components/` — [C1 kernel](spec/3-components/c1-kernel/README.md), [C2 model store](spec/3-components/c2-model-store/README.md), [C3 evaluator](spec/3-components/c3-evaluator.md), [C4 write gate](spec/3-components/c4-write-gate.md) | C1 kernel: parts A–D decided, E–F in the joint session on storage and speed. C2 model store (the graph): parts A–C decided and closed; paused — part D with doors in, E with module lifecycle, F in the joint session (D-91). C3 evaluator: parts A–H decided and closed (D-108); part I, knowing what changed, added (D-109). C4 write gate: parts A–G decided and closed (D-99) | Q-03, Q-25, Q-26 |
 | 4 | Cross-cutting — refusals and errors, versions, observability, performance targets, personal data (CONCEPT-20) | `spec/4-cross-cutting.md` | Not started; created when discussed | — |
 | 5 | Technology | [`spec/5-technology.md`](spec/5-technology.md) | Not started | Q-15, Q-16 |
 | 6 | Implementation — stages, testing, change control | [`spec/6-implementation.md`](spec/6-implementation.md) | In discussion (testing decided, D-03, D-14) | Q-23 |
 
-**Order of work:** §1 → §2 → components, most impact first *(D-91, which replaced D-47 and D-31)*: (1) C1 kernel parts A–D, then C2 model store (the graph) parts A–C — done; (2) C4 write gate, C3 evaluator, C9 change tracker, then C1 parts E–F together with C3 and C2 part F (load, technology) as one session on storage and speed; then **a paper test across the main paths** (write, read, reaction); (3) C10 module lifecycle with C2 part E (quality), C7 identity, C12 read gate; (4) C5 reactions and clock, C2 part D (agents) with C6 doors in, C11 doors out → §4 → §5 → §6.
+**Order of work:** §1 → §2 → components, most impact first *(D-91, which replaced D-47 and D-31)*: (1) C1 kernel parts A–D, then C2 model store (the graph) parts A–C — done; (2) C4 write gate, C3 evaluator (C9 change tracker withdrawn, its duty in C3, D-109); a review of the boundaries of all components (agreed by Fareza, 6 Nov 2026); then C1 parts E–F together with C3 and C2 part F (load, technology) as one session on storage and speed; then **a paper test across the main paths** (write, read, reaction); (3) C10 module lifecycle with C2 part E (quality), C7 identity, C12 read gate; (4) C5 reactions and clock, C2 part D (agents) with C6 doors in, C11 doors out → §4 → §5 → §6.
 
 ## Map of topics
 
@@ -105,7 +105,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 
 | Topic | Main place |
 |---|---|
-| Discussion plan, parts A–H; what goes to the joint session on storage and speed | [C3](spec/3-components/c3-evaluator.md#open) |
+| Discussion plan, parts A–I; what goes to the joint session on storage and speed | [C3](spec/3-components/c3-evaluator.md#open) |
 | What the evaluator is; what counts as a formula; its eight disciplines; the direction of speed | [C3](spec/3-components/c3-evaluator.md#concept-and-boundaries) |
 | Free questions in v1: five kinds of question, only as answers | [C3](spec/3-components/c3-evaluator.md#concept-and-boundaries) |
 | Its role per capability level, for people, and for agents; its boundaries with other components | [C3](spec/3-components/c3-evaluator.md#concept-and-boundaries) |
@@ -117,6 +117,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | What is kept ready: values and timelines for the latest *R*, who chooses, updates per action, four layers of proof | [C3](spec/3-components/c3-evaluator.md#what-is-kept-ready) |
 | The evaluator's doors: two groups of callers, the read gate wrapping the evaluator, reading rights in two layers, the ten doors and their load | [C3](spec/3-components/c3-evaluator.md#the-evaluators-doors) |
 | The blind test of closing and its nine fixes; the proof of "when may this change" and the tick of the clock — **closed** | [C3](spec/3-components/c3-evaluator.md#closing) |
+| Knowing what changed: why the change tracker was withdrawn; two axes of change; following the order of actions; dependencies in two layers; "still valid?" for the write gate; conditions of reactions as timelines; changes of conditions for C5; three parts inside | [C3](spec/3-components/c3-evaluator.md#knowing-what-changed) |
 
 **Components not designed yet** — what has been gathered for them, waiting until their discussion starts
 
@@ -125,7 +126,6 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | C5 Reactions and clock | [§2 notes](spec/2-architecture.md#c5-reaction-engine-and-scheduler) |
 | C6 Doors in (API and MCP) | [§2 notes](spec/2-architecture.md#c6-doors-api-and-mcp); [agents notes](spec/2-architecture.md#agents-notes) |
 | C7 Identity | [§2 notes](spec/2-architecture.md#c7-identity) |
-| C9 Change tracker | Only its duties in [§2 Components](spec/2-architecture.md#components) |
 | C10 Module lifecycle | [§2 notes](spec/2-architecture.md#c10-module-lifecycle) |
 | C11 Doors out | [§2 notes](spec/2-architecture.md#c11-doors-out) |
 | C12 Read gate | [§2 Read permissions](spec/2-architecture.md#read-permissions); what read rules defer to it in [graph 09](spec/3-components/c2-model-store/09-read-rules.md) |

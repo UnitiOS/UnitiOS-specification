@@ -79,7 +79,7 @@
 | Choice | Rule |
 |---|---|
 | "The one recorded last" (step 3, same valid time) | Decided by the **order number**, never by the recorded time, which two actions may share |
-| *R* | A time (for people and auditors) or an **order number** (exact, for projections and C9) |
+| *R* | A time (for people and auditors) or an **order number** (exact, for projections and for following changes, C3, D-109) |
 | *T* | A date or an instant. A date read at an instant starts at the beginning of that day in the organisation's default time zone (VALUE-10) |
 | One value or many | From the kernel's register (D-46) |
 | Redaction | Minimal redaction is in v1 (D-55): a redacted value is returned as "redacted" while its fact stays in force (step 4) |

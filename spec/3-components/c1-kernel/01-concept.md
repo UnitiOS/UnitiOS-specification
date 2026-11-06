@@ -70,7 +70,7 @@ Only when questions 1 and 2 are both yes is something testimony. Question 1 alon
 |---|---|
 | The log: actions and facts, only ever added | The current state and every projection → C3 |
 | The attachment store (D-34) | Judging business rules, proof of approval, checking attachments → C4 |
-| Reading at two times by the standard's steps: **which facts hold** | What a change affects → C9 |
+| Reading at two times by the standard's steps: **which facts hold** | What a change affects → C3 (D-109; C9 withdrawn) |
 | Order numbers, and the stream of changes by order number | Who may read what → C12 |
 | Rejection records, kept apart from the facts; the kind of the kernel (D-40, which replaced the areas first listed here) | Definitions and meaning → graph |
 

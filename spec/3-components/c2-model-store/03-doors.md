@@ -16,12 +16,12 @@
 |---|---|---|
 | a. Resolving a set | Kernel *K* at *R* or at order number *N* → a set fingerprint. *Offered by C10* | All |
 | b. Asking by address | The card of a concept or property, a rule, a choice list, a module's record, the number of values of a property | All |
-| c. An index per caller | Checks for C4; computing plans for C3; dependencies for C9; conditions for C5; the schema of the API and MCP for C6; read rules for C12; mappings for C11 | One each — the compiler's emitters (D-64); adding one is free |
+| c. An index per caller | Checks for C4; computing plans for C3; dependencies for C3 (D-109; before, C9); conditions for C5; the schema of the API and MCP for C6; read rules for C12; mappings for C11 | One each — the compiler's emitters (D-64); adding one is free |
 | d. Comparing two sets | What changed, and the kind of change — computed, not stated by the author (CHANGE-5) | C10, for the behaviour-change report |
 | e. Compiling on demand | A draft or a set → the model and all its holes, as data | C10, the Studio, agents |
 | f. Views for agents | The whole map and a compact slice | Agents (part D) |
 
-4. **Who may call directly.** **Components inside** — C4, C3, C9, C5, C6, C7, C12, C11, C10 — call directly (C7 added by D-90, since D-81, D-83, D-85). **Outside parties** — agents, displays, applications built by others — **only through C6 (API and MCP), and always through the read gate** (D-30). The kernel never calls the graph: the register of the number of values is written by C10 at installation (D-46).
+4. **Who may call directly.** **Components inside** — C4, C3, C5, C6, C7, C12, C11, C10 — call directly (C7 added by D-90, since D-81, D-83, D-85; C9 withdrawn by D-109). **Outside parties** — agents, displays, applications built by others — **only through C6 (API and MCP), and always through the read gate** (D-30). The kernel never calls the graph: the register of the number of values is written by C10 at installation (D-46).
 5. **Reading the model itself.** The read decisions so far concern facts (D-25), but the graph is not all public: community modules are open in Community OS's catalog, while an organisation's private modules may hold a price formula or a credit rule that some employees, or an outside party's agent, should not read. **The seam now:** every reading of the model by an outside party already passes the read gate (point 4). **The rules** — which part of the model whom may read — were Q-28, answered by D-82: read rules over the meta view. Computing a result for someone without showing the formula stays possible.
 
 **The concrete doors** *(D-90)*, collected when part C closed (2 Nov 2026) from box (d) of every topic and from [paper test B](../../../appendix/graph-paper-test-b.md). Every one is read only, logical, and names its module set; all fall into the six kinds above, and no seventh kind was needed. They are refined when each caller is designed.
@@ -44,10 +44,10 @@
 | 14 | C3 | Computing plans: typed formula trees, contributions per open property, levels | c | D-73 |
 | 15 | C3 | Which part of a trace belongs to which readable thing | c | D-82 |
 | 16 | C3 | A module's examples, with the module's own set | c | D-77 |
-| 17 | C9 | Which rules, constraints, and projections read property *X* (both shapes of path) | c | D-73, D-78 |
-| 18 | C9 | Which reaction conditions read *X* | c | D-80 |
-| 19 | C9 | What read rules read, for changes of position | c | D-82 |
-| 20 | C5 | A reaction: condition, time plan (a moment that can be computed, or periodic), once per, late, gather, consequence | c | D-80 |
+| 17 | C3 (C9 until D-109) | Which rules, constraints, and projections read property *X* (both shapes of path) | c | D-73, D-78 |
+| 18 | C3 (C9 until D-109) | Which reaction conditions read *X* | c | D-80 |
+| 19 | C3 (C9 until D-109) | What read rules read, for changes of position | c | D-82 |
+| 20 | C5; C3 for the condition and its time plan (D-109) | A reaction: condition, time plan (a moment that can be computed, or periodic), once per, late, gather, consequence | c | D-80 |
 | 21 | C5 | The condition behind a proposal, to compute whether it still holds | c | D-85 |
 | 22 | C6 | The schema per concept and per reader | c | D-70, D-82 |
 | 23 | C6 | One tool and endpoint per kind of action; the tools of a workflow | c | D-71, D-83 |
