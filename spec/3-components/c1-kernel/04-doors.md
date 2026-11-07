@@ -6,7 +6,7 @@
 
 ### Doors
 
-*(D-48)* What the kernel offers to other components. Only C4 and C3 call it for facts (C9 withdrawn by D-109), and C10 for installation facts when resolving a module set (D-65); doors, identity, the read gate, reactions, and the rest never touch it directly (D-30). Each door also states its **load**, as the first entry of the load map (D-49). The numbers are **assumptions** for Nusantara (about 6,000 actions and 150,000 facts a day).
+*(D-48)* What the kernel offers to other components. Only C4 and C3 call it for facts (C9 withdrawn by D-109), and C10 for installation facts when resolving a module set (D-65); C12 fetches the files and rejection records it releases (D-110), and the existence of entities (door 10); doors, identity, reactions, and the rest never touch it directly (D-30). Each door also states its **load**, as the first entry of the load map (D-49). The numbers are **assumptions** for Nusantara (about 6,000 actions and 150,000 facts a day).
 
 | # | Door | Callers | In → out | Load (assumed) |
 |---|---|---|---|---|
@@ -15,9 +15,9 @@
 | 3 | **Scan one property** | C3 | Property, *T*, *R*, optionally a filter on the value → every entity with its facts in force | **The heaviest.** Example: every receipt in the Surabaya warehouse. Mostly served through projections |
 | 4 | **History** | C3 | Entity, property, a range of valid time, *R* → the values in order across the range | Medium; for computations over a period, such as a price across a month |
 | 5 | **Whole entity** | C4, C3 | Entity, *T*, *R* → all its properties in force | Frequent; for example checking required properties, or showing one customer |
-| 6 | **Stream of changes** | C3, the one follower for meaning (*changed by D-109*); export | From order number *N* → actions and facts in order | Continuous but light: each action is read once by each follower |
-| 7 | **Attachments** | C6, C4, the read path | Store a file → its fingerprint; fetch a file; does it exist (D-34) | Rare, but large data |
-| 8 | **Rejections** | C4; audit | Record a rejection; read rejections (CALC-42, CALC-43) | Rare, except when migrating dirty data |
+| 6 | **Stream of changes** | C3, the one follower for meaning (*changed by D-109*); export, once released by C12 with the organisation as reader (D-110) | From order number *N* → actions and facts in order | Continuous but light: each action is read once by each follower |
+| 7 | **Attachments** | C6 (storing), C4 (does it exist), C12 (fetching a file it releases; before D-110, "the read path") | Store a file → its fingerprint; fetch a file; does it exist (D-34) | Rare, but large data |
+| 8 | **Rejections** | C4; C12, reading them for any reader, filtered (D-98; before D-110, "audit") | Record a rejection; read rejections (CALC-42, CALC-43) | Rare, except when migrating dirty data |
 | 9 | **Managing kernels** | C10, C7, operator procedures | Give birth to a kernel of a kind; discard a test or scenario kernel; export; relocate; destroy (D-40, D-41); write the register of the number of values (D-46) | Very rare |
 | 10 | **Who refers to this entity** | C4, C3, C12, redaction, migration | Entity *E*, *T*, *R*, optionally properties → every fact in force that refers to *E*, with its provenance; also in batches (D-56) | Medium; an index on reference values, updated with every reference fact; read often by agents |
 

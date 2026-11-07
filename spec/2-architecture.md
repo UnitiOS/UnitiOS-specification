@@ -31,6 +31,7 @@
 | I-B1 | All content lives only in the graph and the kernel. There is no business logic in code. One deliberate exception: secrets for outside systems are kept in a vault, not in the graph or the kernel (D-27) | D-06, D-14 |
 | I-B2 | Every fact is written through the write gate, whatever the door. Every change to the model goes through the module lifecycle. Installing a version is both (D-23) | D-06, D-23 |
 | I-B3 | The API and MCP are generated from the graph | D-07 |
+| I-B4 | **Meaning goes out only through the read gate**, to any reader — people, agents, outside systems, the recipients of messages, the organisation itself for an export. With I-B2: **three crossings of the system's boundary, each with one judge** — facts in (the write gate), the model in (the module lifecycle), meaning out (the read gate). **Doors carry; they never judge meaning.** See [Main paths](#main-paths) | D-107, D-110 |
 
 **S. System choices**
 
@@ -96,7 +97,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 - **An agent is an entity of its own, not a person**, like a service account.
 - **An agent acts only through kinds of action** (D-71) at the outside doors: one MCP tool per kind, and its fences stated by kind. The general door "add facts" stays for imports, migration, and authorised people.
 - **With no person present, an agent may do only what its workflow module states explicitly:** what it may read, what it may write, and its limits on value, number of actions, and time — the cost of the AI is the outside platform's (D-83). **The form of a workflow is decided in [C2](3-components/c2-model-store/10-agent-workflows.md#agent-workflows)** (D-83): authority = the rights of the party represented ∩ the workflow; limits as settings; a summary computed from the actions recorded; every chat session within a workflow opens a task.
-- **Every wake-up by a reaction is one task with a one-time permission** that is limited to that task and expires. Every action of the agent in that task names the task as its source. *Assumption:* the outside agent platform can carry such a permission into the agent's session; if not, the fallback is a wider permission per workflow module, with more risk.
+- **Every wake-up by a reaction is one task with a one-time permission** that is limited to that task and expires. Every action of the agent in that task names the task as its source. *Sharpened by D-110:* **the call carries only the task and the permission, no business data**; the agent reads what it needs through the read gate, like any reader ([main path 4](#main-paths)). *Assumption:* the outside agent platform can carry such a permission into the agent's session; if not, the fallback is a wider permission per workflow module, with more risk.
 - **An approval is never recorded through an agent's door**, not even when the agent uses the person's token. Identity tells the client apart from the person (D-12); approvals are accepted only from doors a person uses directly, for example a tap in an app or an approval link.
 
 ### Identity across organisations
@@ -130,13 +131,13 @@ Plus one **build tool**, not part of the running system: a checker that compares
 | C3 | Evaluator | Computes values and constraints at (*T*, *R*), with traces; **the one place where formulas run**, for reading, judging, reacting, and anticipating (D-100); **knows when results change**, as time passes and as knowledge grows — following the order of actions, keeping the conditions of reactions as timelines (D-109) | Projections: builds, stores, refreshes, and drops them, including a bulk mode |
 | C4 | Write gate | The one path for facts: checks every action in order and records it, or its rejection | The proof of approval (D-21); repeated request keys (D-28); checking that an action's attachments exist (D-34); filling in identifiers, order number, recorded time, and version used, and every rule of fact form (D-43, D-44); checks references from other entities when a type is corrected (D-56) |
 | C5 | Reactions and clock | Holds the clock and decides what fires, from the changes of conditions that C3 reports (*changed by D-109*; before, it detected when a condition becomes true) | Remembers how far it has run; a simulated clock per scenario |
-| C6 | Doors in (API and MCP) | Generated from the graph: input, import, reads | Serving the model to agents; no display or visualisation (D-07) |
+| C6 | Doors in (API and MCP) | Generated from the graph: input, import, reads; **the one way in for every message from outside**, answers to our own calls included (D-110) | Serving the model to agents; the whole schema of the API and MCP per module set, while which part each reader sees is C12's (D-110); no display or visualisation (D-07) |
 | C7 | Identity | Authentication; maps a session to the client and the person (D-12) | The list of organisations and routing to the right kernel; the vault for secrets (D-27); secrets kept per kind of kernel (D-57); the vault and the login map move with a relocation and go with a destruction (D-58) |
 | ~~C8~~ | ~~Agent runtime~~ | Withdrawn by D-08. The ID is not reused | |
 | ~~C9~~ | ~~Change tracker~~ | Withdrawn by D-109: it owned nothing of its own; its duty joined C3. The ID is not reused | |
 | C10 | Module lifecycle | Draft → freezing → installation (D-23); owns the draft workspace and the freeze gate, the one judge (D-60) | The install plan for chained versions; the behaviour-change report and the list of outgoing effects shown before installing; writing the kernel's register of the number of values (D-46) |
-| C11 | Doors out | Carries out outgoing effects: calls to outside systems, waking an agent, e-mail | Retries; never sends twice; runs the mappings (D-27); refuses every effect from a scenario; uses only secrets registered for its kernel's kind (D-57) |
-| C12 | Read gate | Enforces who may read what, at every door | Filters traces; the narrowest rights for agents (D-25) |
+| C11 | Doors out | Delivers outgoing effects: calls to outside systems, waking an agent, e-mail — **only delivers** content released by C12 (*narrowed by D-110*; before, it ran the mappings and asked C3 for their content) | Fills the fields of the mapping (D-27); retries; never sends twice; refuses every effect from a scenario; uses only secrets registered for its kernel's kind (D-57) |
+| C12 | Read gate | Enforces who may read what, at every door — **decides every release of meaning out, to any reader** (*widened by D-110*) | Filters traces; the narrowest rights for agents (D-25); alone calls the evaluator for meaning out (D-107); the content of outgoing messages, with the recipient as reader; which part of the schema each reader sees; files and rejection records; an export, with the organisation as reader (D-110) |
 
 ### Approval
 
@@ -173,8 +174,8 @@ Plus one **build tool**, not part of the running system: a checker that compares
 | Channel | How to talk: HTTP in both directions, e-mail | Mechanism (C6, C11) |
 | Mapping | Which data goes to which field, and back | Content in a module |
 
-- **Outgoing:** a message is a computed value, written with ordinary computed properties. No new transformation language.
-- **Incoming:** a mapping names which field of an incoming message becomes which property of an action. The action goes through the write gate as usual; if it cannot be mapped or breaks a rule, it is rejected and the reason goes back to the sender. The source of the action names the outside system and its message number.
+- **Outgoing:** a message is a computed value, written with ordinary computed properties. No new transformation language. *Sharpened by D-110:* its content is released by C12 with the recipient as reader; C11 only delivers ([main path 6](#main-paths)).
+- **Incoming:** a mapping names which field of an incoming message becomes which property of an action. Every incoming message, an answer to our own call included, comes in through C6 (D-110). The action goes through the write gate as usual; if it cannot be mapped or breaks a rule, it is rejected and the reason goes back to the sender. The source of the action names the outside system and its message number.
 - The only new form is the mapping itself: field ↔ property. **Its form is decided in [C2](3-components/c2-model-store/08-mappings.md#mappings)** (D-81): outgoing and incoming mappings, six fixed changes on the way in ("find or create" added by D-89), repeating parts in kinds of action, the outside system as actor with the installer's advance approval.
 - **Secrets** (passwords, API keys for outside systems) are kept in a vault held by C7, used by C11. Content names a secret, never holds it.
 - **v1 core:** HTTP both ways and e-mail; the mapping form; the vault. First uses: waking an agent, and Uniti to Uniti.
@@ -254,6 +255,7 @@ Installation in three phases:
 - **A read rule is a new form of content:** a yes/no rule in the standard's rule language that can refer to the reader. Proven in v1 first, then proposed to the standard, like reactions (CF-06). **Its form is decided in [C2](3-components/c2-model-store/09-read-rules.md#read-rules)** (D-82): the reader and the time of the question; one rule per concept, personal properties named; three layers, only the organisation may close; rights judged when reading.
 - **Closed unless opened.** Every module brings its own default read rules, so that installing it gives a sensible division of access. Properties marked as personal data (CONCEPT-20) stay closed unless opened explicitly.
 - **An agent reads with the narrowest rights** of the party it acts for and the limits of its workflow module.
+- **Every reader, every way out** (*widened by D-110*): the read gate judges meaning going out to people, agents, outside systems, the recipients of messages, and the organisation itself for an export (I-B4, [main paths](#main-paths)).
 - C12 never reuses a result filtered for one reader for another reader.
 - **The model itself** is read under the same rules, through the meta view (D-82): by default community modules are open to everyone, private modules open to the organisation's members and closed to outside parties; the organisation may close parts, such as a price formula.
 - *Assumption:* row-level rules over large reports may be slow; measured at implementation.
@@ -280,7 +282,73 @@ Installation in three phases:
 
 ### Main paths
 
-*(D-30)* Five paths. Every step names its component.
+*(D-30; restated by D-110)* **Every activity of the system is one trigger followed by one or more crossings of its boundary.** The paths are derived from them; a module only fills them with content. *Before D-110,* five paths were described one by one and patched by later decisions; nothing forbade a side way, such as C11 calling the evaluator and judging read rules on its own.
+
+**The boundary.** Inside: the kernel, the graph, and the mechanisms. Outside: people, agents, outside systems, operators.
+
+**Three crossings, each with one judge** — a closed list:
+
+| Crossing | Judge | Covers |
+|---|---|---|
+| **Facts in** | Write gate (C4) | Actions of people, agents, and outside systems; imports; a reaction's own actions; the cut of an installation (I-B2) |
+| **The model in** | Module lifecycle (C10) | Drafts, freezing, installing (I-B2) |
+| **Meaning out** | Read gate (C12) | Values and traces; reasons of rejection and error messages; the model read through the meta view; the schema of the doors per reader; files; rejection records; the content of outgoing messages; an export (I-B4) |
+
+**Three triggers** — a closed list:
+
+| Trigger | Examples |
+|---|---|
+| **A request from outside** | A person, an agent, an outside system, an import; a person's own step in the module lifecycle |
+| **Knowledge grows** | An action recorded changes the condition of a reaction (D-109) |
+| **Time passes** | A tick of C5's clock reaches a point of a timeline (D-108) |
+
+**Seven rules:**
+
+| # | Rule |
+|---|---|
+| 1 | **Nothing crosses without its judge** |
+| 2 | **Every activity is one trigger plus one or more crossings.** A path is only a derivation of them |
+| 3 | **Doors carry; they never judge meaning.** C6 and C11 carry and change shape — protocols, mappings, delivery exactly once. A door may refuse for a **mechanism** — no login, a rate limit, a size, an effect from a scenario — **never for meaning** |
+| 4 | **The system's own initiative is recorded first.** Whatever leaves on the system's initiative is preceded by a fact of decision through the write gate (D-22). An answer to a request is not recorded |
+| 5 | **Modules only fill.** The forms of content state *what*; triggers and crossings state *how*. A new path comes only with a new form of the system, and is named openly as widening |
+| 6 | **Only the judge makes a crossing.** Stated in the components' manifests and checked by the checker in CI ([Component declarations](#component-declarations)), as "only C12 calls the evaluator for outside askers" already is (D-107) |
+| 7 | **Only the boundary.** Cooperation inside goes on through declared doors between components — C4 asking C3, C5 asking C3 for the changes of conditions — not through paths |
+
+- **A judge decides a release; it need not carry every byte.** A whole item — a file, an export — passes whole once C12 has decided. Meaning that may be partly closed — answers, traces, rejection records, the content of a message — is filtered by C12.
+- **Determinism.** The same kernel log and the same module versions give the same state, the same decisions of reactions, and the same content of messages. What is not fixed enters only as a recorded input:
+
+| Source | Fixed by |
+|---|---|
+| The order of arrival | The order given by the write gate, guaranteed by the kernel (D-48) |
+| The recorded time | Given by the write gate; never goes back (path 1) |
+| "Now" for reactions | The tick of C5's clock (D-108); every firing recorded as an action (path 3) |
+| The outside world | Its answers recorded as facts (D-22) |
+| Agents | Their actions recorded with an actor and an approver (FACT-19, FACT-20) |
+| The compiler | Meaning never changes silently (D-64) |
+| The evaluator | No "now", no randomness, no AI (D-100, discipline 4) |
+
+- **The only output that is not fixed** is "not answered, too costly" for a question from outside, since it depends on the speed of the machine. It is never a value, and frozen rules are never cut (D-102).
+- **Outside the principle, named openly:**
+
+| What | Why |
+|---|---|
+| A file uploaded before its action | A waiting room, not yet testimony; an orphan file is removed ([C1](3-components/c1-kernel/01-concept.md), D-34); limits of size and rate at the door |
+| Technical logs for operators | Not meaning; they hold no personal values |
+| Relocation and backups | Move records that exist; no new content |
+| Publishing a module to Community OS | The model going out; placed when the module lifecycle (C10) is discussed |
+
+**The paths, derived:**
+
+| # | Path | Trigger → crossings |
+|---|---|---|
+| 1 | Write | A request from outside → facts in |
+| 2 | Read | A request from outside → meaning out |
+| 3 | Reaction | Knowledge grows or time passes → facts in (the decision, or facts recorded automatically) |
+| 4 | An agent's request | **Not a path of its own:** paths 1 and 2 with the agent's identity; waking an agent is path 6 |
+| 5 | Installing a version | A request from outside → the model in → facts in (the cut) |
+| 6 | **Effect out** (*added by D-110*) | Goes on from path 3, or from the approval of a proposal (a request from outside): a fact of decision → meaning out to its recipient, released by C12 → C11 delivers → an answer comes back through C6 as facts in |
+
+Every step names its component.
 
 **1. Write**
 
@@ -310,7 +378,9 @@ Installation in three phases:
 | 5 | C12 | Filters the result and the trace, marking closed parts "closed to you" |
 | 6 | C6 | Answers, stating *R* (CALC-47) |
 
-- **The read gate filters the output.** A summary may be open while its details are closed (D-25), so the evaluator reads everything and is fully trusted. *Except free questions* (D-100): C12 judges a free question before it is computed, and it reads only details the asker may read — *sharpened by D-107:* C12 alone calls the evaluator for people and agents, and judges in two layers, before computing and, before anything is released, on what was really read. The filter also covers error messages and the reasons of results that are not computable, because both may name a closed value.
+- **The read gate filters the output.** A summary may be open while its details are closed (D-25), so the evaluator reads everything and is fully trusted. *Except free questions* (D-100): C12 judges a free question before it is computed, and it reads only details the asker may read — *sharpened by D-107:* C12 alone calls the evaluator for people and agents (*widened by D-110:* for every reader outside), and judges in two layers, before computing and, before anything is released, on what was really read. The filter also covers error messages and the reasons of results that are not computable, because both may name a closed value.
+- **The schema of the API and MCP is meaning out too** (D-110): C6 builds the whole schema per module set (I-B3); C12 decides which part each reader sees, so that an agent sees only the tools and fields it may read (D-82).
+- **Files and rejection records** are fetched from the kernel by C12 and released by it (D-110): a file whole, by the read rules of the facts that refer to it (D-34); a rejection record filtered, as the answer to a writer (D-98).
 
 **3. Reaction**
 
@@ -319,20 +389,35 @@ Installation in three phases:
 | 1 | C3 | Keeps every condition as a timeline: an action changes it; time only reaches its points (*changed by D-109*) |
 | 2 | C5 | Asks C3 for the changes of conditions since the position and tick it reached — in order, with their cause — and decides what fires: from no to yes (*changed by D-109*) |
 | 3 | C4 | The reaction records **its own action**: the decision to send, or facts recorded automatically. Actor: **the system**, one entity per kernel, with the reaction named as basis of authority (D-94); approver: the installer of the version (D-23) |
-| 4 | C11 | Sends; the result is recorded through C4 (D-22) |
+
+A decision to send goes on as path 6 (*changed by D-110*; before, a step 4 here: "C11 sends").
 
 - **Reactions run after the action that set them off is stored, and the writer does not wait for them.** State (stock, balances, status) is a computed value and is right at once; reactions are only for what must happen.
 - **If a reaction's own action is rejected**, the rejection is recorded as usual and the responsible person is told (D-26). The reaction does not retry, because the result would be the same.
 
-**4. An agent's request**
+**4. An agent's request** — *not a path of its own since D-110:* an agent uses paths 1 and 2 with its own identity.
 
 - *Used by a person:* the agent comes in through MCP (C6); C7 recognises the agent and the person; it reads with the narrowest rights (C12); it writes through C4 as actor, on behalf of that person. An approval is given by the person from a door they use directly, never through the agent (D-26).
-- *Woken by a reaction:* the reaction records the decision (one task); C11 calls the agent platform with a one-time permission; the agent comes in through MCP with it and may do only what its workflow module states; every action names the task.
+- *Woken by a reaction:* the reaction records the decision (one task); by path 6, C11 calls the agent platform carrying **only the task and the one-time permission, no business data** (D-110); the agent comes in through MCP with it and may do only what its workflow module states; every action names the task.
 - **An approved proposal is recorded by the write gate automatically when the approval comes in**, with the proposer as actor and the approver as approver. All constraints are checked at that moment. If it is rejected (for example the stock is gone), the proposer and the approver are told; the proposal is then ended, and trying again is a new proposal (D-94).
+- **"Does the condition still hold"**, shown when a proposal is read (D-85), is meaning out: C12 asks C3 for it on path 2 (*changed by D-110*; before, C5 computed it).
 
 **5. Installing a version**
 
 Preparation (C10, C3, C6) → the cut, one fact in the order of C4 → clean-up (C3, C5). See [Module lifecycle](#module-lifecycle) (D-23).
+
+**6. Effect out** *(added by D-110)*
+
+| # | Component | What happens |
+|---|---|---|
+| 1 | C4 | A decision to send is recorded — by a reaction (path 3), or as an approved proposal for a message that needs judgement (D-27) |
+| 2 | C11, C12 | For the decision, C11 asks C12 for the content. C12 asks C3 for the content and the recipient, **computed at the position of the decision** as a frozen rule — never cut (D-102, D-107) — and judges it **with the recipient as reader** ([C2 read rules](3-components/c2-model-store/09-read-rules.md#read-rules), point 5). A part closed to the recipient: **nothing is released** |
+| 3 | C11 | Fills the fields of the mapping; sends exactly once, the identity of the decision fact as key (D-22); retries; refuses an effect from a scenario; uses only secrets registered for its kernel's kind (D-57) |
+| 4 | C4 | The result is recorded: sent, failed after giving up, or **not sent, since a part is closed to its recipient** — and then the responsible person is told (D-26) |
+| 5 | C6 | An answer from outside comes in as every message from outside does, through an incoming mapping, and goes to C4 as facts in (D-27, D-81) |
+
+- **The content of a message has two natures:** it is computed as a frozen rule that acts — never cut, at the position of the decision, so that it can be produced again exactly (D-107) — and released by the read gate like any meaning out. C12 calls the evaluator for it; C11 never does.
+- **An answer to our own call is a message from outside.** Between two Unitis, the effect out of one side is a request from outside on the other: the same path on both sides.
 
 ## Open
 
@@ -394,11 +479,11 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 
 - **From the write gate (D-97, case 6):** a reaction's own action carries a request key derived from its firing — the reaction, the action that set it off, the time of the condition — so that a firing repeated after a restart gets the first result.
 - **From the write gate (D-95, case 2):** when a workflow's limit per period is reached, reactions should not wake its agent again in that period — the count is a computed value, readable before waking — and the responsible person is told once, not once per rejection.
-- **From base modules (D-85):** whether the condition that set off a proposal still holds is computed by C5 when the proposal is read, and shown to the approver; it is never recorded.
 - **From the evaluator (D-104):** a condition not computable or empty does not fire, **and goes on a list of conditions that cannot be computed**, for the installer and agents; "does it still hold" not computable shows as "cannot tell"; C3 answers "when may this change" for every formula, so C5 schedules instead of checking periodically, and asks again when C9 names a new fact. *Changed by D-109:* C3 keeps conditions as timelines and C5 keeps no schedule.
 - **From the evaluator (D-107):** the list of conditions that cannot be computed is kept by C5; the evaluator only answers, with its reason. *Changed by D-109:* kept by C3, as a reading of the timelines of conditions.
 - **From the evaluator (D-108):** **the clock gives *T* only on its tick**, so that "when may this change" always has a bound — at worst the next tick; the size of the tick is decided here. A condition whose bound is only the next tick is checked at every tick, and is shown before installing. **The list of conditions that cannot be computed conflicts with the Studio's warning** to guard optional values with `exists` ([C2 rules](3-components/c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints)): a guarded condition turns a missing value into a silent "no" — to be resolved here, with the Studio's quality rules. Whether reactions run in a scenario kernel is decided here.
 - **From the evaluator (D-109):** C5 **holds the clock and decides what fires**; detecting when a condition changes is C3's ([knowing what changed](3-components/c3-evaluator.md#knowing-what-changed)). C5 asks C3's door 12 with the position and the tick it reached, and gets the changes of the timelines of conditions in order, one entry per action and per tick, each with its cause — an action, time reached, a new module set, or a redaction. C5 keeps no schedule. **Material, not decided** — the treatment per cause: proposed that a redaction does not fire, since it changes neither the world nor what is known of it, only what can be read; and that "not computable → yes" fires as "no → yes" does, since the need is real (a reorder).
+- **From the crossings and triggers (D-110):** C5 decides what fires and has it recorded through C4; what is sent follows as main path 6. C5 needs **no read rules of recipients**, and **"does the condition still hold" is not C5's** — C12 asks C3 for it when a proposal is read (changes D-85).
 - **The form of a reaction is decided in [C2](3-components/c2-model-store/07-reactions.md#reactions)** (D-80); the form in the paper test below is an earlier proposal. Left to C5: **a firing log with both times** — the basis of once per, of auditing, and of the list of firings set off by knowledge later corrected.
 - **The problem:** the graph can write the flows and logic for reactions, but events go into the kernel, and the kernel knows nothing about the graph. The PoC had no reactions; other systems usually hard-code them. See [log](../log.md#settled--do-not-revisit) for what is and is not new.
 - **The bridge is half there:** the gate already reads the graph at every action. A constraint refuses when its condition changes from *yes* to *no*; a reaction carries something out when its condition changes from *no* to *yes*. The kernel does not need to learn the graph: the bridge is the **gate** (for actions) plus a **time scheduler** (for time). *Changed by D-109:* the bridge is the evaluator, which keeps conditions as timelines; C5 holds the clock.
@@ -413,8 +498,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 
 ### C11 Doors out
 
-- **From reactions and read rules (D-80, D-82):** the content of an outgoing message follows the read rules of its recipient (a critical lab result sent to a doctor holds a patient's personal data); **a message holding a part closed to its recipient is not sent** — the failure is recorded as a fact and the responsible person told. The detail belongs here.
-- **From the evaluator (D-107):** the content and the recipient of a message are computed at the position of the decision to send it, not at the latest state, so that the body can be produced again exactly.
+- **Decided by D-110** ([main path 6](#main-paths)): C11 only delivers. The content of a message follows the read rules of its recipient (D-80, D-82) and is released by C12, computed at the position of the decision to send it (D-107); **a message holding a part closed to its recipient is not sent** — the result is recorded as a fact and the responsible person told. C11 never calls the evaluator and reads no read rules. Waking an agent carries only the task and the one-time permission. An answer to our call comes back through C6.
 - **A crack in D-22:** a message body is produced again from the facts, the module version, and the times. If the compiler or the evaluator changed meaning, a body produced again could differ from what was really sent. Closed for now by D-64 (meaning never changes silently); to be checked when C11 is discussed.
 
 ### C10 Module lifecycle
@@ -426,6 +510,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - **From the write gate (D-93, case 5):** proposals still waiting for approval that a new version would affect are named in the behaviour-change report, since an approved proposal is checked with the module set in force at approval.
 - **From the evaluator (D-105, D-106):** the behaviour-change report gains the numbers of the impact on real data — computed by C3 in the background during preparation, complete or openly partial; in the same preparation C3 builds the kept values of the next set, ready at the cut.
 - **From the evaluator (D-108):** examples of the kinds accept and reject are submitted by C10 through C4 in their example kernel, and compared by the evaluator; the decision to install comes after the preparation, so that the impact report is seen first.
+- **From the crossings and triggers (D-110):** publishing a module to Community OS is the model going out — named outside the three crossings for now, to be placed here.
 - **From the evaluator (D-107):** C10 calls the evaluator's doors 6 – 8 (examples, impact, the next set) and door 4 for quality rules over the meta view of a draft; the impact and the next set's values are computed in one pass, and during the preparation the evaluator keeps both sets up to date; the impact report shown to the person installing passes C12.
 
 ### C6 Doors (API and MCP)
@@ -435,7 +520,8 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - **From the evaluator (D-108):** the mechanical explanation in words — a trace with the graph's labels (D-103, point 6) — is produced at the doors; how an outside AI or system writes into a scenario kernel, assumptions in bulk included ("every price +10%"), with the graph's part D.
 - **From the evaluator (D-107):** the doors in never call the evaluator's answering doors directly; every reading by people and agents goes through C12 (only pinning kept values reaches the evaluator from the doors in). Limits on the number of questions an agent asks are the doors' rate limits.
 - **From paper test B (F10):** agents need the rejection records through MCP, under the read gate, to find patterns (the learning loop, Q-26).
-- **From read rules (D-82):** the schema of the API and MCP per reader, so that an agent sees only the tools and fields it may read.
+- **From read rules (D-82):** the schema of the API and MCP per reader, so that an agent sees only the tools and fields it may read. *Changed by D-110:* C6 builds the whole schema per module set; which part each reader sees is decided by C12.
+- **From the crossings and triggers (D-110):** C6 is **the one way in for every message from outside**, answers to our own calls included; it carries and changes shape, and refuses only for a mechanism (no login, a rate limit, a size), never for meaning. A file uploaded before its action waits as in a waiting room, not yet testimony, with limits of size and rate at the door.
 - **From agent workflows (D-83):** the list of MCP tools per workflow.
 - **Navigating documents by meaning** (parked from the kernel, D-34): the archive takes the structure of the modules' meaning; people and agents navigate it that way, while files stay flat in the kernel. Shared with C3 and C12.
 
@@ -471,6 +557,7 @@ Decided in [§1](1-scope.md#users) (D-12): identity recognises both the **client
 - **From the evaluator (D-103):** inference by subtraction — a total open while some of its details are open reveals the rest, with or without a trace (payroll: the total of ten salaries and nine of them).
 - **From the evaluator (D-104):** a read rule whose condition is not computable or empty means closed.
 - **From the evaluator (D-107):** C12 alone calls the evaluator for outside askers ([C3 doors](3-components/c3-evaluator.md#the-evaluators-doors), doors 1 and 2) — the one path for meaning out; it judges in two layers, the second on the readable things the evaluator reports it really read per cell, stopping at a computed property of a module; a free question identical to a computed property, by fingerprint, is judged by that property's read rule; the impact report shown to the person installing is filtered by that person's read rules; the cost of the second layer for a large report is measured in the joint session on storage and speed.
+- **From the crossings and triggers (D-110):** C12 is **the judge of meaning out to any reader**, and its duty widens accordingly: the content of outgoing messages, with the recipient as reader, asked of C3 at the position of the decision as a frozen rule, never cut; calls to outside systems; which part of the schema of the doors each reader sees; files and rejection records, fetched from the kernel; "does the condition still hold" when a proposal is read; an export, with **the organisation itself as reader**, released on the approval recorded. A whole item — a file, an export — is decided and passes whole; meaning that may be partly closed is filtered. How C12 calls C3 for a message, and its doors, are decided when C12 is designed.
 - **From the write gate (D-98):** the answer to a writer and every reading of a rejection record are filtered — entities, times, and values the reader may not read marked "closed to you"; a constraint's address and message stay.
 
 ### Agents (notes)

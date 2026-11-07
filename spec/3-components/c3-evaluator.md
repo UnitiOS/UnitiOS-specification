@@ -1,6 +1,6 @@
 # C3 — Evaluator
 
-*Component file, started 4 Nov 2026. Its place in the system: [§2 Components](../2-architecture.md#components) (D-20). Its paths: [§2 Main paths](../2-architecture.md#main-paths), paths 1, 2, 3, and 5 (D-30). Its place in the order of work: D-91.*
+*Component file, started 4 Nov 2026. Its place in the system: [§2 Components](../2-architecture.md#components) (D-20). Its paths: [§2 Main paths](../2-architecture.md#main-paths), paths 1, 2, 3, 5, and 6 (D-30, D-110). Its place in the order of work: D-91.*
 
 ## Specification
 
@@ -68,7 +68,7 @@ A free question is **only an answer**: never used by a constraint, a reaction, o
 | C2 Model store (the compiler) | Judges whether every formula is valid, a free question included | Only runs formulas |
 | ~~C9 Change tracker~~ | Withdrawn by D-109; its duty is the evaluator's | Knows what an action affects ([knowing what changed](#knowing-what-changed)) |
 | C4 Write gate | Decides the outcome: recorded or rejected | Computes constraints and the fixed formulas of limits |
-| C12 Read gate | Alone calls the evaluator for outside askers; judges a question before it is computed and on what it really read; filters the output (D-107) | Computes everything for frozen rules |
+| C12 Read gate | Alone calls the evaluator for outside askers; judges a question before it is computed and on what it really read; filters the output (D-107); *widened by D-110:* for every reader outside, the recipients of messages included | Computes everything for frozen rules |
 | C5 Reactions and clock | Holds the clock and gives *T*; decides what fires (D-109) | Never knows "now"; keeps the conditions of reactions as timelines and reports their changes (D-109) |
 | C10 Module lifecycle | Decides freezing and installing | Computes the preview, the examples, and the behaviour change |
 | Agents and people | Reach it only through the doors (C6) and the read gate, which alone calls it for them (D-107) | Is never called directly |
@@ -450,9 +450,11 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 | Formulas | Ordinary readings, reports asked ad hoc, free questions, drafts in a preview | Only frozen rules and the fixed formulas of mechanisms (D-100) |
 | Limit on cost | Applies: "not answered, too costly" (D-102) | Never cut (D-102) |
 | Freshness | A kept result may be served, marked (D-102) | What judges — constraints, conditions of reactions, read rules, "does it still hold" — always reads the latest state. **The content of an outgoing message is computed at the position of the decision to send it**, so that it can be produced again exactly (D-22; found in case 7) |
+
+*Sharpened by D-110:* the content of an outgoing message and "does it still hold" are asked by C12, since they go out to a reader; they are still computed as the inside group computes — frozen, never cut — and released by C12 like any meaning out.
 | Reading rights | Checked in two layers (point 3) | Everything computed; the output filtered on its way out (D-25) |
 
-2. **The read gate wraps the evaluator.** For outside askers every door that answers — 1, 2, and 5 and 6 when people or agents ask — is called **only by C12**; the doors in (C6) never call them directly, and reach only door 10, for managing. As the write gate is the one path for facts in, the read gate is the one path for meaning out. The rule is stated in the components' manifests, so that the checker in CI can enforce it ([§2, Component declarations](../2-architecture.md#component-declarations)), and does not rest on discipline alone. Components inside call the evaluator directly. **The graph and the kernel never call it**: quality rules over the meta view are computed at the call of C10, otherwise the graph and the evaluator would each depend on the other.
+2. **The read gate wraps the evaluator.** For outside askers every door that answers — 1, 2, and 5 and 6 when people or agents ask — is called **only by C12**; the doors in (C6) never call them directly, and reach only door 10, for managing. As the write gate is the one path for facts in, the read gate is the one path for meaning out — *widened by D-110* to every reader: the recipients of messages, outside systems, and the organisation for an export too ([§2, Main paths](../2-architecture.md#main-paths)); nothing computed for a reader outside leaves except through C12. The rule is stated in the components' manifests, so that the checker in CI can enforce it ([§2, Component declarations](../2-architecture.md#component-declarations)), and does not rest on discipline alone. Components inside call the evaluator directly. **The graph and the kernel never call it**: quality rules over the meta view are computed at the call of C10, otherwise the graph and the evaluator would each depend on the other.
 
 3. **Reading rights in two layers** — *sharpens discipline 8 of D-100 and point 5 of D-101.* "Judged before computing" alone cannot decide a read rule that depends on the entity: a teacher who may read only the grades of their own class asks the average grade per class, and before computing it is not known which classes the formula will touch.
 
@@ -474,7 +476,7 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 | 2 | **Trace and explanation** | C12 only | An answer, a kind of explanation, a depth (D-103) → a tree, every node tagged with its readable thing | Rare, on request; costs about as much as computing the question again. A person waits |
 | | ***From inside*** | | | |
 | 3 | **Check constraints, plus this action** | C4 only, "check only" included (D-98) | An action not yet recorded and position *N*; the evaluator decides the entities and times to read (*changed by D-109*) → per constraint: met or not, its reason, the place it failed (D-78); and **the read set** (D-97): entities and times, **the collections gone through with their condition** ("every rental whose item is this tent"), and conditions with their outcome ("stock ≥ 0: yes"). Never a kept value behind *N* (D-106) | Once per action: about 6,000 a day — about 0.2 a second over a working day of ten hours, peaks about 2, migration 40; the insurer about 15, peaks about 150. **The writer waits** |
-| 4 | **Compute a frozen rule** | C4 (the totals of limits); C5 (the totals before waking an agent, "does it still hold"; no longer conditions of reactions, D-109); C12 (conditions of read rules); C11 (the content and the recipient of a message); C10 (quality rules over the meta view of a draft) | A frozen formula, its entity and parameters, a point of asking → the honest answer (D-104), which each caller maps | **The most frequent**: the conditions of read rules for every answer, more with layer 2. Each call light, from kept values. *Since D-109* the about 60,000 conditions of reactions a day ([reactions paper test](../../appendix/reactions-paper-test.md) §4) are updates of timelines inside, not calls |
+| 4 | **Compute a frozen rule** | C4 (the totals of limits); C5 (the totals before waking an agent; no longer conditions of reactions, D-109, nor "does it still hold", D-110); C12 (conditions of read rules; *since D-110* the content and the recipient of a message, and "does it still hold" when a proposal is read — before, C11 and C5); C10 (quality rules over the meta view of a draft) | A frozen formula, its entity and parameters, a point of asking → the honest answer (D-104), which each caller maps | **The most frequent**: the conditions of read rules for every answer, more with layer 2. Each call light, from kept values. *Since D-109* the about 60,000 conditions of reactions a day ([reactions paper test](../../appendix/reactions-paper-test.md) §4) are updates of timelines inside, not calls |
 | 5 | **When may this change** | The evaluator itself, for kept values and timelines; people and agents through C12 ("valid until …"); no longer C5 (D-109) | A formula, an entity, *R* → the earliest *T* at which its result may change (D-104) | Light; mostly inside the evaluator |
 | | ***Modules*** | | | |
 | 6 | **Run examples** | C10 (the freeze gate; an organisation's acceptance tests); the Studio and agents through C12 | Compute examples → their results; accept and reject examples → the outcome C4 gave; each equal or not to the expected result by the standard's rules of equality (D-105, D-108) | At every freeze; small each, but many |
@@ -658,7 +660,7 @@ A division of the work inside one component, not new components. How it is built
 | Door | Change |
 |---|---|
 | 3. Check constraints, plus this action | In: the action and position *N*; the evaluator decides the entities and times (point 4) |
-| 4. Compute a frozen rule | C5 no longer computes conditions of reactions through it; it still asks the totals before waking an agent and "does it still hold" (D-85) |
+| 4. Compute a frozen rule | C5 no longer computes conditions of reactions through it; it still asks the totals before waking an agent and "does it still hold" (D-85) — *changed by D-110:* "does it still hold" is asked by C12 |
 | 5. When may this change | For the evaluator itself, and "valid until …" through C12; no longer a schedule of C5 |
 | 9. News of a change | **Withdrawn:** the evaluator follows the stream itself, redactions included. The number is not reused |
 | **11. Still valid?** | New (point 4) |

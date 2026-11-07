@@ -48,8 +48,8 @@
 | 18 | C3 (C9 until D-109) | Which reaction conditions read *X* | c | D-80 |
 | 19 | C3 (C9 until D-109) | What read rules read, for changes of position | c | D-82 |
 | 20 | C5; C3 for the condition and its time plan (D-109) | A reaction: condition, time plan (a moment that can be computed, or periodic), once per, late, gather, consequence | c | D-80 |
-| 21 | C5 | The condition behind a proposal, to compute whether it still holds | c | D-85 |
-| 22 | C6 | The schema per concept and per reader | c | D-70, D-82 |
+| 21 | C12 (C5 until D-110) | The condition behind a proposal, to compute whether it still holds when the proposal is read | c | D-85, D-110 |
+| 22 | C6 | The schema per concept — the whole, per set; which part each reader sees is C12's, through door 33 (*changed by D-110*; before, per reader) | c | D-70, D-82, D-110 |
 | 23 | C6 | One tool and endpoint per kind of action; the tools of a workflow | c | D-71, D-83 |
 | 24 | C6 | Points of entry and their mappings; documentation for outside developers | c | D-81 |
 | 25 | C6 | Hints of requirements from constraints | c | D-70, D-73 |
@@ -58,9 +58,9 @@
 | 28 | C7 | The outside systems and names of secrets a set needs | c | D-81 |
 | 29 | C7 | The workflow of a task or permission | c | D-83 |
 | 30 | C7 | The concepts of actors, for mapping logins | c | D-85 |
-| 31 | C11 | Outgoing mappings and their content plans | c | D-81 |
-| 32 | C11 | Read rules for recipients | c | D-82 |
-| 33 | C12 | The effective read rules per readable thing, parts of the model included through the meta view | c | D-82 |
+| 31 | C11, C12 | Outgoing mappings: for C11, the channel, the destination, and the fields; for C12, the rules of the content and of the recipient, to ask C3 (*changed by D-110*; before, C11 alone, with the content plans) | c | D-81, D-110 |
+| ~~32~~ | ~~C11~~ | *Withdrawn by D-110:* a recipient is a reader, judged by C12 through door 33. The number is not reused | | |
+| 33 | C12 | The effective read rules per readable thing, parts of the model included through the meta view — for every reader, recipients of messages and the schema of the doors included (D-110) | c | D-82, D-110 |
 | 34 | C12 | A workflow's read limits | c | D-83 |
 | 35 | C12 | Personal data marks; the properties that refer to files | c | D-70, D-85 |
 | 36 | C10 | The number of values per property, for the kernel's register | b | D-46, D-70 |
