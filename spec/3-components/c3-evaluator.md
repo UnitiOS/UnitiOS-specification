@@ -716,4 +716,6 @@ Agreed by Fareza on 4 Nov 2026, after studying the first design and both prototy
 
 ### For the joint session on storage and speed
 
-- Shares Q-05 with C1 ([§2 Open](../2-architecture.md#open)): the numbers of what is kept ready (D-106) and of the doors' load (D-107), including the cost of the second layer of reading rights. The dependency index and step-by-step updates are described in the [reactions paper test](../../appendix/reactions-paper-test.md) §4. Since D-109, also the load of following the stream and of doors 11 and 12.
+*Its plan:* [C1, plan of the joint session](c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed) (D-111). The evaluator's questions are in its parts S1, S2, S5, and S6.
+
+- Shares Q-05 with C1 ([C1 Open](c1-kernel/README.md#open), moved from §2 on 8 Nov 2026): the numbers of what is kept ready (D-106) and of the doors' load (D-107), including the cost of the second layer of reading rights. The dependency index and step-by-step updates are described in the [reactions paper test](../../appendix/reactions-paper-test.md) §4. Since D-109, also the load of following the stream and of doors 11 and 12.

@@ -15,6 +15,10 @@ The specification of the component, one file per part, in reading order. *Split 
 
 ## Open
 
+### Q-05 — How the kernel stays fast as facts grow
+
+Moved from [§2](../../2-architecture.md#open) when the joint session on storage and speed was planned (8 Nov 2026). How does the kernel stay fast as facts grow (storage, incremental evaluation, projections)? The PoC was never tested with large data. Measured, not only analysed (D-49): a load map per component, then a thin slice at Nusantara's size and a large insurer's. Shared with C3. Answered in the joint session, by its [plan](#plan-of-the-joint-session-on-storage-and-speed) (D-111), and closed in its part S9.
+
 ### Discussion plan
 
 Agreed by Fareza on 28 Oct 2026 as the order of the kernel discussion. It may change as the discussion goes; topics may be answered early or added.
@@ -29,22 +33,38 @@ The order runs from the abstract to the concrete — concept → boundaries → 
 
 **D. Doors** — decided on 29 Oct 2026 (D-48); see Specification.
 
-**E. Physical form and scale** — postponed by D-47: discussed after the graph and the evaluator, as one session on storage and speed for the kernel and the evaluator; the graph's part F (load, technology) joins it (D-91). Before the physical design is locked, a **thin slice** (the kernel, the write gate, and a little of the evaluator) is measured with data of Nusantara's size and then of a large insurer (D-49).
+**E. Physical form and scale** and **F. Closing** — postponed by D-47: discussed after the graph and the evaluator. *Since D-111:* **one joint session on storage and speed**, with the evaluator (C3), the numbers of the write gate (C4), and the graph's part F (load and technology, D-91), by the [plan below](#plan-of-the-joint-session-on-storage-and-speed), which replaces the topics E1 – E4 and F1 – F3 listed here before. Its result for the kernel is written in two new part files of this folder: physical form, and closing. Before the physical design is locked, a **thin slice** (the kernel, the write gate, and a little of the evaluator) is measured with data of Nusantara's size and then of a large insurer (D-49).
 
-| Topic | Main question |
+### Plan of the joint session on storage and speed
+
+*(D-111)* Agreed by Fareza on 8 Nov 2026. This session differs from the earlier ones: it measures, builds small prototypes of the core, and decides part of the technology — under looser rules of testing for this session only (D-112), with most of §5 moved here (D-113).
+
+**Principles of the session**
+
+| # | Principle |
 |---|---|
-| E1. Measurable targets | Reference numbers for speed and size: Nusantara, then many organisations on one infrastructure (with Q-05, Q-25 in [§2](../../2-architecture.md#open)) |
-| E2. Technology | PostgreSQL behind a replaceable interface, or XTDB; the first design's reason ("versioned per statement, not per document") checked again |
-| E3. Physical structure | Tables, indexes, partitions (per organisation, per area, per time), archive of old history |
-| E4. Enterprise reliability | Backup, recovery to a point in time, replication, upgrades without stopping, encryption |
+| 1 | **Targets first, then analysis, then measuring, then deciding.** Nothing is measured before its target and its failure criterion are written down |
+| 2 | **Three layers, with no compromise between them** (proposed by Fareza): the **logical layer** — facts with two times, actions, the kernel's doors — follows the needs of the system, people, and agents; it is decided and is not changed here. **The storage of truth** (the log) follows the machine, within the limits of safety and lasting. **Derived storage** follows the machine alone, and can be dropped and rebuilt |
+| 3 | **Three needs of access**, served apart where measuring demands it: **appending** to the log; **transactional reading**, never behind for the write gate; **analytical reading**, which may be behind if the answer is marked (D-102) |
+| 4 | **Tests under D-112**, only for the core already designed: the kernel, the write gate, the evaluator, the graph's compiler |
+| 5 | **Two steps:** Nusantara's size first, then the insurer's (D-49) |
+| 6 | **What is proved:** that the core of the architecture holds in speed and scale — not the whole architecture. Reactions, agents, and doors are not tested here; the paper test across the main paths follows the session (D-91) |
 
-**F. Closing** — after part E (D-47).
+**The limits of the storage of truth** (principle 2), named by Claude and agreed: facts only added, and that enforced, not only hoped for (D-37); redaction of a value in v1 (D-55), which formats that cannot be changed make hard; export and relocation that can be verified (D-58); lasting for decades and easy to move, with as little reliance on outside systems as possible; and the warning of the first design that the kernel cannot be fixed later ([relation to the first design](#relation-to-the-first-kernel-design)).
 
-| Topic | Main question |
-|---|---|
-| F1. What the PoC leaves | Which frame is reused, which parts are rewritten |
-| F2. Minimal mechanical tests | Conformance examples, guard tests, a replay that gives identical results |
-| F3. Recording | This file complete; questions moved here answered |
+**Parts**
+
+| Part | Main question | Content | Result |
+|---|---|---|---|
+| **S1. Reference loads and targets** | How fast and how large, and when has the architecture failed? | The insurer's profile, written in [§6](../../6-implementation.md#testing) with the other reference loads; how many questions a day people and agents ask (D-107); many organisations on one infrastructure; targets per path — above all the writer waiting for the write gate and a person waiting for an answer — migration of about 40 actions a second (Q-25 in [C4](../c4-write-gate.md#open)), and how far a follower of the stream may fall behind. **Failure criteria, and which decision is reopened if each fails** — for example: storing one at a time with the order guard too slow → the order (D-48, D-97); kept values not keeping up with writing → D-106; storage by fact too slow even with projections → the kernel's form of storage, never its meaning | Targets and failure criteria |
+| **S2. The shape of the work** | Which layer and which need of access does what, and how is the work split between the kernel and the evaluator? | The unit of the storage of truth: a row per fact, or a record per action with derived indexes; who joins two properties at once ([door 3](04-doors.md#doors)); the evaluator in memory, or rules translated for the database, and which filters the kernel may run ([C3](../c3-evaluator.md#concept-and-boundaries), discipline 2); **who owns an analytical copy** — facts rearranged are the kernel's, summaries the evaluator's; where kept values and timelines are stored (D-106); the grain of the read set and when hot items are queued (D-97) | Hypotheses to measure |
+| **S3. Candidates for the stack** | Which choices pass the principles of the system? | Per layer and need of access: the storage of truth, transactional reading, analytical reading (one engine for all, or separate engines), the graph (structures in memory or a graph database), the language. Filter: deterministic, only added, two times, enterprise reliability, as little reliance on outside systems as possible, an ecosystem and people who know it. First candidates already named: PostgreSQL behind the kernel's own interface, and XTDB, with the first design's reason weighed again ("versioned per statement, not per document"); open to others where the filter gives a reason | Two or three finalists per choice |
+| **S4. The test bench** | With what is it measured, and how is it known to be right? | A generator of synthetic data, written as modules, for Nusantara and the insurer (a test kernel never copies real data); **the judge of correctness:** the standard's conformance cases and its reference calculator — fast but different is a failure; measuring tools; how much of the graph's compiler the thin slice needs — a small prototype compiler, or a minimal model written by hand | Shared tools (D-112) |
+| **S5. The thin slice at Nusantara's size** | Do the core paths meet the targets? | Writing: the order guard, checking in parallel, "still valid?"; transactional reading; kept values updated per action; following the stream of changes; a heavy report at two times — for every finalist | Numbers per finalist |
+| **S6. The insurer's scale** | Does the core hold where two times press hardest? | Long histories and backdated changes; hot items (a policy's cap read by every claim); data that does not fit in memory; the bulk mode of migration; many organisations; the cost of the second layer of reading rights for a large report (D-107) | Numbers; finalists dropped |
+| **S7. Physical form and reliability, per layer** | How is the data stored and kept at the level of an enterprise? | Tables, indexes, partitions (per organisation, per area, per time), archive of old history; an index on outside identifiers (D-81); **redaction in the storage of truth**; backup, recovery to a point in time, replication, upgrades without stopping, encryption; export and relocation that can be verified (D-58) | The kernel's physical design |
+| **S8. The stack** | Which stack does v1 use? | The language, the storage per layer, the graph's technology, tooling (D-113); how the API and MCP are produced only checked for feasibility, its detail with C6; access to language models closed briefly, since agents run outside v1 (D-08) | Q-15 answered |
+| **S9. Closing** | What is left to close? | What the PoC leaves — which frame is reused, which parts are rewritten (Q-16); minimal mechanical tests: conformance examples, guard tests, a replay that gives identical results; consistency: everything deferred to this session in the kernel, the graph, the evaluator, and the write gate answered, Q-05 closed. **Not here:** closing the graph as a whole, which waits for its part E with C10 (D-91) | Q-16 answered; this file complete |
 
 **Not kernel topics** — parked when they come up, and noted for their owner: the current state, projections, and the speed of computing reports (C3 evaluator); what a change affects (C3 evaluator, D-109; C9 withdrawn); judging business rules and proof of approval (C4 write gate); who may read what (C12 read gate); login and secrets (C7 identity).
 
@@ -76,7 +96,7 @@ The order runs from the abstract to the concrete — concept → boundaries → 
 Found by the consistency check of D-90; for the kernel and C5, not decided:
 
 - The text of [Doors](04-doors.md#doors) says only C4, C3, C9, and C10 call the kernel, and that doors, identity, the read gate, and reactions never touch it directly. The table of doors names more callers: C5 and export (door 6, stream of changes; §2's main path 3 also starts from "C9 or C5"); C6 and "the read path" (door 7, attachments); C7 and operator procedures (door 9, managing kernels); C12, redaction, and migration (door 10, who refers to this entity); audit (door 8). Some are procedures, not components. To align when C5, C6, C7, C12 and the joint session on storage and speed are discussed: either the text widens, or those callers go through C3 or C4. *(Widened on 3 Nov 2026 by a consistency check; first noted for C5 only.)* *Since D-109:* door 6 is followed by C3 alone for meaning, and by export; C5 gets changes of conditions from C3, and main path 3 starts from C3. *Since D-110:* doors 7 and 8 are called by C12, which releases files and rejection records; export follows door 6 once C12 has released it. Left: C7 and operator procedures (door 9), redaction and migration (door 10).
-- Q-05 (speed of the kernel) is still under Open in [§2](../../2-architecture.md#open), though this file exists; it moves here, or to C3, when part E starts. Q-25 (speed of the write gate and the kernel) moved to [C4](../c4-write-gate.md#open) on 3 Nov 2026.
+- Q-05 (speed of the kernel) moved [here](#q-05--how-the-kernel-stays-fast-as-facts-grow) from §2 on 8 Nov 2026, when the joint session was planned. Q-25 (speed of the write gate and the kernel) moved to [C4](../c4-write-gate.md#open) on 3 Nov 2026.
 
 ### How sure we are (29 Oct 2026)
 

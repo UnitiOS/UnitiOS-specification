@@ -17,10 +17,22 @@
 | Stage | When | What |
 |---|---|---|
 | 1. A load map on paper | From the kernel on, in every component as it is designed | Each component lists its operations, how often they run, the size of their data, and which are expensive |
-| 2. A thin slice measured | In the joint session on storage and speed (D-47), before the physical design is locked | A small prototype of the core — kernel, write gate, part of the evaluator — filled with data of a reference load, to measure instead of guessing |
+| 2. A thin slice measured | In the joint session on storage and speed (D-47), before the physical design is locked; by its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed) (D-111) | A small prototype of the core — kernel, write gate, part of the evaluator — filled with data of a reference load, to measure instead of guessing |
 | 3. A load test of the whole system | During implementation | All components together, with several organisations at once |
 
-  **Four reference loads**, the same for every component: a small organisation; Nusantara (about 6,000 actions and 150,000 facts a day, three years to migrate); **a large insurer** (sketch, all assumptions: about 3 million policies, perhaps 200,000–500,000 actions and 5–15 million facts a day — 50 to 100 times Nusantara; chosen because insurance leans hardest on two times: backdated policy changes, contracts that live for years, premiums computed again, claims corrected, reports to regulators as known at a closing date); and many organisations on one infrastructure. The insurer's profile is drafted in §4 before the joint session; the thin slice is measured first at Nusantara's size, then at the insurer's.
+  **Four reference loads**, the same for every component: a small organisation; Nusantara (about 6,000 actions and 150,000 facts a day, three years to migrate); **a large insurer** (sketch, all assumptions: about 3 million policies, perhaps 200,000–500,000 actions and 5–15 million facts a day — 50 to 100 times Nusantara; chosen because insurance leans hardest on two times: backdated policy changes, contracts that live for years, premiums computed again, claims corrected, reports to regulators as known at a closing date); and many organisations on one infrastructure. The insurer's profile is written here, as the first part of the joint session (D-111; before, it was to be drafted in §4 before the session); the thin slice is measured first at Nusantara's size, then at the insurer's.
+- **Added by D-112: looser rules for the joint session on storage and speed, for that session only.**
+
+  | Rule | Under D-03 | In the joint session |
+  |---|---|---|
+  | When a check is made | Only when analysis cannot decide | Also to **confirm** an analysis, and to **compare choices** side by side |
+  | Number of checks | One per question | Several per question |
+  | Code | Discarded after its check | **Shared tools** (a data generator, measuring tools) reused across checks until the session closes; never product code |
+  | Scope | One question | **Kept:** each check names its question, its time limit, and its failure criterion before it starts |
+  | What is touched | — | Only the core already designed: the kernel, the write gate, the evaluator, the graph's compiler |
+  | Result | A decision in the specification | **Kept:** decisions and numbers, never a prototype |
+
+  When the session closes, D-03 holds again unchanged.
 - **Added by D-14:** the outside agent's capability is tested, and must pass, as a completion criterion of v1 ([§1](1-scope.md#when-v1-is-done), criterion 8). This is the one test beyond the mechanical tests.
 
 ## Open

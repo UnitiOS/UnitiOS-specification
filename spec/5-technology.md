@@ -1,14 +1,24 @@
 # §5 — Technology
 
-**Status: Not started.** Filled after §1, §2, and the components, because technology is chosen from what the components need.
+**Status: Not started.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below.
 
 ## Specification
 
-Nothing decided yet.
+*(D-113)* **Where each item of this section is decided:**
+
+| Item | Where |
+|---|---|
+| 1. Programming language(s) | The joint session, part S8, after measuring: the speed of the evaluator depends on it, so numbers without it mean little |
+| 2. Storage for the kernel (C1) and the model store (C2) | The joint session, per layer and need of access (parts S2, S3, S8) |
+| 3. How the API and MCP are produced (C6) | Only checked for feasibility in the joint session; its detail with C6 |
+| 4. Language-model access for agents | Closed briefly in the joint session: agents run outside v1 as MCP clients (D-08) |
+| 5. Tooling | The joint session, following the language |
+
+**Risk accepted openly:** six components are not designed yet (C5, C6, C7, C10, C11, C12), and one of them may ask for something the chosen stack cannot give. Judged by Claude when the change was agreed: **doors in (C6)** may press on the choice — generating the API and MCP from the graph, and a mature MCP library; the others are unlikely to (a scheduler, authentication by common practice, sending exactly once with a transactional database, filtering and module lifecycle resting on the evaluator and the compiler tested in the session).
 
 ## Open
 
-For each decision: what was chosen, why, what was rejected, and the known risk.
+For each decision: what was chosen, why, what was rejected, and the known risk. Where each is decided: see Specification (D-113).
 
 1. Programming language(s).
 2. Storage for the kernel (C1) and the model store (C2).

@@ -87,7 +87,7 @@ Precedents (checked 30 Oct 2026): Salesforce's metadata-driven kernel and its me
 
 **E. Quality** — *with C10 module lifecycle (D-91).* Examples as contracts (`form/08`); health of the graph (the PoC's six diagnoses, P2 §2.7, and what else is needed); where the one judge sits, and the boundary with C10.
 
-**F. Load and closing** — *load and technology in the joint session on storage and speed with C1 and C3; closing after part E (D-91).* Load map (D-49); **technology** (graph database or structures in memory, where the store lives; measured where needed); what the PoC leaves (the file store, the seal, the transcript, the computed catalog); minimal mechanical tests; recording.
+**F. Load and closing** — *load and technology in the joint session on storage and speed with C1 and C3, by its [plan](../c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed) (D-111), parts S2, S3, and S8; closing after part E (D-91).* Load map (D-49); **technology** (graph database or structures in memory, where the store lives; measured where needed); what the PoC leaves (the file store, the seal, the transcript, the computed catalog); minimal mechanical tests; recording.
 
 **Not graph topics** — parked when they come up: the procedures of drafting, freezing, and installing (C10); running rules (C3); tracking changes at run time (C3, D-109; C9 withdrawn); enforcing read rules (C12); the detail of generating the API and MCP (C6); governance of the community (D-24).
 

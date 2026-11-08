@@ -444,14 +444,13 @@ Nothing is left to decide for the architecture itself. Questions that belong to 
 
 | ID | Question | Component |
 |---|---|---|
-| Q-05 | How does the kernel stay fast as facts grow (storage, incremental evaluation, projections)? The PoC was never tested with large data. Measured, not only analysed (D-49): a load map per component, then a thin slice at Nusantara's size and a large insurer's, in the joint session on storage and speed (D-47) | C1, C3 |
 | Q-06 | How does the API stay stable when a module moves to a new version? Basis: a frozen version never changes (CHANGE-1), and users are not affected until they choose to move (CHANGE-15) | C6 |
 | Q-07 | Which authentication mechanism, and how is a session mapped to an acting entity? | C7 |
 | Q-13 | The exact read and write tools exposed through MCP, and how the identity of an agent limits them (roles: D-08) | C6, C7 |
 | Q-19 | What counts as one component, what technical form the manifest takes, and what is the best way to declare and check it? To be discussed in technical detail | Component declarations |
 | Q-27 | **Authenticity of module packages:** a fingerprint proves a package is whole, not that its owner froze it. Are versions signed by their home store, and how is a signature checked when a package comes from any source (D-24, D-62)? | §4 (security) |
 
-*Moved:* Q-03 to [C2](3-components/c2-model-store/README.md#open) (D-90); Q-25 and Q-30 to [C4](3-components/c4-write-gate.md#open), when its file was created (3 Nov 2026); Q-30 answered there by D-96, with the notes gathered for C4. The notes gathered for C3 moved to [C3](3-components/c3-evaluator.md#notes) when its file was created (4 Nov 2026).
+*Moved:* Q-03 to [C2](3-components/c2-model-store/README.md#open) (D-90); Q-25 and Q-30 to [C4](3-components/c4-write-gate.md#open), when its file was created (3 Nov 2026); Q-30 answered there by D-96, with the notes gathered for C4. The notes gathered for C3 moved to [C3](3-components/c3-evaluator.md#notes) when its file was created (4 Nov 2026). Q-05 to [C1](3-components/c1-kernel/README.md#open), when the joint session on storage and speed was planned (8 Nov 2026, D-111).
 
 ## Notes
 

@@ -297,7 +297,7 @@
 
 ### Q-25 — The speed target for the write gate and the kernel
 
-Moved from [§2](../2-architecture.md#open) when this file was created. Proposed reference: three years of Nusantara-scale data (about 6.5 million actions, an assumption) migrated in one weekend, about 40 actions per second sustained (D-29). Measured in the joint session on storage and speed (D-49, D-91).
+Moved from [§2](../2-architecture.md#open) when this file was created. Proposed reference: three years of Nusantara-scale data (about 6.5 million actions, an assumption) migrated in one weekend, about 40 actions per second sustained (D-29). Measured in the joint session on storage and speed (D-49, D-91), by its [plan](c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed) (D-111): the target in part S1; the grain of the read set and when hot items are queued (D-97) in part S2.
 
 ### Discussion plan
 
