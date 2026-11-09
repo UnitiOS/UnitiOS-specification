@@ -500,7 +500,7 @@ Not a door of the evaluator: an agent's attempts in a scenario go through C4 (D-
 | **Doors 7 and 8 in one pass** | The impact needs the next set's values anyway. **During the preparation, following the stream updates both sets** (door 9 until D-109), the installed and the next; otherwise the next set's values are behind at the cut, and writing slows after every installation (found in case 3) |
 | **The impact report is filtered** | It holds real numbers, so the report shown to the person installing passes C12 by that person's read rules |
 | **A bulk mode for migration** | Values read by constraints are still updated per action; the others are built at the end (the duty "a bulk mode" in [§2, Components](../2-architecture.md#components); found in case 5) |
-| **Unknown** | How many questions a day people and agents ask; an agent may ask dozens in one task. Added to the reference loads, set in the joint session. Also the cost of layer 2 — many checks of read rules for a large report |
+| **Questions a day** | Set by D-114 in the [reference loads](../6-implementation.md#reference-loads): for the insurer about 3 million reads a day at the base, about 10 million at the stress, agents included; the cost of layer 2 has its failure criterion (D-115, [§6](../6-implementation.md#targets-and-failure-criteria), criterion 6) |
 
 6. **Handed to others:** the list of conditions of reactions that cannot be computed (D-104) is kept by C5 — *changed by D-109:* kept by the evaluator, as a reading of the timelines of conditions; the evaluator reports **a fault of the system** — a kept value that differs from computing again (D-103, D-106), a frozen rule it cannot finish (D-102) — and who receives it belongs to §4, observability.
 

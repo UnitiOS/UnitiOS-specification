@@ -20,7 +20,7 @@
 | 2. A thin slice measured | In the joint session on storage and speed (D-47), before the physical design is locked; by its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed) (D-111) | A small prototype of the core — kernel, write gate, part of the evaluator — filled with data of a reference load, to measure instead of guessing |
 | 3. A load test of the whole system | During implementation | All components together, with several organisations at once |
 
-  **Four reference loads**, the same for every component: a small organisation; Nusantara (about 6,000 actions and 150,000 facts a day, three years to migrate); **a large insurer** (sketch, all assumptions: about 3 million policies, perhaps 200,000–500,000 actions and 5–15 million facts a day — 50 to 100 times Nusantara; chosen because insurance leans hardest on two times: backdated policy changes, contracts that live for years, premiums computed again, claims corrected, reports to regulators as known at a closing date); and many organisations on one infrastructure. The insurer's profile is written here, as the first part of the joint session (D-111; before, it was to be drafted in §4 before the session); the thin slice is measured first at Nusantara's size, then at the insurer's.
+  **Four reference loads**, the same for every component: a small organisation; Nusantara; a large insurer; and many organisations on one infrastructure. Set in [Reference loads](#reference-loads) (D-114), with their [targets and failure criteria](#targets-and-failure-criteria) (D-115); the thin slice is measured first at Nusantara's size, then at the insurer's.
 - **Added by D-112: looser rules for the joint session on storage and speed, for that session only.**
 
   | Rule | Under D-03 | In the joint session |
@@ -34,6 +34,137 @@
 
   When the session closes, D-03 holds again unchanged.
 - **Added by D-14:** the outside agent's capability is tested, and must pass, as a completion criterion of v1 ([§1](1-scope.md#when-v1-is-done), criterion 8). This is the one test beyond the mechanical tests.
+
+### Reference loads
+
+*(D-114)* Set in part S1 of the joint session on storage and speed ([plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed)), 9 Nov 2026. Replaces the sketch of D-49 (for the insurer: about 200,000–500,000 actions and 5–15 million facts a day). Calibrated at Fareza's request against public data from outside Indonesia. Every number is marked as from a **source** or as an **assumption**.
+
+**A small organisation.** 5–20 people, about 100 actions a day (assumption).
+
+**Nusantara.** About 6,000 actions and 150,000 facts a day, three years to migrate ([reactions paper test](../appendix/reactions-paper-test.md) §1); about 50,000–100,000 reads a day (assumption).
+
+**A large insurer, life and health.** Chosen because insurance leans hardest on two times: backdated policy changes, contracts that live for years, premiums computed again, claims corrected, reports to regulators as known at a closing date.
+
+| Item | Value | Basis |
+|---|---|---|
+| Policies | 2 million individual life, 1 million individual health, 3,000 group policies with 1 million members; about 4 million lives | Assumption. Life insurers of this size exist: Foresters about 2.2 million contracts, Resolution Life about 3.8 million policies (sources) |
+| Actions a day, base | **About 315,000:** bills 100,000; payments 100,000; claims about 100,000 actions (about 66,000 claims); new business 5,000; policy changes 2,500; changes of group members 1,500; other 6,000 | Assumption, with claims calibrated |
+| Health claims | About 6 per insured person a year, 1–2 steps each, mostly recorded automatically | Sources: Australia about 7 services per insured person a year outside hospital (APRA, 12 months to June 2025); the US style about 20 a year (HCSC: 1.25 million claims a day for 23.2 million members in 2024), over 90% processed automatically |
+| Facts a day, base | **About 3 million** (about 10 facts per action, an assumption); about 1.1 billion a year | Assumption |
+| Stress | **About 1 million actions and 10 million facts a day** | Between the US style (about 550,000 actions a day for 4 million lives) and HCSC's scale (1.25–1.7 million claims a day) (sources) |
+| Pressures | Batch peaks: bank autodebit files of about 100,000, group renewals on 1 January, outbreaks ×2–3, month-end reading. Long histories: contracts active 20–40 years (source), about 500 actions per life policy (assumption). Two times as the norm. Sensitive data and redaction. Attachments about 25 GB a day (assumption) | |
+| Migration | **The full history of active policies**, in waves of 300,000–400,000 policies; results compared policy by policy between the old system and the new | Wilton Re migrated over 400,000 policies in one conversion (source, the vendor's account) |
+
+Reads, by reader:
+
+| Reader | Base a day | Stress a day | Basis |
+|---|---|---|---|
+| Partners' machines: checks of cover before a service | About 110,000 (10 a person a year) | About 330,000 (30 a person a year) | Stress from a source: US medical plans about 9.7 billion checks in 2019, about 30 per member (CAQH). Base an assumption, outside the US style |
+| Customers, through the portal and the app | About 550,000 (5 visits × 10 reads a person a year) | About 1.5 million | Sources: Kaiser Permanente 131 million visits for 9.6 million members (2013; also a provider, so an upper bound); 37% of US commercial members used their insurer's app in a year (J.D. Power, 2025). Reads per visit an assumption |
+| Staff | About 900,000 (3,000 staff × 300 reads) | The same | Assumption |
+| Agents | About 1.5 million (as many as people) | About 8 million (five times people) | Assumption; no data exists |
+| **Total** | **About 3 million** | **About 10 million** | About 10 reads per action |
+
+- **Three kinds of reader:** people, agents, and **partners' machines**. In the US, checks of cover outnumber claims.
+- **Three kinds of read** (assumptions): **light** — one item, now — about 85%; **medium** — one item's history, or one item at a past time — about 14%; **heavy** — many items at once — 1% or less, but it dominates the work of the machine. Heavy reads at a past time are routine: IFRS 17 measures groups of insurance contracts at every reporting date, computed again after corrections.
+- **Agents** tend to ask free questions, the most costly kind, which cannot be kept ready: for them the limit on cost per question (D-102) matters more than their number.
+
+**Many organisations on one infrastructure.** Every organisation has its own kernel (D-38), so they never mix logically; this load is about the machine.
+
+| Item | Value |
+|---|---|
+| Base | **1,000 organisations:** 950 small and 50 of Nusantara's size; about 400,000 actions a day — about the insurer's base, spread over a thousand kernels |
+| Stress | **10,000 organisations**, most small and many idle; it tests the fixed cost per organisation |
+| Test kernels | One active per 10 organisations (assumption) |
+| Not included | The large insurer, which runs on its own infrastructure |
+
+- **Basis** (sources): one Salesforce pod holds thousands to about 10,000 organisations (third-party estimates); Odoo Online gives every customer its own database (about 150,000–170,000 customers); AWS's guidance for SaaS pools small tenants and gives large ones their own; tenant sizes follow a power law. The numbers 1,000 and 10,000 are assumptions.
+- **Pressures found only here:** the fixed cost per organisation (the graph and kept values in memory); waking from idle; a noisy neighbour; **peaks at the same time** — month-end, paydays, and 1 January fall on the same day for every organisation, so pooling does not flatten them; operations on one organisation (backup, recovery to a point in time, export, relocation) without touching the others; test kernels.
+- Used in full in testing. When shared hosting opens to organisations is not decided here.
+
+Sources: [HCSC at a glance 2024](https://www.hcsc.com/documents/hcsc-glance_2024.pdf) and [2025](https://www.hcsc.com/documents/hcsc-glance_2025.pdf); [APRA, private health insurance, June 2025](https://www.apra.gov.au/sites/default/files/2025-08/Quarterly%20private%20health%20insurance%20membership%20and%20benefits%20summary%20-%20June%202025.pdf); [KFF, ACA claims denials 2023](https://www.kff.org/private-insurance/claims-denials-and-appeals-in-aca-marketplace-plans-in-2023/); [CAQH Index, pharmacy brief](https://www.caqh.org/sites/default/files/explorations/index/index-pharmacy-brief.pdf); [Kaiser Permanente's portal](https://www.mobihealthnews.com/news/report-49m-members-use-kaisers-online-health-management-platform); [J.D. Power on members' digital experience](https://insurancenewsnet.com/oarticle/poor-member-digital-experience-weighs-heavily-on-health-insurers-j-d-power-finds); [Foresters 2025](https://coverager.com/foresters-financial-reports-ca662m-in-claims-paid-for-2025/); [Resolution Life 2025](https://www.resolutionlife.com/media/l05pi03z/rl_ar_2025_at-a-glance.pdf); [Sapiens on closed blocks](https://sapiens.com/resources/blog/closed-block-life-insurance-conversion-software/); [DXC and Wilton Re, 2026](https://dxc.com/newsroom/07092026-dxc-and-wilton-re-mark-20-year-partnership-complete-cloud-conversion-of-400000-policy-portfolio); [Salesforce instances](https://cloud4good.com/blog/what-is-my-salesforce-instance-and-when-will-i-need-it/); [Odoo Online](https://www.odoo.com/documentation/saas-19.3/administration/odoo_online.html); [AWS SaaS Lens, noisy neighbour](https://wa.aws.amazon.com/saas.question.PERF_1.en.html).
+
+### Targets and failure criteria
+
+*(D-115)* Set in part S1 of the joint session, 9 Nov 2026, for the [reference loads](#reference-loads). All numbers are Claude's proposals, agreed by Fareza, unless marked as from a source.
+
+**Conditions of measuring**
+
+| Condition | Rule |
+|---|---|
+| What is measured | The core only: the kernel, the write gate, the evaluator. Not the network, the doors, or display |
+| How speed is stated | **99 of 100 requests** under the number (p99); an average hides the slow ones |
+| Reference machines | Nusantara: a small server (4 cores, 16 GB). The insurer: **one large server** (32 cores, 256 GB, fast SSD) plus one copy. Many machines only if one fails the targets — as little reliance on outside systems as possible |
+| Correct first | A result different from the reference calculator is a failure, however fast ([plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), S4) |
+
+Anchors (sources): Nielsen's limits — 0.1 second feels instant, 1 second keeps the flow of thought, 10 seconds holds attention — so if a person may wait 1 second, the core gets about 200 ms; CAQH CORE allows a real-time check of cover 20 seconds for the round trip, with 4 seconds or less per hop recommended — the tight targets come from people, not partners; the median monthly close takes about 6 calendar days (APQC, 2017) — the system must not be what slows it.
+
+**Targets per path**
+
+| Path | Target |
+|---|---|
+| Writing one action — the order, the check, storing, and updating the kept values read by the write gate | p99 ≤ **200 ms**; p50 ≤ 50 ms |
+| Writing on a hot item, queued (D-97) | p99 ≤ 1 second |
+| Throughput of one insurer kernel | **≥ 200 actions a second** sustained within the targets above (the stress peak, about 85 a second, plus an autodebit file, about 85 a second) |
+| A light read | p99 ≤ **50 ms**; a screen may use several |
+| A medium read | p99 ≤ **300 ms** |
+| Read throughput | ≥ **1,000 a second** (the stress peak about 900) |
+| Nusantara's heavy report over three years, at two times | ≤ **10 seconds** |
+| The insurer's valuation of all 3 million policies at a past time | ≤ **1 hour** |
+| One set of month-end or regulator reports | ≤ **4 hours**, within one night |
+| A free question from an agent | Answered, or "not answered" (D-102), within ≤ **30 seconds** |
+| Kept values read by the write gate | **Never behind** (D-106); their cost is part of writing |
+| Other kept values, the analytical copy, the doors out | p99 ≤ **5 seconds** behind in normal work, ≤ 1 minute during a batch; caught up ≤ 10 minutes after a burst |
+| Migration, Nusantara | Three years in one weekend, about 40 actions a second ([Q-25](3-components/c4-write-gate.md#open)) |
+| Migration, the insurer | A wave of 300,000–400,000 policies per weekend; with about 500 actions per policy (an assumption), **≥ 1,000 actions a second** in the bulk mode |
+| An idle organisation | No memory; disk only |
+| Waking from idle | First answer ≤ **5 seconds** |
+| A noisy neighbour | While one organisation migrates or runs a heavy report, the others stay within their targets |
+| Peaks at the same time | Month-end reports of 1,000 organisations on one night, done in ≤ **8 hours** |
+| Rebuilding derived storage — *an addition beyond the plan's list*: "can be dropped and rebuilt" holds only if rebuilding is quick | Nusantara ≤ 1 hour; the insurer ≤ 24 hours |
+| Reliability — *an addition: planned for part S7, set here because targets come first* | **No confirmed action is ever lost**, also when a machine fails; recovery after a machine fails ≤ 15 minutes; recovery to any point in the last 30 days |
+
+**Three outcomes**
+
+| Outcome | Meaning | Then |
+|---|---|---|
+| **Met** | The target is reached | Go on |
+| **Missed** | At most 3 times slower than the target | Tuned — indexes, partitions, hardware. **No decision is reopened** |
+| **Failed** | More than 3 times slower **after tuning, on every finalist**, or worse than the growth of data | A named decision is reopened |
+
+The factor 3 is coarse — fair for writing and light reads, perhaps tight for heavy reads, which depend on hardware — and kept for one simple rule for all.
+
+**What is reopened, from the shallowest:** (1) the physical form — tables, indexes, partitions; (2) the technology of storage; (3) the kernel's form of the storage of truth — a row per fact, or a record per action; (4) the mechanisms — the order, kept values, reading rights; (5) **never: the meaning** — results identical to the reference calculator, facts only added, two times, a write gate that never judges with a value behind. **The architecture has failed** if a target can be met only by touching level 5.
+
+**Growth**
+
+| Path | Must not |
+|---|---|
+| A light read | Become slower as the total of data grows: flat from Nusantara to the insurer |
+| Writing | Become slower as the total of data grows, or with the length of one item's history: a backdated change on a 30-year policy about as fast as on a new one |
+| A history read | Grow faster than that item's history |
+| A heavy report | Grow faster than the data it really touches |
+
+**Failure criteria**
+
+| # | Path | Failed if | Reopened first | If still failing |
+|---|---|---|---|---|
+| 1 | **Correctness** | **One** result differs from the reference calculator or a conformance case | The finalist is dropped at once | — |
+| 2 | **Writing** | p99 > 1 second, or throughput below about 55 actions a second (the base peak) | **The order:** how much must be one at a time, the grain of the read set, the queue for hot items (D-48, D-97) | The form of the storage of truth |
+| 3 | **Kept values not keeping up** | Updating the values read by the write gate takes most of the time of writing | Which values are kept, and how they are updated — by a difference or computed again (D-106) | Those values computed when needed. **Not reopened:** the write gate judging with a value behind |
+| 4 | **Light or medium reads** | Light > 250 ms, or medium > 1.5 seconds | The form of derived storage | The form of the storage of truth — never its meaning |
+| 5 | **Heavy reads** | The insurer's valuation > 4 hours, or Nusantara's report > 60 seconds | The analytical copy (a columnar form), and who computes — the evaluator in memory, or rules translated for the database | How far evaluation is incremental |
+| 6 | **Reading rights in two layers** | Checking rights adds more than 50% to the cost of a read or a report | The second layer, checked per cell (D-107) | How the compiler marks what a formula may read |
+| 7 | **Followers of the stream** | At the base load, the lag keeps growing and never catches up | How the evaluator and the doors out follow the stream (D-109) | The kernel's door for the stream of changes (D-48) |
+| 8 | **Migration** | Nusantara below 40 actions a second, or one insurer wave not done in two weekends | The steps of migration — cheap to change, still an assumption (D-53) | The bulk mode of the write gate |
+| 9 | **Many organisations** | An idle organisation holds memory, waking takes > 30 seconds, or a noisy neighbour breaks another's targets | How kernels are mapped to machines (physical) | **Never:** one organisation = one kernel, logically (D-38) |
+| 10 | **Rebuilding derived storage** | Nusantara > 3 hours, or the insurer > 3 days | The form of derived storage | Derived storage backed up too: "can be dropped" weakens to "can be dropped, at a cost" |
+
+For reliability, losing one confirmed action is a failure that cannot be traded; recovery after a machine fails > 1 hour, or no recovery to a point in time, is a failure of the physical form (part S7).
+
+**Where the risk is greatest.** The order: at 200 actions a second, if the order is strictly one at a time, each action may hold it **≤ 5 ms**; checking in parallel (D-97) helps only if the part held in order is small. Criterion 3 is the finest: too many kept values slow writing, too few slow reading, and at the stress load there may be no point that meets both — known only by measuring.
+
+Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles/website-response-times/); [CAQH CORE rule 156](https://www.caqh.org/hubfs/drupal/core/phase-i/policy-rules/156-v5010.pdf); [CFO.com on APQC's monthly close](https://www.cfo.com/accounting-2/2018/03/metric-month-cycle-time-monthly-close/).
 
 ## Open
 
@@ -50,7 +181,6 @@ Still to answer in this section:
 
 Proposed during the discussion, not decided:
 
-- **From the evaluator (D-107):** the reference loads have no number yet for **how many questions a day people and agents ask** — an agent may ask dozens in one task. To be added to the reference loads and set in the joint session on storage and speed, with the cost of checking read rules on what a large report really read.
 - The specification is corrected first, through a new decision, and only then is the code changed. A finding about the standard itself goes through the standard's *findings gate*.
 - A new idea during implementation goes to the out-of-scope list in [§1](1-scope.md#out-of-scope), not into the current stage.
 - The first stage cuts through every layer, agents included, instead of building the foundation first and agents last.
