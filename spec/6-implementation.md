@@ -181,6 +181,8 @@ Still to answer in this section:
 
 Proposed during the discussion, not decided:
 
+- **Who builds v1** (stated by Fareza, 10 Nov 2026): coding agents implement it, with Fareza as supervisor; the specification must be usable by them. **A consideration, not a binding limit.** Claude's reading of what it suggests: languages and tools that are widely known; as few separate systems to run as possible; specifications and tests sharp enough for an agent to check itself — the standard's conformance cases and reference calculator above all.
+
 - The specification is corrected first, through a new decision, and only then is the code changed. A finding about the standard itself goes through the standard's *findings gate*.
 - A new idea during implementation goes to the out-of-scope list in [§1](1-scope.md#out-of-scope), not into the current stage.
 - The first stage cuts through every layer, agents included, instead of building the foundation first and agents last.

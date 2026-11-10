@@ -30,9 +30,12 @@ For each decision: what was chosen, why, what was rejected, and the known risk. 
 |---|---|
 | Q-15 | Language and stack |
 | Q-16 | Which PoC components are reused, reworked, or rebuilt? *Community OS MVP: Direction and Plan* speaks of migrating the prototype's components; decision 0052 says the first system is built new, and components may be reused if they follow the standard |
+| Q-32 | Where does v1 run: in the cloud, on an organisation's own servers, or both? Not decided by Fareza (10 Nov 2026); until then, choices must run in both |
+| Q-33 | Is v1 open source? Not decided by Fareza (10 Nov 2026); Claude proposed open source as the default, following "as little reliance on outside systems as possible" — for example, XTDB depends on one small vendor |
 
 ## Notes
 
 - **How decisions are made here:** by analysis, from the component specifications. A short, time-boxed check in [`test/`](../test/README.md) only when a decision cannot be made otherwise (D-03).
+- **Growth, as Fareza stated on 10 Nov 2026 ("grow far"),** read by Claude and agreed: v1 starts on one server, and **no decision may block splitting across many machines later**; one kernel per organisation is already a natural cut for that.
 - **Limits from the standard:** it names no software, database, programming language, or storage format (`00-principles.md` §2). Its reference calculator is written in Python, but it is not normative and is deliberately simple; it is no basis for choosing a production language.
 - **Starting point from the PoC,** measured in *Community OS MVP: Direction and Plan* (pp. 18–19, at commit `369c32b`): strengths — small functions, strong documentation, many tests; gaps — no lockfile and no CI, Windows-only paths in the build file, 29 files using a `sys.path` trick, few types.

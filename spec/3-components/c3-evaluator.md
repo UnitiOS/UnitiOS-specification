@@ -426,6 +426,19 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 
 4. **Not kept:** **free questions** only for a while, keyed by the fingerprint of the formula and the points of asking — safe, since the result is always the same; one asked again and again becomes material for a formula proposed in a module, through the learning loop (Q-26). **Kept values are not facts**, so they are not exported as facts.
 
+5. **What projections are for, and how the source is chosen** *(D-118, from the joint session's part S2, 10 Nov 2026)*:
+
+| Point | Content |
+|---|---|
+| Purpose | **Speed for the write gate, for reactions, and for readers, without ever changing an answer.** Without them, the cost of an answer grows with the length of history; with them, with the number of changes — the only way to meet the rules of growth ([§6](../6-implementation.md#targets-and-failure-criteria)). Simplicity for people and agents does not come from projections, which add complexity inside: it comes from **one way of asking**, through doors generated from the graph |
+| Two kinds of derived storage, kept apart in terms | **Facts rearranged** — the per-entity index and the two-range cards ([C1, result of S2](c1-kernel/README.md#result-of-part-s2--hypotheses-to-measure)): the same facts in another order, no module needed, the kernel's, valid across module versions. **Projections** — kept values, timelines, summaries: results of formulas, the evaluator's, bound to the module set. "Projection" in this specification means only the second |
+| Not truth | Nothing writes into a projection. A stock count that differs is recorded as an action (an adjustment), and the projection follows |
+| Who uses which | Projections serve **the present**: writing, everyday screens, reactions. Cards serve **the past and large questions**: reports, audits, agents' free questions. The per-entity index serves **one item in detail**: traces, history, every calculation from the facts |
+| Required or optional | Required: values read by constraints, reactions, and read rules, and the timelines of conditions (point 1); the per-entity index; the cards for large organisations. Optional, chosen as in point 1: values for screens, summaries. Operational: snapshots |
+| Choosing the source | **The evaluator chooses**; the reader never does (main path 2 in [§2](../2-architecture.md#main-paths)). Three checks: is there a projection for this value in the module set in force; is the question about the latest *R* (point 1); is it fresh enough for the asker — exact for the write gate, marked for people and agents (D-102). Otherwise it computes from the facts. Matching is **by the name of a value in the graph**, not by analysing a query, so it is simple; free questions are the hard case — parts from projections, the rest computed, "not answered, too costly" beyond the limit |
+| What a screen gets | The evaluator's answer with its position; it does not know the source, and one screen may mix projections, timelines, facts, and traces. Nothing reads the kernel directly: every reading goes through the doors and the read gate (D-110) |
+| The test | **With all derived storage dropped, every answer stays the same — only slower.** Widens the double run of point 3 from kept values to all derived storage, in the session's tests |
+
 **Tested on eight cases** (5 Nov 2026):
 
 | # | Domain | Case | Result |
@@ -719,3 +732,4 @@ Agreed by Fareza on 4 Nov 2026, after studying the first design and both prototy
 *Its plan:* [C1, plan of the joint session](c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed) (D-111). The evaluator's questions are in its parts S1, S2, S5, and S6.
 
 - Shares Q-05 with C1 ([C1 Open](c1-kernel/README.md#open), moved from §2 on 8 Nov 2026): the numbers of what is kept ready (D-106) and of the doors' load (D-107), including the cost of the second layer of reading rights. The dependency index and step-by-step updates are described in the [reactions paper test](../../appendix/reactions-paper-test.md) §4. Since D-109, also the load of following the stream and of doors 11 and 12.
+- **From part S2 (D-117), for the evaluator and C5:** when derived storage is rebuilt, **the timelines of conditions of reactions are rebuilt at the position the reaction scheduler still needs**, then followed forward in order, so that no change of a condition between that position and the latest is skipped. The hypotheses of S2 that touch the evaluator — kept values in memory outside the disk transaction, computing reports in batches of entities, rules not translated into SQL, what counts as cheap — are in [C1, result of S2](c1-kernel/README.md#result-of-part-s2--hypotheses-to-measure).
