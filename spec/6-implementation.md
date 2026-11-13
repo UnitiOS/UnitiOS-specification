@@ -66,7 +66,7 @@ Reads, by reader:
 | **Total** | **About 3 million** | **About 10 million** | About 10 reads per action |
 
 - **Three kinds of reader:** people, agents, and **partners' machines**. In the US, checks of cover outnumber claims.
-- **Three kinds of read** (assumptions): **light** — one item, now — about 85%; **medium** — one item's history, or one item at a past time — about 14%; **heavy** — many items at once — 1% or less, but it dominates the work of the machine. Heavy reads at a past time are routine: IFRS 17 measures groups of insurance contracts at every reporting date, computed again after corrections.
+- **Three kinds of read** (assumptions): **light** — one item, now — about 85%; **medium** — one item's history, or one item at a past time — about 14%; **heavy** — many items at once — 1% or less, but it dominates the work of the machine. Heavy reads at a past time are routine: IFRS 17 measures groups of insurance contracts at every reporting date, computed again after corrections. *Added by D-119:* **work lists** — many items now, filtered and sorted by computed values, one page at a time — are not heavy, since a person waits; and **searches by written values**. Their shares are not estimated.
 - **Agents** tend to ask free questions, the most costly kind, which cannot be kept ready: for them the limit on cost per question (D-102) matters more than their number.
 
 **Many organisations on one infrastructure.** Every organisation has its own kernel (D-38), so they never mix logically; this load is about the machine.
@@ -108,6 +108,9 @@ Anchors (sources): Nielsen's limits — 0.1 second feels instant, 1 second keeps
 | Throughput of one insurer kernel | **≥ 200 actions a second** sustained within the targets above (the stress peak, about 85 a second, plus an autodebit file, about 85 a second) |
 | A light read | p99 ≤ **50 ms**; a screen may use several |
 | A medium read | p99 ≤ **300 ms** |
+| A work list *(D-119)* | p99 ≤ **300 ms** for one page of about 50 rows, for a list named in a module |
+| A search by written values *(D-119)* | p99 ≤ **300 ms** |
+| Reading one's own writes *(D-119)* | An answer asked "at least as of position *N*" is never older than *N*; the wait counts within the read's own target |
 | Read throughput | ≥ **1,000 a second** (the stress peak about 900) |
 | Nusantara's heavy report over three years, at two times | ≤ **10 seconds** |
 | The insurer's valuation of all 3 million policies at a past time | ≤ **1 hour** |
@@ -141,6 +144,7 @@ The factor 3 is coarse — fair for writing and light reads, perhaps tight for h
 | Path | Must not |
 |---|---|
 | A light read | Become slower as the total of data grows: flat from Nusantara to the insurer |
+| A work list *(D-119)* | Grow with the total of data — only with the items that meet its condition |
 | Writing | Become slower as the total of data grows, or with the length of one item's history: a backdated change on a 30-year policy about as fast as on a new one |
 | A history read | Grow faster than that item's history |
 | A heavy report | Grow faster than the data it really touches |
@@ -152,7 +156,7 @@ The factor 3 is coarse — fair for writing and light reads, perhaps tight for h
 | 1 | **Correctness** | **One** result differs from the reference calculator or a conformance case | The finalist is dropped at once | — |
 | 2 | **Writing** | p99 > 1 second, or throughput below about 55 actions a second (the base peak) | **The order:** how much must be one at a time, the grain of the read set, the queue for hot items (D-48, D-97) | The form of the storage of truth |
 | 3 | **Kept values not keeping up** | Updating the values read by the write gate takes most of the time of writing | Which values are kept, and how they are updated — by a difference or computed again (D-106) | Those values computed when needed. **Not reopened:** the write gate judging with a value behind |
-| 4 | **Light or medium reads** | Light > 250 ms, or medium > 1.5 seconds | The form of derived storage | The form of the storage of truth — never its meaning |
+| 4 | **Light or medium reads** *(widened by D-119: work lists and searches)* | Light > 250 ms, or medium, a page of a work list, or a search > 1.5 seconds | The form of derived storage | The form of the storage of truth — never its meaning |
 | 5 | **Heavy reads** | The insurer's valuation > 4 hours, or Nusantara's report > 60 seconds | The analytical copy (a columnar form), and who computes — the evaluator in memory, or rules translated for the database | How far evaluation is incremental |
 | 6 | **Reading rights in two layers** | Checking rights adds more than 50% to the cost of a read or a report | The second layer, checked per cell (D-107) | How the compiler marks what a formula may read |
 | 7 | **Followers of the stream** | At the base load, the lag keeps growing and never catches up | How the evaluator and the doors out follow the stream (D-109) | The kernel's door for the stream of changes (D-48) |
