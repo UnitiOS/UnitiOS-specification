@@ -43,12 +43,28 @@ Tested on five situations (30–31 Oct 2026): authoring and freezing in Communit
 | **People** | Almost never read raw text: most authors are not programmers and work through an agent or the Studio; the person who freezes must see the content and the differences between versions | **Views**: readable cards and clear differences |
 | **Agents** | **Read** to understand the logic; **write** through closed steps (writing raw files failed in the PoC) | To read, a compact text; to write, structured commands (tool calls) |
 
-1. **The stored form is a structured document** (such as JSON or YAML; which one is decided in part F). Rule expressions were first stored as text in the standard's expression language; **changed by D-73: formulas are stored as a structured tree**, with the standard's notation as the default view.
+1. **The stored form is a structured document, in JSON** *(D-127; before: "such as JSON or YAML", left to part F)*. Rule expressions were first stored as text in the standard's expression language; **changed by D-73: formulas are stored as a structured tree**, with the standard's notation as the default view.
 2. **Views are generated from the structure, never stored as a source**: cards and differences for people (shown by the Studio or applications through the doors); a compact text for agents, perhaps close to the standard's notation. **Which view suits a language model best is tested in part D**, not assumed (Q-03).
 3. **Writing goes through closed steps** (agents, the Studio); a developer may edit the document directly, since the judge is the same (D-60). A **translator from the standard's notation** is a tool, not the main path: for importing the standard's content (vocabulary, calculation library) and for running the conformance tests.
 4. **One version = content + freeze record** (meaning + provenance, as an action carries the provenance of its facts). The freeze record is kept by the store (D-62).
 5. **Every module states the versions of the forms it uses**, for permanence: the system's new forms will change over time, and a module frozen with version 1 of the reaction form must stay readable forever, as old facts do.
 6. **The fingerprint is computed over the canonical form of the document** (fixed order and spacing), so the same document always gives the same fingerprint.
+
+*(D-127)* **The format: JSON, and how it is kept from going wrong.** Decided in part S4 of the joint session on storage and speed, 13 Nov 2026 ([C1, result of part S4](../c1-kernel/README.md#result-of-part-s4--the-test-bench)).
+
+- **Why JSON** (Claude's proposal, agreed by Fareza): the fingerprint is computed over the canonical form of the document, and JSON has one simple canonical form; YAML writes the same thing in many ways and has traps of reading. YAML reads more easily, which matters little here: people read cards, not the raw file.
+- **Fareza: the format is very important, and must not be set wrongly.** What is hard to change later is the meaning stored, not the punctuation. Five guards:
+
+| # | Guard |
+|---|---|
+| 1 | **Every module states the versions of the forms it uses** (point 5 above): a format found lacking gets a new version, and old modules stay readable |
+| 2 | **A draft first, the specification later.** The exact format of each form — today decided as a list of parts, in the four boxes of part C — is written as a draft of the check; it enters the specification only after it has proved itself and Fareza asks |
+| 3 | **Tested on cases from many domains:** every module of the standard's conformance cases is translated into the format, and its results must stay exactly the same |
+| 4 | **There and back:** from the standard's notation to the document and back to the view, the meaning must not change, and the fingerprint must always be the same |
+| 5 | **Fareza sees the draft as cards and examples** before the compiler uses it |
+
+- **A trap to guard, as an example:** many JSON readers take a number as inexact; the standard requires exact numbers (VALUE-4), so a number is written as text.
+- **The translator from the standard's notation** (point 3 above) is a Python tool built on the reference calculator's reader — an importer, never a second compiler.
 
 *Costs:* the source moves away from the standard's notation (meaning kept equal, proved mechanically by the translator and the conformance tests); developers may find a structured document less pleasant than the notation (a notation could later be offered as a way in, translated into the document); the view for agents is not yet proven. Answers Q-14.
 
@@ -132,3 +148,4 @@ Compared with other systems (31 Oct 2026): Salesforce keeps metadata per tenant 
 
 - **The largest risk is the intermediate representation, not the compiler.** Box (c), "structure", for each form in part C **is the design of the intermediate representation**, one form at a time — where the care goes.
 - **C3 reads the same intermediate representation** and must never interpret rules on its own (one judge, D-52); "meaning never changes silently" holds for the evaluator too.
+- *(D-127)* **The compiler is written in the language of the core** — Rust, tried directly (D-126) — since the evaluator reads the compiled model straight from memory, and one compiler serves everything (D-60, point 5). It is not critical in speed, so it gets no contest of languages of its own. A small compiler is tested in the prototype of the joint session, in three tiers: [C1, result of part S4](../c1-kernel/README.md#result-of-part-s4--the-test-bench).

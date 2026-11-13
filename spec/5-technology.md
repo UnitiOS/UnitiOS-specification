@@ -1,6 +1,6 @@
 # §5 — Technology
 
-**Status: Not started.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below.
+**Status: In discussion.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126); the format of the module text, JSON (D-127).
 
 ## Specification
 
@@ -8,13 +8,20 @@
 
 | Item | Where |
 |---|---|
-| 1. Programming language(s) | The joint session, part S8, after measuring: the speed of the evaluator depends on it, so numbers without it mean little |
-| 2. Storage for the kernel (C1) and the model store (C2) | The joint session, per layer and need of access (parts S2, S3, S8) |
+| 1. Programming language(s) | The joint session, part S8, after measuring: the speed of the evaluator depends on it, so numbers without it mean little. *Narrowed by D-123, then D-126:* **Rust, tried directly** — its first gate must pass ([`test/Q-15-rust-gate.md`](../test/Q-15-rust-gate.md)); an alternative, Go first, only if it fails; S8 confirms. The compiler is written in the same language (D-127). *Before (D-123):* Rust and Go, chosen between by a small check — [C1, result of part S4](3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench) |
+| 2. Storage for the kernel (C1) and the model store (C2) | The joint session, per layer and need of access (parts S2, S3, S8). *Narrowed by D-121:* two whole stacks — PostgreSQL at the centre, and a journal of our own with embedded engines; the graph is structures in memory — [C1, result of part S3](3-components/c1-kernel/README.md#result-of-part-s3--two-stacks-to-measure). *Changed by D-125:* only the second is measured; the first is the written fallback, and the choice in S8 rests mainly on analysis, the risk written down. *Added by D-127:* the module text is JSON — [C2, module text](3-components/c2-model-store/02-shape.md#module-text) |
 | 3. How the API and MCP are produced (C6) | Only checked for feasibility in the joint session; its detail with C6 |
 | 4. Language-model access for agents | Closed briefly in the joint session: agents run outside v1 as MCP clients (D-08) |
 | 5. Tooling | The joint session, following the language |
 
 **Risk accepted openly:** six components are not designed yet (C5, C6, C7, C10, C11, C12), and one of them may ask for something the chosen stack cannot give. Judged by Claude when the change was agreed: **doors in (C6)** may press on the choice — generating the API and MCP from the graph, and a mature MCP library; the others are unlikely to (a scheduler, authentication by common practice, sending exactly once with a transactional database, filtering and module lifecycle resting on the evaluator and the compiler tested in the session).
+
+*(D-120)* **Two filters for every choice of technology**, agreed by Fareza on 13 Nov 2026, at the start of part S3 of the joint session:
+
+| Filter | Rule | Why | Its cost |
+|---|---|---|---|
+| **1. Licence** | Everything v1 is built from — databases, engines, libraries — is **open source under a permissive licence** (such as MIT, Apache 2.0, BSD, the PostgreSQL licence, public domain). Not accepted: licences that put conditions on our own code (GPL, AGPL), "source available" licences, and closed products. And **nothing rests on one small vendor** | Whether v1 itself is open source (Q-33) can be decided later, either way; an organisation installs v1 on its own servers with no licence to buy; no vendor can change the terms on us — as little reliance on outside systems as possible; coding agents know popular open-source tools best | Some good products fall out, for example Oracle and CockroachDB |
+| **2. Where it runs** | v1 runs **both in the cloud and on an organisation's own servers** (answers Q-32): on an ordinary Linux server, with **no service that exists in one cloud only**. The cloud is treated as rented servers. A cloud service may be an optional addition (for example a backup to object storage), never a requirement | The reference loads already assume both: many small organisations on shared infrastructure, and the large insurer on its own ([§6](6-implementation.md#reference-loads)). Cloud only was weighed and not chosen: v1 would be done sooner, but the way to large organisations that ask for their own servers would close | Backup, replication, and recovery are designed by us, not taken from a cloud service |
 
 ## Open
 
@@ -30,8 +37,9 @@ For each decision: what was chosen, why, what was rejected, and the known risk. 
 |---|---|
 | Q-15 | Language and stack |
 | Q-16 | Which PoC components are reused, reworked, or rebuilt? *Community OS MVP: Direction and Plan* speaks of migrating the prototype's components; decision 0052 says the first system is built new, and components may be reused if they follow the standard |
-| Q-32 | Where does v1 run: in the cloud, on an organisation's own servers, or both? Not decided by Fareza (10 Nov 2026); until then, choices must run in both |
-| Q-33 | Is v1 open source? Not decided by Fareza (10 Nov 2026); Claude proposed open source as the default, following "as little reliance on outside systems as possible" — for example, XTDB depends on one small vendor |
+| Q-33 | Is v1 open source? Not decided by Fareza (10 Nov 2026); Claude proposed open source as the default, following "as little reliance on outside systems as possible" — for example, XTDB depends on one small vendor. *Since D-120:* v1 is built only from permissive open source, so either answer stays possible and the question no longer blocks a choice of technology |
+
+*Answered:* Q-32 (where v1 runs), by D-120.
 
 ## Notes
 

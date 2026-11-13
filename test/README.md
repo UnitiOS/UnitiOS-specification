@@ -22,4 +22,8 @@ A place for **short, time-boxed checks** allowed by D-03: only when a decision i
 
 When the session closes, the rules above hold again unchanged.
 
-No checks yet.
+## Checks
+
+| Check | Question | Status |
+|---|---|---|
+| [`Q-15-rust-gate.md`](Q-15-rust-gate.md) | Can the core be written in Rust? Step 1 of the joint session's six steps (D-126) | Specified 13 Nov 2026; not started |

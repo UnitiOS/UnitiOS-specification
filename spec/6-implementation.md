@@ -18,9 +18,9 @@
 |---|---|---|
 | 1. A load map on paper | From the kernel on, in every component as it is designed | Each component lists its operations, how often they run, the size of their data, and which are expensive |
 | 2. A thin slice measured | In the joint session on storage and speed (D-47), before the physical design is locked; by its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed) (D-111) | A small prototype of the core — kernel, write gate, part of the evaluator — filled with data of a reference load, to measure instead of guessing |
-| 3. A load test of the whole system | During implementation | All components together, with several organisations at once |
+| 3. A load test of the whole system | During implementation | All components together, with several organisations at once. *Added by D-124 and D-125:* **the insurer's scale in full, on a reference machine, before v1 is offered to a large organisation** — the joint session reaches it only as an estimate; and what that session left out: work lists, search, the indexes by action, reading one's own writes, and the tests of reliability |
 
-  **Four reference loads**, the same for every component: a small organisation; Nusantara; a large insurer; and many organisations on one infrastructure. Set in [Reference loads](#reference-loads) (D-114), with their [targets and failure criteria](#targets-and-failure-criteria) (D-115); the thin slice is measured first at Nusantara's size, then at the insurer's.
+  **Four reference loads**, the same for every component: a small organisation; Nusantara; a large insurer; and many organisations on one infrastructure. Set in [Reference loads](#reference-loads) (D-114), with their [targets and failure criteria](#targets-and-failure-criteria) (D-115); the thin slice is measured first at Nusantara's size, then at the insurer's. *Since D-124:* then as a curve above Nusantara's volume, on the one machine of the session.
 - **Added by D-112: looser rules for the joint session on storage and speed, for that session only.**
 
   | Rule | Under D-03 | In the joint session |
@@ -96,6 +96,8 @@ Sources: [HCSC at a glance 2024](https://www.hcsc.com/documents/hcsc-glance_2024
 | How speed is stated | **99 of 100 requests** under the number (p99); an average hides the slow ones |
 | Reference machines | Nusantara: a small server (4 cores, 16 GB). The insurer: **one large server** (32 cores, 256 GB, fast SSD) plus one copy. Many machines only if one fails the targets — as little reliance on outside systems as possible |
 | Correct first | A result different from the reference calculator is a failure, however fast ([plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), S4) |
+| Where the joint session measures *(D-124)* | The reference machines above stay the reference. The session has **one machine only** (10 cores, about 48 GB, a consumer SSD) and **at most 3 hours per process**: it is limited to 4 cores and 16 GB for Nusantara; the insurer's numbers are **estimates from a curve**, not proofs — [C1, result of part S4](3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench) |
+| Headroom *(D-124)* | The read gate and reactions are not in the prototype, and both add work per read and per write: a target must be met with room to spare |
 
 Anchors (sources): Nielsen's limits — 0.1 second feels instant, 1 second keeps the flow of thought, 10 seconds holds attention — so if a person may wait 1 second, the core gets about 200 ms; CAQH CORE allows a real-time check of cover 20 seconds for the round trip, with 4 seconds or less per hop recommended — the tight targets come from people, not partners; the median monthly close takes about 6 calendar days (APQC, 2017) — the system must not be what slows it.
 
@@ -133,7 +135,7 @@ Anchors (sources): Nielsen's limits — 0.1 second feels instant, 1 second keeps
 |---|---|---|
 | **Met** | The target is reached | Go on |
 | **Missed** | At most 3 times slower than the target | Tuned — indexes, partitions, hardware. **No decision is reopened** |
-| **Failed** | More than 3 times slower **after tuning, on every finalist**, or worse than the growth of data | A named decision is reopened |
+| **Failed** | More than 3 times slower **after tuning, on every finalist** *(since D-125: on the stack measured, and then on the written fallback)*, or worse than the growth of data | A named decision is reopened |
 
 The factor 3 is coarse — fair for writing and light reads, perhaps tight for heavy reads, which depend on hardware — and kept for one simple rule for all.
 
@@ -185,7 +187,7 @@ Still to answer in this section:
 
 Proposed during the discussion, not decided:
 
-- **Who builds v1** (stated by Fareza, 10 Nov 2026): coding agents implement it, with Fareza as supervisor; the specification must be usable by them. **A consideration, not a binding limit.** Claude's reading of what it suggests: languages and tools that are widely known; as few separate systems to run as possible; specifications and tests sharp enough for an agent to check itself — the standard's conformance cases and reference calculator above all.
+- **Who builds v1** (stated by Fareza, 10 Nov 2026): coding agents implement it, with Fareza as supervisor; the specification must be usable by them. **A consideration, not a binding limit.** Claude's reading of what it suggests: languages and tools that are widely known; as few separate systems to run as possible; specifications and tests sharp enough for an agent to check itself — the standard's conformance cases and reference calculator above all. *Added 13 Nov 2026:* Fareza supervises through tests and results, and does not read the code; used in weighing the language (D-123), and in the judge of the system's own forms: examples in the words of the business, which Fareza can check (D-128).
 
 - The specification is corrected first, through a new decision, and only then is the code changed. A finding about the standard itself goes through the standard's *findings gate*.
 - A new idea during implementation goes to the out-of-scope list in [§1](1-scope.md#out-of-scope), not into the current stage.
