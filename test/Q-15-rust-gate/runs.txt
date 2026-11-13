@@ -1,0 +1,100 @@
+Raw output of the runs of 13 Nov 2026. Machine: Intel i5-13400F, Windows 11, Docker Desktop on WSL 2
+(kernel 6.6.87.2), 39 GB given to Docker. Images: rust:1-bookworm (rustc 1.100.0), python:3.12-slim-bookworm (3.12.16).
+
+--- generate (python gen.py /data/cases) ---
+ops=300000 orders=5000 lines=137741 policies=300 seed=20261113
+
+--- gate verify   (--cpus 4 --memory 16g) ---
+verify operations: compared=300000 different=0
+verify rules, dense layout: compared=147741 different=0
+verify rules, keyed layout: compared=147741 different=0
+  values not on the fast path: 13825 of 438223
+verify heavy formula, reduced at every step: compared=300 different=0
+verify heavy formula, reduced at the end: compared=300 different=0
+verify total different: 0
+RESULT correct: PASS
+cmp: files identical   (ops.out, orders.out against the .expected files)
+
+--- gate speed store=dense orders=1000000 threads=1,4 secs=10   (--cpus 4 --memory 16g) ---
+== speed, layout=dense orders=1000448 parts=1954 hard_per_1000=10 ==
+size of one number in memory: 16 bytes
+built in 0.5s: values=87517243 memory=1359 MB
+MEMORY dense: 16.9 bytes per kept value (after computing: 1410 MB for 87517243 values; 511168 not on the fast path; computed values=29505897)
+ALL-AGAIN dense threads=1: simple rule 9.26 M/s per core (9.26 M/s in all); three kinds together 3.99 M/s per core (3.99 M/s in all)
+ALL-AGAIN dense threads=4: simple rule 8.47 M/s per core (33.86 M/s in all); three kinds together 3.63 M/s per core (14.52 M/s in all)
+ACTIONS dense threads=1: 116418 actions/s per core, 3.44 M values/s per core; one action: n=1164177 p50=4.86us p99=40.96us p99.9=61.44us p99.99=262.14us max=5251.86us over_1ms=28 over_5ms=1 over_10ms=0
+ACTIONS dense threads=4: 108235 actions/s per core, 3.19 M values/s per core; one action: n=4329396 p50=5.12us p99=47.10us p99.9=69.63us p99.99=155.65us max=2640.66us over_1ms=22 over_5ms=0 over_10ms=0
+
+--- gate speed store=keyed orders=1000000 threads=1,4 secs=10   (--cpus 4 --memory 16g) ---
+== speed, layout=keyed orders=1000448 parts=1954 hard_per_1000=10 ==
+size of one number in memory: 16 bytes
+built in 1.1s: values=87517243 memory=4053 MB
+MEMORY keyed: 49.1 bytes per kept value (after computing: 4100 MB for 87517243 values; 511168 not on the fast path; computed values=29505897)
+ALL-AGAIN keyed threads=1: simple rule 5.72 M/s per core (5.72 M/s in all); three kinds together 3.17 M/s per core (3.17 M/s in all)
+ALL-AGAIN keyed threads=4: simple rule 5.33 M/s per core (21.31 M/s in all); three kinds together 2.85 M/s per core (11.42 M/s in all)
+ACTIONS keyed threads=1: 59737 actions/s per core, 1.76 M values/s per core; one action: n=597374 p50=13.82us p99=53.25us p99.9=81.92us p99.99=262.14us max=1780.88us over_1ms=7 over_5ms=0 over_10ms=0
+ACTIONS keyed threads=4: 56699 actions/s per core, 1.67 M values/s per core; one action: n=2267955 p50=14.34us p99=59.39us p99.9=86.02us p99.99=212.99us max=3088.76us over_1ms=14 over_5ms=0 over_10ms=0
+
+--- gate heavy   (--cpus 4 --memory 16g) ---
+== heavy formula: compound interest, 360 steps ==
+HEAVY reduced at every step: rate=0.05 one evaluation=21366us digits=864/855
+HEAVY reduced at every step: rate=0.0375 one evaluation=18548us digits=909/900
+HEAVY reduced at every step: rate=0.0425 one evaluation=41099us digits=1331/1323
+HEAVY reduced at every step: rate=1/30 one evaluation=25805us digits=921/913
+HEAVY reduced at the end: rate=0.05 one evaluation=158us digits=864/855
+HEAVY reduced at the end: rate=0.0375 one evaluation=157us digits=909/900
+HEAVY reduced at the end: rate=0.0425 one evaluation=326us digits=1331/1323
+HEAVY reduced at the end: rate=1/30 one evaluation=153us digits=921/913
+HEAVY reduced at the end threads=1: 4382 evaluations/s in all, 4382 per core
+HEAVY reduced at the end threads=4: 15340 evaluations/s in all, 3835 per core
+
+--- the same formula in Python (fractions.Fraction, 360 steps, reduced at every step) ---
+PYTHON reduced at every step: rate=0.05 one evaluation=953us digits=864/855
+PYTHON reduced at every step: rate=1/30 one evaluation=792us digits=921/913
+
+--- gate sqlite   (--cpus 4 --memory 16g; file on a Docker volume) ---
+== SQLite 3.46.0: 1000000 small reads by key, table of 5000000 rows ==
+SQLITE file, default cache: filled in 2.0s; 1000000 reads in 2.15s = 2.15 us a read; n=1000000 p50=1.92us p99=3.46us p99.9=15.36us p99.99=94.21us max=2805.18us over_1ms=5 over_5ms=0 over_10ms=0 (check 127511546)
+SQLITE file, cache 1 GB: filled in 1.9s; 1000000 reads in 1.75s = 1.75 us a read; n=1000000 p50=1.60us p99=2.43us p99.9=13.82us p99.99=59.39us max=1895.22us over_1ms=7 over_5ms=0 over_10ms=0 (check 127511546)
+SQLITE in memory: filled in 1.5s; 1000000 reads in 1.05s = 1.05 us a read; n=1000000 p50=0.93us p99=1.79us p99.9=12.80us p99.99=55.30us max=1944.66us over_1ms=3 over_5ms=0 over_10ms=0 (check 127511546)
+
+--- pauses   (--cpuset-cpus 0,2,4,6,8,10 --memory 37g), in the order they were run ---
+
+[1] gate pause gb=30 threads=4 secs=180 inserts=5
+== pauses: keyed layout, target 30 GB, parts=16384, threads=4, 180s, new orders 5 per 1000 actions ==
+HEARTBEAT idle, small memory (lateness of a 1 ms sleep): n=4642 p50=61.44us p99=155.65us p99.9=1900.54us p99.99=6553.60us max=6643.21us over_1ms=10 over_5ms=2 over_10ms=0
+built in 20s: orders=5505024 values=481701177 memory=31.5 GB = 70.3 bytes per kept value (map slots: 864460800 of 33 bytes, 56% used)
+PAUSE actions (7–52 values again): n=37650409 p50=15.36us p99=63.49us p99.9=98.30us p99.99=221.18us max=14491.38us over_1ms=145 over_5ms=10 over_10ms=2
+PAUSE new orders (the store grows): n=189656 p50=10.24us p99=1015.81us p99.9=1507.33us p99.99=2097.15us max=12608.75us over_1ms=1904 over_5ms=6 over_10ms=4
+PAUSE heartbeat under load: n=166954 p50=63.49us p99=155.65us p99.9=425.98us p99.99=2621.44us max=5563.41us over_1ms=65 over_5ms=2 over_10ms=0
+PAUSE throughput: 52556 actions/s per core, 1.55 M values/s per core; values 481701177 -> 498306163; memory 31.5 -> 33.9 GB
+RESULT pauses: longest 14.49 ms -> FAIL
+
+[2] gate stall threads=4 secs=180   (the control: threads that only read the clock)
+STALL control, 4 threads reading the clock for 180s; gaps over 20 us: n=170651 p50=36.86us p99=475.14us p99.9=1703.94us p99.99=4194.30us max=11417.19us over_1ms=592 over_5ms=8 over_10ms=1
+
+[3] gate pause gb=2 parts=1024 threads=4 secs=180 inserts=5
+built in 1s: orders=352256 values=30782227 memory=2.1 GB = 73.4 bytes per kept value (map slots: 57802752 of 33 bytes, 53% used)
+PAUSE actions (7–52 values again): n=40964777 p50=13.82us p99=59.39us p99.9=90.11us p99.99=311.30us max=9308.06us over_1ms=747 over_5ms=9 over_10ms=0
+PAUSE new orders (the store grows): n=206239 p50=9.22us p99=53.25us p99.9=90.11us p99.99=1048.58us max=1704.67us over_1ms=30 over_5ms=0 over_10ms=0
+PAUSE heartbeat under load: n=166925 p50=65.54us p99=155.65us p99.9=819.20us p99.99=3407.87us max=5346.81us over_1ms=136 over_5ms=1 over_10ms=0
+PAUSE throughput: 57182 actions/s per core, 1.69 M values/s per core; values 30782227 -> 48837825; memory 2.1 -> 2.1 GB
+RESULT pauses: longest 9.31 ms -> PASS
+
+[4] gate pause gb=30 threads=4 secs=180 inserts=0
+built in 20s: orders=5505024 values=481701177 memory=31.6 GB = 70.3 bytes per kept value (map slots: 864460800 of 33 bytes, 56% used)
+PAUSE actions (7–52 values again): n=36999764 p50=15.36us p99=65.54us p99.9=126.98us p99.99=311.30us max=10933.31us over_1ms=434 over_5ms=10 over_10ms=1
+PAUSE heartbeat under load: n=167279 p50=65.54us p99=139.26us p99.9=458.75us p99.99=2883.58us max=5781.31us over_1ms=72 over_5ms=2 over_10ms=0
+PAUSE throughput: 51389 actions/s per core, 1.52 M values/s per core; values 481701177 -> 481701177; memory 31.6 -> 31.6 GB
+RESULT pauses: longest 10.93 ms -> FAIL
+
+[5] gate pause gb=30 threads=4 secs=180 inserts=5   (second run)
+built in 20s: orders=5505024 values=481701177 memory=31.5 GB = 70.3 bytes per kept value (map slots: 864460800 of 33 bytes, 56% used)
+PAUSE actions (7–52 values again): n=36169159 p50=15.36us p99=65.54us p99.9=118.78us p99.99=237.57us max=8044.34us over_1ms=142 over_5ms=11 over_10ms=0
+PAUSE new orders (the store grows): n=182340 p50=10.24us p99=983.04us p99.9=1310.72us p99.99=1966.08us max=3177.65us over_1ms=1787 over_5ms=0 over_10ms=0
+PAUSE heartbeat under load: n=167097 p50=65.54us p99=139.26us p99.9=245.76us p99.99=720.90us max=4260.34us over_1ms=7 over_5ms=0 over_10ms=0
+PAUSE throughput: 50488 actions/s per core, 1.49 M values/s per core; values 481701177 -> 497661000; memory 31.5 -> 33.9 GB
+RESULT pauses: longest 8.04 ms -> PASS
+
+[6] gate stall threads=4 secs=120   (the control, second run)
+STALL control, 4 threads reading the clock for 120s; gaps over 20 us: n=149635 p50=34.82us p99=278.53us p99.9=1310.72us p99.99=6029.31us max=10461.31us over_1ms=228 over_5ms=19 over_10ms=0

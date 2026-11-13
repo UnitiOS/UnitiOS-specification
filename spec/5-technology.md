@@ -1,6 +1,6 @@
 # §5 — Technology
 
-**Status: In discussion.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126); the format of the module text, JSON (D-127).
+**Status: In discussion.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127).
 
 ## Specification
 
@@ -8,7 +8,7 @@
 
 | Item | Where |
 |---|---|
-| 1. Programming language(s) | The joint session, part S8, after measuring: the speed of the evaluator depends on it, so numbers without it mean little. *Narrowed by D-123, then D-126:* **Rust, tried directly** — its first gate must pass ([`test/Q-15-rust-gate.md`](../test/Q-15-rust-gate.md)); an alternative, Go first, only if it fails; S8 confirms. The compiler is written in the same language (D-127). *Before (D-123):* Rust and Go, chosen between by a small check — [C1, result of part S4](3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench) |
+| 1. Programming language(s) | The joint session, part S8, after measuring: the speed of the evaluator depends on it, so numbers without it mean little. *Narrowed by D-123, then D-126:* **Rust, tried directly** — its first gate must pass ([`test/Q-15-rust-gate/README.md`](../test/Q-15-rust-gate/README.md)) — **passed 13 Nov 2026** (D-129); an alternative, Go first, only if it fails; S8 confirms. The compiler is written in the same language (D-127). *Before (D-123):* Rust and Go, chosen between by a small check — [C1, result of part S4](3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench) |
 | 2. Storage for the kernel (C1) and the model store (C2) | The joint session, per layer and need of access (parts S2, S3, S8). *Narrowed by D-121:* two whole stacks — PostgreSQL at the centre, and a journal of our own with embedded engines; the graph is structures in memory — [C1, result of part S3](3-components/c1-kernel/README.md#result-of-part-s3--two-stacks-to-measure). *Changed by D-125:* only the second is measured; the first is the written fallback, and the choice in S8 rests mainly on analysis, the risk written down. *Added by D-127:* the module text is JSON — [C2, module text](3-components/c2-model-store/02-shape.md#module-text) |
 | 3. How the API and MCP are produced (C6) | Only checked for feasibility in the joint session; its detail with C6 |
 | 4. Language-model access for agents | Closed briefly in the joint session: agents run outside v1 as MCP clients (D-08) |

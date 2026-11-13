@@ -26,4 +26,4 @@ When the session closes, the rules above hold again unchanged.
 
 | Check | Question | Status |
 |---|---|---|
-| [`Q-15-rust-gate.md`](Q-15-rust-gate.md) | Can the core be written in Rust? Step 1 of the joint session's six steps (D-126) | Specified 13 Nov 2026; not started |
+| [`Q-15-rust-gate/`](Q-15-rust-gate/README.md) | Can the core be written in Rust? Step 1 of the joint session's six steps (D-126) | **Passed**, run 13 Nov 2026 (D-129); the measure of pauses restated (D-130) |

@@ -1,0 +1,40 @@
+{
+  "kinds": {
+    "order": {"fields": ["discount", "limit", "n_lines", "total", "over_limit"]},
+    "line": {"fields": ["qty", "price", "amount"], "parent": "order"},
+    "policy": {"fields": ["rate", "premium", "months", "initial", "reserve"]}
+  },
+  "rules": [
+    {
+      "name": "amount", "on": "line", "kind": "formula",
+      "expr": {"op": "mul", "args": [
+        {"field": "qty"},
+        {"field": "price"},
+        {"op": "sub", "args": [{"const": "1"}, {"field": "discount", "of": "parent"}]}
+      ]}
+    },
+    {"name": "total", "on": "order", "kind": "sum", "over": "line", "of": "amount"},
+    {
+      "name": "over_limit", "on": "order", "kind": "condition",
+      "expr": {"op": "and", "args": [
+        {"op": "gt", "args": [{"field": "total"}, {"field": "limit"}]},
+        {"op": "lt", "args": [{"field": "discount"}, {"const": "0.5"}]}
+      ]}
+    },
+    {
+      "name": "reserve", "on": "policy", "kind": "formula",
+      "expr": {
+        "op": "iterate",
+        "times": {"field": "months"},
+        "init": {"field": "initial"},
+        "step": {"op": "add", "args": [
+          {"op": "mul", "args": [
+            {"acc": true},
+            {"op": "add", "args": [{"const": "1"}, {"op": "div", "args": [{"field": "rate"}, {"const": "12"}]}]}
+          ]},
+          {"field": "premium"}
+        ]}
+      }
+    }
+  ]
+}
