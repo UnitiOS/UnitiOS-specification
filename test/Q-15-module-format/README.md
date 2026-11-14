@@ -5,7 +5,7 @@
 | **Question** | Q-15, language and stack ([§5](../../spec/5-technology.md#open)): does the module text in JSON hold every form of content without changing its meaning? Confirms the analysis behind the choice of JSON ([the graph's shape](../../spec/3-components/c2-model-store/02-shape.md#module-text), D-127) |
 | **Serves** | The joint session on storage and speed, step 2 of its [six steps](../../spec/3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench) (D-125, D-127) |
 | **Time limit** | 1.5 working days; the brake falls at 2.25 days. With all the system's forms drafted in this step (below), Claude's rough estimate is 2 days |
-| **Date** | Started 14 Nov 2026. The standard's forms run 14 Nov 2026, and again the same day with named facts. Of the system's forms, the mark for settings and the kind of action are drafted and run, and five holes of the kind of action were worked through and run the same day; the extensions of the rule language drafted and run the same day; four forms are not yet drafted |
+| **Date** | Started 14 Nov 2026. The standard's forms run 14 Nov 2026, and again the same day with named facts. Of the system's forms, the mark for settings and the kind of action are drafted and run, and five holes of the kind of action were worked through and run the same day; the extensions of the rule language drafted and run the same day; the reaction drafted the same day, its conditions run; three forms are not yet drafted |
 | **Failure criterion** | Any of the seven proofs below shows a difference; or the translator meets something in the standard's cases that the document cannot hold; or Fareza rejects the cards |
 
 ## What is built
@@ -14,7 +14,7 @@ Tools in Python, on the standard's reference calculator. Not product code; disca
 
 | Part | Content |
 |---|---|
-| [`format.md`](format.md) | **The draft format**: the standard's forms, the mark for settings, the kind of action, the rule from a call to facts, and the example of a call. Not specification |
+| [`format.md`](format.md) | **The draft format**: the standard's forms, the mark for settings, the kind of action, the rule from a call to facts, the example of a call, the extensions of the rule language, and the reaction with its example. Not specification |
 | [`tool/from_notation.py`](tool/from_notation.py) | **The translator**: the standard's notation → documents. Built on the calculator's reader; an importer, never a second compiler. Whatever the document cannot hold stops it |
 | [`tool/to_notation.py`](tool/to_notation.py) | **The way back**: a document → the standard's notation. Reads only the document. The first generated view |
 | [`tool/document.py`](tool/document.py) | Reading a document; **the canonical form and the fingerprint**; the check that a document is **well formed** |
@@ -23,9 +23,11 @@ Tools in Python, on the standard's reference calculator. Not product code; disca
 | [`tool/system_forms.py`](tool/system_forms.py) | **The proofs for the system's forms.** Holds a stand-in for the part of the system that turns a call into facts, and hands those facts to the standard's reference calculator |
 | [`tool/extensions.py`](tool/extensions.py) | **A stand-in for the evaluator**, for the extensions of the rule language: it adds the new operations to the reference calculator in the running process, and changes no file of the standard |
 | [`tool/rule_extensions.py`](tool/rule_extensions.py) | **The proofs for the extensions of the rule language** |
+| [`tool/reactions.py`](tool/reactions.py) | **The proofs for the form of reactions.** No engine: it asks the reference calculator for the condition of a reaction at the times an example names |
 | [`samples/`](samples/paper.s1@v1.json) | One document as kept in a file, and [the same module written back](samples/paper.s1@v1.uniti) |
 | [`samples/rules/`](samples/rules/demo.loan@v1.json) | Six documents that use the extensions of the rule language, each beside [its view in the notation](samples/rules/demo.loan@v1.uniti): a loan, document numbers, distances and plots, deposits, stock, approvals |
 | [`samples/system/`](samples/system/demo.team@v1.json) | Seven documents with kinds of action and settings, written by hand: sales, a restaurant, shipments, payments, configuration, teams, a registry of parties and purchases |
+| [`samples/reactions/`](samples/reactions/demo.dunning@v1.json) | Four documents with reactions and examples of the kind `react`: reminders for invoices, reordering, prices, a clinic |
 | [`results.txt`](results.txt) | The raw output of the runs |
 
 ## Decided for the draft
@@ -42,6 +44,7 @@ With Fareza, 14 Nov 2026. These shape the draft; none is a decision of the speci
 | The kind of action | The entities of the action under names, which may repeat and nest; an entity is new, existing, or found or created; every part and fixed fact has a mode — set, add, end, correct, retract; one rule says which facts a call records; the example is a call, whose result is the facts recorded or a rejection. Checked first against the decisions of the graph, the write gate, and the two paper tests: nothing contradicts them. What is new against them is listed [below](#result--the-systems-forms-kinds-of-action-and-settings) |
 
 | The extensions of the rule language | Shown as five cards with ten holes, and agreed, 14 Nov 2026: each extension a form of its own; the limit of steps and the precision written in the formula as fixed values; exact fractions in an iteration rounded by the author, with a warning; **`text` of a number or a date added**, a widening of the four text operations decided; **descending the exact reverse of ascending, the tie-breaker included**; the length of a text counted as Unicode numbers its characters; a function's result cut down to its precision, as the core rounds; an angle a number in radians, with `pi`; a filter that keeps the order; an action's kind, task, and "on behalf of" empty where it carries none. Ordered choices drafted with them; a constraint's message with values left for the form of mappings |
+| The reaction | Shown as cards with seven holes, and agreed, 14 Nov 2026: "once per" with no key, a period written and not given a meaning; only a reaction that wakes a workflow gathers; a formula of the consequence reads nothing of the firing; no valid time and no reason on the card; no entity that repeats in a consequence; **the starting facts of an example are the baseline**. The example a list of steps — an action, or the clock run to a time — each with exactly the firings it sets off. **No engine is built**: only the conditions are run |
 
 **Who touches the document** — Claude's trace, discussed with Fareza; the first three rows are the three readers of the graph's shape (D-61).
 
@@ -66,7 +69,7 @@ The guards are those of [the graph's shape](../../spec/3-components/c2-model-sto
 | 2 | A draft first, the specification later | [`format.md`](format.md) is the draft; the specification is not touched |
 | 3 | Tested on cases from many domains | Every module of the standard's cases is translated; the calculator gives the same results on what is written back (proof 4) |
 | 4 | There and back | Proofs 2, 3, and 5 |
-| 5 | Fareza sees the draft as cards and examples | The standard's forms: shown 14 Nov 2026 before the tools were written, the result shown again after. The system's forms, one at a time: the kind of action and the mark for settings shown and discussed 14 Nov 2026; the answers to five of its holes shown as cards and agreed the same day, before they were written; the extensions of the rule language shown as cards and agreed the same day, before they were written |
+| 5 | Fareza sees the draft as cards and examples | The standard's forms: shown 14 Nov 2026 before the tools were written, the result shown again after. The system's forms, one at a time: the kind of action and the mark for settings shown and discussed 14 Nov 2026; the answers to five of its holes shown as cards and agreed the same day, before they were written; the extensions of the rule language shown as cards and agreed the same day, before they were written; the reaction and its example shown as cards and agreed the same day, before they were written |
 
 ## Result — the standard's forms
 
@@ -223,14 +226,58 @@ Run 14 Nov 2026. The new operations are written as the core operations are, so t
 
 The holes are listed in [`format.md`](format.md#holes-of-the-extensions).
 
+## Result — the system's forms: the reaction
+
+Run 14 Nov 2026. A reaction has no notation, so there is no "there and back"; and **no part of the system runs a reaction yet** — the reactions and clock are not designed, and in the prototype this form is compiled only (D-127). So no engine was built here: it would have decided the meaning of a period, of late knowledge, and of a window by itself. What can be run is the condition, an ordinary yes/no rule: the reference calculator answers it at the times an example names. Four documents, in domains chosen before the run. Their plain parts were written in the notation and translated; the reaction cards and the examples were added by hand. The times and values expected were worked out by hand, before the run.
+
+| Document | Domain | What it tries |
+|---|---|---|
+| `demo.dunning` | Finance | Time alone: a reminder on the first day overdue; two reactions on one condition on the fifteenth; a payment that keeps the second from firing; a payment learned after the reminder; an invoice overdue already at the start |
+| `demo.reorder` | Inventory | An agent woken, gathered for 15 minutes by supplier; no second firing while the stock stays below; a receipt corrected five days later, fired marked |
+| `demo.pricing` | Sales | A kind of action as the consequence, its part filled by a formula; at most once a day |
+| `demo.ward` | Clinic | A critical result as it is recorded; a result corrected to a critical value; a reminder an hour before an appointment; an appointment learned late, skipped |
+
+| # | Proof | Compared | Different |
+|---|---|---|---|
+| F1 | Every document is well formed | 4 documents: 7 reactions, 16 examples of 41 steps | 0 |
+| F2 | One writing: other order of keys, other spacing | 4 documents | 0 |
+| F3 | The examples agree with the conditions they speak of ([the six checks](format.md#the-example-of-a-reaction-steps)): 16 firings stated, 16 changes that must be stated, 5 keys, 4 parts of a consequence; every step that is an action accepted by the reference calculator | 16 examples; 218 conditions asked; 23 actions | 0 |
+| F4 | The judge: a fault planted in a card, in a rule its condition reads, or in an example makes an example fail | 24 faults | 0 not caught |
+| F5 | What is not run is known: every firing dropped, and a firing added to every step that states none, is caught — but for two, named before the run | 16 dropped, 74 added | 0 not as expected |
+| F6 | A document that breaks a rule of form of reactions is refused; a half-done draft is not | 30 and 1 | 0 |
+| F7 | The way back to the standard's notation refuses these documents, instead of dropping what it cannot write | 4 documents | 0 |
+
+**What the proofs show, and what they do not.** The document holds the card as decided, with every formula in the frame of the standard's formulas, and the four variants of the example the decision asks for can be written. The examples agree with their conditions wherever "from not yes to yes" alone decides. **They do not show that a reaction fires as its example says**: nothing here fires. Two cases of F5 show where the line runs — a firing dropped two days after an earlier one, for the reaction with a period; a firing added for an appointment learned late, for the reaction that says skip. Both pass unseen, since the meaning of a period and of skip is not decided. The consequence itself — a message, a task of an agent, the facts of a kind of action — is not run either.
+
+**What the runs showed.**
+
+- **The first run showed two rules that did not terminate, a mistake of the rules.** The days overdue were written as the difference between the due date and *T* in days; the margin as a division. A computed value that does not terminate is not computable (CALC-21). One example of prices failed at its last firing (a margin of 6/103). Of the reminders no example failed — and three planted faults and six dropped firings passed unseen, since "not computable" just before a firing reads as "not yes". The rules were rounded; no expected result was changed.
+- **A condition that is sometimes not computable flips.** The clock gives an instant, and the difference in days between a date and an instant terminates only where the second of the day divides by 27. With the unrounded rule, the condition "overdue by a day or more" was yes at 3,200 seconds of 1 November and not computable at the others: **3,200 changes from not yes to yes in one day**. With "once for each entity, armed again when the condition becomes no", whether that is one reminder or 3,200 depends on whether "not computable" arms a reaction again — not decided ([hole 8](format.md#holes-of-the-reaction)). The fault is kept among those planted.
+- **An example of time needs a step that ends where the condition can be asked.** The unrounded rule passed unseen until the last step of one example was moved to midnight.
+- **A reaction that records facts needs its own action in the example.** "Not twice on one day" could be written only by stating the action of the first firing as a step: an example records nothing by itself (hole 9).
+- **Late knowledge is one question at two *R***, as decided for the evaluator (D-104): yes at the time as known now, not yes at that time as known then. The check of a late firing is those two answers.
+
+**New against the decisions** — in the draft only; each enters the specification only if Fareza asks.
+
+| Point | The decisions | The draft |
+|---|---|---|
+| The card | Card, condition, one consequence, once per, late, gather | `concept`, `condition`, `consequence`, `once_per`, `late`, `gather`; the usual case left out |
+| The consequence | One of three, "its parts filled by formulas" | `action_kind` with `entities` and `given`, each a formula on `this`; `mapping`; `workflow` |
+| Once per | "When it may fire again"; keys that "make sense" | No key; `period`, an amount of time written on the card |
+| Late | Current only, fire marked, skip | `fire_marked`, `skip`; current only never written |
+| Gather | A time window and a grouping key | `window`, written on the card; `key`, a formula; only for a workflow |
+| The example | Starting facts, then an action or the clock run to a time; four variants | `steps`, each with `fires`, exactly the firings; a firing with `at`, `late`, and for a kind of action its `entities` and `given`; a firing that gathers with `key` and `members`; **the starting facts are the baseline**; **an example records nothing by itself** |
+
+The holes are listed in [`format.md`](format.md#holes-of-the-reaction).
+
 ## What is left
 
 Where the work stands on 14 Nov 2026, for the session that takes it up.
 
 | # | Left | Note |
 |---|---|---|
-| 1 | **Four of the system's forms**, one at a time, in this order: reactions ([reactions](../../spec/3-components/c2-model-store/07-reactions.md)), mappings ([mappings](../../spec/3-components/c2-model-store/08-mappings.md)), read rules ([read rules](../../spec/3-components/c2-model-store/09-read-rules.md)), agent workflows ([agent workflows](../../spec/3-components/c2-model-store/10-agent-workflows.md)) | For each: read its decisions; show the draft to Fareza as cards and examples **before** anything is written; write only what is decided; list what no decision gives as a hole |
-| 2 | Hole 3 of [the kind of action](format.md#holes-of-the-systems-forms) — facts stated only when an entity is created, and the message that arrives late; hole 10 of [the extensions](format.md#holes-of-the-extensions) — a message of a constraint that holds values | With the form of mappings |
+| 1 | **Three of the system's forms**, one at a time, in this order: mappings ([mappings](../../spec/3-components/c2-model-store/08-mappings.md)), read rules ([read rules](../../spec/3-components/c2-model-store/09-read-rules.md)), agent workflows ([agent workflows](../../spec/3-components/c2-model-store/10-agent-workflows.md)) | For each: read its decisions; show the draft to Fareza as cards and examples **before** anything is written; write only what is decided; list what no decision gives as a hole |
+| 2 | Hole 3 of [the kind of action](format.md#holes-of-the-systems-forms) — facts stated only when an entity is created, and the message that arrives late; hole 10 of [the extensions](format.md#holes-of-the-extensions) — a message of a constraint that holds values; holes 3 and 14 of [the reaction](format.md#holes-of-the-reaction) — gathering for a mapping, and what a mapping is given | With the form of mappings |
 | 3 | The example that expects a rejection by a constraint; the label unique along "facts as in"; the kind of a fact's value checked against its property | Step 3, the compiler |
 | 4 | The verdict of the check, and what of the draft enters the specification | Fareza's, when all seven forms are drafted |
 
@@ -245,6 +292,7 @@ python -I -X utf8 tool/prove.py
 python -I -X utf8 tool/faults.py
 python -I -X utf8 tool/system_forms.py
 python -I -X utf8 tool/rule_extensions.py
+python -I -X utf8 tool/reactions.py
 ```
 
 The documents and the notation written back go to `out/`, which is not kept in git.

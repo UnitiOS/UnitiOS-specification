@@ -319,6 +319,8 @@ def module(doc: dict) -> str:
             raise CannotWrite(f"{name}: an example that names a kind of action is the system's")
         if c["form"] == "example" and ("task" in c.get("action", {}) or "on_behalf_of" in c.get("action", {})):
             raise CannotWrite(f"{name}: the task of an action, and whom it is on behalf of, are the system's")
+        if c["form"] == "example" and (c.get("kind") == "react" or "steps" in c):
+            raise CannotWrite(f"{name}: an example of the kind 'react' is the system's")
         if c["form"] == "choice_list" and "ordered" in c:
             raise CannotWrite(f"{name}: the mark 'ordered' is the system's")
     for form in ORDER:

@@ -137,3 +137,44 @@ R7. run to the end by the reference calculator alone: 0
 R8. an example of the standard changed its status: 0
 
 RESULT: PASS (0 differences)
+  not run - demo/pricing price_raised_at_most_once_a_day, step 5, a firing of raise_price_on_low_margin for tent dropped: a period: whether the reaction fires again two days later
+  not run - demo/ward appointment_learned_late, step 2, a firing of appointment_reminder for second_visit added: skip: whether knowledge that arrives late fires
+
+cards: action_kind: 1
+cards: computed: 4
+cards: concept: 10
+cards: example: 16
+cards: property: 14
+cards: reaction: 7
+changes that must be listed: 16
+conditions asked: 218
+documents: 4
+examples of the kind react: 16
+faults planted: 24
+firings added: 74
+firings added, not caught: a meaning not decided: 1
+firings dropped: 16
+firings dropped, not caught: a meaning not decided: 1
+firings stated: 16
+keys compared: 5
+not well formed, tried: 30
+parts of a consequence compared: 4
+reactions with gather: 1
+reactions with late: 2
+reactions with once_per: 1
+reactions with the consequence: action_kind: 1
+reactions with the consequence: mapping: 5
+reactions with the consequence: workflow: 1
+steps: 41
+steps that are an action: 23
+
+F1. not well formed: 0
+F2. fingerprint differs in another writing: 0
+F3. example does not agree with its conditions: 0
+F4. fault not caught: 0
+F5. not as expected: 0
+F6. half-done draft refused: 0
+F6. not well formed, yet accepted: 0
+F7. written back, though it cannot be: 0
+
+RESULT: PASS (0 differences)

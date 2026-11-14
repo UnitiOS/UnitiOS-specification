@@ -1,0 +1,901 @@
+{
+  "applies_to": {
+    "Item": {
+      "preferred_supplier": {
+        "required": true
+      }
+    },
+    "Movement": {
+      "quantity": {
+        "required": true
+      },
+      "stock_point": {
+        "required": true
+      }
+    },
+    "StockPoint": {
+      "item": {
+        "required": true
+      },
+      "reorder_point": {
+        "required": true
+      }
+    }
+  },
+  "content": {
+    "Item": {
+      "form": "concept"
+    },
+    "Movement": {
+      "form": "concept"
+    },
+    "StockPoint": {
+      "form": "concept"
+    },
+    "Supplier": {
+      "form": "concept"
+    },
+    "item": {
+      "form": "property",
+      "type": {
+        "to": "Item",
+        "type": "reference"
+      }
+    },
+    "no_second_proposal_while_below": {
+      "domain": "inventory",
+      "explanation": "The condition was yes already, so the second issue sets nothing off.",
+      "facts": {
+        "as_in": "two_points_of_one_supplier"
+      },
+      "form": "example",
+      "kind": "react",
+      "steps": [
+        {
+          "action": {
+            "actor": "warehouse",
+            "facts": [
+              {
+                "entity": "issue_1",
+                "label": "m4t",
+                "property": "type",
+                "valid": "2026-10-12T08:01:00+07:00",
+                "value": {
+                  "concept": "Movement"
+                }
+              },
+              {
+                "entity": "issue_1",
+                "label": "m4s",
+                "property": "stock_point",
+                "valid": "2026-10-12T08:01:00+07:00",
+                "value": {
+                  "entity": "tents_jakarta"
+                }
+              },
+              {
+                "entity": "issue_1",
+                "label": "m4q",
+                "property": "quantity",
+                "valid": "2026-10-12T08:01:00+07:00",
+                "value": {
+                  "number": "-35"
+                }
+              }
+            ],
+            "recorded": "2026-10-12T08:01:00+07:00"
+          },
+          "fires": []
+        },
+        {
+          "clock": "2026-10-12T08:30:00+07:00",
+          "fires": [
+            {
+              "key": {
+                "entity": "nusa_tents"
+              },
+              "members": [
+                {
+                  "at": "2026-10-12T08:01:00+07:00",
+                  "entity": "tents_jakarta"
+                }
+              ],
+              "reaction": "reorder"
+            }
+          ]
+        },
+        {
+          "action": {
+            "actor": "warehouse",
+            "facts": [
+              {
+                "entity": "issue_2",
+                "label": "m5t",
+                "property": "type",
+                "valid": "2026-10-12T09:00:00+07:00",
+                "value": {
+                  "concept": "Movement"
+                }
+              },
+              {
+                "entity": "issue_2",
+                "label": "m5s",
+                "property": "stock_point",
+                "valid": "2026-10-12T09:00:00+07:00",
+                "value": {
+                  "entity": "tents_jakarta"
+                }
+              },
+              {
+                "entity": "issue_2",
+                "label": "m5q",
+                "property": "quantity",
+                "valid": "2026-10-12T09:00:00+07:00",
+                "value": {
+                  "number": "-5"
+                }
+              }
+            ],
+            "recorded": "2026-10-12T09:00:00+07:00"
+          },
+          "fires": []
+        },
+        {
+          "clock": "2026-10-12T09:30:00+07:00",
+          "fires": []
+        }
+      ],
+      "title": "A second issue while the stock is still below its point",
+      "zone": "+07:00"
+    },
+    "not_below_the_point": {
+      "domain": "inventory",
+      "explanation": "Tents fall from 50 to 20; the point is 20, and 20 is not below it.",
+      "facts": {
+        "as_in": "two_points_of_one_supplier"
+      },
+      "form": "example",
+      "kind": "react",
+      "steps": [
+        {
+          "action": {
+            "actor": "warehouse",
+            "facts": [
+              {
+                "entity": "issue_1",
+                "label": "m4t",
+                "property": "type",
+                "valid": "2026-10-12T08:01:00+07:00",
+                "value": {
+                  "concept": "Movement"
+                }
+              },
+              {
+                "entity": "issue_1",
+                "label": "m4s",
+                "property": "stock_point",
+                "valid": "2026-10-12T08:01:00+07:00",
+                "value": {
+                  "entity": "tents_jakarta"
+                }
+              },
+              {
+                "entity": "issue_1",
+                "label": "m4q",
+                "property": "quantity",
+                "valid": "2026-10-12T08:01:00+07:00",
+                "value": {
+                  "number": "-30"
+                }
+              }
+            ],
+            "recorded": "2026-10-12T08:01:00+07:00"
+          },
+          "fires": []
+        },
+        {
+          "clock": "2026-10-12T08:30:00+07:00",
+          "fires": []
+        }
+      ],
+      "title": "Stock that stays at or above its reorder point",
+      "zone": "+07:00"
+    },
+    "preferred_supplier": {
+      "form": "property",
+      "type": {
+        "to": "Supplier",
+        "type": "reference"
+      }
+    },
+    "projected": {
+      "concept": "StockPoint",
+      "form": "computed",
+      "formula": {
+        "args": [
+          {
+            "args": [
+              {
+                "name": "Movement",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "m"
+                ],
+                "body": {
+                  "a": {
+                    "from": {
+                      "name": "m",
+                      "op": "name"
+                    },
+                    "name": "stock_point",
+                    "op": "get"
+                  },
+                  "b": {
+                    "op": "this"
+                  },
+                  "op": "equal"
+                }
+              }
+            ],
+            "name": "all",
+            "op": "call"
+          },
+          {
+            "bind": [
+              "m"
+            ],
+            "body": {
+              "from": {
+                "name": "m",
+                "op": "name"
+              },
+              "name": "quantity",
+              "op": "get"
+            }
+          }
+        ],
+        "name": "sum",
+        "op": "call"
+      },
+      "open": false,
+      "result": {
+        "direction": "no_direction",
+        "type": "number"
+      }
+    },
+    "quantity": {
+      "form": "property",
+      "type": {
+        "direction": "no_direction",
+        "type": "number"
+      }
+    },
+    "receipt_corrected": {
+      "domain": "inventory",
+      "explanation": "On 3 November a receipt of 10 tents is recorded as 100. After issues of 35 and 10 the stock is believed to be 105, and is 15: below the point of 20 since the issue of 5 November 14:00, when it fell from 25 to 15. On 8 November the receipt is corrected. The reaction fires marked: yes since 5 November 14:00, learned on 8 November.",
+      "facts": {
+        "as_in": "two_points_of_one_supplier"
+      },
+      "form": "example",
+      "kind": "react",
+      "steps": [
+        {
+          "action": {
+            "actor": "warehouse",
+            "facts": [
+              {
+                "entity": "receipt_1",
+                "label": "m4t",
+                "property": "type",
+                "valid": "2026-11-03T10:00:00+07:00",
+                "value": {
+                  "concept": "Movement"
+                }
+              },
+              {
+                "entity": "receipt_1",
+                "label": "m4s",
+                "property": "stock_point",
+                "valid": "2026-11-03T10:00:00+07:00",
+                "value": {
+                  "entity": "tents_jakarta"
+                }
+              },
+              {
+                "entity": "receipt_1",
+                "label": "m4q",
+                "property": "quantity",
+                "valid": "2026-11-03T10:00:00+07:00",
+                "value": {
+                  "number": "100"
+                }
+              }
+            ],
+            "recorded": "2026-11-03T10:00:00+07:00"
+          },
+          "fires": []
+        },
+        {
+          "action": {
+            "actor": "warehouse",
+            "facts": [
+              {
+                "entity": "issue_1",
+                "label": "m5t",
+                "property": "type",
+                "valid": "2026-11-04T11:00:00+07:00",
+                "value": {
+                  "concept": "Movement"
+                }
+              },
+              {
+                "entity": "issue_1",
+                "label": "m5s",
+                "property": "stock_point",
+                "valid": "2026-11-04T11:00:00+07:00",
+                "value": {
+                  "entity": "tents_jakarta"
+                }
+              },
+              {
+                "entity": "issue_1",
+                "label": "m5q",
+                "property": "quantity",
+                "valid": "2026-11-04T11:00:00+07:00",
+                "value": {
+                  "number": "-35"
+                }
+              }
+            ],
+            "recorded": "2026-11-04T11:00:00+07:00"
+          },
+          "fires": []
+        },
+        {
+          "action": {
+            "actor": "warehouse",
+            "facts": [
+              {
+                "entity": "issue_2",
+                "label": "m6t",
+                "property": "type",
+                "valid": "2026-11-05T14:00:00+07:00",
+                "value": {
+                  "concept": "Movement"
+                }
+              },
+              {
+                "entity": "issue_2",
+                "label": "m6s",
+                "property": "stock_point",
+                "valid": "2026-11-05T14:00:00+07:00",
+                "value": {
+                  "entity": "tents_jakarta"
+                }
+              },
+              {
+                "entity": "issue_2",
+                "label": "m6q",
+                "property": "quantity",
+                "valid": "2026-11-05T14:00:00+07:00",
+                "value": {
+                  "number": "-10"
+                }
+              }
+            ],
+            "recorded": "2026-11-05T14:00:00+07:00"
+          },
+          "fires": []
+        },
+        {
+          "action": {
+            "actor": "warehouse",
+            "facts": [
+              {
+                "entity": "receipt_1",
+                "kind": "correction",
+                "label": "c1",
+                "property": "quantity",
+                "target": "m4q",
+                "valid": "2026-11-03T10:00:00+07:00",
+                "value": {
+                  "number": "10"
+                }
+              }
+            ],
+            "recorded": "2026-11-08T09:00:00+07:00"
+          },
+          "fires": []
+        },
+        {
+          "clock": "2026-11-08T09:30:00+07:00",
+          "fires": [
+            {
+              "key": {
+                "entity": "nusa_tents"
+              },
+              "members": [
+                {
+                  "at": "2026-11-05T14:00:00+07:00",
+                  "entity": "tents_jakarta",
+                  "late": true
+                }
+              ],
+              "reaction": "reorder"
+            }
+          ]
+        }
+      ],
+      "title": "A receipt corrected later: the condition turns out to have been yes for three days",
+      "zone": "+07:00"
+    },
+    "reorder": {
+      "concept": "StockPoint",
+      "condition": {
+        "a": {
+          "from": {
+            "op": "this"
+          },
+          "name": "projected",
+          "op": "get"
+        },
+        "b": {
+          "from": {
+            "op": "this"
+          },
+          "name": "reorder_point",
+          "op": "get"
+        },
+        "op": "less"
+      },
+      "consequence": {
+        "workflow": "purchasing_agent"
+      },
+      "definition": {
+        "en": "When the projected stock of a stock point falls below its reorder point, the purchasing agent is woken, once for each supplier."
+      },
+      "form": "reaction",
+      "gather": {
+        "key": {
+          "from": {
+            "from": {
+              "op": "this"
+            },
+            "name": "item",
+            "op": "get"
+          },
+          "name": "preferred_supplier",
+          "op": "get"
+        },
+        "window": {
+          "number": "15",
+          "unit": {
+            "minute": "1"
+          }
+        }
+      },
+      "label": {
+        "en": "Propose a reorder"
+      },
+      "late": "fire_marked"
+    },
+    "reorder_point": {
+      "form": "property",
+      "type": {
+        "direction": "no_direction",
+        "type": "number"
+      }
+    },
+    "stock_point": {
+      "form": "property",
+      "type": {
+        "to": "StockPoint",
+        "type": "reference"
+      }
+    },
+    "two_points_of_one_supplier": {
+      "domain": "inventory",
+      "explanation": "Tents fall to 15 at 08:01 and stoves to 5 at 08:07, both of the supplier Nusa Tents; lamps fall to 10 at 08:09, of Lumen. Nothing fires while the window of 15 minutes is open. By 08:30 the agent is woken twice: once with the two stock points of Nusa Tents, once with the one of Lumen.",
+      "facts": {
+        "recorded": "2026-10-01T09:00:00+07:00",
+        "rows": [
+          {
+            "entity": "nusa_tents",
+            "label": "a1",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Supplier"
+            }
+          },
+          {
+            "entity": "lumen",
+            "label": "a2",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Supplier"
+            }
+          },
+          {
+            "entity": "tent",
+            "label": "i1",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Item"
+            }
+          },
+          {
+            "entity": "tent",
+            "label": "is1",
+            "property": "preferred_supplier",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "nusa_tents"
+            }
+          },
+          {
+            "entity": "tents_jakarta",
+            "label": "s1",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "StockPoint"
+            }
+          },
+          {
+            "entity": "tents_jakarta",
+            "label": "si1",
+            "property": "item",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "tent"
+            }
+          },
+          {
+            "entity": "tents_jakarta",
+            "label": "sr1",
+            "property": "reorder_point",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "20"
+            }
+          },
+          {
+            "entity": "opening_tent",
+            "label": "o1",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Movement"
+            }
+          },
+          {
+            "entity": "opening_tent",
+            "label": "os1",
+            "property": "stock_point",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "tents_jakarta"
+            }
+          },
+          {
+            "entity": "opening_tent",
+            "label": "oq1",
+            "property": "quantity",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "50"
+            }
+          },
+          {
+            "entity": "stove",
+            "label": "i2",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Item"
+            }
+          },
+          {
+            "entity": "stove",
+            "label": "is2",
+            "property": "preferred_supplier",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "nusa_tents"
+            }
+          },
+          {
+            "entity": "stoves_jakarta",
+            "label": "s2",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "StockPoint"
+            }
+          },
+          {
+            "entity": "stoves_jakarta",
+            "label": "si2",
+            "property": "item",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "stove"
+            }
+          },
+          {
+            "entity": "stoves_jakarta",
+            "label": "sr2",
+            "property": "reorder_point",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "10"
+            }
+          },
+          {
+            "entity": "opening_stove",
+            "label": "o2",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Movement"
+            }
+          },
+          {
+            "entity": "opening_stove",
+            "label": "os2",
+            "property": "stock_point",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "stoves_jakarta"
+            }
+          },
+          {
+            "entity": "opening_stove",
+            "label": "oq2",
+            "property": "quantity",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "30"
+            }
+          },
+          {
+            "entity": "lamp",
+            "label": "i3",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Item"
+            }
+          },
+          {
+            "entity": "lamp",
+            "label": "is3",
+            "property": "preferred_supplier",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "lumen"
+            }
+          },
+          {
+            "entity": "lamps_jakarta",
+            "label": "s3",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "StockPoint"
+            }
+          },
+          {
+            "entity": "lamps_jakarta",
+            "label": "si3",
+            "property": "item",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "lamp"
+            }
+          },
+          {
+            "entity": "lamps_jakarta",
+            "label": "sr3",
+            "property": "reorder_point",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "15"
+            }
+          },
+          {
+            "entity": "opening_lamp",
+            "label": "o3",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Movement"
+            }
+          },
+          {
+            "entity": "opening_lamp",
+            "label": "os3",
+            "property": "stock_point",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "lamps_jakarta"
+            }
+          },
+          {
+            "entity": "opening_lamp",
+            "label": "oq3",
+            "property": "quantity",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "40"
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "react",
+      "steps": [
+        {
+          "action": {
+            "actor": "warehouse",
+            "facts": [
+              {
+                "entity": "issue_1",
+                "label": "m4t",
+                "property": "type",
+                "valid": "2026-10-12T08:01:00+07:00",
+                "value": {
+                  "concept": "Movement"
+                }
+              },
+              {
+                "entity": "issue_1",
+                "label": "m4s",
+                "property": "stock_point",
+                "valid": "2026-10-12T08:01:00+07:00",
+                "value": {
+                  "entity": "tents_jakarta"
+                }
+              },
+              {
+                "entity": "issue_1",
+                "label": "m4q",
+                "property": "quantity",
+                "valid": "2026-10-12T08:01:00+07:00",
+                "value": {
+                  "number": "-35"
+                }
+              }
+            ],
+            "recorded": "2026-10-12T08:01:00+07:00"
+          },
+          "fires": []
+        },
+        {
+          "action": {
+            "actor": "warehouse",
+            "facts": [
+              {
+                "entity": "issue_2",
+                "label": "m5t",
+                "property": "type",
+                "valid": "2026-10-12T08:07:00+07:00",
+                "value": {
+                  "concept": "Movement"
+                }
+              },
+              {
+                "entity": "issue_2",
+                "label": "m5s",
+                "property": "stock_point",
+                "valid": "2026-10-12T08:07:00+07:00",
+                "value": {
+                  "entity": "stoves_jakarta"
+                }
+              },
+              {
+                "entity": "issue_2",
+                "label": "m5q",
+                "property": "quantity",
+                "valid": "2026-10-12T08:07:00+07:00",
+                "value": {
+                  "number": "-25"
+                }
+              }
+            ],
+            "recorded": "2026-10-12T08:07:00+07:00"
+          },
+          "fires": []
+        },
+        {
+          "action": {
+            "actor": "warehouse",
+            "facts": [
+              {
+                "entity": "issue_3",
+                "label": "m6t",
+                "property": "type",
+                "valid": "2026-10-12T08:09:00+07:00",
+                "value": {
+                  "concept": "Movement"
+                }
+              },
+              {
+                "entity": "issue_3",
+                "label": "m6s",
+                "property": "stock_point",
+                "valid": "2026-10-12T08:09:00+07:00",
+                "value": {
+                  "entity": "lamps_jakarta"
+                }
+              },
+              {
+                "entity": "issue_3",
+                "label": "m6q",
+                "property": "quantity",
+                "valid": "2026-10-12T08:09:00+07:00",
+                "value": {
+                  "number": "-30"
+                }
+              }
+            ],
+            "recorded": "2026-10-12T08:09:00+07:00"
+          },
+          "fires": []
+        },
+        {
+          "clock": "2026-10-12T08:30:00+07:00",
+          "fires": [
+            {
+              "key": {
+                "entity": "nusa_tents"
+              },
+              "members": [
+                {
+                  "at": "2026-10-12T08:01:00+07:00",
+                  "entity": "tents_jakarta"
+                },
+                {
+                  "at": "2026-10-12T08:07:00+07:00",
+                  "entity": "stoves_jakarta"
+                }
+              ],
+              "reaction": "reorder"
+            },
+            {
+              "key": {
+                "entity": "lumen"
+              },
+              "members": [
+                {
+                  "at": "2026-10-12T08:09:00+07:00",
+                  "entity": "lamps_jakarta"
+                }
+              ],
+              "reaction": "reorder"
+            }
+          ]
+        }
+      ],
+      "title": "Three stock points fall below their point; two proposals, one for each supplier",
+      "zone": "+07:00"
+    }
+  },
+  "forms": {
+    "applies_to": "1",
+    "computed": "1",
+    "concept": "1",
+    "example": "1",
+    "formula": "1",
+    "module": "1",
+    "property": "1",
+    "reaction": "1"
+  },
+  "module": "demo/reorder",
+  "version": "v1"
+}

@@ -1,6 +1,6 @@
 # The module document — draft format
 
-*A draft of the check [Q-15-module-format](README.md), not specification: the format enters the specification only after it has proved itself and Fareza asks ([the graph's shape](../../spec/3-components/c2-model-store/02-shape.md#module-text), guard 2). This file covers the standard's forms and, of the system's own forms, [the mark for settings](#the-mark-for-settings), [the kind of action](#the-kind-of-action), and [the extensions of the rule language](#the-extensions-of-the-rule-language). The other system forms are drafted after them, one at a time.*
+*A draft of the check [Q-15-module-format](README.md), not specification: the format enters the specification only after it has proved itself and Fareza asks ([the graph's shape](../../spec/3-components/c2-model-store/02-shape.md#module-text), guard 2). This file covers the standard's forms and, of the system's own forms, [the mark for settings](#the-mark-for-settings), [the kind of action](#the-kind-of-action), [the extensions of the rule language](#the-extensions-of-the-rule-language), and [the reaction](#the-reaction). The other system forms are drafted after them, one at a time.*
 
 One document is one version of one module, in JSON. The program in [`tool/document.py`](tool/document.py) checks every rule of this file that is about form.
 
@@ -16,7 +16,7 @@ One document is one version of one module, in JSON. The program in [`tool/docume
 | 6 | **The document keeps what the author wrote, and looks nothing up.** A short name stays a short name; "facts as in" stays a reference. *(Chosen by Fareza, 14 Nov 2026.)* One exception: the value of a fact in an example names its kind | A translator that judges meaning before the fingerprint is taken: a second compiler |
 | 7 | **Well formed is not complete.** A half-done draft is a well-formed document; completeness is checked by the compiler | Writing tools that cannot save a draft |
 | 8 | **Keys are plain ASCII; text is in the Unicode normal form NFC.** A key written twice is refused | Two texts that look the same with two fingerprints |
-| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written` appear only as `true`; the mode of a part appears only when it is not the usual one. *(Added with the system's forms.)* Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
+| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written`, `late` in an example appear only as `true`; the mode of a part, and the way a reaction is late, appear only when not the usual one. *(Added with the system's forms.)* Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
 
 ## The document
 
@@ -29,9 +29,9 @@ One document is one version of one module, in JSON. The program in [`tool/docume
 | `content` | The cards, by name. Every card names its `form` | `{"Rental": {"form": "concept"}}` |
 | `applies_to` | By concept, then by property; `required` where it is | `{"Rental": {"item": {"required": true}}}` |
 
-Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`; the extensions of the rule language, each a form of its own: `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices`.
+Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`, `reaction`; the extensions of the rule language, each a form of its own: `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices`.
 
-**A form used is a form stated.** A document that holds a card of a form, "applies to", the mark for settings, or an example that names a kind of action, without stating that form, is refused. So is a form or a version the reader does not know: it is never guessed.
+**A form used is a form stated.** A document that holds a card of a form, "applies to", the mark for settings, an example that names a kind of action, or an example of the kind `react`, without stating that form, is refused. So is a form or a version the reader does not know: it is never guessed.
 
 ## Values
 
@@ -65,6 +65,7 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `contribution` | `to` (`concept` and `property`), `formula` |
 | `example` | See [below](#examples) |
 | `action_kind` | The system's. See [below](#the-kind-of-action) |
+| `reaction` | The system's. See [below](#the-reaction) |
 
 A **value type**: `type` — `text`, `number`, `yes_no`, `date`, `instant`, `choice`, `reference`; for a helper also `collection`, `record`, `range` —, `to` (the concept or the list), `quantity` (a map from quantity to power), `direction`, `many`.
 
@@ -106,13 +107,14 @@ is `this.item.daily_rate × span(this.term, day)`.
 
 | Part | Content |
 |---|---|
-| `kind` | `compute`, `accept`, `reject`, as the standard names them; the system's: `call` |
+| `kind` | `compute`, `accept`, `reject`, as the standard names them; the system's: `call`, `react` |
 | `title`, `explanation`, `domain` | As the standard names them |
 | `zone` | The default zone, as an offset: `"+07:00"` |
 | `status`, `reason`, `replaced_by` | For an example that is replaced |
 | `facts` | `as_in` (another example), or `recorded` (for all rows); `rows`, a list of facts |
 | `action` | `recorded`, `actor`, `approver`, `facts`, and its `result`; the system's: `action_kind`, the kind of action it names, and with it a `reason`; `task` and `on_behalf_of`, two entities by name ([reading the action](#reading-the-action)) |
 | `call` | The system's: a call of a kind of action, with its result ([below](#the-example-of-a-kind-of-action-a-call)) |
+| `steps` | The system's: the steps of an example of a reaction, each with the firings it sets off ([below](#the-example-of-a-reaction-steps)) |
 | `questions` | A list; each has `entity`, `property`, `args`, `T`, `R`, and its `result` |
 
 A **fact**: `label`, `entity`, `property`, `value`, `valid`, and where written `recorded`, `kind` (`replacement`, `ending`, `correction`, `retraction`, `redaction`) with its `target`. A time is a date or an instant; a date where an instant is expected means the start of that day in the example's zone, as the standard says (appendix A §2.9; VALUE-10).
@@ -452,6 +454,152 @@ What the format needs and no decision gives; not decided here.
 | 9 | **A kind of action of another module, named in a formula**: by its short name, as a choice, in the draft | The compiler |
 | 10 | **A message of a constraint that holds values** ([rules](../../spec/3-components/c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints), point 7): the same need as the content of an outgoing message | With the form of mappings |
 | 11 | **Two names taken from the notation's own words**: `count` is also an operation, `with` a keyword. The reference reader takes both as named arguments with no change; another name would be plainer | This draft |
+
+### The reaction
+
+A card of the form `reaction` ([reactions](../../spec/3-components/c2-model-store/07-reactions.md#reactions), D-80). It states **what must be done** when its condition becomes yes, and judges nothing. Shown to Fareza as cards on 14 Nov 2026, with seven holes and an answer proposed for each; agreed the same day. The names of the parts and those seven answers are **new**, and stay in this draft.
+
+| Part | Content | Left out |
+|---|---|---|
+| `label`, `definition`, and the other parts of every card | As on every card | |
+| `concept` | The concept watched | |
+| `condition` | A yes/no formula in the ordinary rule language; `this` is the entity watched | |
+| `consequence` | **One** thing to do: see below | |
+| `once_per` | When it may fire again: `{"period": …}`, an amount of time | Once for each entity, armed again when the condition becomes no |
+| `late` | When it is learned that the condition was yes in the past: `fire_marked` or `skip` | Current only |
+| `gather` | `window`, an amount of time, and `key`, a formula on `this` | Nothing is gathered |
+
+**The consequence** names exactly one of three:
+
+| Written | Does |
+|---|---|
+| `{"action_kind": …, "entities": {…}, "given": {…}}` | Calls a kind of action. `entities` gives each entity of the action, and `given` each part, by a formula on `this` |
+| `{"mapping": …}` | Sends through an outgoing mapping |
+| `{"workflow": …}` | Wakes an agent through a workflow |
+
+1. **When the condition is evaluated is not written**: the compiler derives it (D-80).
+2. **An amount of time is written on the card as a fixed value** — a number more than zero with its unit, `{"number": "15", "unit": {"minute": "1"}}` — never computed and never a setting, as the limit of steps is.
+3. **`once_per` has no key**: a reaction fires once for each entity it watches. What needs another key watches the concept that carries it. *(Agreed for the draft; the decision names a key and gives it no meaning.)*
+4. **Only a reaction that wakes a workflow gathers**: what a group is, is decided for the task of an agent only (D-89).
+5. **A formula of the consequence reads `this` and nothing of the firing** — not since when the condition has been yes, nor when that was learned.
+6. **A reaction gives each entity of its kind of action once**: no entity that repeats.
+7. The name of a mapping or a workflow stays a name, as every name does (principle 6); those two forms are not drafted yet.
+
+```json
+"raise_price_on_low_margin": {
+  "form": "reaction",
+  "label": {"en": "Raise the price when the margin is low"},
+  "concept": "Item",
+  "condition": {"op": "less", "a": {"op": "get", "name": "margin", "from": {"op": "this"}},
+                              "b": {"op": "value", "value": {"percent": "8"}}},
+  "consequence": {"action_kind": "set_price",
+                  "entities": {"item": {"op": "this"}},
+                  "given": {"price": {"op": "call", "name": "floor_multiple",
+                      "args": [{"op": "multiply", "a": {"op": "get", "name": "list_price", "from": {"op": "this"}},
+                                                  "b": {"op": "value", "value": {"number": "1.03"}}}],
+                      "named": {"of": {"op": "value", "value": {"number": "100", "unit": {"IDR": "1"}}}}}}},
+  "once_per": {"period": {"number": "1", "unit": {"day": "1"}}}
+},
+"reorder": {
+  "form": "reaction",
+  "concept": "StockPoint",
+  "condition": {"op": "less", "a": {"op": "get", "name": "projected", "from": {"op": "this"}},
+                              "b": {"op": "get", "name": "reorder_point", "from": {"op": "this"}}},
+  "consequence": {"workflow": "purchasing_agent"},
+  "late": "fire_marked",
+  "gather": {"window": {"number": "15", "unit": {"minute": "1"}},
+             "key": {"op": "get", "name": "preferred_supplier",
+                     "from": {"op": "get", "name": "item", "from": {"op": "this"}}}}
+}
+```
+
+### The example of a reaction: steps
+
+An example of the kind `react` — decided as "starting facts, then an action or the clock run to a time → the reaction fires, with its consequence, or does not" (D-80, D-77). It has its starting `facts` and its `steps`, and no `action`, `call`, or `questions`.
+
+| Part of a step | Content |
+|---|---|
+| `clock` | The clock is run to this time. Or: |
+| `action` | An action is recorded: `recorded`, `actor`, `approver`, `facts`, and the system's parts of an action, as in the other kinds of example |
+| `fires` | **Exactly** the firings the step sets off, no more and no fewer. An empty list: nothing fires |
+
+| Part of a firing | Content |
+|---|---|
+| `reaction` | The reaction that fires |
+| `entity` | The entity it fires for |
+| `at` | **The time of the condition**: when it became yes. Written in a step of the clock. In a step that is an action it is the recorded time of the action, and is left out |
+| `late` | Written only as `true`, with `at`: the condition has been yes since `at`, and that is learned now. Only in a step that is an action |
+| `entities`, `given` | For a consequence that is a kind of action: the entities, by name, and the values of the parts, as its formulas give them at the time of the condition |
+| `key`, `members` | Instead of `entity`, for a reaction that gathers: the key of the group, and its members, each with `entity`, `at`, and `late` where it is |
+
+1. **The clock starts where the starting facts end**: at the latest recorded time among them. **What is yes then is the baseline, and does not fire** — as on the day a version is installed (D-23). *(Agreed for the draft.)*
+2. The steps are in the order of time. A firing set off by time alone is stated in a step of the clock.
+3. **An example records nothing by itself.** Where a later step needs the facts of a consequence that is a kind of action, the example states that action as a step of its own.
+4. Nothing is ever sent, and no agent is woken: an example runs in an example kernel with a simulated clock (D-80).
+
+```json
+"reminder_on_the_first_day": {
+  "form": "example", "kind": "react", "zone": "+07:00",
+  "facts": {"recorded": "2026-10-20T09:00:00+07:00", "rows": [ … an invoice due on 31 October … ]},
+  "steps": [
+    {"clock": "2026-10-31T18:00:00+07:00", "fires": []},
+    {"clock": "2026-11-03T08:00:00+07:00",
+     "fires": [{"reaction": "first_reminder", "entity": "inv1", "at": "2026-11-01"}]},
+    {"clock": "2026-11-10T00:00:00+07:00", "fires": []}
+  ]
+}
+```
+
+A firing that gathers, with one member learned late:
+
+```json
+{"reaction": "reorder", "key": {"entity": "nusa_tents"}, "members": [
+   {"entity": "tents_jakarta", "at": "2026-11-05T14:00:00+07:00", "late": true}]}
+```
+
+The four variants the decision asks for, each in [`samples/reactions/`](samples/reactions/demo.dunning@v1.json):
+
+| Variant | Written as | Example |
+|---|---|---|
+| Fires, and does not fire | A step with a firing; a step with an empty list | `critical_result_recorded`, `normal_result_recorded` |
+| Does not fire twice | A later step with an empty list, the condition still yes | `reminder_on_the_first_day`, `no_second_proposal_while_below` |
+| Late knowledge | A step that is an action with an earlier valid time; the firing marked `late`, or none | `receipt_corrected`, `appointment_learned_late` |
+| Does not fire when a version is installed | Starting facts for which the condition is yes already; the clock run; an empty list | `already_overdue_at_the_start` |
+
+**What can be run today.** No part of the system runs a reaction yet, and in the prototype this form is compiled only (D-127). A condition is an ordinary rule, so the standard's reference calculator answers it at the times an example names. [`tool/reactions.py`](tool/reactions.py) checks, from "a reaction fires when its condition goes from not yes to yes" alone:
+
+| # | Check |
+|---|---|
+| a | A firing not marked late: the condition is yes at (*T* = `at`, *R* = `at`), and not yes one second earlier in both |
+| b | A firing marked late: the reaction says `fire_marked`; the condition is yes at `at` as known now, not yes one second before `at` as known now, and not yes at `at` as known then |
+| c | A consequence that is a kind of action: the entities and the values stated are those its formulas give |
+| d | A firing that gathers: the key of every member is the key stated, and the members lie within one window |
+| e | A change from not yes to yes between the two ends of a step is stated as a firing. Not asked where the meaning is not decided: after an earlier change, for a reaction with a period; in a step that is an action, for `skip` |
+| f | Every step that is an action is accepted by the reference calculator |
+
+Not run, and waiting for the reactions and clock: when within a step a reaction fires; the meaning of a period and of `skip`; when a window opens and closes; the consequence itself.
+
+#### Holes of the reaction
+
+What the format needs and no decision gives; not decided here. Holes 1 – 7 were shown to Fareza as cards, each with the answer the draft takes; the others were seen while the documents were written and run.
+
+| # | Hole | In the draft | Belongs to |
+|---|---|---|---|
+| 1 | **A key of "once per" other than the entity.** The decision names a key and not its meaning | No key | Reactions and clock |
+| 2 | **The meaning of a period**: a day of the calendar, or 24 hours since the last firing; and whether a condition still yes fires again when the period ends | Written, not given a meaning | Reactions and clock |
+| 3 | **Gathering for a mapping or a kind of action** — a daily e-mail with a list | Refused | With the form of mappings |
+| 4 | **What a formula of the consequence may read of the firing**: since when, learned when | Nothing | Reactions and clock |
+| 5 | **The valid time of the action of a reaction**, and its reason where the kind of action requires one | Not on the card | Reactions and clock; the write gate |
+| 6 | **An entity that repeats in a consequence** — an order with its lines | Not written | Kinds of action |
+| 7 | **The starting facts as the baseline** of an example | So | Reactions and clock |
+| 8 | **A condition that is sometimes not computable flips.** The clock gives an instant. A rule that takes the difference between a due date and *T* in days, with nothing rounded, terminates only where the second of the day divides by 27: run on the reference calculator, the condition "overdue by a day or more" went from not yes to yes **3,200 times in one day**. Whether "not computable" arms a reaction again; a warning for a condition that reads *T* and does not round | Not decided; the sample rounds | Reactions and clock; the Studio |
+| 9 | **The action of a consequence in an example**: recorded by the example kernel, or stated by hand | Stated by hand | Reactions and clock |
+| 10 | **The time a formula of the consequence is read at** when the firing is late: since when, or now | Not said; the samples have no such case | Reactions and clock |
+| 11 | **`fire_marked` where the condition is no longer yes now** | Not said | Reactions and clock |
+| 12 | **When a window opens and closes**, and whether a member whose condition becomes no before it closes stays in the group | Not said; an example lists the group in a step after the window | Reactions and clock |
+| 13 | **A firing set off by knowledge later corrected** goes on a list (D-80, fence 4); an example cannot state that it does | Not written | Reactions and clock |
+| 14 | **What a mapping or a workflow is given**: the entity watched, in the draft. A reminder about an invoice sent to its customer reads the customer from the invoice | The entity watched | With the forms of mappings and agent workflows |
+| 15 | **"Fire for what is already yes at installing"** — a choice for each reaction, proposed in the notes of the reactions and clock | Not in the draft | Reactions and clock |
 
 ## One writing, and the fingerprint
 

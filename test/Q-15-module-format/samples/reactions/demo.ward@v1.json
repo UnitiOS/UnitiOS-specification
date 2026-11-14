@@ -1,0 +1,452 @@
+{
+  "applies_to": {
+    "Appointment": {
+      "patient": {
+        "required": true
+      },
+      "start": {
+        "required": true
+      }
+    },
+    "LabResult": {
+      "patient": {
+        "required": true
+      },
+      "potassium": {
+        "required": true
+      }
+    }
+  },
+  "content": {
+    "Appointment": {
+      "form": "concept"
+    },
+    "LabResult": {
+      "form": "concept"
+    },
+    "Patient": {
+      "form": "concept"
+    },
+    "appointment_learned_late": {
+      "domain": "clinic",
+      "explanation": "Agreed by telephone at 08:00 and entered at 09:30, for 10:00. As now known, the condition has been yes since 09:00: knowledge that arrives late. The reaction says \"skip\", so nothing fires.",
+      "facts": {
+        "as_in": "critical_result_recorded"
+      },
+      "form": "example",
+      "kind": "react",
+      "steps": [
+        {
+          "clock": "2026-10-13T09:30:00+07:00",
+          "fires": [
+            {
+              "at": "2026-10-13T09:00:00+07:00",
+              "entity": "visit",
+              "reaction": "appointment_reminder"
+            }
+          ]
+        },
+        {
+          "action": {
+            "actor": "desk",
+            "facts": [
+              {
+                "entity": "second_visit",
+                "label": "n1",
+                "property": "type",
+                "valid": "2026-10-13T08:00:00+07:00",
+                "value": {
+                  "concept": "Appointment"
+                }
+              },
+              {
+                "entity": "second_visit",
+                "label": "n2",
+                "property": "patient",
+                "valid": "2026-10-13T08:00:00+07:00",
+                "value": {
+                  "entity": "ani"
+                }
+              },
+              {
+                "entity": "second_visit",
+                "label": "n3",
+                "property": "start",
+                "valid": "2026-10-13T08:00:00+07:00",
+                "value": {
+                  "instant": "2026-10-13T10:00:00+07:00"
+                }
+              }
+            ],
+            "recorded": "2026-10-13T09:31:00+07:00"
+          },
+          "fires": []
+        }
+      ],
+      "title": "An appointment learned of half an hour before it starts",
+      "zone": "+07:00"
+    },
+    "appointment_reminder": {
+      "concept": "Appointment",
+      "condition": {
+        "a": {
+          "a": {
+            "op": "T"
+          },
+          "b": {
+            "a": {
+              "from": {
+                "op": "this"
+              },
+              "name": "start",
+              "op": "get"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "1",
+                "unit": {
+                  "hour": "1"
+                }
+              }
+            },
+            "op": "subtract"
+          },
+          "op": "at_least"
+        },
+        "b": {
+          "a": {
+            "op": "T"
+          },
+          "b": {
+            "from": {
+              "op": "this"
+            },
+            "name": "start",
+            "op": "get"
+          },
+          "op": "less"
+        },
+        "op": "and"
+      },
+      "consequence": {
+        "mapping": "reminder_to_patient"
+      },
+      "definition": {
+        "en": "Only at that hour: an appointment learned of later gets no reminder."
+      },
+      "form": "reaction",
+      "label": {
+        "en": "A reminder one hour before an appointment"
+      },
+      "late": "skip"
+    },
+    "critical_result": {
+      "concept": "LabResult",
+      "condition": {
+        "a": {
+          "from": {
+            "op": "this"
+          },
+          "name": "potassium",
+          "op": "get"
+        },
+        "b": {
+          "op": "value",
+          "value": {
+            "number": "6.5"
+          }
+        },
+        "op": "greater"
+      },
+      "consequence": {
+        "mapping": "tell_doctor_on_duty"
+      },
+      "definition": {
+        "en": "The doctor on duty is told of a potassium above 6.5."
+      },
+      "form": "reaction",
+      "label": {
+        "en": "A critical lab result"
+      }
+    },
+    "critical_result_recorded": {
+      "domain": "clinic",
+      "explanation": "A potassium of 6.8 is above 6.5. Before the action the result did not exist, so the condition goes from nothing to yes.",
+      "facts": {
+        "recorded": "2026-10-12T08:00:00+07:00",
+        "rows": [
+          {
+            "entity": "ani",
+            "label": "f1",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Patient"
+            }
+          },
+          {
+            "entity": "visit",
+            "label": "f2",
+            "property": "type",
+            "valid": "2026-10-12",
+            "value": {
+              "concept": "Appointment"
+            }
+          },
+          {
+            "entity": "visit",
+            "label": "f3",
+            "property": "patient",
+            "valid": "2026-10-12",
+            "value": {
+              "entity": "ani"
+            }
+          },
+          {
+            "entity": "visit",
+            "label": "f4",
+            "property": "start",
+            "valid": "2026-10-12",
+            "value": {
+              "instant": "2026-10-13T10:00:00+07:00"
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "react",
+      "steps": [
+        {
+          "action": {
+            "actor": "lab",
+            "facts": [
+              {
+                "entity": "lab1",
+                "label": "rt",
+                "property": "type",
+                "valid": "2026-10-12T09:00:00+07:00",
+                "value": {
+                  "concept": "LabResult"
+                }
+              },
+              {
+                "entity": "lab1",
+                "label": "rp",
+                "property": "patient",
+                "valid": "2026-10-12T09:00:00+07:00",
+                "value": {
+                  "entity": "ani"
+                }
+              },
+              {
+                "entity": "lab1",
+                "label": "rk",
+                "property": "potassium",
+                "valid": "2026-10-12T09:00:00+07:00",
+                "value": {
+                  "number": "6.8"
+                }
+              }
+            ],
+            "recorded": "2026-10-12T09:00:00+07:00"
+          },
+          "fires": [
+            {
+              "entity": "lab1",
+              "reaction": "critical_result"
+            }
+          ]
+        }
+      ],
+      "title": "A critical result fires as it is recorded",
+      "zone": "+07:00"
+    },
+    "normal_result_recorded": {
+      "domain": "clinic",
+      "explanation": "A potassium of 4.2.",
+      "facts": {
+        "as_in": "critical_result_recorded"
+      },
+      "form": "example",
+      "kind": "react",
+      "steps": [
+        {
+          "action": {
+            "actor": "lab",
+            "facts": [
+              {
+                "entity": "lab1",
+                "label": "rt",
+                "property": "type",
+                "valid": "2026-10-12T09:00:00+07:00",
+                "value": {
+                  "concept": "LabResult"
+                }
+              },
+              {
+                "entity": "lab1",
+                "label": "rp",
+                "property": "patient",
+                "valid": "2026-10-12T09:00:00+07:00",
+                "value": {
+                  "entity": "ani"
+                }
+              },
+              {
+                "entity": "lab1",
+                "label": "rk",
+                "property": "potassium",
+                "valid": "2026-10-12T09:00:00+07:00",
+                "value": {
+                  "number": "4.2"
+                }
+              }
+            ],
+            "recorded": "2026-10-12T09:00:00+07:00"
+          },
+          "fires": []
+        }
+      ],
+      "title": "A normal result fires nothing",
+      "zone": "+07:00"
+    },
+    "patient": {
+      "form": "property",
+      "type": {
+        "to": "Patient",
+        "type": "reference"
+      }
+    },
+    "potassium": {
+      "form": "property",
+      "type": {
+        "direction": "no_direction",
+        "type": "number"
+      }
+    },
+    "reminder_one_hour_before": {
+      "domain": "clinic",
+      "explanation": "The appointment starts on 13 October at 10:00. The condition is yes from 09:00 until the start. No action happens: the clock reaches 09:00.",
+      "facts": {
+        "as_in": "critical_result_recorded"
+      },
+      "form": "example",
+      "kind": "react",
+      "steps": [
+        {
+          "clock": "2026-10-13T08:30:00+07:00",
+          "fires": []
+        },
+        {
+          "clock": "2026-10-13T09:30:00+07:00",
+          "fires": [
+            {
+              "at": "2026-10-13T09:00:00+07:00",
+              "entity": "visit",
+              "reaction": "appointment_reminder"
+            }
+          ]
+        },
+        {
+          "clock": "2026-10-13T11:00:00+07:00",
+          "fires": []
+        }
+      ],
+      "title": "A reminder set off by time alone",
+      "zone": "+07:00"
+    },
+    "result_corrected_to_critical": {
+      "domain": "clinic",
+      "explanation": "Recorded as 5.6 at 09:00; corrected at 09:40 to 6.6. The condition is yes now, so the reaction fires as for any change: \"current only\", the usual case, marks nothing.",
+      "facts": {
+        "as_in": "critical_result_recorded"
+      },
+      "form": "example",
+      "kind": "react",
+      "steps": [
+        {
+          "action": {
+            "actor": "lab",
+            "facts": [
+              {
+                "entity": "lab1",
+                "label": "rt",
+                "property": "type",
+                "valid": "2026-10-12T09:00:00+07:00",
+                "value": {
+                  "concept": "LabResult"
+                }
+              },
+              {
+                "entity": "lab1",
+                "label": "rp",
+                "property": "patient",
+                "valid": "2026-10-12T09:00:00+07:00",
+                "value": {
+                  "entity": "ani"
+                }
+              },
+              {
+                "entity": "lab1",
+                "label": "rk",
+                "property": "potassium",
+                "valid": "2026-10-12T09:00:00+07:00",
+                "value": {
+                  "number": "5.6"
+                }
+              }
+            ],
+            "recorded": "2026-10-12T09:00:00+07:00"
+          },
+          "fires": []
+        },
+        {
+          "action": {
+            "actor": "lab",
+            "facts": [
+              {
+                "entity": "lab1",
+                "kind": "correction",
+                "label": "c1",
+                "property": "potassium",
+                "target": "rk",
+                "valid": "2026-10-12T09:00:00+07:00",
+                "value": {
+                  "number": "6.6"
+                }
+              }
+            ],
+            "recorded": "2026-10-12T09:40:00+07:00"
+          },
+          "fires": [
+            {
+              "entity": "lab1",
+              "reaction": "critical_result"
+            }
+          ]
+        }
+      ],
+      "title": "A result corrected to a critical value",
+      "zone": "+07:00"
+    },
+    "start": {
+      "form": "property",
+      "type": {
+        "type": "instant"
+      }
+    }
+  },
+  "forms": {
+    "applies_to": "1",
+    "computed": "1",
+    "concept": "1",
+    "example": "1",
+    "formula": "1",
+    "module": "1",
+    "property": "1",
+    "reaction": "1"
+  },
+  "module": "demo/ward",
+  "version": "v1"
+}

@@ -69,10 +69,13 @@ def pretty(doc: dict) -> str:
 # --- Well formed -----------------------------------------------------------
 
 FORMS = ("concept", "property", "choice_list", "choice", "computed", "helper",
-         "constraint", "contribution", "example", "action_kind")
+         "constraint", "contribution", "example", "action_kind", "reaction")
 # The forms of the system, beside the standard's. `setting` adds two parts to
-# the property card; `action_kind` brings the example of the kind `call`.
-SYSTEM_FORMS = ("action_kind", "setting")
+# the property card; `action_kind` brings the example of the kind `call`;
+# `reaction` brings the example of the kind `react`.
+SYSTEM_FORMS = ("action_kind", "setting", "reaction")
+LATE = ("fire_marked", "skip")                 # `current only` is the default, and is never written
+CONSEQUENCES = ("action_kind", "mapping", "workflow")
 ENTITY_STATES = ("new", "existing", "existing_or_new")
 MODES = ("add", "end", "correct", "retract")  # `set` is the default, and is never written
 CALL_VALUES = ("actor", "responsible")        # a fixed value copied from the call
@@ -325,6 +328,8 @@ class _Check:
             return self.example(path, x)
         if form == "action_kind":
             return self.action_kind(path, x)
+        if form == "reaction":
+            return self.reaction(path, x)
         if form == "concept":
             parts.update({"parent": t})
         elif form == "property":
@@ -399,6 +404,46 @@ class _Check:
             if isinstance(g, dict) and "property" in g and "which_property" in g:
                 self.bad(f"{path}.given.{name}", "names a property, or lets the caller name it: not both")
 
+    def written_amount(self, path, x):
+        """An amount of time written on the card as a fixed value, never
+        computed: a number more than zero, with its unit."""
+        self.value(path, x)
+        if isinstance(x, dict) and not (
+                isinstance(x.get("number"), str) and _NUMBER.match(x["number"])
+                and not x["number"].startswith("-") and x["number"] != "0"
+                and isinstance(x.get("unit"), dict) and x["unit"]):
+            self.bad(path, "an amount of time is a number more than zero with its unit, written on the card")
+
+    def reaction(self, path, x):
+        """A reaction: the concept watched, a condition, one consequence, and
+        the three parts that have a default."""
+        t = self.text
+        formulas = lambda p, v: self.map(p, v, self.node, _LABEL)
+        parts = self.card_parts()
+        parts.update({
+            "concept": t,
+            "condition": self.node,
+            "consequence": lambda p, v: self.obj(p, v, {
+                "action_kind": t, "mapping": t, "workflow": t,
+                "entities": formulas, "given": formulas}),
+            "once_per": lambda p, v: self.obj(p, v, {"period": self.written_amount}, ("period",)),
+            "late": lambda p, v: self.one_of(p, v, LATE),
+            "gather": lambda p, v: self.obj(p, v, {"window": self.written_amount, "key": self.node},
+                                            ("window", "key")),
+        })
+        if not self.obj(path, x, parts):
+            return
+        consequence = x.get("consequence") if isinstance(x.get("consequence"), dict) else {}
+        named = [k for k in CONSEQUENCES if k in consequence]
+        if "consequence" in x and len(named) != 1:
+            self.bad(f"{path}.consequence", "one consequence: " + ", ".join(CONSEQUENCES))
+        if "action_kind" not in consequence:
+            for part in ("entities", "given"):
+                if part in consequence:
+                    self.bad(f"{path}.consequence", f"only a kind of action takes {part!r}")
+        if "gather" in x and "consequence" in x and named != ["workflow"]:
+            self.bad(path, "only a reaction that wakes a workflow gathers")
+
     def fixed_value(self, path, x):
         """A fixed value, a choice, another entity of the action, or a part
         of the call copied as it is."""
@@ -456,12 +501,54 @@ class _Check:
             "entities": lambda p, v: self.map(p, v, lambda q, w: self.many(q, w, one), _LABEL),
             "result": lambda p, v: self.result(p, v, of_call=True)})
 
+    def step(self, path, x):
+        """A step of an example of the kind `react`: an action, or the clock
+        run to a time; and exactly the firings it sets off."""
+        t = self.text
+        example_value = lambda p, v: self.value(p, v, in_example=True)
+        in_action = isinstance(x, dict) and "action" in x
+
+        def member(p, v):
+            self.obj(p, v, {"entity": t, "at": self.time, "late": self.flag}, ("entity",))
+
+        def firing(p, v):
+            self.obj(p, v, {
+                "reaction": t, "entity": t, "at": self.time, "late": self.flag,
+                "entities": lambda q, w: self.map(q, w, t, _LABEL),
+                "given": lambda q, w: self.map(q, w, example_value, _LABEL),
+                "key": example_value, "members": lambda q, w: self.many(q, w, member),
+            }, ("reaction",))
+            if not isinstance(v, dict):
+                return
+            if ("entity" in v) == ("members" in v):
+                self.bad(p, "a firing names its entity, or the members gathered: one of the two")
+            if "members" in v:
+                for part in ("at", "late", "entities", "given"):
+                    if part in v:
+                        self.bad(p, f"a firing that gathers has no {part!r} of its own")
+            elif "key" in v:
+                self.bad(p, "only a firing that gathers has a key")
+            elif "late" in v and not in_action:
+                self.bad(p, "the clock brings no late knowledge: 'late' belongs to a step that is an action")
+            elif in_action and "at" in v and "late" not in v:
+                self.bad(p, "a firing set off by an action is at the recorded time of the action: "
+                            "'at' is written only with 'late'")
+
+        self.obj(path, x, {
+            "clock": self.time,
+            "action": lambda p, v: self.obj(p, v, {
+                "recorded": self.time, "actor": t, "approver": t, "action_kind": t, "reason": t,
+                "task": t, "on_behalf_of": t, "facts": lambda q, w: self.many(q, w, self.fact)}),
+            "fires": lambda p, v: self.many(p, v, firing)})
+        if isinstance(x, dict) and ("clock" in x) == ("action" in x):
+            self.bad(path, "a step is an action, or the clock run to a time: one of the two")
+
     def example(self, path, x):
         t = self.text
         facts = lambda p, v: self.many(p, v, self.fact)
         self.obj(path, x, {
             "form": lambda p, v: None,
-            "kind": lambda p, v: self.one_of(p, v, ("compute", "accept", "reject", "call")),
+            "kind": lambda p, v: self.one_of(p, v, ("compute", "accept", "reject", "call", "react")),
             "title": t, "explanation": t, "domain": t,
             "zone": lambda p, v: self.text(p, v, _OFFSET),
             "status": lambda p, v: self.one_of(p, v, ("active", "replaced")),
@@ -472,6 +559,7 @@ class _Check:
                 "task": t, "on_behalf_of": t,
                 "facts": facts, "result": self.result}),
             "call": self.call,
+            "steps": lambda p, v: self.many(p, v, self.step),
             "questions": lambda p, v: self.many(p, v, lambda q, w: self.obj(q, w, {
                 "entity": t, "property": t, "args": lambda r, s: self.many(r, s, self.node),
                 "T": self.time, "R": self.time, "result": self.result})),
@@ -479,10 +567,19 @@ class _Check:
         if isinstance(x, dict) and isinstance(x.get("action"), dict):
             if "reason" in x["action"] and "action_kind" not in x["action"]:
                 self.bad(path, "an action carries a reason only where it names its kind of action")
+        if isinstance(x, dict) and "steps" in x and x.get("kind", "react") != "react":
+            self.bad(path, "only an example of the kind 'react' has steps")
+        if isinstance(x, dict) and x.get("kind") == "react":
+            for part in ("action", "call", "questions"):
+                if part in x:
+                    self.bad(path, f"an example of the kind 'react' has steps, and no {part!r}")
         # A label names one fact of its example.
         if isinstance(x, dict):
             parts = [x["facts"].get("rows") if isinstance(x.get("facts"), dict) else None,
                      x["action"].get("facts") if isinstance(x.get("action"), dict) else None]
+            if isinstance(x.get("steps"), list):
+                parts += [s["action"].get("facts") for s in x["steps"]
+                          if isinstance(s, dict) and isinstance(s.get("action"), dict)]
             seen = set()
             for f in (f for part in parts if isinstance(part, list) for f in part):
                 label = f.get("label") if isinstance(f, dict) else None
@@ -523,8 +620,14 @@ class _Check:
             if c["form"] == "example" and (
                     "call" in c or (isinstance(c.get("action"), dict) and "action_kind" in c["action"])):
                 used.add("action_kind")
-            if "formula" in c or c["form"] == "example":
+            if "formula" in c or c["form"] in ("example", "reaction"):
                 used.add("formula")
+            steps = c.get("steps") if c["form"] == "example" and isinstance(c.get("steps"), list) else []
+            if c["form"] == "example" and (c.get("kind") == "react" or "steps" in c):
+                used.add("reaction")
+            if any(isinstance(s, dict) and isinstance(s.get("action"), dict) and "action_kind" in s["action"]
+                   for s in steps):
+                used.add("action_kind")
             if c["form"] == "choice_list" and "ordered" in c:
                 used.add("ordered_choices")
             if c["form"] == "example" and isinstance(c.get("action"), dict) and (
