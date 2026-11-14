@@ -1,0 +1,108 @@
+module demo/documents@v1
+
+concept Invoice
+
+property issued : date
+
+property reference : text
+
+property sequence : number (no_direction)
+
+property tax_number : text
+
+applies to Invoice:
+  issued       required
+  reference
+  sequence     required
+  tax_number
+
+computed Invoice.document_number : text, closed:
+  join(["INV", cut(text(this.issued), from: 1, count: 4), text(this.sequence)], with: "-")
+
+computed Invoice.is_export : yes_no, closed:
+  contains(this.reference, "EXP")
+
+computed Invoice.reference_length : number (no_direction), closed:
+  length(this.reference)
+
+computed Invoice.reference_prefix : text, closed:
+  cut(this.reference, from: 1, count: 3)
+
+constraint Invoice.tax_number_has_16_characters
+  message.en   A tax number has 16 characters.
+  rule:
+    if exists(this.tax_number) then length(this.tax_number) = 16 else yes
+
+example cut_beyond_the_text
+  kind         compute
+  title        A cut longer than the text
+  explanation  The reference AB has two characters; three cannot be cut from it. The result is not computable, never a shorter text.
+  domain       administration
+  zone         UTC+7
+  facts        recorded 6 Oct 2026 10:00
+    g1: inv2  type  Invoice  valid 6 Oct 2026
+    g2: inv2  sequence  43  valid 6 Oct 2026
+    g3: inv2  issued  6 Oct 2026  valid 6 Oct 2026
+    g4: inv2  reference  "AB"  valid 6 Oct 2026
+  ask          inv2.reference_prefix  T: 7 Oct 2026  R: 7 Oct 2026
+  result       not computable: outside the domain of the function
+
+example length_in_characters
+  kind         compute
+  title        The length of a text counts its characters as Unicode numbers them
+  explanation  A thumb with a skin tone is one picture and two characters, so the length of "OK", a space, and the thumb is 5.
+  domain       administration
+  zone         UTC+7
+  facts        recorded 6 Oct 2026 10:00
+    h1: inv3  type  Invoice  valid 6 Oct 2026
+    h2: inv3  sequence  44  valid 6 Oct 2026
+    h3: inv3  issued  6 Oct 2026  valid 6 Oct 2026
+    h4: inv3  reference  "OK 👍🏽"  valid 6 Oct 2026
+  ask          inv3.reference_length  T: 7 Oct 2026  R: 7 Oct 2026
+  result       5
+
+example number_of_a_document
+  kind         compute
+  title        A document number put together from a date and a sequence
+  explanation  The year is cut from the date written as text, 2026-10-06, and joined with the sequence.
+  domain       administration
+  zone         UTC+7
+  facts        recorded 6 Oct 2026 10:00
+    f1: inv1  type  Invoice  valid 6 Oct 2026
+    f2: inv1  sequence  42  valid 6 Oct 2026
+    f3: inv1  issued  6 Oct 2026  valid 6 Oct 2026
+    f4: inv1  reference  "EXP-771"  valid 6 Oct 2026
+  ask          inv1.document_number  T: 7 Oct 2026  R: 7 Oct 2026
+  result       "INV-2026-42"
+
+example reference_of_an_export
+  kind         compute
+  title        A reference that holds the mark of an export
+  explanation  The reference EXP-771 holds EXP.
+  domain       administration
+  zone         UTC+7
+  facts        as in number_of_a_document
+  ask          inv1.is_export  T: 7 Oct 2026  R: 7 Oct 2026
+  result       yes
+
+example tax_number_of_16
+  kind         accept
+  title        A tax number of 16 characters
+  explanation  Sixteen characters are accepted.
+  domain       administration
+  zone         UTC+7
+  facts        as in number_of_a_document
+  action       recorded 8 Oct 2026 09:00, actor omar
+    b1: inv1  tax_number  "0123456789012345"  valid 8 Oct 2026
+  result       accepted
+
+example tax_number_too_short
+  kind         reject
+  title        A tax number of four characters
+  explanation  The tax number must have 16 characters.
+  domain       administration
+  zone         UTC+7
+  facts        as in number_of_a_document
+  action       recorded 8 Oct 2026 09:00, actor omar
+    a1: inv1  tax_number  "1234"  valid 8 Oct 2026
+  result       rejected by tax_number_has_16_characters, entity inv1, at 8 Oct 2026

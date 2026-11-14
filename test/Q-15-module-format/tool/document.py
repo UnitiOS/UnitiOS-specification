@@ -91,6 +91,18 @@ CORE_OPERATIONS = (
     "power", "floor_multiple", "range", "overlap", "at", "append", "difference",
     "span", "split", "history", "convert", "not_computable", "fold")
 NAMED_ARGUMENTS = ("by", "of", "step", "in", "to", "order_by", "initial")
+# The extensions of the rule language: each is a form of its own, stated by
+# the document that uses it. An operation is written as a core operation is.
+EXTENSION_OPERATIONS = {
+    "iterate": ("iterate",),
+    "text_operations": ("length", "cut", "join", "contains", "text"),
+    "functions": ("root", "exp", "ln", "sin", "cos", "atan", "pi"),
+    "order_and_filter": ("filter",),   # and `descending` on fold
+}
+EXTENSION_OF = {name: form for form, names in EXTENSION_OPERATIONS.items() for name in names}
+EXTENSION_ARGUMENTS = ("until", "limit", "from", "count", "with", "descending")
+ACTION_PARTS = ("kind", "task", "on_behalf_of")   # read on `this_action`: the form `action_parts`
+EXTENSION_FORMS = tuple(EXTENSION_OPERATIONS) + ("action_parts", "ordered_choices")
 
 _NUMBER = re.compile(r"^-?(0|[1-9][0-9]*)(\.[0-9]*[1-9])?$")
 _INTEGER = re.compile(r"^-?[1-9][0-9]*$")
@@ -232,9 +244,11 @@ class _Check:
         elif op == "get":
             parts = {"from": n, "name": t, "args": lambda p, v: self.many(p, v, n)}
         elif op == "call":
-            parts = {"name": lambda p, v: self.one_of(p, v, CORE_OPERATIONS),
+            parts = {"name": lambda p, v: self.one_of(p, v, CORE_OPERATIONS + tuple(EXTENSION_OF)),
                      "args": lambda p, v: self.many(p, v, self.argument),
-                     "named": lambda p, v: self.obj(p, v, {k: self.argument for k in NAMED_ARGUMENTS})}
+                     "named": lambda p, v: self.obj(
+                         p, v, {k: self.argument for k in NAMED_ARGUMENTS + EXTENSION_ARGUMENTS})}
+            self.written_limits(path, x)
         elif op == "helper":
             parts = {"name": t, "args": lambda p, v: self.many(p, v, n)}
         elif op in ("negate", "not"):
@@ -256,6 +270,27 @@ class _Check:
             return self.bad(path, f"unknown op: {op!r}")
         required = [k for k in parts if not (op == "get" and k == "args") and k != "named"]
         self.obj(path, x, {"op": skip, **parts}, required)
+
+    def written_limits(self, path, x):
+        """What an extension asks to be written in the formula itself, as a
+        fixed value: the limit of steps, the precision, and `descending`."""
+        named = x.get("named") if isinstance(x.get("named"), dict) else {}
+
+        def fixed(key, kind):
+            node = named[key]
+            v = node.get("value") if isinstance(node, dict) and node.get("op") == "value" else None
+            return v.get(kind) if isinstance(v, dict) else None
+
+        if x.get("name") == "iterate" and "limit" in named:
+            limit = fixed("limit", "number")
+            if not (isinstance(limit, str) and _INTEGER.match(limit) and not limit.startswith("-")
+                    and "unit" not in named["limit"]["value"]):
+                self.bad(path, "the limit of steps is a whole number written in the formula")
+        if EXTENSION_OF.get(x.get("name")) == "functions" and "to" in named:
+            if not isinstance(fixed("to", "number"), str) or fixed("to", "number") == "0":
+                self.bad(path, "the precision is a number more than zero, written in the formula")
+        if "descending" in named and fixed("descending", "yes_no") is not True:
+            self.bad(path, "descending is written only as yes; left out otherwise")
 
     def argument(self, path, x):
         """An argument of a core operation: a formula, a binding, or a unit."""
@@ -298,7 +333,10 @@ class _Check:
                           "default": lambda p, v: self.value(p, v, names=("choice",))})
         elif form == "choice_list":
             parts.update({"kind": lambda p, v: self.one_of(p, v, ("open", "closed", "code")),
-                          "choices": lambda p, v: self.many(p, v, t)})
+                          "choices": lambda p, v: self.many(p, v, t),
+                          "ordered": self.flag})
+            if "ordered" in x and x.get("kind", "closed") != "closed":
+                self.bad(path, "only a closed list is ordered")
         elif form == "choice":
             parts.update({"list": t})
         else:
@@ -431,6 +469,7 @@ class _Check:
             "facts": lambda p, v: self.obj(p, v, {"as_in": t, "recorded": self.time, "rows": facts}),
             "action": lambda p, v: self.obj(p, v, {
                 "recorded": self.time, "actor": t, "approver": t, "action_kind": t, "reason": t,
+                "task": t, "on_behalf_of": t,
                 "facts": facts, "result": self.result}),
             "call": self.call,
             "questions": lambda p, v: self.many(p, v, lambda q, w: self.obj(q, w, {
@@ -486,6 +525,12 @@ class _Check:
                 used.add("action_kind")
             if "formula" in c or c["form"] == "example":
                 used.add("formula")
+            if c["form"] == "choice_list" and "ordered" in c:
+                used.add("ordered_choices")
+            if c["form"] == "example" and isinstance(c.get("action"), dict) and (
+                    "task" in c["action"] or "on_behalf_of" in c["action"]):
+                used.add("action_parts")
+        used |= _extensions_used(content)
         if x.get("applies_to"):
             used.add("applies_to")
         for form in sorted(used - set(stated) - {"formula"}):
@@ -494,7 +539,27 @@ class _Check:
             self.bad("module.forms", "form 'formula' is used and not stated")
 
 
-KNOWN_FORMS = {form: ("1",) for form in ("module", "applies_to", "formula", "setting") + FORMS}
+KNOWN_FORMS = {form: ("1",) for form in ("module", "applies_to", "formula", "setting") + FORMS + EXTENSION_FORMS}
+
+
+def _extensions_used(x) -> set:
+    """The extensions of the rule language that the formulas below use."""
+    used = set()
+    if isinstance(x, dict):
+        if x.get("op") == "call":
+            if x.get("name") in EXTENSION_OF:
+                used.add(EXTENSION_OF[x["name"]])
+            if isinstance(x.get("named"), dict) and "descending" in x["named"]:
+                used.add("order_and_filter")
+        if (x.get("op") == "get" and x.get("name") in ACTION_PARTS
+                and isinstance(x.get("from"), dict) and x["from"].get("op") == "this_action"):
+            used.add("action_parts")
+        for v in x.values():
+            used |= _extensions_used(v)
+    elif isinstance(x, list):
+        for v in x:
+            used |= _extensions_used(v)
+    return used
 
 
 def _holds_formula(x) -> bool:

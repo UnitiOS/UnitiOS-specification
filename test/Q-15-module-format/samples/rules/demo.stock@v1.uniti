@@ -1,0 +1,96 @@
+module demo/stock@v1
+
+concept Item
+
+concept Receipt
+
+property issued : number (no_direction)
+
+property item : reference Item
+
+property quantity : number (no_direction)
+
+property received : date
+
+property unit_cost : number (money, position)
+
+applies to Item:
+  issued       required
+
+applies to Receipt:
+  item         required
+  quantity     required
+  received     required
+  unit_cost    required
+
+helper Item.receipts : collection:
+  all(Receipt, r: r.item = this)
+
+computed Item.cost_of_issues_first_in : number (money, increase), closed:
+  fold(this.receipts, order_by: r: r.received, initial: {left: this.issued, cost: 0 IDR}, step: (s, r): {left: s.left − min(s.left, r.quantity), cost: s.cost + min(s.left, r.quantity) × r.unit_cost}).cost
+
+computed Item.cost_of_issues_last_in : number (money, increase), closed:
+  fold(this.receipts, order_by: r: r.received, descending: yes, initial: {left: this.issued, cost: 0 IDR}, step: (s, r): {left: s.left − min(s.left, r.quantity), cost: s.cost + min(s.left, r.quantity) × r.unit_cost}).cost
+
+computed Item.cost_of_large_receipts : number (money, increase), closed:
+  sum(filter(each(this.receipts, r: {quantity: r.quantity, value: r.quantity × r.unit_cost}), x: x.quantity ≥ 10), x: x.value)
+
+computed Item.days_with_several_receipts : number (no_direction), closed:
+  count(filter(group(this.receipts, by: r: r.received), g: count(g.members) > 1))
+
+example first_in_first_out
+  kind         compute
+  title        The cost of 15 issued, oldest receipts first
+  explanation  Three receipts of 10: 1 October at 100, and two on 5 October at 120 and 150. Oldest first, and of the two on one day the one recorded first, r2: 10 at 100 and 5 at 120.
+  domain       inventory
+  zone         UTC+7
+  facts        recorded 6 Oct 2026 10:00
+    f1: tent  type  Item  valid 1 Oct 2026
+    f2: tent  issued  15  valid 6 Oct 2026
+    f3: r1  type  Receipt  valid 1 Oct 2026
+    f4: r1  item  tent  valid 1 Oct 2026
+    f5: r1  received  1 Oct 2026  valid 1 Oct 2026
+    f6: r1  quantity  10  valid 1 Oct 2026
+    f7: r1  unit_cost  100 IDR  valid 1 Oct 2026
+    f8: r2  type  Receipt  valid 5 Oct 2026
+    f9: r2  item  tent  valid 5 Oct 2026
+    f10: r2  received  5 Oct 2026  valid 5 Oct 2026
+    f11: r2  quantity  10  valid 5 Oct 2026
+    f12: r2  unit_cost  120 IDR  valid 5 Oct 2026
+    f13: r3  type  Receipt  valid 5 Oct 2026
+    f14: r3  item  tent  valid 5 Oct 2026
+    f15: r3  received  5 Oct 2026  valid 5 Oct 2026
+    f16: r3  quantity  10  valid 5 Oct 2026
+    f17: r3  unit_cost  150 IDR  valid 5 Oct 2026
+  ask          tent.cost_of_issues_first_in  T: 7 Oct 2026  R: 7 Oct 2026
+  result       1,600 IDR
+
+example large_receipts
+  kind         compute
+  title        A filter over records worked out in the rule
+  explanation  Every receipt holds 10 or more, so all three count: 1,000 and 1,200 and 1,500.
+  domain       inventory
+  zone         UTC+7
+  facts        as in first_in_first_out
+  ask          tent.cost_of_large_receipts  T: 7 Oct 2026  R: 7 Oct 2026
+  result       3,700 IDR
+
+example last_in_first_out
+  kind         compute
+  title        The cost of 15 issued, newest receipts first
+  explanation  Descending is the exact reverse of ascending, the two receipts of one day included: r3, then r2, then r1. So 10 at 150 and 5 at 120. Were the tie left as it is when ascending, the cost would be 1,950.
+  domain       inventory
+  zone         UTC+7
+  facts        as in first_in_first_out
+  ask          tent.cost_of_issues_last_in  T: 7 Oct 2026  R: 7 Oct 2026
+  result       2,100 IDR
+
+example several_receipts_on_a_day
+  kind         compute
+  title        A filter over groups
+  explanation  The receipts grouped by day give two groups; only 5 October holds more than one receipt.
+  domain       inventory
+  zone         UTC+7
+  facts        as in first_in_first_out
+  ask          tent.days_with_several_receipts  T: 7 Oct 2026  R: 7 Oct 2026
+  result       1

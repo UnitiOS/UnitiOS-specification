@@ -89,3 +89,51 @@ S8. the reference calculator does not agree: 0
 S9. spoiled on purpose, yet passed: 0
 
 RESULT: PASS (0 differences)
+calls of atan: 1
+calls of contains: 1
+calls of cos: 2
+calls of cut: 2
+calls of exp: 1
+calls of filter: 2
+calls of iterate: 3
+calls of join: 1
+calls of length: 2
+calls of ln: 2
+calls of pi: 1
+calls of root: 5
+calls of sin: 2
+calls of text: 2
+cards: action_kind: 1
+cards: choice_list: 2
+cards: computed: 19
+cards: concept: 11
+cards: constraint: 3
+cards: example: 27
+cards: helper: 5
+cards: property: 22
+documents: 6
+documents that state the form action_parts: 1
+documents that state the form functions: 2
+documents that state the form iterate: 1
+documents that state the form order_and_filter: 1
+documents that state the form ordered_choices: 1
+documents that state the form text_operations: 1
+examples: 27
+examples of the standard's cases, run twice: 398
+examples: passed: 27
+faults planted: 28
+not well formed, tried: 16
+results changed: 27
+
+R1. not well formed: 0
+R2. fingerprint differs in another writing: 0
+R3. not the same document there and back: 0
+R4. example failed: 0
+R5. changed result not caught: 0
+R5. fault not caught: 0
+R6. half-done draft refused: 0
+R6. not well formed, yet accepted: 0
+R7. run to the end by the reference calculator alone: 0
+R8. an example of the standard changed its status: 0
+
+RESULT: PASS (0 differences)

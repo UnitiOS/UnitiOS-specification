@@ -1,0 +1,61 @@
+module demo/growth@v1
+
+concept Deposit
+
+property principal : number (money, position)
+
+property yearly_rate : number (no_direction)
+
+property years : number (no_direction)
+
+applies to Deposit:
+  principal    required
+  yearly_rate  required
+  years        required
+
+computed Deposit.logarithm_of_the_rate : number (no_direction), closed:
+  ln(this.yearly_rate, to: 0.0001)
+
+computed Deposit.value_with_continuous_interest : number (money, position), closed:
+  floor_multiple(this.principal × exp(this.yearly_rate × this.years, to: 0.0000001), of: 1 IDR)
+
+computed Deposit.years_to_double : number (no_direction), closed:
+  floor_multiple(ln(2, to: 0.0000001) ÷ this.yearly_rate, of: 0.01)
+
+example continuous_interest
+  kind         compute
+  title        A deposit with interest compounded continuously
+  explanation  10,000,000 at 5% a year for 10 years grows by e to the power 0.5, which is 1.6487212 to seven decimals.
+  domain       finance
+  zone         UTC+7
+  facts        recorded 5 Oct 2026 10:00
+    f1: dep1  type  Deposit  valid 1 Oct 2026
+    f2: dep1  principal  10,000,000 IDR  valid 1 Oct 2026
+    f3: dep1  yearly_rate  0.05  valid 1 Oct 2026
+    f4: dep1  years  10  valid 1 Oct 2026
+  ask          dep1.value_with_continuous_interest  T: 6 Oct 2026  R: 6 Oct 2026
+  result       16,487,212 IDR
+
+example logarithm_of_zero
+  kind         compute
+  title        The logarithm of zero
+  explanation  A rate of zero has no logarithm.
+  domain       statistics
+  zone         UTC+7
+  facts        recorded 5 Oct 2026 10:00
+    g1: dep2  type  Deposit  valid 1 Oct 2026
+    g2: dep2  principal  10,000,000 IDR  valid 1 Oct 2026
+    g3: dep2  yearly_rate  0  valid 1 Oct 2026
+    g4: dep2  years  10  valid 1 Oct 2026
+  ask          dep2.logarithm_of_the_rate  T: 6 Oct 2026  R: 6 Oct 2026
+  result       not computable: outside the domain of the function
+
+example time_to_double
+  kind         compute
+  title        The years a deposit takes to double
+  explanation  The logarithm of 2, 0.6931471 to seven decimals, divided by the rate of 5%.
+  domain       statistics
+  zone         UTC+7
+  facts        as in continuous_interest
+  ask          dep1.years_to_double  T: 6 Oct 2026  R: 6 Oct 2026
+  result       13.86

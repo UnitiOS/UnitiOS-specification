@@ -1,0 +1,109 @@
+module demo/geo@v1
+
+concept Depot
+
+concept Plot
+
+concept Route
+
+property area : number (length², position)
+
+property destination : reference Depot
+
+property latitude : number (no_direction)
+
+property longitude : number (no_direction)
+
+property origin : reference Depot
+
+applies to Depot:
+  latitude     required
+  longitude    required
+
+applies to Plot:
+  area         required
+
+applies to Route:
+  destination  required
+  origin       required
+
+helper Route.half_chord : number (no_direction):
+  power(sin((radians(this.destination.latitude) − radians(this.origin.latitude)) ÷ 2, to: 0.0000000001), 2) + cos(radians(this.origin.latitude), to: 0.0000000001) × cos(radians(this.destination.latitude), to: 0.0000000001) × power(sin((radians(this.destination.longitude) − radians(this.origin.longitude)) ÷ 2, to: 0.0000000001), 2)
+
+helper radians(degrees) : number (no_direction):
+  degrees × pi(to: 0.0000000001) ÷ 180
+
+computed Route.distance : number (length, position), closed:
+  floor_multiple(2 × 6,371 km × atan(root(this.half_chord, 2, to: 0.0000000001) ÷ root(1 − this.half_chord, 2, to: 0.0000000001), to: 0.0000000001), of: 0.1 km)
+
+computed Plot.side : number (length, position), closed:
+  root(this.area, 2, to: 0.01 m)
+
+computed Plot.side_as_a_cube : number (length, position), closed:
+  root(this.area, 3, to: 0.01 m)
+
+computed Plot.side_of_the_shortfall : number (length, position), closed:
+  root(this.area − 3,000 m², 2, to: 0.01 m)
+
+example distance_between_two_depots
+  kind         compute
+  title        The distance between two depots, from their coordinates
+  explanation  Jakarta at −6.2, 106.8 and Surabaya at −7.25, 112.75, in degrees. The distance on a sphere of radius 6,371 km is 667.3 km; every function names its precision, and the result is cut at 0.1 km.
+  domain       logistics
+  zone         UTC+7
+  facts        recorded 5 Oct 2026 10:00
+    f1: jakarta  type  Depot  valid 1 Oct 2026
+    f2: jakarta  latitude  −6.2  valid 1 Oct 2026
+    f3: jakarta  longitude  106.8  valid 1 Oct 2026
+    f4: surabaya  type  Depot  valid 1 Oct 2026
+    f5: surabaya  latitude  −7.25  valid 1 Oct 2026
+    f6: surabaya  longitude  112.75  valid 1 Oct 2026
+    f7: route1  type  Route  valid 1 Oct 2026
+    f8: route1  origin  jakarta  valid 1 Oct 2026
+    f9: route1  destination  surabaya  valid 1 Oct 2026
+  ask          route1.distance  T: 6 Oct 2026  R: 6 Oct 2026
+  result       667.3 km
+
+example root_of_a_negative_number
+  kind         compute
+  title        The root of a negative number
+  explanation  2,500 m² less 3,000 m² is negative; it has no square root.
+  domain       land
+  zone         UTC+7
+  facts        as in side_of_a_square_plot
+  ask          plot1.side_of_the_shortfall  T: 6 Oct 2026  R: 6 Oct 2026
+  result       not computable: outside the domain of the function
+
+example root_that_leaves_no_unit
+  kind         compute
+  title        The third root of an area has no unit
+  explanation  m² cannot be divided into three equal powers.
+  domain       land
+  zone         UTC+7
+  facts        as in side_of_a_square_plot
+  ask          plot1.side_as_a_cube  T: 6 Oct 2026  R: 6 Oct 2026
+  result       not computable: unit mismatch
+
+example side_not_exact
+  kind         compute
+  title        A root that is not exact is cut at the written precision
+  explanation  The root of 2 m² is 1.41421…; to 0.01 m it is 1.41 m, the largest multiple not above it.
+  domain       land
+  zone         UTC+7
+  facts        recorded 5 Oct 2026 10:00
+    h1: plot2  type  Plot  valid 1 Oct 2026
+    h2: plot2  area  2 m²  valid 1 Oct 2026
+  ask          plot2.side  T: 6 Oct 2026  R: 6 Oct 2026
+  result       1.41 m
+
+example side_of_a_square_plot
+  kind         compute
+  title        The side of a square plot: the root takes the unit with it
+  explanation  The root of 2,500 m² is exactly 50 m.
+  domain       land
+  zone         UTC+7
+  facts        recorded 5 Oct 2026 10:00
+    g1: plot1  type  Plot  valid 1 Oct 2026
+    g2: plot1  area  2,500 m²  valid 1 Oct 2026
+  ask          plot1.side  T: 6 Oct 2026  R: 6 Oct 2026
+  result       50 m

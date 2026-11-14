@@ -100,7 +100,8 @@ LEVEL = {"negate": 2, "multiply": 3, "divide": 3, "add": 4, "subtract": 4,
          "not": 6, "and": 7, "or": 8, "with": 9, "if": 10, "let": 11}
 # For each two-sided operation: the loosest level allowed on its left and right.
 SIDES = {3: (3, 2), 4: (4, 3), 5: (4, 4), 7: (7, 6), 8: (8, 7)}
-NAMED_ORDER = ("by", "of", "in", "to", "order_by", "initial", "step")
+NAMED_ORDER = ("by", "of", "in", "to", "order_by", "descending", "initial", "step",
+               "until", "limit", "from", "count", "with")   # the last six: the system's extensions
 
 
 def formula(n: dict, loosest: int = 11) -> str:
@@ -316,6 +317,10 @@ def module(doc: dict) -> str:
             raise CannotWrite(f"{name}: the mark 'setting' is the system's")
         if c["form"] == "example" and ("call" in c or "action_kind" in c.get("action", {})):
             raise CannotWrite(f"{name}: an example that names a kind of action is the system's")
+        if c["form"] == "example" and ("task" in c.get("action", {}) or "on_behalf_of" in c.get("action", {})):
+            raise CannotWrite(f"{name}: the task of an action, and whom it is on behalf of, are the system's")
+        if c["form"] == "choice_list" and "ordered" in c:
+            raise CannotWrite(f"{name}: the mark 'ordered' is the system's")
     for form in ORDER:
         if form == "applies_to":
             for concept, properties in sorted(doc.get("applies_to", {}).items()):

@@ -1,0 +1,772 @@
+{
+  "applies_to": {
+    "Loan": {
+      "months": {
+        "required": true
+      },
+      "payment": {
+        "required": true
+      },
+      "principal": {
+        "required": true
+      }
+    }
+  },
+  "content": {
+    "Loan": {
+      "form": "concept"
+    },
+    "limit_of_steps_reached": {
+      "domain": "finance",
+      "explanation": "The same search with a limit of 10 steps. After 10 steps the range is still wider than 0.000001, so the result is not computable, and the reason says so. It is never an approximate value.",
+      "facts": {
+        "as_in": "rate_of_a_loan",
+        "rows": []
+      },
+      "form": "example",
+      "kind": "compute",
+      "questions": [
+        {
+          "R": "2026-10-06",
+          "T": "2026-10-06",
+          "entity": "loan1",
+          "property": "monthly_rate_in_ten_steps",
+          "result": {
+            "not_computable": "limit of steps reached"
+          }
+        }
+      ],
+      "title": "The limit of steps is reached",
+      "zone": "+07:00"
+    },
+    "monthly_rate": {
+      "concept": "Loan",
+      "form": "computed",
+      "formula": {
+        "args": [
+          {
+            "from": {
+              "args": [],
+              "name": "iterate",
+              "named": {
+                "initial": {
+                  "op": "record",
+                  "parts": [
+                    {
+                      "name": "low",
+                      "value": {
+                        "op": "value",
+                        "value": {
+                          "number": "0"
+                        }
+                      }
+                    },
+                    {
+                      "name": "high",
+                      "value": {
+                        "op": "value",
+                        "value": {
+                          "number": "1"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "limit": {
+                  "op": "value",
+                  "value": {
+                    "number": "30"
+                  }
+                },
+                "step": {
+                  "bind": [
+                    "s"
+                  ],
+                  "body": {
+                    "args": [
+                      {
+                        "from": {
+                          "name": "s",
+                          "op": "name"
+                        },
+                        "name": "low",
+                        "op": "get"
+                      },
+                      {
+                        "from": {
+                          "name": "s",
+                          "op": "name"
+                        },
+                        "name": "high",
+                        "op": "get"
+                      }
+                    ],
+                    "from": {
+                      "op": "this"
+                    },
+                    "name": "narrowed",
+                    "op": "get"
+                  }
+                },
+                "until": {
+                  "bind": [
+                    "s"
+                  ],
+                  "body": {
+                    "a": {
+                      "a": {
+                        "from": {
+                          "name": "s",
+                          "op": "name"
+                        },
+                        "name": "high",
+                        "op": "get"
+                      },
+                      "b": {
+                        "from": {
+                          "name": "s",
+                          "op": "name"
+                        },
+                        "name": "low",
+                        "op": "get"
+                      },
+                      "op": "subtract"
+                    },
+                    "b": {
+                      "op": "value",
+                      "value": {
+                        "number": "0.000001"
+                      }
+                    },
+                    "op": "less"
+                  }
+                }
+              },
+              "op": "call"
+            },
+            "name": "low",
+            "op": "get"
+          }
+        ],
+        "name": "floor_multiple",
+        "named": {
+          "of": {
+            "op": "value",
+            "value": {
+              "number": "0.000001"
+            }
+          }
+        },
+        "op": "call"
+      },
+      "open": false,
+      "result": {
+        "direction": "no_direction",
+        "type": "number"
+      }
+    },
+    "monthly_rate_in_ten_steps": {
+      "concept": "Loan",
+      "form": "computed",
+      "formula": {
+        "args": [
+          {
+            "from": {
+              "args": [],
+              "name": "iterate",
+              "named": {
+                "initial": {
+                  "op": "record",
+                  "parts": [
+                    {
+                      "name": "low",
+                      "value": {
+                        "op": "value",
+                        "value": {
+                          "number": "0"
+                        }
+                      }
+                    },
+                    {
+                      "name": "high",
+                      "value": {
+                        "op": "value",
+                        "value": {
+                          "number": "1"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "limit": {
+                  "op": "value",
+                  "value": {
+                    "number": "10"
+                  }
+                },
+                "step": {
+                  "bind": [
+                    "s"
+                  ],
+                  "body": {
+                    "args": [
+                      {
+                        "from": {
+                          "name": "s",
+                          "op": "name"
+                        },
+                        "name": "low",
+                        "op": "get"
+                      },
+                      {
+                        "from": {
+                          "name": "s",
+                          "op": "name"
+                        },
+                        "name": "high",
+                        "op": "get"
+                      }
+                    ],
+                    "from": {
+                      "op": "this"
+                    },
+                    "name": "narrowed",
+                    "op": "get"
+                  }
+                },
+                "until": {
+                  "bind": [
+                    "s"
+                  ],
+                  "body": {
+                    "a": {
+                      "a": {
+                        "from": {
+                          "name": "s",
+                          "op": "name"
+                        },
+                        "name": "high",
+                        "op": "get"
+                      },
+                      "b": {
+                        "from": {
+                          "name": "s",
+                          "op": "name"
+                        },
+                        "name": "low",
+                        "op": "get"
+                      },
+                      "op": "subtract"
+                    },
+                    "b": {
+                      "op": "value",
+                      "value": {
+                        "number": "0.000001"
+                      }
+                    },
+                    "op": "less"
+                  }
+                }
+              },
+              "op": "call"
+            },
+            "name": "low",
+            "op": "get"
+          }
+        ],
+        "name": "floor_multiple",
+        "named": {
+          "of": {
+            "op": "value",
+            "value": {
+              "number": "0.000001"
+            }
+          }
+        },
+        "op": "call"
+      },
+      "open": false,
+      "result": {
+        "direction": "no_direction",
+        "type": "number"
+      }
+    },
+    "months": {
+      "form": "property",
+      "type": {
+        "direction": "no_direction",
+        "type": "number"
+      }
+    },
+    "months_to_repay": {
+      "domain": "finance",
+      "explanation": "900,000 a month covers 10,000,000 in the twelfth month.",
+      "facts": {
+        "as_in": "rate_of_a_loan",
+        "rows": []
+      },
+      "form": "example",
+      "kind": "compute",
+      "questions": [
+        {
+          "R": "2026-10-06",
+          "T": "2026-10-06",
+          "entity": "loan1",
+          "property": "months_to_repay_without_interest",
+          "result": {
+            "value": {
+              "op": "value",
+              "value": {
+                "number": "12"
+              }
+            }
+          }
+        }
+      ],
+      "title": "Whole months until the payments cover the principal",
+      "zone": "+07:00"
+    },
+    "months_to_repay_without_interest": {
+      "concept": "Loan",
+      "form": "computed",
+      "formula": {
+        "args": [],
+        "name": "iterate",
+        "named": {
+          "initial": {
+            "op": "value",
+            "value": {
+              "number": "1"
+            }
+          },
+          "limit": {
+            "op": "value",
+            "value": {
+              "number": "600"
+            }
+          },
+          "step": {
+            "bind": [
+              "n"
+            ],
+            "body": {
+              "a": {
+                "name": "n",
+                "op": "name"
+              },
+              "b": {
+                "op": "value",
+                "value": {
+                  "number": "1"
+                }
+              },
+              "op": "add"
+            }
+          },
+          "until": {
+            "bind": [
+              "n"
+            ],
+            "body": {
+              "a": {
+                "a": {
+                  "from": {
+                    "op": "this"
+                  },
+                  "name": "payment",
+                  "op": "get"
+                },
+                "b": {
+                  "name": "n",
+                  "op": "name"
+                },
+                "op": "multiply"
+              },
+              "b": {
+                "from": {
+                  "op": "this"
+                },
+                "name": "principal",
+                "op": "get"
+              },
+              "op": "at_least"
+            }
+          }
+        },
+        "op": "call"
+      },
+      "open": false,
+      "result": {
+        "direction": "no_direction",
+        "type": "number"
+      }
+    },
+    "narrowed": {
+      "concept": "Loan",
+      "form": "helper",
+      "formula": {
+        "condition": {
+          "a": {
+            "args": [
+              {
+                "a": {
+                  "a": {
+                    "name": "low",
+                    "op": "name"
+                  },
+                  "b": {
+                    "name": "high",
+                    "op": "name"
+                  },
+                  "op": "add"
+                },
+                "b": {
+                  "op": "value",
+                  "value": {
+                    "number": "2"
+                  }
+                },
+                "op": "divide"
+              }
+            ],
+            "from": {
+              "op": "this"
+            },
+            "name": "present_value",
+            "op": "get"
+          },
+          "b": {
+            "from": {
+              "op": "this"
+            },
+            "name": "principal",
+            "op": "get"
+          },
+          "op": "greater"
+        },
+        "else": {
+          "op": "record",
+          "parts": [
+            {
+              "name": "low",
+              "value": {
+                "name": "low",
+                "op": "name"
+              }
+            },
+            {
+              "name": "high",
+              "value": {
+                "a": {
+                  "a": {
+                    "name": "low",
+                    "op": "name"
+                  },
+                  "b": {
+                    "name": "high",
+                    "op": "name"
+                  },
+                  "op": "add"
+                },
+                "b": {
+                  "op": "value",
+                  "value": {
+                    "number": "2"
+                  }
+                },
+                "op": "divide"
+              }
+            }
+          ]
+        },
+        "op": "if",
+        "then": {
+          "op": "record",
+          "parts": [
+            {
+              "name": "low",
+              "value": {
+                "a": {
+                  "a": {
+                    "name": "low",
+                    "op": "name"
+                  },
+                  "b": {
+                    "name": "high",
+                    "op": "name"
+                  },
+                  "op": "add"
+                },
+                "b": {
+                  "op": "value",
+                  "value": {
+                    "number": "2"
+                  }
+                },
+                "op": "divide"
+              }
+            },
+            {
+              "name": "high",
+              "value": {
+                "name": "high",
+                "op": "name"
+              }
+            }
+          ]
+        }
+      },
+      "parameters": [
+        "low",
+        "high"
+      ],
+      "result": {
+        "type": "record"
+      }
+    },
+    "no_step_needed": {
+      "domain": "finance",
+      "explanation": "One payment of 900,000 already covers a principal of 500,000. The condition is asked of the starting state first.",
+      "facts": {
+        "recorded": "2026-10-05T10:00:00+07:00",
+        "rows": [
+          {
+            "entity": "loan2",
+            "label": "g1",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Loan"
+            }
+          },
+          {
+            "entity": "loan2",
+            "label": "g2",
+            "property": "principal",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "500000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "loan2",
+            "label": "g3",
+            "property": "payment",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "900000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "loan2",
+            "label": "g4",
+            "property": "months",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "1"
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "compute",
+      "questions": [
+        {
+          "R": "2026-10-06",
+          "T": "2026-10-06",
+          "entity": "loan2",
+          "property": "months_to_repay_without_interest",
+          "result": {
+            "value": {
+              "op": "value",
+              "value": {
+                "number": "1"
+              }
+            }
+          }
+        }
+      ],
+      "title": "The condition holds at the start: no step is taken",
+      "zone": "+07:00"
+    },
+    "payment": {
+      "form": "property",
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "present_value": {
+      "concept": "Loan",
+      "form": "helper",
+      "formula": {
+        "a": {
+          "a": {
+            "from": {
+              "op": "this"
+            },
+            "name": "payment",
+            "op": "get"
+          },
+          "b": {
+            "a": {
+              "op": "value",
+              "value": {
+                "number": "1"
+              }
+            },
+            "b": {
+              "args": [
+                {
+                  "a": {
+                    "op": "value",
+                    "value": {
+                      "number": "1"
+                    }
+                  },
+                  "b": {
+                    "name": "rate",
+                    "op": "name"
+                  },
+                  "op": "add"
+                },
+                {
+                  "op": "negate",
+                  "x": {
+                    "from": {
+                      "op": "this"
+                    },
+                    "name": "months",
+                    "op": "get"
+                  }
+                }
+              ],
+              "name": "power",
+              "op": "call"
+            },
+            "op": "subtract"
+          },
+          "op": "multiply"
+        },
+        "b": {
+          "name": "rate",
+          "op": "name"
+        },
+        "op": "divide"
+      },
+      "parameters": [
+        "rate"
+      ],
+      "result": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "principal": {
+      "form": "property",
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "rate_of_a_loan": {
+      "domain": "finance",
+      "explanation": "10,000,000 repaid in 12 payments of 900,000. The rate lies between 0 and 1; each step halves the range, by whether the payments are worth more than the principal at the middle rate. After 20 steps the range is narrower than 0.000001.",
+      "facts": {
+        "recorded": "2026-10-05T10:00:00+07:00",
+        "rows": [
+          {
+            "entity": "loan1",
+            "label": "f1",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Loan"
+            }
+          },
+          {
+            "entity": "loan1",
+            "label": "f2",
+            "property": "principal",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "10000000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "loan1",
+            "label": "f3",
+            "property": "payment",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "900000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "loan1",
+            "label": "f4",
+            "property": "months",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "12"
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "compute",
+      "questions": [
+        {
+          "R": "2026-10-06",
+          "T": "2026-10-06",
+          "entity": "loan1",
+          "property": "monthly_rate",
+          "result": {
+            "value": {
+              "op": "value",
+              "value": {
+                "number": "0.012042"
+              }
+            }
+          }
+        }
+      ],
+      "title": "The monthly rate of a loan, found by halving",
+      "zone": "+07:00"
+    }
+  },
+  "forms": {
+    "applies_to": "1",
+    "computed": "1",
+    "concept": "1",
+    "example": "1",
+    "formula": "1",
+    "helper": "1",
+    "iterate": "1",
+    "module": "1",
+    "property": "1"
+  },
+  "module": "demo/loan",
+  "version": "v1"
+}

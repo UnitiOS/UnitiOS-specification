@@ -1,0 +1,578 @@
+{
+  "applies_to": {
+    "Order": {
+      "status": {
+        "required": true
+      }
+    },
+    "Person": {
+      "position": {}
+    }
+  },
+  "content": {
+    "Order": {
+      "form": "concept"
+    },
+    "Person": {
+      "form": "concept"
+    },
+    "Position": {
+      "choices": [
+        "staff",
+        "manager",
+        "director"
+      ],
+      "form": "choice_list",
+      "kind": "closed",
+      "ordered": true
+    },
+    "Status": {
+      "choices": [
+        "draft",
+        "submitted",
+        "approved"
+      ],
+      "form": "choice_list",
+      "kind": "closed",
+      "ordered": true
+    },
+    "Task": {
+      "form": "concept"
+    },
+    "agent_approves_for_a_manager": {
+      "concept": "Order",
+      "form": "constraint",
+      "formula": {
+        "condition": {
+          "a": {
+            "a": {
+              "from": {
+                "op": "this"
+              },
+              "name": "status",
+              "op": "get"
+            },
+            "b": {
+              "name": "approved",
+              "op": "name"
+            },
+            "op": "equal"
+          },
+          "b": {
+            "args": [
+              {
+                "from": {
+                  "op": "this_action"
+                },
+                "name": "task",
+                "op": "get"
+              }
+            ],
+            "name": "exists",
+            "op": "call"
+          },
+          "op": "and"
+        },
+        "else": {
+          "op": "value",
+          "value": {
+            "yes_no": true
+          }
+        },
+        "op": "if",
+        "then": {
+          "a": {
+            "args": [
+              {
+                "from": {
+                  "op": "this_action"
+                },
+                "name": "on_behalf_of",
+                "op": "get"
+              }
+            ],
+            "name": "exists",
+            "op": "call"
+          },
+          "b": {
+            "a": {
+              "from": {
+                "from": {
+                  "op": "this_action"
+                },
+                "name": "on_behalf_of",
+                "op": "get"
+              },
+              "name": "position",
+              "op": "get"
+            },
+            "b": {
+              "name": "manager",
+              "op": "name"
+            },
+            "op": "at_least"
+          },
+          "op": "and"
+        }
+      },
+      "message": {
+        "en": "An agent approves an order only on behalf of a manager or a director."
+      }
+    },
+    "agent_for_a_director": {
+      "action": {
+        "action_kind": "approve_order",
+        "actor": "helper_agent",
+        "facts": [
+          {
+            "entity": "o1",
+            "kind": "replacement",
+            "label": "d1",
+            "property": "status",
+            "target": "f10",
+            "valid": "2026-10-12",
+            "value": {
+              "choice": "approved"
+            }
+          }
+        ],
+        "on_behalf_of": "dina",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "result": {
+          "accepted": true
+        },
+        "task": "t1"
+      },
+      "domain": "organisation",
+      "explanation": "Dina is a director: at or above manager in the ordered list of positions.",
+      "facts": {
+        "as_in": "approved_through_its_kind",
+        "rows": []
+      },
+      "form": "example",
+      "kind": "accept",
+      "title": "An agent approves on behalf of a director",
+      "zone": "+07:00"
+    },
+    "agent_for_staff": {
+      "action": {
+        "action_kind": "approve_order",
+        "actor": "helper_agent",
+        "facts": [
+          {
+            "entity": "o1",
+            "kind": "replacement",
+            "label": "c1",
+            "property": "status",
+            "target": "f10",
+            "valid": "2026-10-12",
+            "value": {
+              "choice": "approved"
+            }
+          }
+        ],
+        "on_behalf_of": "sam",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "result": {
+          "at": "2026-10-12",
+          "entity": "o1",
+          "rejected_by": "agent_approves_for_a_manager"
+        },
+        "task": "t1"
+      },
+      "domain": "organisation",
+      "explanation": "The action carries a task, so an agent acts. It acts on behalf of Sam, who is staff: below manager in the ordered list of positions.",
+      "facts": {
+        "as_in": "approved_through_its_kind",
+        "rows": []
+      },
+      "form": "example",
+      "kind": "reject",
+      "title": "An agent approves on behalf of a member of staff",
+      "zone": "+07:00"
+    },
+    "approve_order": {
+      "entities": {
+        "order": {
+          "concept": "Order",
+          "is": "existing"
+        }
+      },
+      "fixed": {
+        "order": {
+          "status": {
+            "value": {
+              "choice": "approved"
+            }
+          }
+        }
+      },
+      "form": "action_kind",
+      "label": {
+        "en": "Approve an order"
+      }
+    },
+    "approved_only_through_its_kind": {
+      "concept": "Order",
+      "form": "constraint",
+      "formula": {
+        "condition": {
+          "a": {
+            "a": {
+              "from": {
+                "op": "this"
+              },
+              "name": "status",
+              "op": "get"
+            },
+            "b": {
+              "name": "approved",
+              "op": "name"
+            },
+            "op": "equal"
+          },
+          "b": {
+            "a": {
+              "op": "not",
+              "x": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "from": {
+                          "op": "this"
+                        },
+                        "name": "status",
+                        "op": "get"
+                      }
+                    ],
+                    "name": "before_action",
+                    "op": "call"
+                  }
+                ],
+                "name": "exists",
+                "op": "call"
+              }
+            },
+            "b": {
+              "a": {
+                "args": [
+                  {
+                    "from": {
+                      "op": "this"
+                    },
+                    "name": "status",
+                    "op": "get"
+                  }
+                ],
+                "name": "before_action",
+                "op": "call"
+              },
+              "b": {
+                "name": "approved",
+                "op": "name"
+              },
+              "op": "not_equal"
+            },
+            "op": "or"
+          },
+          "op": "and"
+        },
+        "else": {
+          "op": "value",
+          "value": {
+            "yes_no": true
+          }
+        },
+        "op": "if",
+        "then": {
+          "a": {
+            "args": [
+              {
+                "from": {
+                  "op": "this_action"
+                },
+                "name": "kind",
+                "op": "get"
+              }
+            ],
+            "name": "exists",
+            "op": "call"
+          },
+          "b": {
+            "a": {
+              "from": {
+                "op": "this_action"
+              },
+              "name": "kind",
+              "op": "get"
+            },
+            "b": {
+              "name": "approve_order",
+              "op": "name"
+            },
+            "op": "equal"
+          },
+          "op": "and"
+        }
+      },
+      "message": {
+        "en": "An order is approved only through the kind of action \"approve an order\"."
+      }
+    },
+    "approved_through_its_kind": {
+      "action": {
+        "action_kind": "approve_order",
+        "actor": "omar",
+        "facts": [
+          {
+            "entity": "o1",
+            "kind": "replacement",
+            "label": "a1",
+            "property": "status",
+            "target": "f10",
+            "valid": "2026-10-12",
+            "value": {
+              "choice": "approved"
+            }
+          }
+        ],
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "result": {
+          "accepted": true
+        }
+      },
+      "domain": "organisation",
+      "explanation": "The action names the kind \"approve an order\", so the status may become approved.",
+      "facts": {
+        "recorded": "2026-10-10T09:00:00+07:00",
+        "rows": [
+          {
+            "entity": "omar",
+            "label": "f1",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Person"
+            }
+          },
+          {
+            "entity": "omar",
+            "label": "f2",
+            "property": "position",
+            "valid": "2026-10-01",
+            "value": {
+              "choice": "manager"
+            }
+          },
+          {
+            "entity": "sam",
+            "label": "f3",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Person"
+            }
+          },
+          {
+            "entity": "sam",
+            "label": "f4",
+            "property": "position",
+            "valid": "2026-10-01",
+            "value": {
+              "choice": "staff"
+            }
+          },
+          {
+            "entity": "dina",
+            "label": "f5",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Person"
+            }
+          },
+          {
+            "entity": "dina",
+            "label": "f6",
+            "property": "position",
+            "valid": "2026-10-01",
+            "value": {
+              "choice": "director"
+            }
+          },
+          {
+            "entity": "helper_agent",
+            "label": "f7",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Person"
+            }
+          },
+          {
+            "entity": "t1",
+            "label": "f8",
+            "property": "type",
+            "valid": "2026-10-10",
+            "value": {
+              "concept": "Task"
+            }
+          },
+          {
+            "entity": "o1",
+            "label": "f9",
+            "property": "type",
+            "valid": "2026-10-10",
+            "value": {
+              "concept": "Order"
+            }
+          },
+          {
+            "entity": "o1",
+            "label": "f10",
+            "property": "status",
+            "valid": "2026-10-10",
+            "value": {
+              "choice": "submitted"
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "accept",
+      "questions": [
+        {
+          "R": "2026-10-13",
+          "T": "2026-10-13",
+          "entity": "o1",
+          "property": "is_past_draft",
+          "result": {
+            "value": {
+              "op": "value",
+              "value": {
+                "yes_no": true
+              }
+            }
+          }
+        }
+      ],
+      "title": "An order approved through the kind of action",
+      "zone": "+07:00"
+    },
+    "approved_through_the_general_door": {
+      "action": {
+        "actor": "omar",
+        "facts": [
+          {
+            "entity": "o1",
+            "kind": "replacement",
+            "label": "b1",
+            "property": "status",
+            "target": "f10",
+            "valid": "2026-10-12",
+            "value": {
+              "choice": "approved"
+            }
+          }
+        ],
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "result": {
+          "at": "2026-10-12",
+          "entity": "o1",
+          "rejected_by": "approved_only_through_its_kind"
+        }
+      },
+      "domain": "organisation",
+      "explanation": "An action through the general door carries no kind; the kind is empty, so the status may not become approved.",
+      "facts": {
+        "as_in": "approved_through_its_kind",
+        "rows": []
+      },
+      "form": "example",
+      "kind": "reject",
+      "title": "The same facts with no kind of action named",
+      "zone": "+07:00"
+    },
+    "is_past_draft": {
+      "concept": "Order",
+      "form": "computed",
+      "formula": {
+        "a": {
+          "from": {
+            "op": "this"
+          },
+          "name": "status",
+          "op": "get"
+        },
+        "b": {
+          "name": "draft",
+          "op": "name"
+        },
+        "op": "greater"
+      },
+      "open": false,
+      "result": {
+        "type": "yes_no"
+      }
+    },
+    "past_draft": {
+      "domain": "organisation",
+      "explanation": "Submitted comes after draft in the ordered list of statuses.",
+      "facts": {
+        "as_in": "approved_through_its_kind",
+        "rows": []
+      },
+      "form": "example",
+      "kind": "compute",
+      "questions": [
+        {
+          "R": "2026-10-11",
+          "T": "2026-10-11",
+          "entity": "o1",
+          "property": "is_past_draft",
+          "result": {
+            "value": {
+              "op": "value",
+              "value": {
+                "yes_no": true
+              }
+            }
+          }
+        }
+      ],
+      "title": "A status compared by its place in the list",
+      "zone": "+07:00"
+    },
+    "position": {
+      "form": "property",
+      "type": {
+        "to": "Position",
+        "type": "choice"
+      }
+    },
+    "status": {
+      "form": "property",
+      "type": {
+        "to": "Status",
+        "type": "choice"
+      }
+    }
+  },
+  "forms": {
+    "action_kind": "1",
+    "action_parts": "1",
+    "applies_to": "1",
+    "choice_list": "1",
+    "computed": "1",
+    "concept": "1",
+    "constraint": "1",
+    "example": "1",
+    "formula": "1",
+    "module": "1",
+    "ordered_choices": "1",
+    "property": "1"
+  },
+  "module": "demo/approval",
+  "version": "v1"
+}

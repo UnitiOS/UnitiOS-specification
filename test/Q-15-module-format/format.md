@@ -1,6 +1,6 @@
 # The module document — draft format
 
-*A draft of the check [Q-15-module-format](README.md), not specification: the format enters the specification only after it has proved itself and Fareza asks ([the graph's shape](../../spec/3-components/c2-model-store/02-shape.md#module-text), guard 2). This file covers the standard's forms and, of the system's own forms, [the mark for settings](#the-mark-for-settings) and [the kind of action](#the-kind-of-action). The other system forms are drafted after them, one at a time.*
+*A draft of the check [Q-15-module-format](README.md), not specification: the format enters the specification only after it has proved itself and Fareza asks ([the graph's shape](../../spec/3-components/c2-model-store/02-shape.md#module-text), guard 2). This file covers the standard's forms and, of the system's own forms, [the mark for settings](#the-mark-for-settings), [the kind of action](#the-kind-of-action), and [the extensions of the rule language](#the-extensions-of-the-rule-language). The other system forms are drafted after them, one at a time.*
 
 One document is one version of one module, in JSON. The program in [`tool/document.py`](tool/document.py) checks every rule of this file that is about form.
 
@@ -29,7 +29,7 @@ One document is one version of one module, in JSON. The program in [`tool/docume
 | `content` | The cards, by name. Every card names its `form` | `{"Rental": {"form": "concept"}}` |
 | `applies_to` | By concept, then by property; `required` where it is | `{"Rental": {"item": {"required": true}}}` |
 
-Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`.
+Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`; the extensions of the rule language, each a form of its own: `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices`.
 
 **A form used is a form stated.** A document that holds a card of a form, "applies to", the mark for settings, or an example that names a kind of action, without stating that form, is refused. So is a form or a version the reader does not know: it is never guessed.
 
@@ -57,7 +57,7 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 |---|---|
 | `concept` | `parent` |
 | `property` | `type` (a value type), `personal`; the system's: `setting`, `default` ([below](#the-mark-for-settings)) |
-| `choice_list` | `kind` (`open`, `closed`, `code`), `choices` (a list, in order) |
+| `choice_list` | `kind` (`open`, `closed`, `code`), `choices` (a list, in order); the system's: `ordered` ([below](#ordered-choices)) |
 | `choice` | `list` — the open list of another owner it is added to |
 | `computed` | `concept`, `parameters`, `result` (a value type), `open`, `personal`, `formula` |
 | `helper` | `concept` (if it has one), `parameters`, `result`, `formula` |
@@ -90,7 +90,7 @@ Every node is an object with its `op`. A number written in a formula is never ne
 | `record` | `parts`, a list of `name` and `value` | `{a: 1, b: 2}` |
 | `list` | `members` | `[a, b]` |
 
-An argument of a core operation is a node, a **binding** — `{"bind": ["x"], "body": …}` for `x: …` —, or a **unit** — `{"unit": {"day": "1"}}`. Named arguments: `by`, `of`, `in`, `to`, `order_by`, `initial`, `step`.
+An argument of a core operation is a node, a **binding** — `{"bind": ["x"], "body": …}` for `x: …` —, or a **unit** — `{"unit": {"day": "1"}}`. Named arguments: `by`, `of`, `in`, `to`, `order_by`, `initial`, `step`; the system's extensions add `descending`, `until`, `limit`, `from`, `count`, `with`.
 
 ```json
 {"op": "multiply",
@@ -111,7 +111,7 @@ is `this.item.daily_rate × span(this.term, day)`.
 | `zone` | The default zone, as an offset: `"+07:00"` |
 | `status`, `reason`, `replaced_by` | For an example that is replaced |
 | `facts` | `as_in` (another example), or `recorded` (for all rows); `rows`, a list of facts |
-| `action` | `recorded`, `actor`, `approver`, `facts`, and its `result`; the system's: `action_kind`, the kind of action it names, and with it a `reason` |
+| `action` | `recorded`, `actor`, `approver`, `facts`, and its `result`; the system's: `action_kind`, the kind of action it names, and with it a `reason`; `task` and `on_behalf_of`, two entities by name ([reading the action](#reading-the-action)) |
 | `call` | The system's: a call of a kind of action, with its result ([below](#the-example-of-a-kind-of-action-a-call)) |
 | `questions` | A list; each has `entity`, `property`, `args`, `T`, `R`, and its `result` |
 
@@ -333,6 +333,125 @@ Details the format needs and no decision gives. Not decided here. *Worked throug
 | 7 | **The same value twice in a property with many values** is two members by the standard. Whether the system should refuse it by itself | Kinds of action; a candidate finding on the standard |
 | 8 | **Hints for the doors** — names, grouping, descriptions for agents — are parked ([§2](../../spec/2-architecture.md), parked from the joint session), so the card holds none | The outside doors |
 | 9 | **A label must be unique along "facts as in"**, also across modules; the check here sees one example at a time | The compiler |
+
+### The extensions of the rule language
+
+From [calculation rules and constraints](../../spec/3-components/c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints) (D-73, D-89), [values](../../spec/3-components/c2-model-store/04-vocabulary.md#values) (D-78, ordered choices), and [honest answers](../../spec/3-components/c3-evaluator.md#honest-answers) (D-102, the two reason kinds). Shown to Fareza as cards on 14 Nov 2026, with ten holes and an answer proposed for each; agreed the same day. The names, the call forms, and those ten answers are **new**, and stay in this draft.
+
+**The frame.** Nothing new in the shape of a formula.
+
+- An operation the system adds is a `call`, written as a core operation is. It has a way of being written in the notation, so its formula has a view.
+- **Each extension is a form of its own, with its version**, stated in `forms` by the document that uses it. A document that states none of them uses the standard's operations only.
+- A new operation is refused where its form is not stated. A reader that does not know a form refuses the document; it never guesses.
+
+| Form | What it adds |
+|---|---|
+| `iterate` | The operation `iterate` |
+| `text_operations` | `length`, `cut`, `join`, `contains`, `text` |
+| `functions` | `root`, `exp`, `ln`, `sin`, `cos`, `atan`, `pi` |
+| `order_and_filter` | `filter`; the named argument `descending` of `fold` |
+| `action_parts` | `kind`, `task`, `on_behalf_of` read on `this_action`; `task` and `on_behalf_of` in the action of an example |
+| `ordered_choices` | The mark `ordered` of a choice list |
+
+#### Repeat until
+
+`iterate(initial: a, step: s: …, until: s: …, limit: 30)` — level 4, bounded iteration.
+
+| Part | Content |
+|---|---|
+| `initial` | The starting state: any value, also a record |
+| `step` | A binding of one name: the next state from the state |
+| `until` | A binding of one name: yes or no, asked of the state |
+| `limit` | The most steps taken. **A whole number more than zero, written in the formula as a fixed value** — never computed, never a setting |
+
+1. The condition is asked of the starting state first: where it holds, no step is taken.
+2. The result is the first state for which the condition holds.
+3. Where the condition does not hold after `limit` steps, the result is **not computable: limit of steps reached** — never the last state.
+
+```json
+{"op": "call", "name": "iterate", "args": [], "named": {
+   "initial": {"op": "value", "value": {"number": "1"}},
+   "step":  {"bind": ["n"], "body": {"op": "add", "a": {"op": "name", "name": "n"},
+                                     "b": {"op": "value", "value": {"number": "1"}}}},
+   "until": {"bind": ["n"], "body": {"op": "at_least",
+               "a": {"op": "multiply", "a": {"op": "get", "name": "payment", "from": {"op": "this"}},
+                                       "b": {"op": "name", "name": "n"}},
+               "b": {"op": "get", "name": "principal", "from": {"op": "this"}}}},
+   "limit": {"op": "value", "value": {"number": "600"}}}}
+```
+
+is `iterate(initial: 1, step: n: n + 1, until: n: this.payment × n ≥ this.principal, limit: 600)`.
+
+**Exact fractions swell in an iteration** *(measured 14 Nov 2026, Python's exact fractions)*. Newton's step for the root of 2, `(x + 2 ÷ x) ÷ 2`, with nothing rounded: the denominator has about 391 digits after 10 steps, 401,369 after 20, and 1.6 million after 22, which took 12.7 seconds. With the state rounded to 12 decimals in every step: 12 digits after 20 steps. The draft adds no part for this: the author rounds inside the step, and the Studio warns of a step that does not — to be shown again in step 3. A search by halving does not swell: its denominators only double.
+
+#### Text: `length`, `cut`, `join`, `contains`, `text`
+
+| Operation | Result |
+|---|---|
+| `length(t)` | The number of characters of `t`, **as Unicode numbers them** (code points). A document keeps text in the normal form NFC, so `é` is one; a thumb with a skin tone is two |
+| `cut(t, from: 5, count: 4)` | `count` characters of `t`, starting at the character `from`; the first is 1. Beyond the text, a start below 1, or a count below 0: **not computable: outside the domain of the function** — never a shorter text |
+| `join(k, with: "-")` | The texts of the collection `k`, in its order, with the text `with` between them. A collection with no order and members that differ: not computable, undefined order |
+| `contains(t, part)` | Yes if `part` is found in `t`, character by character. Upper and lower case differ |
+| `text(x)` | A number or a date as text, **in the one writing of this document**: `-1500.5`, `2026-10-06`. A number with a unit: not computable, unit mismatch — the author divides by the unit first. A number that does not terminate: not computable, needs rounding |
+
+`text` is **new against the decisions**, which name only the first four *(agreed by Fareza, 14 Nov 2026, as a widening)*: without it a document number or the content of a message cannot be put together. The format of a country — a thousands mark, the name of a month — is content, written in a library from these.
+
+#### Functions with a written precision
+
+`root(x, n, to: p)`, `exp(x, to: p)`, `ln(x, to: p)`, `sin(x, to: p)`, `cos(x, to: p)`, `atan(x, to: p)`, `pi(to: p)`.
+
+1. **The precision `to` is a number more than zero, written in the formula as a fixed value.**
+2. **The result is the largest multiple of `to` that is not more than the true value** — as `floor_multiple`, the one rounding of the core. So the result is exact, and the same on every machine.
+3. `root(x, n, …)`: `n` is a whole number, 2 or more. The root takes the unit with it: the root of `m²` is in `m`, and `to` is written in that unit. A unit whose powers do not divide by `n`: not computable, unit mismatch.
+4. The others take and give a number without a unit. **An angle is a number without a unit, in radians**; degrees are converted with `pi`.
+5. Outside the domain — the logarithm of zero or less, an even root of a negative number — the result is **not computable: outside the domain of the function**.
+
+`power(a, n)` of the core stays the way to a whole power. A power that is not whole is `exp(n × ln(a, …), …)`.
+
+#### Descending order, and a filter
+
+| Written | Meaning |
+|---|---|
+| `fold(k, order_by: x: …, descending: yes, initial: …, step: …)` | The members are gone through in **the exact reverse of the ascending order, the tie-breaker included**. Without `order_by`, on a collection that has an order: from its last member to its first. Written only as `yes`; left out otherwise |
+| `filter(k, x: condition)` | The members of `k` for which the condition is yes, **in the order of `k`**; a collection with no order stays without one. For any collection, also groups and records worked out in the rule |
+
+The tie matters: with two receipts on one day, last in first out gives 2,100 when the tie is reversed too, and 1,950 when it is left as it is (an example of `demo.stock`).
+
+#### Reading the action
+
+In a constraint that reads the action, beside `this_action.actor` and `this_action.approver`:
+
+| Written | Gives |
+|---|---|
+| `this_action.kind` | The kind of action the action names. Compared with a kind by its name, as a choice is: `this_action.kind = approve_order`. The compiler looks the name up |
+| `this_action.task` | The task of an agent's action, an entity |
+| `this_action.on_behalf_of` | The party the action is on behalf of, an entity; its properties are read as any entity's: `this_action.on_behalf_of.position` |
+
+Each is **empty** where the action carries none: an action through the general door has no kind, a person's own action no task. A comparison with an empty value is not computable, and a constraint that is not computable counts as not met (`form/06` §2.12); so `this_action.kind = approve_order` rejects every action through the general door, an import among them. Guarded with `exists`, as the standard guards the approver.
+
+In an example, the action states them as it states its actor: `"action_kind": "approve_order", "task": "t1", "on_behalf_of": "sam"`.
+
+#### Ordered choices
+
+`"ordered": true` on the card of a **closed** list: its choices are in order as listed, and `<`, `≤`, `>`, `≥` hold between two choices of that list. Written only as `true`. On an open list or a code list it is refused.
+
+#### Holes of the extensions
+
+What the format needs and no decision gives; not decided here.
+
+| # | Hole | Belongs to |
+|---|---|---|
+| 1 | **The most a limit of steps, and the finest a precision, may be.** Both are written, so both are known at freezing; a frozen rule is never cut by the evaluator, so `limit: 1000000000` or `to: 0.000…1` with a thousand zeros would stop the write gate. Which number, and whether the compiler or a mandatory quality rule refuses | The evaluator; the base modules |
+| 2 | **A step that does not round** (above): only a warning in the draft | The Studio; step 3 |
+| 3 | **`text` of an instant, a choice, yes or no.** An instant has no one writing without a zone. Refused in the draft | Rules; mappings, with the content of messages |
+| 4 | **A text worked out is not normalised again.** Two texts in the normal form, joined, may not be in it; then two texts that look the same differ, and `length` counts one more | Rules |
+| 5 | **Upper and lower case**; the language of a joined text when its members differ (none, in the draft) | Rules |
+| 6 | **An odd root of a negative number**: computed in the draft (the third root of −8 is −2); a logarithm to another base, a tangent, the other inverse functions: written from the seven | Rules |
+| 7 | **`each_merged` and order**: the standard does not say whether the joined collection keeps the order of its parts. `filter` does not rest on it | A candidate finding on the standard |
+| 8 | **A rejection does not say whether its constraint was "no" or not computable.** Seen when a fault that read `exists(this_action.actor)` for `exists(this_action.kind)` passed unseen at first: an empty kind is rejected either way | The write gate; the evaluator |
+| 9 | **A kind of action of another module, named in a formula**: by its short name, as a choice, in the draft | The compiler |
+| 10 | **A message of a constraint that holds values** ([rules](../../spec/3-components/c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints), point 7): the same need as the content of an outgoing message | With the form of mappings |
+| 11 | **Two names taken from the notation's own words**: `count` is also an operation, `with` a keyword. The reference reader takes both as named arguments with no change; another name would be plainer | This draft |
 
 ## One writing, and the fingerprint
 

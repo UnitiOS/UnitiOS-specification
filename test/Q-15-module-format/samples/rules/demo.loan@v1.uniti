@@ -1,0 +1,77 @@
+module demo/loan@v1
+
+concept Loan
+
+property months : number (no_direction)
+
+property payment : number (money, position)
+
+property principal : number (money, position)
+
+applies to Loan:
+  months       required
+  payment      required
+  principal    required
+
+helper Loan.narrowed(low, high) : record:
+  if this.present_value((low + high) ÷ 2) > this.principal then {low: (low + high) ÷ 2, high: high} else {low: low, high: (low + high) ÷ 2}
+
+helper Loan.present_value(rate) : number (money, position):
+  this.payment × (1 − power(1 + rate, −this.months)) ÷ rate
+
+computed Loan.monthly_rate : number (no_direction), closed:
+  floor_multiple(iterate(initial: {low: 0, high: 1}, step: s: this.narrowed(s.low, s.high), until: s: s.high − s.low < 0.000001, limit: 30).low, of: 0.000001)
+
+computed Loan.monthly_rate_in_ten_steps : number (no_direction), closed:
+  floor_multiple(iterate(initial: {low: 0, high: 1}, step: s: this.narrowed(s.low, s.high), until: s: s.high − s.low < 0.000001, limit: 10).low, of: 0.000001)
+
+computed Loan.months_to_repay_without_interest : number (no_direction), closed:
+  iterate(initial: 1, step: n: n + 1, until: n: this.payment × n ≥ this.principal, limit: 600)
+
+example limit_of_steps_reached
+  kind         compute
+  title        The limit of steps is reached
+  explanation  The same search with a limit of 10 steps. After 10 steps the range is still wider than 0.000001, so the result is not computable, and the reason says so. It is never an approximate value.
+  domain       finance
+  zone         UTC+7
+  facts        as in rate_of_a_loan
+  ask          loan1.monthly_rate_in_ten_steps  T: 6 Oct 2026  R: 6 Oct 2026
+  result       not computable: limit of steps reached
+
+example months_to_repay
+  kind         compute
+  title        Whole months until the payments cover the principal
+  explanation  900,000 a month covers 10,000,000 in the twelfth month.
+  domain       finance
+  zone         UTC+7
+  facts        as in rate_of_a_loan
+  ask          loan1.months_to_repay_without_interest  T: 6 Oct 2026  R: 6 Oct 2026
+  result       12
+
+example no_step_needed
+  kind         compute
+  title        The condition holds at the start: no step is taken
+  explanation  One payment of 900,000 already covers a principal of 500,000. The condition is asked of the starting state first.
+  domain       finance
+  zone         UTC+7
+  facts        recorded 5 Oct 2026 10:00
+    g1: loan2  type  Loan  valid 1 Oct 2026
+    g2: loan2  principal  500,000 IDR  valid 1 Oct 2026
+    g3: loan2  payment  900,000 IDR  valid 1 Oct 2026
+    g4: loan2  months  1  valid 1 Oct 2026
+  ask          loan2.months_to_repay_without_interest  T: 6 Oct 2026  R: 6 Oct 2026
+  result       1
+
+example rate_of_a_loan
+  kind         compute
+  title        The monthly rate of a loan, found by halving
+  explanation  10,000,000 repaid in 12 payments of 900,000. The rate lies between 0 and 1; each step halves the range, by whether the payments are worth more than the principal at the middle rate. After 20 steps the range is narrower than 0.000001.
+  domain       finance
+  zone         UTC+7
+  facts        recorded 5 Oct 2026 10:00
+    f1: loan1  type  Loan  valid 1 Oct 2026
+    f2: loan1  principal  10,000,000 IDR  valid 1 Oct 2026
+    f3: loan1  payment  900,000 IDR  valid 1 Oct 2026
+    f4: loan1  months  12  valid 1 Oct 2026
+  ask          loan1.monthly_rate  T: 6 Oct 2026  R: 6 Oct 2026
+  result       0.012042

@@ -1,0 +1,108 @@
+module demo/approval@v1
+
+concept Order
+
+concept Person
+
+concept Task
+
+property position : choice Position
+
+property status : choice Status
+
+choice_list Position, closed
+  choices:
+    staff
+    manager
+    director
+
+choice_list Status, closed
+  choices:
+    draft
+    submitted
+    approved
+
+applies to Order:
+  status       required
+
+applies to Person:
+  position
+
+computed Order.is_past_draft : yes_no, closed:
+  this.status > draft
+
+constraint Order.agent_approves_for_a_manager
+  message.en   An agent approves an order only on behalf of a manager or a director.
+  rule:
+    if this.status = approved and exists(this_action.task) then exists(this_action.on_behalf_of) and this_action.on_behalf_of.position ≥ manager else yes
+
+constraint Order.approved_only_through_its_kind
+  message.en   An order is approved only through the kind of action "approve an order".
+  rule:
+    if this.status = approved and (not exists(before_action(this.status)) or before_action(this.status) ≠ approved) then exists(this_action.kind) and this_action.kind = approve_order else yes
+
+example agent_for_a_director
+  kind         accept
+  title        An agent approves on behalf of a director
+  explanation  Dina is a director: at or above manager in the ordered list of positions.
+  domain       organisation
+  zone         UTC+7
+  facts        as in approved_through_its_kind
+  action       recorded 12 Oct 2026 09:00, actor helper_agent
+    d1: o1  status  approved  valid 12 Oct 2026  replaces f10
+  result       accepted
+
+example agent_for_staff
+  kind         reject
+  title        An agent approves on behalf of a member of staff
+  explanation  The action carries a task, so an agent acts. It acts on behalf of Sam, who is staff: below manager in the ordered list of positions.
+  domain       organisation
+  zone         UTC+7
+  facts        as in approved_through_its_kind
+  action       recorded 12 Oct 2026 09:00, actor helper_agent
+    c1: o1  status  approved  valid 12 Oct 2026  replaces f10
+  result       rejected by agent_approves_for_a_manager, entity o1, at 12 Oct 2026
+
+example approved_through_its_kind
+  kind         accept
+  title        An order approved through the kind of action
+  explanation  The action names the kind "approve an order", so the status may become approved.
+  domain       organisation
+  zone         UTC+7
+  facts        recorded 10 Oct 2026 09:00
+    f1: omar  type  Person  valid 1 Oct 2026
+    f2: omar  position  manager  valid 1 Oct 2026
+    f3: sam  type  Person  valid 1 Oct 2026
+    f4: sam  position  staff  valid 1 Oct 2026
+    f5: dina  type  Person  valid 1 Oct 2026
+    f6: dina  position  director  valid 1 Oct 2026
+    f7: helper_agent  type  Person  valid 1 Oct 2026
+    f8: t1  type  Task  valid 10 Oct 2026
+    f9: o1  type  Order  valid 10 Oct 2026
+    f10: o1  status  submitted  valid 10 Oct 2026
+  action       recorded 12 Oct 2026 09:00, actor omar
+    a1: o1  status  approved  valid 12 Oct 2026  replaces f10
+  result       accepted
+  ask          o1.is_past_draft  T: 13 Oct 2026  R: 13 Oct 2026
+  result       yes
+
+example approved_through_the_general_door
+  kind         reject
+  title        The same facts with no kind of action named
+  explanation  An action through the general door carries no kind; the kind is empty, so the status may not become approved.
+  domain       organisation
+  zone         UTC+7
+  facts        as in approved_through_its_kind
+  action       recorded 12 Oct 2026 09:00, actor omar
+    b1: o1  status  approved  valid 12 Oct 2026  replaces f10
+  result       rejected by approved_only_through_its_kind, entity o1, at 12 Oct 2026
+
+example past_draft
+  kind         compute
+  title        A status compared by its place in the list
+  explanation  Submitted comes after draft in the ordered list of statuses.
+  domain       organisation
+  zone         UTC+7
+  facts        as in approved_through_its_kind
+  ask          o1.is_past_draft  T: 11 Oct 2026  R: 11 Oct 2026
+  result       yes

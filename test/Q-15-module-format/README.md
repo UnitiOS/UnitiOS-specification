@@ -5,7 +5,7 @@
 | **Question** | Q-15, language and stack ([§5](../../spec/5-technology.md#open)): does the module text in JSON hold every form of content without changing its meaning? Confirms the analysis behind the choice of JSON ([the graph's shape](../../spec/3-components/c2-model-store/02-shape.md#module-text), D-127) |
 | **Serves** | The joint session on storage and speed, step 2 of its [six steps](../../spec/3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench) (D-125, D-127) |
 | **Time limit** | 1.5 working days; the brake falls at 2.25 days. With all the system's forms drafted in this step (below), Claude's rough estimate is 2 days |
-| **Date** | Started 14 Nov 2026. The standard's forms run 14 Nov 2026, and again the same day with named facts. Of the system's forms, the mark for settings and the kind of action are drafted and run, and five holes of the kind of action were worked through and run the same day; five forms are not yet drafted |
+| **Date** | Started 14 Nov 2026. The standard's forms run 14 Nov 2026, and again the same day with named facts. Of the system's forms, the mark for settings and the kind of action are drafted and run, and five holes of the kind of action were worked through and run the same day; the extensions of the rule language drafted and run the same day; four forms are not yet drafted |
 | **Failure criterion** | Any of the seven proofs below shows a difference; or the translator meets something in the standard's cases that the document cannot hold; or Fareza rejects the cards |
 
 ## What is built
@@ -21,7 +21,10 @@ Tools in Python, on the standard's reference calculator. Not product code; disca
 | [`tool/prove.py`](tool/prove.py) | **The proofs**, over every module of the standard's conformance cases and content |
 | [`tool/faults.py`](tool/faults.py) | **The judge is tested**: faults planted in the translator, which the proofs must catch |
 | [`tool/system_forms.py`](tool/system_forms.py) | **The proofs for the system's forms.** Holds a stand-in for the part of the system that turns a call into facts, and hands those facts to the standard's reference calculator |
+| [`tool/extensions.py`](tool/extensions.py) | **A stand-in for the evaluator**, for the extensions of the rule language: it adds the new operations to the reference calculator in the running process, and changes no file of the standard |
+| [`tool/rule_extensions.py`](tool/rule_extensions.py) | **The proofs for the extensions of the rule language** |
 | [`samples/`](samples/paper.s1@v1.json) | One document as kept in a file, and [the same module written back](samples/paper.s1@v1.uniti) |
+| [`samples/rules/`](samples/rules/demo.loan@v1.json) | Six documents that use the extensions of the rule language, each beside [its view in the notation](samples/rules/demo.loan@v1.uniti): a loan, document numbers, distances and plots, deposits, stock, approvals |
 | [`samples/system/`](samples/system/demo.team@v1.json) | Seven documents with kinds of action and settings, written by hand: sales, a restaurant, shipments, payments, configuration, teams, a registry of parties and purchases |
 | [`results.txt`](results.txt) | The raw output of the runs |
 
@@ -37,6 +40,8 @@ With Fareza, 14 Nov 2026. These shape the draft; none is a decision of the speci
 | The yardstick | **What the system needs, and what supports what it can do** — not what the standard happens to hold. The standard is kept where it defines a result (Fareza, 14 Nov 2026; the working rule "keep, extend, propose") |
 | Facts of an example | **Every fact has a label**, so that a writing tool reaches it by name. The first draft followed the notation, where a label is optional |
 | The kind of action | The entities of the action under names, which may repeat and nest; an entity is new, existing, or found or created; every part and fixed fact has a mode — set, add, end, correct, retract; one rule says which facts a call records; the example is a call, whose result is the facts recorded or a rejection. Checked first against the decisions of the graph, the write gate, and the two paper tests: nothing contradicts them. What is new against them is listed [below](#result--the-systems-forms-kinds-of-action-and-settings) |
+
+| The extensions of the rule language | Shown as five cards with ten holes, and agreed, 14 Nov 2026: each extension a form of its own; the limit of steps and the precision written in the formula as fixed values; exact fractions in an iteration rounded by the author, with a warning; **`text` of a number or a date added**, a widening of the four text operations decided; **descending the exact reverse of ascending, the tie-breaker included**; the length of a text counted as Unicode numbers its characters; a function's result cut down to its precision, as the core rounds; an angle a number in radians, with `pi`; a filter that keeps the order; an action's kind, task, and "on behalf of" empty where it carries none. Ordered choices drafted with them; a constraint's message with values left for the form of mappings |
 
 **Who touches the document** — Claude's trace, discussed with Fareza; the first three rows are the three readers of the graph's shape (D-61).
 
@@ -61,7 +66,7 @@ The guards are those of [the graph's shape](../../spec/3-components/c2-model-sto
 | 2 | A draft first, the specification later | [`format.md`](format.md) is the draft; the specification is not touched |
 | 3 | Tested on cases from many domains | Every module of the standard's cases is translated; the calculator gives the same results on what is written back (proof 4) |
 | 4 | There and back | Proofs 2, 3, and 5 |
-| 5 | Fareza sees the draft as cards and examples | The standard's forms: shown 14 Nov 2026 before the tools were written, the result shown again after. The system's forms, one at a time: the kind of action and the mark for settings shown and discussed 14 Nov 2026; the answers to five of its holes shown as cards and agreed the same day, before they were written |
+| 5 | Fareza sees the draft as cards and examples | The standard's forms: shown 14 Nov 2026 before the tools were written, the result shown again after. The system's forms, one at a time: the kind of action and the mark for settings shown and discussed 14 Nov 2026; the answers to five of its holes shown as cards and agreed the same day, before they were written; the extensions of the rule language shown as cards and agreed the same day, before they were written |
 
 ## Result — the standard's forms
 
@@ -168,14 +173,64 @@ The last three are **whole**: they declare their concepts, properties, and what 
 
 The holes — what the format needs and no decision gives — are listed in [`format.md`](format.md#holes-of-the-systems-forms).
 
+## Result — the system's forms: the extensions of the rule language
+
+Run 14 Nov 2026. The new operations are written as the core operations are, so they have a notation, and there is a "there and back". Six documents, in domains chosen before the run. They were written in the notation, with the new operations as calls, and translated; the parts with no notation — the mark `ordered`, the kind of action, and the system's parts of an action — were added to the documents by hand. **The expected results were worked out first and apart**: by plain loops, and by Python's own `math` and `decimal`.
+
+| Document | Domain | What it tries |
+|---|---|---|
+| `demo.loan` | Finance | `iterate`: a rate found by halving, in 20 steps; the limit of steps reached; no step taken where the condition holds at the start |
+| `demo.documents` | Administration | `text`, `cut`, `join`: a document number; `contains`; `length`, also of a picture made of two characters; a cut beyond the text; a constraint on a length, accepted and rejected |
+| `demo.geo` | Logistics, land | `sin`, `cos`, `atan`, `root`, `pi`: the distance between two depots; a root that takes its unit; a root cut at its precision; a root that leaves no unit; the root of a negative number |
+| `demo.growth` | Finance, statistics | `exp`, `ln`: continuous interest; the years to double; the logarithm of zero |
+| `demo.stock` | Inventory | `descending`: first in and last in, with two receipts on one day; `filter` over groups, and over records worked out in the rule |
+| `demo.approval` | Organisation | `this_action.kind`, `task`, `on_behalf_of`; ordered choices: an order approved only through its kind of action; an agent approving only on behalf of a manager or above |
+
+| # | Proof | Compared | Different |
+|---|---|---|---|
+| R1 | Every document is well formed | 6 documents: 27 rules, 27 calls of 14 new operations | 0 |
+| R2 | One writing: other order of keys, other spacing | 6 documents | 0 |
+| R3 | There and back: the document, written in the notation and read again, is the same document | 6 documents | 0 |
+| R4 | The examples: every example gives the result it states, run by the reference calculator with the stand-in | 27 examples | 0 |
+| R5 | The judge: a fault planted in a document makes an example fail; so does every result changed | 28 faults; 27 results | 0 not caught |
+| R6 | A document that breaks a rule of form of the extensions is refused; a half-done draft is not | 16 and 1 | 0 |
+| R7 | Not the standard's: the reference calculator alone, without the stand-in, runs none of the documents to the end | 6 documents | 0 |
+| R8 | The standard untouched: with the stand-in in place, every example of the standard's cases and content has the status it had | 398 runs | 0 |
+
+**What the proofs show, and what they do not.** The document holds every extension decided, in the frame of the standard's formulas, with no new shape of node; each has a way of being written in the notation; and a document that uses one says so. They do not show that the real evaluator will compute these results: the stand-in was written beside the format by the same hand. Its functions were checked against Python's `math` on 29 values, to nine decimals, with no difference — a check of the stand-in, not of the format.
+
+**What the runs showed.**
+
+- **The first run failed four examples, by a mistake of the examples.** A status was changed by a plain fact; the standard asks for a replacement (FACT-14, `form/01-facts.md` §3), and the reference calculator rejected it. The facts were corrected; no expected result was changed.
+- **A coarse result hides a fault.** With the distance in whole kilometres, two faults passed unseen: an arc tangent stored as a sine (667.6 for 667.3), and `pi` to two decimals (667.003). With the result cut at 0.1 km both are caught. A guideline for examples: the result as fine as the rule means it.
+- **A fault that changes nothing seen.** With `exists(this_action.kind)` read as `exists(this_action.actor)`, every example still passed: an empty kind is rejected by the comparison that follows, since a constraint that is not computable counts as not met. A rejection does not say which of the two it was (hole 8 of the extensions).
+- **Exact fractions swell in an iteration**: 401,369 digits after 20 unrounded steps of Newton's method, 12 digits when every step rounds ([the draft](format.md#repeat-until)). The search by halving of `demo.loan` does not swell.
+- **The tie decides the result of last in first out**: 2,100 with the tie reversed, as agreed; 1,950 were it left as when ascending.
+- Two names of the draft are words of the notation, `count` and `with`; the reference reader took both as named arguments with no change.
+
+**New against the decisions** — in the draft only; each enters the specification only if Fareza asks.
+
+| Point | The decisions | The draft |
+|---|---|---|
+| Forms | "Each new operation has a form version" | Six forms, one per group, each stated by the document that uses it |
+| Bounded iteration | "Repeat a step until a condition holds, with a written limit of steps" | `iterate`, with `initial`, `step`, `until`, `limit`; the condition asked first; the limit a fixed whole number |
+| Text operations | Length, cut, join, contains | Their call forms; **`text` of a number or a date**; the length in characters as Unicode numbers them; a cut from the character `from`, the first being 1 |
+| Functions | "Roots, exponent, logarithm, trigonometry, with a written precision" | Seven: `root`, `exp`, `ln`, `sin`, `cos`, `atan`, `pi`; the result the largest multiple of the precision not above the true value; angles in radians; the root takes the unit with it |
+| Order | "Descending order" | `descending: yes` on `fold`: the exact reverse, the tie-breaker included |
+| Filter | "A filter over an intermediate collection" | `filter`, which keeps the order |
+| Reading the action | The kind of action, the task, on behalf of | `this_action.kind`, `.task`, `.on_behalf_of`; empty where the action carries none; in an example's action, `task` and `on_behalf_of` |
+| Ordered choices | A card part "ordered" on closed lists | `"ordered": true`; refused on any other list |
+
+The holes are listed in [`format.md`](format.md#holes-of-the-extensions).
+
 ## What is left
 
 Where the work stands on 14 Nov 2026, for the session that takes it up.
 
 | # | Left | Note |
 |---|---|---|
-| 1 | **Five of the system's forms**, one at a time, in this order: the extensions of the rule language ([rules and examples](../../spec/3-components/c2-model-store/05-rules-and-examples.md)), reactions ([reactions](../../spec/3-components/c2-model-store/07-reactions.md)), mappings ([mappings](../../spec/3-components/c2-model-store/08-mappings.md)), read rules ([read rules](../../spec/3-components/c2-model-store/09-read-rules.md)), agent workflows ([agent workflows](../../spec/3-components/c2-model-store/10-agent-workflows.md)) | For each: read its decisions; show the draft to Fareza as cards and examples **before** anything is written; write only what is decided; list what no decision gives as a hole |
-| 2 | Hole 3 of [the kind of action](format.md#holes-of-the-systems-forms) — facts stated only when an entity is created, and the message that arrives late | With the form of mappings |
+| 1 | **Four of the system's forms**, one at a time, in this order: reactions ([reactions](../../spec/3-components/c2-model-store/07-reactions.md)), mappings ([mappings](../../spec/3-components/c2-model-store/08-mappings.md)), read rules ([read rules](../../spec/3-components/c2-model-store/09-read-rules.md)), agent workflows ([agent workflows](../../spec/3-components/c2-model-store/10-agent-workflows.md)) | For each: read its decisions; show the draft to Fareza as cards and examples **before** anything is written; write only what is decided; list what no decision gives as a hole |
+| 2 | Hole 3 of [the kind of action](format.md#holes-of-the-systems-forms) — facts stated only when an entity is created, and the message that arrives late; hole 10 of [the extensions](format.md#holes-of-the-extensions) — a message of a constraint that holds values | With the form of mappings |
 | 3 | The example that expects a rejection by a constraint; the label unique along "facts as in"; the kind of a fact's value checked against its property | Step 3, the compiler |
 | 4 | The verdict of the check, and what of the draft enters the specification | Fareza's, when all seven forms are drafted |
 
@@ -189,6 +244,7 @@ From this folder, with Python 3 and the standard beside `system-design/`:
 python -I -X utf8 tool/prove.py
 python -I -X utf8 tool/faults.py
 python -I -X utf8 tool/system_forms.py
+python -I -X utf8 tool/rule_extensions.py
 ```
 
 The documents and the notation written back go to `out/`, which is not kept in git.

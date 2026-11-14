@@ -1,0 +1,371 @@
+{
+  "applies_to": {
+    "Deposit": {
+      "principal": {
+        "required": true
+      },
+      "yearly_rate": {
+        "required": true
+      },
+      "years": {
+        "required": true
+      }
+    }
+  },
+  "content": {
+    "Deposit": {
+      "form": "concept"
+    },
+    "continuous_interest": {
+      "domain": "finance",
+      "explanation": "10,000,000 at 5% a year for 10 years grows by e to the power 0.5, which is 1.6487212 to seven decimals.",
+      "facts": {
+        "recorded": "2026-10-05T10:00:00+07:00",
+        "rows": [
+          {
+            "entity": "dep1",
+            "label": "f1",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Deposit"
+            }
+          },
+          {
+            "entity": "dep1",
+            "label": "f2",
+            "property": "principal",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "10000000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "dep1",
+            "label": "f3",
+            "property": "yearly_rate",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "0.05"
+            }
+          },
+          {
+            "entity": "dep1",
+            "label": "f4",
+            "property": "years",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "10"
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "compute",
+      "questions": [
+        {
+          "R": "2026-10-06",
+          "T": "2026-10-06",
+          "entity": "dep1",
+          "property": "value_with_continuous_interest",
+          "result": {
+            "value": {
+              "op": "value",
+              "value": {
+                "number": "16487212",
+                "unit": {
+                  "IDR": "1"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": "A deposit with interest compounded continuously",
+      "zone": "+07:00"
+    },
+    "logarithm_of_the_rate": {
+      "concept": "Deposit",
+      "form": "computed",
+      "formula": {
+        "args": [
+          {
+            "from": {
+              "op": "this"
+            },
+            "name": "yearly_rate",
+            "op": "get"
+          }
+        ],
+        "name": "ln",
+        "named": {
+          "to": {
+            "op": "value",
+            "value": {
+              "number": "0.0001"
+            }
+          }
+        },
+        "op": "call"
+      },
+      "open": false,
+      "result": {
+        "direction": "no_direction",
+        "type": "number"
+      }
+    },
+    "logarithm_of_zero": {
+      "domain": "statistics",
+      "explanation": "A rate of zero has no logarithm.",
+      "facts": {
+        "recorded": "2026-10-05T10:00:00+07:00",
+        "rows": [
+          {
+            "entity": "dep2",
+            "label": "g1",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Deposit"
+            }
+          },
+          {
+            "entity": "dep2",
+            "label": "g2",
+            "property": "principal",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "10000000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "dep2",
+            "label": "g3",
+            "property": "yearly_rate",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "0"
+            }
+          },
+          {
+            "entity": "dep2",
+            "label": "g4",
+            "property": "years",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "10"
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "compute",
+      "questions": [
+        {
+          "R": "2026-10-06",
+          "T": "2026-10-06",
+          "entity": "dep2",
+          "property": "logarithm_of_the_rate",
+          "result": {
+            "not_computable": "outside the domain of the function"
+          }
+        }
+      ],
+      "title": "The logarithm of zero",
+      "zone": "+07:00"
+    },
+    "principal": {
+      "form": "property",
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "time_to_double": {
+      "domain": "statistics",
+      "explanation": "The logarithm of 2, 0.6931471 to seven decimals, divided by the rate of 5%.",
+      "facts": {
+        "as_in": "continuous_interest",
+        "rows": []
+      },
+      "form": "example",
+      "kind": "compute",
+      "questions": [
+        {
+          "R": "2026-10-06",
+          "T": "2026-10-06",
+          "entity": "dep1",
+          "property": "years_to_double",
+          "result": {
+            "value": {
+              "op": "value",
+              "value": {
+                "number": "13.86"
+              }
+            }
+          }
+        }
+      ],
+      "title": "The years a deposit takes to double",
+      "zone": "+07:00"
+    },
+    "value_with_continuous_interest": {
+      "concept": "Deposit",
+      "form": "computed",
+      "formula": {
+        "args": [
+          {
+            "a": {
+              "from": {
+                "op": "this"
+              },
+              "name": "principal",
+              "op": "get"
+            },
+            "b": {
+              "args": [
+                {
+                  "a": {
+                    "from": {
+                      "op": "this"
+                    },
+                    "name": "yearly_rate",
+                    "op": "get"
+                  },
+                  "b": {
+                    "from": {
+                      "op": "this"
+                    },
+                    "name": "years",
+                    "op": "get"
+                  },
+                  "op": "multiply"
+                }
+              ],
+              "name": "exp",
+              "named": {
+                "to": {
+                  "op": "value",
+                  "value": {
+                    "number": "0.0000001"
+                  }
+                }
+              },
+              "op": "call"
+            },
+            "op": "multiply"
+          }
+        ],
+        "name": "floor_multiple",
+        "named": {
+          "of": {
+            "op": "value",
+            "value": {
+              "number": "1",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "op": "call"
+      },
+      "open": false,
+      "result": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "yearly_rate": {
+      "form": "property",
+      "type": {
+        "direction": "no_direction",
+        "type": "number"
+      }
+    },
+    "years": {
+      "form": "property",
+      "type": {
+        "direction": "no_direction",
+        "type": "number"
+      }
+    },
+    "years_to_double": {
+      "concept": "Deposit",
+      "form": "computed",
+      "formula": {
+        "args": [
+          {
+            "a": {
+              "args": [
+                {
+                  "op": "value",
+                  "value": {
+                    "number": "2"
+                  }
+                }
+              ],
+              "name": "ln",
+              "named": {
+                "to": {
+                  "op": "value",
+                  "value": {
+                    "number": "0.0000001"
+                  }
+                }
+              },
+              "op": "call"
+            },
+            "b": {
+              "from": {
+                "op": "this"
+              },
+              "name": "yearly_rate",
+              "op": "get"
+            },
+            "op": "divide"
+          }
+        ],
+        "name": "floor_multiple",
+        "named": {
+          "of": {
+            "op": "value",
+            "value": {
+              "number": "0.01"
+            }
+          }
+        },
+        "op": "call"
+      },
+      "open": false,
+      "result": {
+        "direction": "no_direction",
+        "type": "number"
+      }
+    }
+  },
+  "forms": {
+    "applies_to": "1",
+    "computed": "1",
+    "concept": "1",
+    "example": "1",
+    "formula": "1",
+    "functions": "1",
+    "module": "1",
+    "property": "1"
+  },
+  "module": "demo/growth",
+  "version": "v1"
+}
