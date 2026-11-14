@@ -69,11 +69,19 @@ def pretty(doc: dict) -> str:
 # --- Well formed -----------------------------------------------------------
 
 FORMS = ("concept", "property", "choice_list", "choice", "computed", "helper",
-         "constraint", "contribution", "example", "action_kind", "reaction")
+         "constraint", "contribution", "example", "action_kind", "reaction",
+         "outgoing_mapping", "incoming_mapping")
 # The forms of the system, beside the standard's. `setting` adds two parts to
 # the property card; `action_kind` brings the example of the kind `call`;
-# `reaction` brings the example of the kind `react`.
-SYSTEM_FORMS = ("action_kind", "setting", "reaction")
+# `reaction` brings the example of the kind `react`; the two mappings bring
+# the examples of the kinds `message_in`, `message_out`, and `answer`.
+SYSTEM_FORMS = ("action_kind", "setting", "reaction", "outgoing_mapping", "incoming_mapping")
+CHANNELS = ("http", "email")
+TIME_FORMATS = ("iso_date", "iso_instant", "unix_seconds", "unix_milliseconds")
+# Why a mapping rejects a message, before any action exists.
+REJECTIONS = ("not_readable", "no_mapping", "several_mappings", "field_missing", "not_a_value",
+              "not_a_number", "not_a_time", "unknown_code", "entity_not_found", "several_entities")
+MESSAGE_KINDS = ("message_in", "message_out", "answer")
 LATE = ("fire_marked", "skip")                 # `current only` is the default, and is never written
 CONSEQUENCES = ("action_kind", "mapping", "workflow")
 ENTITY_STATES = ("new", "existing", "existing_or_new")
@@ -330,6 +338,10 @@ class _Check:
             return self.action_kind(path, x)
         if form == "reaction":
             return self.reaction(path, x)
+        if form == "outgoing_mapping":
+            return self.outgoing_mapping(path, x)
+        if form == "incoming_mapping":
+            return self.incoming_mapping(path, x)
         if form == "concept":
             parts.update({"parent": t})
         elif form == "property":
@@ -444,6 +456,189 @@ class _Check:
         if "gather" in x and "consequence" in x and named != ["workflow"]:
             self.bad(path, "only a reaction that wakes a workflow gathers")
 
+    # Mappings
+
+    def path_of_field(self, path, x):
+        """Where a field is in a message: the names from the top, a list.
+        Structure, not a small language of dots."""
+        self.many(path, x, self.text)
+        if isinstance(x, list) and not x:
+            self.bad(path, "the path of a field names at least one part")
+
+    def sendable(self, path, x):
+        """A fixed value of a field sent: no unit, and no name."""
+        self.value(path, x)
+        if isinstance(x, dict) and "unit" in x:
+            self.bad(path, "a field of a message takes a number without a unit")
+        if isinstance(x, dict) and "percent" in x:
+            self.bad(path, "a field of a message takes a number, not a percent")
+
+    def field_out(self, path, x):
+        """A field of an outgoing message: one property, one fixed value, or
+        a group of fields - once, or once for each entity a property gives."""
+        self.obj(path, x, {
+            "property": self.text, "value": self.sendable, "each": self.text,
+            "fields": lambda p, v: self.map(p, v, self.field_out)})
+        if not isinstance(x, dict):
+            return
+        if len([k for k in ("property", "value", "fields") if k in x]) > 1:
+            self.bad(path, "a field is a property, a fixed value, or a group of fields: one of the three")
+        if "each" in x and "fields" not in x:
+            self.bad(path, "'each' is for a group of fields")
+
+    def outgoing_mapping(self, path, x):
+        """An outgoing mapping: what the message is about, the channel, where
+        it goes, its fields, and the mapping that reads the answer."""
+        t = self.text
+        parts = self.card_parts()
+        parts.update({
+            "concept": t,
+            "channel": lambda p, v: self.one_of(p, v, CHANNELS),
+            "destination": lambda p, v: self.obj(p, v, {
+                "recipient": t, "system": t, "address": t, "secret": t}),
+            "fields": lambda p, v: self.map(p, v, self.field_out),
+            "answer": t,
+        })
+        if not self.obj(path, x, parts):
+            return
+        d = x.get("destination")
+        if isinstance(d, dict) and "recipient" in d and "system" in d:
+            self.bad(f"{path}.destination", "a recipient, or an outside system: not both")
+
+    def change(self, path, x, parts):
+        """The one change a field goes through, from the fixed list. The
+        change 'direct' is the usual case, and is never written."""
+        def codes(p, v):
+            self.many(p, v, lambda q, w: self.obj(q, w, {"code": self.text, "choice": self.text},
+                                                  ("code", "choice")))
+            seen = [w.get("code") for w in v if isinstance(w, dict)] if isinstance(v, list) else []
+            if len(seen) != len(set(map(str, seen))):
+                self.bad(p, "a code written twice")
+
+        def scale(p, v):
+            self.number(p, v)
+            if v in ("0", "1"):
+                self.bad(p, "a scale is not 0; a scale of 1 is the usual case, and is left out")
+
+        own = {
+            "field": self.path_of_field,
+            "codes": codes, "otherwise": self.text,
+            "scale": scale, "unit": self.powers,
+            "time": lambda p, v: self.one_of(p, v, TIME_FORMATS),
+            "find": self.text,
+        }
+        if not self.obj(path, x, {**own, **parts}):
+            return
+        changes = [name for name, keys in (
+            ("code table", ("codes", "otherwise")), ("scale and unit", ("scale", "unit")),
+            ("time format", ("time",)), ("find the entity", ("find",)),
+        ) if any(k in x for k in keys)]
+        if len(changes) > 1:
+            self.bad(path, "a field goes through one change, not " + " and ".join(changes))
+        if "otherwise" in x and "codes" not in x:
+            self.bad(path, "'otherwise' is the last row of a code table")
+
+    def part_in(self, path, x):
+        """What fills a part of the kind of action: a field of the message
+        through one change, or a fixed value."""
+        self.change(path, x, {
+            "value": lambda p, v: self.value(p, v, names=("choice",)),
+            "when_new": self.flag})
+        if not isinstance(x, dict):
+            return
+        if "field" in x and "value" in x:
+            self.bad(path, "a field of the message, or a fixed value: not both")
+        if "value" in x and len([k for k in x if k not in ("value", "when_new")]):
+            self.bad(path, "a fixed value goes through no change")
+
+    def entity_in(self, path, x):
+        """What gives an entity of the kind of action: found by an outside
+        identifier, found or created, the entity the message sent was about,
+        or - for one that repeats - a list of the message."""
+        self.obj(path, x, {
+            "field": self.path_of_field, "find": self.text, "find_or_create": self.text,
+            "about": self.flag, "each": self.path_of_field})
+        if not isinstance(x, dict):
+            return
+        ways = [k for k in ("find", "find_or_create", "about") if k in x]
+        if len(ways) > 1:
+            self.bad(path, "an entity is given in one way, not " + " and ".join(ways))
+        if ("find" in x or "find_or_create" in x) and "field" not in x:
+            self.bad(path, "an entity that is found names the field that holds its outside identifier")
+        if "field" in x and not ("find" in x or "find_or_create" in x):
+            self.bad(path, "a field gives an entity only by 'find' or 'find_or_create'")
+        if "about" in x and len(x) > 1:
+            self.bad(path, "the entity the message sent was about needs nothing else")
+
+    def incoming_mapping(self, path, x):
+        """An incoming mapping: who sends, which messages it is for, the one
+        kind of action they become, and what fills its entities and parts."""
+        t = self.text
+        parts = self.card_parts()
+        parts.update({
+            "sender": t,
+            "match": lambda p, v: self.many(p, v, lambda q, w: self.obj(
+                q, w, {"field": self.path_of_field, "equals": t}, ("field", "equals"))),
+            "number": self.path_of_field,
+            "valid": lambda p, v: self.obj(p, v, {
+                "field": self.path_of_field, "time": lambda q, w: self.one_of(q, w, TIME_FORMATS)},
+                ("field", "time")),
+            "action_kind": t,
+            "entities": lambda p, v: self.map(p, v, self.entity_in, _LABEL),
+            "given": lambda p, v: self.map(p, v, self.part_in, _LABEL),
+        })
+        self.obj(path, x, parts)
+
+    def message(self, path, x):
+        self.obj(path, x, {"sender": self.text, "received": self.time, "text": self.text})
+
+    def send(self, path, x):
+        self.obj(path, x, {"mapping": self.text, "about": self.text, "at": self.time})
+
+    def content_out(self, path, x):
+        """The content of a message as an example states it: a value, a
+        group, or the members of a group that repeats."""
+        if isinstance(x, list):
+            return self.many(path, x, lambda p, v: self.map(p, v, self.content_out))
+        if isinstance(x, dict) and "fields" in x:
+            return self.obj(path, x, {"fields": lambda p, v: self.map(p, v, self.content_out)})
+        self.sendable(path, x)
+
+    def message_result(self, path, x, kind):
+        """What a message becomes: the call of a kind of action, with the
+        rule that rejects it if one does; or a rejection by the mapping."""
+        t = self.text
+        example_value = lambda p, v: self.value(p, v, in_example=True)
+        if kind == "message_out":
+            self.obj(path, x, {
+                "recipient": t, "system": t, "address": self.sendable,
+                "fields": lambda p, v: self.map(p, v, self.content_out)})
+            if isinstance(x, dict) and "recipient" in x and "system" in x:
+                self.bad(path, "a recipient, or an outside system: not both")
+            return
+
+        def given_value(p, v):
+            if isinstance(v, list):
+                self.many(p, v, example_value)
+            else:
+                example_value(p, v)
+
+        one = lambda p, v: self.obj(p, v, {
+            "id": lambda q, w: self.text(q, w, _LABEL), "new": self.flag, "within": t,
+            "given": lambda q, w: self.map(q, w, given_value, _LABEL)}, ("id",))
+        self.obj(path, x, {
+            "call": lambda p, v: self.obj(p, v, {
+                "mapping": t, "number": t, "action_kind": t, "actor": t, "valid": self.time,
+                "entities": lambda q, w: self.map(q, w, lambda r, s: self.many(r, s, one), _LABEL)}),
+            "rejected": lambda p, v: self.one_of(p, v, REJECTIONS),
+            "rejected_by": t, "entity": t, "at": self.time})
+        if not isinstance(x, dict):
+            return
+        if ("call" in x) == ("rejected" in x):
+            self.bad(path, "a message becomes a call, or is rejected by the mapping: one of the two")
+        if "rejected" in x and len(x) > 1:
+            self.bad(path, "a rejection by the mapping names its reason, and nothing else")
+
     def fixed_value(self, path, x):
         """A fixed value, a choice, another entity of the action, or a part
         of the call copied as it is."""
@@ -548,7 +743,8 @@ class _Check:
         facts = lambda p, v: self.many(p, v, self.fact)
         self.obj(path, x, {
             "form": lambda p, v: None,
-            "kind": lambda p, v: self.one_of(p, v, ("compute", "accept", "reject", "call", "react")),
+            "kind": lambda p, v: self.one_of(
+                p, v, ("compute", "accept", "reject", "call", "react") + MESSAGE_KINDS),
             "title": t, "explanation": t, "domain": t,
             "zone": lambda p, v: self.text(p, v, _OFFSET),
             "status": lambda p, v: self.one_of(p, v, ("active", "replaced")),
@@ -560,6 +756,8 @@ class _Check:
                 "facts": facts, "result": self.result}),
             "call": self.call,
             "steps": lambda p, v: self.many(p, v, self.step),
+            "message": self.message, "send": self.send,
+            "result": lambda p, v: self.message_result(p, v, x.get("kind")),
             "questions": lambda p, v: self.many(p, v, lambda q, w: self.obj(q, w, {
                 "entity": t, "property": t, "args": lambda r, s: self.many(r, s, self.node),
                 "T": self.time, "R": self.time, "result": self.result})),
@@ -573,6 +771,22 @@ class _Check:
             for part in ("action", "call", "questions"):
                 if part in x:
                     self.bad(path, f"an example of the kind 'react' has steps, and no {part!r}")
+        if isinstance(x, dict):
+            of_a_message = x.get("kind") in MESSAGE_KINDS
+            for part in ("message", "send", "result"):
+                if part in x and not of_a_message:
+                    self.bad(path, f"only an example of a message has {part!r}")
+            if of_a_message:
+                for part in ("action", "call", "steps", "questions"):
+                    if part in x:
+                        self.bad(path, f"an example of a message has no {part!r}")
+                if x["kind"] == "message_in" and "send" in x:
+                    self.bad(path, "an example of a message in has no 'send'")
+                if x["kind"] == "message_out" and "message" in x:
+                    self.bad(path, "an example of a message out has no 'message'")
+                sender = x["message"].get("sender") if isinstance(x.get("message"), dict) else None
+                if x["kind"] == "answer" and sender is not None:
+                    self.bad(path, "the sender of an answer is the outside system it was sent to")
         # A label names one fact of its example.
         if isinstance(x, dict):
             parts = [x["facts"].get("rows") if isinstance(x.get("facts"), dict) else None,
@@ -630,6 +844,13 @@ class _Check:
                 used.add("action_kind")
             if c["form"] == "choice_list" and "ordered" in c:
                 used.add("ordered_choices")
+            if c["form"] == "example" and c.get("kind") in ("message_in", "answer"):
+                used.add("incoming_mapping")
+                result = c.get("result") if isinstance(c.get("result"), dict) else {}
+                if isinstance(result.get("call"), dict) and "action_kind" in result["call"]:
+                    used.add("action_kind")
+            if c["form"] == "example" and c.get("kind") in ("message_out", "answer"):
+                used.add("outgoing_mapping")
             if c["form"] == "example" and isinstance(c.get("action"), dict) and (
                     "task" in c["action"] or "on_behalf_of" in c["action"]):
                 used.add("action_parts")

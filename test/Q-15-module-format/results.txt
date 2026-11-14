@@ -178,3 +178,35 @@ F6. not well formed, yet accepted: 0
 F7. written back, though it cannot be: 0
 
 RESULT: PASS (0 differences)
+
+M3. messages read: 21
+M4. calls judged by the reference calculator: 12
+M5. fields and parts of a destination compared: 44
+M5. messages computed: 7
+M6. pairs: 1
+M7. faults planted in a document: 51
+M7. readings of the stand-in turned the other way: 2
+M8. messages spoiled: 222
+M9. not well formed, tried: 50
+documents: 5
+examples that state a rejection by a rule: 3
+examples that state a rejection by the mapping: 9
+examples: answer: 1
+examples: message_in: 20
+examples: message_out: 6
+mappings: incoming_mapping: 5
+mappings: outgoing_mapping: 4
+
+M1. not well formed: 0
+M10. written back, though it cannot be: 0
+M2. fingerprint differs in another writing: 0
+M3. a message does not become what its example states: 0
+M4. the reference calculator does not agree: 0
+M5. a content is not what its example states: 0
+M6. the message sent is not the message read: 0
+M7. fault not caught: 0
+M8. a spoiled message not rejected as expected: 0
+M9. half-done draft refused: 0
+M9. not well formed, yet accepted: 0
+
+RESULT: PASS (0 differences)

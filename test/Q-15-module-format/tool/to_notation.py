@@ -323,6 +323,9 @@ def module(doc: dict) -> str:
             raise CannotWrite(f"{name}: an example of the kind 'react' is the system's")
         if c["form"] == "choice_list" and "ordered" in c:
             raise CannotWrite(f"{name}: the mark 'ordered' is the system's")
+        if c["form"] == "example" and (c.get("kind") in ("message_in", "message_out", "answer")
+                                       or any(k in c for k in ("message", "send", "result"))):
+            raise CannotWrite(f"{name}: an example of a message is the system's")
     for form in ORDER:
         if form == "applies_to":
             for concept, properties in sorted(doc.get("applies_to", {}).items()):

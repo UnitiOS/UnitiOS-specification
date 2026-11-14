@@ -1,6 +1,6 @@
 # The module document — draft format
 
-*A draft of the check [Q-15-module-format](README.md), not specification: the format enters the specification only after it has proved itself and Fareza asks ([the graph's shape](../../spec/3-components/c2-model-store/02-shape.md#module-text), guard 2). This file covers the standard's forms and, of the system's own forms, [the mark for settings](#the-mark-for-settings), [the kind of action](#the-kind-of-action), [the extensions of the rule language](#the-extensions-of-the-rule-language), and [the reaction](#the-reaction). The other system forms are drafted after them, one at a time.*
+*A draft of the check [Q-15-module-format](README.md), not specification: the format enters the specification only after it has proved itself and Fareza asks ([the graph's shape](../../spec/3-components/c2-model-store/02-shape.md#module-text), guard 2). This file covers the standard's forms and, of the system's own forms, [the mark for settings](#the-mark-for-settings), [the kind of action](#the-kind-of-action), [the extensions of the rule language](#the-extensions-of-the-rule-language), [the reaction](#the-reaction), and [the mappings](#the-mappings). The other system forms are drafted after them, one at a time.*
 
 One document is one version of one module, in JSON. The program in [`tool/document.py`](tool/document.py) checks every rule of this file that is about form.
 
@@ -16,7 +16,7 @@ One document is one version of one module, in JSON. The program in [`tool/docume
 | 6 | **The document keeps what the author wrote, and looks nothing up.** A short name stays a short name; "facts as in" stays a reference. *(Chosen by Fareza, 14 Nov 2026.)* One exception: the value of a fact in an example names its kind | A translator that judges meaning before the fingerprint is taken: a second compiler |
 | 7 | **Well formed is not complete.** A half-done draft is a well-formed document; completeness is checked by the compiler | Writing tools that cannot save a draft |
 | 8 | **Keys are plain ASCII; text is in the Unicode normal form NFC.** A key written twice is refused | Two texts that look the same with two fingerprints |
-| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written`, `late` in an example appear only as `true`; the mode of a part, and the way a reaction is late, appear only when not the usual one. *(Added with the system's forms.)* Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
+| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written`, `late` in an example, `when_new`, `about` appear only as `true`; the mode of a part, the way a reaction is late, the change "direct", and a scale of 1 appear only when not the usual one. *(Added with the system's forms.)* Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
 
 ## The document
 
@@ -29,9 +29,9 @@ One document is one version of one module, in JSON. The program in [`tool/docume
 | `content` | The cards, by name. Every card names its `form` | `{"Rental": {"form": "concept"}}` |
 | `applies_to` | By concept, then by property; `required` where it is | `{"Rental": {"item": {"required": true}}}` |
 
-Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`, `reaction`; the extensions of the rule language, each a form of its own: `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices`.
+Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`, `reaction`, `outgoing_mapping`, `incoming_mapping`; the extensions of the rule language, each a form of its own: `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices`.
 
-**A form used is a form stated.** A document that holds a card of a form, "applies to", the mark for settings, an example that names a kind of action, or an example of the kind `react`, without stating that form, is refused. So is a form or a version the reader does not know: it is never guessed.
+**A form used is a form stated.** A document that holds a card of a form, "applies to", the mark for settings, an example that names a kind of action, an example of the kind `react`, or an example of a message, without stating that form, is refused. So is a form or a version the reader does not know: it is never guessed.
 
 ## Values
 
@@ -66,6 +66,7 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `example` | See [below](#examples) |
 | `action_kind` | The system's. See [below](#the-kind-of-action) |
 | `reaction` | The system's. See [below](#the-reaction) |
+| `outgoing_mapping`, `incoming_mapping` | The system's. See [below](#the-mappings) |
 
 A **value type**: `type` — `text`, `number`, `yes_no`, `date`, `instant`, `choice`, `reference`; for a helper also `collection`, `record`, `range` —, `to` (the concept or the list), `quantity` (a map from quantity to power), `direction`, `many`.
 
@@ -107,7 +108,7 @@ is `this.item.daily_rate × span(this.term, day)`.
 
 | Part | Content |
 |---|---|
-| `kind` | `compute`, `accept`, `reject`, as the standard names them; the system's: `call`, `react` |
+| `kind` | `compute`, `accept`, `reject`, as the standard names them; the system's: `call`, `react`, `message_in`, `message_out`, `answer` |
 | `title`, `explanation`, `domain` | As the standard names them |
 | `zone` | The default zone, as an offset: `"+07:00"` |
 | `status`, `reason`, `replaced_by` | For an example that is replaced |
@@ -115,6 +116,7 @@ is `this.item.daily_rate × span(this.term, day)`.
 | `action` | `recorded`, `actor`, `approver`, `facts`, and its `result`; the system's: `action_kind`, the kind of action it names, and with it a `reason`; `task` and `on_behalf_of`, two entities by name ([reading the action](#reading-the-action)) |
 | `call` | The system's: a call of a kind of action, with its result ([below](#the-example-of-a-kind-of-action-a-call)) |
 | `steps` | The system's: the steps of an example of a reaction, each with the firings it sets off ([below](#the-example-of-a-reaction-steps)) |
+| `message`, `send`, `result` | The system's: a message received, a decision to send, and what the message becomes ([below](#the-examples-of-a-mapping)) |
 | `questions` | A list; each has `entity`, `property`, `args`, `T`, `R`, and its `result` |
 
 A **fact**: `label`, `entity`, `property`, `value`, `valid`, and where written `recorded`, `kind` (`replacement`, `ending`, `correction`, `retraction`, `redaction`) with its `target`. A time is a date or an instant; a date where an instant is expected means the start of that day in the example's zone, as the standard says (appendix A §2.9; VALUE-10).
@@ -328,7 +330,7 @@ Details the format needs and no decision gives. Not decided here. *Worked throug
 |---|---|---|
 | 1 | **Which part of the system turns a call into facts**, and makes the identifier of a new entity. Two ways, each with a decision behind it: at the outside door, before the gate, which accepts or rejects and never repairs (D-92) — two calls at once then give a rejection to send again; or inside the gate at the action's place in the order, as "find or create" is (D-96). The facts are the same either way | The outside doors; the write gate |
 | 2 | **The valid time when the caller names none.** "Now" to the second avoids the rejection of two values on one date | The outside doors |
-| 3 | **Facts stated only when an entity is created** — its outside number, a starting status — and a part required only then. *Seen while working on the valid time, not run:* a message that arrives late and is valid before the entity an earlier message created; its reference is not valid at that time (VALUE-16) | Kinds of action; mappings — with the form of mappings |
+| 3 | **Facts stated only when an entity is created** — its outside number, a starting status — and a part required only then. *For a mapping, closed in the draft by `when_new` ([the mappings](#the-incoming-mapping)); for a person's call, the caller says `new`.* A message that arrives late and is valid before the entity an earlier message created: its reference is not valid at that time, and the action is rejected (VALUE-16; run with the mappings) | Kinds of action |
 | 4 | **The fence of a kind as written.** Nothing checks that the facts given belong to the kind and are no more than it — a merge with a change of salary slipped in. The person present is the only guard | The write gate; the base modules |
 | 5 | **Which generic kinds the base modules hold** beside the two decided — "correct a value" for any property would give agents one tool for typing mistakes | The base modules |
 | 6 | **Not written by any kind of action:** moving the valid time of a fact; several fixed values of one property with many values. The general door, or a kind as written, serves | Kinds of action |
@@ -445,14 +447,14 @@ What the format needs and no decision gives; not decided here.
 |---|---|---|
 | 1 | **The most a limit of steps, and the finest a precision, may be.** Both are written, so both are known at freezing; a frozen rule is never cut by the evaluator, so `limit: 1000000000` or `to: 0.000…1` with a thousand zeros would stop the write gate. Which number, and whether the compiler or a mandatory quality rule refuses | The evaluator; the base modules |
 | 2 | **A step that does not round** (above): only a warning in the draft | The Studio; step 3 |
-| 3 | **`text` of an instant, a choice, yes or no.** An instant has no one writing without a zone. Refused in the draft | Rules; mappings, with the content of messages |
+| 3 | **`text` of an instant, a choice, yes or no.** An instant has no one writing without a zone. Refused in the draft. A field of a message takes an instant as it is; the body of an e-mail still needs it ([hole 25 of the mappings](#holes-of-the-mappings)) | Rules |
 | 4 | **A text worked out is not normalised again.** Two texts in the normal form, joined, may not be in it; then two texts that look the same differ, and `length` counts one more | Rules |
 | 5 | **Upper and lower case**; the language of a joined text when its members differ (none, in the draft) | Rules |
 | 6 | **An odd root of a negative number**: computed in the draft (the third root of −8 is −2); a logarithm to another base, a tangent, the other inverse functions: written from the seven | Rules |
 | 7 | **`each_merged` and order**: the standard does not say whether the joined collection keeps the order of its parts. `filter` does not rest on it | A candidate finding on the standard |
 | 8 | **A rejection does not say whether its constraint was "no" or not computable.** Seen when a fault that read `exists(this_action.actor)` for `exists(this_action.kind)` passed unseen at first: an empty kind is rejected either way | The write gate; the evaluator |
 | 9 | **A kind of action of another module, named in a formula**: by its short name, as a choice, in the draft | The compiler |
-| 10 | **A message of a constraint that holds values** ([rules](../../spec/3-components/c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints), point 7): the same need as the content of an outgoing message | With the form of mappings |
+| 10 | **A message of a constraint that holds values** ([rules](../../spec/3-components/c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints), point 7). Not answered by the mappings: the content of a message is computed from facts, and these values come from the trace ([hole 24 of the mappings](#holes-of-the-mappings)) | The evaluator; the write gate |
 | 11 | **Two names taken from the notation's own words**: `count` is also an operation, `with` a keyword. The reference reader takes both as named arguments with no change; another name would be plainer | This draft |
 
 ### The reaction
@@ -483,7 +485,7 @@ A card of the form `reaction` ([reactions](../../spec/3-components/c2-model-stor
 4. **Only a reaction that wakes a workflow gathers**: what a group is, is decided for the task of an agent only (D-89).
 5. **A formula of the consequence reads `this` and nothing of the firing** — not since when the condition has been yes, nor when that was learned.
 6. **A reaction gives each entity of its kind of action once**: no entity that repeats.
-7. The name of a mapping or a workflow stays a name, as every name does (principle 6); those two forms are not drafted yet.
+7. The name of a mapping or a workflow stays a name, as every name does (principle 6). A mapping so named is [an outgoing mapping](#the-outgoing-mapping), and is about the concept the reaction watches; the form of workflows is not drafted yet.
 
 ```json
 "raise_price_on_low_margin": {
@@ -587,7 +589,7 @@ What the format needs and no decision gives; not decided here. Holes 1 – 7 wer
 |---|---|---|---|
 | 1 | **A key of "once per" other than the entity.** The decision names a key and not its meaning | No key | Reactions and clock |
 | 2 | **The meaning of a period**: a day of the calendar, or 24 hours since the last firing; and whether a condition still yes fires again when the period ends | Written, not given a meaning | Reactions and clock |
-| 3 | **Gathering for a mapping or a kind of action** — a daily e-mail with a list | Refused | With the form of mappings |
+| 3 | **Gathering for a mapping or a kind of action** — a daily e-mail with a list | Refused. For a mapping, a summary is a reaction on the one who receives it, with the list in its content ([hole 9 of the mappings](#holes-of-the-mappings)) | Reactions and clock |
 | 4 | **What a formula of the consequence may read of the firing**: since when, learned when | Nothing | Reactions and clock |
 | 5 | **The valid time of the action of a reaction**, and its reason where the kind of action requires one | Not on the card | Reactions and clock; the write gate |
 | 6 | **An entity that repeats in a consequence** — an order with its lines | Not written | Kinds of action |
@@ -598,8 +600,251 @@ What the format needs and no decision gives; not decided here. Holes 1 – 7 wer
 | 11 | **`fire_marked` where the condition is no longer yes now** | Not said | Reactions and clock |
 | 12 | **When a window opens and closes**, and whether a member whose condition becomes no before it closes stays in the group | Not said; an example lists the group in a step after the window | Reactions and clock |
 | 13 | **A firing set off by knowledge later corrected** goes on a list (D-80, fence 4); an example cannot state that it does | Not written | Reactions and clock |
-| 14 | **What a mapping or a workflow is given**: the entity watched, in the draft. A reminder about an invoice sent to its customer reads the customer from the invoice | The entity watched | With the forms of mappings and agent workflows |
+| 14 | **What a mapping or a workflow is given**: the entity watched, in the draft. A reminder about an invoice sent to its customer reads the customer from the invoice | The entity watched. For a mapping, so drafted: it names the concept it is about ([hole 2 of the mappings](#holes-of-the-mappings)) | With the form of agent workflows |
 | 15 | **"Fire for what is already yes at installing"** — a choice for each reaction, proposed in the notes of the reactions and clock | Not in the draft | Reactions and clock |
+
+### The mappings
+
+Two cards ([mappings](../../spec/3-components/c2-model-store/08-mappings.md#mappings), D-81, D-89, D-96, D-110): `outgoing_mapping` and `incoming_mapping`, one direction each. A mapping is a table — field ↔ part. It computes nothing, calls nothing, and judges nothing. Shown to Fareza as cards on 14 Nov 2026, with nine holes and an answer proposed for each; agreed the same day. The names of the parts and those nine answers are **new**, and stay in this draft. So do the points marked *while writing*: they were not on the cards, and were met when the documents were written.
+
+#### The outgoing mapping
+
+| Part | Content |
+|---|---|
+| `label`, `definition`, and the other parts of every card | As on every card |
+| `concept` | **The concept the message is about.** A reaction that names the mapping hands it the entity it watches |
+| `channel` | `http` or `email` |
+| `destination` | Where it goes, and to whom: see below |
+| `fields` | The fields of the message, by the name the outside uses: see below |
+| `answer` | The incoming mapping that reads the answer |
+
+| Part of `destination` | Content |
+|---|---|
+| `recipient` | A property of the concept that gives **the entity who receives**. The content is released with that entity as reader (D-110) |
+| `system` | Instead of `recipient`: an outside system, by the setting that names it |
+| `address` | A property of the concept that gives the address, a text: an e-mail address, or the address of a call put together by a rule from a setting |
+| `secret` | The name of a secret; never the secret |
+
+| A field | Content |
+|---|---|
+| `{"property": …}` | One property of the concept, recorded or computed |
+| `{"value": …}` | A fixed value |
+| `{"fields": {…}}` | A group of fields |
+| `{"each": …, "fields": {…}}` | **A group that repeats**: once for each entity the property `each` gives — the lines of an order. Its fields are properties of that entity |
+
+1. **One property for each field.** The decision speaks of one calculation rule that gives the content, its parts paired with the outside names. A computed property gives one value (`form/06-calculation-rules.md` §2.1), so that cannot be written as it stands. The content is still always computed, and the card holds no formula.
+2. **A field takes a text, a number without a unit, yes or no, a date, or an instant.** A number with a unit is divided by its unit in the rule, as for `text`. A choice and an entity are not sent: the rule gives the outside code, or the outside identifier.
+3. **An empty value: the field is left out. A value that is not computable: nothing is sent.** *(While writing.)*
+4. A group from a collection with no order has no order; an example compares it without its order, as the standard compares two collections.
+5. **How a channel writes the fields is not on the card** — JSON or a form, the method of a call, its headers: mechanism (D-81).
+
+```json
+"create_stripe_invoice": {
+  "form": "outgoing_mapping",
+  "concept": "Invoice",
+  "channel": "http",
+  "destination": {"system": "payment_system", "address": "stripe_invoices_address", "secret": "stripe-key"},
+  "fields": {
+    "customer": {"property": "stripe_customer"},
+    "amount":   {"property": "total_in_cents"},
+    "currency": {"value": {"text": "idr"}},
+    "metadata": {"fields": {"invoice_number": {"property": "document_number"}}}
+  },
+  "answer": "stripe_invoice_created"
+},
+"purchase_order_out": {
+  "form": "outgoing_mapping",
+  "concept": "PurchaseOrder",
+  "channel": "http",
+  "destination": {"recipient": "supplier", "address": "address", "secret": "partner-key"},
+  "fields": {
+    "number": {"property": "document_number"},
+    "lines":  {"each": "lines", "fields": {
+      "code":     {"property": "supplier_item_code"},
+      "quantity": {"property": "quantity"},
+      "price":    {"property": "price_in_rupiah"}}}
+  }
+}
+```
+
+#### The incoming mapping
+
+| Part | Content | Left out |
+|---|---|---|
+| `label`, `definition`, and the other parts of every card | As on every card | |
+| `sender` | The setting that names the outside system. That entity is the actor of the action | |
+| `match` | A list of `field` and `equals`, a fixed text. All must hold | Every message of the sender |
+| `number` | The field that holds the number of the message, against recording it twice (D-28) | |
+| `valid` | `field` and `time`: the valid time of the call | The time the message is received, to the second |
+| `action_kind` | **One** kind of action | |
+| `entities` | What gives each entity of the kind of action, by its name | An entity that is always new, and does not repeat, is created once |
+| `given` | What fills each part of the kind of action, by its name | The part is not given |
+
+**A field is named by its path**: the names from the top of the message, a list — `["data", "object", "id"]`. Inside a group that repeats, from the member. Structure, not a small language of dots (principle 4).
+
+| An entity | Content |
+|---|---|
+| `{"field": …, "find": p}` | **Found**: the entity of its concept that holds the text of the field as its property `p` |
+| `{"field": …, "find_or_create": p}` | **Found, or created** in the same action when none holds it. Only for an entity the kind of action declares `existing_or_new` |
+| `{"about": true}` | **The entity the message sent was about.** Only in a mapping that reads an answer |
+| `{"each": …}` | For an entity that repeats: once for each member of the list at that path. With `find`, each member is found |
+
+| A part | Content |
+|---|---|
+| `{"field": …}`, and at most one change | A field of the message, through the change |
+| `{"value": …}` | A fixed value, or a choice |
+| `when_new` | Beside either: the part is given **only when its entity is created** by this message. Written only as `true` |
+
+| Change | Written | Example |
+|---|---|---|
+| Direct | Nothing | `{"field": ["qty"]}` |
+| Code table | `codes`, a list of `code` and `choice`; `otherwise`, a choice | `"codes": [{"code": "DLV", "choice": "delivered"}], "otherwise": "to_be_checked"` |
+| Scale and unit | `scale`, a number; `unit`. One of the two is enough | `"scale": "0.01", "unit": {"IDR": "1"}` |
+| Time format | `time`: `iso_date`, `iso_instant`, `unix_seconds`, `unix_milliseconds` | `"time": "unix_seconds"` |
+| Find the entity | `find`, a property | `{"field": ["sku"], "find": "sku"}` |
+| Find or create | On an entity only: `find_or_create` | above |
+
+1. **Exactly one mapping fits a message**: none, or two, and the message is rejected. A mapping that an outgoing mapping names as its `answer` reads answers only, and is never chosen for a message that arrives by itself. *(The second sentence while writing.)*
+2. **A number is read from its digits**, never through a machine fraction: 1,500,005 cents are 15,000.05, and not 15000.050000000001.
+3. **"Direct" reads by the type of the property** *(while writing)*: into a text, a text as it is or a number as its digits are written; into a number, a JSON number or a text written as one; into yes or no, `true` or `false`. An outside identifier is often a JSON number, and is a text with us.
+4. **An instant with no offset is no instant.** A time finer than a second is cut to the second *(while writing)*.
+5. **An entity is found if exactly one holds the identifier.** It is looked up **as known when the message arrives, not at the valid time of the call** *(while writing)*: an identifier is a name, not a state. Looked up at the valid time, an order that arrives late would create its customer a second time.
+6. **A mapping states no fact that its kind of action does not declare** *(while writing)*. The identifier of an entity that is created is given as an ordinary part of the kind of action, marked `when_new`; a mapping that creates an entity without it is at fault.
+7. **`null` is a field that is not there.** A field not there for a required part, the number, the valid time, an identifier, or a list: rejected. For another part: the part is not given.
+8. **A code table is a list of rows**, not an object of codes: an outside code need not be plain ASCII, and a key must be (principle 8).
+9. Only JSON is read.
+
+**The reasons a mapping rejects a message**, before any action exists — a fixed list. The cards showed eight; `not_readable` and `not_a_value` were added while writing.
+
+| Reason | When |
+|---|---|
+| `not_readable` | The message is not JSON, or not an object |
+| `no_mapping`, `several_mappings` | No mapping of the sender fits, or more than one |
+| `field_missing` | A field that must be there is not |
+| `not_a_value` | An object or a list where a value is expected |
+| `not_a_number`, `not_a_time` | The field cannot go through its change |
+| `unknown_code` | A code not in the table, and no row "otherwise" |
+| `entity_not_found`, `several_entities` | No entity holds the identifier, or more than one |
+
+```json
+"shop_order_received": {
+  "form": "incoming_mapping",
+  "sender": "web_shop",
+  "match": [{"field": ["event"], "equals": "order.created"}],
+  "number": ["id"],
+  "valid": {"field": ["order", "placed_at"], "time": "iso_instant"},
+  "action_kind": "record_shop_order",
+  "entities": {
+    "customer": {"field": ["order", "customer", "id"], "find_or_create": "shop_customer_number"},
+    "line":     {"each": ["order", "lines"]}
+  },
+  "given": {
+    "order_number":    {"field": ["order", "number"]},
+    "customer_number": {"field": ["order", "customer", "id"], "when_new": true},
+    "customer_name":   {"field": ["order", "customer", "name"], "when_new": true},
+    "origin":          {"value": {"choice": "web_shop_customer"}, "when_new": true},
+    "item":            {"field": ["sku"], "find": "sku"},
+    "quantity":        {"field": ["qty"]},
+    "unit_price":      {"field": ["price"], "unit": {"IDR": "1"}}
+  }
+},
+"stripe_invoice_created": {
+  "form": "incoming_mapping",
+  "sender": "payment_system",
+  "action_kind": "record_stripe_invoice_number",
+  "entities": {"invoice": {"about": true}},
+  "given": {"number": {"field": ["id"]}}
+}
+```
+
+#### The examples of a mapping
+
+Three kinds — decided as "message in → action", "facts → message out", "answer → facts" (D-81, D-77): `message_in`, `message_out`, `answer`. Each has its starting `facts`, and no `action`, `call`, `steps`, or `questions`.
+
+| Part | Content | In |
+|---|---|---|
+| `message` | `sender`, the setting that names the outside system; `received`, the time; `text`, **the message as it is received, kept as a text** — a document holds no JSON number, and a message does | `message_in`; `answer`, without `sender` |
+| `send` | The decision to send: `mapping`, `about` (the entity), `at` (the time of the decision) | `message_out`, `answer` |
+| `result` | What the message becomes: see below | All three |
+
+| `result` of a message in, or an answer | Content |
+|---|---|
+| `{"call": {…}}` | The call the message becomes: `mapping`, `number`, `action_kind`, `actor`, `valid`, and `entities` as in [the example of a call](#the-example-of-a-kind-of-action-a-call). An entity created is named as the example likes, and marked `new` where it could have been found |
+| `"rejected_by"`, with `entity` and `at`, beside the call | The action is rejected by a constraint, or by a rule of the standard. **The mapping judges nothing: the message still becomes its call** |
+| `{"rejected": …}` | The mapping rejects the message, for one of its ten reasons |
+
+| `result` of a message out | Content |
+|---|---|
+| `recipient` or `system` | The entity that receives |
+| `address` | The address, a value |
+| `fields` | By field: a value; `{"fields": {…}}` for a group; a list of members for a group that repeats |
+
+```json
+"a_payment_from_stripe": {
+  "form": "example", "kind": "message_in", "zone": "+07:00",
+  "facts": {"recorded": "2026-11-01T09:00:00+07:00", "rows": [ … an invoice that holds Stripe's number in_1Q … ]},
+  "message": {"sender": "payment_system", "received": "2026-11-02T10:00:07+07:00",
+              "text": "{\"id\":\"evt_1\",\"type\":\"invoice.paid\",\"created\":1793588405,\"data\":{\"object\":{\"id\":\"in_1Q\",\"amount_paid\":1500000,\"currency\":\"idr\"}}}"},
+  "result": {"call": {
+    "mapping": "stripe_payment_received", "number": "evt_1", "action_kind": "record_payment",
+    "actor": "stripe_system", "valid": "2026-11-02T10:00:05+07:00",
+    "entities": {"payment": [{"id": "the_payment", "given": {"amount": {"number": "15000", "unit": {"IDR": "1"}}}}],
+                 "invoice": [{"id": "inv7"}]}}}
+},
+"a_reminder_in_english": {
+  "form": "example", "kind": "message_out", "zone": "+07:00",
+  "facts": { … },
+  "send": {"mapping": "reminder_email", "about": "inv7", "at": "2026-11-01T00:00:00+07:00"},
+  "result": {"recipient": "ana", "address": {"text": "ana@toko.example"},
+             "fields": {"subject": {"text": "Reminder: invoice INV-7"},
+                        "body": {"text": "Invoice INV-7 of 1000000 IDR was due on 2026-10-31."}}}
+}
+```
+
+Whole documents: [`samples/mappings/`](samples/mappings/demo.stripe@v1.json).
+
+**What can be run today.** A mapping is a table, and what a table means is decided: other than a reaction, it can be applied. [`tool/mappings.py`](tool/mappings.py) holds a stand-in for the parts of the system that will do it — the outside doors, the write gate — none of them designed yet.
+
+| Direction | Run |
+|---|---|
+| In | The message → the call, or the reason it is rejected. The call → the facts, by [the rule from a call to facts](#from-a-call-to-facts). The facts → the standard's reference calculator, which accepts the action, or rejects it by the rule the example names |
+| Out | The recipient, the address, and every field are asked of the reference calculator at the time of the decision to send, as known then |
+| A pair | The message one side sends is the message the other side's example reads |
+
+Not run, and waiting for their components: sending and receiving; the number of a message as the key against recording twice; the advance approval of the installer, and the list of effects; the order of two messages that arrive together; the release of the content with the recipient as reader; how a channel writes the fields.
+
+#### Holes of the mappings
+
+What the format needs and no decision gives; not decided here. Holes 1 – 9 were shown to Fareza as cards, each with the answer the draft takes; the others were met while the documents were written and run.
+
+| # | Hole | In the draft | Belongs to |
+|---|---|---|---|
+| 1 | **One rule that gives the content, with parts** cannot be written: a computed property gives one value | One property for each field | Mappings |
+| 2 | **What an outgoing mapping is about, and who receives** — closes [hole 14 of the reaction](#holes-of-the-reaction) for mappings | `concept`; `recipient`, an entity; `address`, a property | Mappings |
+| 3 | **A list in an outgoing message** — an order with its lines; the decision gives lists on the way in only | A group with `each` | Mappings |
+| 4 | **How a module names an outside system**: the entity belongs to the organisation, not to the module | A setting whose value is the entity; who fills it at installing is not said | Module lifecycle; the keeper of identities |
+| 5 | **An answer does not say what was sent**: it holds the outside number, and nothing of ours | `about` | Mappings; the doors out |
+| 6 | **The form of "match"** | Field = a fixed text; all must hold; exactly one mapping fits | Mappings |
+| 7 | **Reading a value**: exact digits; which formats of time; how an example holds a message | Above; four formats; the message as a text | Mappings; the doors in |
+| 8 | **A part given only when an entity is created** — closes [hole 3 of the kind of action](#holes-of-the-systems-forms) for mappings | `when_new` | Mappings |
+| 9 | **Gathering for a mapping** ([hole 3 of the reaction](#holes-of-the-reaction)) | Refused. A summary is a reaction on the one who receives it, with the list in its content. Whether that serves "every morning" rests on the meaning of a period | Reactions and clock |
+| 10 | **The time an identifier is looked up at.** The decision says where in the order (D-96), not at which valid time | As known when the message arrives. A message that arrives late, valid before its customer was created, is then rejected by the standard's own rule (VALUE-16; run), and no second customer is created | The write gate |
+| 11 | **"Direct" must know the type of the property**: 4411 is a number in a message, and the text of an identifier with us | Read by the type | The compiler |
+| 12 | **A sender that is one of many** — between organisations, every customer's own system. One setting names one system | One setting for each mapping; the pair is tried with one partner on each side | The doors in; the keeper of identities |
+| 13 | **How a channel writes the fields**: JSON or a form; a number as a number or a text; the writing of an instant; the method and the headers of a call | Not written. The pair is compared through a stand-in that writes JSON | The doors out |
+| 14 | **Messages that are not JSON**: a form, XML, a file of rows for importing old data (D-29) | Rejected as not readable | The doors in |
+| 15 | **"On behalf of"**, the approver, and the reason where the kind of action requires one | Not on the card — as [hole 5 of the reaction](#holes-of-the-reaction) | The write gate |
+| 16 | **Who says that the raw message is attached as evidence** (D-81: "may"); it may hold personal data | Not on the card | The doors in; read rules |
+| 17 | **An answer that is a failure** — the outside refuses the call; choosing among several mappings for an answer | Not written: one mapping reads the answer | The doors out |
+| 18 | **A field that is empty, or not computable** | Left out; nothing sent | The doors out; the read gate |
+| 19 | **A time finer than a second** | Cut | Values |
+| 20 | **Not written by any change**: a unit named by a field (several currencies); a code to yes or no; a member of a list by its place; a part of a line read from the top of the message; a list of plain values for a part with many | Refused, or not written | Mappings |
+| 21 | **A text has no order**: the standard orders numbers (CALC-24) and times, and the reference calculator refuses two texts. So a list in a message cannot be put in the order of a name. Met when a sample ordered invoices by their number, a text | The sample orders by a number | Rules; a candidate for the extensions |
+| 22 | **The text of a message that is not in the normal form NFC** | Kept as it is | The doors in |
+| 23 | **A pair of mappings generated** where both sides use one community module (D-81); bridges proposed by an agent (D-72) | Written by hand | The compiler; the Studio |
+| 24 | **A message of a constraint that holds values** ([hole 10 of the extensions](#holes-of-the-extensions)) | Not answered here: the content of a message is computed from facts, and those values come from the trace | The evaluator; the write gate |
+| 25 | **`text` of an instant** ([hole 3 of the extensions](#holes-of-the-extensions)): a field takes an instant as it is, so a call needs none; the body of an e-mail still does | Open | Rules |
+| 26 | **A property of another concept named as a field** is read as empty, and the field silently left out. Seen in a planted fault | The compiler's to refuse | The compiler |
 
 ## One writing, and the fingerprint
 

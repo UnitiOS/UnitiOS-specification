@@ -5,7 +5,7 @@
 | **Question** | Q-15, language and stack ([§5](../../spec/5-technology.md#open)): does the module text in JSON hold every form of content without changing its meaning? Confirms the analysis behind the choice of JSON ([the graph's shape](../../spec/3-components/c2-model-store/02-shape.md#module-text), D-127) |
 | **Serves** | The joint session on storage and speed, step 2 of its [six steps](../../spec/3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench) (D-125, D-127) |
 | **Time limit** | 1.5 working days; the brake falls at 2.25 days. With all the system's forms drafted in this step (below), Claude's rough estimate is 2 days |
-| **Date** | Started 14 Nov 2026. The standard's forms run 14 Nov 2026, and again the same day with named facts. Of the system's forms, the mark for settings and the kind of action are drafted and run, and five holes of the kind of action were worked through and run the same day; the extensions of the rule language drafted and run the same day; the reaction drafted the same day, its conditions run; three forms are not yet drafted |
+| **Date** | Started 14 Nov 2026. The standard's forms run 14 Nov 2026, and again the same day with named facts. Of the system's forms, the mark for settings and the kind of action are drafted and run, and five holes of the kind of action were worked through and run the same day; the extensions of the rule language drafted and run the same day; the reaction drafted the same day, its conditions run; the mappings drafted the same day, applied by a stand-in; two forms are not yet drafted |
 | **Failure criterion** | Any of the seven proofs below shows a difference; or the translator meets something in the standard's cases that the document cannot hold; or Fareza rejects the cards |
 
 ## What is built
@@ -14,7 +14,7 @@ Tools in Python, on the standard's reference calculator. Not product code; disca
 
 | Part | Content |
 |---|---|
-| [`format.md`](format.md) | **The draft format**: the standard's forms, the mark for settings, the kind of action, the rule from a call to facts, the example of a call, the extensions of the rule language, and the reaction with its example. Not specification |
+| [`format.md`](format.md) | **The draft format**: the standard's forms, the mark for settings, the kind of action, the rule from a call to facts, the example of a call, the extensions of the rule language, the reaction with its example, and the two mappings with their three kinds of example. Not specification |
 | [`tool/from_notation.py`](tool/from_notation.py) | **The translator**: the standard's notation → documents. Built on the calculator's reader; an importer, never a second compiler. Whatever the document cannot hold stops it |
 | [`tool/to_notation.py`](tool/to_notation.py) | **The way back**: a document → the standard's notation. Reads only the document. The first generated view |
 | [`tool/document.py`](tool/document.py) | Reading a document; **the canonical form and the fingerprint**; the check that a document is **well formed** |
@@ -24,10 +24,12 @@ Tools in Python, on the standard's reference calculator. Not product code; disca
 | [`tool/extensions.py`](tool/extensions.py) | **A stand-in for the evaluator**, for the extensions of the rule language: it adds the new operations to the reference calculator in the running process, and changes no file of the standard |
 | [`tool/rule_extensions.py`](tool/rule_extensions.py) | **The proofs for the extensions of the rule language** |
 | [`tool/reactions.py`](tool/reactions.py) | **The proofs for the form of reactions.** No engine: it asks the reference calculator for the condition of a reaction at the times an example names |
+| [`tool/mappings.py`](tool/mappings.py) | **The proofs for the forms of mappings.** Holds a stand-in that applies a mapping to a message, and hands the call that results, and the content of a message sent, to the reference calculator |
 | [`samples/`](samples/paper.s1@v1.json) | One document as kept in a file, and [the same module written back](samples/paper.s1@v1.uniti) |
 | [`samples/rules/`](samples/rules/demo.loan@v1.json) | Six documents that use the extensions of the rule language, each beside [its view in the notation](samples/rules/demo.loan@v1.uniti): a loan, document numbers, distances and plots, deposits, stock, approvals |
 | [`samples/system/`](samples/system/demo.team@v1.json) | Seven documents with kinds of action and settings, written by hand: sales, a restaurant, shipments, payments, configuration, teams, a registry of parties and purchases |
 | [`samples/reactions/`](samples/reactions/demo.dunning@v1.json) | Four documents with reactions and examples of the kind `react`: reminders for invoices, reordering, prices, a clinic |
+| [`samples/mappings/`](samples/mappings/demo.stripe@v1.json) | Five documents with mappings and examples of messages: payments, a web shop, a reminder by e-mail, a courier, two organisations |
 | [`results.txt`](results.txt) | The raw output of the runs |
 
 ## Decided for the draft
@@ -45,6 +47,7 @@ With Fareza, 14 Nov 2026. These shape the draft; none is a decision of the speci
 
 | The extensions of the rule language | Shown as five cards with ten holes, and agreed, 14 Nov 2026: each extension a form of its own; the limit of steps and the precision written in the formula as fixed values; exact fractions in an iteration rounded by the author, with a warning; **`text` of a number or a date added**, a widening of the four text operations decided; **descending the exact reverse of ascending, the tie-breaker included**; the length of a text counted as Unicode numbers its characters; a function's result cut down to its precision, as the core rounds; an angle a number in radians, with `pi`; a filter that keeps the order; an action's kind, task, and "on behalf of" empty where it carries none. Ordered choices drafted with them; a constraint's message with values left for the form of mappings |
 | The reaction | Shown as cards with seven holes, and agreed, 14 Nov 2026: "once per" with no key, a period written and not given a meaning; only a reaction that wakes a workflow gathers; a formula of the consequence reads nothing of the firing; no valid time and no reason on the card; no entity that repeats in a consequence; **the starting facts of an example are the baseline**. The example a list of steps — an action, or the clock run to a time — each with exactly the firings it sets off. **No engine is built**: only the conditions are run |
+| The mappings | Shown as two cards with nine holes, and agreed, 14 Nov 2026: one property for each field of a message out; an outgoing mapping names the concept it is about, and its recipient is an entity; a group of fields that repeats; an outside system named by a setting; **an answer is recorded on the entity the message sent was about**; a match of fields equal to fixed texts, exactly one mapping fitting; a number read from its digits, four formats of time, the message of an example kept as a text; **a part given only when its entity is created**; no gathering — a summary is a reaction on the one who receives it. Three kinds of example. **A stand-in applies the table**: other than for reactions, its meaning is decided |
 
 **Who touches the document** — Claude's trace, discussed with Fareza; the first three rows are the three readers of the graph's shape (D-61).
 
@@ -69,7 +72,7 @@ The guards are those of [the graph's shape](../../spec/3-components/c2-model-sto
 | 2 | A draft first, the specification later | [`format.md`](format.md) is the draft; the specification is not touched |
 | 3 | Tested on cases from many domains | Every module of the standard's cases is translated; the calculator gives the same results on what is written back (proof 4) |
 | 4 | There and back | Proofs 2, 3, and 5 |
-| 5 | Fareza sees the draft as cards and examples | The standard's forms: shown 14 Nov 2026 before the tools were written, the result shown again after. The system's forms, one at a time: the kind of action and the mark for settings shown and discussed 14 Nov 2026; the answers to five of its holes shown as cards and agreed the same day, before they were written; the extensions of the rule language shown as cards and agreed the same day, before they were written; the reaction and its example shown as cards and agreed the same day, before they were written |
+| 5 | Fareza sees the draft as cards and examples | The standard's forms: shown 14 Nov 2026 before the tools were written, the result shown again after. The system's forms, one at a time: the kind of action and the mark for settings shown and discussed 14 Nov 2026; the answers to five of its holes shown as cards and agreed the same day, before they were written; the extensions of the rule language shown as cards and agreed the same day, before they were written; the reaction and its example shown as cards and agreed the same day, before they were written; the two mappings and their examples shown as cards and agreed the same day, before they were written |
 
 ## Result — the standard's forms
 
@@ -270,14 +273,69 @@ Run 14 Nov 2026. A reaction has no notation, so there is no "there and back"; an
 
 The holes are listed in [`format.md`](format.md#holes-of-the-reaction).
 
+## Result — the system's forms: the mappings
+
+Run 14 Nov 2026. A mapping has no notation, so there is no "there and back". Other than a reaction, it can be applied: a mapping is a table, and what a table means is decided (D-81). The tool holds a stand-in for the parts of the system that will apply it — the outside doors, the write gate — none designed yet; nothing is sent and nothing is received. Five documents, in domains chosen before the run: the five cases the decision was tested on. Their plain parts were written in the notation and translated; the kinds of action, the mappings, and the examples were added by hand. Every expected result was written before the run.
+
+| Document | Domain | What it tries |
+|---|---|---|
+| `demo.stripe` | Payments | A payment in: cents to rupiah, the invoice found by Stripe's number, the valid time from the message; a number with cents; an unknown invoice; a refund, which no mapping is for; a payment of more than its invoice, rejected by a constraint. An invoice out, with fixed values and a group; its answer, recorded on the invoice sent |
+| `demo.shop` | Sales | An order of twelve lines; items found by SKU; a customer found, or created with its number, name, and origin; an unknown SKU; a SKU held twice; a missing quantity; a quantity of zero; an order that arrives late, valid before its customer was created |
+| `demo.reminder` | Finance | A reminder by e-mail: the recipient and the address computed, the subject in the customer's language, the body put together from a text, a number, and a date; a summary that lists the overdue invoices of a customer |
+| `demo.courier` | Logistics | Outside codes to our choices, with the row "otherwise"; a waybill that is a number in one message and a text in another; a time in milliseconds; a message that is not JSON; a time that is no time |
+| `demo.trade` | Between organisations | A pair in one module: the buyer sends a purchase order with its lines; the supplier reads the same message as a sales order |
+
+| # | Proof | Compared | Different |
+|---|---|---|---|
+| M1 | Every document is well formed | 5 documents: 9 mappings, 27 examples | 0 |
+| M2 | One writing: other order of keys, other spacing | 5 documents | 0 |
+| M3 | A message in becomes the call its example states, or is rejected for the reason it states | 21 messages; 9 state a rejection by the mapping | 0 |
+| M4 | Every call so made is written as the action it becomes, and the reference calculator accepts it, or rejects it by the rule the example names | 12 calls; 3 state a rejection — two by a constraint, one by VALUE-16 | 0 |
+| M5 | A message out: the recipient, the address, and every field are what the reference calculator gives at the time of the decision | 7 messages; 44 values | 0 |
+| M6 | The pair: the message the buyer's example sends is the message the supplier's example reads | 1 pair | 0 |
+| M7 | The judge: a fault planted in a mapping, in a rule it names, in an example, or in the stand-in makes an example fail | 51 faults; 2 readings of the stand-in turned the other way | 0 not caught |
+| M8 | A message spoiled in one way is rejected, for the reason worked out from the card | 222 messages | 0 |
+| M9 | A document that breaks a rule of form of mappings is refused; a half-done draft is not | 50 and 1 | 0 |
+| M10 | The way back to the standard's notation refuses these documents, instead of dropping what it cannot write | 5 documents | 0 |
+
+**What the proofs show, and what they do not.** The two cards hold the mappings as decided, the three kinds of example can be written, and a mapping applied by its table gives calls that the rule "from a call to facts" turns into facts the standard accepts. **They do not show that the system receives or sends anything**: the stand-in is not the outside doors. Not run: the number of a message as the key against recording twice; the advance approval of the installer; the order of two messages that arrive together; the release of the content with the recipient as reader; how a channel writes the fields.
+
+**What the runs showed.**
+
+- **The first full run showed two differences, neither in the format.** A rule of a sample put invoices in the order of their numbers, a text: the standard orders numbers (CALC-24) and times, and the reference calculator refuses two texts. The rule now orders by a sequence, a number; no expected result was changed ([hole 21](format.md#holes-of-the-mappings)). The other was a helper of the tool that took a field named `number` for a value.
+- **A message that arrives late is rejected, and creates no second customer** — seen on paper with the kind of action, now run. A customer created on 5 November; an order that arrives on 6 November, placed on 4 November. Looked up as known now, she is found; the reference of the order is not valid on 4 November, and the reference calculator rejects the action by VALUE-16. Looked up at the valid time, the stand-in created her a second time: one of the two readings turned on purpose in M7.
+- **A machine fraction gets cents wrong**: 1,500,005 × 0.01 gives 15000.050000000001. The other reading turned on purpose in M7.
+- **An outside identifier is a number in one message and a text in the next.** "Direct" had to read by the type of the property, and "find" by the digits as written ([hole 11](format.md#holes-of-the-mappings)).
+- **A mapping that reads an answer fits every message of its sender**, since it has no match. With the `answer` of the outgoing mapping taken away, every example of a message in of that document failed, most of them rejected for "several mappings". Hence the rule that such a mapping is never chosen for a message that arrives by itself.
+- **The guard of the forms worked on the samples themselves**: two documents used `join` and `text` in the content of a message, and were refused until they stated the form of the text operations.
+- **A name is taken once in a module**: an example named `delivered` met a choice of that name, and the reference reader refused it. The standard's rule, not this format's.
+
+**New against the decisions** — in the draft only; each enters the specification only if Fareza asks.
+
+| Point | The decisions | The draft |
+|---|---|---|
+| The content of a message | One calculation rule, its parts paired with the outside names | One property for each field; a fixed value; a group; a group that repeats |
+| What a message is about | The mapping a reaction names | `concept`; the reaction hands over the entity it watches |
+| The destination | Where and to whom; settings; a secret by name | `recipient` (an entity) or `system` (a setting); `address`, a property; `secret` |
+| The sender | An outside system, an entity of its own | A setting whose value is that entity |
+| Match | A simple condition on the message | Fields equal to fixed texts; exactly one mapping fits; an answer's mapping reads answers only |
+| The valid time; the number of a message | The number as request key (the test of the decision) | `valid`, a field through a time format, else the time received; `number` |
+| The changes | Six, from a fixed list | The same six. "Direct" by the type of the property; a code table as rows; four formats of time; `find` as known when the message arrives |
+| Find or create | A new entity with that identifier, created in the same action | The identifier is a part of the kind of action, marked `when_new`: **a mapping states no fact its kind of action does not declare** |
+| An answer | Names an incoming mapping | The entity `about`: the one the message sent was about |
+| Rejections | Rejected with a reason sent back | Ten reasons by the mapping, in a fixed list; a rejection by a rule beside the call |
+| The examples | Three kinds | `message_in`, `message_out`, `answer`; the message kept as a text; the call as in the example of a call |
+
+The holes are listed in [`format.md`](format.md#holes-of-the-mappings).
+
 ## What is left
 
 Where the work stands on 14 Nov 2026, for the session that takes it up.
 
 | # | Left | Note |
 |---|---|---|
-| 1 | **Three of the system's forms**, one at a time, in this order: mappings ([mappings](../../spec/3-components/c2-model-store/08-mappings.md)), read rules ([read rules](../../spec/3-components/c2-model-store/09-read-rules.md)), agent workflows ([agent workflows](../../spec/3-components/c2-model-store/10-agent-workflows.md)) | For each: read its decisions; show the draft to Fareza as cards and examples **before** anything is written; write only what is decided; list what no decision gives as a hole |
-| 2 | Hole 3 of [the kind of action](format.md#holes-of-the-systems-forms) — facts stated only when an entity is created, and the message that arrives late; hole 10 of [the extensions](format.md#holes-of-the-extensions) — a message of a constraint that holds values; holes 3 and 14 of [the reaction](format.md#holes-of-the-reaction) — gathering for a mapping, and what a mapping is given | With the form of mappings |
+| 1 | **Two of the system's forms**, one at a time, in this order: read rules ([read rules](../../spec/3-components/c2-model-store/09-read-rules.md)), agent workflows ([agent workflows](../../spec/3-components/c2-model-store/10-agent-workflows.md)) | For each: read its decisions; show the draft to Fareza as cards and examples **before** anything is written; write only what is decided; list what no decision gives as a hole |
+| 2 | Handed to the mappings, and still open after them ([holes of the mappings](format.md#holes-of-the-mappings)): a message of a constraint that holds values (hole 24); `text` of an instant (hole 25); a personal value in the content of a message, and the release with the recipient as reader | The evaluator and the write gate; rules; with the form of read rules |
 | 3 | The example that expects a rejection by a constraint; the label unique along "facts as in"; the kind of a fact's value checked against its property | Step 3, the compiler |
 | 4 | The verdict of the check, and what of the draft enters the specification | Fareza's, when all seven forms are drafted |
 
@@ -293,6 +351,7 @@ python -I -X utf8 tool/faults.py
 python -I -X utf8 tool/system_forms.py
 python -I -X utf8 tool/rule_extensions.py
 python -I -X utf8 tool/reactions.py
+python -I -X utf8 tool/mappings.py
 ```
 
 The documents and the notation written back go to `out/`, which is not kept in git.
