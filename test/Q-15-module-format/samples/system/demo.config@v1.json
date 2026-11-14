@@ -1,0 +1,139 @@
+{
+  "module": "demo/config",
+  "version": "v1",
+  "forms": {"module": "1", "concept": "1", "property": "1", "setting": "1", "choice_list": "1", "applies_to": "1", "action_kind": "1", "example": "1", "formula": "1"},
+  "applies_to": {
+    "Organisation": {"approval_limit": {}, "rate_policy": {}},
+    "Item": {"minimum_stock": {}}
+  },
+  "content": {
+    "Organisation": {"form": "concept", "label": {"en": "The organisation itself"}},
+    "Item": {"form": "concept", "label": {"en": "Item"}},
+    "approval_limit": {
+      "form": "property",
+      "label": {"en": "Purchase approval limit"},
+      "definition": {"en": "A purchase above this amount needs an approver."},
+      "type": {"type": "number", "quantity": {"money": "1"}, "direction": "no_direction"},
+      "setting": true,
+      "default": {"number": "10000000", "unit": {"IDR": "1"}}
+    },
+    "rate_policy": {
+      "form": "property",
+      "label": {"en": "Rate policy"},
+      "type": {"type": "choice", "to": "RatePolicy"},
+      "setting": true,
+      "default": {"choice": "policy_a"}
+    },
+    "minimum_stock": {
+      "form": "property",
+      "label": {"en": "Minimum stock"},
+      "definition": {"en": "A setting per item: it has no default."},
+      "type": {"type": "number", "direction": "no_direction"},
+      "setting": true
+    },
+    "RatePolicy": {
+      "form": "choice_list",
+      "kind": "closed",
+      "choices": ["policy_a", "policy_b"]
+    },
+    "change_setting": {
+      "form": "action_kind",
+      "label": {"en": "Change a setting"},
+      "definition": {"en": "A generic kind: the entity is of any concept, and the caller names which setting. A reason is required."},
+      "reason_required": true,
+      "entities": {"subject": {"which_concept": "any", "is": "existing"}},
+      "given": {"setting": {"entity": "subject", "which_property": "setting", "required": true}}
+    },
+    "restore_previous_value": {
+      "form": "action_kind",
+      "label": {"en": "Restore the previous value"},
+      "definition": {"en": "A generic kind: the value in force was put there by a wrong correction. It is corrected back; the write gate checks that the value given is the one read before that correction."},
+      "entities": {"subject": {"which_concept": "any", "is": "existing"}},
+      "given": {"value": {"entity": "subject", "which_property": "any", "required": true, "mode": "correct"}}
+    },
+    "limit_lowered": {
+      "form": "example",
+      "kind": "call",
+      "title": "The approval limit is lowered",
+      "domain": "organisation",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-01-01",
+        "rows": [
+          {"label": "f1", "entity": "nusantara", "property": "type", "value": {"concept": "Organisation"}, "valid": "2026-01-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "change_setting",
+        "recorded": "2026-11-03T08:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-11-03",
+        "reason": "New purchasing policy",
+        "entities": {"subject": [{"id": "nusantara", "given": {
+          "setting": {"property": "approval_limit", "value": {"number": "5000000", "unit": {"IDR": "1"}}}}}]},
+        "result": {"recorded": [
+          {"entity": "nusantara", "property": "approval_limit", "value": {"number": "5000000", "unit": {"IDR": "1"}}}
+        ]}
+      }
+    },
+    "minimum_stock_of_one_item": {
+      "form": "example",
+      "kind": "call",
+      "title": "The same kind of action, on an entity of another concept",
+      "domain": "inventory",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-01-01",
+        "rows": [
+          {"label": "f1", "entity": "tent", "property": "type", "value": {"concept": "Item"}, "valid": "2026-01-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "change_setting",
+        "recorded": "2026-11-03T08:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-11-03",
+        "reason": "The rainy season",
+        "entities": {"subject": [{"id": "tent", "given": {
+          "setting": {"property": "minimum_stock", "value": {"number": "5"}}}}]},
+        "result": {"recorded": [
+          {"entity": "tent", "property": "minimum_stock", "value": {"number": "5"}}
+        ]}
+      }
+    },
+    "limit_restored": {
+      "form": "example",
+      "kind": "call",
+      "title": "A wrong correction is undone",
+      "explanation": "The limit was 10 million. On 2 November it was corrected to 1 million by mistake. The value before that correction is put back, as a correction of the correction, with a reason.",
+      "domain": "organisation",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-01-01",
+        "rows": [
+          {"label": "f1", "entity": "nusantara", "property": "type", "value": {"concept": "Organisation"}, "valid": "2026-01-01"},
+          {"label": "f2", "entity": "nusantara", "property": "approval_limit", "value": {"number": "10000000", "unit": {"IDR": "1"}}, "valid": "2026-01-01"},
+          {"label": "f3", "entity": "nusantara", "property": "approval_limit", "value": {"number": "1000000", "unit": {"IDR": "1"}}, "valid": "2026-01-01", "recorded": "2026-11-02", "kind": "correction", "target": "f2"}
+        ]
+      },
+      "call": {
+        "action_kind": "restore_previous_value",
+        "recorded": "2026-11-03T08:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-11-03",
+        "reason": "The correction of 2 November was a mistake",
+        "entities": {"subject": [{"id": "nusantara", "given": {
+          "value": {"property": "approval_limit", "value": {"number": "10000000", "unit": {"IDR": "1"}}}}}]},
+        "result": {"recorded": [
+          {"entity": "nusantara", "property": "approval_limit", "value": {"number": "10000000", "unit": {"IDR": "1"}}, "corrected": true}
+        ]}
+      },
+      "questions": [
+        {"entity": "nusantara", "property": "approval_limit", "T": "2026-06-01", "R": "2026-11-02T12:00:00+07:00",
+         "result": {"value": {"op": "value", "value": {"number": "1000000", "unit": {"IDR": "1"}}}}},
+        {"entity": "nusantara", "property": "approval_limit", "T": "2026-06-01", "R": "2026-11-04",
+         "result": {"value": {"op": "value", "value": {"number": "10000000", "unit": {"IDR": "1"}}}}}
+      ]
+    }
+  }
+}

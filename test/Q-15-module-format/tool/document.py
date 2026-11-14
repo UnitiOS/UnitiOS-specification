@@ -1,0 +1,525 @@
+"""The module document: reading it, its canonical form, its fingerprint, and
+the check that it is well formed.
+
+A draft of the check Q-15-module-format, not product code. The format is
+described in ../format.md.
+
+Well formed is not complete: a half-done draft is a well-formed document.
+Completeness (required card parts, examples present) is the compiler's.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import unicodedata
+
+
+class DocumentError(Exception):
+    """The text is not a module document at all."""
+
+
+# --- Reading ---------------------------------------------------------------
+
+def _no_duplicates(pairs):
+    result = {}
+    for k, v in pairs:
+        if k in result:
+            raise DocumentError(f"key written twice: {k!r}")
+        result[k] = v
+    return result
+
+
+def _no_number(text):
+    raise DocumentError(f"a JSON number is not allowed: {text} (numbers are written as text)")
+
+
+def load(text: str) -> dict:
+    """Reads a document. A key written twice and a JSON number are refused
+    here, since after reading they can no longer be seen."""
+    try:
+        return json.loads(text, object_pairs_hook=_no_duplicates,
+                          parse_int=_no_number, parse_float=_no_number, parse_constant=_no_number)
+    except json.JSONDecodeError as e:
+        raise DocumentError(f"not JSON: {e}") from None
+
+
+# --- Canonical form and fingerprint ---------------------------------------
+
+def canonical(doc: dict) -> bytes:
+    """The one way of writing a document, as RFC 8785 (JCS): no whitespace,
+    keys sorted, text as it is, UTF-8. The format allows no JSON number and
+    only ASCII keys, so the two hard parts of RFC 8785 - the writing of
+    numbers, and the order of keys beyond ASCII - never arise."""
+    return json.dumps(doc, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False, allow_nan=False).encode("utf-8")
+
+
+def fingerprint(doc: dict) -> str:
+    return "sha256:" + hashlib.sha256(canonical(doc)).hexdigest()
+
+
+def pretty(doc: dict) -> str:
+    """The way a document is kept in a file: the same content, sorted and
+    indented, so that people and git can compare two versions."""
+    return json.dumps(doc, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
+
+
+# --- Well formed -----------------------------------------------------------
+
+FORMS = ("concept", "property", "choice_list", "choice", "computed", "helper",
+         "constraint", "contribution", "example", "action_kind")
+# The forms of the system, beside the standard's. `setting` adds two parts to
+# the property card; `action_kind` brings the example of the kind `call`.
+SYSTEM_FORMS = ("action_kind", "setting")
+ENTITY_STATES = ("new", "existing", "existing_or_new")
+MODES = ("add", "end", "correct", "retract")  # `set` is the default, and is never written
+CALL_VALUES = ("actor", "responsible")        # a fixed value copied from the call
+ROW_MARKS = ("added", "ended", "corrected", "retracted")
+WHICH_PROPERTY = ("setting", "any")
+VALUE_TYPES = ("text", "number", "yes_no", "date", "instant", "choice", "reference")
+INTERMEDIATE_TYPES = ("collection", "record", "range")
+DIRECTIONS = ("increase", "decrease", "no_direction", "position")
+BRIDGES = ("same_as", "broader", "narrower", "similar")
+FACT_KINDS = ("replacement", "ending", "correction", "retraction", "redaction")
+BINARY = ("add", "subtract", "multiply", "divide", "equal", "not_equal", "less",
+          "at_most", "greater", "at_least", "in", "and", "or")
+CORE_OPERATIONS = (
+    "all", "single", "count", "exists", "unit_of", "before_action", "each",
+    "each_merged", "group", "sum", "min", "max", "all_match", "any_match",
+    "power", "floor_multiple", "range", "overlap", "at", "append", "difference",
+    "span", "split", "history", "convert", "not_computable", "fold")
+NAMED_ARGUMENTS = ("by", "of", "step", "in", "to", "order_by", "initial")
+
+_NUMBER = re.compile(r"^-?(0|[1-9][0-9]*)(\.[0-9]*[1-9])?$")
+_INTEGER = re.compile(r"^-?[1-9][0-9]*$")
+_DATE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+_INSTANT = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[+-][0-9]{2}:[0-9]{2}$")
+_OFFSET = re.compile(r"^[+-][0-9]{2}:[0-9]{2}$")
+_MODULE = re.compile(r"^[a-z0-9-]+/[a-z0-9-]+$")
+_KEY = re.compile(r"^[\x21-\x7e]+$")
+_LABEL = re.compile(r"^[a-z][a-z0-9_]*$")
+
+
+class _Check:
+    def __init__(self):
+        self.problems: list[str] = []
+
+    def bad(self, path, message):
+        self.problems.append(f"{path}: {message}")
+
+    def text(self, path, x, pattern=None):
+        if not isinstance(x, str):
+            return self.bad(path, "expected text")
+        if unicodedata.normalize("NFC", x) != x:
+            self.bad(path, "text is not in the normal form NFC")
+        if any(0xD800 <= ord(c) <= 0xDFFF for c in x):
+            self.bad(path, "text holds half a character (a lone surrogate)")
+        if pattern is not None and not pattern.match(x):
+            self.bad(path, f"not written as expected: {x!r}")
+
+    def number(self, path, x):
+        self.text(path, x, _NUMBER)
+        if x == "-0":
+            self.bad(path, "minus zero")
+
+    def boolean(self, path, x):
+        if not isinstance(x, bool):
+            self.bad(path, "expected true or false")
+
+    def flag(self, path, x):
+        """A part written only when it holds: one way of writing 'no'."""
+        if x is not True:
+            self.bad(path, "written only as true; left out otherwise")
+
+    def one_of(self, path, x, allowed):
+        if x not in allowed:
+            self.bad(path, f"{x!r} is not one of {', '.join(allowed)}")
+
+    def time(self, path, x):
+        """A date or an instant."""
+        if not (isinstance(x, str) and (_DATE.match(x) or _INSTANT.match(x))):
+            self.bad(path, f"not a date or an instant: {x!r}")
+
+    def obj(self, path, x, parts: dict, required=()):
+        """An object with a closed set of keys; each key has its checker."""
+        if not isinstance(x, dict):
+            self.bad(path, "expected an object")
+            return False
+        for k in x:
+            if not isinstance(k, str) or not _KEY.match(k):
+                self.bad(path, f"key is not plain ASCII: {k!r}")
+            if k not in parts:
+                self.bad(path, f"unknown part: {k!r}")
+            else:
+                parts[k](f"{path}.{k}", x[k])
+        for k in required:
+            if k not in x:
+                self.bad(path, f"part missing: {k!r}")
+        return True
+
+    def map(self, path, x, value, key=None):
+        """An object whose keys are names; every value has the same checker."""
+        if not isinstance(x, dict):
+            return self.bad(path, "expected an object")
+        for k, v in x.items():
+            if not isinstance(k, str) or not _KEY.match(k):
+                self.bad(path, f"key is not plain ASCII: {k!r}")
+            elif key is not None and not key.match(k):
+                self.bad(path, f"key not written as expected: {k!r}")
+            value(f"{path}.{k}", v)
+
+    def many(self, path, x, member):
+        if not isinstance(x, list):
+            return self.bad(path, "expected a list")
+        for i, v in enumerate(x):
+            member(f"{path}[{i}]", v)
+
+    # Values
+
+    def powers(self, path, x):
+        """A unit or a quantity: each code or name with its power."""
+        self.map(path, x, lambda p, v: self.text(p, v, _INTEGER))
+
+    def value(self, path, x, in_example=False, names=()):
+        """`names`: the kinds of name a value may be here, beside a fixed value."""
+        if not isinstance(x, dict) or not x:
+            return self.bad(path, "expected a value")
+        if in_example:
+            names = ("choice", "entity", "concept")
+        kinds = {
+            "number": (self.number, {"unit": self.powers}),
+            "percent": (self.number, {}),
+            "text": (self.text, {"lang": self.text}),
+            "yes_no": (self.boolean, {}),
+            "date": (lambda p, v: self.text(p, v, _DATE), {}),
+            "instant": (lambda p, v: self.text(p, v, _INSTANT), {}),
+        }
+        kinds.update({k: (self.text, {}) for k in names})
+        kind = [k for k in x if k in kinds]
+        if len(kind) != 1:
+            return self.bad(path, f"a value has exactly one kind, found {sorted(x)}")
+        checker, extra = kinds[kind[0]]
+        self.obj(path, x, {kind[0]: checker, **extra})
+
+    def value_type(self, path, x, intermediate=False):
+        allowed = VALUE_TYPES + (INTERMEDIATE_TYPES if intermediate else ())
+        self.obj(path, x, {
+            "type": lambda p, v: self.one_of(p, v, allowed),
+            "to": self.text, "quantity": self.powers,
+            "direction": lambda p, v: self.one_of(p, v, DIRECTIONS),
+            "many": self.flag,
+        }, required=("type",))
+
+    # Formulas
+
+    def node(self, path, x):
+        if not isinstance(x, dict) or not isinstance(x.get("op"), str):
+            return self.bad(path, "expected a formula node with its op")
+        op = x["op"]
+        n, t = self.node, self.text
+        skip = lambda p, v: None
+        if op == "value":
+            parts = {"value": self.value}
+            v = x.get("value")
+            if isinstance(v, dict) and str(v.get("number", v.get("percent", ""))).startswith("-"):
+                self.bad(path, "a number written in a formula is not negative; use the op negate")
+        elif op == "name":
+            parts = {"name": t}
+        elif op in ("this", "T", "this_action", "contributions"):
+            parts = {}
+        elif op == "get":
+            parts = {"from": n, "name": t, "args": lambda p, v: self.many(p, v, n)}
+        elif op == "call":
+            parts = {"name": lambda p, v: self.one_of(p, v, CORE_OPERATIONS),
+                     "args": lambda p, v: self.many(p, v, self.argument),
+                     "named": lambda p, v: self.obj(p, v, {k: self.argument for k in NAMED_ARGUMENTS})}
+        elif op == "helper":
+            parts = {"name": t, "args": lambda p, v: self.many(p, v, n)}
+        elif op in ("negate", "not"):
+            parts = {"x": n}
+        elif op in BINARY:
+            parts = {"a": n, "b": n}
+        elif op == "if":
+            parts = {"condition": n, "then": n, "else": n}
+        elif op == "with":
+            parts = {"record": n, "name": t, "value": n}
+        elif op == "let":
+            parts = {"name": t, "value": n, "body": n}
+        elif op == "record":
+            parts = {"parts": lambda p, v: self.many(
+                p, v, lambda q, w: self.obj(q, w, {"name": t, "value": n}, ("name", "value")))}
+        elif op == "list":
+            parts = {"members": lambda p, v: self.many(p, v, n)}
+        else:
+            return self.bad(path, f"unknown op: {op!r}")
+        required = [k for k in parts if not (op == "get" and k == "args") and k != "named"]
+        self.obj(path, x, {"op": skip, **parts}, required)
+
+    def argument(self, path, x):
+        """An argument of a core operation: a formula, a binding, or a unit."""
+        if isinstance(x, dict) and "bind" in x:
+            self.obj(path, x, {"bind": lambda p, v: self.many(p, v, self.text), "body": self.node},
+                     ("bind", "body"))
+        elif isinstance(x, dict) and "unit" in x:
+            self.obj(path, x, {"unit": self.powers})
+        else:
+            self.node(path, x)
+
+    # Cards
+
+    def card_parts(self):
+        by_language = lambda p, v: self.map(p, v, self.text)
+        many_by_language = lambda p, v: self.map(p, v, lambda q, w: self.many(q, w, self.text))
+        return {
+            "form": lambda p, v: None,
+            "label": by_language, "definition": by_language,
+            "includes": many_by_language, "excludes": many_by_language, "note": many_by_language,
+            "bridges": lambda p, v: self.many(p, v, lambda q, w: self.obj(q, w, {
+                "relation": lambda r, s: self.one_of(r, s, BRIDGES), "target": self.text},
+                ("relation", "target"))),
+        }
+
+    def card(self, path, x):
+        if not isinstance(x, dict) or x.get("form") not in FORMS:
+            return self.bad(path, f"a card names its form, one of {', '.join(FORMS)}")
+        form = x["form"]
+        t, parts = self.text, self.card_parts()
+        if form == "example":
+            return self.example(path, x)
+        if form == "action_kind":
+            return self.action_kind(path, x)
+        if form == "concept":
+            parts.update({"parent": t})
+        elif form == "property":
+            parts.update({"type": self.value_type, "personal": self.boolean,
+                          "setting": self.flag,
+                          "default": lambda p, v: self.value(p, v, names=("choice",))})
+        elif form == "choice_list":
+            parts.update({"kind": lambda p, v: self.one_of(p, v, ("open", "closed", "code")),
+                          "choices": lambda p, v: self.many(p, v, t)})
+        elif form == "choice":
+            parts.update({"list": t})
+        else:
+            parts.update({"formula": self.node, "personal": self.boolean})
+            if form in ("computed", "helper"):
+                parts.update({
+                    "concept": t, "parameters": lambda p, v: self.many(p, v, t),
+                    "result": lambda p, v: self.value_type(p, v, intermediate=form == "helper")})
+            if form == "computed":
+                parts.update({"open": self.boolean})
+            if form == "constraint":
+                parts.update({"concept": t, "message": lambda p, v: self.map(p, v, t)})
+            if form == "contribution":
+                parts.update({"to": lambda p, v: self.obj(
+                    p, v, {"concept": t, "property": t}, ("concept", "property"))})
+        self.obj(path, x, parts)
+
+    def action_kind(self, path, x):
+        """The kind of action: the entities of the action by name, the parts
+        the caller gives, and the facts it always states."""
+        t = self.text
+        mode = lambda p, v: self.one_of(p, v, MODES)
+        parts = self.card_parts()
+        parts.update({
+            "reason_required": self.flag,
+            "as_written": self.flag,
+            "entities": lambda p, v: self.map(p, v, lambda q, w: self.obj(q, w, {
+                "concept": t, "which_concept": lambda r, s: self.one_of(r, s, ("any",)),
+                "narrower": self.flag,
+                "is": lambda r, s: self.one_of(r, s, ENTITY_STATES),
+                "repeats": self.flag, "within": t}), _LABEL),
+            "given": lambda p, v: self.map(p, v, lambda q, w: self.obj(q, w, {
+                "entity": t, "property": t,
+                "which_property": lambda r, s: self.one_of(r, s, WHICH_PROPERTY),
+                "required": self.flag, "many": self.flag, "mode": mode}), _LABEL),
+            "fixed": lambda p, v: self.map(p, v, lambda q, w: self.map(q, w, lambda r, s: self.obj(r, s, {
+                "value": self.fixed_value, "mode": mode}))),
+        })
+        if not self.obj(path, x, parts):
+            return
+        if "as_written" in x:
+            for part in ("entities", "given", "fixed"):
+                if part in x:
+                    self.bad(path, f"a kind whose facts are given as written declares no {part!r}")
+        entities = x.get("entities") if isinstance(x.get("entities"), dict) else {}
+        for name, e in entities.items():
+            if not isinstance(e, dict):
+                continue
+            if "within" in e and "repeats" not in e:
+                self.bad(f"{path}.entities.{name}", "only an entity that repeats names what it repeats within")
+            if "concept" in e and "which_concept" in e:
+                self.bad(f"{path}.entities.{name}", "names a concept, or takes any: not both")
+            if e.get("is") in ("new", "existing_or_new") and "which_concept" in e:
+                self.bad(f"{path}.entities.{name}", "an entity that may be created names its concept")
+            if "narrower" in e and (e.get("is") == "existing" or "which_concept" in e):
+                self.bad(f"{path}.entities.{name}",
+                         "'narrower' is for an entity that may be created; an existing one may always be of a narrower concept")
+        given = x.get("given") if isinstance(x.get("given"), dict) else {}
+        for name, g in given.items():
+            if isinstance(g, dict) and "property" in g and "which_property" in g:
+                self.bad(f"{path}.given.{name}", "names a property, or lets the caller name it: not both")
+
+    def fixed_value(self, path, x):
+        """A fixed value, a choice, another entity of the action, or a part
+        of the call copied as it is."""
+        if isinstance(x, dict) and "call" in x:
+            return self.obj(path, x, {"call": lambda p, v: self.one_of(p, v, CALL_VALUES)})
+        self.value(path, x, names=("choice", "entity"))
+
+    def fact(self, path, x):
+        self.obj(path, x, {
+            "label": lambda p, v: self.text(p, v, _LABEL), "entity": self.text, "property": self.text,
+            "value": lambda p, v: self.value(p, v, in_example=True),
+            "valid": self.time, "recorded": self.time,
+            "kind": lambda p, v: self.one_of(p, v, FACT_KINDS), "target": self.text,
+        }, ("label", "entity", "property"))
+
+    def result(self, path, x, of_call=False):
+        kinds = ("recorded", "rejected_by") if of_call else (
+            "value", "empty", "not_computable", "accepted", "rejected_by")
+        if not isinstance(x, dict) or len([k for k in kinds if k in x]) != 1:
+            return self.bad(path, "a result is one of: " + ", ".join(kinds))
+        def row(p, v):
+            self.obj(p, v, {
+                "entity": self.text, "property": self.text,
+                "value": lambda q, w: self.value(q, w, in_example=True),
+                **{mark: self.flag for mark in ROW_MARKS}}, ("entity", "property"))
+            if isinstance(v, dict) and len([m for m in ROW_MARKS if m in v]) > 1:
+                self.bad(p, "a fact is one of: " + ", ".join(ROW_MARKS))
+        own = {"recorded": lambda p, v: self.many(p, v, row)} if of_call else {
+            "value": self.node, "empty": self.flag, "not_computable": self.text, "accepted": self.flag}
+        self.obj(path, x, {**own, "rejected_by": self.text, "entity": self.text, "at": self.time})
+
+    def call(self, path, x):
+        """A call of a kind of action, in an example: who, when, and for each
+        entity of the action what the caller gives."""
+        t = self.text
+        example_value = lambda p, v: self.value(p, v, in_example=True)
+
+        def given_value(p, v):
+            if isinstance(v, dict) and "property" in v:  # the caller names the property
+                self.obj(p, v, {"property": t, "value": example_value}, ("property",))
+            elif isinstance(v, list):                     # a part that takes many values
+                self.many(p, v, example_value)
+                seen = [canonical(w) for w in v if isinstance(w, dict)]
+                if len(seen) != len(set(seen)):
+                    self.bad(p, "a value given twice")
+            else:
+                example_value(p, v)
+
+        one = lambda p, v: self.obj(p, v, {
+            "id": lambda q, w: self.text(q, w, _LABEL), "new": self.flag, "within": t, "concept": t,
+            "given": lambda q, w: self.map(q, w, given_value, _LABEL)}, ("id",))
+        self.obj(path, x, {
+            "action_kind": t, "recorded": self.time, "actor": t, "approver": t,
+            "valid": self.time, "reason": t,
+            "entities": lambda p, v: self.map(p, v, lambda q, w: self.many(q, w, one), _LABEL),
+            "result": lambda p, v: self.result(p, v, of_call=True)})
+
+    def example(self, path, x):
+        t = self.text
+        facts = lambda p, v: self.many(p, v, self.fact)
+        self.obj(path, x, {
+            "form": lambda p, v: None,
+            "kind": lambda p, v: self.one_of(p, v, ("compute", "accept", "reject", "call")),
+            "title": t, "explanation": t, "domain": t,
+            "zone": lambda p, v: self.text(p, v, _OFFSET),
+            "status": lambda p, v: self.one_of(p, v, ("active", "replaced")),
+            "reason": t, "replaced_by": t,
+            "facts": lambda p, v: self.obj(p, v, {"as_in": t, "recorded": self.time, "rows": facts}),
+            "action": lambda p, v: self.obj(p, v, {
+                "recorded": self.time, "actor": t, "approver": t, "action_kind": t, "reason": t,
+                "facts": facts, "result": self.result}),
+            "call": self.call,
+            "questions": lambda p, v: self.many(p, v, lambda q, w: self.obj(q, w, {
+                "entity": t, "property": t, "args": lambda r, s: self.many(r, s, self.node),
+                "T": self.time, "R": self.time, "result": self.result})),
+        })
+        if isinstance(x, dict) and isinstance(x.get("action"), dict):
+            if "reason" in x["action"] and "action_kind" not in x["action"]:
+                self.bad(path, "an action carries a reason only where it names its kind of action")
+        # A label names one fact of its example.
+        if isinstance(x, dict):
+            parts = [x["facts"].get("rows") if isinstance(x.get("facts"), dict) else None,
+                     x["action"].get("facts") if isinstance(x.get("action"), dict) else None]
+            seen = set()
+            for f in (f for part in parts if isinstance(part, list) for f in part):
+                label = f.get("label") if isinstance(f, dict) else None
+                if isinstance(label, str) and label in seen:
+                    self.bad(path, f"label written twice: {label!r}")
+                seen.add(label)
+
+    def document(self, x):
+        t = self.text
+        self.obj("module", x, {
+            "module": lambda p, v: self.text(p, v, _MODULE),
+            "version": t,
+            "forms": lambda p, v: self.map(p, v, lambda q, w: self.text(q, w, _INTEGER)),
+            "uses": lambda p, v: self.map(p, v, t, _MODULE),
+            "content": lambda p, v: self.map(p, v, self.card),
+            "applies_to": lambda p, v: self.map(p, v, lambda q, w: self.map(
+                q, w, lambda r, s: self.obj(r, s, {"required": self.flag}))),
+        }, ("module", "version", "forms"))
+        if isinstance(x, dict) and isinstance(x.get("forms"), dict):
+            self.forms(x)
+
+    def forms(self, x):
+        """Guard 1: the document names every form it uses, in a version this
+        reader knows. A form or a version it does not know is refused, never
+        guessed."""
+        stated = x["forms"]
+        for form, version in stated.items():
+            if version not in KNOWN_FORMS.get(form, ()):
+                self.bad("module.forms", f"form {form!r} in version {version!r} is not known to this reader")
+        used = {"module"}
+        content = x.get("content") if isinstance(x.get("content"), dict) else {}
+        for c in content.values():
+            if not isinstance(c, dict) or c.get("form") not in FORMS:
+                continue
+            used.add(c["form"])
+            if c["form"] == "property" and ("setting" in c or "default" in c):
+                used.add("setting")
+            if c["form"] == "example" and (
+                    "call" in c or (isinstance(c.get("action"), dict) and "action_kind" in c["action"])):
+                used.add("action_kind")
+            if "formula" in c or c["form"] == "example":
+                used.add("formula")
+        if x.get("applies_to"):
+            used.add("applies_to")
+        for form in sorted(used - set(stated) - {"formula"}):
+            self.bad("module.forms", f"form {form!r} is used and not stated")
+        if "formula" in used and "formula" not in stated and _holds_formula(content):
+            self.bad("module.forms", "form 'formula' is used and not stated")
+
+
+KNOWN_FORMS = {form: ("1",) for form in ("module", "applies_to", "formula", "setting") + FORMS}
+
+
+def _holds_formula(x) -> bool:
+    if isinstance(x, dict):
+        return "op" in x or any(_holds_formula(v) for v in x.values())
+    return isinstance(x, list) and any(_holds_formula(v) for v in x)
+
+
+def _nothing_but_json_text(path, x, problems):
+    """No number and no null anywhere, whatever the form."""
+    if x is None:
+        problems.append(f"{path}: null is not used")
+    elif isinstance(x, (int, float)) and not isinstance(x, bool):
+        problems.append(f"{path}: a JSON number is not allowed")
+    elif isinstance(x, dict):
+        for k, v in x.items():
+            _nothing_but_json_text(f"{path}.{k}", v, problems)
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            _nothing_but_json_text(f"{path}[{i}]", v, problems)
+
+
+def check(doc) -> list[str]:
+    """What is wrong with the form of a document; empty if it is well formed."""
+    c = _Check()
+    _nothing_but_json_text("module", doc, c.problems)
+    c.document(doc)
+    return c.problems

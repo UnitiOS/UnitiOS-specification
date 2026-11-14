@@ -1,0 +1,128 @@
+{
+  "module": "demo/sales",
+  "version": "v1",
+  "forms": {"module": "1", "action_kind": "1", "example": "1"},
+  "content": {
+    "record_order": {
+      "form": "action_kind",
+      "label": {"en": "Record an order"},
+      "definition": {"en": "A customer's order with its lines, recorded together as a draft."},
+      "entities": {
+        "order": {"concept": "SalesOrder", "is": "new"},
+        "line": {"concept": "OrderLine", "is": "new", "repeats": true, "within": "order"}
+      },
+      "given": {
+        "customer": {"entity": "order", "property": "customer", "required": true},
+        "note": {"entity": "order", "property": "note"},
+        "item": {"entity": "line", "property": "item", "required": true},
+        "quantity": {"entity": "line", "property": "quantity", "required": true}
+      },
+      "fixed": {
+        "order": {"status": {"value": {"choice": "draft"}}},
+        "line": {"order": {"value": {"entity": "order"}}}
+      }
+    },
+    "approve_order": {
+      "form": "action_kind",
+      "label": {"en": "Approve an order"},
+      "definition": {"en": "The order may be delivered from now on."},
+      "entities": {
+        "order": {"concept": "SalesOrder", "is": "existing"}
+      },
+      "given": {
+        "note": {"entity": "order", "property": "approval_note"}
+      },
+      "fixed": {
+        "order": {"status": {"value": {"choice": "approved"}}}
+      }
+    },
+    "order_with_two_lines": {
+      "form": "example",
+      "kind": "call",
+      "title": "An order with two lines",
+      "domain": "sales",
+      "zone": "+07:00",
+      "call": {
+        "action_kind": "record_order",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {
+          "order": [{"id": "o9", "given": {"customer": {"entity": "budi"}}}],
+          "line": [
+            {"id": "l1", "given": {"item": {"entity": "tent"}, "quantity": {"number": "2"}}},
+            {"id": "l2", "given": {"item": {"entity": "stove"}, "quantity": {"number": "1"}}}
+          ]
+        },
+        "result": {
+          "recorded": [
+            {"entity": "o9", "property": "type", "value": {"concept": "SalesOrder"}},
+            {"entity": "o9", "property": "customer", "value": {"entity": "budi"}},
+            {"entity": "o9", "property": "status", "value": {"choice": "draft"}},
+            {"entity": "l1", "property": "type", "value": {"concept": "OrderLine"}},
+            {"entity": "l1", "property": "item", "value": {"entity": "tent"}},
+            {"entity": "l1", "property": "quantity", "value": {"number": "2"}},
+            {"entity": "l1", "property": "order", "value": {"entity": "o9"}},
+            {"entity": "l2", "property": "type", "value": {"concept": "OrderLine"}},
+            {"entity": "l2", "property": "item", "value": {"entity": "stove"}},
+            {"entity": "l2", "property": "quantity", "value": {"number": "1"}},
+            {"entity": "l2", "property": "order", "value": {"entity": "o9"}}
+          ]
+        }
+      }
+    },
+    "approve_a_draft_order": {
+      "form": "example",
+      "kind": "call",
+      "title": "A draft order is approved",
+      "domain": "sales",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-10",
+        "rows": [
+          {"label": "f1", "entity": "o1", "property": "type", "value": {"concept": "SalesOrder"}, "valid": "2026-10-10"},
+          {"label": "f2", "entity": "o1", "property": "status", "value": {"choice": "draft"}, "valid": "2026-10-10"}
+        ]
+      },
+      "call": {
+        "action_kind": "approve_order",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {
+          "order": [{"id": "o1", "given": {"note": {"text": "checked"}}}]
+        },
+        "result": {
+          "recorded": [
+            {"entity": "o1", "property": "status", "value": {"choice": "approved"}},
+            {"entity": "o1", "property": "approval_note", "value": {"text": "checked"}}
+          ]
+        }
+      }
+    },
+    "approve_a_cancelled_order": {
+      "form": "example",
+      "kind": "call",
+      "title": "A cancelled order cannot be approved",
+      "domain": "sales",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-10",
+        "rows": [
+          {"label": "f1", "entity": "o2", "property": "type", "value": {"concept": "SalesOrder"}, "valid": "2026-10-10"},
+          {"label": "f2", "entity": "o2", "property": "status", "value": {"choice": "cancelled"}, "valid": "2026-10-10"}
+        ]
+      },
+      "call": {
+        "action_kind": "approve_order",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {
+          "order": [{"id": "o2"}]
+        },
+        "result": {"rejected_by": "only_a_draft_is_approved", "entity": "o2", "at": "2026-10-12"}
+      }
+    }
+  }
+}

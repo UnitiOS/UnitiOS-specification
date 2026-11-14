@@ -1,0 +1,353 @@
+# The module document — draft format
+
+*A draft of the check [Q-15-module-format](README.md), not specification: the format enters the specification only after it has proved itself and Fareza asks ([the graph's shape](../../spec/3-components/c2-model-store/02-shape.md#module-text), guard 2). This file covers the standard's forms and, of the system's own forms, [the mark for settings](#the-mark-for-settings) and [the kind of action](#the-kind-of-action). The other system forms are drafted after them, one at a time.*
+
+One document is one version of one module, in JSON. The program in [`tool/document.py`](tool/document.py) checks every rule of this file that is about form.
+
+## Principles
+
+| # | Principle | The trap it closes |
+|---|---|---|
+| 1 | **One document, one module version.** Its head names the modules it uses and the version of every form it uses | An old module stays readable when a form changes |
+| 2 | **No JSON number, anywhere.** Numbers, dates, instants, powers, and versions are text, each with one way of writing. `null` is not used | Readers of JSON take numbers as inexact; one value written two ways |
+| 3 | **A formula is a tree; the name of an operation is a plain word** (`multiply`, not `×`) | Characters that look alike: `×` and `x`, `−` and `-` |
+| 4 | **Structure, not small languages inside text.** A unit is a map of codes and powers, not `"IDR/day"` | A second grammar to read, with its own traps (`a/b·c` is read from the left) |
+| 5 | **What has no order is kept without order** — cards, "applies to", labels by language. What has an order is a list — arguments, choices, facts of an example | The fingerprint changing when two cards swap places |
+| 6 | **The document keeps what the author wrote, and looks nothing up.** A short name stays a short name; "facts as in" stays a reference. *(Chosen by Fareza, 14 Nov 2026.)* One exception: the value of a fact in an example names its kind | A translator that judges meaning before the fingerprint is taken: a second compiler |
+| 7 | **Well formed is not complete.** A half-done draft is a well-formed document; completeness is checked by the compiler | Writing tools that cannot save a draft |
+| 8 | **Keys are plain ASCII; text is in the Unicode normal form NFC.** A key written twice is refused | Two texts that look the same with two fingerprints |
+| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written` appear only as `true`; the mode of a part appears only when it is not the usual one. *(Added with the system's forms.)* Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
+
+## The document
+
+| Part | Content | Example |
+|---|---|---|
+| `module` | The module's address | `"paper/s1"` |
+| `version` | Its version | `"v1"` |
+| `forms` | Every form the document uses, with its version. Required | `{"module": "1", "computed": "1", "formula": "1"}` |
+| `uses` | The modules it uses, each with its exact version | `{"uniti/item": "v1"}` |
+| `content` | The cards, by name. Every card names its `form` | `{"Rental": {"form": "concept"}}` |
+| `applies_to` | By concept, then by property; `required` where it is | `{"Rental": {"item": {"required": true}}}` |
+
+Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`.
+
+**A form used is a form stated.** A document that holds a card of a form, "applies to", the mark for settings, or an example that names a kind of action, without stating that form, is refused. So is a form or a version the reader does not know: it is never guessed.
+
+## Values
+
+A value is an object with exactly one kind.
+
+| Kind | Written | Example |
+|---|---|---|
+| Number | Digits and a point; `-` for negative; no thousands mark, no zero to spare. A unit is a map from code to power | `{"number": "50000", "unit": {"IDR": "1", "day": "-1"}}` |
+| Percent | The number before the sign; it means that number divided by 100 | `{"percent": "5"}` |
+| Text | With its language, if it names one | `{"text": "Tent", "lang": "en"}` |
+| Yes or no | | `{"yes_no": true}` |
+| Date | ISO 8601 | `{"date": "2026-10-06"}` |
+| Instant | ISO 8601, to the second, always with its offset | `{"instant": "2026-10-06T09:00:00+07:00"}` |
+| In an example only: choice, entity, concept | The name as written | `{"choice": "paid"}`, `{"entity": "tent"}`, `{"concept": "Item"}` |
+
+A unit code is spelled as the standard's notation spells it, in the singular: `day`, not `d` and not `days`.
+
+## Cards
+
+Parts every card may have: `label` and `definition` (by language), `includes`, `excludes`, `note` (by language, each a list), `bridges` (a list of `relation` and `target`).
+
+| `form` | Its own parts |
+|---|---|
+| `concept` | `parent` |
+| `property` | `type` (a value type), `personal`; the system's: `setting`, `default` ([below](#the-mark-for-settings)) |
+| `choice_list` | `kind` (`open`, `closed`, `code`), `choices` (a list, in order) |
+| `choice` | `list` — the open list of another owner it is added to |
+| `computed` | `concept`, `parameters`, `result` (a value type), `open`, `personal`, `formula` |
+| `helper` | `concept` (if it has one), `parameters`, `result`, `formula` |
+| `constraint` | `concept`, `message` (by language), `formula` |
+| `contribution` | `to` (`concept` and `property`), `formula` |
+| `example` | See [below](#examples) |
+| `action_kind` | The system's. See [below](#the-kind-of-action) |
+
+A **value type**: `type` — `text`, `number`, `yes_no`, `date`, `instant`, `choice`, `reference`; for a helper also `collection`, `record`, `range` —, `to` (the concept or the list), `quantity` (a map from quantity to power), `direction`, `many`.
+
+## Formulas
+
+Every node is an object with its `op`. A number written in a formula is never negative: `−5` is `negate` of `5`, as the notation reads it.
+
+| `op` | Parts | In the notation |
+|---|---|---|
+| `value` | `value` | `50,000 IDR/day`, `5%`, `"text"`, `yes`, `6 Oct 2026` |
+| `name` | `name` | A local name, a choice, or a unit — decided by the compiler |
+| `this`, `T`, `this_action`, `contributions` | — | The same words |
+| `get` | `from`, `name`, `args` (if called with arguments) | `x.s`, `x.s(…)` |
+| `call` | `name`, `args`, `named` | A core operation: `sum(k, x: x.amount)`, `split(r, step: 1 month)` |
+| `helper` | `name`, `args` | `scale(list, 2)` |
+| `negate`, `not` | `x` | `−x`, `not x` |
+| `add`, `subtract`, `multiply`, `divide` | `a`, `b` | `+`, `−`, `×`, `÷` |
+| `equal`, `not_equal`, `less`, `at_most`, `greater`, `at_least`, `in` | `a`, `b` | `=`, `≠`, `<`, `≤`, `>`, `≥`, `in` |
+| `and`, `or` | `a`, `b` | The same words |
+| `if` | `condition`, `then`, `else` | `if … then … else …` |
+| `with` | `record`, `name`, `value` | `r with a = 1` |
+| `let` | `name`, `value`, `body` | `let x = …`, then the rest |
+| `record` | `parts`, a list of `name` and `value` | `{a: 1, b: 2}` |
+| `list` | `members` | `[a, b]` |
+
+An argument of a core operation is a node, a **binding** — `{"bind": ["x"], "body": …}` for `x: …` —, or a **unit** — `{"unit": {"day": "1"}}`. Named arguments: `by`, `of`, `in`, `to`, `order_by`, `initial`, `step`.
+
+```json
+{"op": "multiply",
+ "a": {"op": "get", "name": "daily_rate",
+       "from": {"op": "get", "name": "item", "from": {"op": "this"}}},
+ "b": {"op": "call", "name": "span",
+       "args": [{"op": "get", "name": "term", "from": {"op": "this"}}, {"unit": {"day": "1"}}]}}
+```
+
+is `this.item.daily_rate × span(this.term, day)`.
+
+## Examples
+
+| Part | Content |
+|---|---|
+| `kind` | `compute`, `accept`, `reject`, as the standard names them; the system's: `call` |
+| `title`, `explanation`, `domain` | As the standard names them |
+| `zone` | The default zone, as an offset: `"+07:00"` |
+| `status`, `reason`, `replaced_by` | For an example that is replaced |
+| `facts` | `as_in` (another example), or `recorded` (for all rows); `rows`, a list of facts |
+| `action` | `recorded`, `actor`, `approver`, `facts`, and its `result`; the system's: `action_kind`, the kind of action it names, and with it a `reason` |
+| `call` | The system's: a call of a kind of action, with its result ([below](#the-example-of-a-kind-of-action-a-call)) |
+| `questions` | A list; each has `entity`, `property`, `args`, `T`, `R`, and its `result` |
+
+A **fact**: `label`, `entity`, `property`, `value`, `valid`, and where written `recorded`, `kind` (`replacement`, `ending`, `correction`, `retraction`, `redaction`) with its `target`. A time is a date or an instant; a date where an instant is expected means the start of that day in the example's zone, as the standard says (appendix A §2.9; VALUE-10).
+
+**Every fact has a label** *(agreed with Fareza, 14 Nov 2026)*, so that a writing tool reaches a fact by name, not by its place in the list. The facts stay a list: their order is the order they are loaded in. A label is written twice in no example. The standard's notation makes a label optional; the translator names a fact written without one after its example — `three_nights_1`, `three_nights_2`.
+
+A **result** is one of: `{"value": …}` (a formula node), `{"empty": true}`, `{"not_computable": "not single"}`, `{"accepted": true}`, `{"rejected_by": "no_overlap", "entity": "r2", "at": "2026-10-12"}`.
+
+## The system's forms
+
+Drafted from the decisions of [the graph](../../spec/3-components/c2-model-store/README.md), and from the discussions with Fareza on 14 Nov 2026. The yardstick is what the system needs; the standard is kept where it defines a result. What is new against the decisions is marked **new**; it enters the specification only if Fareza asks.
+
+### The mark for settings
+
+Two parts of the property card ([settings](../../spec/3-components/c2-model-store/06-settings.md), D-79). A document that uses either states the form `setting`.
+
+| Part | Content | Example |
+|---|---|---|
+| `setting` | The mark. Written only as `true` | `"setting": true` |
+| `default` | The default value: a fixed value, or a choice by name. May be left out — a setting per entity has none | `{"number": "10000000", "unit": {"IDR": "1"}}`, `{"choice": "policy_a"}` |
+
+That the default fits its property, and that a computed property is no setting, is the compiler's to check.
+
+### The kind of action
+
+A card of the form `action_kind` ([kinds of action](../../spec/3-components/c2-model-store/04-vocabulary.md#kinds-of-action), D-71, D-81, D-85). It states **what is recorded together**, and judges nothing.
+
+| Part | Content |
+|---|---|
+| `label`, `definition`, and the other parts of every card | As on every card |
+| `entities` | **The entities of the action, each under a name.** The decision's part "entities created or touched" |
+| `given` | **The parts the caller gives**, each under the name the caller uses |
+| `fixed` | **The facts always stated**, by entity, then by property |
+| `reason_required` | The call must give a reason — decided for "change a setting" (D-79). A call that corrects or retracts needs one in any case ([the rule](#from-a-call-to-facts)) |
+| `as_written` | **New.** The facts are given by the caller as written; the card declares no entities, parts, or fixed facts. See [below](#a-kind-whose-facts-are-given-as-written) |
+
+**An entity of the action**
+
+| Part | Content |
+|---|---|
+| `concept` | Its concept. An existing entity may always be of a concept below it (CONCEPT-12) |
+| `which_concept` | **New.** Instead of `concept`: `any` — an existing entity of any concept. For a generic kind, only in the configuration layer (D-85), beside `which_property` |
+| `narrower` | **New.** For an entity that may be created: the caller may name a concept below `concept`, and the new entity is of that one |
+| `is` | `new` — created by the action; `existing` — named by the caller; `existing_or_new` — found, or created in the same action (the mapping change "find or create", D-89) |
+| `repeats` | It may be given any number of times: the lines of an order. Decided as "a repeating group" (D-81) |
+| `within` | For an entity that repeats: the entity each one belongs to. **New:** this lets repeating entities nest — the dishes of an order, the extras of a dish |
+
+- **A line is an entity**, with its own facts, since the system needs it so: a single line can be corrected, has its own history, and is referred to by a delivery or an invoice line.
+- The word "role" is not used for this: in the standard a role is what an entity is for a time, such as a customer (CONCEPT-13).
+- **Why `narrower`.** "Register a party" serves a person and an organization alike; without it, one kind of action per narrower concept — and one tool each for agents. A part may be a property of a narrower concept only (a date of birth); given to an entity of another, the standard's own rule rejects the action (CONCEPT-6). The kind of action still judges nothing.
+
+**A part given by the caller**
+
+| Part | Content |
+|---|---|
+| `entity` | The entity of the action it is about |
+| `property` | The property it gives a value to |
+| `which_property` | Instead of `property`: the caller names the property — `setting`, only one with the mark, or `any`. A generic kind, only in the configuration layer (D-85) |
+| `required` | The caller must give it, for every one of its entity |
+| `many` | **New.** The caller gives a list of values, not one. A value is in the list once |
+| `mode` | **New.** How the value enters; see below |
+
+**A fixed fact** has a `value` and a `mode`. A fixed fact that speaks of an entity that repeats is stated once for each of them. This is how a line is tied to its order, by the declaration and not by the caller.
+
+| `value` | Content |
+|---|---|
+| A fixed value, or `{"choice": …}` | The same in every call |
+| `{"entity": …}` | Another entity of the action |
+| `{"call": "actor"}` | **New.** The actor of the call |
+| `{"call": "responsible"}` | **New.** The one responsible: the approver if the call names one, otherwise the actor. Where an agent acts, "approved by" holds the person |
+
+- **Copied, never computed.** A kind of action works nothing out; a computed value is not a fact.
+- **Not a second copy of the provenance.** The actor of an action says who testified, and changes when another corrects the fact. "Approved by" is a fact about the world, readable by any rule; the actor of an action is readable only inside a constraint (CALC-40).
+- **No time is offered.** The recorded time is given by the write gate when the action takes its place, and is on the action already; since when a value has been in force is read with `history` (`form/06-calculation-rules.md` §2.5).
+
+**The mode** — **new**; the decision knew only "stated".
+
+| `mode` | Meaning | Example |
+|---|---|---|
+| left out | **Set**: this is the value from now on. For a property with many values, the list given is its values from now on | Status = approved; the roster of a team |
+| `add` | **Add**: one more value of a property with many values; the others stay | A member joins a team |
+| `end` | **End**: the value stops being true | A member leaves; a shipment's driver is released |
+| `correct` | **Correct**: the value in force was never true; this one was, all along | A lead recorded by mistake; "restore the previous value" (D-76) |
+| `retract` | **Retract**: the value in force was never true, and nothing takes its place | A member entered on the wrong team |
+
+With `correct` and `retract`, an agent — which acts only through kinds of action (D-71) — has a way to repair a typing mistake.
+
+```json
+"record_order": {
+  "form": "action_kind",
+  "label": {"en": "Record an order"},
+  "entities": {
+    "order": {"concept": "SalesOrder", "is": "new"},
+    "line":  {"concept": "OrderLine", "is": "new", "repeats": true, "within": "order"}
+  },
+  "given": {
+    "customer": {"entity": "order", "property": "customer", "required": true},
+    "item":     {"entity": "line", "property": "item", "required": true},
+    "quantity": {"entity": "line", "property": "quantity", "required": true}
+  },
+  "fixed": {
+    "order": {"status": {"value": {"choice": "draft"}}},
+    "line":  {"order": {"value": {"entity": "order"}}}
+  }
+}
+```
+
+```json
+"register_party": {
+  "form": "action_kind",
+  "entities": {"party": {"concept": "Party", "is": "new", "narrower": true}},
+  "given": {
+    "name":       {"entity": "party", "property": "name", "required": true},
+    "birth_date": {"entity": "party", "property": "birth_date"},
+    "tax_number": {"entity": "party", "property": "tax_number"}
+  }
+},
+"approve_purchase": {
+  "form": "action_kind",
+  "entities": {"purchase": {"concept": "Purchase", "is": "existing"}},
+  "fixed": {"purchase": {
+    "status":      {"value": {"choice": "approved"}},
+    "approved_by": {"value": {"call": "responsible"}}
+  }}
+},
+"set_members": {
+  "form": "action_kind",
+  "entities": {"team": {"concept": "Team", "is": "existing"}},
+  "given": {"members": {"entity": "team", "property": "members", "required": true, "many": true}}
+}
+```
+
+### From a call to facts
+
+**New** *(agreed with Fareza, 14 Nov 2026)*. Which facts a call records is fixed by the declaration, the call, and what is in force when the action takes its place. Which part of the system carries the rule out is [not decided](#holes-of-the-systems-forms); the facts are the same either way.
+
+**One valid time for the whole call**, a date or an instant, given by the caller. Tried on paper on thirteen cases — sales, a restaurant, inventory, payroll, logistics, finance, a clinic, rental, insurance, subscriptions, projects, hiring, payments; twelve need no more. The thirteenth — a courier reporting several deliveries, each with its own hour — is served by several actions in one request, as decided for the write gate (D-93).
+
+| Mode | A property with one value | A property with many values |
+|---|---|---|
+| set | No value in force: a statement. Otherwise a replacement of the value in force | The list given: an ending for every value in force that is not in it, a statement for every value in it that is not in force. A value in both is not touched |
+| `add` | Not allowed | A statement |
+| `end` | An ending of the value in force | An ending of every fact in force with that value; with no value given — a fixed fact — of every value in force |
+| `correct` | A correction of the value in force | Not allowed: the wrong value is retracted, and the right one added |
+| `retract` | A retraction of the value in force | A retraction of every fact in force with that value |
+
+1. **A part not given records nothing.**
+2. **A part given, and every fixed fact, records a fact — also when its value is the one in force.** Otherwise "approve an order" called twice would pass in silence, and what follows an approval would run twice. Recorded, a constraint judges it. The standard accepts a replacement with the same value (run).
+3. **Nothing in force to end, correct, or retract: the call is refused.**
+4. **"In force" is read at the valid time of the call**, as known at the action's place in the order — the words of FACT-14. A value learned later, between two known values, replaces the one in force then, and leaves the later one in place (`form/01-facts.md` §2.5, third example; run).
+5. **A correction or a retraction takes the valid time of the fact it targets**; the valid time of the call only says which fact is meant.
+6. **A call that corrects or retracts names a reason** (FACT-21), whether or not the card says `reason_required`.
+7. **A new entity's type** is a statement with the valid time of the call.
+8. On a property with one value, `end` and `retract` are fixed facts: there is no value for the caller to give.
+
+The compiler checks what needs the property: `add` only for many values; `correct` only for one; set on many values only with `many`.
+
+**Two results of the standard to know** — both run on the reference calculator:
+
+- **Two values of one property on one date, both by date, are rejected** (FACT-10): an order recorded and approved on the same day, each with the date as its valid time. With the second valid time to the second, accepted. So a caller that names no time should be given "now" to the second — a principle for the outside doors, not decided here.
+- **The same value added twice to a property with many values is read as two members.** The kind of action judges nothing, so the guard is a constraint of the module.
+
+### A kind whose facts are given as written
+
+**New.** For an action whose facts cannot be declared ahead: "merge entities" corrects every reference to the record that goes, however many there are (D-96). The card has `as_written`, and no `entities`, `given`, or `fixed`. Its example is an ordinary `action` that names the kind, and may carry a `reason`.
+
+- Only in the configuration layer, as the generic kinds; with a reason and a person present, as decided for the merge (D-96).
+- **Its fence is weaker than that of any other kind**: nothing in the form says which facts belong to it. See the [holes](#holes-of-the-systems-forms).
+
+### The example of a kind of action: a call
+
+An example of the kind `call` — decided as "a call → the facts recorded" ([examples](../../spec/3-components/c2-model-store/05-rules-and-examples.md), D-77). It may have starting `facts` and `questions`, as the other kinds; the questions are asked after the call.
+
+| Part of `call` | Content |
+|---|---|
+| `action_kind` | The kind called |
+| `recorded`, `actor`, `approver`, `reason` | As for an action |
+| `valid` | The valid time of the call |
+| `entities` | By the name of the entity, a list of those given. Each has its `id` — the local name the example uses, also for one that is created —, `given` (the parts, by name; a list for a part with `many`), `within` (the `id` it belongs to, where the entity above it repeats), `new` where an entity that may be found or created is created, and `concept` where the caller names a narrower one |
+| `result` | `{"recorded": [ … ]}` — **exactly** the facts recorded, no more and no fewer, their order not compared; or `{"rejected_by": …}` with `entity` and `at`, as for an action. **New:** the rejection — the way to prove a status flow, which is a kind of action plus one constraint ([paper test A](../../appendix/graph-paper-test-a.md), F7) |
+
+**A fact recorded** is written at the level of meaning: `entity`, `property`, `value`, and one mark where the fact is not a plain value — `added`, `ended`, `corrected`, `retracted`. It does not say which earlier fact is replaced: the caller need not know, and the example need not either. [The rule](#from-a-call-to-facts) says it.
+
+```json
+"a_new_roster": {
+  "form": "example", "kind": "call",
+  "facts": {"recorded": "2026-10-01", "rows": [
+    {"label": "t",  "entity": "support", "property": "type", "value": {"concept": "Team"}, "valid": "2026-10-01"},
+    {"label": "m1", "entity": "support", "property": "members", "value": {"entity": "ana"}, "valid": "2026-10-01"},
+    {"label": "m2", "entity": "support", "property": "members", "value": {"entity": "budi"}, "valid": "2026-10-01"}]},
+  "call": {
+    "action_kind": "set_members",
+    "recorded": "2026-10-12T09:00:00+07:00", "actor": "eva", "valid": "2026-10-12",
+    "entities": {"team": [{"id": "support", "given": {"members": [{"entity": "budi"}, {"entity": "citra"}]}}]},
+    "result": {"recorded": [
+      {"entity": "support", "property": "members", "value": {"entity": "ana"}, "ended": true},
+      {"entity": "support", "property": "members", "value": {"entity": "citra"}, "added": true}]}
+  }
+}
+```
+
+Budi is on both lists, so no fact is recorded about Budi: a member since 2020 stays a member since 2020.
+
+Whole documents: [`samples/system/`](samples/system/demo.team@v1.json).
+
+### Holes of the system's forms
+
+Details the format needs and no decision gives. Not decided here. *Worked through with Fareza on 14 Nov 2026 and closed in this draft:* the valid time of a call and the rule from a call to facts; several values in one call; generic kinds and kinds that correct or retract; a new entity of a narrower concept; a fixed value copied from the call.
+
+| # | Hole | Belongs to |
+|---|---|---|
+| 1 | **Which part of the system turns a call into facts**, and makes the identifier of a new entity. Two ways, each with a decision behind it: at the outside door, before the gate, which accepts or rejects and never repairs (D-92) — two calls at once then give a rejection to send again; or inside the gate at the action's place in the order, as "find or create" is (D-96). The facts are the same either way | The outside doors; the write gate |
+| 2 | **The valid time when the caller names none.** "Now" to the second avoids the rejection of two values on one date | The outside doors |
+| 3 | **Facts stated only when an entity is created** — its outside number, a starting status — and a part required only then. *Seen while working on the valid time, not run:* a message that arrives late and is valid before the entity an earlier message created; its reference is not valid at that time (VALUE-16) | Kinds of action; mappings — with the form of mappings |
+| 4 | **The fence of a kind as written.** Nothing checks that the facts given belong to the kind and are no more than it — a merge with a change of salary slipped in. The person present is the only guard | The write gate; the base modules |
+| 5 | **Which generic kinds the base modules hold** beside the two decided — "correct a value" for any property would give agents one tool for typing mistakes | The base modules |
+| 6 | **Not written by any kind of action:** moving the valid time of a fact; several fixed values of one property with many values. The general door, or a kind as written, serves | Kinds of action |
+| 7 | **The same value twice in a property with many values** is two members by the standard. Whether the system should refuse it by itself | Kinds of action; a candidate finding on the standard |
+| 8 | **Hints for the doors** — names, grouping, descriptions for agents — are parked ([§2](../../spec/2-architecture.md), parked from the joint session), so the card holds none | The outside doors |
+| 9 | **A label must be unique along "facts as in"**, also across modules; the check here sees one example at a time | The compiler |
+
+## One writing, and the fingerprint
+
+- **The canonical form** follows RFC 8785 (JSON Canonicalization Scheme; informational, June 2020; checked 14 Nov 2026 at [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc8785)): no space between tokens, the keys of every object sorted, text as it is, UTF-8. Its two hard parts never arise here: the writing of numbers (principle 2) and the order of keys beyond ASCII (principle 8). RFC 8785 keeps text as it is and does not normalise it; the normal form NFC is this draft's own rule.
+- **The fingerprint** is SHA-256 over the canonical form. *An assumption of the draft:* the specification has not chosen a hash.
+- **In a file** a document is kept sorted and indented, for people and for git. The fingerprint is always computed over the canonical form, never over the file.
+
+## What the document does not keep
+
+Only ways of writing, never meaning: comments; line breaks and spacing; the thousands comma; `Oct` or `October`; `day` or `days`; `WIB` or `UTC+7`; the order of cards; a rule written in the short form or in the full form with no parts; that a fact of an example was written without a label. One more comes from the reference calculator, not from this format: a quantity written `money/money` is read as a quantity with nothing left, so the document cannot tell it from `duration/duration` — nor can the calculator.
+
+## Open points of the draft
+
+| # | Point |
+|---|---|
+| 1 | **Units are spelled as the notation spells them** (`day`), not by their code in the list of units (`d`). The compiler of step 3 will show which serves better |
+| 2 | **Lists whose order means nothing** — the bridges of a card, the facts a call records — are kept as written, so two orders give two fingerprints. Small; a rule of one order would close it |
+| 3 | **The view for agents** is not part of this check: it belongs to the graph's part D ([Q-03](../../spec/3-components/c2-model-store/README.md#open)) |

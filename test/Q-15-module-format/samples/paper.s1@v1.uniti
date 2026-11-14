@@ -1,0 +1,42 @@
+module paper/s1@v1
+
+concept Item
+
+concept Rental
+
+property daily_rate : number (money/duration, position)
+
+property end_date : date
+
+property item : reference Item
+
+property start_date : date
+
+applies to Item:
+  daily_rate
+
+applies to Rental:
+  end_date     required
+  item         required
+  start_date   required
+
+helper Rental.term : range:
+  range(this.start_date, this.end_date)
+
+computed Rental.total_due : number (money, increase), closed:
+  this.item.daily_rate × span(this.term, day)
+
+example three_nights
+  kind         compute
+  title        Three-night rental
+  explanation  A rate of 50,000 a day, rental from 6 to 9 October: 6, 7, and 8 October, so 150,000.
+  zone         UTC+7
+  facts        recorded 5 Oct 2026 10:00
+    three_nights_1: tent  type  Item  valid 1 Oct 2026
+    three_nights_2: tent  daily_rate  50,000 IDR/day  valid 1 Oct 2026
+    three_nights_3: r1  type  Rental  valid 5 Oct 2026
+    three_nights_4: r1  item  tent  valid 5 Oct 2026
+    three_nights_5: r1  start_date  6 Oct 2026  valid 5 Oct 2026
+    three_nights_6: r1  end_date  9 Oct 2026  valid 5 Oct 2026
+  ask          r1.total_due  T: 6 Oct 2026  R: 6 Oct 2026
+  result       150,000 IDR

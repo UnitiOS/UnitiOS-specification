@@ -1,0 +1,228 @@
+{
+  "applies_to": {
+    "Item": {
+      "daily_rate": {}
+    },
+    "Rental": {
+      "end_date": {
+        "required": true
+      },
+      "item": {
+        "required": true
+      },
+      "start_date": {
+        "required": true
+      }
+    }
+  },
+  "content": {
+    "Item": {
+      "form": "concept"
+    },
+    "Rental": {
+      "form": "concept"
+    },
+    "daily_rate": {
+      "form": "property",
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "duration": "-1",
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "end_date": {
+      "form": "property",
+      "type": {
+        "type": "date"
+      }
+    },
+    "item": {
+      "form": "property",
+      "type": {
+        "to": "Item",
+        "type": "reference"
+      }
+    },
+    "start_date": {
+      "form": "property",
+      "type": {
+        "type": "date"
+      }
+    },
+    "term": {
+      "concept": "Rental",
+      "form": "helper",
+      "formula": {
+        "args": [
+          {
+            "from": {
+              "op": "this"
+            },
+            "name": "start_date",
+            "op": "get"
+          },
+          {
+            "from": {
+              "op": "this"
+            },
+            "name": "end_date",
+            "op": "get"
+          }
+        ],
+        "name": "range",
+        "op": "call"
+      },
+      "result": {
+        "type": "range"
+      }
+    },
+    "three_nights": {
+      "explanation": "A rate of 50,000 a day, rental from 6 to 9 October: 6, 7, and 8 October, so 150,000.",
+      "facts": {
+        "recorded": "2026-10-05T10:00:00+07:00",
+        "rows": [
+          {
+            "entity": "tent",
+            "label": "three_nights_1",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Item"
+            }
+          },
+          {
+            "entity": "tent",
+            "label": "three_nights_2",
+            "property": "daily_rate",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "50000",
+              "unit": {
+                "IDR": "1",
+                "day": "-1"
+              }
+            }
+          },
+          {
+            "entity": "r1",
+            "label": "three_nights_3",
+            "property": "type",
+            "valid": "2026-10-05",
+            "value": {
+              "concept": "Rental"
+            }
+          },
+          {
+            "entity": "r1",
+            "label": "three_nights_4",
+            "property": "item",
+            "valid": "2026-10-05",
+            "value": {
+              "entity": "tent"
+            }
+          },
+          {
+            "entity": "r1",
+            "label": "three_nights_5",
+            "property": "start_date",
+            "valid": "2026-10-05",
+            "value": {
+              "date": "2026-10-06"
+            }
+          },
+          {
+            "entity": "r1",
+            "label": "three_nights_6",
+            "property": "end_date",
+            "valid": "2026-10-05",
+            "value": {
+              "date": "2026-10-09"
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "compute",
+      "questions": [
+        {
+          "R": "2026-10-06",
+          "T": "2026-10-06",
+          "entity": "r1",
+          "property": "total_due",
+          "result": {
+            "value": {
+              "op": "value",
+              "value": {
+                "number": "150000",
+                "unit": {
+                  "IDR": "1"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": "Three-night rental",
+      "zone": "+07:00"
+    },
+    "total_due": {
+      "concept": "Rental",
+      "form": "computed",
+      "formula": {
+        "a": {
+          "from": {
+            "from": {
+              "op": "this"
+            },
+            "name": "item",
+            "op": "get"
+          },
+          "name": "daily_rate",
+          "op": "get"
+        },
+        "b": {
+          "args": [
+            {
+              "from": {
+                "op": "this"
+              },
+              "name": "term",
+              "op": "get"
+            },
+            {
+              "unit": {
+                "day": "1"
+              }
+            }
+          ],
+          "name": "span",
+          "op": "call"
+        },
+        "op": "multiply"
+      },
+      "open": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    }
+  },
+  "forms": {
+    "applies_to": "1",
+    "computed": "1",
+    "concept": "1",
+    "example": "1",
+    "formula": "1",
+    "helper": "1",
+    "module": "1",
+    "property": "1"
+  },
+  "module": "paper/s1",
+  "version": "v1"
+}

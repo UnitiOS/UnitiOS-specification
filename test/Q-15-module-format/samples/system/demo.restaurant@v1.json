@@ -1,0 +1,71 @@
+{
+  "module": "demo/restaurant",
+  "version": "v1",
+  "forms": {"module": "1", "action_kind": "1", "example": "1"},
+  "content": {
+    "take_order": {
+      "form": "action_kind",
+      "label": {"en": "Take an order at a table"},
+      "definition": {"en": "The dishes a table orders, each with the extras asked for."},
+      "entities": {
+        "order": {"concept": "TableOrder", "is": "new"},
+        "line": {"concept": "OrderLine", "is": "new", "repeats": true, "within": "order"},
+        "extra": {"concept": "LineExtra", "is": "new", "repeats": true, "within": "line"}
+      },
+      "given": {
+        "table": {"entity": "order", "property": "table", "required": true},
+        "dish": {"entity": "line", "property": "dish", "required": true},
+        "quantity": {"entity": "line", "property": "quantity", "required": true},
+        "option": {"entity": "extra", "property": "option", "required": true}
+      },
+      "fixed": {
+        "line": {"order": {"value": {"entity": "order"}}},
+        "extra": {"line": {"value": {"entity": "line"}}}
+      }
+    },
+    "burger_with_two_extras": {
+      "form": "example",
+      "kind": "call",
+      "title": "Two dishes, the first with two extras",
+      "domain": "restaurant",
+      "zone": "+07:00",
+      "call": {
+        "action_kind": "take_order",
+        "recorded": "2026-10-12T19:05:00+07:00",
+        "actor": "sari",
+        "valid": "2026-10-12T19:05:00+07:00",
+        "entities": {
+          "order": [{"id": "t4", "given": {"table": {"entity": "table_4"}}}],
+          "line": [
+            {"id": "a", "given": {"dish": {"entity": "burger"}, "quantity": {"number": "1"}}},
+            {"id": "b", "given": {"dish": {"entity": "iced_tea"}, "quantity": {"number": "2"}}}
+          ],
+          "extra": [
+            {"id": "a1", "within": "a", "given": {"option": {"choice": "no_onion"}}},
+            {"id": "a2", "within": "a", "given": {"option": {"choice": "extra_cheese"}}}
+          ]
+        },
+        "result": {
+          "recorded": [
+            {"entity": "t4", "property": "type", "value": {"concept": "TableOrder"}},
+            {"entity": "t4", "property": "table", "value": {"entity": "table_4"}},
+            {"entity": "a", "property": "type", "value": {"concept": "OrderLine"}},
+            {"entity": "a", "property": "dish", "value": {"entity": "burger"}},
+            {"entity": "a", "property": "quantity", "value": {"number": "1"}},
+            {"entity": "a", "property": "order", "value": {"entity": "t4"}},
+            {"entity": "b", "property": "type", "value": {"concept": "OrderLine"}},
+            {"entity": "b", "property": "dish", "value": {"entity": "iced_tea"}},
+            {"entity": "b", "property": "quantity", "value": {"number": "2"}},
+            {"entity": "b", "property": "order", "value": {"entity": "t4"}},
+            {"entity": "a1", "property": "type", "value": {"concept": "LineExtra"}},
+            {"entity": "a1", "property": "option", "value": {"choice": "no_onion"}},
+            {"entity": "a1", "property": "line", "value": {"entity": "a"}},
+            {"entity": "a2", "property": "type", "value": {"concept": "LineExtra"}},
+            {"entity": "a2", "property": "option", "value": {"choice": "extra_cheese"}},
+            {"entity": "a2", "property": "line", "value": {"entity": "a"}}
+          ]
+        }
+      }
+    }
+  }
+}

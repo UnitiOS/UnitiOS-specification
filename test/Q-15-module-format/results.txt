@@ -1,0 +1,91 @@
+files read: 30, of which hold modules: 28
+cards: applies_to: 101
+cards: choice: 2
+cards: choice_list: 11
+cards: computed: 81
+cards: concept: 130
+cards: constraint: 12
+cards: contribution: 3
+cards: example: 195
+cards: helper: 36
+cards: property: 205
+changed results tried: 194
+examples: 195
+fingerprints compared: 83
+formula nodes: 2290
+modules: 83
+not well formed, tried: 15
+rules: 132
+examples by status on the original: passed 194, replaced 1
+bytes, documents, as kept in files: 782074
+bytes, documents, canonical: 350478
+bytes, notation, the uniti blocks of the source: 184838
+
+1. not well formed: 0
+2. tree differs there and back: 0
+3. fingerprint differs there and back: 0
+4. status of an example differs: 0
+5. fingerprint differs in another writing: 0
+6. changed result not caught: 0
+7. half-done draft refused: 0
+7. not well formed, yet accepted: 0
+
+RESULT: PASS (0 differences)
+
+as expected: a minus stored as a plus -> RESULT: FAIL (68 differences)
+    2. tree differs there and back: 20
+    4. status of an example differs: 43
+    6. changed result not caught: 5
+as expected: 'required' dropped from applies to -> RESULT: FAIL (6 differences)
+    4. status of an example differs: 3
+    6. changed result not caught: 3
+as expected: the power of a unit loses its sign (IDR/day becomes IDR·day) -> RESULT: FAIL (31 differences)
+    2. tree differs there and back: 1
+    4. status of an example differs: 17
+    6. changed result not caught: 13
+as expected: the zone of an instant lost (always +00:00) -> RESULT: FAIL (5 differences)
+    4. status of an example differs: 4
+    6. changed result not caught: 1
+as expected: a correction stored as a replacement -> RESULT: FAIL (18 differences)
+    4. status of an example differs: 12
+    6. changed result not caught: 6
+as expected: a percent not divided by 100 -> RESULT: FAIL (10 differences)
+    2. tree differs there and back: 2
+    3. fingerprint differs there and back: 2
+    4. status of an example differs: 6
+as expected: the two sides of a minus swapped, the same way in both directions -> RESULT: PASS (0 differences)
+
+RESULT: PASS (7 faults planted, 0 not as expected)
+
+S9. spoiled on purpose: 'in force' read as nothing: 14
+S9. spoiled on purpose: another rule named: 2
+calls that do not fit, tried: 294
+cards: action_kind: 22
+cards: choice_list: 2
+cards: concept: 8
+cards: example: 36
+cards: property: 14
+cards: property with the mark setting: 3
+documents: 7
+documents judged by the reference calculator: 3
+examples judged by the reference calculator: 26
+examples of an action as written, naming its kind: 1
+examples of the kind call: 35
+examples: a rejection by a rule of the standard: 2
+examples: not run: 1
+examples: passed: 34
+faults planted in a declaration: 407
+not well formed, tried: 29
+
+S1. not well formed: 0
+S2. fingerprint differs in another writing: 0
+S3. example failed: 0
+S4. fault not caught: 0
+S5. call that does not fit, yet accepted: 0
+S6. half-done draft refused: 0
+S6. not well formed, yet accepted: 0
+S7. written to the standard's notation with something dropped: 0
+S8. the reference calculator does not agree: 0
+S9. spoiled on purpose, yet passed: 0
+
+RESULT: PASS (0 differences)

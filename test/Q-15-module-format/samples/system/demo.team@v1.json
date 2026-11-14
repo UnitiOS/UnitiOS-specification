@@ -1,0 +1,465 @@
+{
+  "module": "demo/team",
+  "version": "v1",
+  "forms": {"module": "1", "concept": "1", "property": "1", "applies_to": "1", "action_kind": "1", "example": "1", "formula": "1"},
+  "applies_to": {
+    "Team": {"members": {}, "lead": {}}
+  },
+  "content": {
+    "Team": {"form": "concept", "label": {"en": "Team"}},
+    "Person": {"form": "concept", "label": {"en": "Person"}},
+    "members": {
+      "form": "property",
+      "label": {"en": "Members"},
+      "type": {"type": "reference", "to": "Person", "many": true},
+      "personal": false
+    },
+    "lead": {
+      "form": "property",
+      "label": {"en": "Lead"},
+      "type": {"type": "reference", "to": "Person"},
+      "personal": false
+    },
+
+    "set_members": {
+      "form": "action_kind",
+      "label": {"en": "Set the members of a team"},
+      "definition": {"en": "The list given is the team from now on. Who is on it already is not touched."},
+      "entities": {"team": {"concept": "Team", "is": "existing"}},
+      "given": {"members": {"entity": "team", "property": "members", "required": true, "many": true}}
+    },
+    "add_members": {
+      "form": "action_kind",
+      "label": {"en": "Add members to a team"},
+      "entities": {"team": {"concept": "Team", "is": "existing"}},
+      "given": {"members": {"entity": "team", "property": "members", "required": true, "many": true, "mode": "add"}}
+    },
+    "remove_member": {
+      "form": "action_kind",
+      "label": {"en": "Remove a member from a team"},
+      "entities": {"team": {"concept": "Team", "is": "existing"}},
+      "given": {"member": {"entity": "team", "property": "members", "required": true, "mode": "end"}}
+    },
+    "strike_member": {
+      "form": "action_kind",
+      "label": {"en": "Strike a member recorded by mistake"},
+      "definition": {"en": "The person was never a member. Not the same as leaving."},
+      "entities": {"team": {"concept": "Team", "is": "existing"}},
+      "given": {"member": {"entity": "team", "property": "members", "required": true, "mode": "retract"}}
+    },
+    "appoint_lead": {
+      "form": "action_kind",
+      "label": {"en": "Appoint the lead of a team"},
+      "entities": {"team": {"concept": "Team", "is": "existing"}},
+      "given": {"lead": {"entity": "team", "property": "lead", "required": true}}
+    },
+    "release_lead": {
+      "form": "action_kind",
+      "label": {"en": "Release the lead of a team"},
+      "entities": {"team": {"concept": "Team", "is": "existing"}},
+      "fixed": {"team": {"lead": {"mode": "end"}}}
+    },
+    "correct_lead": {
+      "form": "action_kind",
+      "label": {"en": "Correct the lead recorded for a team"},
+      "definition": {"en": "The lead recorded was never the lead. Not the same as a new lead."},
+      "entities": {"team": {"concept": "Team", "is": "existing"}},
+      "given": {"lead": {"entity": "team", "property": "lead", "required": true, "mode": "correct"}}
+    },
+    "strike_lead": {
+      "form": "action_kind",
+      "label": {"en": "Strike a lead recorded by mistake"},
+      "entities": {"team": {"concept": "Team", "is": "existing"}},
+      "fixed": {"team": {"lead": {"mode": "retract"}}}
+    },
+
+    "a_new_roster": {
+      "form": "example",
+      "kind": "call",
+      "title": "Replace all: one leaves, one joins, one stays untouched",
+      "domain": "organisation",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-01",
+        "rows": [
+          {"label": "t", "entity": "support", "property": "type", "value": {"concept": "Team"}, "valid": "2026-10-01"},
+          {"label": "pa", "entity": "ana", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "pb", "entity": "budi", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "pc", "entity": "citra", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "m1", "entity": "support", "property": "members", "value": {"entity": "ana"}, "valid": "2026-10-01"},
+          {"label": "m2", "entity": "support", "property": "members", "value": {"entity": "budi"}, "valid": "2026-10-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "set_members",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"team": [{"id": "support", "given": {"members": [{"entity": "budi"}, {"entity": "citra"}]}}]},
+        "result": {"recorded": [
+          {"entity": "support", "property": "members", "value": {"entity": "ana"}, "ended": true},
+          {"entity": "support", "property": "members", "value": {"entity": "citra"}, "added": true}
+        ]}
+      },
+      "questions": [
+        {"entity": "support", "property": "members", "T": "2026-10-11", "R": "2026-10-13",
+         "result": {"value": {"op": "list", "members": [{"op": "name", "name": "ana"}, {"op": "name", "name": "budi"}]}}},
+        {"entity": "support", "property": "members", "T": "2026-10-12", "R": "2026-10-13",
+         "result": {"value": {"op": "list", "members": [{"op": "name", "name": "budi"}, {"op": "name", "name": "citra"}]}}}
+      ]
+    },
+    "an_empty_roster": {
+      "form": "example",
+      "kind": "call",
+      "title": "Replace all with nothing: every member ends",
+      "domain": "organisation",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-01",
+        "rows": [
+          {"label": "t", "entity": "support", "property": "type", "value": {"concept": "Team"}, "valid": "2026-10-01"},
+          {"label": "pa", "entity": "ana", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "m1", "entity": "support", "property": "members", "value": {"entity": "ana"}, "valid": "2026-10-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "set_members",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"team": [{"id": "support", "given": {"members": []}}]},
+        "result": {"recorded": [
+          {"entity": "support", "property": "members", "value": {"entity": "ana"}, "ended": true}
+        ]}
+      }
+    },
+    "two_join_at_once": {
+      "form": "example",
+      "kind": "call",
+      "title": "Several values in one call; the member already there stays",
+      "domain": "organisation",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-01",
+        "rows": [
+          {"label": "t", "entity": "support", "property": "type", "value": {"concept": "Team"}, "valid": "2026-10-01"},
+          {"label": "pa", "entity": "ana", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "pb", "entity": "budi", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "pc", "entity": "citra", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "m1", "entity": "support", "property": "members", "value": {"entity": "ana"}, "valid": "2026-10-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "add_members",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"team": [{"id": "support", "given": {"members": [{"entity": "budi"}, {"entity": "citra"}]}}]},
+        "result": {"recorded": [
+          {"entity": "support", "property": "members", "value": {"entity": "budi"}, "added": true},
+          {"entity": "support", "property": "members", "value": {"entity": "citra"}, "added": true}
+        ]}
+      }
+    },
+    "ana_added_twice": {
+      "form": "example",
+      "kind": "call",
+      "title": "A value already there is added again: two members, by the standard",
+      "explanation": "The kind of action judges nothing, and the standard reads a property with many values fact by fact. A module that wants each member once says so in a constraint.",
+      "domain": "organisation",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-01",
+        "rows": [
+          {"label": "t", "entity": "support", "property": "type", "value": {"concept": "Team"}, "valid": "2026-10-01"},
+          {"label": "pa", "entity": "ana", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "m1", "entity": "support", "property": "members", "value": {"entity": "ana"}, "valid": "2026-10-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "add_members",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"team": [{"id": "support", "given": {"members": [{"entity": "ana"}]}}]},
+        "result": {"recorded": [
+          {"entity": "support", "property": "members", "value": {"entity": "ana"}, "added": true}
+        ]}
+      },
+      "questions": [
+        {"entity": "support", "property": "members", "T": "2026-10-20", "R": "2026-10-13",
+         "result": {"value": {"op": "list", "members": [{"op": "name", "name": "ana"}, {"op": "name", "name": "ana"}]}}}
+      ]
+    },
+    "ana_leaves": {
+      "form": "example",
+      "kind": "call",
+      "title": "One member less; the other stays",
+      "domain": "organisation",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-01",
+        "rows": [
+          {"label": "t", "entity": "support", "property": "type", "value": {"concept": "Team"}, "valid": "2026-10-01"},
+          {"label": "pa", "entity": "ana", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "pb", "entity": "budi", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "m1", "entity": "support", "property": "members", "value": {"entity": "ana"}, "valid": "2026-10-01"},
+          {"label": "m2", "entity": "support", "property": "members", "value": {"entity": "budi"}, "valid": "2026-10-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "remove_member",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"team": [{"id": "support", "given": {"member": {"entity": "ana"}}}]},
+        "result": {"recorded": [
+          {"entity": "support", "property": "members", "value": {"entity": "ana"}, "ended": true}
+        ]}
+      },
+      "questions": [
+        {"entity": "support", "property": "members", "T": "2026-10-20", "R": "2026-10-13",
+         "result": {"value": {"op": "list", "members": [{"op": "name", "name": "budi"}]}}}
+      ]
+    },
+    "never_a_member": {
+      "form": "example",
+      "kind": "call",
+      "title": "A member recorded by mistake is struck, with a reason",
+      "domain": "organisation",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-01",
+        "rows": [
+          {"label": "t", "entity": "support", "property": "type", "value": {"concept": "Team"}, "valid": "2026-10-01"},
+          {"label": "pa", "entity": "ana", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "pb", "entity": "budi", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "m1", "entity": "support", "property": "members", "value": {"entity": "ana"}, "valid": "2026-10-01"},
+          {"label": "m2", "entity": "support", "property": "members", "value": {"entity": "budi"}, "valid": "2026-10-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "strike_member",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "reason": "Entered on the wrong team",
+        "entities": {"team": [{"id": "support", "given": {"member": {"entity": "budi"}}}]},
+        "result": {"recorded": [
+          {"entity": "support", "property": "members", "value": {"entity": "budi"}, "retracted": true}
+        ]}
+      },
+      "questions": [
+        {"entity": "support", "property": "members", "T": "2026-10-05", "R": "2026-10-13",
+         "result": {"value": {"op": "list", "members": [{"op": "name", "name": "ana"}]}}}
+      ]
+    },
+    "the_first_lead": {
+      "form": "example",
+      "kind": "call",
+      "title": "Set, with no value in force: a statement",
+      "domain": "organisation",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-01",
+        "rows": [
+          {"label": "t", "entity": "support", "property": "type", "value": {"concept": "Team"}, "valid": "2026-10-01"},
+          {"label": "pa", "entity": "ana", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "appoint_lead",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"team": [{"id": "support", "given": {"lead": {"entity": "ana"}}}]},
+        "result": {"recorded": [
+          {"entity": "support", "property": "lead", "value": {"entity": "ana"}}
+        ]}
+      }
+    },
+    "a_new_lead": {
+      "form": "example",
+      "kind": "call",
+      "title": "Set, with a value in force: it is replaced",
+      "domain": "organisation",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-01",
+        "rows": [
+          {"label": "t", "entity": "support", "property": "type", "value": {"concept": "Team"}, "valid": "2026-10-01"},
+          {"label": "pa", "entity": "ana", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "pb", "entity": "budi", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "l1", "entity": "support", "property": "lead", "value": {"entity": "ana"}, "valid": "2026-10-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "appoint_lead",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"team": [{"id": "support", "given": {"lead": {"entity": "budi"}}}]},
+        "result": {"recorded": [
+          {"entity": "support", "property": "lead", "value": {"entity": "budi"}}
+        ]}
+      },
+      "questions": [
+        {"entity": "support", "property": "lead", "T": "2026-10-11", "R": "2026-10-13",
+         "result": {"value": {"op": "name", "name": "ana"}}},
+        {"entity": "support", "property": "lead", "T": "2026-10-12", "R": "2026-10-13",
+         "result": {"value": {"op": "name", "name": "budi"}}}
+      ]
+    },
+    "the_same_lead_again": {
+      "form": "example",
+      "kind": "call",
+      "title": "Set, with the value already in force: still recorded",
+      "domain": "organisation",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-01",
+        "rows": [
+          {"label": "t", "entity": "support", "property": "type", "value": {"concept": "Team"}, "valid": "2026-10-01"},
+          {"label": "pa", "entity": "ana", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "l1", "entity": "support", "property": "lead", "value": {"entity": "ana"}, "valid": "2026-10-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "appoint_lead",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"team": [{"id": "support", "given": {"lead": {"entity": "ana"}}}]},
+        "result": {"recorded": [
+          {"entity": "support", "property": "lead", "value": {"entity": "ana"}}
+        ]}
+      }
+    },
+    "a_lead_learned_later": {
+      "form": "example",
+      "kind": "call",
+      "title": "Set in the past, between two known values",
+      "explanation": "Ana led from January and Citra from November. It is learned later that Budi led from June. The value in force in June is Ana's, so that is the one replaced; Citra's stays.",
+      "domain": "organisation",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-11-01",
+        "rows": [
+          {"label": "t", "entity": "support", "property": "type", "value": {"concept": "Team"}, "valid": "2026-01-01"},
+          {"label": "pa", "entity": "ana", "property": "type", "value": {"concept": "Person"}, "valid": "2026-01-01"},
+          {"label": "pb", "entity": "budi", "property": "type", "value": {"concept": "Person"}, "valid": "2026-01-01"},
+          {"label": "pc", "entity": "citra", "property": "type", "value": {"concept": "Person"}, "valid": "2026-01-01"},
+          {"label": "l1", "entity": "support", "property": "lead", "value": {"entity": "ana"}, "valid": "2026-01-01"},
+          {"label": "l2", "entity": "support", "property": "lead", "value": {"entity": "citra"}, "valid": "2026-11-01", "kind": "replacement", "target": "l1"}
+        ]
+      },
+      "call": {
+        "action_kind": "appoint_lead",
+        "recorded": "2026-11-20T10:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-06-01",
+        "entities": {"team": [{"id": "support", "given": {"lead": {"entity": "budi"}}}]},
+        "result": {"recorded": [
+          {"entity": "support", "property": "lead", "value": {"entity": "budi"}}
+        ]}
+      },
+      "questions": [
+        {"entity": "support", "property": "lead", "T": "2026-07-01", "R": "2026-11-21",
+         "result": {"value": {"op": "name", "name": "budi"}}},
+        {"entity": "support", "property": "lead", "T": "2026-12-01", "R": "2026-11-21",
+         "result": {"value": {"op": "name", "name": "citra"}}}
+      ]
+    },
+    "the_lead_steps_down": {
+      "form": "example",
+      "kind": "call",
+      "title": "End the value of a property with one value",
+      "domain": "organisation",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-01",
+        "rows": [
+          {"label": "t", "entity": "support", "property": "type", "value": {"concept": "Team"}, "valid": "2026-10-01"},
+          {"label": "pa", "entity": "ana", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "l1", "entity": "support", "property": "lead", "value": {"entity": "ana"}, "valid": "2026-10-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "release_lead",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"team": [{"id": "support"}]},
+        "result": {"recorded": [
+          {"entity": "support", "property": "lead", "ended": true}
+        ]}
+      },
+      "questions": [
+        {"entity": "support", "property": "lead", "T": "2026-10-20", "R": "2026-10-13", "result": {"empty": true}}
+      ]
+    },
+    "the_lead_was_mistyped": {
+      "form": "example",
+      "kind": "call",
+      "title": "Correct: the value in force was never true",
+      "explanation": "Ana was recorded as lead from 1 October; it was Budi all along. The correction keeps the date of the fact it corrects.",
+      "domain": "organisation",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-01",
+        "rows": [
+          {"label": "t", "entity": "support", "property": "type", "value": {"concept": "Team"}, "valid": "2026-10-01"},
+          {"label": "pa", "entity": "ana", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "pb", "entity": "budi", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "l1", "entity": "support", "property": "lead", "value": {"entity": "ana"}, "valid": "2026-10-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "correct_lead",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "reason": "Typing mistake",
+        "entities": {"team": [{"id": "support", "given": {"lead": {"entity": "budi"}}}]},
+        "result": {"recorded": [
+          {"entity": "support", "property": "lead", "value": {"entity": "budi"}, "corrected": true}
+        ]}
+      },
+      "questions": [
+        {"entity": "support", "property": "lead", "T": "2026-10-05", "R": "2026-10-13",
+         "result": {"value": {"op": "name", "name": "budi"}}},
+        {"entity": "support", "property": "lead", "T": "2026-10-05", "R": "2026-10-06",
+         "result": {"value": {"op": "name", "name": "ana"}}}
+      ]
+    },
+    "no_lead_after_all": {
+      "form": "example",
+      "kind": "call",
+      "title": "Retract: never true, and nothing instead",
+      "domain": "organisation",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-01",
+        "rows": [
+          {"label": "t", "entity": "support", "property": "type", "value": {"concept": "Team"}, "valid": "2026-10-01"},
+          {"label": "pa", "entity": "ana", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "l1", "entity": "support", "property": "lead", "value": {"entity": "ana"}, "valid": "2026-10-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "strike_lead",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "reason": "Recorded on the wrong team",
+        "entities": {"team": [{"id": "support"}]},
+        "result": {"recorded": [
+          {"entity": "support", "property": "lead", "retracted": true}
+        ]}
+      },
+      "questions": [
+        {"entity": "support", "property": "lead", "T": "2026-10-05", "R": "2026-10-13", "result": {"empty": true}}
+      ]
+    }
+  }
+}

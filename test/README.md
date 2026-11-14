@@ -27,3 +27,4 @@ When the session closes, the rules above hold again unchanged.
 | Check | Question | Status |
 |---|---|---|
 | [`Q-15-rust-gate/`](Q-15-rust-gate/README.md) | Can the core be written in Rust? Step 1 of the joint session's six steps (D-126) | **Passed**, run 13 Nov 2026 (D-129); the measure of pauses restated (D-130) |
+| [`Q-15-module-format/`](Q-15-module-format/README.md) | Does the module text in JSON hold every form without changing its meaning? Step 2 of the joint session's six steps (D-127) | **In progress**, started 14 Nov 2026. The standard's forms: seven proofs, no difference. The system's forms: the mark for settings and the kind of action drafted, with the rule from a call to facts; nine proofs, no difference, and the standard's reference calculator accepts the facts; five forms not yet drafted |

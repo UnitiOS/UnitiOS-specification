@@ -1,0 +1,328 @@
+{
+  "module": "demo/registry",
+  "version": "v1",
+  "forms": {"module": "1", "concept": "1", "property": "1", "choice_list": "1", "applies_to": "1", "action_kind": "1", "example": "1", "formula": "1"},
+  "applies_to": {
+    "Party": {"name": {}, "former_identifier": {}},
+    "Person": {"birth_date": {}},
+    "Organization": {"tax_number": {}},
+    "Purchase": {"supplier": {}, "status": {}, "requested_by": {}, "approved_by": {}}
+  },
+  "content": {
+    "Party": {"form": "concept", "label": {"en": "Party"}},
+    "Person": {"form": "concept", "label": {"en": "Person"}, "parent": "Party"},
+    "Organization": {"form": "concept", "label": {"en": "Organization"}, "parent": "Party"},
+    "Purchase": {"form": "concept", "label": {"en": "Purchase"}},
+    "name": {"form": "property", "label": {"en": "Name"}, "type": {"type": "text"}, "personal": true},
+    "birth_date": {"form": "property", "label": {"en": "Date of birth"}, "type": {"type": "date"}, "personal": true},
+    "tax_number": {"form": "property", "label": {"en": "Tax number"}, "type": {"type": "text"}, "personal": false},
+    "former_identifier": {
+      "form": "property",
+      "label": {"en": "Former identifier"},
+      "definition": {"en": "The identifier of a record merged into this one, so that old links still resolve."},
+      "type": {"type": "text", "many": true},
+      "personal": false
+    },
+    "supplier": {"form": "property", "label": {"en": "Supplier"}, "type": {"type": "reference", "to": "Party"}, "personal": false},
+    "status": {"form": "property", "label": {"en": "Status"}, "type": {"type": "choice", "to": "PurchaseStatus"}, "personal": false},
+    "requested_by": {"form": "property", "label": {"en": "Requested by"}, "type": {"type": "reference", "to": "Person"}, "personal": false},
+    "approved_by": {"form": "property", "label": {"en": "Approved by"}, "type": {"type": "reference", "to": "Person"}, "personal": false},
+    "PurchaseStatus": {"form": "choice_list", "kind": "closed", "choices": ["draft", "approved"]},
+
+    "register_party": {
+      "form": "action_kind",
+      "label": {"en": "Register a party"},
+      "definition": {"en": "A person or an organization, by one kind of action: the caller may name the narrower concept."},
+      "entities": {"party": {"concept": "Party", "is": "new", "narrower": true}},
+      "given": {
+        "name": {"entity": "party", "property": "name", "required": true},
+        "birth_date": {"entity": "party", "property": "birth_date"},
+        "tax_number": {"entity": "party", "property": "tax_number"}
+      }
+    },
+    "request_purchase": {
+      "form": "action_kind",
+      "label": {"en": "Request a purchase"},
+      "entities": {"purchase": {"concept": "Purchase", "is": "new"}},
+      "given": {"supplier": {"entity": "purchase", "property": "supplier", "required": true}},
+      "fixed": {"purchase": {
+        "status": {"value": {"choice": "draft"}},
+        "requested_by": {"value": {"call": "actor"}}
+      }}
+    },
+    "approve_purchase": {
+      "form": "action_kind",
+      "label": {"en": "Approve a purchase"},
+      "definition": {"en": "Who approved is the one responsible: the approver if the call names one, otherwise the actor."},
+      "entities": {"purchase": {"concept": "Purchase", "is": "existing"}},
+      "fixed": {"purchase": {
+        "status": {"value": {"choice": "approved"}},
+        "approved_by": {"value": {"call": "responsible"}}
+      }}
+    },
+    "merge_entities": {
+      "form": "action_kind",
+      "label": {"en": "Merge two records of one entity"},
+      "definition": {"en": "The facts are given as written, by a tool or by an agent's proposal: how many there are depends on what refers to the record that goes."},
+      "as_written": true,
+      "reason_required": true
+    },
+
+    "a_person_is_registered": {
+      "form": "example",
+      "kind": "call",
+      "title": "The caller names the narrower concept",
+      "domain": "customer data",
+      "zone": "+07:00",
+      "call": {
+        "action_kind": "register_party",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"party": [{"id": "p1", "concept": "Person", "given": {
+          "name": {"text": "Rina"}, "birth_date": {"date": "1990-05-01"}}}]},
+        "result": {"recorded": [
+          {"entity": "p1", "property": "type", "value": {"concept": "Person"}},
+          {"entity": "p1", "property": "name", "value": {"text": "Rina"}},
+          {"entity": "p1", "property": "birth_date", "value": {"date": "1990-05-01"}}
+        ]}
+      }
+    },
+    "a_company_is_registered": {
+      "form": "example",
+      "kind": "call",
+      "title": "The same kind of action, another narrower concept",
+      "domain": "purchasing",
+      "zone": "+07:00",
+      "call": {
+        "action_kind": "register_party",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"party": [{"id": "c1", "concept": "Organization", "given": {
+          "name": {"text": "Toko Maju"}, "tax_number": {"text": "01.234.567"}}}]},
+        "result": {"recorded": [
+          {"entity": "c1", "property": "type", "value": {"concept": "Organization"}},
+          {"entity": "c1", "property": "name", "value": {"text": "Toko Maju"}},
+          {"entity": "c1", "property": "tax_number", "value": {"text": "01.234.567"}}
+        ]}
+      }
+    },
+    "a_party_and_no_more": {
+      "form": "example",
+      "kind": "call",
+      "title": "No narrower concept named: the concept of the kind",
+      "domain": "customer data",
+      "zone": "+07:00",
+      "call": {
+        "action_kind": "register_party",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"party": [{"id": "x1", "given": {"name": {"text": "Unknown caller"}}}]},
+        "result": {"recorded": [
+          {"entity": "x1", "property": "type", "value": {"concept": "Party"}},
+          {"entity": "x1", "property": "name", "value": {"text": "Unknown caller"}}
+        ]}
+      }
+    },
+    "a_company_with_a_birth_date": {
+      "form": "example",
+      "kind": "call",
+      "title": "A part of one narrower concept, given to another",
+      "explanation": "A date of birth applies to a person. The kind of action judges nothing; the standard's own rule rejects the action.",
+      "domain": "customer data",
+      "zone": "+07:00",
+      "call": {
+        "action_kind": "register_party",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"party": [{"id": "c2", "concept": "Organization", "given": {
+          "name": {"text": "Toko Maju"}, "birth_date": {"date": "1990-05-01"}}}]},
+        "result": {"rejected_by": "CONCEPT-6", "entity": "c2", "at": "2026-10-12"}
+      }
+    },
+    "requested_by_the_actor": {
+      "form": "example",
+      "kind": "call",
+      "title": "A fixed value copied from the call: the actor",
+      "domain": "purchasing",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-01",
+        "rows": [
+          {"label": "pe", "entity": "eva", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "tm", "entity": "toko_maju", "property": "type", "value": {"concept": "Organization"}, "valid": "2026-10-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "request_purchase",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"purchase": [{"id": "po1", "given": {"supplier": {"entity": "toko_maju"}}}]},
+        "result": {"recorded": [
+          {"entity": "po1", "property": "type", "value": {"concept": "Purchase"}},
+          {"entity": "po1", "property": "supplier", "value": {"entity": "toko_maju"}},
+          {"entity": "po1", "property": "status", "value": {"choice": "draft"}},
+          {"entity": "po1", "property": "requested_by", "value": {"entity": "eva"}}
+        ]}
+      }
+    },
+    "an_agent_approves_for_sari": {
+      "form": "example",
+      "kind": "call",
+      "title": "The one responsible is the approver, not the agent that acts",
+      "domain": "purchasing",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-10",
+        "rows": [
+          {"label": "ps", "entity": "sari", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "tp", "entity": "po1", "property": "type", "value": {"concept": "Purchase"}, "valid": "2026-10-10"},
+          {"label": "s1", "entity": "po1", "property": "status", "value": {"choice": "draft"}, "valid": "2026-10-10"}
+        ]
+      },
+      "call": {
+        "action_kind": "approve_purchase",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "buyer_agent",
+        "approver": "sari",
+        "valid": "2026-10-12",
+        "entities": {"purchase": [{"id": "po1"}]},
+        "result": {"recorded": [
+          {"entity": "po1", "property": "status", "value": {"choice": "approved"}},
+          {"entity": "po1", "property": "approved_by", "value": {"entity": "sari"}}
+        ]}
+      },
+      "questions": [
+        {"entity": "po1", "property": "approved_by", "T": "2026-10-12", "R": "2026-10-13",
+         "result": {"value": {"op": "name", "name": "sari"}}}
+      ]
+    },
+    "eva_approves_alone": {
+      "form": "example",
+      "kind": "call",
+      "title": "No approver named: the one responsible is the actor",
+      "domain": "purchasing",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-10",
+        "rows": [
+          {"label": "pe", "entity": "eva", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "tp", "entity": "po1", "property": "type", "value": {"concept": "Purchase"}, "valid": "2026-10-10"},
+          {"label": "s1", "entity": "po1", "property": "status", "value": {"choice": "draft"}, "valid": "2026-10-10"}
+        ]
+      },
+      "call": {
+        "action_kind": "approve_purchase",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"purchase": [{"id": "po1"}]},
+        "result": {"recorded": [
+          {"entity": "po1", "property": "status", "value": {"choice": "approved"}},
+          {"entity": "po1", "property": "approved_by", "value": {"entity": "eva"}}
+        ]}
+      }
+    },
+    "approved_the_day_it_was_requested": {
+      "form": "example",
+      "kind": "call",
+      "title": "Two values on one date, both by date: rejected by the standard",
+      "explanation": "The purchase is a draft from 12 October, and is approved with the valid time 12 October. A replacement must be valid later than what it replaces.",
+      "domain": "purchasing",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-12T08:00:00+07:00",
+        "rows": [
+          {"label": "pe", "entity": "eva", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "tp", "entity": "po1", "property": "type", "value": {"concept": "Purchase"}, "valid": "2026-10-12"},
+          {"label": "s1", "entity": "po1", "property": "status", "value": {"choice": "draft"}, "valid": "2026-10-12"}
+        ]
+      },
+      "call": {
+        "action_kind": "approve_purchase",
+        "recorded": "2026-10-12T10:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"purchase": [{"id": "po1"}]},
+        "result": {"rejected_by": "FACT-10", "entity": "po1", "at": "2026-10-12"}
+      }
+    },
+    "approved_two_hours_later": {
+      "form": "example",
+      "kind": "call",
+      "title": "The same day, with the valid time to the second: recorded",
+      "domain": "purchasing",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-12T08:00:00+07:00",
+        "rows": [
+          {"label": "pe", "entity": "eva", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"},
+          {"label": "tp", "entity": "po1", "property": "type", "value": {"concept": "Purchase"}, "valid": "2026-10-12"},
+          {"label": "s1", "entity": "po1", "property": "status", "value": {"choice": "draft"}, "valid": "2026-10-12"}
+        ]
+      },
+      "call": {
+        "action_kind": "approve_purchase",
+        "recorded": "2026-10-12T10:00:00+07:00",
+        "actor": "eva",
+        "valid": "2026-10-12T10:00:00+07:00",
+        "entities": {"purchase": [{"id": "po1"}]},
+        "result": {"recorded": [
+          {"entity": "po1", "property": "status", "value": {"choice": "approved"}},
+          {"entity": "po1", "property": "approved_by", "value": {"entity": "eva"}}
+        ]}
+      },
+      "questions": [
+        {"entity": "po1", "property": "status", "T": "2026-10-12T09:00:00+07:00", "R": "2026-10-12T11:00:00+07:00",
+         "result": {"value": {"op": "name", "name": "draft"}}},
+        {"entity": "po1", "property": "status", "T": "2026-10-12T11:00:00+07:00", "R": "2026-10-12T11:00:00+07:00",
+         "result": {"value": {"op": "name", "name": "approved"}}}
+      ]
+    },
+    "toko_maju_recorded_twice": {
+      "form": "example",
+      "kind": "accept",
+      "title": "Two records of one shop are merged",
+      "explanation": "Toko Maju was recorded as a, and again as b with a tax number and one purchase. The reference to b is corrected to a, the facts of b are retracted and stated on a where a lacks them, the type of b is retracted, and the identifier of b is kept on a.",
+      "domain": "purchasing",
+      "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-03-05",
+        "rows": [
+          {"label": "ta", "entity": "a", "property": "type", "value": {"concept": "Organization"}, "valid": "2026-01-01"},
+          {"label": "na", "entity": "a", "property": "name", "value": {"text": "Toko Maju"}, "valid": "2026-01-01"},
+          {"label": "tb", "entity": "b", "property": "type", "value": {"concept": "Organization"}, "valid": "2026-03-01"},
+          {"label": "nb", "entity": "b", "property": "name", "value": {"text": "Toko Maju"}, "valid": "2026-03-01"},
+          {"label": "xb", "entity": "b", "property": "tax_number", "value": {"text": "01.234.567"}, "valid": "2026-03-01"},
+          {"label": "tp", "entity": "po1", "property": "type", "value": {"concept": "Purchase"}, "valid": "2026-03-05"},
+          {"label": "sp", "entity": "po1", "property": "supplier", "value": {"entity": "b"}, "valid": "2026-03-05"}
+        ]
+      },
+      "action": {
+        "action_kind": "merge_entities",
+        "recorded": "2026-10-12T09:00:00+07:00",
+        "actor": "eva",
+        "reason": "The same shop, recorded twice",
+        "facts": [
+          {"label": "m1", "entity": "po1", "property": "supplier", "value": {"entity": "a"}, "valid": "2026-03-05", "kind": "correction", "target": "sp"},
+          {"label": "m2", "entity": "b", "property": "name", "valid": "2026-03-01", "kind": "retraction", "target": "nb"},
+          {"label": "m3", "entity": "b", "property": "tax_number", "valid": "2026-03-01", "kind": "retraction", "target": "xb"},
+          {"label": "m4", "entity": "a", "property": "tax_number", "value": {"text": "01.234.567"}, "valid": "2026-03-01"},
+          {"label": "m5", "entity": "b", "property": "type", "valid": "2026-03-01", "kind": "retraction", "target": "tb"},
+          {"label": "m6", "entity": "a", "property": "former_identifier", "value": {"text": "b"}, "valid": "2026-10-12"}
+        ],
+        "result": {"accepted": true}
+      },
+      "questions": [
+        {"entity": "po1", "property": "supplier", "T": "2026-04-01", "R": "2026-10-13",
+         "result": {"value": {"op": "name", "name": "a"}}},
+        {"entity": "a", "property": "tax_number", "T": "2026-04-01", "R": "2026-10-13",
+         "result": {"value": {"op": "value", "value": {"text": "01.234.567"}}}}
+      ]
+    }
+  }
+}

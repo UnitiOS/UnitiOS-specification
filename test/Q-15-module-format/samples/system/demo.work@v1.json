@@ -1,0 +1,127 @@
+{
+  "module": "demo/work",
+  "version": "v1",
+  "forms": {"module": "1", "property": "1", "action_kind": "1", "example": "1"},
+  "content": {
+    "members": {
+      "form": "property",
+      "label": {"en": "Members"},
+      "type": {"type": "reference", "to": "Person", "many": true}
+    },
+    "add_member": {
+      "form": "action_kind",
+      "label": {"en": "Add a member to a team"},
+      "entities": {"team": {"concept": "Team", "is": "existing"}},
+      "given": {"member": {"entity": "team", "property": "members", "required": true, "mode": "add"}}
+    },
+    "remove_member": {
+      "form": "action_kind",
+      "label": {"en": "Remove a member from a team"},
+      "entities": {"team": {"concept": "Team", "is": "existing"}},
+      "given": {"member": {"entity": "team", "property": "members", "required": true, "mode": "end"}}
+    },
+    "release_driver": {
+      "form": "action_kind",
+      "label": {"en": "Release the driver of a shipment"},
+      "definition": {"en": "The shipment has no driver from now on."},
+      "entities": {"shipment": {"concept": "Shipment", "is": "existing"}},
+      "fixed": {"shipment": {"driver": {"mode": "end"}}}
+    },
+    "mark_delivered": {
+      "form": "action_kind",
+      "label": {"en": "Mark shipments as delivered"},
+      "definition": {"en": "Several shipments at once, all or nothing."},
+      "entities": {"shipment": {"concept": "Shipment", "is": "existing", "repeats": true}},
+      "given": {"received_by": {"entity": "shipment", "property": "received_by"}},
+      "fixed": {"shipment": {"status": {"value": {"choice": "delivered"}}}}
+    },
+    "ana_joins_the_team": {
+      "form": "example",
+      "kind": "call",
+      "title": "One more member",
+      "domain": "organisation",
+      "call": {
+        "action_kind": "add_member",
+        "recorded": "2026-10-12T09:00:00+00:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"team": [{"id": "support", "given": {"member": {"entity": "ana"}}}]},
+        "result": {"recorded": [
+          {"entity": "support", "property": "members", "value": {"entity": "ana"}, "added": true}
+        ]}
+      }
+    },
+    "ana_leaves_the_team": {
+      "form": "example",
+      "kind": "call",
+      "title": "One member less; the others stay",
+      "domain": "organisation",
+      "facts": {
+        "recorded": "2026-10-01",
+        "rows": [
+          {"label": "f1", "entity": "support", "property": "type", "value": {"concept": "Team"}, "valid": "2026-10-01"},
+          {"label": "f2", "entity": "support", "property": "members", "value": {"entity": "ana"}, "valid": "2026-10-01"},
+          {"label": "f3", "entity": "support", "property": "members", "value": {"entity": "budi"}, "valid": "2026-10-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "remove_member",
+        "recorded": "2026-10-12T09:00:00+00:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"team": [{"id": "support", "given": {"member": {"entity": "ana"}}}]},
+        "result": {"recorded": [
+          {"entity": "support", "property": "members", "value": {"entity": "ana"}, "ended": true}
+        ]}
+      }
+    },
+    "driver_released": {
+      "form": "example",
+      "kind": "call",
+      "title": "A shipment left without a driver",
+      "domain": "logistics",
+      "facts": {
+        "recorded": "2026-10-01",
+        "rows": [
+          {"label": "f1", "entity": "s7", "property": "type", "value": {"concept": "Shipment"}, "valid": "2026-10-01"},
+          {"label": "f2", "entity": "s7", "property": "driver", "value": {"entity": "joko"}, "valid": "2026-10-01"}
+        ]
+      },
+      "call": {
+        "action_kind": "release_driver",
+        "recorded": "2026-10-12T09:00:00+00:00",
+        "actor": "eva",
+        "valid": "2026-10-12",
+        "entities": {"shipment": [{"id": "s7"}]},
+        "result": {"recorded": [
+          {"entity": "s7", "property": "driver", "ended": true}
+        ]}
+      }
+    },
+    "three_shipments_delivered": {
+      "form": "example",
+      "kind": "call",
+      "title": "Three shipments in one action",
+      "domain": "logistics",
+      "call": {
+        "action_kind": "mark_delivered",
+        "recorded": "2026-10-12T17:00:00+00:00",
+        "actor": "courier_bot",
+        "approver": "eva",
+        "valid": "2026-10-12",
+        "entities": {"shipment": [
+          {"id": "s1", "given": {"received_by": {"text": "Rina"}}},
+          {"id": "s2"},
+          {"id": "s3", "given": {"received_by": {"text": "front desk"}}}
+        ]},
+        "result": {"recorded": [
+          {"entity": "s1", "property": "status", "value": {"choice": "delivered"}},
+          {"entity": "s1", "property": "received_by", "value": {"text": "Rina"}},
+          {"entity": "s2", "property": "status", "value": {"choice": "delivered"}},
+          {"entity": "s3", "property": "status", "value": {"choice": "delivered"}},
+          {"entity": "s3", "property": "received_by", "value": {"text": "front desk"}}
+        ]}
+      }
+    }
+  }
+}

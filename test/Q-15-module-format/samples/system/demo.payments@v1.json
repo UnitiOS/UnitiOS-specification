@@ -1,0 +1,82 @@
+{
+  "module": "demo/payments",
+  "version": "v1",
+  "forms": {"module": "1", "action_kind": "1", "example": "1"},
+  "content": {
+    "record_payment": {
+      "form": "action_kind",
+      "label": {"en": "Record a payment"},
+      "definition": {"en": "A payment received for an invoice. The customer may be new: a web shop's first buyer."},
+      "entities": {
+        "payment": {"concept": "Payment", "is": "new"},
+        "invoice": {"concept": "Invoice", "is": "existing"},
+        "customer": {"concept": "Customer", "is": "existing_or_new"}
+      },
+      "given": {
+        "amount": {"entity": "payment", "property": "amount", "required": true},
+        "outside_number": {"entity": "customer", "property": "outside_number"},
+        "name": {"entity": "customer", "property": "name"}
+      },
+      "fixed": {
+        "payment": {
+          "invoice": {"value": {"entity": "invoice"}},
+          "customer": {"value": {"entity": "customer"}}
+        }
+      }
+    },
+    "payment_of_a_known_customer": {
+      "form": "example",
+      "kind": "call",
+      "title": "The customer is found",
+      "domain": "finance",
+      "zone": "+07:00",
+      "call": {
+        "action_kind": "record_payment",
+        "recorded": "2026-11-01T10:00:00+07:00",
+        "actor": "payment_service",
+        "approver": "eva",
+        "valid": "2026-11-01",
+        "entities": {
+          "payment": [{"id": "p1", "given": {"amount": {"number": "15000", "unit": {"IDR": "1"}}}}],
+          "invoice": [{"id": "inv_7"}],
+          "customer": [{"id": "budi"}]
+        },
+        "result": {"recorded": [
+          {"entity": "p1", "property": "type", "value": {"concept": "Payment"}},
+          {"entity": "p1", "property": "amount", "value": {"number": "15000", "unit": {"IDR": "1"}}},
+          {"entity": "p1", "property": "invoice", "value": {"entity": "inv_7"}},
+          {"entity": "p1", "property": "customer", "value": {"entity": "budi"}}
+        ]}
+      }
+    },
+    "payment_of_a_new_customer": {
+      "form": "example",
+      "kind": "call",
+      "title": "The customer is created in the same action",
+      "domain": "finance",
+      "zone": "+07:00",
+      "call": {
+        "action_kind": "record_payment",
+        "recorded": "2026-11-01T10:00:00+07:00",
+        "actor": "payment_service",
+        "approver": "eva",
+        "valid": "2026-11-01",
+        "entities": {
+          "payment": [{"id": "p2", "given": {"amount": {"number": "99000.5", "unit": {"IDR": "1"}}}}],
+          "invoice": [{"id": "inv_8"}],
+          "customer": [{"id": "c_new", "new": true, "given": {
+            "outside_number": {"text": "cus_123"}, "name": {"text": "Citra", "lang": "id"}}}]
+        },
+        "result": {"recorded": [
+          {"entity": "p2", "property": "type", "value": {"concept": "Payment"}},
+          {"entity": "p2", "property": "amount", "value": {"number": "99000.5", "unit": {"IDR": "1"}}},
+          {"entity": "p2", "property": "invoice", "value": {"entity": "inv_8"}},
+          {"entity": "p2", "property": "customer", "value": {"entity": "c_new"}},
+          {"entity": "c_new", "property": "type", "value": {"concept": "Customer"}},
+          {"entity": "c_new", "property": "outside_number", "value": {"text": "cus_123"}},
+          {"entity": "c_new", "property": "name", "value": {"text": "Citra", "lang": "id"}}
+        ]}
+      }
+    }
+  }
+}
