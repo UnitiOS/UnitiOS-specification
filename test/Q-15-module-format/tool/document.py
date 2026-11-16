@@ -70,12 +70,15 @@ def pretty(doc: dict) -> str:
 
 FORMS = ("concept", "property", "choice_list", "choice", "computed", "helper",
          "constraint", "contribution", "example", "action_kind", "reaction",
-         "outgoing_mapping", "incoming_mapping")
+         "outgoing_mapping", "incoming_mapping", "read_rule")
 # The forms of the system, beside the standard's. `setting` adds two parts to
 # the property card; `action_kind` brings the example of the kind `call`;
 # `reaction` brings the example of the kind `react`; the two mappings bring
-# the examples of the kinds `message_in`, `message_out`, and `answer`.
-SYSTEM_FORMS = ("action_kind", "setting", "reaction", "outgoing_mapping", "incoming_mapping")
+# the examples of the kinds `message_in`, `message_out`, and `answer`;
+# `read_rule` brings the example of the kind `sees`, two values of a formula,
+# and the closed parts of a message out.
+SYSTEM_FORMS = ("action_kind", "setting", "reaction", "outgoing_mapping", "incoming_mapping", "read_rule")
+READ_VALUES = ("reader", "question_time")      # values of a formula, in a read rule only
 CHANNELS = ("http", "email")
 TIME_FORMATS = ("iso_date", "iso_instant", "unix_seconds", "unix_milliseconds")
 # Why a mapping rejects a message, before any action exists.
@@ -128,6 +131,7 @@ _LABEL = re.compile(r"^[a-z][a-z0-9_]*$")
 class _Check:
     def __init__(self):
         self.problems: list[str] = []
+        self.in_read_rule = False
 
     def bad(self, path, message):
         self.problems.append(f"{path}: {message}")
@@ -252,6 +256,10 @@ class _Check:
             parts = {"name": t}
         elif op in ("this", "T", "this_action", "contributions"):
             parts = {}
+        elif op in READ_VALUES:
+            parts = {}
+            if not self.in_read_rule:
+                self.bad(path, f"{op!r} is a value of the condition of a read rule, and of nothing else")
         elif op == "get":
             parts = {"from": n, "name": t, "args": lambda p, v: self.many(p, v, n)}
         elif op == "call":
@@ -342,6 +350,8 @@ class _Check:
             return self.outgoing_mapping(path, x)
         if form == "incoming_mapping":
             return self.incoming_mapping(path, x)
+        if form == "read_rule":
+            return self.read_rule(path, x)
         if form == "concept":
             parts.update({"parent": t})
         elif form == "property":
@@ -589,6 +599,44 @@ class _Check:
         })
         self.obj(path, x, parts)
 
+    # Read rules
+
+    def read_rule(self, path, x):
+        """A read rule: what it applies to - a concept, or properties of a
+        concept by name - whether it closes, and its condition."""
+        def condition(p, v):
+            self.in_read_rule = True
+            try:
+                self.node(p, v)
+            finally:
+                self.in_read_rule = False
+
+        def properties(p, v):
+            self.many(p, v, self.text)
+            if isinstance(v, list) and not v:
+                self.bad(p, "written only where the rule names properties; left out for the whole concept")
+            if isinstance(v, list) and len(set(map(str, v))) != len(v):
+                self.bad(p, "a property named twice")
+
+        parts = self.card_parts()
+        parts.update({
+            "applies_to": lambda p, v: self.obj(p, v, {"concept": self.text, "properties": properties}),
+            "closes": self.flag,
+            "condition": condition,
+        })
+        self.obj(path, x, parts)
+
+    def sees_question(self, path, x):
+        """A question of an example of the kind `sees`: an entity - with a
+        property, or without one for "is it there for the reader" - the two
+        times, and visible or closed."""
+        def result(p, v):
+            self.obj(p, v, {"visible": self.flag, "closed": self.flag})
+            if isinstance(v, dict) and len(v) != 1:
+                self.bad(p, "a result is one of: visible, closed")
+        self.obj(path, x, {"entity": self.text, "property": self.text,
+                           "T": self.time, "R": self.time, "result": result})
+
     def message(self, path, x):
         self.obj(path, x, {"sender": self.text, "received": self.time, "text": self.text})
 
@@ -610,11 +658,23 @@ class _Check:
         t = self.text
         example_value = lambda p, v: self.value(p, v, in_example=True)
         if kind == "message_out":
+            def closed(p, v):
+                self.many(p, v, self.path_of_field)
+                if isinstance(v, list) and not v:
+                    self.bad(p, "written only where a part is closed to the one who receives")
+                if isinstance(v, list) and len({canonical(w) for w in v if isinstance(w, list)}) != len(v):
+                    self.bad(p, "a part named twice")
+
             self.obj(path, x, {
                 "recipient": t, "system": t, "address": self.sendable,
-                "fields": lambda p, v: self.map(p, v, self.content_out)})
+                "fields": lambda p, v: self.map(p, v, self.content_out),
+                "closed": closed})
             if isinstance(x, dict) and "recipient" in x and "system" in x:
                 self.bad(path, "a recipient, or an outside system: not both")
+            if isinstance(x, dict) and "closed" in x:
+                for part in ("fields", "address"):
+                    if part in x:
+                        self.bad(path, f"a message that holds a closed part is not sent: it states no {part!r}")
             return
 
         def given_value(p, v):
@@ -744,7 +804,7 @@ class _Check:
         self.obj(path, x, {
             "form": lambda p, v: None,
             "kind": lambda p, v: self.one_of(
-                p, v, ("compute", "accept", "reject", "call", "react") + MESSAGE_KINDS),
+                p, v, ("compute", "accept", "reject", "call", "react", "sees") + MESSAGE_KINDS),
             "title": t, "explanation": t, "domain": t,
             "zone": lambda p, v: self.text(p, v, _OFFSET),
             "status": lambda p, v: self.one_of(p, v, ("active", "replaced")),
@@ -758,7 +818,9 @@ class _Check:
             "steps": lambda p, v: self.many(p, v, self.step),
             "message": self.message, "send": self.send,
             "result": lambda p, v: self.message_result(p, v, x.get("kind")),
-            "questions": lambda p, v: self.many(p, v, lambda q, w: self.obj(q, w, {
+            "reader": t, "read_at": self.time,
+            "questions": (lambda p, v: self.many(p, v, self.sees_question)) if x.get("kind") == "sees"
+            else lambda p, v: self.many(p, v, lambda q, w: self.obj(q, w, {
                 "entity": t, "property": t, "args": lambda r, s: self.many(r, s, self.node),
                 "T": self.time, "R": self.time, "result": self.result})),
         })
@@ -787,6 +849,14 @@ class _Check:
                 sender = x["message"].get("sender") if isinstance(x.get("message"), dict) else None
                 if x["kind"] == "answer" and sender is not None:
                     self.bad(path, "the sender of an answer is the outside system it was sent to")
+        if isinstance(x, dict):
+            for part in ("reader", "read_at"):
+                if part in x and x.get("kind") != "sees":
+                    self.bad(path, f"only an example of the kind 'sees' has {part!r}")
+            if x.get("kind") == "sees":
+                for part in ("action", "call", "steps", "message", "send", "result"):
+                    if part in x:
+                        self.bad(path, f"an example of the kind 'sees' has questions, and no {part!r}")
         # A label names one fact of its example.
         if isinstance(x, dict):
             parts = [x["facts"].get("rows") if isinstance(x.get("facts"), dict) else None,
@@ -834,7 +904,7 @@ class _Check:
             if c["form"] == "example" and (
                     "call" in c or (isinstance(c.get("action"), dict) and "action_kind" in c["action"])):
                 used.add("action_kind")
-            if "formula" in c or c["form"] in ("example", "reaction"):
+            if "formula" in c or c["form"] in ("example", "reaction", "read_rule"):
                 used.add("formula")
             steps = c.get("steps") if c["form"] == "example" and isinstance(c.get("steps"), list) else []
             if c["form"] == "example" and (c.get("kind") == "react" or "steps" in c):
@@ -851,6 +921,10 @@ class _Check:
                     used.add("action_kind")
             if c["form"] == "example" and c.get("kind") in ("message_out", "answer"):
                 used.add("outgoing_mapping")
+            if c["form"] == "example" and (
+                    c.get("kind") == "sees" or "reader" in c or "read_at" in c
+                    or (isinstance(c.get("result"), dict) and "closed" in c["result"])):
+                used.add("read_rule")
             if c["form"] == "example" and isinstance(c.get("action"), dict) and (
                     "task" in c["action"] or "on_behalf_of" in c["action"]):
                 used.add("action_parts")

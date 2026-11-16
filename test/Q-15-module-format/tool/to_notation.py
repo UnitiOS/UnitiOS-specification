@@ -326,6 +326,8 @@ def module(doc: dict) -> str:
         if c["form"] == "example" and (c.get("kind") in ("message_in", "message_out", "answer")
                                        or any(k in c for k in ("message", "send", "result"))):
             raise CannotWrite(f"{name}: an example of a message is the system's")
+        if c["form"] == "example" and (c.get("kind") == "sees" or "reader" in c or "read_at" in c):
+            raise CannotWrite(f"{name}: an example of the kind 'sees' is the system's")
     for form in ORDER:
         if form == "applies_to":
             for concept, properties in sorted(doc.get("applies_to", {}).items()):

@@ -1,0 +1,513 @@
+{
+  "applies_to": {
+    "Auditor": {
+      "engaged_until": {
+        "required": true
+      }
+    },
+    "Employee": {
+      "restricted": {}
+    }
+  },
+  "content": {
+    "Auditor": {
+      "form": "concept"
+    },
+    "a_closing_that_cannot_tell_closes": {
+      "domain": "hr",
+      "explanation": "Gita has no position recorded. The closing compares her position with 'director': not computable. So her salary is closed, also to personnel staff. The closing names the salary only: the birth date stays open to them.",
+      "facts": {
+        "as_in": "the_organisation_closes_directors_salaries"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "gita",
+          "property": "salary",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "gita",
+          "property": "birth_date",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "gita",
+          "result": {
+            "visible": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "hana",
+      "title": "A closing whose condition cannot be computed closes - for everyone",
+      "zone": "+07:00"
+    },
+    "a_lead_sees_the_pay_grade_of_the_team": {
+      "applies_to": {
+        "concept": "Employee",
+        "properties": [
+          "pay_grade"
+        ]
+      },
+      "condition": {
+        "a": {
+          "from": {
+            "from": {
+              "op": "this"
+            },
+            "name": "department",
+            "op": "get"
+          },
+          "name": "lead",
+          "op": "get"
+        },
+        "b": {
+          "op": "reader"
+        },
+        "op": "equal"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "A lead sees the pay grade of the team"
+      }
+    },
+    "a_property_opened_without_its_concept": {
+      "domain": "hr",
+      "explanation": "The organisation opens salaries to an engaged auditor, and no rule opens the employees to him. A value is read only where its entity is there for the reader: the rule is dead.",
+      "facts": {
+        "as_in": "the_organisation_closes_directors_salaries"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "salary",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "result": {
+            "closed": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "auditor",
+      "title": "A rule that opens a property and not its concept opens nothing",
+      "zone": "+07:00"
+    },
+    "a_restricted_record_is_closed": {
+      "domain": "hr",
+      "explanation": "Eko's record is restricted. To a colleague he is not there at all: not in a list, and no property, the name included.",
+      "facts": {
+        "as_in": "the_organisation_closes_directors_salaries"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "eko",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "eko",
+          "property": "full_name",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "eko",
+          "property": "department",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "sari",
+          "result": {
+            "visible": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "ani",
+      "title": "A closing for the concept closes the whole entity",
+      "zone": "+07:00"
+    },
+    "and_to_no_one_else": {
+      "domain": "hr",
+      "explanation": "Personnel staff still see the salary of a director.",
+      "facts": {
+        "as_in": "the_organisation_closes_directors_salaries"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "dewi",
+          "property": "salary",
+          "result": {
+            "visible": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "hana",
+      "title": "The closing holds for finance staff only",
+      "zone": "+07:00"
+    },
+    "auditors_see_salaries": {
+      "applies_to": {
+        "concept": "Employee",
+        "properties": [
+          "salary"
+        ]
+      },
+      "condition": {
+        "a": {
+          "op": "T"
+        },
+        "b": {
+          "from": {
+            "op": "reader"
+          },
+          "name": "engaged_until",
+          "op": "get"
+        },
+        "op": "less"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "An engaged auditor sees the salaries"
+      }
+    },
+    "directors_salaries_are_closed_to_finance": {
+      "applies_to": {
+        "concept": "Employee",
+        "properties": [
+          "salary"
+        ]
+      },
+      "closes": true,
+      "condition": {
+        "a": {
+          "a": {
+            "from": {
+              "op": "this"
+            },
+            "name": "position",
+            "op": "get"
+          },
+          "b": {
+            "name": "director",
+            "op": "name"
+          },
+          "op": "equal"
+        },
+        "b": {
+          "a": {
+            "from": {
+              "from": {
+                "op": "reader"
+              },
+              "name": "department",
+              "op": "get"
+            },
+            "name": "function",
+            "op": "get"
+          },
+          "b": {
+            "name": "finance",
+            "op": "name"
+          },
+          "op": "equal"
+        },
+        "op": "and"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "Directors' salaries are closed to finance staff"
+      }
+    },
+    "engaged_until": {
+      "form": "property",
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "personnel_see_a_restricted_record": {
+      "domain": "hr",
+      "explanation": "The closing does not hold for them.",
+      "facts": {
+        "as_in": "the_organisation_closes_directors_salaries"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "eko",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "eko",
+          "property": "salary",
+          "result": {
+            "visible": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "hana",
+      "title": "The same record, for personnel staff",
+      "zone": "+07:00"
+    },
+    "restricted": {
+      "form": "property",
+      "personal": false,
+      "type": {
+        "type": "yes_no"
+      }
+    },
+    "restricted_records_are_closed": {
+      "applies_to": {
+        "concept": "Employee"
+      },
+      "closes": true,
+      "condition": {
+        "a": {
+          "a": {
+            "args": [
+              {
+                "from": {
+                  "op": "this"
+                },
+                "name": "restricted",
+                "op": "get"
+              }
+            ],
+            "name": "exists",
+            "op": "call"
+          },
+          "b": {
+            "from": {
+              "op": "this"
+            },
+            "name": "restricted",
+            "op": "get"
+          },
+          "op": "and"
+        },
+        "b": {
+          "a": {
+            "from": {
+              "from": {
+                "op": "reader"
+              },
+              "name": "department",
+              "op": "get"
+            },
+            "name": "function",
+            "op": "get"
+          },
+          "b": {
+            "name": "personnel",
+            "op": "name"
+          },
+          "op": "not_equal"
+        },
+        "op": "and"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "A restricted record is closed to all but personnel"
+      }
+    },
+    "the_organisation_adds_an_opening": {
+      "domain": "hr",
+      "explanation": "The pay grade is of the payroll module; the organisation opens it to the lead of the team. The rule names the pay grade only: the mark 'restricted', of the organisation's own module, is opened by no rule.",
+      "facts": {
+        "as_in": "the_organisation_closes_directors_salaries"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "pay_grade",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "hana",
+          "property": "pay_grade",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "restricted",
+          "result": {
+            "closed": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "sari",
+      "title": "The organisation adds an opening",
+      "zone": "+07:00"
+    },
+    "the_organisation_closes_directors_salaries": {
+      "domain": "hr",
+      "explanation": "The payroll module opens salaries to finance staff. The organisation's own module closes the salary of a director to them. Nothing else of the director is closed.",
+      "facts": {
+        "as_in": "finance_staff_read_the_payroll",
+        "rows": [
+          {
+            "entity": "eko",
+            "label": "a1",
+            "property": "restricted",
+            "recorded": "2026-01-02T09:00:00+07:00",
+            "valid": "2026-01-01",
+            "value": {
+              "yes_no": true
+            }
+          },
+          {
+            "entity": "auditor",
+            "label": "a2",
+            "property": "type",
+            "recorded": "2026-01-02T09:00:00+07:00",
+            "valid": "2026-01-01",
+            "value": {
+              "concept": "Auditor"
+            }
+          },
+          {
+            "entity": "auditor",
+            "label": "a3",
+            "property": "engaged_until",
+            "recorded": "2026-01-02T09:00:00+07:00",
+            "valid": "2026-01-01",
+            "value": {
+              "date": "2026-12-31"
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "dewi",
+          "property": "salary",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "dewi",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "dewi",
+          "property": "pay_grade",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "dewi",
+          "property": "bank_account",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "salary",
+          "result": {
+            "visible": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "fina",
+      "title": "The organisation closes, and a closing wins over every opening",
+      "zone": "+07:00"
+    }
+  },
+  "forms": {
+    "applies_to": "1",
+    "concept": "1",
+    "example": "1",
+    "formula": "1",
+    "module": "1",
+    "property": "1",
+    "read_rule": "1"
+  },
+  "module": "nusantara/app",
+  "uses": {
+    "demo/hr": "v1",
+    "demo/payroll": "v1"
+  },
+  "version": "v1"
+}

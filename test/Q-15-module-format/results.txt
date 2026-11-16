@@ -210,3 +210,47 @@ M9. half-done draft refused: 0
 M9. not well formed, yet accepted: 0
 
 RESULT: PASS (0 differences)
+
+V3. answers: no rule opens the entity: 20
+V3. answers: no rule opens the property: 14
+V3. answers: open: 72
+V3. answers: the entity is not there for the reader: 13
+V3. answers: the organisation closes the entity: 3
+V3. answers: the organisation closes the property: 4
+V3. questions: 126
+V4. fields judged: 23
+V4. messages: 5
+V4. messages not sent: 2
+V4. messages released: 3
+V5. concepts that no rule opens: 1
+V5. openings of personal data: 12
+V5. openings on another owner's content: 4
+V6. changes of a rule tried: 100
+V6. dead rules, as expected: 1
+V6. read rules tried: 37
+V7. answers stated the other way: 126
+V7. faults planted by hand: 35
+V7. readings of the stand-in turned the other way: 7
+V8. not well formed, tried: 41
+conditions asked of the reference calculator: 372
+conditions not computable: 3
+documents: 6
+examples: message_out: 5
+examples: sees: 28
+read rules: 37
+read rules that close: 3
+read rules that name properties: 15
+sets of modules: 4
+
+V1. not well formed: 0
+V2. fingerprint differs in another writing: 0
+V3. an answer is not what its example states: 0
+V4. a message is not what its example states: 0
+V5. not as expected at installing: 0
+V6. a rule is not proved by an example: 0
+V7. fault not caught: 0
+V8. half-done draft refused: 0
+V8. not well formed, yet accepted: 0
+V9. written back, though it cannot be: 0
+
+RESULT: PASS (0 differences)

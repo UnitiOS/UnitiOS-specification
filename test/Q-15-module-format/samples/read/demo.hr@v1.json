@@ -1,0 +1,1315 @@
+{
+  "applies_to": {
+    "Department": {
+      "function": {
+        "required": true
+      },
+      "lead": {}
+    },
+    "Employee": {
+      "birth_date": {},
+      "department": {},
+      "full_name": {
+        "required": true
+      },
+      "position": {},
+      "salary": {}
+    }
+  },
+  "content": {
+    "Department": {
+      "form": "concept"
+    },
+    "Employee": {
+      "form": "concept"
+    },
+    "Function": {
+      "choices": [
+        "personnel",
+        "finance",
+        "sales"
+      ],
+      "form": "choice_list",
+      "kind": "closed"
+    },
+    "Intern": {
+      "form": "concept",
+      "parent": "Employee"
+    },
+    "Position": {
+      "choices": [
+        "staff",
+        "director"
+      ],
+      "form": "choice_list",
+      "kind": "closed"
+    },
+    "a_colleague_sees_what_is_open": {
+      "domain": "hr",
+      "explanation": "The rule for the concept opens the department and the position. The name is personal and a rule names it. The salary and the birth date are personal and no rule opens them to a colleague. Her own salary is opened by the rule for one's own data.",
+      "facts": {
+        "recorded": "2026-01-02T09:00:00+07:00",
+        "rows": [
+          {
+            "entity": "d_personnel",
+            "label": "c1",
+            "property": "type",
+            "valid": "2026-01-01",
+            "value": {
+              "concept": "Department"
+            }
+          },
+          {
+            "entity": "d_personnel",
+            "label": "c2",
+            "property": "function",
+            "valid": "2026-01-01",
+            "value": {
+              "choice": "personnel"
+            }
+          },
+          {
+            "entity": "d_personnel",
+            "label": "c3",
+            "property": "lead",
+            "valid": "2026-01-01",
+            "value": {
+              "entity": "hana"
+            }
+          },
+          {
+            "entity": "d_finance",
+            "label": "c4",
+            "property": "type",
+            "valid": "2026-01-01",
+            "value": {
+              "concept": "Department"
+            }
+          },
+          {
+            "entity": "d_finance",
+            "label": "c5",
+            "property": "function",
+            "valid": "2026-01-01",
+            "value": {
+              "choice": "finance"
+            }
+          },
+          {
+            "entity": "d_finance",
+            "label": "c6",
+            "property": "lead",
+            "valid": "2026-01-01",
+            "value": {
+              "entity": "fina"
+            }
+          },
+          {
+            "entity": "d_sales",
+            "label": "c7",
+            "property": "type",
+            "valid": "2026-01-01",
+            "value": {
+              "concept": "Department"
+            }
+          },
+          {
+            "entity": "d_sales",
+            "label": "c8",
+            "property": "function",
+            "valid": "2026-01-01",
+            "value": {
+              "choice": "sales"
+            }
+          },
+          {
+            "entity": "d_sales",
+            "label": "c9",
+            "property": "lead",
+            "valid": "2026-01-01",
+            "value": {
+              "entity": "dewi"
+            }
+          },
+          {
+            "entity": "d_sales",
+            "label": "c10",
+            "property": "lead",
+            "recorded": "2026-06-01T09:00:00+07:00",
+            "valid": "2026-06-01",
+            "value": {
+              "entity": "sari"
+            }
+          },
+          {
+            "entity": "hana",
+            "label": "c11",
+            "property": "type",
+            "valid": "2026-01-01",
+            "value": {
+              "concept": "Employee"
+            }
+          },
+          {
+            "entity": "hana",
+            "label": "c12",
+            "property": "full_name",
+            "valid": "2026-01-01",
+            "value": {
+              "text": "Hana"
+            }
+          },
+          {
+            "entity": "hana",
+            "label": "c13",
+            "property": "birth_date",
+            "valid": "2026-01-01",
+            "value": {
+              "date": "1985-03-02"
+            }
+          },
+          {
+            "entity": "hana",
+            "label": "c14",
+            "property": "salary",
+            "valid": "2026-01-01",
+            "value": {
+              "number": "12000000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "hana",
+            "label": "c15",
+            "property": "department",
+            "valid": "2026-01-01",
+            "value": {
+              "entity": "d_personnel"
+            }
+          },
+          {
+            "entity": "hana",
+            "label": "c16",
+            "property": "position",
+            "valid": "2026-01-01",
+            "value": {
+              "choice": "staff"
+            }
+          },
+          {
+            "entity": "fina",
+            "label": "c17",
+            "property": "type",
+            "valid": "2026-01-01",
+            "value": {
+              "concept": "Employee"
+            }
+          },
+          {
+            "entity": "fina",
+            "label": "c18",
+            "property": "full_name",
+            "valid": "2026-01-01",
+            "value": {
+              "text": "Fina"
+            }
+          },
+          {
+            "entity": "fina",
+            "label": "c19",
+            "property": "birth_date",
+            "valid": "2026-01-01",
+            "value": {
+              "date": "1988-11-30"
+            }
+          },
+          {
+            "entity": "fina",
+            "label": "c20",
+            "property": "salary",
+            "valid": "2026-01-01",
+            "value": {
+              "number": "11000000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "fina",
+            "label": "c21",
+            "property": "department",
+            "valid": "2026-01-01",
+            "value": {
+              "entity": "d_finance"
+            }
+          },
+          {
+            "entity": "fina",
+            "label": "c22",
+            "property": "position",
+            "valid": "2026-01-01",
+            "value": {
+              "choice": "staff"
+            }
+          },
+          {
+            "entity": "sari",
+            "label": "c23",
+            "property": "type",
+            "valid": "2026-01-01",
+            "value": {
+              "concept": "Employee"
+            }
+          },
+          {
+            "entity": "sari",
+            "label": "c24",
+            "property": "full_name",
+            "valid": "2026-01-01",
+            "value": {
+              "text": "Sari"
+            }
+          },
+          {
+            "entity": "sari",
+            "label": "c25",
+            "property": "birth_date",
+            "valid": "2026-01-01",
+            "value": {
+              "date": "1984-01-15"
+            }
+          },
+          {
+            "entity": "sari",
+            "label": "c26",
+            "property": "salary",
+            "valid": "2026-01-01",
+            "value": {
+              "number": "15000000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "sari",
+            "label": "c27",
+            "property": "department",
+            "valid": "2026-01-01",
+            "value": {
+              "entity": "d_sales"
+            }
+          },
+          {
+            "entity": "sari",
+            "label": "c28",
+            "property": "position",
+            "valid": "2026-01-01",
+            "value": {
+              "choice": "staff"
+            }
+          },
+          {
+            "entity": "ani",
+            "label": "c29",
+            "property": "type",
+            "valid": "2026-01-01",
+            "value": {
+              "concept": "Employee"
+            }
+          },
+          {
+            "entity": "ani",
+            "label": "c30",
+            "property": "full_name",
+            "valid": "2026-01-01",
+            "value": {
+              "text": "Ani"
+            }
+          },
+          {
+            "entity": "ani",
+            "label": "c31",
+            "property": "birth_date",
+            "valid": "2026-01-01",
+            "value": {
+              "date": "1995-07-21"
+            }
+          },
+          {
+            "entity": "ani",
+            "label": "c32",
+            "property": "salary",
+            "valid": "2026-01-01",
+            "value": {
+              "number": "8000000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "ani",
+            "label": "c33",
+            "property": "department",
+            "valid": "2026-01-01",
+            "value": {
+              "entity": "d_sales"
+            }
+          },
+          {
+            "entity": "ani",
+            "label": "c34",
+            "property": "position",
+            "valid": "2026-01-01",
+            "value": {
+              "choice": "staff"
+            }
+          },
+          {
+            "entity": "dewi",
+            "label": "c35",
+            "property": "type",
+            "valid": "2026-01-01",
+            "value": {
+              "concept": "Employee"
+            }
+          },
+          {
+            "entity": "dewi",
+            "label": "c36",
+            "property": "full_name",
+            "valid": "2026-01-01",
+            "value": {
+              "text": "Dewi"
+            }
+          },
+          {
+            "entity": "dewi",
+            "label": "c37",
+            "property": "birth_date",
+            "valid": "2026-01-01",
+            "value": {
+              "date": "1979-09-09"
+            }
+          },
+          {
+            "entity": "dewi",
+            "label": "c38",
+            "property": "salary",
+            "valid": "2026-01-01",
+            "value": {
+              "number": "40000000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "dewi",
+            "label": "c39",
+            "property": "department",
+            "valid": "2026-01-01",
+            "value": {
+              "entity": "d_sales"
+            }
+          },
+          {
+            "entity": "dewi",
+            "label": "c40",
+            "property": "position",
+            "valid": "2026-01-01",
+            "value": {
+              "choice": "director"
+            }
+          },
+          {
+            "entity": "budi",
+            "label": "c41",
+            "property": "type",
+            "valid": "2026-01-01",
+            "value": {
+              "concept": "Employee"
+            }
+          },
+          {
+            "entity": "budi",
+            "label": "c42",
+            "property": "full_name",
+            "valid": "2026-01-01",
+            "value": {
+              "text": "Budi"
+            }
+          },
+          {
+            "entity": "budi",
+            "label": "c43",
+            "property": "birth_date",
+            "valid": "2026-01-01",
+            "value": {
+              "date": "1990-05-05"
+            }
+          },
+          {
+            "entity": "budi",
+            "label": "c44",
+            "property": "salary",
+            "valid": "2026-01-01",
+            "value": {
+              "number": "9000000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "budi",
+            "label": "c45",
+            "property": "department",
+            "valid": "2026-01-01",
+            "value": {
+              "entity": "d_personnel"
+            }
+          },
+          {
+            "entity": "budi",
+            "label": "c46",
+            "property": "position",
+            "valid": "2026-01-01",
+            "value": {
+              "choice": "staff"
+            }
+          },
+          {
+            "entity": "eko",
+            "label": "c47",
+            "property": "type",
+            "valid": "2026-01-01",
+            "value": {
+              "concept": "Employee"
+            }
+          },
+          {
+            "entity": "eko",
+            "label": "c48",
+            "property": "full_name",
+            "valid": "2026-01-01",
+            "value": {
+              "text": "Eko"
+            }
+          },
+          {
+            "entity": "eko",
+            "label": "c49",
+            "property": "birth_date",
+            "valid": "2026-01-01",
+            "value": {
+              "date": "1992-02-14"
+            }
+          },
+          {
+            "entity": "eko",
+            "label": "c50",
+            "property": "salary",
+            "valid": "2026-01-01",
+            "value": {
+              "number": "9500000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "eko",
+            "label": "c51",
+            "property": "department",
+            "valid": "2026-01-01",
+            "value": {
+              "entity": "d_sales"
+            }
+          },
+          {
+            "entity": "eko",
+            "label": "c52",
+            "property": "position",
+            "valid": "2026-01-01",
+            "value": {
+              "choice": "staff"
+            }
+          },
+          {
+            "entity": "gita",
+            "label": "c53",
+            "property": "type",
+            "valid": "2026-01-01",
+            "value": {
+              "concept": "Employee"
+            }
+          },
+          {
+            "entity": "gita",
+            "label": "c54",
+            "property": "full_name",
+            "valid": "2026-01-01",
+            "value": {
+              "text": "Gita"
+            }
+          },
+          {
+            "entity": "gita",
+            "label": "c55",
+            "property": "birth_date",
+            "valid": "2026-01-01",
+            "value": {
+              "date": "1997-12-01"
+            }
+          },
+          {
+            "entity": "gita",
+            "label": "c56",
+            "property": "salary",
+            "valid": "2026-01-01",
+            "value": {
+              "number": "7000000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "gita",
+            "label": "c57",
+            "property": "department",
+            "valid": "2026-01-01",
+            "value": {
+              "entity": "d_sales"
+            }
+          },
+          {
+            "entity": "budi",
+            "label": "c58",
+            "property": "department",
+            "recorded": "2026-07-01T09:00:00+07:00",
+            "valid": "2026-07-01",
+            "value": {
+              "entity": "d_sales"
+            }
+          },
+          {
+            "entity": "rudi",
+            "label": "c59",
+            "property": "type",
+            "valid": "2026-01-01",
+            "value": {
+              "concept": "Intern"
+            }
+          },
+          {
+            "entity": "rudi",
+            "label": "c60",
+            "property": "full_name",
+            "valid": "2026-01-01",
+            "value": {
+              "text": "Rudi"
+            }
+          },
+          {
+            "entity": "rudi",
+            "label": "c61",
+            "property": "salary",
+            "valid": "2026-01-01",
+            "value": {
+              "number": "3000000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "rudi",
+            "label": "c62",
+            "property": "department",
+            "valid": "2026-01-01",
+            "value": {
+              "entity": "d_sales"
+            }
+          },
+          {
+            "entity": "rudi",
+            "label": "c63",
+            "property": "position",
+            "valid": "2026-01-01",
+            "value": {
+              "choice": "staff"
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "hana",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "hana",
+          "property": "department",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "hana",
+          "property": "position",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "hana",
+          "property": "full_name",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "hana",
+          "property": "salary",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "hana",
+          "property": "birth_date",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "d_personnel",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "d_personnel",
+          "property": "function",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "salary",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "birth_date",
+          "result": {
+            "visible": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "ani",
+      "title": "A colleague sees what is open, and no personal data but the name",
+      "zone": "+07:00"
+    },
+    "a_former_lead_sees_them_no_more": {
+      "domain": "hr",
+      "explanation": "Dewi led sales until 1 June. The rule reads the lead of now, so a salary of February, of her own time as lead, is closed to her too.",
+      "facts": {
+        "as_in": "a_colleague_sees_what_is_open"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-02-01",
+          "entity": "ani",
+          "property": "salary",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "salary",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "full_name",
+          "result": {
+            "visible": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "dewi",
+      "title": "A former lead no longer sees the salaries",
+      "zone": "+07:00"
+    },
+    "a_lead_sees_the_salaries_of_the_team": {
+      "applies_to": {
+        "concept": "Employee",
+        "properties": [
+          "salary"
+        ]
+      },
+      "condition": {
+        "a": {
+          "from": {
+            "from": {
+              "op": "this"
+            },
+            "name": "department",
+            "op": "get"
+          },
+          "name": "lead",
+          "op": "get"
+        },
+        "b": {
+          "op": "reader"
+        },
+        "op": "equal"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "A lead sees the salaries of the team"
+      }
+    },
+    "an_employee_sees_their_own_data": {
+      "applies_to": {
+        "concept": "Employee",
+        "properties": [
+          "birth_date",
+          "salary"
+        ]
+      },
+      "condition": {
+        "a": {
+          "op": "this"
+        },
+        "b": {
+          "op": "reader"
+        },
+        "op": "equal"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "An employee sees their own data"
+      }
+    },
+    "as_known_at_the_time_asked": {
+      "domain": "hr",
+      "explanation": "Citra is recorded on 10 November, valid from 1 November. Asked as known on 8 November, she is no employee yet: no rule applies, and nothing is there. Asked as known today, she is.",
+      "facts": {
+        "as_in": "a_colleague_sees_what_is_open",
+        "rows": [
+          {
+            "entity": "citra",
+            "label": "k1",
+            "property": "type",
+            "recorded": "2026-11-10T09:00:00+07:00",
+            "valid": "2026-11-01",
+            "value": {
+              "concept": "Employee"
+            }
+          },
+          {
+            "entity": "citra",
+            "label": "k2",
+            "property": "full_name",
+            "recorded": "2026-11-10T09:00:00+07:00",
+            "valid": "2026-11-01",
+            "value": {
+              "text": "Citra"
+            }
+          },
+          {
+            "entity": "citra",
+            "label": "k3",
+            "property": "salary",
+            "recorded": "2026-11-10T09:00:00+07:00",
+            "valid": "2026-11-01",
+            "value": {
+              "number": "8500000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "citra",
+            "label": "k4",
+            "property": "department",
+            "recorded": "2026-11-10T09:00:00+07:00",
+            "valid": "2026-11-01",
+            "value": {
+              "entity": "d_sales"
+            }
+          },
+          {
+            "entity": "citra",
+            "label": "k5",
+            "property": "position",
+            "recorded": "2026-11-10T09:00:00+07:00",
+            "valid": "2026-11-01",
+            "value": {
+              "choice": "staff"
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-08",
+          "T": "2026-11-05",
+          "entity": "citra",
+          "property": "salary",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-08",
+          "T": "2026-11-05",
+          "entity": "citra",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-05",
+          "entity": "citra",
+          "property": "salary",
+          "result": {
+            "visible": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "hana",
+      "title": "Asked as known on a day before the record was made",
+      "zone": "+07:00"
+    },
+    "birth_date": {
+      "form": "property",
+      "personal": true,
+      "type": {
+        "type": "date"
+      }
+    },
+    "department": {
+      "form": "property",
+      "personal": false,
+      "type": {
+        "to": "Department",
+        "type": "reference"
+      }
+    },
+    "full_name": {
+      "form": "property",
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "function": {
+      "form": "property",
+      "personal": false,
+      "type": {
+        "to": "Function",
+        "type": "choice"
+      }
+    },
+    "lead": {
+      "form": "property",
+      "personal": false,
+      "type": {
+        "to": "Employee",
+        "type": "reference"
+      }
+    },
+    "names_are_open_to_colleagues": {
+      "applies_to": {
+        "concept": "Employee",
+        "properties": [
+          "full_name"
+        ]
+      },
+      "condition": {
+        "args": [
+          {
+            "from": {
+              "op": "reader"
+            },
+            "name": "department",
+            "op": "get"
+          }
+        ],
+        "name": "exists",
+        "op": "call"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "Colleagues see each other's name"
+      }
+    },
+    "personnel_read_personal_data": {
+      "domain": "hr",
+      "explanation": "The reader's department is the one for personnel. An intern is below an employee: the rules for employees hold for him.",
+      "facts": {
+        "as_in": "a_colleague_sees_what_is_open"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "salary",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "birth_date",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "rudi",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "rudi",
+          "property": "salary",
+          "result": {
+            "visible": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "hana",
+      "title": "Personnel staff see the personal data that the rule names",
+      "zone": "+07:00"
+    },
+    "personnel_staff_see_personal_data": {
+      "applies_to": {
+        "concept": "Employee",
+        "properties": [
+          "full_name",
+          "birth_date",
+          "salary"
+        ]
+      },
+      "condition": {
+        "a": {
+          "from": {
+            "from": {
+              "op": "reader"
+            },
+            "name": "department",
+            "op": "get"
+          },
+          "name": "function",
+          "op": "get"
+        },
+        "b": {
+          "name": "personnel",
+          "op": "name"
+        },
+        "op": "equal"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "Personnel staff see personal data"
+      }
+    },
+    "position": {
+      "form": "property",
+      "personal": false,
+      "type": {
+        "to": "Position",
+        "type": "choice"
+      }
+    },
+    "rights_are_judged_when_reading": {
+      "domain": "hr",
+      "explanation": "Budi was in personnel until 1 July, and is in sales now. He asks for a salary of March: closed, though he could read it in March.",
+      "facts": {
+        "as_in": "a_colleague_sees_what_is_open"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-03-01",
+          "entity": "ani",
+          "property": "salary",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-03-01",
+          "entity": "ani",
+          "property": "full_name",
+          "result": {
+            "visible": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "budi",
+      "title": "Rights are judged when reading, not at the time of the data",
+      "zone": "+07:00"
+    },
+    "salary": {
+      "form": "property",
+      "personal": true,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "someone_from_outside_sees_no_one": {
+      "domain": "hr",
+      "explanation": "Nothing is known of the reader. No rule opens anything: no employee and no department is there.",
+      "facts": {
+        "as_in": "a_colleague_sees_what_is_open"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "hana",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "hana",
+          "property": "full_name",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "d_personnel",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "d_personnel",
+          "property": "function",
+          "result": {
+            "closed": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "guest",
+      "title": "Closed unless opened",
+      "zone": "+07:00"
+    },
+    "staff_see_colleagues": {
+      "applies_to": {
+        "concept": "Employee"
+      },
+      "condition": {
+        "args": [
+          {
+            "from": {
+              "op": "reader"
+            },
+            "name": "department",
+            "op": "get"
+          }
+        ],
+        "name": "exists",
+        "op": "call"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "Staff see their colleagues"
+      }
+    },
+    "staff_see_departments": {
+      "applies_to": {
+        "concept": "Department"
+      },
+      "condition": {
+        "args": [
+          {
+            "from": {
+              "op": "reader"
+            },
+            "name": "department",
+            "op": "get"
+          }
+        ],
+        "name": "exists",
+        "op": "call"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "Staff see the departments"
+      }
+    },
+    "the_lead_of_now_sees_the_whole_history": {
+      "domain": "hr",
+      "explanation": "Sari leads sales since 1 June. Rights are judged when reading: she sees a salary of February too. The rule names the salary only.",
+      "facts": {
+        "as_in": "a_colleague_sees_what_is_open"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "salary",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-02-01",
+          "entity": "ani",
+          "property": "salary",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "hana",
+          "property": "salary",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "birth_date",
+          "result": {
+            "closed": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "sari",
+      "title": "The lead of now sees the whole history of the team",
+      "zone": "+07:00"
+    },
+    "while_in_personnel": {
+      "domain": "hr",
+      "explanation": "On 4 May Budi is in personnel.",
+      "facts": {
+        "as_in": "a_colleague_sees_what_is_open"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-05-04",
+          "T": "2026-03-01",
+          "entity": "ani",
+          "property": "salary",
+          "result": {
+            "visible": true
+          }
+        }
+      ],
+      "read_at": "2026-05-04",
+      "reader": "budi",
+      "title": "The same question, read in May",
+      "zone": "+07:00"
+    }
+  },
+  "forms": {
+    "applies_to": "1",
+    "choice_list": "1",
+    "concept": "1",
+    "example": "1",
+    "formula": "1",
+    "module": "1",
+    "property": "1",
+    "read_rule": "1"
+  },
+  "module": "demo/hr",
+  "version": "v1"
+}

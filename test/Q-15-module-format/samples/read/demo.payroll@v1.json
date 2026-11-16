@@ -1,0 +1,328 @@
+{
+  "applies_to": {
+    "Employee": {
+      "bank_account": {},
+      "pay_grade": {}
+    }
+  },
+  "content": {
+    "a_colleague_and_the_pay_grade": {
+      "domain": "payroll",
+      "explanation": "The pay grade is not personal, and still closed: the only rule for the concept that holds for her is of the HR module.",
+      "facts": {
+        "as_in": "finance_staff_read_the_payroll"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "hana",
+          "property": "pay_grade",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "hana",
+          "property": "position",
+          "result": {
+            "visible": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "ani",
+      "title": "The same, for a colleague",
+      "zone": "+07:00"
+    },
+    "a_rule_opens_what_its_module_knows": {
+      "domain": "payroll",
+      "explanation": "The HR module opens its employees to personnel staff. It does not know the payroll module: the pay grade stays closed to them, until a rule that knows it opens it.",
+      "facts": {
+        "as_in": "finance_staff_read_the_payroll"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "pay_grade",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "bank_account",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "salary",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "position",
+          "result": {
+            "visible": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "hana",
+      "title": "A rule for a concept does not open a property of a module it does not know",
+      "zone": "+07:00"
+    },
+    "bank_account": {
+      "form": "property",
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "finance_sees_employees": {
+      "applies_to": {
+        "concept": "Employee"
+      },
+      "condition": {
+        "a": {
+          "from": {
+            "from": {
+              "op": "reader"
+            },
+            "name": "department",
+            "op": "get"
+          },
+          "name": "function",
+          "op": "get"
+        },
+        "b": {
+          "name": "finance",
+          "op": "name"
+        },
+        "op": "equal"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "Finance staff see the employees"
+      }
+    },
+    "finance_sees_what_is_paid": {
+      "applies_to": {
+        "concept": "Employee",
+        "properties": [
+          "salary",
+          "bank_account"
+        ]
+      },
+      "condition": {
+        "a": {
+          "from": {
+            "from": {
+              "op": "reader"
+            },
+            "name": "department",
+            "op": "get"
+          },
+          "name": "function",
+          "op": "get"
+        },
+        "b": {
+          "name": "finance",
+          "op": "name"
+        },
+        "op": "equal"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "Finance staff see what is paid, and where to"
+      }
+    },
+    "finance_staff_read_the_payroll": {
+      "domain": "payroll",
+      "explanation": "The payroll module opens the employees of the HR module to finance staff, and names the salary and the bank account. Its rule for the concept opens what the payroll module knows: its own pay grade, and the properties of the HR module that are not personal.",
+      "facts": {
+        "as_in": "a_colleague_sees_what_is_open",
+        "rows": [
+          {
+            "entity": "ani",
+            "label": "p1",
+            "property": "pay_grade",
+            "recorded": "2026-01-02T09:00:00+07:00",
+            "valid": "2026-01-01",
+            "value": {
+              "text": "B2"
+            }
+          },
+          {
+            "entity": "hana",
+            "label": "p2",
+            "property": "pay_grade",
+            "recorded": "2026-01-02T09:00:00+07:00",
+            "valid": "2026-01-01",
+            "value": {
+              "text": "C1"
+            }
+          },
+          {
+            "entity": "dewi",
+            "label": "p3",
+            "property": "pay_grade",
+            "recorded": "2026-01-02T09:00:00+07:00",
+            "valid": "2026-01-01",
+            "value": {
+              "text": "D1"
+            }
+          },
+          {
+            "entity": "gita",
+            "label": "p4",
+            "property": "pay_grade",
+            "recorded": "2026-01-02T09:00:00+07:00",
+            "valid": "2026-01-01",
+            "value": {
+              "text": "A1"
+            }
+          },
+          {
+            "entity": "eko",
+            "label": "p5",
+            "property": "pay_grade",
+            "recorded": "2026-01-02T09:00:00+07:00",
+            "valid": "2026-01-01",
+            "value": {
+              "text": "B1"
+            }
+          },
+          {
+            "entity": "ani",
+            "label": "p6",
+            "property": "bank_account",
+            "recorded": "2026-01-02T09:00:00+07:00",
+            "valid": "2026-01-01",
+            "value": {
+              "text": "BCA 123-456"
+            }
+          },
+          {
+            "entity": "dewi",
+            "label": "p7",
+            "property": "bank_account",
+            "recorded": "2026-01-02T09:00:00+07:00",
+            "valid": "2026-01-01",
+            "value": {
+              "text": "BCA 999-000"
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "salary",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "bank_account",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "pay_grade",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "department",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ani",
+          "property": "birth_date",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "dewi",
+          "property": "salary",
+          "result": {
+            "visible": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "fina",
+      "title": "Another module adds openings on a concept it does not own",
+      "zone": "+07:00"
+    },
+    "pay_grade": {
+      "form": "property",
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    }
+  },
+  "forms": {
+    "applies_to": "1",
+    "example": "1",
+    "formula": "1",
+    "module": "1",
+    "property": "1",
+    "read_rule": "1"
+  },
+  "module": "demo/payroll",
+  "uses": {
+    "demo/hr": "v1"
+  },
+  "version": "v1"
+}

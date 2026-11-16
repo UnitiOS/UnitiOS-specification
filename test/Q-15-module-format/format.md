@@ -1,6 +1,6 @@
 # The module document — draft format
 
-*A draft of the check [Q-15-module-format](README.md), not specification: the format enters the specification only after it has proved itself and Fareza asks ([the graph's shape](../../spec/3-components/c2-model-store/02-shape.md#module-text), guard 2). This file covers the standard's forms and, of the system's own forms, [the mark for settings](#the-mark-for-settings), [the kind of action](#the-kind-of-action), [the extensions of the rule language](#the-extensions-of-the-rule-language), [the reaction](#the-reaction), and [the mappings](#the-mappings). The other system forms are drafted after them, one at a time.*
+*A draft of the check [Q-15-module-format](README.md), not specification: the format enters the specification only after it has proved itself and Fareza asks ([the graph's shape](../../spec/3-components/c2-model-store/02-shape.md#module-text), guard 2). This file covers the standard's forms and, of the system's own forms, [the mark for settings](#the-mark-for-settings), [the kind of action](#the-kind-of-action), [the extensions of the rule language](#the-extensions-of-the-rule-language), [the reaction](#the-reaction), [the mappings](#the-mappings), and [the read rule](#the-read-rule). The last system form, the agent workflow, is drafted after them.*
 
 One document is one version of one module, in JSON. The program in [`tool/document.py`](tool/document.py) checks every rule of this file that is about form.
 
@@ -16,7 +16,7 @@ One document is one version of one module, in JSON. The program in [`tool/docume
 | 6 | **The document keeps what the author wrote, and looks nothing up.** A short name stays a short name; "facts as in" stays a reference. *(Chosen by Fareza, 14 Nov 2026.)* One exception: the value of a fact in an example names its kind | A translator that judges meaning before the fingerprint is taken: a second compiler |
 | 7 | **Well formed is not complete.** A half-done draft is a well-formed document; completeness is checked by the compiler | Writing tools that cannot save a draft |
 | 8 | **Keys are plain ASCII; text is in the Unicode normal form NFC.** A key written twice is refused | Two texts that look the same with two fingerprints |
-| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written`, `late` in an example, `when_new`, `about` appear only as `true`; the mode of a part, the way a reaction is late, the change "direct", and a scale of 1 appear only when not the usual one. *(Added with the system's forms.)* Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
+| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written`, `late` in an example, `when_new`, `about`, `closes`, `visible`, `closed` appear only as `true`; the mode of a part, the way a reaction is late, the change "direct", and a scale of 1 appear only when not the usual one. *(Added with the system's forms.)* Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
 
 ## The document
 
@@ -29,9 +29,9 @@ One document is one version of one module, in JSON. The program in [`tool/docume
 | `content` | The cards, by name. Every card names its `form` | `{"Rental": {"form": "concept"}}` |
 | `applies_to` | By concept, then by property; `required` where it is | `{"Rental": {"item": {"required": true}}}` |
 
-Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`, `reaction`, `outgoing_mapping`, `incoming_mapping`; the extensions of the rule language, each a form of its own: `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices`.
+Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`, `reaction`, `outgoing_mapping`, `incoming_mapping`, `read_rule`; the extensions of the rule language, each a form of its own: `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices`.
 
-**A form used is a form stated.** A document that holds a card of a form, "applies to", the mark for settings, an example that names a kind of action, an example of the kind `react`, or an example of a message, without stating that form, is refused. So is a form or a version the reader does not know: it is never guessed.
+**A form used is a form stated.** A document that holds a card of a form, "applies to", the mark for settings, an example that names a kind of action, an example of the kind `react`, an example of a message, an example of the kind `sees`, or a message with closed parts, without stating that form, is refused. So is a form or a version the reader does not know: it is never guessed.
 
 ## Values
 
@@ -67,6 +67,7 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `action_kind` | The system's. See [below](#the-kind-of-action) |
 | `reaction` | The system's. See [below](#the-reaction) |
 | `outgoing_mapping`, `incoming_mapping` | The system's. See [below](#the-mappings) |
+| `read_rule` | The system's. See [below](#the-read-rule) |
 
 A **value type**: `type` — `text`, `number`, `yes_no`, `date`, `instant`, `choice`, `reference`; for a helper also `collection`, `record`, `range` —, `to` (the concept or the list), `quantity` (a map from quantity to power), `direction`, `many`.
 
@@ -79,6 +80,7 @@ Every node is an object with its `op`. A number written in a formula is never ne
 | `value` | `value` | `50,000 IDR/day`, `5%`, `"text"`, `yes`, `6 Oct 2026` |
 | `name` | `name` | A local name, a choice, or a unit — decided by the compiler |
 | `this`, `T`, `this_action`, `contributions` | — | The same words |
+| `reader`, `question_time` | — | The system's, in the condition of [a read rule](#the-read-rule) only. No notation |
 | `get` | `from`, `name`, `args` (if called with arguments) | `x.s`, `x.s(…)` |
 | `call` | `name`, `args`, `named` | A core operation: `sum(k, x: x.amount)`, `split(r, step: 1 month)` |
 | `helper` | `name`, `args` | `scale(list, 2)` |
@@ -108,7 +110,7 @@ is `this.item.daily_rate × span(this.term, day)`.
 
 | Part | Content |
 |---|---|
-| `kind` | `compute`, `accept`, `reject`, as the standard names them; the system's: `call`, `react`, `message_in`, `message_out`, `answer` |
+| `kind` | `compute`, `accept`, `reject`, as the standard names them; the system's: `call`, `react`, `message_in`, `message_out`, `answer`, `sees` |
 | `title`, `explanation`, `domain` | As the standard names them |
 | `zone` | The default zone, as an offset: `"+07:00"` |
 | `status`, `reason`, `replaced_by` | For an example that is replaced |
@@ -117,7 +119,8 @@ is `this.item.daily_rate × span(this.term, day)`.
 | `call` | The system's: a call of a kind of action, with its result ([below](#the-example-of-a-kind-of-action-a-call)) |
 | `steps` | The system's: the steps of an example of a reaction, each with the firings it sets off ([below](#the-example-of-a-reaction-steps)) |
 | `message`, `send`, `result` | The system's: a message received, a decision to send, and what the message becomes ([below](#the-examples-of-a-mapping)) |
-| `questions` | A list; each has `entity`, `property`, `args`, `T`, `R`, and its `result` |
+| `reader`, `read_at` | The system's: who reads, and when, in an example of the kind `sees` ([below](#the-example-of-a-read-rule-sees)) |
+| `questions` | A list; each has `entity`, `property`, `args`, `T`, `R`, and its `result`. In an example of the kind `sees`: no `args`, `property` may be left out, and the result is visible or closed |
 
 A **fact**: `label`, `entity`, `property`, `value`, `valid`, and where written `recorded`, `kind` (`replacement`, `ending`, `correction`, `retraction`, `redaction`) with its `target`. A time is a date or an instant; a date where an instant is expected means the start of that day in the example's zone, as the standard says (appendix A §2.9; VALUE-10).
 
@@ -778,6 +781,7 @@ Three kinds — decided as "message in → action", "facts → message out", "an
 | `recipient` or `system` | The entity that receives |
 | `address` | The address, a value |
 | `fields` | By field: a value; `{"fields": {…}}` for a group; a list of members for a group that repeats |
+| `closed` | With the form of read rules: the fields closed to the one who receives; the message is then not sent ([below](#the-example-of-a-read-rule-sees)) |
 
 ```json
 "a_payment_from_stripe": {
@@ -811,7 +815,7 @@ Whole documents: [`samples/mappings/`](samples/mappings/demo.stripe@v1.json).
 | Out | The recipient, the address, and every field are asked of the reference calculator at the time of the decision to send, as known then |
 | A pair | The message one side sends is the message the other side's example reads |
 
-Not run, and waiting for their components: sending and receiving; the number of a message as the key against recording twice; the advance approval of the installer, and the list of effects; the order of two messages that arrive together; the release of the content with the recipient as reader; how a channel writes the fields.
+Not run, and waiting for their components: sending and receiving; the number of a message as the key against recording twice; the advance approval of the installer, and the list of effects; the order of two messages that arrive together; how a channel writes the fields. The release of the content with the recipient as reader is tried with [the read rule](#the-example-of-a-read-rule-sees).
 
 #### Holes of the mappings
 
@@ -845,6 +849,137 @@ What the format needs and no decision gives; not decided here. Holes 1 – 9 wer
 | 24 | **A message of a constraint that holds values** ([hole 10 of the extensions](#holes-of-the-extensions)) | Not answered here: the content of a message is computed from facts, and those values come from the trace | The evaluator; the write gate |
 | 25 | **`text` of an instant** ([hole 3 of the extensions](#holes-of-the-extensions)): a field takes an instant as it is, so a call needs none; the body of an e-mail still does | Open | Rules |
 | 26 | **A property of another concept named as a field** is read as empty, and the field silently left out. Seen in a planted fault | The compiler's to refuse | The compiler |
+
+### The read rule
+
+Decided as a card that applies to a concept or a property, opens or closes, and has a condition that may use the reader and the time of the question (D-82); sharpened later: a condition that is not computable or empty means closed (D-104); a computed property of a module counts as one value, under its own read rule (D-101, D-107); the read gate alone judges what goes out, and a message that holds a closed part is not sent (D-110). Shown to Fareza as cards with nine holes on 16 Nov 2026, and agreed before anything was written.
+
+| Part | Content |
+|---|---|
+| `applies_to` | `concept` — the concept. `properties` — **new**: a list of its properties and computed properties, by name. Without `properties` the rule is for the whole concept |
+| `closes` | Written only as `true`. A rule opens, unless it says this |
+| `condition` | A formula that gives yes or no. `this` is the entity read. Two values are the read rule's own: `{"op": "reader"}`, the entity that reads, and `{"op": "question_time"}`, the time asked about |
+
+```json
+"a_lead_sees_the_salaries_of_the_team": {
+  "form": "read_rule",
+  "label": {"en": "A lead sees the salaries of the team"},
+  "applies_to": {"concept": "Employee", "properties": ["salary"]},
+  "condition": {"op": "equal",
+                "a": {"op": "get", "name": "lead",
+                      "from": {"op": "get", "name": "department", "from": {"op": "this"}}},
+                "b": {"op": "reader"}}
+},
+"directors_salaries_are_closed_to_finance": {
+  "form": "read_rule",
+  "applies_to": {"concept": "Employee", "properties": ["salary"]},
+  "closes": true,
+  "condition": { … this.position = director and reader.department.function = finance … }
+},
+"a_former_teacher_sees_the_grades_of_their_time": {
+  "form": "read_rule",
+  "applies_to": {"concept": "Grade"},
+  "condition": { … at(question_time, this.pupil.in_class.teacher) = reader … }
+}
+```
+
+**What the card means.** Rules 3 and 9 are decided as they stand; the others fill what the decision leaves open, as agreed on the cards or met while writing (marked).
+
+| # | Rule | From |
+|---|---|---|
+| 1 | **A rule for a concept** makes an entity of that concept *be there* for the reader — it appears in lists, and can be asked about — and opens every property of it that is not personal data **and that the rule's module knows**: its own, and those of the modules it uses. A property that another module adds later is not opened by a rule whose author never saw it | D-82 points 2 and 6; "knows" **new**, card 3 |
+| 2 | **A rule that names properties** opens or closes those, personal ones included, and says nothing of whether the entity is there. One rule may name several properties of one concept, so that four personal properties under one condition are one rule | **New**, card 2 |
+| 3 | **Readable = some rule opens it, and no rule of the organisation closes it.** A closing wins over every opening | D-82 point 3 |
+| 4 | **A value is read only where its entity is there for the reader.** A rule that opens a property to readers for whom no rule opens the concept opens nothing | **New**, card 4 |
+| 5 | **A closing for a concept closes the entity**: whether it is there, and so every property of it, personal ones and those of other modules included. A closing that names properties closes those only | **New**, card 6 |
+| 6 | **A condition that is not computable, or empty:** an opening does not open, and a closing closes. Both lean to the closed side | D-104 for "means closed"; that a closing then closes is **new**, card 6 |
+| 7 | **Two times.** `T` in a condition is the time of reading, given by the read gate; everything the condition reads is read at that time, as known then. `question_time` is the valid time the question asks about; `at(question_time, …)` reads at it. "The lead of now sees the whole history" reads plainly; "a former teacher sees the grades of their time" reads through `at` | D-82 point 4; the names **new**, card 1 |
+| 8 | **Which rules apply** — whether the entity is of the concept a rule names — is read at the two times of the question, not at the time of reading: what is asked about is the data, and the data may be of another time | **New**, met while writing |
+| 9 | **A rule for a concept holds for the concepts below it** | **New**, card 7 |
+| 10 | **The condition is always written.** "Open to everyone" is a condition that is yes. A card with no condition is a half-done draft, and opens nothing | **New**, card 5 |
+| 11 | **`reader` and `question_time` are written in the condition of a read rule, and nowhere else** — refused in a computed property, a helper, a constraint, and the condition of a reaction. A condition shared by several rules is a helper that takes the reader as a parameter | D-82, fence 4; refused by form |
+| 12 | **Which modules are the organisation's own is not in a document.** "Closing only in the organisation's own modules" is a check of a set of modules, when it is installed | D-82 point 3; card 9 |
+
+Refused by form: what a rule applies to written as one text with a dot; a list of properties with no member, or one that names a property twice; `closes` written as `false`; a condition written as text; a list of readers on the card; an unknown value in a formula.
+
+#### The example of a read rule: sees
+
+The kind `sees` — decided as "starting facts, a reader, and a question (entity, property, the two times, the time of reading) → visible or closed" (D-82, D-77).
+
+| Part | Content |
+|---|---|
+| `facts` | The starting facts, as in every example |
+| `reader` | The entity that reads. It may be one of which the facts say nothing |
+| `read_at` | The time of reading |
+| `questions` | A list. Each has `entity`; `property`, or none for "is this entity there for the reader"; `T` and `R`, the two times of the question; and its `result` |
+| `result` of a question | `{"visible": true}` or `{"closed": true}` — not the value, and not the reason |
+
+```json
+"the_organisation_closes_directors_salaries": {
+  "form": "example", "kind": "sees", "zone": "+07:00",
+  "facts": {"as_in": "finance_staff_read_the_payroll", "rows": [ … ]},
+  "reader": "fina", "read_at": "2026-11-16",
+  "questions": [
+    {"entity": "dewi", "property": "salary", "T": "2026-11-16", "R": "2026-11-16", "result": {"closed": true}},
+    {"entity": "dewi", "T": "2026-11-16", "R": "2026-11-16", "result": {"visible": true}},
+    {"entity": "ani", "property": "salary", "T": "2026-11-16", "R": "2026-11-16", "result": {"visible": true}}]
+}
+```
+
+An example of the kind `sees` has no `action`, `call`, `steps`, `message`, or `send`; a question of it takes no arguments, since the right is on the property. `reader` and `read_at` belong to this kind only. The rules that count are those of the module of the example and of the modules it uses — the module set of an example, as the standard has it (`form/08` §2.2): the example of a vendor's module proves its defaults, and the example of the organisation's module proves how the three layers combine.
+
+**The variant for the one who receives a message.** The decision asks for "which parts a message to recipient *Y* holds". The result of an example of the kind `message_out` ([above](#the-examples-of-a-mapping)) takes one more part:
+
+| Part | Content |
+|---|---|
+| `closed` | The fields closed to the one who receives, each by its path — a list of names, as a field of a message is named. For a group that repeats, the path names the group and the field, without a place in the list. With it the example states the `recipient` or the `system`, and no `fields` and no `address`: **a message that holds a closed part is not sent** (D-110) |
+
+```json
+"a_message_with_a_closed_part_is_not_sent": {
+  "form": "example", "kind": "message_out", "zone": "+07:00",
+  "facts": { … the doctor on duty is not the attending doctor of this patient … },
+  "send": {"mapping": "critical_result_email", "about": "r2", "at": "2026-11-16T08:00:00+07:00"},
+  "result": {"recipient": "dr_adi", "closed": [["patient"]]}
+}
+```
+
+A field of a message is one property, so it is judged as one value under its own read rule, with the one who receives as the reader and the time of the decision as the time of reading and of the question. A member of a group that is not there for the reader closes the group. The address is not judged: it is where the message goes, not what it says.
+
+Whole documents: [`samples/read/`](samples/read/demo.hr@v1.json).
+
+**What can be run today.** How rules combine is decided, so — as for mappings — the form can be applied. [`tool/read_rules.py`](tool/read_rules.py) holds a stand-in for the read gate, which is not designed yet. Every condition is asked of the standard's reference calculator, with the reader and the time of the question given as two names; the stand-in only combines the answers by rules 1 – 9.
+
+Not run, and waiting for the read gate, the door of people, and agent workflows: a trace and which of its parts are closed; a free question, judged in two layers; lists and counts; a schema for each reader; files; an agent acting for a person; rules on the model itself; "who may see this?"; the speed of filtering.
+
+#### Holes of the read rule
+
+What the format needs and no decision gives; not decided here. Holes 1 – 9 were shown to Fareza as cards, each with the answer the draft takes; 10 – 12 were named on the cards with no answer; the others were met while the documents were written and run.
+
+| # | Hole | In the draft | Belongs to |
+|---|---|---|---|
+| 1 | **The names of the two values, and at which time a condition reads** | `reader`, `question_time`; read at the time of reading | Read rules |
+| 2 | **One rule for one property multiplies rules**: name, e-mail, telephone, and birth date are each personal, and each must be named | A list of properties | Read rules |
+| 3 | **A property that another module adds to a concept**: does the owner's rule for the concept open it? | No: a rule opens what its module knows. Run: personnel staff do not see the pay grade the payroll module adds | Read rules; module lifecycle |
+| 4 | **A property opened, and its concept not** | A value is read only where its entity is there. The price: a module that opens one property to new readers must open the concept to them too, and with it every property that is not personal. A rule that forgets this is dead (hole 15) | Read rules; the Studio |
+| 5 | **"Open to everyone"** | A condition that is yes; never an empty one | Read rules |
+| 6 | **A closing that cannot tell; what a closing for a concept closes** | It closes; the whole entity | Read rules; the read gate |
+| 7 | **Concepts below** | A rule holds for them | Read rules |
+| 8 | **The two variants of the example.** A trace, and which of its parts are closed: a trace has no form in a document yet. The one who receives a message | The first is not written. The second is `closed`, in the result of a message out | The evaluator; mappings |
+| 9 | **Which modules are the organisation's own** | Not in a document; told to the tool | Module lifecycle |
+| 10 | **The reader, for an agent with no person behind it**; and the third value of "may see" in an agent workflow, the subject of the task (D-83) | Not written; an unknown value is refused | Agent workflows |
+| 11 | **A reader that is no entity** — a public page | Not written. A reader of whom the facts say nothing is tried: it sees what a condition "yes" opens, and nothing else | The door of people |
+| 12 | **Read rules on the model itself** (D-82 point 7): the vocabulary of the meta view is not drafted | Not written | The graph |
+| 13 | **A vendor's module cannot keep an ordinary property narrower than its concept.** A rule for a concept opens every property that is not personal, and only the organisation closes. A cost price is no personal data, yet not for everyone who may see the item. Marking it personal would misuse the mark, which also says what may be redacted (FACT-23) | In the sample the module is the organisation's own, and closes. Not decided — two ways seen: a property with a rule of its own is left out of the rule for its concept ("a rule per property only where it must differ", D-82 point 2); or a second mark beside personal, "opened only when named" | Read rules |
+| 14 | **A closing that cannot tell closes for everyone**, also for readers it was not written about. Run: an employee with no position recorded; the closing compares the position with "director", cannot tell, and closes her salary to personnel staff too | As rule 6 says. The author guards with `exists`; a warning where a closing reads what may be empty | The compiler; the read gate |
+| 15 | **A dead rule** — it opens a property to readers for whom no rule opens the concept (hole 4). Nothing of form shows it | Found by the proof "every rule": the set with the rule dropped, and no example fails | The compiler; the Studio |
+| 16 | **A computed property that gives a personal value is not personal unless its card says so.** The standard marks properties only (CONCEPT-20); a rule for a concept then opens "the name of the patient" under another name | The card of a computed property takes `personal`, and the stand-in honours it. In the sample it is set by hand; nothing checks it | The compiler; a candidate for the standard |
+| 17 | **A reference that is open, to an entity that is not there**: the class is open to everyone, its teacher is not. What the reader gets as the value is not said — decided for a trace only ("closed", without its identity) | Stated as visible | The read gate |
+| 18 | **The time "as known at" of the question** is given to no rule: the decision names one time of the question, and a question has two | `question_time` is the valid time | Read rules |
+| 19 | **An example cannot say why** a thing is closed — no rule opens it, the organisation closes it, or the entity is not there — as `rejected_by` does for an action. An answer closed for another reason than meant still passes | Not written. The tool prints the reason of every answer; read by hand for this run | Read rules |
+| 20 | **An example of `sees` does not state the value** that is visible | A second example, of the kind `compute` | Read rules |
+| 21 | **Rules of several concepts do not follow one another.** Run: the former teacher sees the grade of his time, and the pupil it belongs to is not there for him; an employee does not see her own pay grade, since two vendors each wrote their own defaults | As the rules say | Authors; the Studio |
+| 22 | **A group that repeats: which member is closed** is not stated; and a member that is not there closes the whole group, where leaving it out is thinkable | The path without a place in the list | Mappings; the read gate |
+| 23 | **Whether the address of a message is judged** — the one who receives reads nothing of it, the outside does | Not judged | The doors out; the read gate |
 
 ## One writing, and the fingerprint
 

@@ -1,0 +1,968 @@
+{
+  "applies_to": {
+    "Class": {
+      "class_name": {
+        "required": true
+      },
+      "teacher": {}
+    },
+    "Grade": {
+      "pupil": {
+        "required": true
+      },
+      "score": {
+        "required": true
+      },
+      "subject": {
+        "required": true
+      }
+    },
+    "Person": {
+      "person_name": {
+        "required": true
+      }
+    },
+    "Pupil": {
+      "guardians": {},
+      "in_class": {
+        "required": true
+      },
+      "pupil_name": {
+        "required": true
+      }
+    }
+  },
+  "content": {
+    "Class": {
+      "form": "concept"
+    },
+    "Grade": {
+      "form": "concept"
+    },
+    "Person": {
+      "form": "concept"
+    },
+    "Pupil": {
+      "form": "concept"
+    },
+    "a_former_teacher_sees_the_grades_of_their_time": {
+      "applies_to": {
+        "concept": "Grade"
+      },
+      "condition": {
+        "a": {
+          "args": [
+            {
+              "op": "question_time"
+            },
+            {
+              "from": {
+                "from": {
+                  "from": {
+                    "op": "this"
+                  },
+                  "name": "pupil",
+                  "op": "get"
+                },
+                "name": "in_class",
+                "op": "get"
+              },
+              "name": "teacher",
+              "op": "get"
+            }
+          ],
+          "name": "at",
+          "op": "call"
+        },
+        "b": {
+          "op": "reader"
+        },
+        "op": "equal"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "A former teacher sees the grades of their time"
+      }
+    },
+    "a_former_teacher_sees_their_own_time": {
+      "domain": "school",
+      "explanation": "Pak Rudi taught 5A until 13 July. The rule reads the teacher at the time of the question. The grade of March, asked as of March, is open to him; the same grade asked as of today is closed, and so is the grade of October. The pupil is not there for him: that rule reads the teacher of now.",
+      "facts": {
+        "as_in": "a_guardian_sees_their_own_child"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-03-15",
+          "entity": "g1",
+          "property": "score",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "g1",
+          "property": "score",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "g2",
+          "property": "score",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-03-15",
+          "entity": "g2",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "kiki",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-03-15",
+          "entity": "kiki",
+          "property": "pupil_name",
+          "result": {
+            "closed": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "pak_rudi",
+      "title": "A former teacher sees the grades of their own time",
+      "zone": "+07:00"
+    },
+    "a_guardian_sees_their_own_child": {
+      "domain": "school",
+      "explanation": "A recipient or a guardian is a reader like any other. The other pupil and her grade are not there for this reader at all.",
+      "facts": {
+        "recorded": "2026-01-05T08:00:00+07:00",
+        "rows": [
+          {
+            "entity": "pak_rudi",
+            "label": "s1",
+            "property": "type",
+            "valid": "2026-01-05",
+            "value": {
+              "concept": "Person"
+            }
+          },
+          {
+            "entity": "pak_rudi",
+            "label": "s2",
+            "property": "person_name",
+            "valid": "2026-01-05",
+            "value": {
+              "text": "Rudi"
+            }
+          },
+          {
+            "entity": "bu_sari",
+            "label": "s3",
+            "property": "type",
+            "valid": "2026-01-05",
+            "value": {
+              "concept": "Person"
+            }
+          },
+          {
+            "entity": "bu_sari",
+            "label": "s4",
+            "property": "person_name",
+            "valid": "2026-01-05",
+            "value": {
+              "text": "Sari"
+            }
+          },
+          {
+            "entity": "ibu_ani",
+            "label": "s5",
+            "property": "type",
+            "valid": "2026-01-05",
+            "value": {
+              "concept": "Person"
+            }
+          },
+          {
+            "entity": "ibu_ani",
+            "label": "s6",
+            "property": "person_name",
+            "valid": "2026-01-05",
+            "value": {
+              "text": "Ani"
+            }
+          },
+          {
+            "entity": "pak_joko",
+            "label": "s7",
+            "property": "type",
+            "valid": "2026-01-05",
+            "value": {
+              "concept": "Person"
+            }
+          },
+          {
+            "entity": "pak_joko",
+            "label": "s8",
+            "property": "person_name",
+            "valid": "2026-01-05",
+            "value": {
+              "text": "Joko"
+            }
+          },
+          {
+            "entity": "k5a",
+            "label": "s9",
+            "property": "type",
+            "valid": "2026-01-05",
+            "value": {
+              "concept": "Class"
+            }
+          },
+          {
+            "entity": "k5a",
+            "label": "s10",
+            "property": "class_name",
+            "valid": "2026-01-05",
+            "value": {
+              "text": "5A"
+            }
+          },
+          {
+            "entity": "k5a",
+            "label": "s11",
+            "property": "teacher",
+            "valid": "2026-01-05",
+            "value": {
+              "entity": "pak_rudi"
+            }
+          },
+          {
+            "entity": "k5a",
+            "label": "s12",
+            "property": "teacher",
+            "recorded": "2026-07-13T08:00:00+07:00",
+            "valid": "2026-07-13",
+            "value": {
+              "entity": "bu_sari"
+            }
+          },
+          {
+            "entity": "kiki",
+            "label": "s13",
+            "property": "type",
+            "valid": "2026-01-05",
+            "value": {
+              "concept": "Pupil"
+            }
+          },
+          {
+            "entity": "kiki",
+            "label": "s14",
+            "property": "pupil_name",
+            "valid": "2026-01-05",
+            "value": {
+              "text": "Kiki"
+            }
+          },
+          {
+            "entity": "kiki",
+            "label": "s15",
+            "property": "guardians",
+            "valid": "2026-01-05",
+            "value": {
+              "entity": "ibu_ani"
+            }
+          },
+          {
+            "entity": "kiki",
+            "label": "s16",
+            "property": "in_class",
+            "valid": "2026-01-05",
+            "value": {
+              "entity": "k5a"
+            }
+          },
+          {
+            "entity": "lala",
+            "label": "s17",
+            "property": "type",
+            "valid": "2026-01-05",
+            "value": {
+              "concept": "Pupil"
+            }
+          },
+          {
+            "entity": "lala",
+            "label": "s18",
+            "property": "pupil_name",
+            "valid": "2026-01-05",
+            "value": {
+              "text": "Lala"
+            }
+          },
+          {
+            "entity": "lala",
+            "label": "s19",
+            "property": "guardians",
+            "valid": "2026-01-05",
+            "value": {
+              "entity": "pak_joko"
+            }
+          },
+          {
+            "entity": "lala",
+            "label": "s20",
+            "property": "in_class",
+            "valid": "2026-01-05",
+            "value": {
+              "entity": "k5a"
+            }
+          },
+          {
+            "entity": "g1",
+            "label": "s21",
+            "property": "type",
+            "recorded": "2026-03-10T10:00:00+07:00",
+            "valid": "2026-03-10",
+            "value": {
+              "concept": "Grade"
+            }
+          },
+          {
+            "entity": "g1",
+            "label": "s22",
+            "property": "pupil",
+            "recorded": "2026-03-10T10:00:00+07:00",
+            "valid": "2026-03-10",
+            "value": {
+              "entity": "kiki"
+            }
+          },
+          {
+            "entity": "g1",
+            "label": "s23",
+            "property": "subject",
+            "recorded": "2026-03-10T10:00:00+07:00",
+            "valid": "2026-03-10",
+            "value": {
+              "text": "math"
+            }
+          },
+          {
+            "entity": "g1",
+            "label": "s24",
+            "property": "score",
+            "recorded": "2026-03-10T10:00:00+07:00",
+            "valid": "2026-03-10",
+            "value": {
+              "number": "85"
+            }
+          },
+          {
+            "entity": "g3",
+            "label": "s25",
+            "property": "type",
+            "recorded": "2026-03-10T10:00:00+07:00",
+            "valid": "2026-03-10",
+            "value": {
+              "concept": "Grade"
+            }
+          },
+          {
+            "entity": "g3",
+            "label": "s26",
+            "property": "pupil",
+            "recorded": "2026-03-10T10:00:00+07:00",
+            "valid": "2026-03-10",
+            "value": {
+              "entity": "lala"
+            }
+          },
+          {
+            "entity": "g3",
+            "label": "s27",
+            "property": "subject",
+            "recorded": "2026-03-10T10:00:00+07:00",
+            "valid": "2026-03-10",
+            "value": {
+              "text": "math"
+            }
+          },
+          {
+            "entity": "g3",
+            "label": "s28",
+            "property": "score",
+            "recorded": "2026-03-10T10:00:00+07:00",
+            "valid": "2026-03-10",
+            "value": {
+              "number": "70"
+            }
+          },
+          {
+            "entity": "g2",
+            "label": "s29",
+            "property": "type",
+            "recorded": "2026-10-05T10:00:00+07:00",
+            "valid": "2026-10-05",
+            "value": {
+              "concept": "Grade"
+            }
+          },
+          {
+            "entity": "g2",
+            "label": "s30",
+            "property": "pupil",
+            "recorded": "2026-10-05T10:00:00+07:00",
+            "valid": "2026-10-05",
+            "value": {
+              "entity": "kiki"
+            }
+          },
+          {
+            "entity": "g2",
+            "label": "s31",
+            "property": "subject",
+            "recorded": "2026-10-05T10:00:00+07:00",
+            "valid": "2026-10-05",
+            "value": {
+              "text": "science"
+            }
+          },
+          {
+            "entity": "g2",
+            "label": "s32",
+            "property": "score",
+            "recorded": "2026-10-05T10:00:00+07:00",
+            "valid": "2026-10-05",
+            "value": {
+              "number": "90"
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "kiki",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "kiki",
+          "property": "pupil_name",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "g1",
+          "property": "score",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "g2",
+          "property": "score",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "lala",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "lala",
+          "property": "pupil_name",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "g3",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "g3",
+          "property": "score",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "k5a",
+          "property": "class_name",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "pak_joko",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "ibu_ani",
+          "property": "person_name",
+          "result": {
+            "visible": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "ibu_ani",
+      "title": "A guardian sees their own child, and no other pupil is there",
+      "zone": "+07:00"
+    },
+    "a_person_sees_their_own_name": {
+      "applies_to": {
+        "concept": "Person",
+        "properties": [
+          "person_name"
+        ]
+      },
+      "condition": {
+        "a": {
+          "op": "this"
+        },
+        "b": {
+          "op": "reader"
+        },
+        "op": "equal"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "A person sees their own name"
+      }
+    },
+    "a_person_sees_themselves": {
+      "applies_to": {
+        "concept": "Person"
+      },
+      "condition": {
+        "a": {
+          "op": "this"
+        },
+        "b": {
+          "op": "reader"
+        },
+        "op": "equal"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "A person sees themselves"
+      }
+    },
+    "anyone_sees_the_classes": {
+      "domain": "school",
+      "explanation": "Nothing is known of the reader. The class is open, with its properties that are not personal - the reference to its teacher among them, though that person is not there for the reader.",
+      "facts": {
+        "as_in": "a_guardian_sees_their_own_child"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "k5a",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "k5a",
+          "property": "class_name",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "k5a",
+          "property": "teacher",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "bu_sari",
+          "result": {
+            "closed": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "kiki",
+          "result": {
+            "closed": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "guest",
+      "title": "Open to everyone is written as a condition that is yes",
+      "zone": "+07:00"
+    },
+    "class_name": {
+      "form": "property",
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "classes_are_open": {
+      "applies_to": {
+        "concept": "Class"
+      },
+      "condition": {
+        "op": "value",
+        "value": {
+          "yes_no": true
+        }
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "The classes are open to everyone"
+      }
+    },
+    "guardians": {
+      "form": "property",
+      "personal": false,
+      "type": {
+        "many": true,
+        "to": "Person",
+        "type": "reference"
+      }
+    },
+    "guardians_see_the_grades_of_their_child": {
+      "applies_to": {
+        "concept": "Grade"
+      },
+      "condition": {
+        "a": {
+          "op": "reader"
+        },
+        "b": {
+          "from": {
+            "from": {
+              "op": "this"
+            },
+            "name": "pupil",
+            "op": "get"
+          },
+          "name": "guardians",
+          "op": "get"
+        },
+        "op": "in"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "Guardians see the grades of their child"
+      }
+    },
+    "guardians_see_the_name_of_their_child": {
+      "applies_to": {
+        "concept": "Pupil",
+        "properties": [
+          "pupil_name"
+        ]
+      },
+      "condition": {
+        "a": {
+          "op": "reader"
+        },
+        "b": {
+          "from": {
+            "op": "this"
+          },
+          "name": "guardians",
+          "op": "get"
+        },
+        "op": "in"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "Guardians see the name of their child"
+      }
+    },
+    "guardians_see_their_child": {
+      "applies_to": {
+        "concept": "Pupil"
+      },
+      "condition": {
+        "a": {
+          "op": "reader"
+        },
+        "b": {
+          "from": {
+            "op": "this"
+          },
+          "name": "guardians",
+          "op": "get"
+        },
+        "op": "in"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "Guardians see their child"
+      }
+    },
+    "in_class": {
+      "form": "property",
+      "personal": false,
+      "type": {
+        "to": "Class",
+        "type": "reference"
+      }
+    },
+    "person_name": {
+      "form": "property",
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "pupil": {
+      "form": "property",
+      "personal": false,
+      "type": {
+        "to": "Pupil",
+        "type": "reference"
+      }
+    },
+    "pupil_name": {
+      "form": "property",
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "score": {
+      "form": "property",
+      "personal": false,
+      "type": {
+        "direction": "no_direction",
+        "type": "number"
+      }
+    },
+    "subject": {
+      "form": "property",
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "teacher": {
+      "form": "property",
+      "personal": false,
+      "type": {
+        "to": "Person",
+        "type": "reference"
+      }
+    },
+    "the_teacher_of_now_sees_all_grades": {
+      "applies_to": {
+        "concept": "Grade"
+      },
+      "condition": {
+        "a": {
+          "from": {
+            "from": {
+              "from": {
+                "op": "this"
+              },
+              "name": "pupil",
+              "op": "get"
+            },
+            "name": "in_class",
+            "op": "get"
+          },
+          "name": "teacher",
+          "op": "get"
+        },
+        "b": {
+          "op": "reader"
+        },
+        "op": "equal"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "The teacher of now sees every grade of the class"
+      }
+    },
+    "the_teacher_of_now_sees_the_whole_history": {
+      "domain": "school",
+      "explanation": "Bu Sari teaches 5A since 13 July. The rule reads the teacher at the time of reading: a grade of March is open to her.",
+      "facts": {
+        "as_in": "a_guardian_sees_their_own_child"
+      },
+      "form": "example",
+      "kind": "sees",
+      "questions": [
+        {
+          "R": "2026-11-16",
+          "T": "2026-03-15",
+          "entity": "g1",
+          "property": "score",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "g2",
+          "property": "score",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "lala",
+          "property": "pupil_name",
+          "result": {
+            "visible": true
+          }
+        },
+        {
+          "R": "2026-11-16",
+          "T": "2026-11-16",
+          "entity": "g3",
+          "property": "score",
+          "result": {
+            "visible": true
+          }
+        }
+      ],
+      "read_at": "2026-11-16",
+      "reader": "bu_sari",
+      "title": "The teacher of now sees the whole history of the class",
+      "zone": "+07:00"
+    },
+    "the_teacher_sees_the_names": {
+      "applies_to": {
+        "concept": "Pupil",
+        "properties": [
+          "pupil_name"
+        ]
+      },
+      "condition": {
+        "a": {
+          "from": {
+            "from": {
+              "op": "this"
+            },
+            "name": "in_class",
+            "op": "get"
+          },
+          "name": "teacher",
+          "op": "get"
+        },
+        "b": {
+          "op": "reader"
+        },
+        "op": "equal"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "The teacher sees the names of the pupils"
+      }
+    },
+    "the_teacher_sees_the_pupils": {
+      "applies_to": {
+        "concept": "Pupil"
+      },
+      "condition": {
+        "a": {
+          "from": {
+            "from": {
+              "op": "this"
+            },
+            "name": "in_class",
+            "op": "get"
+          },
+          "name": "teacher",
+          "op": "get"
+        },
+        "b": {
+          "op": "reader"
+        },
+        "op": "equal"
+      },
+      "form": "read_rule",
+      "label": {
+        "en": "The teacher sees the pupils of the class"
+      }
+    }
+  },
+  "forms": {
+    "applies_to": "1",
+    "concept": "1",
+    "example": "1",
+    "formula": "1",
+    "module": "1",
+    "property": "1",
+    "read_rule": "1"
+  },
+  "module": "demo/school",
+  "version": "v1"
+}
