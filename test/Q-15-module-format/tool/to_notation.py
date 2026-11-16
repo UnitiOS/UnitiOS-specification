@@ -328,6 +328,8 @@ def module(doc: dict) -> str:
             raise CannotWrite(f"{name}: an example of a message is the system's")
         if c["form"] == "example" and (c.get("kind") == "sees" or "reader" in c or "read_at" in c):
             raise CannotWrite(f"{name}: an example of the kind 'sees' is the system's")
+        if c["form"] == "example" and (c.get("kind") == "agent" or "tasks" in c or "attempts" in c):
+            raise CannotWrite(f"{name}: an example of the kind 'agent' is the system's")
     for form in ORDER:
         if form == "applies_to":
             for concept, properties in sorted(doc.get("applies_to", {}).items()):

@@ -1,6 +1,6 @@
 # The module document — draft format
 
-*A draft of the check [Q-15-module-format](README.md), not specification: the format enters the specification only after it has proved itself and Fareza asks ([the graph's shape](../../spec/3-components/c2-model-store/02-shape.md#module-text), guard 2). This file covers the standard's forms and, of the system's own forms, [the mark for settings](#the-mark-for-settings), [the kind of action](#the-kind-of-action), [the extensions of the rule language](#the-extensions-of-the-rule-language), [the reaction](#the-reaction), [the mappings](#the-mappings), and [the read rule](#the-read-rule). The last system form, the agent workflow, is drafted after them.*
+*A draft of the check [Q-15-module-format](README.md), not specification: the format enters the specification only after it has proved itself and Fareza asks ([the graph's shape](../../spec/3-components/c2-model-store/02-shape.md#module-text), guard 2). This file covers the standard's forms and, of the system's own forms, [the mark for settings](#the-mark-for-settings), [the kind of action](#the-kind-of-action), [the extensions of the rule language](#the-extensions-of-the-rule-language), [the reaction](#the-reaction), [the mappings](#the-mappings), [the read rule](#the-read-rule), and [the agent workflow](#the-agent-workflow): all seven of the system's forms.*
 
 One document is one version of one module, in JSON. The program in [`tool/document.py`](tool/document.py) checks every rule of this file that is about form.
 
@@ -16,7 +16,7 @@ One document is one version of one module, in JSON. The program in [`tool/docume
 | 6 | **The document keeps what the author wrote, and looks nothing up.** A short name stays a short name; "facts as in" stays a reference. *(Chosen by Fareza, 14 Nov 2026.)* One exception: the value of a fact in an example names its kind | A translator that judges meaning before the fingerprint is taken: a second compiler |
 | 7 | **Well formed is not complete.** A half-done draft is a well-formed document; completeness is checked by the compiler | Writing tools that cannot save a draft |
 | 8 | **Keys are plain ASCII; text is in the Unicode normal form NFC.** A key written twice is refused | Two texts that look the same with two fingerprints |
-| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written`, `late` in an example, `when_new`, `about`, `closes`, `visible`, `closed` appear only as `true`; the mode of a part, the way a reaction is late, the change "direct", and a scale of 1 appear only when not the usual one. *(Added with the system's forms.)* Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
+| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written`, `late` in an example, `when_new`, `about`, `closes`, `visible`, `closed`, `direct`, `used_by_people`, `propose`, `proposal` appear only as `true`; the mode of a part, the way a reaction is late, the change "direct", and a scale of 1 appear only when not the usual one. *(Added with the system's forms.)* Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
 
 ## The document
 
@@ -29,9 +29,9 @@ One document is one version of one module, in JSON. The program in [`tool/docume
 | `content` | The cards, by name. Every card names its `form` | `{"Rental": {"form": "concept"}}` |
 | `applies_to` | By concept, then by property; `required` where it is | `{"Rental": {"item": {"required": true}}}` |
 
-Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`, `reaction`, `outgoing_mapping`, `incoming_mapping`, `read_rule`; the extensions of the rule language, each a form of its own: `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices`.
+Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`, `reaction`, `outgoing_mapping`, `incoming_mapping`, `read_rule`, `agent_workflow`; the extensions of the rule language, each a form of its own: `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices`.
 
-**A form used is a form stated.** A document that holds a card of a form, "applies to", the mark for settings, an example that names a kind of action, an example of the kind `react`, an example of a message, an example of the kind `sees`, or a message with closed parts, without stating that form, is refused. So is a form or a version the reader does not know: it is never guessed.
+**A form used is a form stated.** A document that holds a card of a form, "applies to", the mark for settings, an example that names a kind of action, an example of the kind `react`, an example of a message, an example of the kind `sees`, a message with closed parts, or an example of the kind `agent`, without stating that form, is refused. So is a form or a version the reader does not know: it is never guessed.
 
 ## Values
 
@@ -68,6 +68,7 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `reaction` | The system's. See [below](#the-reaction) |
 | `outgoing_mapping`, `incoming_mapping` | The system's. See [below](#the-mappings) |
 | `read_rule` | The system's. See [below](#the-read-rule) |
+| `agent_workflow` | The system's. See [below](#the-agent-workflow) |
 
 A **value type**: `type` — `text`, `number`, `yes_no`, `date`, `instant`, `choice`, `reference`; for a helper also `collection`, `record`, `range` —, `to` (the concept or the list), `quantity` (a map from quantity to power), `direction`, `many`.
 
@@ -80,7 +81,8 @@ Every node is an object with its `op`. A number written in a formula is never ne
 | `value` | `value` | `50,000 IDR/day`, `5%`, `"text"`, `yes`, `6 Oct 2026` |
 | `name` | `name` | A local name, a choice, or a unit — decided by the compiler |
 | `this`, `T`, `this_action`, `contributions` | — | The same words |
-| `reader`, `question_time` | — | The system's, in the condition of [a read rule](#the-read-rule) only. No notation |
+| `reader`, `question_time` | — | The system's, in the condition of [a read rule](#the-read-rule) only; `question_time` also in what [a workflow](#the-agent-workflow) may see. No notation |
+| `subject`, `subject_key` | — | The system's, in what [a workflow](#the-agent-workflow) may see only. No notation |
 | `get` | `from`, `name`, `args` (if called with arguments) | `x.s`, `x.s(…)` |
 | `call` | `name`, `args`, `named` | A core operation: `sum(k, x: x.amount)`, `split(r, step: 1 month)` |
 | `helper` | `name`, `args` | `scale(list, 2)` |
@@ -110,7 +112,7 @@ is `this.item.daily_rate × span(this.term, day)`.
 
 | Part | Content |
 |---|---|
-| `kind` | `compute`, `accept`, `reject`, as the standard names them; the system's: `call`, `react`, `message_in`, `message_out`, `answer`, `sees` |
+| `kind` | `compute`, `accept`, `reject`, as the standard names them; the system's: `call`, `react`, `message_in`, `message_out`, `answer`, `sees`, `agent` |
 | `title`, `explanation`, `domain` | As the standard names them |
 | `zone` | The default zone, as an offset: `"+07:00"` |
 | `status`, `reason`, `replaced_by` | For an example that is replaced |
@@ -120,6 +122,7 @@ is `this.item.daily_rate × span(this.term, day)`.
 | `steps` | The system's: the steps of an example of a reaction, each with the firings it sets off ([below](#the-example-of-a-reaction-steps)) |
 | `message`, `send`, `result` | The system's: a message received, a decision to send, and what the message becomes ([below](#the-examples-of-a-mapping)) |
 | `reader`, `read_at` | The system's: who reads, and when, in an example of the kind `sees` ([below](#the-example-of-a-read-rule-sees)) |
+| `tasks`, `attempts` | The system's: the tasks of agents, and what they try, in order, in an example of the kind `agent` ([below](#the-example-of-a-workflow-agent)) |
 | `questions` | A list; each has `entity`, `property`, `args`, `T`, `R`, and its `result`. In an example of the kind `sees`: no `args`, `property` may be left out, and the result is visible or closed |
 
 A **fact**: `label`, `entity`, `property`, `value`, `valid`, and where written `recorded`, `kind` (`replacement`, `ending`, `correction`, `retraction`, `redaction`) with its `target`. A time is a date or an instant; a date where an instant is expected means the start of that day in the example's zone, as the standard says (appendix A §2.9; VALUE-10).
@@ -603,7 +606,7 @@ What the format needs and no decision gives; not decided here. Holes 1 – 7 wer
 | 11 | **`fire_marked` where the condition is no longer yes now** | Not said | Reactions and clock |
 | 12 | **When a window opens and closes**, and whether a member whose condition becomes no before it closes stays in the group | Not said; an example lists the group in a step after the window | Reactions and clock |
 | 13 | **A firing set off by knowledge later corrected** goes on a list (D-80, fence 4); an example cannot state that it does | Not written | Reactions and clock |
-| 14 | **What a mapping or a workflow is given**: the entity watched, in the draft. A reminder about an invoice sent to its customer reads the customer from the invoice | The entity watched. For a mapping, so drafted: it names the concept it is about ([hole 2 of the mappings](#holes-of-the-mappings)) | With the form of agent workflows |
+| 14 | **What a mapping or a workflow is given**: the entity watched, in the draft. A reminder about an invoice sent to its customer reads the customer from the invoice | The entity watched. For a mapping, so drafted: it names the concept it is about ([hole 2 of the mappings](#holes-of-the-mappings)). For a workflow, so drafted: the entities watched as `subject`, and the key as `subject_key` where it gathers ([hole 21 of the agent workflow](#holes-of-the-agent-workflow)) | Reactions and clock |
 | 15 | **"Fire for what is already yes at installing"** — a choice for each reaction, proposed in the notes of the reactions and clock | Not in the draft | Reactions and clock |
 
 ### The mappings
@@ -966,7 +969,7 @@ What the format needs and no decision gives; not decided here. Holes 1 – 9 wer
 | 7 | **Concepts below** | A rule holds for them | Read rules |
 | 8 | **The two variants of the example.** A trace, and which of its parts are closed: a trace has no form in a document yet. The one who receives a message | The first is not written. The second is `closed`, in the result of a message out | The evaluator; mappings |
 | 9 | **Which modules are the organisation's own** | Not in a document; told to the tool | Module lifecycle |
-| 10 | **The reader, for an agent with no person behind it**; and the third value of "may see" in an agent workflow, the subject of the task (D-83) | Not written; an unknown value is refused | Agent workflows |
+| 10 | **The reader, for an agent with no person behind it**; and the third value of "may see" in an agent workflow, the subject of the task (D-83) | Not written; an unknown value is refused. Answered in the draft by [the agent workflow](#the-agent-workflow): an agent has no reader of its own — the party's rights, then its fence; the subject is `subject` and `subject_key`, in "may see" only | Agent workflows |
 | 11 | **A reader that is no entity** — a public page | Not written. A reader of whom the facts say nothing is tried: it sees what a condition "yes" opens, and nothing else | The door of people |
 | 12 | **Read rules on the model itself** (D-82 point 7): the vocabulary of the meta view is not drafted | Not written | The graph |
 | 13 | **A vendor's module cannot keep an ordinary property narrower than its concept.** A rule for a concept opens every property that is not personal, and only the organisation closes. A cost price is no personal data, yet not for everyone who may see the item. Marking it personal would misuse the mark, which also says what may be redacted (FACT-23) | In the sample the module is the organisation's own, and closes. Not decided — two ways seen: a property with a rule of its own is left out of the rule for its concept ("a rule per property only where it must differ", D-82 point 2); or a second mark beside personal, "opened only when named" | Read rules |
@@ -980,6 +983,127 @@ What the format needs and no decision gives; not decided here. Holes 1 – 9 wer
 | 21 | **Rules of several concepts do not follow one another.** Run: the former teacher sees the grade of his time, and the pupil it belongs to is not there for him; an employee does not see her own pay grade, since two vendors each wrote their own defaults | As the rules say | Authors; the Studio |
 | 22 | **A group that repeats: which member is closed** is not stated; and a member that is not there closes the whole group, where leaving it out is thinkable | The path without a place in the list | Mappings; the read gate |
 | 23 | **Whether the address of a message is judged** — the one who receives reads nothing of it, the outside does | Not judged | The doors out; the read gate |
+
+### The agent workflow
+
+Decided as a fence plus a brief (D-83): what the agent may see, in the form of read rules, with the subject of its task; what it may do, kinds of action each direct or as a proposal, and draft operations; limits from a fixed list, their values settings; whether people use it; who answers for it; and the brief, read by the agent only. Sharpened later: a workflow names the settings it may change, and the subject may be a group (D-89); one fixed list of kinds of limit, widened by "only for these entities" (D-94); every action of an agent names its task, limits are counted from actions recorded and checked as fences, and a limit per period across all tasks (D-95); a limit whose total cannot be computed counts as reached (D-108). Shown to Fareza as two cards with fourteen holes on 16 Nov 2026, and agreed before anything was written.
+
+| Part | Content | Left out |
+|---|---|---|
+| `label`, `definition`, and the other parts of every card | As on every card. The definition is its purpose | |
+| `may_see` | By name, entries in the form of [read rules](#the-read-rule): `applies_to` and `condition`. **New**: two values of its own, `subject` and `subject_key` | The agent sees nothing |
+| `may_do` | By the name of a kind of action: `direct`, where it is recorded directly; `settings`, the settings it may change, for a generic kind that changes a setting | Each kind a proposal |
+| `draft_operations` | Names from the closed list of the module lifecycle (D-89) | |
+| `limits` | Each kind of the fixed list, naming **the setting that carries its value**: `value_per_action`, `total_per_task`, `actions_per_task`, `task_life`; `actions_per_period` with its `window` — `day`, `week`, `month` — and its `limit`; `only_for`, by kind of action and entity of the action, a setting with many references. `value_of` says, by kind of action, which entity and property the value is | No limit |
+| `used_by_people` | People may use it in a chat | Only a reaction wakes it |
+| `responsible` | The setting that names who answers for it | |
+| `summary` | The name of an outgoing mapping, about the task | |
+| `brief` | By language, a text | |
+
+```json
+"purchasing_agent": {
+  "form": "agent_workflow",
+  "label": {"en": "Purchasing agent"},
+  "may_see": {
+    "the_items_of_the_task": {"applies_to": {"concept": "Item"},
+      "condition": { … any_match(subject, s: s.item = this) … }},
+    "the_contact_of_the_supplier": {"applies_to": {"concept": "Supplier", "properties": ["contact_person"]},
+      "condition": {"op": "equal", "a": {"op": "this"}, "b": {"op": "subject_key"}}}},
+  "may_do": {"record_purchase_order": {}, "record_small_purchase": {"direct": true},
+             "record_task_note": {"direct": true}},
+  "limits": {
+    "value_of": {"record_small_purchase": {"entity": "order", "property": "total"}},
+    "value_per_action": "small_purchase_limit", "total_per_task": "purchases_per_task_limit",
+    "actions_per_task": "agent_actions_per_task", "task_life": "agent_task_life",
+    "actions_per_period": {"window": "day", "limit": "agent_actions_per_day"},
+    "only_for": {"record_small_purchase": {"supplier": "direct_suppliers"}}},
+  "responsible": "purchasing_responsible",
+  "brief": {"en": "Group what is low by supplier. Buy directly only what is small and urgent …"}
+}
+```
+
+**What the card means.** Marked by where it comes from; the cards are numbered as shown to Fareza.
+
+| # | Rule | From |
+|---|---|---|
+| 1 | **Authority = the party's rights ∩ the workflow.** Woken by a reaction, the party is the organisation, which sees everything. In a chat, the party is the person of the task, judged by the read rules of the set | D-83 point 1 |
+| 2 | **What it may see follows the rules of the read rule** — 1 to 9 — **and only opens.** What no entry opens is outside the fence. **One difference: an entry that names properties also makes the entity there**, and opens only those. The fence only narrows what the party may already see, so this opens nothing new | D-83; that it only opens **new**, card 3; the difference **new**, chosen by Fareza 16 Nov 2026 after the first run (hole 15) |
+| 3 | **`subject`** is always a collection — one member where nothing was gathered —, and **`subject_key`** the key of the group, empty where nothing was gathered. A chat task has no subject. `reader` is not written here: the rights of a person are judged by the read rules, and the fence only narrows. `question_time` may be written | D-83, D-89; the names and shapes **new**, cards 1, 2, 13 |
+| 4 | **A kind is a proposal unless it says `direct`.** Forgetting it falls to the safe side. A direct call of a kind that is not direct is refused, never turned into a proposal (D-93). A kind that is direct may still be proposed | D-83 point 6, D-93; the default **new**, card 4; proposing a direct kind **new**, met while writing |
+| 5 | **The settings it may change are named**, and never one of its own — those its limits point to, and the one that names who answers for it: the document is refused, and a call is refused as `own_setting` | D-79, D-89; fence 3 of D-83 |
+| 6 | **A limit names the setting that carries its value**, with the default on the card of that setting. One set of limits for each workflow in an organisation | D-83 point 3; the setting on the organisation **new**, card 5 |
+| 7 | **The value of a limit of value is a property of one entity of the action**, named by kind of action; a computed property, such as the total of an order, may be named | D-94 point 5; **new**, card 6 |
+| 8 | **A limit per period counts actions only**, in a window of the calendar in the organisation's time zone; a week starts on Monday | D-95 point 6; the windows **new**, card 7; Monday **new**, met while writing |
+| 9 | **"Only for these entities"** is a setting with many references, by kind of action and entity of the action | D-94 point 5; **new**, card 8 |
+| 10 | **What counts.** Every action recorded in the task counts — direct, or a proposal as one action; an attempt refused never counts. A limit of value, and "only for", hold for a direct action only. A value that cannot be set against its limit counts as reached | D-95 point 3, D-108; "only for" on direct actions only **new**, met while writing |
+| 11 | **A task is alive** from its start up to its end, not at it: the start and its life, a setting | D-95 point 1; the end **new**, met while writing |
+| 12 | **Who answers** is a setting with no default, filled at installing. **The summary** is an outgoing mapping about the task | D-83 point 7; **new**, card 9 |
+| 13 | **`used_by_people`** says only yes. Who may use it is not written: that is identity's and the doors' | D-83; card 10 |
+| 14 | **Draft operations** are names, not checked here | D-89; card 11 |
+| 15 | **The brief** is read by nothing in the system | D-83 point 4 |
+
+Refused by form: `may_see` or `may_do` written as a list; an entry that closes; `reader`, or a list of readers; `subject` or `subject_key` outside what a workflow may see; `direct` written as `false`, or `proposal` written out; a limit of a kind not on the list, or written as a value; a window not on the list; a limit of value with no `value_of`, or `value_of` with no limit of value; `value_of` or `only_for` for a kind not in `may_do`; a workflow that may change its own setting; `used_by_people` written as `false`; a brief written as one text; steps.
+
+#### The example of a workflow: agent
+
+The kind `agent` — decided as "starting facts, a workflow, a task with its subject, then an attempt to read or an action → direct, becomes a proposal, refused by a limit, or refused as outside the fence" (D-83). **New**, card 14: several tasks, and attempts in order.
+
+| Part | Content |
+|---|---|
+| `facts` | The starting facts, as in every example |
+| `tasks` | By name: `workflow`, `started`; `subject`, a list of entities, and `key` where they were gathered; `on_behalf_of`, the person, in a chat |
+| `attempts` | In order. Each names its `task`, and is **a question** — `read_at` and a `question` as in an example of the kind `sees` — or **a call** — a `call` as in an example of the kind `call`, and `propose` where the agent proposes it |
+| `result` of a call | `{"direct": true}`, `{"proposal": true}`, or `{"refused": [ … ]}` with every reason, from a closed list: outside the fence — `not_in_may_do`, `proposal_only`, `own_setting`, `setting_not_named`; a limit — `task_life`, `actions_per_task`, `actions_per_period`, `only_for`, `value_per_action`, `total_per_task` |
+
+**An example has state.** A call recorded directly is there for the attempts after it — it can be read, and it counts; a proposal counts, and records nothing else. Other than [an example of a reaction](#the-example-of-a-reaction-steps), which records nothing by itself.
+
+```json
+"three_in_a_task_and_five_in_a_day": {
+  "form": "example", "kind": "agent", "zone": "+07:00",
+  "facts": { … the organisation set 3 actions a task and 5 a day … },
+  "tasks": {"t1": {"workflow": "purchasing_agent", "started": "2026-11-16T08:00:00+07:00",
+                   "subject": ["tents_jkt"], "key": {"entity": "nusa_supply"}}, … },
+  "attempts": [
+    {"task": "t1", "call": { … record_task_note … "result": {"direct": true}}},
+    {"task": "t1", "propose": true, "call": { … record_purchase_order … "result": {"proposal": true}}},
+    …
+    {"task": "t1", "call": { … "result": {"refused": ["actions_per_period", "actions_per_task"]}}}]
+}
+```
+
+Whole documents: [`samples/workflows/`](samples/workflows/demo.purchasing@v1.json).
+
+**What can be run today.** What a fence means is decided — what may be seen as read rules, what may be done and the limits at stage 3 of the write gate (D-95) — so, as for read rules, the form can be applied. [`tool/workflows.py`](tool/workflows.py) holds a stand-in for two parts not designed yet: the read gate for an agent, and stage 3 of the write gate. Every condition and every value is asked of the standard's reference calculator, and every action recorded directly is judged by it; the stand-in only combines and counts.
+
+Not run, and waiting for the components: waking the agent and the one-time permission; the list of MCP tools; the summary sent; a proposal approved and recorded; the report of widening between two versions; the draft operations; the brief.
+
+#### Holes of the agent workflow
+
+What the format needs and no decision gives; not decided here. Holes 1 – 14 were shown to Fareza as cards, each with the answer the draft takes; the others were met while the documents were written and run.
+
+| # | Hole | In the draft | Belongs to |
+|---|---|---|---|
+| 1 | **The names and shape of the subject** | `subject`, a collection; `subject_key` | Agent workflows; reactions and clock |
+| 2 | **The reader in what may be seen** | Not written | Agent workflows |
+| 3 | **A closing in what may be seen** | None; what is not listed is outside | Agent workflows |
+| 4 | **Direct or proposal, by default** | A proposal | Agent workflows |
+| 5 | **Where the value of a limit is kept** | A setting of the organisation, named by the card. *Weak:* limits that differ by branch or by agent cannot be written | Agent workflows; settings |
+| 6 | **Which value a limit of value is about** | By kind of action, an entity and its property | Agent workflows |
+| 7 | **The window of a period** | Day, week, month; a count of actions only | Agent workflows; the write gate |
+| 8 | **"Only for these entities"** | A setting with many references | Agent workflows |
+| 9 | **Who answers, and the summary** | A setting with no default; an outgoing mapping | Agent workflows; module lifecycle; doors out |
+| 10 | **Who may use it in a chat** | Not written | Identity; doors in |
+| 11 | **Draft operations** | Names, not checked | Module lifecycle |
+| 12 | **The task as an entity**: no concept "task" in the base modules | The example names a task; its facts are not in the kernel | Base modules; identity |
+| 13 | **A chat task has no subject** | So | Agent workflows |
+| 14 | **The example has state** | Attempts in order, a direct call recorded | Agent workflows |
+| 15 | **A fence cannot cover an entity without some of its ordinary properties.** An entry that names properties of a concept, and not the concept, opens nothing (rule 4 of the read rule). So the sales assistant of D-83 case 5 cannot see a quote without its cost: covering quotes opens the cost and the margin with them. The same root as [hole 13 of the read rule](#holes-of-the-read-rule). **Two examples, written from the decision, failed with the reading agreed** | Two answers seen: (A) as agreed — case 5 cannot be written; (B) **in a fence, an entry that names properties makes the entity there, and opens only those**. A fence only narrows what the party may already see, so B opens nothing new. Run both ways: the two examples fail with A and pass with B. **Fareza chose B for the draft, 16 Nov 2026** (rule 2) | Agent workflows; read rules |
+| 16 | **What an agent may do is not tied to the subject of its task.** Run: the stock tuner, woken for one stock point, changes the reorder point of another it cannot see — recorded. The fixed list of limits has no "only the subject of the task"; "only for" is a fixed list in a setting | Not written | Agent workflows; the write gate |
+| 17 | **An entry that reads the key, in a workflow woken without gathering**, opens nothing — a dead entry, found by the proof "every part", not by its form | As the rules say | The compiler; the Studio |
+| 18 | **Limits of value and "only for" on a proposal** | Direct actions only. For limits of value, an example sees it (a proposal of 30 million). For "only for", none does: no example proposes a purchase from a supplier outside the list | Agent workflows; the write gate |
+| 19 | **Several reasons of a refusal.** Every reason of stage 3 is named (D-93); a change of the workflow's own setting is named `own_setting` alone | So | The write gate |
+| 20 | **Which entity carries a setting of the organisation.** The facts do not say which entity is "the organisation itself" (D-79) | The stand-in reads the one entity that carries the setting | Base modules |
+| 21 | **What a reaction hands to a workflow** — [hole 14 of the reaction](#holes-of-the-reaction) | The entities watched, as the subject, and the key where it gathers. Checked: the condition is yes and the key is the key of every member when the task starts | Reactions and clock |
 
 ## One writing, and the fingerprint
 

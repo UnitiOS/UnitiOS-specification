@@ -70,15 +70,24 @@ def pretty(doc: dict) -> str:
 
 FORMS = ("concept", "property", "choice_list", "choice", "computed", "helper",
          "constraint", "contribution", "example", "action_kind", "reaction",
-         "outgoing_mapping", "incoming_mapping", "read_rule")
+         "outgoing_mapping", "incoming_mapping", "read_rule", "agent_workflow")
 # The forms of the system, beside the standard's. `setting` adds two parts to
 # the property card; `action_kind` brings the example of the kind `call`;
 # `reaction` brings the example of the kind `react`; the two mappings bring
 # the examples of the kinds `message_in`, `message_out`, and `answer`;
 # `read_rule` brings the example of the kind `sees`, two values of a formula,
-# and the closed parts of a message out.
-SYSTEM_FORMS = ("action_kind", "setting", "reaction", "outgoing_mapping", "incoming_mapping", "read_rule")
+# and the closed parts of a message out; `agent_workflow` brings the example
+# of the kind `agent`, and two values of a formula.
+SYSTEM_FORMS = ("action_kind", "setting", "reaction", "outgoing_mapping", "incoming_mapping", "read_rule",
+                "agent_workflow")
 READ_VALUES = ("reader", "question_time")      # values of a formula, in a read rule only
+WORKFLOW_VALUES = ("subject", "subject_key")   # values of a formula, in "may see" of a workflow only
+WINDOWS = ("day", "week", "month")             # the fixed windows of a limit per period
+# Why the fences of a workflow refuse an attempt. The first four: outside the
+# fence. The others: a limit.
+REFUSALS = ("not_in_may_do", "proposal_only", "own_setting", "setting_not_named",
+            "task_life", "actions_per_task", "actions_per_period", "only_for",
+            "value_per_action", "total_per_task")
 CHANNELS = ("http", "email")
 TIME_FORMATS = ("iso_date", "iso_instant", "unix_seconds", "unix_milliseconds")
 # Why a mapping rejects a message, before any action exists.
@@ -132,6 +141,7 @@ class _Check:
     def __init__(self):
         self.problems: list[str] = []
         self.in_read_rule = False
+        self.in_may_see = False
 
     def bad(self, path, message):
         self.problems.append(f"{path}: {message}")
@@ -258,8 +268,15 @@ class _Check:
             parts = {}
         elif op in READ_VALUES:
             parts = {}
-            if not self.in_read_rule:
+            if op == "reader" and self.in_may_see:
+                self.bad(path, "'reader' is not written in what a workflow may see: the rights of a person "
+                               "are judged by the read rules")
+            elif not (self.in_read_rule or self.in_may_see):
                 self.bad(path, f"{op!r} is a value of the condition of a read rule, and of nothing else")
+        elif op in WORKFLOW_VALUES:
+            parts = {}
+            if not self.in_may_see:
+                self.bad(path, f"{op!r} is a value of what a workflow may see, and of nothing else")
         elif op == "get":
             parts = {"from": n, "name": t, "args": lambda p, v: self.many(p, v, n)}
         elif op == "call":
@@ -352,6 +369,8 @@ class _Check:
             return self.incoming_mapping(path, x)
         if form == "read_rule":
             return self.read_rule(path, x)
+        if form == "agent_workflow":
+            return self.agent_workflow(path, x)
         if form == "concept":
             parts.update({"parent": t})
         elif form == "property":
@@ -626,6 +645,118 @@ class _Check:
         })
         self.obj(path, x, parts)
 
+    # Agent workflows
+
+    def names(self, path, x, what):
+        """A list of names, written only where it has a member, each once."""
+        self.many(path, x, self.text)
+        if isinstance(x, list) and not x:
+            self.bad(path, f"written only where it names {what}; left out otherwise")
+        if isinstance(x, list) and len(set(map(str, x))) != len(x):
+            self.bad(path, "a name written twice")
+
+    def agent_workflow(self, path, x):
+        """An agent workflow: a fence and a brief. What the agent may see, in
+        the form of read rules that only open; what it may do; its limits,
+        each a kind from the fixed list that names the setting carrying its
+        value; whether people use it; who answers; and the brief."""
+        t = self.text
+
+        def condition(p, v):
+            self.in_may_see = True
+            try:
+                self.node(p, v)
+            finally:
+                self.in_may_see = False
+
+        entry = lambda p, v: self.obj(p, v, {
+            "applies_to": lambda q, w: self.obj(q, w, {
+                "concept": t, "properties": lambda r, s: self.names(r, s, "properties")}),
+            "condition": condition})
+        kind = lambda p, v: self.obj(p, v, {
+            "direct": self.flag, "settings": lambda q, w: self.names(q, w, "the settings it may change")})
+        limits = lambda p, v: self.obj(p, v, {
+            "value_of": lambda q, w: self.map(q, w, lambda r, s: self.obj(
+                r, s, {"entity": t, "property": t}, ("entity", "property")), _LABEL),
+            "value_per_action": t, "total_per_task": t, "actions_per_task": t, "task_life": t,
+            "actions_per_period": lambda q, w: self.obj(q, w, {
+                "window": lambda r, s: self.one_of(r, s, WINDOWS), "limit": t}, ("window", "limit")),
+            "only_for": lambda q, w: self.map(q, w, lambda r, s: self.map(r, s, t, _LABEL), _LABEL)})
+        parts = self.card_parts()
+        parts.update({
+            "may_see": lambda p, v: self.map(p, v, entry, _LABEL),
+            "may_do": lambda p, v: self.map(p, v, kind, _LABEL),
+            "draft_operations": lambda p, v: self.names(p, v, "draft operations"),
+            "limits": limits,
+            "used_by_people": self.flag,
+            "responsible": t, "summary": t,
+            "brief": lambda p, v: self.map(p, v, t),
+        })
+        if not self.obj(path, x, parts):
+            return
+        lim = x.get("limits") if isinstance(x.get("limits"), dict) else {}
+        of_a_value = [k for k in ("value_per_action", "total_per_task") if k in lim]
+        if of_a_value and "value_of" not in lim:
+            self.bad(f"{path}.limits", "a limit on a value names, for each kind of action, the value it is about")
+        if "value_of" in lim and not of_a_value:
+            self.bad(f"{path}.limits", "a value is named only where a limit is about it")
+        may_do = x.get("may_do") if isinstance(x.get("may_do"), dict) else {}
+        for part in ("value_of", "only_for"):
+            for name in lim.get(part, {}) if isinstance(lim.get(part), dict) else {}:
+                if name not in may_do:
+                    self.bad(f"{path}.limits.{part}", f"{name!r} is not a kind of action of 'may do'")
+        # Fence 3, as far as one card shows it: a workflow never names one of
+        # its own settings among those it may change.
+        own = own_settings(x)
+        for name, k in may_do.items():
+            for setting in k.get("settings", []) if isinstance(k, dict) and isinstance(k.get("settings"), list) else []:
+                if isinstance(setting, str) and setting in own:
+                    self.bad(f"{path}.may_do.{name}", f"a workflow never changes its own settings: {setting!r}")
+
+    def task(self, path, x):
+        """A task of an example of the kind `agent`: its workflow, when it
+        started, its subject - one entity or those gathered, with their key -
+        and the person the agent acts for, in a chat."""
+        self.obj(path, x, {
+            "workflow": self.text, "started": self.time,
+            "subject": lambda p, v: self.names(p, v, "the entities of the task"),
+            "key": lambda p, v: self.value(p, v, in_example=True),
+            "on_behalf_of": self.text})
+        if isinstance(x, dict) and "key" in x and "subject" not in x:
+            self.bad(path, "only a subject that was gathered has a key")
+
+    def attempt(self, path, x):
+        """An attempt of an agent, in an example: a question, or a call."""
+        def refused(p, v):
+            self.many(p, v, lambda q, w: self.one_of(q, w, REFUSALS))
+            if isinstance(v, list) and not v:
+                self.bad(p, "a refusal names what refused it")
+            if isinstance(v, list) and len(set(map(str, v))) != len(v):
+                self.bad(p, "a refusal named twice")
+
+        def result(p, v):
+            self.obj(p, v, {"direct": self.flag, "proposal": self.flag, "refused": refused})
+            if isinstance(v, dict) and len(v) != 1:
+                self.bad(p, "a result is one of: direct, proposal, refused")
+
+        self.obj(path, x, {
+            "task": self.text, "read_at": self.time, "question": self.sees_question,
+            "call": lambda p, v: self.call(p, v, result), "propose": self.flag})
+        if not isinstance(x, dict):
+            return
+        if ("question" in x) == ("call" in x):
+            self.bad(path, "an attempt is a question, or a call: one of the two")
+        if "read_at" in x and "question" not in x:
+            self.bad(path, "only a question has a time of reading")
+        if "propose" in x and "call" not in x:
+            self.bad(path, "only a call is proposed")
+        call = x.get("call") if isinstance(x.get("call"), dict) else {}
+        if isinstance(call.get("result"), dict):
+            if "propose" in x and "direct" in call["result"]:
+                self.bad(path, "a call that is proposed is never recorded directly")
+            if "propose" not in x and "proposal" in call["result"]:
+                self.bad(path, "a call becomes a proposal only where the agent proposes it")
+
     def sees_question(self, path, x):
         """A question of an example of the kind `sees`: an entity - with a
         property, or without one for "is it there for the reader" - the two
@@ -730,9 +861,10 @@ class _Check:
             "value": self.node, "empty": self.flag, "not_computable": self.text, "accepted": self.flag}
         self.obj(path, x, {**own, "rejected_by": self.text, "entity": self.text, "at": self.time})
 
-    def call(self, path, x):
+    def call(self, path, x, result=None):
         """A call of a kind of action, in an example: who, when, and for each
-        entity of the action what the caller gives."""
+        entity of the action what the caller gives. `result`: the checker of
+        its result, where it is not the facts recorded or a rejection."""
         t = self.text
         example_value = lambda p, v: self.value(p, v, in_example=True)
 
@@ -754,7 +886,7 @@ class _Check:
             "action_kind": t, "recorded": self.time, "actor": t, "approver": t,
             "valid": self.time, "reason": t,
             "entities": lambda p, v: self.map(p, v, lambda q, w: self.many(q, w, one), _LABEL),
-            "result": lambda p, v: self.result(p, v, of_call=True)})
+            "result": result or (lambda p, v: self.result(p, v, of_call=True))})
 
     def step(self, path, x):
         """A step of an example of the kind `react`: an action, or the clock
@@ -804,7 +936,7 @@ class _Check:
         self.obj(path, x, {
             "form": lambda p, v: None,
             "kind": lambda p, v: self.one_of(
-                p, v, ("compute", "accept", "reject", "call", "react", "sees") + MESSAGE_KINDS),
+                p, v, ("compute", "accept", "reject", "call", "react", "sees", "agent") + MESSAGE_KINDS),
             "title": t, "explanation": t, "domain": t,
             "zone": lambda p, v: self.text(p, v, _OFFSET),
             "status": lambda p, v: self.one_of(p, v, ("active", "replaced")),
@@ -819,6 +951,8 @@ class _Check:
             "message": self.message, "send": self.send,
             "result": lambda p, v: self.message_result(p, v, x.get("kind")),
             "reader": t, "read_at": self.time,
+            "tasks": lambda p, v: self.map(p, v, self.task, _LABEL),
+            "attempts": lambda p, v: self.many(p, v, self.attempt),
             "questions": (lambda p, v: self.many(p, v, self.sees_question)) if x.get("kind") == "sees"
             else lambda p, v: self.many(p, v, lambda q, w: self.obj(q, w, {
                 "entity": t, "property": t, "args": lambda r, s: self.many(r, s, self.node),
@@ -857,6 +991,14 @@ class _Check:
                 for part in ("action", "call", "steps", "message", "send", "result"):
                     if part in x:
                         self.bad(path, f"an example of the kind 'sees' has questions, and no {part!r}")
+        if isinstance(x, dict):
+            for part in ("tasks", "attempts"):
+                if part in x and x.get("kind") != "agent":
+                    self.bad(path, f"only an example of the kind 'agent' has {part!r}")
+            if x.get("kind") == "agent":
+                for part in ("action", "call", "steps", "message", "send", "result", "questions"):
+                    if part in x:
+                        self.bad(path, f"an example of the kind 'agent' has tasks and attempts, and no {part!r}")
         # A label names one fact of its example.
         if isinstance(x, dict):
             parts = [x["facts"].get("rows") if isinstance(x.get("facts"), dict) else None,
@@ -904,8 +1046,13 @@ class _Check:
             if c["form"] == "example" and (
                     "call" in c or (isinstance(c.get("action"), dict) and "action_kind" in c["action"])):
                 used.add("action_kind")
-            if "formula" in c or c["form"] in ("example", "reaction", "read_rule"):
+            if "formula" in c or c["form"] in ("example", "reaction", "read_rule", "agent_workflow"):
                 used.add("formula")
+            if c["form"] == "example" and (c.get("kind") == "agent" or "tasks" in c or "attempts" in c):
+                used.add("agent_workflow")
+                attempts = c.get("attempts") if isinstance(c.get("attempts"), list) else []
+                if any(isinstance(a, dict) and "call" in a for a in attempts):
+                    used.add("action_kind")
             steps = c.get("steps") if c["form"] == "example" and isinstance(c.get("steps"), list) else []
             if c["form"] == "example" and (c.get("kind") == "react" or "steps" in c):
                 used.add("reaction")
@@ -938,6 +1085,23 @@ class _Check:
 
 
 KNOWN_FORMS = {form: ("1",) for form in ("module", "applies_to", "formula", "setting") + FORMS + EXTENSION_FORMS}
+
+
+def own_settings(workflow: dict) -> set:
+    """The settings of a workflow itself: those its limits point to, and the
+    one that names who answers for it. An agent never changes them (D-83,
+    fence 3)."""
+    lim = workflow.get("limits") if isinstance(workflow.get("limits"), dict) else {}
+    own = {v for v in lim.values() if isinstance(v, str)}
+    if isinstance(lim.get("actions_per_period"), dict) and isinstance(lim["actions_per_period"].get("limit"), str):
+        own.add(lim["actions_per_period"]["limit"])
+    if isinstance(lim.get("only_for"), dict):
+        for names in lim["only_for"].values():
+            if isinstance(names, dict):
+                own |= {v for v in names.values() if isinstance(v, str)}
+    if isinstance(workflow.get("responsible"), str):
+        own.add(workflow["responsible"])
+    return own
 
 
 def _extensions_used(x) -> set:

@@ -1,0 +1,30 @@
+{
+  "content": {
+    "studio_assistant": {
+      "brief": {
+        "en": "Ask what the organisation calls things before you name a concept. Write an example for every rule, with the result worked out apart."
+      },
+      "definition": {
+        "en": "Builds the draft of a module with a person. It never freezes and never installs: those are a person's."
+      },
+      "draft_operations": [
+        "add_card",
+        "change_card",
+        "remove_card",
+        "add_example",
+        "run_examples"
+      ],
+      "form": "agent_workflow",
+      "label": {
+        "en": "Studio assistant"
+      },
+      "used_by_people": true
+    }
+  },
+  "forms": {
+    "agent_workflow": "1",
+    "module": "1"
+  },
+  "module": "demo/studio",
+  "version": "v1"
+}

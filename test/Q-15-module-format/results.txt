@@ -254,3 +254,51 @@ V8. not well formed, yet accepted: 0
 V9. written back, though it cannot be: 0
 
 RESULT: PASS (0 differences)
+
+W4. direct actions judged by the reference calculator: 26
+W5. members of a subject: 13
+W6. changes of a part tried: 51
+W6. dead parts, as expected: 1
+W6. parts of a workflow tried: 36
+W7. faults planted by hand: 16
+W7. readings of the stand-in turned the other way: 9
+W7. results stated the other way: 156
+W8. not well formed, tried: 45
+calls: 56
+calls, direct: 26
+calls, proposal: 6
+calls, refused: 24
+conditions asked of the reference calculator: 76
+documents: 5
+examples: agent: 14
+examples: attempts: 100
+examples: tasks: 24
+questions: 44
+questions, closed: 24
+questions, visible: 20
+refusals: actions_per_period: 5
+refusals: actions_per_task: 4
+refusals: not_in_may_do: 1
+refusals: only_for: 1
+refusals: own_setting: 2
+refusals: proposal_only: 3
+refusals: setting_not_named: 1
+refusals: task_life: 3
+refusals: total_per_task: 3
+refusals: value_per_action: 3
+workflows: 5
+workflows: entries of may see: 14
+workflows: kinds of may do: 8
+workflows: limits: 14
+
+W1. not well formed: 0
+W2. fingerprint differs in another writing: 0
+W3. an attempt is not what its example states: 0
+W5. a subject is not what its reaction hands over: 0
+W6. a part is not proved by an example: 0
+W7. fault not caught: 0
+W8. half-done draft refused: 0
+W8. not well formed, yet accepted: 0
+W9. written back, though it cannot be: 0
+
+RESULT: PASS (0 differences)

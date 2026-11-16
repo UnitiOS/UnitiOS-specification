@@ -5,7 +5,7 @@
 | **Question** | Q-15, language and stack ([§5](../../spec/5-technology.md#open)): does the module text in JSON hold every form of content without changing its meaning? Confirms the analysis behind the choice of JSON ([the graph's shape](../../spec/3-components/c2-model-store/02-shape.md#module-text), D-127) |
 | **Serves** | The joint session on storage and speed, step 2 of its [six steps](../../spec/3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench) (D-125, D-127) |
 | **Time limit** | 1.5 working days; the brake falls at 2.25 days. With all the system's forms drafted in this step (below), Claude's rough estimate is 2 days |
-| **Date** | Started 14 Nov 2026. The standard's forms run 14 Nov 2026, and again the same day with named facts. Of the system's forms, the mark for settings and the kind of action are drafted and run, and five holes of the kind of action were worked through and run the same day; the extensions of the rule language drafted and run the same day; the reaction drafted the same day, its conditions run; the mappings drafted the same day, applied by a stand-in; the read rule drafted 16 Nov 2026, applied by a stand-in; one form is not yet drafted |
+| **Date** | Started 14 Nov 2026. The standard's forms run 14 Nov 2026, and again the same day with named facts. Of the system's forms, the mark for settings and the kind of action are drafted and run, and five holes of the kind of action were worked through and run the same day; the extensions of the rule language drafted and run the same day; the reaction drafted the same day, its conditions run; the mappings drafted the same day, applied by a stand-in; the read rule drafted 16 Nov 2026, applied by a stand-in; the agent workflow drafted the same day, applied by a stand-in. **All seven of the system's forms are drafted** |
 | **Failure criterion** | Any of the seven proofs below shows a difference; or the translator meets something in the standard's cases that the document cannot hold; or Fareza rejects the cards |
 
 ## What is built
@@ -14,7 +14,7 @@ Tools in Python, on the standard's reference calculator. Not product code; disca
 
 | Part | Content |
 |---|---|
-| [`format.md`](format.md) | **The draft format**: the standard's forms, the mark for settings, the kind of action, the rule from a call to facts, the example of a call, the extensions of the rule language, the reaction with its example, the two mappings with their three kinds of example, and the read rule with its example. Not specification |
+| [`format.md`](format.md) | **The draft format**: the standard's forms, the mark for settings, the kind of action, the rule from a call to facts, the example of a call, the extensions of the rule language, the reaction with its example, the two mappings with their three kinds of example, the read rule with its example, and the agent workflow with its example. Not specification |
 | [`tool/from_notation.py`](tool/from_notation.py) | **The translator**: the standard's notation → documents. Built on the calculator's reader; an importer, never a second compiler. Whatever the document cannot hold stops it |
 | [`tool/to_notation.py`](tool/to_notation.py) | **The way back**: a document → the standard's notation. Reads only the document. The first generated view |
 | [`tool/document.py`](tool/document.py) | Reading a document; **the canonical form and the fingerprint**; the check that a document is **well formed** |
@@ -26,12 +26,14 @@ Tools in Python, on the standard's reference calculator. Not product code; disca
 | [`tool/reactions.py`](tool/reactions.py) | **The proofs for the form of reactions.** No engine: it asks the reference calculator for the condition of a reaction at the times an example names |
 | [`tool/mappings.py`](tool/mappings.py) | **The proofs for the forms of mappings.** Holds a stand-in that applies a mapping to a message, and hands the call that results, and the content of a message sent, to the reference calculator |
 | [`tool/read_rules.py`](tool/read_rules.py) | **The proofs for the form of read rules.** Holds a stand-in for the read gate: every condition is asked of the reference calculator, and the stand-in combines the answers |
+| [`tool/workflows.py`](tool/workflows.py) | **The proofs for the form of agent workflows.** Holds a stand-in for the read gate for an agent and for stage 3 of the write gate: every condition and value is asked of the reference calculator, which also judges every action recorded directly; the stand-in combines and counts |
 | [`samples/`](samples/paper.s1@v1.json) | One document as kept in a file, and [the same module written back](samples/paper.s1@v1.uniti) |
 | [`samples/rules/`](samples/rules/demo.loan@v1.json) | Six documents that use the extensions of the rule language, each beside [its view in the notation](samples/rules/demo.loan@v1.uniti): a loan, document numbers, distances and plots, deposits, stock, approvals |
 | [`samples/system/`](samples/system/demo.team@v1.json) | Seven documents with kinds of action and settings, written by hand: sales, a restaurant, shipments, payments, configuration, teams, a registry of parties and purchases |
 | [`samples/reactions/`](samples/reactions/demo.dunning@v1.json) | Four documents with reactions and examples of the kind `react`: reminders for invoices, reordering, prices, a clinic |
 | [`samples/mappings/`](samples/mappings/demo.stripe@v1.json) | Five documents with mappings and examples of messages: payments, a web shop, a reminder by e-mail, a courier, two organisations |
 | [`samples/read/`](samples/read/demo.hr@v1.json) | Six documents with read rules and examples of the kind `sees`, in four sets of modules: HR with payroll and the organisation's own module, a school, a clinic, prices |
+| [`samples/workflows/`](samples/workflows/demo.purchasing@v1.json) | Five documents with agent workflows and examples of the kind `agent`: purchasing, dunning, a sales assistant in a chat, a stock tuner that changes settings, and the card of the Studio |
 | [`results.txt`](results.txt) | The raw output of the runs |
 
 ## Decided for the draft
@@ -50,6 +52,7 @@ With Fareza, 14 Nov 2026. These shape the draft; none is a decision of the speci
 | The extensions of the rule language | Shown as five cards with ten holes, and agreed, 14 Nov 2026: each extension a form of its own; the limit of steps and the precision written in the formula as fixed values; exact fractions in an iteration rounded by the author, with a warning; **`text` of a number or a date added**, a widening of the four text operations decided; **descending the exact reverse of ascending, the tie-breaker included**; the length of a text counted as Unicode numbers its characters; a function's result cut down to its precision, as the core rounds; an angle a number in radians, with `pi`; a filter that keeps the order; an action's kind, task, and "on behalf of" empty where it carries none. Ordered choices drafted with them; a constraint's message with values left for the form of mappings |
 | The reaction | Shown as cards with seven holes, and agreed, 14 Nov 2026: "once per" with no key, a period written and not given a meaning; only a reaction that wakes a workflow gathers; a formula of the consequence reads nothing of the firing; no valid time and no reason on the card; no entity that repeats in a consequence; **the starting facts of an example are the baseline**. The example a list of steps — an action, or the clock run to a time — each with exactly the firings it sets off. **No engine is built**: only the conditions are run |
 | The mappings | Shown as two cards with nine holes, and agreed, 14 Nov 2026: one property for each field of a message out; an outgoing mapping names the concept it is about, and its recipient is an entity; a group of fields that repeats; an outside system named by a setting; **an answer is recorded on the entity the message sent was about**; a match of fields equal to fixed texts, exactly one mapping fitting; a number read from its digits, four formats of time, the message of an example kept as a text; **a part given only when its entity is created**; no gathering — a summary is a reaction on the one who receives it. Three kinds of example. **A stand-in applies the table**: other than for reactions, its meaning is decided |
+| The agent workflow | Shown as two cards with fourteen holes, and agreed, 16 Nov 2026: the subject a collection, and the key of the group, the two values of "may see" only; no `reader` and no closing in "may see"; **a kind a proposal unless it says `direct`**; **the value of a limit a setting of the organisation that the card names**; the value of a limit of value an entity and property of the action; windows of a day, a week, a month, counting actions; "only for" a setting with many references; who answers a setting, the summary an outgoing mapping; who may use it in a chat not written; draft operations as names; a chat task with no subject; **an example with state**, its attempts in order. Fareza: the form is what is needed here; a form that proves mature goes to the graph's discussion of agents later. **A stand-in applies the fence**: what it means is decided (D-83, D-95) |
 | The read rule | Shown as cards with nine holes, and agreed, 16 Nov 2026: the two values named `reader` and `question_time`, a condition read at the time of reading; one rule may name several properties of a concept; **a rule for a concept opens only the properties its module knows**; **a value is read only where its entity is there for the reader**; "open to everyone" a condition that is yes; **a closing that cannot tell closes**, and a closing for a concept closes the whole entity; a rule holds for the concepts below; no variant of the example for a trace, and the closed parts of a message stated on the example of a message out; which modules are the organisation's own is not in a document. The example of the kind `sees`. **A stand-in combines the rules**: how they combine is decided (D-82) |
 
 **Who touches the document** — Claude's trace, discussed with Fareza; the first three rows are the three readers of the graph's shape (D-61).
@@ -75,7 +78,7 @@ The guards are those of [the graph's shape](../../spec/3-components/c2-model-sto
 | 2 | A draft first, the specification later | [`format.md`](format.md) is the draft; the specification is not touched |
 | 3 | Tested on cases from many domains | Every module of the standard's cases is translated; the calculator gives the same results on what is written back (proof 4) |
 | 4 | There and back | Proofs 2, 3, and 5 |
-| 5 | Fareza sees the draft as cards and examples | The standard's forms: shown 14 Nov 2026 before the tools were written, the result shown again after. The system's forms, one at a time: the kind of action and the mark for settings shown and discussed 14 Nov 2026; the answers to five of its holes shown as cards and agreed the same day, before they were written; the extensions of the rule language shown as cards and agreed the same day, before they were written; the reaction and its example shown as cards and agreed the same day, before they were written; the two mappings and their examples shown as cards and agreed the same day, before they were written; the read rule and its example shown as cards and agreed 16 Nov 2026, before they were written |
+| 5 | Fareza sees the draft as cards and examples | The standard's forms: shown 14 Nov 2026 before the tools were written, the result shown again after. The system's forms, one at a time: the kind of action and the mark for settings shown and discussed 14 Nov 2026; the answers to five of its holes shown as cards and agreed the same day, before they were written; the extensions of the rule language shown as cards and agreed the same day, before they were written; the reaction and its example shown as cards and agreed the same day, before they were written; the two mappings and their examples shown as cards and agreed the same day, before they were written; the read rule and its example shown as cards and agreed 16 Nov 2026, before they were written; the agent workflow and its example shown as cards and agreed the same day, before they were written |
 
 ## Result — the standard's forms
 
@@ -384,17 +387,67 @@ Run 16 Nov 2026. A read rule has no notation, so there is no "there and back". H
 
 The holes are listed in [`format.md`](format.md#holes-of-the-read-rule).
 
+## Result — the system's forms: the agent workflow
+
+Run 16 Nov 2026. A workflow has no notation, so there is no "there and back". What a fence means is decided — "may see" in the form of read rules, narrowed by the party; "may do" and the limits at stage 3 of the write gate (D-83, D-95) — so the form can be applied. The tool holds a stand-in for the read gate for an agent and for stage 3 of the gate, neither designed yet. Four documents in the domains the decision was tested on, and the card of a fifth: the plain parts written in the notation and translated, a condition of "may see" written there as a computed property with two parameters and turned into an entry; the workflows, kinds of action, and examples added by hand. Every expected result was written before the run.
+
+| Document | Domain | What it tries |
+|---|---|---|
+| `demo.purchasing` | Inventory | Woken by the reorder reaction, two stock points of one supplier gathered: it reads only what its task is about; a small purchase direct, a large one proposed, a kind not in "may do", a supplier not on the list; the total of a task to its limit exactly; the task ending midway; three actions a task and five a day across tasks, set by the organisation; a purchase in dollars against limits in rupiah |
+| `demo.dunning-agent` | Finance | One task for each invoice: the customer of its invoice and that customer's other invoices; four invoices overdue on one morning, three reminders a day; words of its own only as a proposal; half past six in Jakarta, the evening before in UTC |
+| `demo.assistant` | Sales | Sari's chat: what Sari may see ∩ what the workflow covers; quotes up to 5 million, for an hour; a discount waits for Sari |
+| `demo.tuning` | Settings | A generic kind "change a setting": the reorder point, never its own limits or who answers for it, nor a setting it does not name; a stock point outside its task; three changes a week, a week from Monday |
+| `demo.studio` | Building modules | The card only: draft operations, used by people. The operations are the module lifecycle's |
+
+| # | Proof | Compared | Different |
+|---|---|---|---|
+| W1 | Every document is well formed | 5 documents: 5 workflows — 14 entries of "may see", 8 kinds of "may do", 14 limits —, 14 examples of the kind `agent` with 24 tasks | 0 |
+| W2 | One writing: other order of keys, other spacing | 5 documents | 0 |
+| W3 | Every attempt: a question visible or closed; a call direct, a proposal, or refused for the reasons stated | 100 attempts: 44 questions — 20 visible, 24 closed —; 56 calls — 26 direct, 6 proposals, 24 refused for 26 reasons | 0 |
+| W4 | Every call recorded directly is written as the action it becomes, and the reference calculator accepts it | 26 actions | 0 |
+| W5 | Every task of a workflow a reaction wakes: its subject is of the concept watched, the condition yes when it starts, the key the key of every member | 13 members | 0 |
+| W6 | Every part is proved: an entry of "may see" or a kind of "may do" dropped, a kind made direct or not, a setting it may change dropped, a limit dropped, a window changed — an example fails. A part no example can prove is dead | 36 parts, 51 changes; 1 dead entry, the one expected | 0 |
+| W7 | The judge: a fault planted in a card or an example; every result stated the other way; a reading of the stand-in turned the other way — among them answer A below | 16 faults; 156 results; 9 readings turned | 0 not caught |
+| W8 | A document that breaks a rule of form of workflows is refused; a half-done draft is not | 45 and 1 | 0 |
+| W9 | The way back to the standard's notation refuses these documents, instead of dropping what it cannot write | 5 documents | 0 |
+
+**What the proofs show, and what they do not.** The card holds the fence as decided, the example can be written, and a fence applied as decided gives what the examples state — every condition and value computed, and every action recorded judged, by the standard's reference calculator. **They do not show that an agent is woken, nor that anything is filtered or refused**: the stand-in is not the read gate or the write gate. Not run: waking the agent and the one-time permission; the list of MCP tools; the summary sent; a proposal approved and recorded; the report of widening between two versions; the draft operations; the brief, which nothing reads.
+
+**The difference the first run showed, and Fareza's answer.** The sales assistant of D-83 case 5: "Sari may see margins, the workflow does not cover them, so the agent cannot." Written with the agreed reading — "may see" follows the rules of the read rule — an entry that names the customer, amount, and discount of a quote, and not the quote, opens nothing (rule 4: a value is read only where its entity is there). Covering the quote as a whole opens its cost and margin with it. Two examples written from the decision fail; no expected result was changed. Run with the other answer — **in a fence, an entry that names properties also makes the entity there, and opens only those** — both pass. A fence only narrows what the party may already see, so that answer opens nothing new. The same root as hole 13 of the read rule, from the other side ([hole 15](format.md#holes-of-the-agent-workflow)). **Fareza chose this answer for the draft, 16 Nov 2026**; the table above is the run after it. Answer A is kept as a reading turned the other way in W7, and the two examples catch it.
+
+**What the runs showed.**
+
+- **The first run showed 24 differences; besides the one above, none in the format.** Three tasks woken by a reaction that gathers stated no key — a mistake of the example (W5). Eight parts proved by no example, and fifteen faults not caught: two planted faults chose changes no example could see; eleven results "stated the other way" turned a direct call into a proposal, which a kind marked direct allows — the flip, not a fault; the day in UTC was seen by no example; the person's rights were turned off together with the other answer, which hid it. Examples were added — a read after a task ends, a day that is another day in UTC, a line of an order read, a third change in a task — and the planted faults chosen again; no expected result was changed.
+- **What an agent may do is not tied to its subject.** The stock tuner, woken for one stock point, changed the reorder point of another it cannot see, and the change was recorded. The fixed list of limits has nothing for it ([hole 16](format.md#holes-of-the-agent-workflow)).
+- **A value that cannot be set against its limit counts as reached** — a purchase in dollars against limits in rupiah, refused by both limits of value, as D-108 says of a total.
+- **The organisation's own limits narrow at once.** With three actions a task and five a day set in the facts, the fourth action in a task, the sixth of the day, and one over both are refused, each with every reason.
+- **A dead entry** — the key of the group read in a workflow woken without gathering — is found by the proof "every part", not by its form, as for read rules.
+- **Fence 3 is caught twice**: the document is refused where a workflow names one of its own settings among those it may change; and the generic kind, which could reach any setting, is refused at the call as `own_setting`.
+
+**New against the decisions** — in the draft only; each enters the specification only if Fareza asks.
+
+| Point | The decisions | The draft |
+|---|---|---|
+| May see | In the form of read rules, with the subject of the task | Entries that only open; an entry that names properties makes the entity there; `subject`, a collection, and `subject_key`; no `reader` |
+| May do | Direct or as a proposal | A proposal unless `direct`; a direct kind may still be proposed; `settings` by name |
+| Limits | A fixed list; values as settings | Each kind names the setting that carries it; `value_of` by kind of action; windows of the calendar; "only for" a setting with many references |
+| What counts | Actions recorded, a proposal as one | Limits of value and "only for" on direct actions only; a task alive up to its end, not at it |
+| Who answers; the summary | A setting; a summary computed from actions | `responsible`, a setting; `summary`, an outgoing mapping |
+| The example | Starting facts, a workflow, a task, an attempt → four outcomes | Several tasks; attempts in order, with state; a refusal names every reason, from a closed list of ten |
+
+The holes are listed in [`format.md`](format.md#holes-of-the-agent-workflow).
+
 ## What is left
 
 Where the work stands on 16 Nov 2026, for the session that takes it up.
 
 | # | Left | Note |
 |---|---|---|
-| 1 | **One of the system's forms**: agent workflows ([agent workflows](../../spec/3-components/c2-model-store/10-agent-workflows.md)). With it: the reader of an agent, and the subject of the task as a third value of "may see" ([holes of the read rule](format.md#holes-of-the-read-rule), hole 10) | Read its decisions; show the draft to Fareza as cards and examples **before** anything is written; write only what is decided; list what no decision gives as a hole |
+| 1 | **What an agent may do is not tied to the subject of its task** ([hole 16 of the agent workflow](format.md#holes-of-the-agent-workflow)) | With the write gate, not in the format: the fixed list of limits has nothing for it |
 | 2 | Handed to the mappings, and still open after them ([holes of the mappings](format.md#holes-of-the-mappings)): a message of a constraint that holds values (hole 24); `text` of an instant (hole 25). The release of a message with the recipient as reader was tried with the read rule; what stays open there is a computed property that gives a personal value ([holes of the read rule](format.md#holes-of-the-read-rule), hole 16) | The evaluator and the write gate; rules; the compiler |
 | 3 | The example that expects a rejection by a constraint; the label unique along "facts as in"; the kind of a fact's value checked against its property | Step 3, the compiler |
 | 4 | Left open by the read rule, and for Fareza to weigh ([holes of the read rule](format.md#holes-of-the-read-rule)): a vendor's module cannot keep an ordinary property narrower than its concept (hole 13); a closing that cannot tell closes for everyone (hole 14) | Read rules |
-| 5 | The verdict of the check, and what of the draft enters the specification | Fareza's, when all seven forms are drafted |
+| 5 | The verdict of the check, and what of the draft enters the specification | Fareza's: all seven forms are drafted; next |
 
 **How the work is done here** — agreed with Fareza during this check: the yardstick is what the system needs, with the standard kept where it defines a result; a claim about the standard is run on the reference calculator where it can be; the specification is not touched, and what is new against a decision is listed in the result, not recorded.
 
@@ -410,6 +463,7 @@ python -I -X utf8 tool/rule_extensions.py
 python -I -X utf8 tool/reactions.py
 python -I -X utf8 tool/mappings.py
 python -I -X utf8 tool/read_rules.py
+python -I -X utf8 tool/workflows.py
 ```
 
 The documents and the notation written back go to `out/`, which is not kept in git.
