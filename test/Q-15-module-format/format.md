@@ -70,6 +70,8 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `read_rule` | The system's. See [below](#the-read-rule) |
 | `agent_workflow` | The system's. See [below](#the-agent-workflow) |
 
+**The letters of a name** are the standard's, by the kind of the card (`form/02` §2.4, ADDRESS-2): a concept and a choice list start with a capital, then letters and digits; a property, a choice, a calculation rule, and an example are written in small letters, digits, and underscores, starting with a letter; a choice of a code list is its code, letters and digits. A name that breaks them is refused. *(Added 18 Nov 2026, D-137: missing from the draft, found by the small compiler.)* The names of the system's cards are not the standard's to rule; the draft sets none.
+
 A **value type**: `type` — `text`, `number`, `yes_no`, `date`, `instant`, `choice`, `reference`; for a helper also `collection`, `record`, `range` —, `to` (the concept or the list), `quantity` (a map from quantity to power), `direction`, `many`.
 
 ## Formulas
@@ -107,6 +109,23 @@ An argument of a core operation is a node, a **binding** — `{"bind": ["x"], "b
 ```
 
 is `this.item.daily_rate × span(this.term, day)`.
+
+**The standard's rules on what is written** hold for the document as for the notation *(added 18 Nov 2026, D-137: the draft accepted about 85 documents of the corpus that the standard's reader refuses; found by the small compiler)*. Each is checked where its kind belongs (principle 7):
+
+| Rule | Source | Well formed: what is written | Complete: the compiler |
+|---|---|---|---|
+| A name in a formula, after a dot, of a record part, and in "applies to" is written as the notation writes a name; a local name — a parameter, a binding, `let` — in small letters, digits, and underscores, starting with a letter; neither is a word of the notation or the name of an operation | appendix A §2.5, §2.7 | ✓ | |
+| The parts of a record have different names | the reference reader; appendix A §2.6 does not say it — a hole of the standard's text | ✓ | |
+| A call writes no argument its form does not take, and none of the wrong kind; the first argument of `history` is a `get` | NOTATION-15 | ✓ | |
+| A call writes every argument its form requires, the precision `to` of a function included | NOTATION-15 | | ✓ |
+| A value type: `to` with a reference or a choice and only then; `quantity` and `direction` only with a number; a number of a property or a computed rule has a direction (a helper's need not); a quantity is `money`, `duration`, `mass`, or `length` | appendix A §2.8, CONCEPT-5 | ✓ | |
+| The address of the module and of the modules used: two parts of small letters, digits, and hyphens; a version without spaces | NOTATION-16 | ✓ | |
+| The target of a bridge is the address of a card (`module/Name`) or an IRI | RELATION-8 | ✓ | |
+| A unit has a code above the line: `{}` and a unit of powers below the line only are not written | appendix A §2.4 | ✓ | |
+| A name is used once in a module: cards and the choices of its lists alike | ADDRESS-3 | ✓ | |
+| A rule has its formula; a computed rule and a helper name their result; a computed rule and a constraint name their concept; a computed rule says open or closed; a contribution names what it adds to; a choice names its list; a property has its type | appendix A §2.8, CALC-4 | | ✓ |
+
+The measure is the standard's reader itself: every document of the corpus that the compiler takes — well formed, then complete — the reader reads, and every one it refuses the reader refuses (`test/Q-15-compiler`, `tool/agreement.py`).
 
 ## Examples
 
@@ -304,7 +323,7 @@ An example of the kind `call` — decided as "a call → the facts recorded" ([e
 | `entities` | By the name of the entity, a list of those given. Each has its `id` — the local name the example uses, also for one that is created —, `given` (the parts, by name; a list for a part with `many`), `within` (the `id` it belongs to, where the entity above it repeats), `new` where an entity that may be found or created is created, and `concept` where the caller names a narrower one |
 | `result` | `{"recorded": [ … ]}` — **exactly** the facts recorded, no more and no fewer, their order not compared; or `{"rejected_by": …}` with `entity` and `at`, as for an action. **New:** the rejection — the way to prove a status flow, which is a kind of action plus one constraint ([paper test A](../../appendix/graph-paper-test-a.md), F7) |
 
-**A fact recorded** is written at the level of meaning: `entity`, `property`, `value`, and one mark where the fact is not a plain value — `added`, `ended`, `corrected`, `retracted`. It does not say which earlier fact is replaced: the caller need not know, and the example need not either. [The rule](#from-a-call-to-facts) says it.
+**A fact recorded** is written at the level of meaning: `entity`, `property`, `value`, and one mark where the fact is not a plain value — `added`, `ended`, `corrected`, `retracted`. It does not say which earlier fact is replaced: the caller need not know, and the example need not either. [The rule](#from-a-call-to-facts) says it. **A fact that ends or retracts the value of a property with one value carries no `value`**: the value in force is the one that ends. Of a property with many values, it carries the value that ends, since that says which. *(Added 18 Nov 2026, D-137: the draft was silent, found by the blind check.)*
 
 ```json
 "a_new_roster": {
@@ -775,7 +794,7 @@ Three kinds — decided as "message in → action", "facts → message out", "an
 
 | `result` of a message in, or an answer | Content |
 |---|---|
-| `{"call": {…}}` | The call the message becomes: `mapping`, `number`, `action_kind`, `actor`, `valid`, and `entities` as in [the example of a call](#the-example-of-a-kind-of-action-a-call). An entity created is named as the example likes, and marked `new` where it could have been found |
+| `{"call": {…}}` | The call the message becomes: `mapping`, `number`, `action_kind`, `actor`, `valid`, and `entities` as in [the example of a call](#the-example-of-a-kind-of-action-a-call). An entity created is named as the example likes, and marked `new` where it could have been found; **two results are compared up to the names of the entities created** *(added 18 Nov 2026, D-137: the judge of step 2 compares them as written; the comparison of step 4 does not)* |
 | `"rejected_by"`, with `entity` and `at`, beside the call | The action is rejected by a constraint, or by a rule of the standard. **The mapping judges nothing: the message still becomes its call** |
 | `{"rejected": …}` | The mapping rejects the message, for one of its ten reasons |
 
@@ -1053,7 +1072,7 @@ The kind `agent` — decided as "starting facts, a workflow, a task with its sub
 | `facts` | The starting facts, as in every example |
 | `tasks` | By name: `workflow`, `started`; `subject`, a list of entities, and `key` where they were gathered; `on_behalf_of`, the person, in a chat |
 | `attempts` | In order. Each names its `task`, and is **a question** — `read_at` and a `question` as in an example of the kind `sees` — or **a call** — a `call` as in an example of the kind `call`, and `propose` where the agent proposes it |
-| `result` of a call | `{"direct": true}`, `{"proposal": true}`, or `{"refused": [ … ]}` with every reason, from a closed list: outside the fence — `not_in_may_do`, `proposal_only`, `own_setting`, `setting_not_named`; a limit — `task_life`, `actions_per_task`, `actions_per_period`, `only_for`, `value_per_action`, `total_per_task` |
+| `result` of a call | `{"direct": true}`, `{"proposal": true}`, or `{"refused": [ … ]}` with every reason, **compared without their order** *(added 18 Nov 2026, D-137)*, from a closed list: outside the fence — `not_in_may_do`, `proposal_only`, `own_setting`, `setting_not_named`; a limit — `task_life`, `actions_per_task`, `actions_per_period`, `only_for`, `value_per_action`, `total_per_task` |
 
 **An example has state.** A call recorded directly is there for the attempts after it — it can be read, and it counts; a proposal counts, and records nothing else. Other than [an example of a reaction](#the-example-of-a-reaction-steps), which records nothing by itself.
 

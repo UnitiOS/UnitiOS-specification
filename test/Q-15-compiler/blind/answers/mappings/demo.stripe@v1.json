@@ -1,0 +1,586 @@
+{
+ "a_payment_for_an_unknown_invoice": {
+  "domain": "finance",
+  "facts": {
+   "recorded": "2026-11-01T09:00:00+07:00",
+   "rows": [
+    {
+     "entity": "nusantara",
+     "label": "c1",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Organisation"
+     }
+    },
+    {
+     "entity": "stripe_system",
+     "label": "c2",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "OutsideSystem"
+     }
+    },
+    {
+     "entity": "nusantara",
+     "label": "c3",
+     "property": "payment_system",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "stripe_system"
+     }
+    },
+    {
+     "entity": "nusantara",
+     "label": "c4",
+     "property": "stripe_address",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "https://api.stripe.example"
+     }
+    },
+    {
+     "entity": "budi",
+     "label": "c5",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Customer"
+     }
+    },
+    {
+     "entity": "budi",
+     "label": "c6",
+     "property": "stripe_customer_number",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "cus_77"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "c7",
+     "property": "type",
+     "valid": "2026-10-20",
+     "value": {
+      "concept": "Invoice"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "c8",
+     "property": "document_number",
+     "valid": "2026-10-20",
+     "value": {
+      "text": "INV-7"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "c9",
+     "property": "customer",
+     "valid": "2026-10-20",
+     "value": {
+      "entity": "budi"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "c10",
+     "property": "seller",
+     "valid": "2026-10-20",
+     "value": {
+      "entity": "nusantara"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "c11",
+     "property": "total",
+     "valid": "2026-10-20",
+     "value": {
+      "number": "20000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "c12",
+     "property": "stripe_invoice_number",
+     "valid": "2026-10-20",
+     "value": {
+      "text": "in_1Q"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "c13",
+     "property": "type",
+     "valid": "2026-10-25",
+     "value": {
+      "concept": "Invoice"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "c14",
+     "property": "document_number",
+     "valid": "2026-10-25",
+     "value": {
+      "text": "INV-8"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "c15",
+     "property": "customer",
+     "valid": "2026-10-25",
+     "value": {
+      "entity": "budi"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "c16",
+     "property": "seller",
+     "valid": "2026-10-25",
+     "value": {
+      "entity": "nusantara"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "c17",
+     "property": "total",
+     "valid": "2026-10-25",
+     "value": {
+      "number": "25000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "message_in",
+  "message": {
+   "received": "2026-11-02T10:00:07+07:00",
+   "sender": "payment_system",
+   "text": "{\"id\":\"evt_3\",\"type\":\"invoice.paid\",\"created\":1793588405,\"data\":{\"object\":{\"id\":\"in_0X\",\"amount_paid\":1500000,\"currency\":\"idr\"}}}"
+  },
+  "result": {
+   "rejected": "entity_not_found"
+  },
+  "title": "No invoice holds the number",
+  "zone": "+07:00"
+ },
+ "a_payment_with_cents": {
+  "domain": "finance",
+  "facts": {
+   "recorded": "2026-11-01T09:00:00+07:00",
+   "rows": [
+    {
+     "entity": "nusantara",
+     "label": "b1",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Organisation"
+     }
+    },
+    {
+     "entity": "stripe_system",
+     "label": "b2",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "OutsideSystem"
+     }
+    },
+    {
+     "entity": "nusantara",
+     "label": "b3",
+     "property": "payment_system",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "stripe_system"
+     }
+    },
+    {
+     "entity": "nusantara",
+     "label": "b4",
+     "property": "stripe_address",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "https://api.stripe.example"
+     }
+    },
+    {
+     "entity": "budi",
+     "label": "b5",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Customer"
+     }
+    },
+    {
+     "entity": "budi",
+     "label": "b6",
+     "property": "stripe_customer_number",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "cus_77"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "b7",
+     "property": "type",
+     "valid": "2026-10-20",
+     "value": {
+      "concept": "Invoice"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "b8",
+     "property": "document_number",
+     "valid": "2026-10-20",
+     "value": {
+      "text": "INV-7"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "b9",
+     "property": "customer",
+     "valid": "2026-10-20",
+     "value": {
+      "entity": "budi"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "b10",
+     "property": "seller",
+     "valid": "2026-10-20",
+     "value": {
+      "entity": "nusantara"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "b11",
+     "property": "total",
+     "valid": "2026-10-20",
+     "value": {
+      "number": "20000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "b12",
+     "property": "stripe_invoice_number",
+     "valid": "2026-10-20",
+     "value": {
+      "text": "in_1Q"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "b13",
+     "property": "type",
+     "valid": "2026-10-25",
+     "value": {
+      "concept": "Invoice"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "b14",
+     "property": "document_number",
+     "valid": "2026-10-25",
+     "value": {
+      "text": "INV-8"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "b15",
+     "property": "customer",
+     "valid": "2026-10-25",
+     "value": {
+      "entity": "budi"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "b16",
+     "property": "seller",
+     "valid": "2026-10-25",
+     "value": {
+      "entity": "nusantara"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "b17",
+     "property": "total",
+     "valid": "2026-10-25",
+     "value": {
+      "number": "25000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "message_in",
+  "message": {
+   "received": "2026-11-02T10:00:07+07:00",
+   "sender": "payment_system",
+   "text": "{\"id\":\"evt_2\",\"type\":\"invoice.paid\",\"created\":1793588405,\"data\":{\"object\":{\"id\":\"in_1Q\",\"amount_paid\":1500005,\"currency\":\"idr\"}}}"
+  },
+  "result": {
+   "call": {
+    "action_kind": "record_payment",
+    "actor": "stripe_system",
+    "entities": {
+     "invoice": [
+      {
+       "id": "inv7"
+      }
+     ],
+     "payment": [
+      {
+       "given": {
+        "amount": {
+         "number": "15000.05",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       },
+       "id": "the_payment"
+      }
+     ]
+    },
+    "mapping": "stripe_payment_received",
+    "number": "evt_2",
+    "valid": "2026-11-02T10:00:05+07:00"
+   }
+  },
+  "title": "A number is read from its digits",
+  "zone": "+07:00"
+ },
+ "stripe_answers_with_its_number": {
+  "domain": "finance",
+  "facts": {
+   "recorded": "2026-11-01T09:00:00+07:00",
+   "rows": [
+    {
+     "entity": "nusantara",
+     "label": "g1",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Organisation"
+     }
+    },
+    {
+     "entity": "stripe_system",
+     "label": "g2",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "OutsideSystem"
+     }
+    },
+    {
+     "entity": "nusantara",
+     "label": "g3",
+     "property": "payment_system",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "stripe_system"
+     }
+    },
+    {
+     "entity": "nusantara",
+     "label": "g4",
+     "property": "stripe_address",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "https://api.stripe.example"
+     }
+    },
+    {
+     "entity": "budi",
+     "label": "g5",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Customer"
+     }
+    },
+    {
+     "entity": "budi",
+     "label": "g6",
+     "property": "stripe_customer_number",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "cus_77"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "g7",
+     "property": "type",
+     "valid": "2026-10-20",
+     "value": {
+      "concept": "Invoice"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "g8",
+     "property": "document_number",
+     "valid": "2026-10-20",
+     "value": {
+      "text": "INV-7"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "g9",
+     "property": "customer",
+     "valid": "2026-10-20",
+     "value": {
+      "entity": "budi"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "g10",
+     "property": "seller",
+     "valid": "2026-10-20",
+     "value": {
+      "entity": "nusantara"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "g11",
+     "property": "total",
+     "valid": "2026-10-20",
+     "value": {
+      "number": "20000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "g12",
+     "property": "stripe_invoice_number",
+     "valid": "2026-10-20",
+     "value": {
+      "text": "in_1Q"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "g13",
+     "property": "type",
+     "valid": "2026-10-25",
+     "value": {
+      "concept": "Invoice"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "g14",
+     "property": "document_number",
+     "valid": "2026-10-25",
+     "value": {
+      "text": "INV-8"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "g15",
+     "property": "customer",
+     "valid": "2026-10-25",
+     "value": {
+      "entity": "budi"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "g16",
+     "property": "seller",
+     "valid": "2026-10-25",
+     "value": {
+      "entity": "nusantara"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "g17",
+     "property": "total",
+     "valid": "2026-10-25",
+     "value": {
+      "number": "25000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "answer",
+  "message": {
+   "received": "2026-11-03T09:00:02+07:00",
+   "text": "{\"id\":\"in_9Z\",\"object\":\"invoice\",\"status\":\"draft\"}"
+  },
+  "result": {
+   "call": {
+    "action_kind": "record_stripe_invoice_number",
+    "actor": "stripe_system",
+    "entities": {
+     "invoice": [
+      {
+       "given": {
+        "number": {
+         "text": "in_9Z"
+        }
+       },
+       "id": "inv8"
+      }
+     ]
+    },
+    "mapping": "stripe_invoice_created",
+    "valid": "2026-11-03T09:00:02+07:00"
+   }
+  },
+  "send": {
+   "about": "inv8",
+   "at": "2026-11-03T09:00:00+07:00",
+   "mapping": "create_stripe_invoice"
+  },
+  "title": "The answer is recorded on the invoice that was sent",
+  "zone": "+07:00"
+ }
+}

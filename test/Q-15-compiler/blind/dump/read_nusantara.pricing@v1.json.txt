@@ -1,0 +1,66 @@
+applies_to {"Customer": {"contact_email": {"required": true}, "customer_name": {"required": true}}, "Item": {"cost": {"required": true}, "item_name": {"required": true}, "markup": {"required": true}}, "Quote": {"customer": {"required": true}, "item": {"required": true}}, "Staff": {"role": {"required": true}, "staff_name": {"required": true}}}
+forms {"applies_to": "1", "choice_list": "1", "computed": "1", "concept": "1", "example": "1", "formula": "1", "module": "1", "outgoing_mapping": "1", "property": "1", "read_rule": "1"}
+module "nusantara/pricing"
+version "v1"
+-- Customer {"form": "concept"}
+
+-- Item {"form": "concept"}
+
+-- Quote {"form": "concept"}
+
+-- Role {"choices": ["sales", "purchasing"], "form": "choice_list", "kind": "closed"}
+
+-- Staff {"form": "concept"}
+
+-- a_customer_sees_itself {"applies_to": {"concept": "Customer"}, "condition": {"a": {"op": "this"}, "b": {"op": "reader"}, "op": "equal"}, "form": "read_rule", "label": {"en": "A customer sees itself"}}
+
+-- a_customer_sees_the_quote_and_not_the_item {"domain": "sales", "facts": {"as_in": "sales_staff_get_the_price_and_not_the_cost"}, "form": "example", "kind": "sees", "questions": [{"R": "2026-11-16", "T": "2026-11-16", "entity": "q1", "result": "?"}, {"R": "2026-11-16", "T": "2026-11-16", "entity": "q1", "property": "amount", "result": "?"}, {"R": "2026-11-16", "T": "2026-11-16", "entity": "q1", "property": "item_label", "result": "?"}, {"R": "2026-11-16", "T": "2026-11-16", "entity": "tent", "result": "?"}, {"R": "2026-11-16", "T": "2026-11-16", "entity": "tent", "property": "price", "result": "?"}, {"R": "2026-11-16", "T": "2026-11-16", "entity": "q2", "result": "?"}, {"R": "2026-11-16", "T": "2026-11-16", "entity": "toko", "property": "customer_name", "result": "?"}, {"R": "2026-11-16", "T": "2026-11-16", "entity": "warung", "result": "?"}, {"R": "2026-11-16", "T": "2026-11-16", "entity": "sinta", "result": "?"}], "read_at": "2026-11-16", "reader": "toko", "title": "A customer is a reader: their own quote, and nothing behind it", "zone": "+07:00"}
+
+-- a_customer_sees_their_own_quotes {"applies_to": {"concept": "Quote"}, "condition": {"a": {"from": {"op": "this"}, "name": "customer", "op": "get"}, "b": {"op": "reader"}, "op": "equal"}, "form": "read_rule", "label": {"en": "A customer sees their own quotes"}}
+
+-- a_quote_goes_to_its_customer {"facts": {"recorded": "2026-11-02T09:00:00+07:00", "rows": [{"entity": "sinta", "label": "b1", "property": "type", "valid": "2026-11-01", "value": {"concept": "Staff"}}, {"entity": "sinta", "label": "b2", "property": "staff_name", "valid": "2026-11-01", "value": {"text": "Sinta"}}, {"entity": "sinta", "label": "b3", "property": "role", "valid": "2026-11-01", "value": {"choice": "sales"}}, {"entity": "pandu", "label": "b4", "property": "type", "valid": "2026-11-01", "value": {"concept": "Staff"}}, {"entity": "pandu", "label": "b5", "property": "staff_name", "valid": "2026-11-01", "value": {"text": "Pandu"}}, {"entity": "pandu", "label": "b6", "property": "role", "valid": "2026-11-01", "value": {"choice": "purchasing"}}, {"entity": "toko", "label": "b7", "property": "type", "valid": "2026-11-01", "value": {"concept": "Customer"}}, {"entity": "toko", "label": "b8", "property": "customer_name", "valid": "2026-11-01", "value": {"text": "Toko Maju"}}, {"entity": "toko", "label": "b9", "property": "contact_email", "valid": "2026-11-01", "value": {"text": "beli@tokomaju.example"}}, {"entity": "warung", "label": "b10", "property": "type", "valid": "2026-11-01", "value": {"concept": "Customer"}}, {"entity": "warung", "label": "b11", "property": "customer_name", "valid": "2026-11-01", "value": {"text": "Warung Sejahtera"}}, {"entity": "warung", "label": "b12", "property": "contact_email", "valid": "2026-11-01", "value": {"text": "halo@warung.example"}}, {"entity": "tent", "label": "b13", "property": "type", "valid": "2026-11-01", "value": {"concept": "Item"}}, {"entity": "tent", "label": "b14", "property": "item_name", "valid": "2026-11-01", "value": {"text": "Tent 4P"}}, {"entity": "tent", "label": "b15", "property": "cost", "valid": "2026-11-01", "value": {"number": "80000", "unit": {"IDR": "1"}}}, {"entity": "tent", "label": "b16", "property": "markup", "valid": "2026-11-01", "value": {"number": "1.25"}}, {"entity": "q1", "label": "b17", "property": "type", "valid": "2026-11-01", "value": {"concept": "Quote"}}, {"entity": "q1", "label": "b18", "property": "customer", "valid": "2026-11-01", "value": {"entity": "toko"}}, {"entity": "q1", "label": "b19", "property": "item", "valid": "2026-11-01", "value": {"entity": "tent"}}, {"entity": "q2", "label": "b20", "property": "type", "valid": "2026-11-01", "value": {"concept": "Quote"}}, {"entity": "q2", "label": "b21", "property": "customer", "valid": "2026-11-01", "value": {"entity": "warung"}}, {"entity": "q2", "label": "b22", "property": "item", "valid": "2026-11-01", "value": {"entity": "tent"}}]}, "form": "example", "kind": "message_out", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- amount {"concept": "Quote", "form": "computed", "formula": {"a": {"from": {"from": {"op": "this"}, "name": "item", "op": "get"}, "name": "price", "op": "get"}, "b": {"op": "value", "value": {"number": "1", "unit": {"IDR": "1"}}}, "op": "divide"}, "open": false, "result": {"direction": "no_direction", "type": "number"}}
+
+-- contact_email {"form": "property", "personal": false, "type": {"type": "text"}}
+
+-- cost {"form": "property", "personal": false, "type": {"direction": "position", "quantity": {"money": "1"}, "type": "number"}}
+
+-- cost_is_for_purchasing {"applies_to": {"concept": "Item", "properties": ["cost", "markup"]}, "closes": true, "condition": {"a": {"from": {"op": "reader"}, "name": "role", "op": "get"}, "b": {"name": "purchasing", "op": "name"}, "op": "not_equal"}, "form": "read_rule", "label": {"en": "The cost and the markup are closed to all but purchasing"}}
+
+-- customer {"form": "property", "personal": false, "type": {"to": "Customer", "type": "reference"}}
+
+-- customer_email {"concept": "Quote", "form": "computed", "formula": {"from": {"from": {"op": "this"}, "name": "customer", "op": "get"}, "name": "contact_email", "op": "get"}, "open": false, "result": {"type": "text"}}
+
+-- customer_name {"form": "property", "personal": false, "type": {"type": "text"}}
+
+-- item {"form": "property", "personal": false, "type": {"to": "Item", "type": "reference"}}
+
+-- item_label {"concept": "Quote", "form": "computed", "formula": {"from": {"from": {"op": "this"}, "name": "item", "op": "get"}, "name": "item_name", "op": "get"}, "open": false, "result": {"type": "text"}}
+
+-- item_name {"form": "property", "personal": false, "type": {"type": "text"}}
+
+-- markup {"form": "property", "personal": false, "type": {"direction": "no_direction", "type": "number"}}
+
+-- price {"concept": "Item", "form": "computed", "formula": {"a": {"from": {"op": "this"}, "name": "cost", "op": "get"}, "b": {"from": {"op": "this"}, "name": "markup", "op": "get"}, "op": "multiply"}, "open": false, "result": {"direction": "position", "quantity": {"money": "1"}, "type": "number"}}
+
+-- purchasing_sees_the_cost {"facts": {"as_in": "sales_staff_get_the_price_and_not_the_cost"}, "form": "example", "kind": "sees", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- quote_email {"channel": "email", "concept": "Quote", "destination": {"address": "customer_email", "recipient": "customer"}, "fields": {"amount": {"property": "amount"}, "item": {"property": "item_label"}, "subject": {"value": {"text": "Your quote"}}}, "form": "outgoing_mapping", "label": {"en": "A quote, to its customer"}}
+
+-- role {"form": "property", "personal": false, "type": {"to": "Role", "type": "choice"}}
+
+-- sales_staff_get_the_price_and_not_the_cost {"domain": "sales", "facts": {"recorded": "2026-11-02T09:00:00+07:00", "rows": [{"entity": "sinta", "label": "a1", "property": "type", "valid": "2026-11-01", "value": {"concept": "Staff"}}, {"entity": "sinta", "label": "a2", "property": "staff_name", "valid": "2026-11-01", "value": {"text": "Sinta"}}, {"entity": "sinta", "label": "a3", "property": "role", "valid": "2026-11-01", "value": {"choice": "sales"}}, {"entity": "pandu", "label": "a4", "property": "type", "valid": "2026-11-01", "value": {"concept": "Staff"}}, {"entity": "pandu", "label": "a5", "property": "staff_name", "valid": "2026-11-01", "value": {"text": "Pandu"}}, {"entity": "pandu", "label": "a6", "property": "role", "valid": "2026-11-01", "value": {"choice": "purchasing"}}, {"entity": "toko", "label": "a7", "property": "type", "valid": "2026-11-01", "value": {"concept": "Customer"}}, {"entity": "toko", "label": "a8", "property": "customer_name", "valid": "2026-11-01", "value": {"text": "Toko Maju"}}, {"entity": "toko", "label": "a9", "property": "contact_email", "valid": "2026-11-01", "value": {"text": "beli@tokomaju.example"}}, {"entity": "warung", "label": "a10", "property": "type", "valid": "2026-11-01", "value": {"concept": "Customer"}}, {"entity": "warung", "label": "a11", "property": "customer_name", "valid": "2026-11-01", "value": {"text": "Warung Sejahtera"}}, {"entity": "warung", "label": "a12", "property": "contact_email", "valid": "2026-11-01", "value": {"text": "halo@warung.example"}}, {"entity": "tent", "label": "a13", "property": "type", "valid": "2026-11-01", "value": {"concept": "Item"}}, {"entity": "tent", "label": "a14", "property": "item_name", "valid": "2026-11-01", "value": {"text": "Tent 4P"}}, {"entity": "tent", "label": "a15", "property": "cost", "valid": "2026-11-01", "value": {"number": "80000", "unit": {"IDR": "1"}}}, {"entity": "tent", "label": "a16", "property": "markup", "valid": "2026-11-01", "value": {"number": "1.25"}}, {"entity": "q1", "label": "a17", "property": "type", "valid": "2026-11-01", "value": {"concept": "Quote"}}, {"entity": "q1", "label": "a18", "property": "customer", "valid": "2026-11-01", "value": {"entity": "toko"}}, {"entity": "q1", "label": "a19", "property": "item", "valid": "2026-11-01", "value": {"entity": "tent"}}, {"entity": "q2", "label": "a20", "property": "type", "valid": "2026-11-01", "value": {"concept": "Quote"}}, {"entity": "q2", "label": "a21", "property": "customer", "valid": "2026-11-01", "value": {"entity": "warung"}}, {"entity": "q2", "label": "a22", "property": "item", "valid": "2026-11-01", "value": {"entity": "tent"}}]}, "form": "example", "kind": "sees", "questions": [{"R": "2026-11-16", "T": "2026-11-16", "entity": "tent", "result": "?"}, {"R": "2026-11-16", "T": "2026-11-16", "entity": "tent", "property": "price", "result": "?"}, {"R": "2026-11-16", "T": "2026-11-16", "entity": "tent", "property": "cost", "result": "?"}, {"R": "2026-11-16", "T": "2026-11-16", "entity": "tent", "property": "markup", "result": "?"}, {"R": "2026-11-16", "T": "2026-11-16", "entity": "tent", "property": "item_name", "result": "?"}, {"R": "2026-11-16", "T": "2026-11-16", "entity": "q1", "property": "amount", "result": "?"}, {"R": "2026-11-16", "T": "2026-11-16", "entity": "toko", "property": "customer_name", "result": "?"}, {"R": "2026-11-16", "T": "2026-11-16", "entity": "pandu", "result": "?"}], "read_at": "2026-11-16", "reader": "sinta", "title": "A computed value is open, and what it reads is closed", "zone": "+07:00"}
+
+-- someone_from_outside_sees_no_price {"facts": {"as_in": "sales_staff_get_the_price_and_not_the_cost"}, "form": "example", "kind": "sees", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- staff_name {"form": "property", "personal": true, "type": {"type": "text"}}
+
+-- staff_see_customers {"applies_to": {"concept": "Customer"}, "condition": {"args": [{"from": {"op": "reader"}, "name": "role", "op": "get"}], "name": "exists", "op": "call"}, "form": "read_rule", "label": {"en": "Staff see the customers"}}
+
+-- staff_see_items {"applies_to": {"concept": "Item"}, "condition": {"args": [{"from": {"op": "reader"}, "name": "role", "op": "get"}], "name": "exists", "op": "call"}, "form": "read_rule", "label": {"en": "Staff see the items"}}
+
+-- staff_see_quotes {"applies_to": {"concept": "Quote"}, "condition": {"args": [{"from": {"op": "reader"}, "name": "role", "op": "get"}], "name": "exists", "op": "call"}, "form": "read_rule", "label": {"en": "Staff see the quotes"}}
+
+-- staff_see_staff {"applies_to": {"concept": "Staff"}, "condition": {"args": [{"from": {"op": "reader"}, "name": "role", "op": "get"}], "name": "exists", "op": "call"}, "form": "read_rule", "label": {"en": "Staff see each other"}}
+

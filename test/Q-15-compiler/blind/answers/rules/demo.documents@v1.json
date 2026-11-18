@@ -1,0 +1,88 @@
+{
+ "cut_beyond_the_text": {
+  "domain": "administration",
+  "facts": {
+   "recorded": "2026-10-06T10:00:00+07:00",
+   "rows": [
+    {
+     "entity": "inv2",
+     "label": "g1",
+     "property": "type",
+     "valid": "2026-10-06",
+     "value": {
+      "concept": "Invoice"
+     }
+    },
+    {
+     "entity": "inv2",
+     "label": "g2",
+     "property": "sequence",
+     "valid": "2026-10-06",
+     "value": {
+      "number": "43"
+     }
+    },
+    {
+     "entity": "inv2",
+     "label": "g3",
+     "property": "issued",
+     "valid": "2026-10-06",
+     "value": {
+      "date": "2026-10-06"
+     }
+    },
+    {
+     "entity": "inv2",
+     "label": "g4",
+     "property": "reference",
+     "valid": "2026-10-06",
+     "value": {
+      "text": "AB"
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "compute",
+  "questions": [
+   {
+    "R": "2026-10-07",
+    "T": "2026-10-07",
+    "entity": "inv2",
+    "property": "reference_prefix",
+    "result": {
+     "not_computable": "outside the domain of the function"
+    }
+   }
+  ],
+  "title": "A cut longer than the text",
+  "zone": "+07:00"
+ },
+ "reference_of_an_export": {
+  "domain": "administration",
+  "facts": {
+   "as_in": "number_of_a_document",
+   "rows": []
+  },
+  "form": "example",
+  "kind": "compute",
+  "questions": [
+   {
+    "R": "2026-10-07",
+    "T": "2026-10-07",
+    "entity": "inv1",
+    "property": "is_export",
+    "result": {
+     "value": {
+      "op": "value",
+      "value": {
+       "yes_no": true
+      }
+     }
+    }
+   }
+  ],
+  "title": "A reference that holds the mark of an export",
+  "zone": "+07:00"
+ }
+}

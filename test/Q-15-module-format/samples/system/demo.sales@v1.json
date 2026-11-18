@@ -1,8 +1,41 @@
 {
   "module": "demo/sales",
   "version": "v1",
-  "forms": {"module": "1", "action_kind": "1", "example": "1"},
+  "forms": {"module": "1", "concept": "1", "choice_list": "1", "property": "1", "applies_to": "1",
+            "constraint": "1", "formula": "1", "action_kind": "1", "example": "1"},
+  "applies_to": {
+    "SalesOrder": {"status": {"required": true}, "customer": {"required": true}, "note": {}, "approval_note": {}},
+    "OrderLine": {"item": {"required": true}, "quantity": {"required": true}, "order": {"required": true}}
+  },
   "content": {
+    "SalesOrder": {"form": "concept", "label": {"en": "Sales order"}},
+    "OrderLine": {"form": "concept", "label": {"en": "Order line"}},
+    "Customer": {"form": "concept", "label": {"en": "Customer"}},
+    "Item": {"form": "concept", "label": {"en": "Item"}},
+    "OrderStatus": {"form": "choice_list", "kind": "closed", "choices": ["draft", "approved", "cancelled"]},
+    "status": {"form": "property", "type": {"type": "choice", "to": "OrderStatus"}},
+    "customer": {"form": "property", "type": {"type": "reference", "to": "Customer"}},
+    "note": {"form": "property", "type": {"type": "text"}},
+    "approval_note": {"form": "property", "type": {"type": "text"}},
+    "item": {"form": "property", "type": {"type": "reference", "to": "Item"}},
+    "quantity": {"form": "property", "type": {"type": "number", "direction": "increase"}},
+    "order": {"form": "property", "type": {"type": "reference", "to": "SalesOrder"}},
+    "only_a_draft_is_approved": {
+      "form": "constraint",
+      "concept": "SalesOrder",
+      "label": {"en": "Only a draft is approved"},
+      "message": {"en": "Only a draft order can be approved."},
+      "formula": {"op": "if",
+        "condition": {"op": "and",
+          "a": {"op": "equal", "a": {"op": "get", "name": "status", "from": {"op": "this"}}, "b": {"op": "name", "name": "approved"}},
+          "b": {"op": "not_equal",
+                "a": {"op": "call", "name": "before_action", "args": [{"op": "get", "name": "status", "from": {"op": "this"}}]},
+                "b": {"op": "name", "name": "approved"}}},
+        "then": {"op": "equal",
+                 "a": {"op": "call", "name": "before_action", "args": [{"op": "get", "name": "status", "from": {"op": "this"}}]},
+                 "b": {"op": "name", "name": "draft"}},
+        "else": {"op": "value", "value": {"yes_no": true}}}
+    },
     "record_order": {
       "form": "action_kind",
       "label": {"en": "Record an order"},
@@ -42,6 +75,14 @@
       "title": "An order with two lines",
       "domain": "sales",
       "zone": "+07:00",
+      "facts": {
+        "recorded": "2026-10-01",
+        "rows": [
+          {"label": "c1", "entity": "budi", "property": "type", "value": {"concept": "Customer"}, "valid": "2026-10-01"},
+          {"label": "i1", "entity": "tent", "property": "type", "value": {"concept": "Item"}, "valid": "2026-10-01"},
+          {"label": "i2", "entity": "stove", "property": "type", "value": {"concept": "Item"}, "valid": "2026-10-01"}
+        ]
+      },
       "call": {
         "action_kind": "record_order",
         "recorded": "2026-10-12T09:00:00+07:00",

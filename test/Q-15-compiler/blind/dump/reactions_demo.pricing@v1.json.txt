@@ -1,0 +1,20 @@
+applies_to {"Item": {"cost": {"required": true}, "list_price": {"required": true}}}
+forms {"action_kind": "1", "applies_to": "1", "computed": "1", "concept": "1", "example": "1", "formula": "1", "module": "1", "property": "1", "reaction": "1"}
+module "demo/pricing"
+version "v1"
+-- Item {"form": "concept"}
+
+-- cost {"form": "property", "type": {"direction": "position", "quantity": {"money": "1"}, "type": "number"}}
+
+-- list_price {"form": "property", "type": {"direction": "position", "quantity": {"money": "1"}, "type": "number"}}
+
+-- margin {"concept": "Item", "form": "computed", "formula": {"args": [{"a": {"a": {"from": {"op": "this"}, "name": "list_price", "op": "get"}, "b": {"from": {"op": "this"}, "name": "cost", "op": "get"}, "op": "subtract"}, "b": {"from": {"op": "this"}, "name": "list_price", "op": "get"}, "op": "divide"}], "name": "floor_multiple", "named": {"of": {"op": "value", "value": {"number": "0.0001"}}}, "op": "call"}, "open": false, "result": {"direction": "no_direction", "type": "number"}}
+
+-- margin_stays_above {"domain": "sales", "facts": {"as_in": "price_raised_at_most_once_a_day"}, "form": "example", "kind": "react", "steps": [{"action": {"actor": "buyer", "facts": [{"entity": "tent", "kind": "replacement", "label": "c1", "property": "cost", "target": "f2", "valid": "2026-10-12T10:00:00+07:00", "value": {"number": "9100", "unit": {"IDR": "1"}}}], "recorded": "2026-10-12T10:00:00+07:00"}, "fires": "?"}], "title": "A cost that leaves the margin at 9%", "zone": "+07:00"}
+
+-- price_raised_at_most_once_a_day {"facts": {"recorded": "2026-10-01T09:00:00+07:00", "rows": [{"entity": "tent", "label": "f1", "property": "type", "valid": "2026-10-01", "value": {"concept": "Item"}}, {"entity": "tent", "label": "f2", "property": "cost", "valid": "2026-10-01", "value": {"number": "9000", "unit": {"IDR": "1"}}}, {"entity": "tent", "label": "f3", "property": "list_price", "valid": "2026-10-01", "value": {"number": "10000", "unit": {"IDR": "1"}}}]}, "form": "example", "kind": "react", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- raise_price_on_low_margin {"concept": "Item", "condition": {"a": {"from": {"op": "this"}, "name": "margin", "op": "get"}, "b": {"op": "value", "value": {"percent": "8"}}, "op": "less"}, "consequence": {"action_kind": "set_price", "entities": {"item": {"op": "this"}}, "given": {"price": {"args": [{"a": {"from": {"op": "this"}, "name": "list_price", "op": "get"}, "b": {"op": "value", "value": {"number": "1.03"}}, "op": "multiply"}], "name": "floor_multiple", "named": {"of": {"op": "value", "value": {"number": "100", "unit": {"IDR": "1"}}}}, "op": "call"}}}, "definition": {"en": "When the margin of an item falls below 8%, its list price is raised by 3%, cut at a whole 100 IDR; at most once a day."}, "form": "reaction", "label": {"en": "Raise the price when the margin is low"}, "once_per": {"period": {"number": "1", "unit": {"day": "1"}}}}
+
+-- set_price {"entities": {"item": {"concept": "Item", "is": "existing"}}, "form": "action_kind", "given": {"price": {"entity": "item", "property": "list_price", "required": true}}, "label": {"en": "Set the list price"}}
+

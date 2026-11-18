@@ -1,0 +1,13 @@
+forms {"action_kind": "1", "example": "1", "module": "1"}
+module "demo/sales"
+version "v1"
+-- approve_a_cancelled_order {"call": {"action_kind": "approve_order", "actor": "eva", "entities": {"order": [{"id": "o2"}]}, "recorded": "2026-10-12T09:00:00+07:00", "result": "?", "valid": "2026-10-12"}, "domain": "sales", "facts": {"recorded": "2026-10-10", "rows": [{"entity": "o2", "label": "f1", "property": "type", "valid": "2026-10-10", "value": {"concept": "SalesOrder"}}, {"entity": "o2", "label": "f2", "property": "status", "valid": "2026-10-10", "value": {"choice": "cancelled"}}]}, "form": "example", "kind": "call", "title": "A cancelled order cannot be approved", "zone": "+07:00"}
+
+-- approve_a_draft_order {"facts": {"recorded": "2026-10-10", "rows": [{"entity": "o1", "label": "f1", "property": "type", "valid": "2026-10-10", "value": {"concept": "SalesOrder"}}, {"entity": "o1", "label": "f2", "property": "status", "valid": "2026-10-10", "value": {"choice": "draft"}}]}, "form": "example", "kind": "call", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- approve_order {"definition": {"en": "The order may be delivered from now on."}, "entities": {"order": {"concept": "SalesOrder", "is": "existing"}}, "fixed": {"order": {"status": {"value": {"choice": "approved"}}}}, "form": "action_kind", "given": {"note": {"entity": "order", "property": "approval_note"}}, "label": {"en": "Approve an order"}}
+
+-- order_with_two_lines {"facts": null, "form": "example", "kind": "call", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- record_order {"definition": {"en": "A customer's order with its lines, recorded together as a draft."}, "entities": {"line": {"concept": "OrderLine", "is": "new", "repeats": true, "within": "order"}, "order": {"concept": "SalesOrder", "is": "new"}}, "fixed": {"line": {"order": {"value": {"entity": "order"}}}, "order": {"status": {"value": {"choice": "draft"}}}}, "form": "action_kind", "given": {"customer": {"entity": "order", "property": "customer", "required": true}, "item": {"entity": "line", "property": "item", "required": true}, "note": {"entity": "order", "property": "note"}, "quantity": {"entity": "line", "property": "quantity", "required": true}}, "label": {"en": "Record an order"}}
+

@@ -1,0 +1,49 @@
+{
+ "payment_learned_after_the_reminder": {
+  "domain": "finance",
+  "facts": {
+   "as_in": "reminder_on_the_first_day"
+  },
+  "form": "example",
+  "kind": "react",
+  "steps": [
+   {
+    "clock": "2026-11-03T08:00:00+07:00",
+    "fires": [
+     {
+      "at": "2026-11-01",
+      "entity": "inv1",
+      "reaction": "first_reminder"
+     }
+    ]
+   },
+   {
+    "action": {
+     "actor": "cashier",
+     "facts": [
+      {
+       "entity": "inv1",
+       "label": "p1",
+       "property": "paid",
+       "valid": "2026-10-30",
+       "value": {
+        "number": "1000000",
+        "unit": {
+         "IDR": "1"
+        }
+       }
+      }
+     ],
+     "recorded": "2026-11-05T09:00:00+07:00"
+    },
+    "fires": []
+   },
+   {
+    "clock": "2026-11-20T08:00:00+07:00",
+    "fires": []
+   }
+  ],
+  "title": "A payment learned after the reminder went out",
+  "zone": "+07:00"
+ }
+}

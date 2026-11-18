@@ -1,0 +1,42 @@
+applies_to {"Depot": {"latitude": {"required": true}, "longitude": {"required": true}}, "Plot": {"area": {"required": true}}, "Route": {"destination": {"required": true}, "origin": {"required": true}}}
+forms {"applies_to": "1", "computed": "1", "concept": "1", "example": "1", "formula": "1", "functions": "1", "helper": "1", "module": "1", "property": "1"}
+module "demo/geo"
+version "v1"
+-- Depot {"form": "concept"}
+
+-- Plot {"form": "concept"}
+
+-- Route {"form": "concept"}
+
+-- area {"form": "property", "type": {"direction": "position", "quantity": {"length": "2"}, "type": "number"}}
+
+-- destination {"form": "property", "type": {"to": "Depot", "type": "reference"}}
+
+-- distance {"concept": "Route", "form": "computed", "formula": {"args": [{"a": {"a": {"op": "value", "value": {"number": "2"}}, "b": {"op": "value", "value": {"number": "6371", "unit": {"km": "1"}}}, "op": "multiply"}, "b": {"args": [{"a": {"args": [{"from": {"op": "this"}, "name": "half_chord", "op": "get"}, {"op": "value", "value": {"number": "2"}}], "name": "root", "named": {"to": {"op": "value", "value": {"number": "0.0000000001"}}}, "op": "call"}, "b": {"args": [{"a": {"op": "value", "value": {"number": "1"}}, "b": {"from": {"op": "this"}, "name": "half_chord", "op": "get"}, "op": "subtract"}, {"op": "value", "value": {"number": "2"}}], "name": "root", "named": {"to": {"op": "value", "value": {"number": "0.0000000001"}}}, "op": "call"}, "op": "divide"}], "name": "atan", "named": {"to": {"op": "value", "value": {"number": "0.0000000001"}}}, "op": "call"}, "op": "multiply"}], "name": "floor_multiple", "named": {"of": {"op": "value", "value": {"number": "0.1", "unit": {"km": "1"}}}}, "op": "call"}, "open": false, "result": {"direction": "position", "quantity": {"length": "1"}, "type": "number"}}
+
+-- distance_between_two_depots {"domain": "logistics", "facts": {"recorded": "2026-10-05T10:00:00+07:00", "rows": [{"entity": "jakarta", "label": "f1", "property": "type", "valid": "2026-10-01", "value": {"concept": "Depot"}}, {"entity": "jakarta", "label": "f2", "property": "latitude", "valid": "2026-10-01", "value": {"number": "-6.2"}}, {"entity": "jakarta", "label": "f3", "property": "longitude", "valid": "2026-10-01", "value": {"number": "106.8"}}, {"entity": "surabaya", "label": "f4", "property": "type", "valid": "2026-10-01", "value": {"concept": "Depot"}}, {"entity": "surabaya", "label": "f5", "property": "latitude", "valid": "2026-10-01", "value": {"number": "-7.25"}}, {"entity": "surabaya", "label": "f6", "property": "longitude", "valid": "2026-10-01", "value": {"number": "112.75"}}, {"entity": "route1", "label": "f7", "property": "type", "valid": "2026-10-01", "value": {"concept": "Route"}}, {"entity": "route1", "label": "f8", "property": "origin", "valid": "2026-10-01", "value": {"entity": "jakarta"}}, {"entity": "route1", "label": "f9", "property": "destination", "valid": "2026-10-01", "value": {"entity": "surabaya"}}]}, "form": "example", "kind": "compute", "questions": [{"R": "2026-10-06", "T": "2026-10-06", "entity": "route1", "property": "distance", "result": "?"}], "title": "The distance between two depots, from their coordinates", "zone": "+07:00"}
+
+-- half_chord {"concept": "Route", "form": "helper", "formula": {"a": {"args": [{"args": [{"a": {"a": {"args": [{"from": {"from": {"op": "this"}, "name": "destination", "op": "get"}, "name": "latitude", "op": "get"}], "name": "radians", "op": "helper"}, "b": {"args": [{"from": {"from": {"op": "this"}, "name": "origin", "op": "get"}, "name": "latitude", "op": "get"}], "name": "radians", "op": "helper"}, "op": "subtract"}, "b": {"op": "value", "value": {"number": "2"}}, "op": "divide"}], "name": "sin", "named": {"to": {"op": "value", "value": {"number": "0.0000000001"}}}, "op": "call"}, {"op": "value", "value": {"number": "2"}}], "name": "power", "op": "call"}, "b": {"a": {"a": {"args": [{"args": [{"from": {"from": {"op": "this"}, "name": "origin", "op": "get"}, "name": "latitude", "op": "get"}], "name": "radians", "op": "helper"}], "name": "cos", "named": {"to": {"op": "value", "value": {"number": "0.0000000001"}}}, "op": "call"}, "b": {"args": [{"args": [{"from": {"from": {"op": "this"}, "name": "destination", "op": "get"}, "name": "latitude", "op": "get"}], "name": "radians", "op": "helper"}], "name": "cos", "named": {"to": {"op": "value", "value": {"number": "0.0000000001"}}}, "op": "call"}, "op": "multiply"}, "b": {"args": [{"args": [{"a": {"a": {"args": [{"from": {"from": {"op": "this"}, "name": "destination", "op": "get"}, "name": "longitude", "op": "get"}], "name": "radians", "op": "helper"}, "b": {"args": [{"from": {"from": {"op": "this"}, "name": "origin", "op": "get"}, "name": "longitude", "op": "get"}], "name": "radians", "op": "helper"}, "op": "subtract"}, "b": {"op": "value", "value": {"number": "2"}}, "op": "divide"}], "name": "sin", "named": {"to": {"op": "value", "value": {"number": "0.0000000001"}}}, "op": "call"}, {"op": "value", "value": {"number": "2"}}], "name": "power", "op": "call"}, "op": "multiply"}, "op": "add"}, "result": {"direction": "no_direction", "type": "number"}}
+
+-- latitude {"form": "property", "type": {"direction": "no_direction", "type": "number"}}
+
+-- longitude {"form": "property", "type": {"direction": "no_direction", "type": "number"}}
+
+-- origin {"form": "property", "type": {"to": "Depot", "type": "reference"}}
+
+-- radians {"form": "helper", "formula": {"a": {"a": {"name": "degrees", "op": "name"}, "b": {"args": [], "name": "pi", "named": {"to": {"op": "value", "value": {"number": "0.0000000001"}}}, "op": "call"}, "op": "multiply"}, "b": {"op": "value", "value": {"number": "180"}}, "op": "divide"}, "parameters": ["degrees"], "result": {"direction": "no_direction", "type": "number"}}
+
+-- root_of_a_negative_number {"facts": {"as_in": "side_of_a_square_plot", "rows": []}, "form": "example", "kind": "compute", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- root_that_leaves_no_unit {"facts": {"as_in": "side_of_a_square_plot", "rows": []}, "form": "example", "kind": "compute", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- side {"concept": "Plot", "form": "computed", "formula": {"args": [{"from": {"op": "this"}, "name": "area", "op": "get"}, {"op": "value", "value": {"number": "2"}}], "name": "root", "named": {"to": {"op": "value", "value": {"number": "0.01", "unit": {"m": "1"}}}}, "op": "call"}, "open": false, "result": {"direction": "position", "quantity": {"length": "1"}, "type": "number"}}
+
+-- side_as_a_cube {"concept": "Plot", "form": "computed", "formula": {"args": [{"from": {"op": "this"}, "name": "area", "op": "get"}, {"op": "value", "value": {"number": "3"}}], "name": "root", "named": {"to": {"op": "value", "value": {"number": "0.01", "unit": {"m": "1"}}}}, "op": "call"}, "open": false, "result": {"direction": "position", "quantity": {"length": "1"}, "type": "number"}}
+
+-- side_not_exact {"domain": "land", "facts": {"recorded": "2026-10-05T10:00:00+07:00", "rows": [{"entity": "plot2", "label": "h1", "property": "type", "valid": "2026-10-01", "value": {"concept": "Plot"}}, {"entity": "plot2", "label": "h2", "property": "area", "valid": "2026-10-01", "value": {"number": "2", "unit": {"m": "2"}}}]}, "form": "example", "kind": "compute", "questions": [{"R": "2026-10-06", "T": "2026-10-06", "entity": "plot2", "property": "side", "result": "?"}], "title": "A root that is not exact is cut at the written precision", "zone": "+07:00"}
+
+-- side_of_a_square_plot {"facts": {"recorded": "2026-10-05T10:00:00+07:00", "rows": [{"entity": "plot1", "label": "g1", "property": "type", "valid": "2026-10-01", "value": {"concept": "Plot"}}, {"entity": "plot1", "label": "g2", "property": "area", "valid": "2026-10-01", "value": {"number": "2500", "unit": {"m": "2"}}}]}, "form": "example", "kind": "compute", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- side_of_the_shortfall {"concept": "Plot", "form": "computed", "formula": {"args": [{"a": {"from": {"op": "this"}, "name": "area", "op": "get"}, "b": {"op": "value", "value": {"number": "3000", "unit": {"m": "2"}}}, "op": "subtract"}, {"op": "value", "value": {"number": "2"}}], "name": "root", "named": {"to": {"op": "value", "value": {"number": "0.01", "unit": {"m": "1"}}}}, "op": "call"}, "open": false, "result": {"direction": "position", "quantity": {"length": "1"}, "type": "number"}}
+

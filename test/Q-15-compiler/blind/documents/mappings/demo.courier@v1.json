@@ -1,0 +1,602 @@
+{
+ "applies_to": {
+  "Organisation": {
+   "courier": {}
+  },
+  "Shipment": {
+   "reference": {},
+   "status": {},
+   "tracking_number": {
+    "required": true
+   }
+  }
+ },
+ "content": {
+  "Organisation": {
+   "form": "concept"
+  },
+  "OutsideSystem": {
+   "form": "concept"
+  },
+  "Shipment": {
+   "form": "concept"
+  },
+  "ShipmentStatus": {
+   "choices": [
+    "in_transit",
+    "delivered",
+    "returned",
+    "to_be_checked"
+   ],
+   "form": "choice_list",
+   "kind": "closed"
+  },
+  "a_code_not_in_the_table": {
+   "domain": "logistics",
+   "facts": {
+    "recorded": "2026-11-01T12:00:00+07:00",
+    "rows": [
+     {
+      "entity": "nusantara",
+      "label": "c1",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Organisation"
+      }
+     },
+     {
+      "entity": "courier_system",
+      "label": "c2",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "OutsideSystem"
+      }
+     },
+     {
+      "entity": "nusantara",
+      "label": "c3",
+      "property": "courier",
+      "valid": "2026-10-01",
+      "value": {
+       "entity": "courier_system"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "c4",
+      "property": "type",
+      "valid": "2026-11-01",
+      "value": {
+       "concept": "Shipment"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "c5",
+      "property": "tracking_number",
+      "valid": "2026-11-01",
+      "value": {
+       "text": "880012345678"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "c6",
+      "property": "reference",
+      "valid": "2026-11-01",
+      "value": {
+       "text": "SO-1001"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "c7",
+      "property": "status",
+      "valid": "2026-11-01",
+      "value": {
+       "choice": "in_transit"
+      }
+     }
+    ]
+   },
+   "form": "example",
+   "kind": "message_in",
+   "message": {
+    "received": "2026-11-03T16:45:12+07:00",
+    "sender": "courier",
+    "text": "{\"event_id\":9003,\"awb\":880012345678,\"code\":\"HLD\",\"time_ms\":1793699110000}"
+   },
+   "result": "?",
+   "title": "A code the table does not hold",
+   "zone": "+07:00"
+  },
+  "a_delivery_reported": {
+   "facts": {
+    "recorded": "2026-11-01T12:00:00+07:00",
+    "rows": [
+     {
+      "entity": "nusantara",
+      "label": "a1",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Organisation"
+      }
+     },
+     {
+      "entity": "courier_system",
+      "label": "a2",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "OutsideSystem"
+      }
+     },
+     {
+      "entity": "nusantara",
+      "label": "a3",
+      "property": "courier",
+      "valid": "2026-10-01",
+      "value": {
+       "entity": "courier_system"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "a4",
+      "property": "type",
+      "valid": "2026-11-01",
+      "value": {
+       "concept": "Shipment"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "a5",
+      "property": "tracking_number",
+      "valid": "2026-11-01",
+      "value": {
+       "text": "880012345678"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "a6",
+      "property": "reference",
+      "valid": "2026-11-01",
+      "value": {
+       "text": "SO-1001"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "a7",
+      "property": "status",
+      "valid": "2026-11-01",
+      "value": {
+       "choice": "in_transit"
+      }
+     }
+    ]
+   },
+   "form": "example",
+   "kind": "message_in",
+   "not_asked": "starting facts only, for the examples that use them through as_in",
+   "zone": "+07:00"
+  },
+  "a_message_that_is_no_json": {
+   "facts": {
+    "recorded": "2026-11-01T12:00:00+07:00",
+    "rows": [
+     {
+      "entity": "nusantara",
+      "label": "e1",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Organisation"
+      }
+     },
+     {
+      "entity": "courier_system",
+      "label": "e2",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "OutsideSystem"
+      }
+     },
+     {
+      "entity": "nusantara",
+      "label": "e3",
+      "property": "courier",
+      "valid": "2026-10-01",
+      "value": {
+       "entity": "courier_system"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "e4",
+      "property": "type",
+      "valid": "2026-11-01",
+      "value": {
+       "concept": "Shipment"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "e5",
+      "property": "tracking_number",
+      "valid": "2026-11-01",
+      "value": {
+       "text": "880012345678"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "e6",
+      "property": "reference",
+      "valid": "2026-11-01",
+      "value": {
+       "text": "SO-1001"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "e7",
+      "property": "status",
+      "valid": "2026-11-01",
+      "value": {
+       "choice": "in_transit"
+      }
+     }
+    ]
+   },
+   "form": "example",
+   "kind": "message_in",
+   "not_asked": "starting facts only, for the examples that use them through as_in",
+   "zone": "+07:00"
+  },
+  "a_return_reported": {
+   "domain": "logistics",
+   "facts": {
+    "recorded": "2026-11-01T12:00:00+07:00",
+    "rows": [
+     {
+      "entity": "nusantara",
+      "label": "b1",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Organisation"
+      }
+     },
+     {
+      "entity": "courier_system",
+      "label": "b2",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "OutsideSystem"
+      }
+     },
+     {
+      "entity": "nusantara",
+      "label": "b3",
+      "property": "courier",
+      "valid": "2026-10-01",
+      "value": {
+       "entity": "courier_system"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "b4",
+      "property": "type",
+      "valid": "2026-11-01",
+      "value": {
+       "concept": "Shipment"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "b5",
+      "property": "tracking_number",
+      "valid": "2026-11-01",
+      "value": {
+       "text": "880012345678"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "b6",
+      "property": "reference",
+      "valid": "2026-11-01",
+      "value": {
+       "text": "SO-1001"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "b7",
+      "property": "status",
+      "valid": "2026-11-01",
+      "value": {
+       "choice": "in_transit"
+      }
+     }
+    ]
+   },
+   "form": "example",
+   "kind": "message_in",
+   "message": {
+    "received": "2026-11-04T09:05:02+07:00",
+    "sender": "courier",
+    "text": "{\"event_id\":9002,\"awb\":\"880012345678\",\"code\":\"RTS\",\"time_ms\":1793757900500}"
+   },
+   "result": "?",
+   "title": "Another code; the waybill as a text; half a second cut",
+   "zone": "+07:00"
+  },
+  "a_time_that_is_no_time": {
+   "facts": {
+    "recorded": "2026-11-01T12:00:00+07:00",
+    "rows": [
+     {
+      "entity": "nusantara",
+      "label": "f1",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Organisation"
+      }
+     },
+     {
+      "entity": "courier_system",
+      "label": "f2",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "OutsideSystem"
+      }
+     },
+     {
+      "entity": "nusantara",
+      "label": "f3",
+      "property": "courier",
+      "valid": "2026-10-01",
+      "value": {
+       "entity": "courier_system"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "f4",
+      "property": "type",
+      "valid": "2026-11-01",
+      "value": {
+       "concept": "Shipment"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "f5",
+      "property": "tracking_number",
+      "valid": "2026-11-01",
+      "value": {
+       "text": "880012345678"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "f6",
+      "property": "reference",
+      "valid": "2026-11-01",
+      "value": {
+       "text": "SO-1001"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "f7",
+      "property": "status",
+      "valid": "2026-11-01",
+      "value": {
+       "choice": "in_transit"
+      }
+     }
+    ]
+   },
+   "form": "example",
+   "kind": "message_in",
+   "not_asked": "starting facts only, for the examples that use them through as_in",
+   "zone": "+07:00"
+  },
+  "an_unknown_waybill": {
+   "facts": {
+    "recorded": "2026-11-01T12:00:00+07:00",
+    "rows": [
+     {
+      "entity": "nusantara",
+      "label": "d1",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Organisation"
+      }
+     },
+     {
+      "entity": "courier_system",
+      "label": "d2",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "OutsideSystem"
+      }
+     },
+     {
+      "entity": "nusantara",
+      "label": "d3",
+      "property": "courier",
+      "valid": "2026-10-01",
+      "value": {
+       "entity": "courier_system"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "d4",
+      "property": "type",
+      "valid": "2026-11-01",
+      "value": {
+       "concept": "Shipment"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "d5",
+      "property": "tracking_number",
+      "valid": "2026-11-01",
+      "value": {
+       "text": "880012345678"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "d6",
+      "property": "reference",
+      "valid": "2026-11-01",
+      "value": {
+       "text": "SO-1001"
+      }
+     },
+     {
+      "entity": "shipment_1",
+      "label": "d7",
+      "property": "status",
+      "valid": "2026-11-01",
+      "value": {
+       "choice": "in_transit"
+      }
+     }
+    ]
+   },
+   "form": "example",
+   "kind": "message_in",
+   "not_asked": "starting facts only, for the examples that use them through as_in",
+   "zone": "+07:00"
+  },
+  "courier": {
+   "form": "property",
+   "setting": true,
+   "type": {
+    "to": "OutsideSystem",
+    "type": "reference"
+   }
+  },
+  "courier_status": {
+   "action_kind": "report_shipment_status",
+   "definition": {
+    "en": "The only mapping of its sender: it needs no match."
+   },
+   "entities": {
+    "shipment": {
+     "field": [
+      "awb"
+     ],
+     "find": "tracking_number"
+    }
+   },
+   "form": "incoming_mapping",
+   "given": {
+    "status": {
+     "codes": [
+      {
+       "choice": "in_transit",
+       "code": "OTW"
+      },
+      {
+       "choice": "delivered",
+       "code": "DLV"
+      },
+      {
+       "choice": "returned",
+       "code": "RTS"
+      }
+     ],
+     "field": [
+      "code"
+     ],
+     "otherwise": "to_be_checked"
+    }
+   },
+   "label": {
+    "en": "Status from the courier"
+   },
+   "number": [
+    "event_id"
+   ],
+   "sender": "courier",
+   "valid": {
+    "field": [
+     "time_ms"
+    ],
+    "time": "unix_milliseconds"
+   }
+  },
+  "reference": {
+   "form": "property",
+   "type": {
+    "type": "text"
+   }
+  },
+  "report_shipment_status": {
+   "entities": {
+    "shipment": {
+     "concept": "Shipment",
+     "is": "existing"
+    }
+   },
+   "form": "action_kind",
+   "given": {
+    "status": {
+     "entity": "shipment",
+     "property": "status",
+     "required": true
+    }
+   },
+   "label": {
+    "en": "Report the status of a shipment"
+   }
+  },
+  "status": {
+   "form": "property",
+   "type": {
+    "to": "ShipmentStatus",
+    "type": "choice"
+   }
+  },
+  "tracking_number": {
+   "form": "property",
+   "type": {
+    "type": "text"
+   }
+  }
+ },
+ "forms": {
+  "action_kind": "1",
+  "applies_to": "1",
+  "choice_list": "1",
+  "concept": "1",
+  "example": "1",
+  "incoming_mapping": "1",
+  "module": "1",
+  "property": "1",
+  "setting": "1"
+ },
+ "module": "demo/courier",
+ "version": "v1"
+}

@@ -1,0 +1,218 @@
+{
+ "a_value_that_cannot_be_compared_counts_as_reached": {
+  "attempts": [
+   {
+    "call": {
+     "action_kind": "record_small_purchase",
+     "actor": "purchasing_bot",
+     "entities": {
+      "line": [
+       {
+        "given": {
+         "item": {
+          "entity": "tent"
+         },
+         "quantity": {
+          "number": "2"
+         },
+         "unit_price": {
+          "number": "25",
+          "unit": {
+           "USD": "1"
+          }
+         }
+        },
+        "id": "po1_l1"
+       }
+      ],
+      "order": [
+       {
+        "id": "po1"
+       }
+      ],
+      "supplier": [
+       {
+        "id": "nusa_supply"
+       }
+      ]
+     },
+     "recorded": "2026-11-16T08:10:00+07:00",
+     "result": {
+      "refused": [
+       "total_per_task",
+       "value_per_action"
+      ]
+     },
+     "valid": "2026-11-16T08:10:00+07:00"
+    },
+    "task": "t1"
+   }
+  ],
+  "domain": "inventory",
+  "facts": {
+   "as_in": "it_reads_only_what_its_task_is_about"
+  },
+  "form": "example",
+  "kind": "agent",
+  "tasks": {
+   "t1": {
+    "key": {
+     "entity": "nusa_supply"
+    },
+    "started": "2026-11-16T08:00:00+07:00",
+    "subject": [
+     "tents_jkt",
+     "stoves_jkt"
+    ],
+    "workflow": "purchasing_agent"
+   }
+  },
+  "title": "A purchase in dollars, against limits in rupiah",
+  "zone": "+07:00"
+ },
+ "the_task_ends_midway": {
+  "attempts": [
+   {
+    "question": {
+     "R": "2026-11-16T09:30:00+07:00",
+     "T": "2026-11-16T09:30:00+07:00",
+     "entity": "tents_jkt",
+     "result": {
+      "visible": true
+     }
+    },
+    "read_at": "2026-11-16T09:30:00+07:00",
+    "task": "t1"
+   },
+   {
+    "call": {
+     "action_kind": "record_task_note",
+     "actor": "purchasing_bot",
+     "entities": {
+      "note": [
+       {
+        "given": {
+         "text": {
+          "text": "Still waiting for the price list."
+         }
+        },
+        "id": "n1"
+       }
+      ]
+     },
+     "recorded": "2026-11-16T09:59:59+07:00",
+     "result": {
+      "direct": true
+     },
+     "valid": "2026-11-16T09:59:59+07:00"
+    },
+    "task": "t1"
+   },
+   {
+    "call": {
+     "action_kind": "record_task_note",
+     "actor": "purchasing_bot",
+     "entities": {
+      "note": [
+       {
+        "given": {
+         "text": {
+          "text": "Too late."
+         }
+        },
+        "id": "n2"
+       }
+      ]
+     },
+     "recorded": "2026-11-16T10:00:00+07:00",
+     "result": {
+      "refused": [
+       "task_life"
+      ]
+     },
+     "valid": "2026-11-16T10:00:00+07:00"
+    },
+    "task": "t1"
+   },
+   {
+    "call": {
+     "action_kind": "record_purchase_order",
+     "actor": "purchasing_bot",
+     "entities": {
+      "line": [
+       {
+        "given": {
+         "item": {
+          "entity": "tent"
+         },
+         "quantity": {
+          "number": "60"
+         },
+         "unit_price": {
+          "number": "400000",
+          "unit": {
+           "IDR": "1"
+          }
+         }
+        },
+        "id": "po1_l1"
+       }
+      ],
+      "order": [
+       {
+        "id": "po1"
+       }
+      ],
+      "supplier": [
+       {
+        "id": "nusa_supply"
+       }
+      ]
+     },
+     "recorded": "2026-11-16T10:00:00+07:00",
+     "result": {
+      "refused": [
+       "task_life"
+      ]
+     },
+     "valid": "2026-11-16T10:00:00+07:00"
+    },
+    "propose": true,
+    "task": "t1"
+   },
+   {
+    "question": {
+     "R": "2026-11-16T10:00:00+07:00",
+     "T": "2026-11-16T10:00:00+07:00",
+     "entity": "tents_jkt",
+     "result": {
+      "closed": true
+     }
+    },
+    "read_at": "2026-11-16T10:00:00+07:00",
+    "task": "t1"
+   }
+  ],
+  "domain": "inventory",
+  "facts": {
+   "as_in": "it_reads_only_what_its_task_is_about"
+  },
+  "form": "example",
+  "kind": "agent",
+  "tasks": {
+   "t1": {
+    "key": {
+     "entity": "nusa_supply"
+    },
+    "started": "2026-11-16T08:00:00+07:00",
+    "subject": [
+     "tents_jkt",
+     "stoves_jkt"
+    ],
+    "workflow": "purchasing_agent"
+   }
+  },
+  "title": "A task lives for two hours",
+  "zone": "+07:00"
+ }
+}

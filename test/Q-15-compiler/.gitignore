@@ -1,0 +1,9 @@
+# Written by the tools; made again by "How to run it again" in README.md.
+actual/
+faults/
+corpus/
+links/
+system/
+expected/
+target/
+__pycache__/

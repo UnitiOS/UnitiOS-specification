@@ -1,8 +1,9 @@
 {
   "module": "demo/work",
   "version": "v1",
-  "forms": {"module": "1", "property": "1", "action_kind": "1", "example": "1"},
+  "forms": {"module": "1", "concept": "1", "property": "1", "action_kind": "1", "example": "1"},
   "content": {
+    "Person": {"form": "concept", "label": {"en": "Person"}},
     "members": {
       "form": "property",
       "label": {"en": "Members"},

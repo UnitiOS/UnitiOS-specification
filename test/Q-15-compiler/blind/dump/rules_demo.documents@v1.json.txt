@@ -1,0 +1,36 @@
+applies_to {"Invoice": {"issued": {"required": true}, "reference": {}, "sequence": {"required": true}, "tax_number": {}}}
+forms {"applies_to": "1", "computed": "1", "concept": "1", "constraint": "1", "example": "1", "formula": "1", "module": "1", "property": "1", "text_operations": "1"}
+module "demo/documents"
+version "v1"
+-- Invoice {"form": "concept"}
+
+-- cut_beyond_the_text {"domain": "administration", "facts": {"recorded": "2026-10-06T10:00:00+07:00", "rows": [{"entity": "inv2", "label": "g1", "property": "type", "valid": "2026-10-06", "value": {"concept": "Invoice"}}, {"entity": "inv2", "label": "g2", "property": "sequence", "valid": "2026-10-06", "value": {"number": "43"}}, {"entity": "inv2", "label": "g3", "property": "issued", "valid": "2026-10-06", "value": {"date": "2026-10-06"}}, {"entity": "inv2", "label": "g4", "property": "reference", "valid": "2026-10-06", "value": {"text": "AB"}}]}, "form": "example", "kind": "compute", "questions": [{"R": "2026-10-07", "T": "2026-10-07", "entity": "inv2", "property": "reference_prefix", "result": "?"}], "title": "A cut longer than the text", "zone": "+07:00"}
+
+-- document_number {"concept": "Invoice", "form": "computed", "formula": {"args": [{"members": [{"op": "value", "value": {"text": "INV"}}, {"args": [{"args": [{"from": {"op": "this"}, "name": "issued", "op": "get"}], "name": "text", "op": "call"}], "name": "cut", "named": {"count": {"op": "value", "value": {"number": "4"}}, "from": {"op": "value", "value": {"number": "1"}}}, "op": "call"}, {"args": [{"from": {"op": "this"}, "name": "sequence", "op": "get"}], "name": "text", "op": "call"}], "op": "list"}], "name": "join", "named": {"with": {"op": "value", "value": {"text": "-"}}}, "op": "call"}, "open": false, "result": {"type": "text"}}
+
+-- is_export {"concept": "Invoice", "form": "computed", "formula": {"args": [{"from": {"op": "this"}, "name": "reference", "op": "get"}, {"op": "value", "value": {"text": "EXP"}}], "name": "contains", "op": "call"}, "open": false, "result": {"type": "yes_no"}}
+
+-- issued {"form": "property", "type": {"type": "date"}}
+
+-- length_in_characters {"facts": {"recorded": "2026-10-06T10:00:00+07:00", "rows": [{"entity": "inv3", "label": "h1", "property": "type", "valid": "2026-10-06", "value": {"concept": "Invoice"}}, {"entity": "inv3", "label": "h2", "property": "sequence", "valid": "2026-10-06", "value": {"number": "44"}}, {"entity": "inv3", "label": "h3", "property": "issued", "valid": "2026-10-06", "value": {"date": "2026-10-06"}}, {"entity": "inv3", "label": "h4", "property": "reference", "valid": "2026-10-06", "value": {"text": "OK 👍🏽"}}]}, "form": "example", "kind": "compute", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- number_of_a_document {"facts": {"recorded": "2026-10-06T10:00:00+07:00", "rows": [{"entity": "inv1", "label": "f1", "property": "type", "valid": "2026-10-06", "value": {"concept": "Invoice"}}, {"entity": "inv1", "label": "f2", "property": "sequence", "valid": "2026-10-06", "value": {"number": "42"}}, {"entity": "inv1", "label": "f3", "property": "issued", "valid": "2026-10-06", "value": {"date": "2026-10-06"}}, {"entity": "inv1", "label": "f4", "property": "reference", "valid": "2026-10-06", "value": {"text": "EXP-771"}}]}, "form": "example", "kind": "compute", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- reference {"form": "property", "type": {"type": "text"}}
+
+-- reference_length {"concept": "Invoice", "form": "computed", "formula": {"args": [{"from": {"op": "this"}, "name": "reference", "op": "get"}], "name": "length", "op": "call"}, "open": false, "result": {"direction": "no_direction", "type": "number"}}
+
+-- reference_of_an_export {"domain": "administration", "facts": {"as_in": "number_of_a_document", "rows": []}, "form": "example", "kind": "compute", "questions": [{"R": "2026-10-07", "T": "2026-10-07", "entity": "inv1", "property": "is_export", "result": "?"}], "title": "A reference that holds the mark of an export", "zone": "+07:00"}
+
+-- reference_prefix {"concept": "Invoice", "form": "computed", "formula": {"args": [{"from": {"op": "this"}, "name": "reference", "op": "get"}], "name": "cut", "named": {"count": {"op": "value", "value": {"number": "3"}}, "from": {"op": "value", "value": {"number": "1"}}}, "op": "call"}, "open": false, "result": {"type": "text"}}
+
+-- sequence {"form": "property", "type": {"direction": "no_direction", "type": "number"}}
+
+-- tax_number {"form": "property", "type": {"type": "text"}}
+
+-- tax_number_has_16_characters {"concept": "Invoice", "form": "constraint", "formula": {"condition": {"args": [{"from": {"op": "this"}, "name": "tax_number", "op": "get"}], "name": "exists", "op": "call"}, "else": {"op": "value", "value": {"yes_no": true}}, "op": "if", "then": {"a": {"args": [{"from": {"op": "this"}, "name": "tax_number", "op": "get"}], "name": "length", "op": "call"}, "b": {"op": "value", "value": {"number": "16"}}, "op": "equal"}}, "message": {"en": "A tax number has 16 characters."}}
+
+-- tax_number_of_16 {"facts": {"as_in": "number_of_a_document", "rows": []}, "form": "example", "kind": "accept", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- tax_number_too_short {"facts": {"as_in": "number_of_a_document", "rows": []}, "form": "example", "kind": "reject", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+

@@ -1,0 +1,868 @@
+{
+ "applies_to": {
+  "Customer": {
+   "account_manager": {
+    "required": true
+   },
+   "customer_name": {
+    "required": true
+   }
+  },
+  "Organisation": {
+   "assistant_quote_limit": {},
+   "assistant_responsible": {},
+   "assistant_task_life": {}
+  },
+  "Person": {
+   "person_name": {
+    "required": true
+   },
+   "role": {}
+  },
+  "Quote": {
+   "amount": {
+    "required": true
+   },
+   "cost": {
+    "required": true
+   },
+   "customer": {
+    "required": true
+   },
+   "discount": {}
+  }
+ },
+ "content": {
+  "Customer": {
+   "form": "concept"
+  },
+  "Organisation": {
+   "form": "concept"
+  },
+  "Person": {
+   "form": "concept"
+  },
+  "Quote": {
+   "form": "concept"
+  },
+  "Role": {
+   "choices": [
+    "sales",
+    "manager"
+   ],
+   "form": "choice_list",
+   "kind": "closed"
+  },
+  "a_person_sees_their_own_name": {
+   "applies_to": {
+    "concept": "Person",
+    "properties": [
+     "person_name"
+    ]
+   },
+   "condition": {
+    "a": {
+     "op": "this"
+    },
+    "b": {
+     "op": "reader"
+    },
+    "op": "equal"
+   },
+   "form": "read_rule",
+   "label": {
+    "en": "A person sees their own name"
+   }
+  },
+  "a_person_sees_themselves": {
+   "applies_to": {
+    "concept": "Person"
+   },
+   "condition": {
+    "a": {
+     "op": "this"
+    },
+    "b": {
+     "op": "reader"
+    },
+    "op": "equal"
+   },
+   "form": "read_rule",
+   "label": {
+    "en": "A person sees themselves"
+   }
+  },
+  "account_manager": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "to": "Person",
+    "type": "reference"
+   }
+  },
+  "amount": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "direction": "position",
+    "quantity": {
+     "money": "1"
+    },
+    "type": "number"
+   }
+  },
+  "assistant_quote_limit": {
+   "default": {
+    "number": "5000000",
+    "unit": {
+     "IDR": "1"
+    }
+   },
+   "form": "property",
+   "personal": false,
+   "setting": true,
+   "type": {
+    "direction": "position",
+    "quantity": {
+     "money": "1"
+    },
+    "type": "number"
+   }
+  },
+  "assistant_responsible": {
+   "form": "property",
+   "personal": false,
+   "setting": true,
+   "type": {
+    "to": "Person",
+    "type": "reference"
+   }
+  },
+  "assistant_task_life": {
+   "default": {
+    "number": "1",
+    "unit": {
+     "hour": "1"
+    }
+   },
+   "form": "property",
+   "personal": false,
+   "setting": true,
+   "type": {
+    "direction": "no_direction",
+    "quantity": {
+     "duration": "1"
+    },
+    "type": "number"
+   }
+  },
+  "cost": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "direction": "position",
+    "quantity": {
+     "money": "1"
+    },
+    "type": "number"
+   }
+  },
+  "customer": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "to": "Customer",
+    "type": "reference"
+   }
+  },
+  "customer_name": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "type": "text"
+   }
+  },
+  "discount": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "direction": "no_direction",
+    "type": "number"
+   }
+  },
+  "give_discount": {
+   "entities": {
+    "quote": {
+     "concept": "Quote",
+     "is": "existing"
+    }
+   },
+   "form": "action_kind",
+   "given": {
+    "discount": {
+     "entity": "quote",
+     "property": "discount",
+     "required": true
+    }
+   },
+   "label": {
+    "en": "Give a discount on a quote"
+   }
+  },
+  "margin": {
+   "concept": "Quote",
+   "form": "computed",
+   "formula": {
+    "a": {
+     "from": {
+      "op": "this"
+     },
+     "name": "amount",
+     "op": "get"
+    },
+    "b": {
+     "from": {
+      "op": "this"
+     },
+     "name": "cost",
+     "op": "get"
+    },
+    "op": "subtract"
+   },
+   "open": false,
+   "result": {
+    "direction": "no_direction",
+    "quantity": {
+     "money": "1"
+    },
+    "type": "number"
+   }
+  },
+  "person_name": {
+   "form": "property",
+   "personal": true,
+   "type": {
+    "type": "text"
+   }
+  },
+  "quotes_within_an_hour": {
+   "attempts": [
+    {
+     "call": {
+      "action_kind": "record_quote",
+      "actor": "assistant_bot",
+      "entities": {
+       "customer": [
+        {
+         "id": "toko_a"
+        }
+       ],
+       "quote": [
+        {
+         "given": {
+          "amount": {
+           "number": "3000000",
+           "unit": {
+            "IDR": "1"
+           }
+          },
+          "cost": {
+           "number": "2400000",
+           "unit": {
+            "IDR": "1"
+           }
+          }
+         },
+         "id": "q3"
+        }
+       ]
+      },
+      "recorded": "2026-11-16T09:10:00+07:00",
+      "result": "?",
+      "valid": "2026-11-16T09:10:00+07:00"
+     },
+     "task": "chat"
+    },
+    {
+     "question": {
+      "R": "2026-11-16T09:11:00+07:00",
+      "T": "2026-11-16T09:11:00+07:00",
+      "entity": "q3",
+      "property": "amount",
+      "result": "?"
+     },
+     "read_at": "2026-11-16T09:11:00+07:00",
+     "task": "chat"
+    },
+    {
+     "question": {
+      "R": "2026-11-16T09:11:00+07:00",
+      "T": "2026-11-16T09:11:00+07:00",
+      "entity": "q3",
+      "property": "cost",
+      "result": "?"
+     },
+     "read_at": "2026-11-16T09:11:00+07:00",
+     "task": "chat"
+    },
+    {
+     "call": {
+      "action_kind": "record_quote",
+      "actor": "assistant_bot",
+      "entities": {
+       "customer": [
+        {
+         "id": "toko_a"
+        }
+       ],
+       "quote": [
+        {
+         "given": {
+          "amount": {
+           "number": "5000000",
+           "unit": {
+            "IDR": "1"
+           }
+          },
+          "cost": {
+           "number": "4100000",
+           "unit": {
+            "IDR": "1"
+           }
+          }
+         },
+         "id": "q4"
+        }
+       ]
+      },
+      "recorded": "2026-11-16T09:12:00+07:00",
+      "result": "?",
+      "valid": "2026-11-16T09:12:00+07:00"
+     },
+     "task": "chat"
+    },
+    {
+     "call": {
+      "action_kind": "record_quote",
+      "actor": "assistant_bot",
+      "entities": {
+       "customer": [
+        {
+         "id": "toko_a"
+        }
+       ],
+       "quote": [
+        {
+         "given": {
+          "amount": {
+           "number": "7000000",
+           "unit": {
+            "IDR": "1"
+           }
+          },
+          "cost": {
+           "number": "6000000",
+           "unit": {
+            "IDR": "1"
+           }
+          }
+         },
+         "id": "q5"
+        }
+       ]
+      },
+      "recorded": "2026-11-16T09:13:00+07:00",
+      "result": "?",
+      "valid": "2026-11-16T09:13:00+07:00"
+     },
+     "task": "chat"
+    },
+    {
+     "call": {
+      "action_kind": "give_discount",
+      "actor": "assistant_bot",
+      "entities": {
+       "quote": [
+        {
+         "given": {
+          "discount": {
+           "number": "0.05"
+          }
+         },
+         "id": "q1"
+        }
+       ]
+      },
+      "recorded": "2026-11-16T09:14:00+07:00",
+      "result": "?",
+      "valid": "2026-11-16T09:14:00+07:00"
+     },
+     "propose": true,
+     "task": "chat"
+    },
+    {
+     "call": {
+      "action_kind": "give_discount",
+      "actor": "assistant_bot",
+      "entities": {
+       "quote": [
+        {
+         "given": {
+          "discount": {
+           "number": "0.05"
+          }
+         },
+         "id": "q1"
+        }
+       ]
+      },
+      "recorded": "2026-11-16T09:15:00+07:00",
+      "result": "?",
+      "valid": "2026-11-16T09:15:00+07:00"
+     },
+     "task": "chat"
+    },
+    {
+     "call": {
+      "action_kind": "record_quote",
+      "actor": "assistant_bot",
+      "entities": {
+       "customer": [
+        {
+         "id": "toko_a"
+        }
+       ],
+       "quote": [
+        {
+         "given": {
+          "amount": {
+           "number": "1000000",
+           "unit": {
+            "IDR": "1"
+           }
+          },
+          "cost": {
+           "number": "800000",
+           "unit": {
+            "IDR": "1"
+           }
+          }
+         },
+         "id": "q6"
+        }
+       ]
+      },
+      "recorded": "2026-11-16T10:00:00+07:00",
+      "result": "?",
+      "valid": "2026-11-16T10:00:00+07:00"
+     },
+     "task": "chat"
+    }
+   ],
+   "domain": "sales",
+   "facts": {
+    "as_in": "sari_sees_the_margin_of_her_quotes"
+   },
+   "form": "example",
+   "kind": "agent",
+   "tasks": {
+    "chat": {
+     "on_behalf_of": "sari",
+     "started": "2026-11-16T09:00:00+07:00",
+     "workflow": "sales_assistant"
+    }
+   },
+   "title": "Quotes of at most 5 million, for one hour",
+   "zone": "+07:00"
+  },
+  "record_quote": {
+   "entities": {
+    "customer": {
+     "concept": "Customer",
+     "is": "existing"
+    },
+    "quote": {
+     "concept": "Quote",
+     "is": "new"
+    }
+   },
+   "fixed": {
+    "quote": {
+     "customer": {
+      "value": {
+       "entity": "customer"
+      }
+     }
+    }
+   },
+   "form": "action_kind",
+   "given": {
+    "amount": {
+     "entity": "quote",
+     "property": "amount",
+     "required": true
+    },
+    "cost": {
+     "entity": "quote",
+     "property": "cost",
+     "required": true
+    }
+   },
+   "label": {
+    "en": "Record a quote"
+   }
+  },
+  "role": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "to": "Role",
+    "type": "choice"
+   }
+  },
+  "sales_assistant": {
+   "brief": {
+    "en": "Answer from the customers and quotes you are shown. Never guess a cost or a margin: you are not shown them. A discount is always a proposal."
+   },
+   "definition": {
+    "en": "Helps a member of the sales staff with customers and quotes, in a chat."
+   },
+   "form": "agent_workflow",
+   "label": {
+    "en": "Sales assistant"
+   },
+   "limits": {
+    "task_life": "assistant_task_life",
+    "value_of": {
+     "record_quote": {
+      "entity": "quote",
+      "property": "amount"
+     }
+    },
+    "value_per_action": "assistant_quote_limit"
+   },
+   "may_do": {
+    "give_discount": {},
+    "record_quote": {
+     "direct": true
+    }
+   },
+   "may_see": {
+    "customers": {
+     "applies_to": {
+      "concept": "Customer"
+     },
+     "condition": {
+      "op": "value",
+      "value": {
+       "yes_no": true
+      }
+     }
+    },
+    "quotes_without_what_they_cost": {
+     "applies_to": {
+      "concept": "Quote",
+      "properties": [
+       "customer",
+       "amount",
+       "discount"
+      ]
+     },
+     "condition": {
+      "op": "value",
+      "value": {
+       "yes_no": true
+      }
+     }
+    }
+   },
+   "responsible": "assistant_responsible",
+   "used_by_people": true
+  },
+  "sari_sees_the_margin_of_her_quotes": {
+   "facts": {
+    "recorded": "2026-11-01T08:00:00+07:00",
+    "rows": [
+     {
+      "entity": "nusantara",
+      "label": "f1",
+      "property": "type",
+      "valid": "2026-01-01",
+      "value": {
+       "concept": "Organisation"
+      }
+     },
+     {
+      "entity": "sari",
+      "label": "f2",
+      "property": "type",
+      "valid": "2026-01-01",
+      "value": {
+       "concept": "Person"
+      }
+     },
+     {
+      "entity": "sari",
+      "label": "f3",
+      "property": "person_name",
+      "valid": "2026-01-01",
+      "value": {
+       "text": "Sari"
+      }
+     },
+     {
+      "entity": "sari",
+      "label": "f4",
+      "property": "role",
+      "valid": "2026-01-01",
+      "value": {
+       "choice": "sales"
+      }
+     },
+     {
+      "entity": "budi",
+      "label": "f5",
+      "property": "type",
+      "valid": "2026-01-01",
+      "value": {
+       "concept": "Person"
+      }
+     },
+     {
+      "entity": "budi",
+      "label": "f6",
+      "property": "person_name",
+      "valid": "2026-01-01",
+      "value": {
+       "text": "Budi"
+      }
+     },
+     {
+      "entity": "budi",
+      "label": "f7",
+      "property": "role",
+      "valid": "2026-01-01",
+      "value": {
+       "choice": "sales"
+      }
+     },
+     {
+      "entity": "toko_a",
+      "label": "f8",
+      "property": "type",
+      "valid": "2026-01-01",
+      "value": {
+       "concept": "Customer"
+      }
+     },
+     {
+      "entity": "toko_a",
+      "label": "f9",
+      "property": "customer_name",
+      "valid": "2026-01-01",
+      "value": {
+       "text": "Toko A"
+      }
+     },
+     {
+      "entity": "toko_a",
+      "label": "f10",
+      "property": "account_manager",
+      "valid": "2026-01-01",
+      "value": {
+       "entity": "sari"
+      }
+     },
+     {
+      "entity": "toko_b",
+      "label": "f11",
+      "property": "type",
+      "valid": "2026-01-01",
+      "value": {
+       "concept": "Customer"
+      }
+     },
+     {
+      "entity": "toko_b",
+      "label": "f12",
+      "property": "customer_name",
+      "valid": "2026-01-01",
+      "value": {
+       "text": "Toko B"
+      }
+     },
+     {
+      "entity": "toko_b",
+      "label": "f13",
+      "property": "account_manager",
+      "valid": "2026-01-01",
+      "value": {
+       "entity": "budi"
+      }
+     },
+     {
+      "entity": "q1",
+      "label": "f14",
+      "property": "type",
+      "valid": "2026-11-01",
+      "value": {
+       "concept": "Quote"
+      }
+     },
+     {
+      "entity": "q1",
+      "label": "f15",
+      "property": "customer",
+      "valid": "2026-11-01",
+      "value": {
+       "entity": "toko_a"
+      }
+     },
+     {
+      "entity": "q1",
+      "label": "f16",
+      "property": "amount",
+      "valid": "2026-11-01",
+      "value": {
+       "number": "4000000",
+       "unit": {
+        "IDR": "1"
+       }
+      }
+     },
+     {
+      "entity": "q1",
+      "label": "f17",
+      "property": "cost",
+      "valid": "2026-11-01",
+      "value": {
+       "number": "3000000",
+       "unit": {
+        "IDR": "1"
+       }
+      }
+     },
+     {
+      "entity": "q2",
+      "label": "f18",
+      "property": "type",
+      "valid": "2026-11-01",
+      "value": {
+       "concept": "Quote"
+      }
+     },
+     {
+      "entity": "q2",
+      "label": "f19",
+      "property": "customer",
+      "valid": "2026-11-01",
+      "value": {
+       "entity": "toko_b"
+      }
+     },
+     {
+      "entity": "q2",
+      "label": "f20",
+      "property": "amount",
+      "valid": "2026-11-01",
+      "value": {
+       "number": "9000000",
+       "unit": {
+        "IDR": "1"
+       }
+      }
+     },
+     {
+      "entity": "q2",
+      "label": "f21",
+      "property": "cost",
+      "valid": "2026-11-01",
+      "value": {
+       "number": "8000000",
+       "unit": {
+        "IDR": "1"
+       }
+      }
+     }
+    ]
+   },
+   "form": "example",
+   "kind": "sees",
+   "not_asked": "starting facts only, for the examples that use them through as_in",
+   "zone": "+07:00"
+  },
+  "staff_see_the_quotes_of_their_customers": {
+   "applies_to": {
+    "concept": "Quote"
+   },
+   "condition": {
+    "a": {
+     "from": {
+      "from": {
+       "op": "this"
+      },
+      "name": "customer",
+      "op": "get"
+     },
+     "name": "account_manager",
+     "op": "get"
+    },
+    "b": {
+     "op": "reader"
+    },
+    "op": "equal"
+   },
+   "form": "read_rule",
+   "label": {
+    "en": "Sales staff see the quotes of the customers they manage"
+   }
+  },
+  "staff_see_their_customers": {
+   "applies_to": {
+    "concept": "Customer"
+   },
+   "condition": {
+    "a": {
+     "from": {
+      "op": "this"
+     },
+     "name": "account_manager",
+     "op": "get"
+    },
+    "b": {
+     "op": "reader"
+    },
+    "op": "equal"
+   },
+   "form": "read_rule",
+   "label": {
+    "en": "Sales staff see the customers they manage"
+   }
+  },
+  "the_assistant_sees_less_than_sari": {
+   "facts": {
+    "as_in": "sari_sees_the_margin_of_her_quotes"
+   },
+   "form": "example",
+   "kind": "agent",
+   "not_asked": "starting facts only, for the examples that use them through as_in",
+   "zone": "+07:00"
+  }
+ },
+ "forms": {
+  "action_kind": "1",
+  "agent_workflow": "1",
+  "applies_to": "1",
+  "choice_list": "1",
+  "computed": "1",
+  "concept": "1",
+  "example": "1",
+  "formula": "1",
+  "module": "1",
+  "property": "1",
+  "read_rule": "1",
+  "setting": "1"
+ },
+ "module": "demo/assistant",
+ "version": "v1"
+}

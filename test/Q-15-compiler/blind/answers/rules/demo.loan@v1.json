@@ -1,0 +1,94 @@
+{
+ "limit_of_steps_reached": {
+  "domain": "finance",
+  "facts": {
+   "as_in": "rate_of_a_loan",
+   "rows": []
+  },
+  "form": "example",
+  "kind": "compute",
+  "questions": [
+   {
+    "R": "2026-10-06",
+    "T": "2026-10-06",
+    "entity": "loan1",
+    "property": "monthly_rate_in_ten_steps",
+    "result": {
+     "not_computable": "limit of steps reached"
+    }
+   }
+  ],
+  "title": "The limit of steps is reached",
+  "zone": "+07:00"
+ },
+ "rate_of_a_loan": {
+  "domain": "finance",
+  "facts": {
+   "recorded": "2026-10-05T10:00:00+07:00",
+   "rows": [
+    {
+     "entity": "loan1",
+     "label": "f1",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Loan"
+     }
+    },
+    {
+     "entity": "loan1",
+     "label": "f2",
+     "property": "principal",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "10000000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "loan1",
+     "label": "f3",
+     "property": "payment",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "900000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "loan1",
+     "label": "f4",
+     "property": "months",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "12"
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "compute",
+  "questions": [
+   {
+    "R": "2026-10-06",
+    "T": "2026-10-06",
+    "entity": "loan1",
+    "property": "monthly_rate",
+    "result": {
+     "value": {
+      "op": "value",
+      "value": {
+       "number": "0.012042"
+      }
+     }
+    }
+   }
+  ],
+  "title": "The monthly rate of a loan, found by halving",
+  "zone": "+07:00"
+ }
+}

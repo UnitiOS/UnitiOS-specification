@@ -1,0 +1,254 @@
+{
+ "quotes_within_an_hour": {
+  "attempts": [
+   {
+    "call": {
+     "action_kind": "record_quote",
+     "actor": "assistant_bot",
+     "entities": {
+      "customer": [
+       {
+        "id": "toko_a"
+       }
+      ],
+      "quote": [
+       {
+        "given": {
+         "amount": {
+          "number": "3000000",
+          "unit": {
+           "IDR": "1"
+          }
+         },
+         "cost": {
+          "number": "2400000",
+          "unit": {
+           "IDR": "1"
+          }
+         }
+        },
+        "id": "q3"
+       }
+      ]
+     },
+     "recorded": "2026-11-16T09:10:00+07:00",
+     "result": {
+      "direct": true
+     },
+     "valid": "2026-11-16T09:10:00+07:00"
+    },
+    "task": "chat"
+   },
+   {
+    "question": {
+     "R": "2026-11-16T09:11:00+07:00",
+     "T": "2026-11-16T09:11:00+07:00",
+     "entity": "q3",
+     "property": "amount",
+     "result": {
+      "visible": true
+     }
+    },
+    "read_at": "2026-11-16T09:11:00+07:00",
+    "task": "chat"
+   },
+   {
+    "question": {
+     "R": "2026-11-16T09:11:00+07:00",
+     "T": "2026-11-16T09:11:00+07:00",
+     "entity": "q3",
+     "property": "cost",
+     "result": {
+      "closed": true
+     }
+    },
+    "read_at": "2026-11-16T09:11:00+07:00",
+    "task": "chat"
+   },
+   {
+    "call": {
+     "action_kind": "record_quote",
+     "actor": "assistant_bot",
+     "entities": {
+      "customer": [
+       {
+        "id": "toko_a"
+       }
+      ],
+      "quote": [
+       {
+        "given": {
+         "amount": {
+          "number": "5000000",
+          "unit": {
+           "IDR": "1"
+          }
+         },
+         "cost": {
+          "number": "4100000",
+          "unit": {
+           "IDR": "1"
+          }
+         }
+        },
+        "id": "q4"
+       }
+      ]
+     },
+     "recorded": "2026-11-16T09:12:00+07:00",
+     "result": {
+      "direct": true
+     },
+     "valid": "2026-11-16T09:12:00+07:00"
+    },
+    "task": "chat"
+   },
+   {
+    "call": {
+     "action_kind": "record_quote",
+     "actor": "assistant_bot",
+     "entities": {
+      "customer": [
+       {
+        "id": "toko_a"
+       }
+      ],
+      "quote": [
+       {
+        "given": {
+         "amount": {
+          "number": "7000000",
+          "unit": {
+           "IDR": "1"
+          }
+         },
+         "cost": {
+          "number": "6000000",
+          "unit": {
+           "IDR": "1"
+          }
+         }
+        },
+        "id": "q5"
+       }
+      ]
+     },
+     "recorded": "2026-11-16T09:13:00+07:00",
+     "result": {
+      "refused": [
+       "value_per_action"
+      ]
+     },
+     "valid": "2026-11-16T09:13:00+07:00"
+    },
+    "task": "chat"
+   },
+   {
+    "call": {
+     "action_kind": "give_discount",
+     "actor": "assistant_bot",
+     "entities": {
+      "quote": [
+       {
+        "given": {
+         "discount": {
+          "number": "0.05"
+         }
+        },
+        "id": "q1"
+       }
+      ]
+     },
+     "recorded": "2026-11-16T09:14:00+07:00",
+     "result": {
+      "proposal": true
+     },
+     "valid": "2026-11-16T09:14:00+07:00"
+    },
+    "propose": true,
+    "task": "chat"
+   },
+   {
+    "call": {
+     "action_kind": "give_discount",
+     "actor": "assistant_bot",
+     "entities": {
+      "quote": [
+       {
+        "given": {
+         "discount": {
+          "number": "0.05"
+         }
+        },
+        "id": "q1"
+       }
+      ]
+     },
+     "recorded": "2026-11-16T09:15:00+07:00",
+     "result": {
+      "refused": [
+       "proposal_only"
+      ]
+     },
+     "valid": "2026-11-16T09:15:00+07:00"
+    },
+    "task": "chat"
+   },
+   {
+    "call": {
+     "action_kind": "record_quote",
+     "actor": "assistant_bot",
+     "entities": {
+      "customer": [
+       {
+        "id": "toko_a"
+       }
+      ],
+      "quote": [
+       {
+        "given": {
+         "amount": {
+          "number": "1000000",
+          "unit": {
+           "IDR": "1"
+          }
+         },
+         "cost": {
+          "number": "800000",
+          "unit": {
+           "IDR": "1"
+          }
+         }
+        },
+        "id": "q6"
+       }
+      ]
+     },
+     "recorded": "2026-11-16T10:00:00+07:00",
+     "result": {
+      "refused": [
+       "task_life"
+      ]
+     },
+     "valid": "2026-11-16T10:00:00+07:00"
+    },
+    "task": "chat"
+   }
+  ],
+  "domain": "sales",
+  "facts": {
+   "as_in": "sari_sees_the_margin_of_her_quotes"
+  },
+  "form": "example",
+  "kind": "agent",
+  "tasks": {
+   "chat": {
+    "on_behalf_of": "sari",
+    "started": "2026-11-16T09:00:00+07:00",
+    "workflow": "sales_assistant"
+   }
+  },
+  "title": "Quotes of at most 5 million, for one hour",
+  "zone": "+07:00"
+ }
+}

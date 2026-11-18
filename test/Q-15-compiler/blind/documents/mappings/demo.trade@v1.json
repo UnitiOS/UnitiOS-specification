@@ -1,0 +1,1046 @@
+{
+ "applies_to": {
+  "Item": {
+   "code": {
+    "required": true
+   },
+   "supplier_code": {}
+  },
+  "Organisation": {
+   "trade_partner_system": {}
+  },
+  "Partner": {
+   "account_number": {
+    "required": true
+   },
+   "orders_address": {}
+  },
+  "PurchaseLine": {
+   "item": {
+    "required": true
+   },
+   "price": {
+    "required": true
+   },
+   "purchase_order": {
+    "required": true
+   },
+   "quantity": {
+    "required": true
+   }
+  },
+  "PurchaseOrder": {
+   "document_number": {
+    "required": true
+   },
+   "ordered": {
+    "required": true
+   },
+   "supplier": {
+    "required": true
+   }
+  },
+  "SalesLine": {
+   "item": {
+    "required": true
+   },
+   "price": {
+    "required": true
+   },
+   "quantity": {
+    "required": true
+   },
+   "sales_order": {
+    "required": true
+   }
+  },
+  "SalesOrder": {
+   "customer": {
+    "required": true
+   },
+   "customer_order_number": {
+    "required": true
+   },
+   "ordered": {
+    "required": true
+   }
+  }
+ },
+ "content": {
+  "Item": {
+   "form": "concept"
+  },
+  "Organisation": {
+   "form": "concept"
+  },
+  "OutsideSystem": {
+   "form": "concept"
+  },
+  "Partner": {
+   "form": "concept"
+  },
+  "PurchaseLine": {
+   "form": "concept"
+  },
+  "PurchaseOrder": {
+   "form": "concept"
+  },
+  "SalesLine": {
+   "form": "concept"
+  },
+  "SalesOrder": {
+   "form": "concept"
+  },
+  "a_purchase_order_goes_out": {
+   "domain": "between organisations",
+   "facts": {
+    "recorded": "2026-11-02T08:00:00+07:00",
+    "rows": [
+     {
+      "entity": "sinar",
+      "label": "a1",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Partner"
+      }
+     },
+     {
+      "entity": "sinar",
+      "label": "a2",
+      "property": "account_number",
+      "valid": "2026-10-01",
+      "value": {
+       "text": "ACC-204"
+      }
+     },
+     {
+      "entity": "sinar",
+      "label": "a3",
+      "property": "orders_address",
+      "valid": "2026-10-01",
+      "value": {
+       "text": "https://sinar.example/in/orders"
+      }
+     },
+     {
+      "entity": "tent",
+      "label": "a4",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Item"
+      }
+     },
+     {
+      "entity": "tent",
+      "label": "a5",
+      "property": "code",
+      "valid": "2026-10-01",
+      "value": {
+       "text": "TENT-4P"
+      }
+     },
+     {
+      "entity": "tent",
+      "label": "a6",
+      "property": "supplier_code",
+      "valid": "2026-10-01",
+      "value": {
+       "text": "S-100"
+      }
+     },
+     {
+      "entity": "stove",
+      "label": "a7",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Item"
+      }
+     },
+     {
+      "entity": "stove",
+      "label": "a8",
+      "property": "code",
+      "valid": "2026-10-01",
+      "value": {
+       "text": "STOVE-2"
+      }
+     },
+     {
+      "entity": "stove",
+      "label": "a9",
+      "property": "supplier_code",
+      "valid": "2026-10-01",
+      "value": {
+       "text": "S-230"
+      }
+     },
+     {
+      "entity": "lamp",
+      "label": "a10",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Item"
+      }
+     },
+     {
+      "entity": "lamp",
+      "label": "a11",
+      "property": "code",
+      "valid": "2026-10-01",
+      "value": {
+       "text": "LAMP-1"
+      }
+     },
+     {
+      "entity": "lamp",
+      "label": "a12",
+      "property": "supplier_code",
+      "valid": "2026-10-01",
+      "value": {
+       "text": "S-310"
+      }
+     },
+     {
+      "entity": "po_77",
+      "label": "a13",
+      "property": "type",
+      "valid": "2026-11-02",
+      "value": {
+       "concept": "PurchaseOrder"
+      }
+     },
+     {
+      "entity": "po_77",
+      "label": "a14",
+      "property": "document_number",
+      "valid": "2026-11-02",
+      "value": {
+       "text": "PO-77"
+      }
+     },
+     {
+      "entity": "po_77",
+      "label": "a15",
+      "property": "supplier",
+      "valid": "2026-11-02",
+      "value": {
+       "entity": "sinar"
+      }
+     },
+     {
+      "entity": "po_77",
+      "label": "a16",
+      "property": "ordered",
+      "valid": "2026-11-02",
+      "value": {
+       "date": "2026-11-02"
+      }
+     },
+     {
+      "entity": "pl_1",
+      "label": "a17",
+      "property": "type",
+      "valid": "2026-11-02",
+      "value": {
+       "concept": "PurchaseLine"
+      }
+     },
+     {
+      "entity": "pl_1",
+      "label": "a18",
+      "property": "purchase_order",
+      "valid": "2026-11-02",
+      "value": {
+       "entity": "po_77"
+      }
+     },
+     {
+      "entity": "pl_1",
+      "label": "a19",
+      "property": "item",
+      "valid": "2026-11-02",
+      "value": {
+       "entity": "tent"
+      }
+     },
+     {
+      "entity": "pl_1",
+      "label": "a20",
+      "property": "quantity",
+      "valid": "2026-11-02",
+      "value": {
+       "number": "10"
+      }
+     },
+     {
+      "entity": "pl_1",
+      "label": "a21",
+      "property": "price",
+      "valid": "2026-11-02",
+      "value": {
+       "number": "450000",
+       "unit": {
+        "IDR": "1"
+       }
+      }
+     },
+     {
+      "entity": "pl_2",
+      "label": "a22",
+      "property": "type",
+      "valid": "2026-11-02",
+      "value": {
+       "concept": "PurchaseLine"
+      }
+     },
+     {
+      "entity": "pl_2",
+      "label": "a23",
+      "property": "purchase_order",
+      "valid": "2026-11-02",
+      "value": {
+       "entity": "po_77"
+      }
+     },
+     {
+      "entity": "pl_2",
+      "label": "a24",
+      "property": "item",
+      "valid": "2026-11-02",
+      "value": {
+       "entity": "stove"
+      }
+     },
+     {
+      "entity": "pl_2",
+      "label": "a25",
+      "property": "quantity",
+      "valid": "2026-11-02",
+      "value": {
+       "number": "4"
+      }
+     },
+     {
+      "entity": "pl_2",
+      "label": "a26",
+      "property": "price",
+      "valid": "2026-11-02",
+      "value": {
+       "number": "275000.5",
+       "unit": {
+        "IDR": "1"
+       }
+      }
+     },
+     {
+      "entity": "pl_3",
+      "label": "a27",
+      "property": "type",
+      "valid": "2026-11-02",
+      "value": {
+       "concept": "PurchaseLine"
+      }
+     },
+     {
+      "entity": "pl_3",
+      "label": "a28",
+      "property": "purchase_order",
+      "valid": "2026-11-02",
+      "value": {
+       "entity": "po_77"
+      }
+     },
+     {
+      "entity": "pl_3",
+      "label": "a29",
+      "property": "item",
+      "valid": "2026-11-02",
+      "value": {
+       "entity": "lamp"
+      }
+     },
+     {
+      "entity": "pl_3",
+      "label": "a30",
+      "property": "quantity",
+      "valid": "2026-11-02",
+      "value": {
+       "number": "25"
+      }
+     },
+     {
+      "entity": "pl_3",
+      "label": "a31",
+      "property": "price",
+      "valid": "2026-11-02",
+      "value": {
+       "number": "60000",
+       "unit": {
+        "IDR": "1"
+       }
+      }
+     }
+    ]
+   },
+   "form": "example",
+   "kind": "message_out",
+   "result": "?",
+   "send": {
+    "about": "po_77",
+    "at": "2026-11-02T09:00:00+07:00",
+    "mapping": "purchase_order_out"
+   },
+   "title": "The buyer: a purchase order with its lines",
+   "zone": "+07:00"
+  },
+  "account": {
+   "concept": "PurchaseOrder",
+   "form": "computed",
+   "formula": {
+    "from": {
+     "from": {
+      "op": "this"
+     },
+     "name": "supplier",
+     "op": "get"
+    },
+    "name": "account_number",
+    "op": "get"
+   },
+   "open": false,
+   "result": {
+    "type": "text"
+   }
+  },
+  "account_number": {
+   "form": "property",
+   "type": {
+    "type": "text"
+   }
+  },
+  "address": {
+   "concept": "PurchaseOrder",
+   "form": "computed",
+   "formula": {
+    "from": {
+     "from": {
+      "op": "this"
+     },
+     "name": "supplier",
+     "op": "get"
+    },
+    "name": "orders_address",
+    "op": "get"
+   },
+   "open": false,
+   "result": {
+    "type": "text"
+   }
+  },
+  "an_order_from_an_unknown_account": {
+   "facts": {
+    "recorded": "2026-11-02T08:00:00+07:00",
+    "rows": [
+     {
+      "entity": "sinar_itself",
+      "label": "c1",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Organisation"
+      }
+     },
+     {
+      "entity": "system_of_nusantara",
+      "label": "c2",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "OutsideSystem"
+      }
+     },
+     {
+      "entity": "sinar_itself",
+      "label": "c3",
+      "property": "trade_partner_system",
+      "valid": "2026-10-01",
+      "value": {
+       "entity": "system_of_nusantara"
+      }
+     },
+     {
+      "entity": "nusantara",
+      "label": "c4",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Partner"
+      }
+     },
+     {
+      "entity": "nusantara",
+      "label": "c5",
+      "property": "account_number",
+      "valid": "2026-10-01",
+      "value": {
+       "text": "ACC-204"
+      }
+     },
+     {
+      "entity": "s_100",
+      "label": "c6",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Item"
+      }
+     },
+     {
+      "entity": "s_100",
+      "label": "c7",
+      "property": "code",
+      "valid": "2026-10-01",
+      "value": {
+       "text": "S-100"
+      }
+     },
+     {
+      "entity": "s_230",
+      "label": "c8",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Item"
+      }
+     },
+     {
+      "entity": "s_230",
+      "label": "c9",
+      "property": "code",
+      "valid": "2026-10-01",
+      "value": {
+       "text": "S-230"
+      }
+     },
+     {
+      "entity": "s_310",
+      "label": "c10",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Item"
+      }
+     },
+     {
+      "entity": "s_310",
+      "label": "c11",
+      "property": "code",
+      "valid": "2026-10-01",
+      "value": {
+       "text": "S-310"
+      }
+     }
+    ]
+   },
+   "form": "example",
+   "kind": "message_in",
+   "not_asked": "starting facts only, for the examples that use them through as_in",
+   "zone": "+07:00"
+  },
+  "code": {
+   "form": "property",
+   "type": {
+    "type": "text"
+   }
+  },
+  "customer": {
+   "form": "property",
+   "type": {
+    "to": "Partner",
+    "type": "reference"
+   }
+  },
+  "customer_order_number": {
+   "form": "property",
+   "type": {
+    "type": "text"
+   }
+  },
+  "document_number": {
+   "form": "property",
+   "type": {
+    "type": "text"
+   }
+  },
+  "item": {
+   "form": "property",
+   "type": {
+    "to": "Item",
+    "type": "reference"
+   }
+  },
+  "lines": {
+   "concept": "PurchaseOrder",
+   "form": "computed",
+   "formula": {
+    "args": [
+     {
+      "name": "PurchaseLine",
+      "op": "name"
+     },
+     {
+      "bind": [
+       "l"
+      ],
+      "body": {
+       "a": {
+        "from": {
+         "name": "l",
+         "op": "name"
+        },
+        "name": "purchase_order",
+        "op": "get"
+       },
+       "b": {
+        "op": "this"
+       },
+       "op": "equal"
+      }
+     }
+    ],
+    "name": "all",
+    "op": "call"
+   },
+   "open": false,
+   "result": {
+    "many": true,
+    "to": "PurchaseLine",
+    "type": "reference"
+   }
+  },
+  "ordered": {
+   "form": "property",
+   "type": {
+    "type": "date"
+   }
+  },
+  "orders_address": {
+   "form": "property",
+   "type": {
+    "type": "text"
+   }
+  },
+  "own_item_code": {
+   "concept": "PurchaseLine",
+   "form": "computed",
+   "formula": {
+    "from": {
+     "from": {
+      "op": "this"
+     },
+     "name": "item",
+     "op": "get"
+    },
+    "name": "code",
+    "op": "get"
+   },
+   "open": false,
+   "result": {
+    "type": "text"
+   }
+  },
+  "price": {
+   "form": "property",
+   "type": {
+    "direction": "position",
+    "quantity": {
+     "money": "1"
+    },
+    "type": "number"
+   }
+  },
+  "price_in_rupiah": {
+   "concept": "PurchaseLine",
+   "form": "computed",
+   "formula": {
+    "a": {
+     "from": {
+      "op": "this"
+     },
+     "name": "price",
+     "op": "get"
+    },
+    "b": {
+     "op": "value",
+     "value": {
+      "number": "1",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    "op": "divide"
+   },
+   "open": false,
+   "result": {
+    "direction": "no_direction",
+    "type": "number"
+   }
+  },
+  "purchase_order": {
+   "form": "property",
+   "type": {
+    "to": "PurchaseOrder",
+    "type": "reference"
+   }
+  },
+  "purchase_order_out": {
+   "channel": "http",
+   "concept": "PurchaseOrder",
+   "definition": {
+    "en": "One half of a pair: what the buyer sends is what \"sales order in\" reads."
+   },
+   "destination": {
+    "address": "address",
+    "recipient": "supplier",
+    "secret": "partner-key"
+   },
+   "fields": {
+    "account": {
+     "property": "account"
+    },
+    "lines": {
+     "each": "lines",
+     "fields": {
+      "code": {
+       "property": "supplier_item_code"
+      },
+      "price": {
+       "property": "price_in_rupiah"
+      },
+      "quantity": {
+       "property": "quantity"
+      }
+     }
+    },
+    "number": {
+     "property": "document_number"
+    },
+    "ordered": {
+     "property": "ordered"
+    }
+   },
+   "form": "outgoing_mapping",
+   "label": {
+    "en": "Purchase order to a supplier"
+   }
+  },
+  "quantity": {
+   "form": "property",
+   "type": {
+    "direction": "no_direction",
+    "type": "number"
+   }
+  },
+  "record_sales_order": {
+   "entities": {
+    "customer": {
+     "concept": "Partner",
+     "is": "existing"
+    },
+    "line": {
+     "concept": "SalesLine",
+     "is": "new",
+     "repeats": true,
+     "within": "order"
+    },
+    "order": {
+     "concept": "SalesOrder",
+     "is": "new"
+    }
+   },
+   "fixed": {
+    "line": {
+     "sales_order": {
+      "value": {
+       "entity": "order"
+      }
+     }
+    },
+    "order": {
+     "customer": {
+      "value": {
+       "entity": "customer"
+      }
+     }
+    }
+   },
+   "form": "action_kind",
+   "given": {
+    "customer_order_number": {
+     "entity": "order",
+     "property": "customer_order_number",
+     "required": true
+    },
+    "item": {
+     "entity": "line",
+     "property": "item",
+     "required": true
+    },
+    "ordered": {
+     "entity": "order",
+     "property": "ordered",
+     "required": true
+    },
+    "price": {
+     "entity": "line",
+     "property": "price",
+     "required": true
+    },
+    "quantity": {
+     "entity": "line",
+     "property": "quantity",
+     "required": true
+    }
+   },
+   "label": {
+    "en": "Record a sales order"
+   }
+  },
+  "sales_order": {
+   "form": "property",
+   "type": {
+    "to": "SalesOrder",
+    "type": "reference"
+   }
+  },
+  "sales_order_in": {
+   "action_kind": "record_sales_order",
+   "definition": {
+    "en": "The other half of the pair."
+   },
+   "entities": {
+    "customer": {
+     "field": [
+      "account"
+     ],
+     "find": "account_number"
+    },
+    "line": {
+     "each": [
+      "lines"
+     ]
+    }
+   },
+   "form": "incoming_mapping",
+   "given": {
+    "customer_order_number": {
+     "field": [
+      "number"
+     ]
+    },
+    "item": {
+     "field": [
+      "code"
+     ],
+     "find": "code"
+    },
+    "ordered": {
+     "field": [
+      "ordered"
+     ],
+     "time": "iso_date"
+    },
+    "price": {
+     "field": [
+      "price"
+     ],
+     "unit": {
+      "IDR": "1"
+     }
+    },
+    "quantity": {
+     "field": [
+      "quantity"
+     ]
+    }
+   },
+   "label": {
+    "en": "Sales order from a customer"
+   },
+   "number": [
+    "number"
+   ],
+   "sender": "trade_partner_system"
+  },
+  "supplier": {
+   "form": "property",
+   "type": {
+    "to": "Partner",
+    "type": "reference"
+   }
+  },
+  "supplier_code": {
+   "form": "property",
+   "type": {
+    "type": "text"
+   }
+  },
+  "supplier_item_code": {
+   "concept": "PurchaseLine",
+   "form": "computed",
+   "formula": {
+    "from": {
+     "from": {
+      "op": "this"
+     },
+     "name": "item",
+     "op": "get"
+    },
+    "name": "supplier_code",
+    "op": "get"
+   },
+   "open": false,
+   "result": {
+    "type": "text"
+   }
+  },
+  "the_supplier_reads_it": {
+   "facts": {
+    "recorded": "2026-11-02T08:00:00+07:00",
+    "rows": [
+     {
+      "entity": "sinar_itself",
+      "label": "b1",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Organisation"
+      }
+     },
+     {
+      "entity": "system_of_nusantara",
+      "label": "b2",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "OutsideSystem"
+      }
+     },
+     {
+      "entity": "sinar_itself",
+      "label": "b3",
+      "property": "trade_partner_system",
+      "valid": "2026-10-01",
+      "value": {
+       "entity": "system_of_nusantara"
+      }
+     },
+     {
+      "entity": "nusantara",
+      "label": "b4",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Partner"
+      }
+     },
+     {
+      "entity": "nusantara",
+      "label": "b5",
+      "property": "account_number",
+      "valid": "2026-10-01",
+      "value": {
+       "text": "ACC-204"
+      }
+     },
+     {
+      "entity": "s_100",
+      "label": "b6",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Item"
+      }
+     },
+     {
+      "entity": "s_100",
+      "label": "b7",
+      "property": "code",
+      "valid": "2026-10-01",
+      "value": {
+       "text": "S-100"
+      }
+     },
+     {
+      "entity": "s_230",
+      "label": "b8",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Item"
+      }
+     },
+     {
+      "entity": "s_230",
+      "label": "b9",
+      "property": "code",
+      "valid": "2026-10-01",
+      "value": {
+       "text": "S-230"
+      }
+     },
+     {
+      "entity": "s_310",
+      "label": "b10",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Item"
+      }
+     },
+     {
+      "entity": "s_310",
+      "label": "b11",
+      "property": "code",
+      "valid": "2026-10-01",
+      "value": {
+       "text": "S-310"
+      }
+     }
+    ]
+   },
+   "form": "example",
+   "kind": "message_in",
+   "not_asked": "starting facts only, for the examples that use them through as_in",
+   "zone": "+07:00"
+  },
+  "trade_partner_system": {
+   "form": "property",
+   "setting": true,
+   "type": {
+    "to": "OutsideSystem",
+    "type": "reference"
+   }
+  }
+ },
+ "forms": {
+  "action_kind": "1",
+  "applies_to": "1",
+  "computed": "1",
+  "concept": "1",
+  "example": "1",
+  "formula": "1",
+  "incoming_mapping": "1",
+  "module": "1",
+  "outgoing_mapping": "1",
+  "property": "1",
+  "setting": "1"
+ },
+ "module": "demo/trade",
+ "version": "v1"
+}

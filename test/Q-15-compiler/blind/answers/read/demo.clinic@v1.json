@@ -1,0 +1,501 @@
+{
+ "a_critical_result_goes_to_the_doctor_on_duty": {
+  "domain": "clinic",
+  "facts": {
+   "recorded": "2026-11-15T07:00:00+07:00",
+   "rows": [
+    {
+     "entity": "dr_adi",
+     "label": "a1",
+     "property": "type",
+     "valid": "2026-11-01",
+     "value": {
+      "concept": "Doctor"
+     }
+    },
+    {
+     "entity": "dr_adi",
+     "label": "a2",
+     "property": "doctor_name",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "Adi"
+     }
+    },
+    {
+     "entity": "dr_adi",
+     "label": "a3",
+     "property": "email",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "adi@klinik.example"
+     }
+    },
+    {
+     "entity": "dr_bela",
+     "label": "a4",
+     "property": "type",
+     "valid": "2026-11-01",
+     "value": {
+      "concept": "Doctor"
+     }
+    },
+    {
+     "entity": "dr_bela",
+     "label": "a5",
+     "property": "doctor_name",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "Bela"
+     }
+    },
+    {
+     "entity": "dr_bela",
+     "label": "a6",
+     "property": "email",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "bela@klinik.example"
+     }
+    },
+    {
+     "entity": "w1",
+     "label": "a7",
+     "property": "type",
+     "valid": "2026-11-01",
+     "value": {
+      "concept": "Ward"
+     }
+    },
+    {
+     "entity": "w1",
+     "label": "a8",
+     "property": "ward_name",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "ICU"
+     }
+    },
+    {
+     "entity": "w1",
+     "label": "a9",
+     "property": "doctor_on_duty",
+     "valid": "2026-11-01",
+     "value": {
+      "entity": "dr_adi"
+     }
+    },
+    {
+     "entity": "w2",
+     "label": "a10",
+     "property": "type",
+     "valid": "2026-11-01",
+     "value": {
+      "concept": "Ward"
+     }
+    },
+    {
+     "entity": "w2",
+     "label": "a11",
+     "property": "ward_name",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "Ward 2"
+     }
+    },
+    {
+     "entity": "w2",
+     "label": "a12",
+     "property": "doctor_on_duty",
+     "valid": "2026-11-01",
+     "value": {
+      "entity": "dr_bela"
+     }
+    },
+    {
+     "entity": "p1",
+     "label": "a13",
+     "property": "type",
+     "valid": "2026-11-01",
+     "value": {
+      "concept": "Patient"
+     }
+    },
+    {
+     "entity": "p1",
+     "label": "a14",
+     "property": "patient_name",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "Tono"
+     }
+    },
+    {
+     "entity": "p1",
+     "label": "a15",
+     "property": "ward",
+     "valid": "2026-11-01",
+     "value": {
+      "entity": "w1"
+     }
+    },
+    {
+     "entity": "p1",
+     "label": "a16",
+     "property": "attending",
+     "valid": "2026-11-01",
+     "value": {
+      "entity": "dr_adi"
+     }
+    },
+    {
+     "entity": "p2",
+     "label": "a17",
+     "property": "type",
+     "valid": "2026-11-01",
+     "value": {
+      "concept": "Patient"
+     }
+    },
+    {
+     "entity": "p2",
+     "label": "a18",
+     "property": "patient_name",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "Wati"
+     }
+    },
+    {
+     "entity": "p2",
+     "label": "a19",
+     "property": "ward",
+     "valid": "2026-11-01",
+     "value": {
+      "entity": "w1"
+     }
+    },
+    {
+     "entity": "p2",
+     "label": "a20",
+     "property": "attending",
+     "valid": "2026-11-01",
+     "value": {
+      "entity": "dr_bela"
+     }
+    },
+    {
+     "entity": "p3",
+     "label": "a21",
+     "property": "type",
+     "valid": "2026-11-01",
+     "value": {
+      "concept": "Patient"
+     }
+    },
+    {
+     "entity": "p3",
+     "label": "a22",
+     "property": "patient_name",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "Yanti"
+     }
+    },
+    {
+     "entity": "p3",
+     "label": "a23",
+     "property": "ward",
+     "valid": "2026-11-01",
+     "value": {
+      "entity": "w2"
+     }
+    },
+    {
+     "entity": "p3",
+     "label": "a24",
+     "property": "attending",
+     "valid": "2026-11-01",
+     "value": {
+      "entity": "dr_bela"
+     }
+    },
+    {
+     "entity": "r1",
+     "label": "a25",
+     "property": "type",
+     "valid": "2026-11-15",
+     "value": {
+      "concept": "LabResult"
+     }
+    },
+    {
+     "entity": "r1",
+     "label": "a26",
+     "property": "patient",
+     "valid": "2026-11-15",
+     "value": {
+      "entity": "p1"
+     }
+    },
+    {
+     "entity": "r1",
+     "label": "a27",
+     "property": "test",
+     "valid": "2026-11-15",
+     "value": {
+      "text": "potassium"
+     }
+    },
+    {
+     "entity": "r1",
+     "label": "a28",
+     "property": "reading",
+     "valid": "2026-11-15",
+     "value": {
+      "number": "6.8"
+     }
+    },
+    {
+     "entity": "r1",
+     "label": "a29",
+     "property": "critical",
+     "valid": "2026-11-15",
+     "value": {
+      "yes_no": true
+     }
+    },
+    {
+     "entity": "r2",
+     "label": "a30",
+     "property": "type",
+     "valid": "2026-11-15",
+     "value": {
+      "concept": "LabResult"
+     }
+    },
+    {
+     "entity": "r2",
+     "label": "a31",
+     "property": "patient",
+     "valid": "2026-11-15",
+     "value": {
+      "entity": "p2"
+     }
+    },
+    {
+     "entity": "r2",
+     "label": "a32",
+     "property": "test",
+     "valid": "2026-11-15",
+     "value": {
+      "text": "troponin"
+     }
+    },
+    {
+     "entity": "r2",
+     "label": "a33",
+     "property": "reading",
+     "valid": "2026-11-15",
+     "value": {
+      "number": "0.9"
+     }
+    },
+    {
+     "entity": "r2",
+     "label": "a34",
+     "property": "critical",
+     "valid": "2026-11-15",
+     "value": {
+      "yes_no": true
+     }
+    },
+    {
+     "entity": "r3",
+     "label": "a35",
+     "property": "type",
+     "valid": "2026-11-15",
+     "value": {
+      "concept": "LabResult"
+     }
+    },
+    {
+     "entity": "r3",
+     "label": "a36",
+     "property": "patient",
+     "valid": "2026-11-15",
+     "value": {
+      "entity": "p1"
+     }
+    },
+    {
+     "entity": "r3",
+     "label": "a37",
+     "property": "test",
+     "valid": "2026-11-15",
+     "value": {
+      "text": "sodium"
+     }
+    },
+    {
+     "entity": "r3",
+     "label": "a38",
+     "property": "reading",
+     "valid": "2026-11-15",
+     "value": {
+      "number": "140"
+     }
+    },
+    {
+     "entity": "r3",
+     "label": "a39",
+     "property": "critical",
+     "valid": "2026-11-15",
+     "value": {
+      "yes_no": false
+     }
+    },
+    {
+     "entity": "r4",
+     "label": "a40",
+     "property": "type",
+     "valid": "2026-11-15",
+     "value": {
+      "concept": "LabResult"
+     }
+    },
+    {
+     "entity": "r4",
+     "label": "a41",
+     "property": "patient",
+     "valid": "2026-11-15",
+     "value": {
+      "entity": "p3"
+     }
+    },
+    {
+     "entity": "r4",
+     "label": "a42",
+     "property": "test",
+     "valid": "2026-11-15",
+     "value": {
+      "text": "lactate"
+     }
+    },
+    {
+     "entity": "r4",
+     "label": "a43",
+     "property": "reading",
+     "valid": "2026-11-15",
+     "value": {
+      "number": "4.2"
+     }
+    },
+    {
+     "entity": "r4",
+     "label": "a44",
+     "property": "critical",
+     "valid": "2026-11-15",
+     "value": {
+      "yes_no": true
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "message_out",
+  "result": {
+   "address": {
+    "text": "adi@klinik.example"
+   },
+   "fields": {
+    "patient": {
+     "text": "Tono"
+    },
+    "reading": {
+     "number": "6.8"
+    },
+    "subject": {
+     "text": "Critical result: potassium"
+    },
+    "test": {
+     "text": "potassium"
+    }
+   },
+   "recipient": "dr_adi"
+  },
+  "send": {
+   "about": "r1",
+   "at": "2026-11-16T08:00:00+07:00",
+   "mapping": "critical_result_email"
+  },
+  "title": "Every part is open to the one who receives it",
+  "zone": "+07:00"
+ },
+ "another_doctor_sees_nothing_of_it": {
+  "domain": "clinic",
+  "facts": {
+   "as_in": "the_doctor_on_duty_sees_the_result"
+  },
+  "form": "example",
+  "kind": "sees",
+  "questions": [
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "r1",
+    "result": {
+     "closed": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "r1",
+    "property": "reading",
+    "result": {
+     "closed": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "r2",
+    "property": "patient_label",
+    "result": {
+     "visible": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "p2",
+    "property": "patient_name",
+    "result": {
+     "visible": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "dr_adi",
+    "result": {
+     "closed": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "dr_bela",
+    "property": "email",
+    "result": {
+     "visible": true
+    }
+   }
+  ],
+  "read_at": "2026-11-16",
+  "reader": "dr_bela",
+  "title": "A doctor who is neither on duty nor attending",
+  "zone": "+07:00"
+ }
+}

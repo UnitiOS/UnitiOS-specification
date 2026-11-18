@@ -1,0 +1,500 @@
+{
+ "applies_to": {
+  "Invoice": {
+   "amount": {
+    "required": true
+   },
+   "customer": {
+    "required": true
+   },
+   "due": {
+    "required": true
+   },
+   "paid": {}
+  }
+ },
+ "content": {
+  "Customer": {
+   "form": "concept"
+  },
+  "Invoice": {
+   "form": "concept"
+  },
+  "already_overdue_at_the_start": {
+   "facts": {
+    "recorded": "2026-10-20T09:00:00+07:00",
+    "rows": [
+     {
+      "entity": "store",
+      "label": "g1",
+      "property": "type",
+      "valid": "2026-09-01",
+      "value": {
+       "concept": "Customer"
+      }
+     },
+     {
+      "entity": "inv2",
+      "label": "g2",
+      "property": "type",
+      "valid": "2026-09-01",
+      "value": {
+       "concept": "Invoice"
+      }
+     },
+     {
+      "entity": "inv2",
+      "label": "g3",
+      "property": "customer",
+      "valid": "2026-09-01",
+      "value": {
+       "entity": "store"
+      }
+     },
+     {
+      "entity": "inv2",
+      "label": "g4",
+      "property": "due",
+      "valid": "2026-09-01",
+      "value": {
+       "date": "2026-09-30"
+      }
+     },
+     {
+      "entity": "inv2",
+      "label": "g5",
+      "property": "amount",
+      "valid": "2026-09-01",
+      "value": {
+       "number": "400000",
+       "unit": {
+        "IDR": "1"
+       }
+      }
+     }
+    ]
+   },
+   "form": "example",
+   "kind": "react",
+   "not_asked": "starting facts only, for the examples that use them through as_in",
+   "zone": "+07:00"
+  },
+  "amount": {
+   "form": "property",
+   "type": {
+    "direction": "position",
+    "quantity": {
+     "money": "1"
+    },
+    "type": "number"
+   }
+  },
+  "customer": {
+   "form": "property",
+   "type": {
+    "to": "Customer",
+    "type": "reference"
+   }
+  },
+  "days_overdue": {
+   "concept": "Invoice",
+   "form": "computed",
+   "formula": {
+    "condition": {
+     "a": {
+      "a": {
+       "from": {
+        "op": "this"
+       },
+       "name": "outstanding",
+       "op": "get"
+      },
+      "b": {
+       "op": "value",
+       "value": {
+        "number": "0",
+        "unit": {
+         "IDR": "1"
+        }
+       }
+      },
+      "op": "greater"
+     },
+     "b": {
+      "a": {
+       "op": "T"
+      },
+      "b": {
+       "a": {
+        "from": {
+         "op": "this"
+        },
+        "name": "due",
+        "op": "get"
+       },
+       "b": {
+        "op": "value",
+        "value": {
+         "number": "1",
+         "unit": {
+          "day": "1"
+         }
+        }
+       },
+       "op": "add"
+      },
+      "op": "at_least"
+     },
+     "op": "and"
+    },
+    "else": {
+     "op": "value",
+     "value": {
+      "number": "0",
+      "unit": {
+       "day": "1"
+      }
+     }
+    },
+    "op": "if",
+    "then": {
+     "args": [
+      {
+       "args": [
+        {
+         "from": {
+          "op": "this"
+         },
+         "name": "due",
+         "op": "get"
+        },
+        {
+         "op": "T"
+        },
+        {
+         "unit": {
+          "day": "1"
+         }
+        }
+       ],
+       "name": "difference",
+       "op": "call"
+      }
+     ],
+     "name": "floor_multiple",
+     "named": {
+      "of": {
+       "op": "value",
+       "value": {
+        "number": "1",
+        "unit": {
+         "day": "1"
+        }
+       }
+      }
+     },
+     "op": "call"
+    }
+   },
+   "open": false,
+   "result": {
+    "direction": "position",
+    "quantity": {
+     "duration": "1"
+    },
+    "type": "number"
+   }
+  },
+  "due": {
+   "form": "property",
+   "type": {
+    "type": "date"
+   }
+  },
+  "first_reminder": {
+   "concept": "Invoice",
+   "condition": {
+    "a": {
+     "from": {
+      "op": "this"
+     },
+     "name": "days_overdue",
+     "op": "get"
+    },
+    "b": {
+     "op": "value",
+     "value": {
+      "number": "1",
+      "unit": {
+       "day": "1"
+      }
+     }
+    },
+    "op": "at_least"
+   },
+   "consequence": {
+    "mapping": "reminder_email"
+   },
+   "definition": {
+    "en": "The customer is reminded on the first day an invoice is overdue."
+   },
+   "form": "reaction",
+   "label": {
+    "en": "First reminder"
+   }
+  },
+  "not_paid_by_the_fifteenth_day": {
+   "facts": {
+    "as_in": "reminder_on_the_first_day"
+   },
+   "form": "example",
+   "kind": "react",
+   "not_asked": "starting facts only, for the examples that use them through as_in",
+   "zone": "+07:00"
+  },
+  "outstanding": {
+   "concept": "Invoice",
+   "form": "computed",
+   "formula": {
+    "condition": {
+     "args": [
+      {
+       "from": {
+        "op": "this"
+       },
+       "name": "paid",
+       "op": "get"
+      }
+     ],
+     "name": "exists",
+     "op": "call"
+    },
+    "else": {
+     "from": {
+      "op": "this"
+     },
+     "name": "amount",
+     "op": "get"
+    },
+    "op": "if",
+    "then": {
+     "a": {
+      "from": {
+       "op": "this"
+      },
+      "name": "amount",
+      "op": "get"
+     },
+     "b": {
+      "from": {
+       "op": "this"
+      },
+      "name": "paid",
+      "op": "get"
+     },
+     "op": "subtract"
+    }
+   },
+   "open": false,
+   "result": {
+    "direction": "position",
+    "quantity": {
+     "money": "1"
+    },
+    "type": "number"
+   }
+  },
+  "paid": {
+   "form": "property",
+   "type": {
+    "direction": "position",
+    "quantity": {
+     "money": "1"
+    },
+    "type": "number"
+   }
+  },
+  "paid_before_the_second_reminder": {
+   "facts": {
+    "as_in": "reminder_on_the_first_day"
+   },
+   "form": "example",
+   "kind": "react",
+   "not_asked": "starting facts only, for the examples that use them through as_in",
+   "zone": "+07:00"
+  },
+  "payment_learned_after_the_reminder": {
+   "domain": "finance",
+   "facts": {
+    "as_in": "reminder_on_the_first_day"
+   },
+   "form": "example",
+   "kind": "react",
+   "steps": [
+    {
+     "clock": "2026-11-03T08:00:00+07:00",
+     "fires": "?"
+    },
+    {
+     "action": {
+      "actor": "cashier",
+      "facts": [
+       {
+        "entity": "inv1",
+        "label": "p1",
+        "property": "paid",
+        "valid": "2026-10-30",
+        "value": {
+         "number": "1000000",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       }
+      ],
+      "recorded": "2026-11-05T09:00:00+07:00"
+     },
+     "fires": "?"
+    },
+    {
+     "clock": "2026-11-20T08:00:00+07:00",
+     "fires": "?"
+    }
+   ],
+   "title": "A payment learned after the reminder went out",
+   "zone": "+07:00"
+  },
+  "reminder_on_the_first_day": {
+   "facts": {
+    "recorded": "2026-10-20T09:00:00+07:00",
+    "rows": [
+     {
+      "entity": "store",
+      "label": "f1",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Customer"
+      }
+     },
+     {
+      "entity": "inv1",
+      "label": "f2",
+      "property": "type",
+      "valid": "2026-10-01",
+      "value": {
+       "concept": "Invoice"
+      }
+     },
+     {
+      "entity": "inv1",
+      "label": "f3",
+      "property": "customer",
+      "valid": "2026-10-01",
+      "value": {
+       "entity": "store"
+      }
+     },
+     {
+      "entity": "inv1",
+      "label": "f4",
+      "property": "due",
+      "valid": "2026-10-01",
+      "value": {
+       "date": "2026-10-31"
+      }
+     },
+     {
+      "entity": "inv1",
+      "label": "f5",
+      "property": "amount",
+      "valid": "2026-10-01",
+      "value": {
+       "number": "1000000",
+       "unit": {
+        "IDR": "1"
+       }
+      }
+     }
+    ]
+   },
+   "form": "example",
+   "kind": "react",
+   "not_asked": "starting facts only, for the examples that use them through as_in",
+   "zone": "+07:00"
+  },
+  "second_reminder": {
+   "concept": "Invoice",
+   "condition": {
+    "a": {
+     "from": {
+      "op": "this"
+     },
+     "name": "days_overdue",
+     "op": "get"
+    },
+    "b": {
+     "op": "value",
+     "value": {
+      "number": "15",
+      "unit": {
+       "day": "1"
+      }
+     }
+    },
+    "op": "at_least"
+   },
+   "consequence": {
+    "mapping": "second_reminder_email"
+   },
+   "form": "reaction",
+   "label": {
+    "en": "Second reminder"
+   }
+  },
+  "tell_collector": {
+   "concept": "Invoice",
+   "condition": {
+    "a": {
+     "from": {
+      "op": "this"
+     },
+     "name": "days_overdue",
+     "op": "get"
+    },
+    "b": {
+     "op": "value",
+     "value": {
+      "number": "15",
+      "unit": {
+       "day": "1"
+      }
+     }
+    },
+    "op": "at_least"
+   },
+   "consequence": {
+    "mapping": "collector_notice"
+   },
+   "definition": {
+    "en": "The same condition as the second reminder: two consequences are two reactions."
+   },
+   "form": "reaction",
+   "label": {
+    "en": "Tell the collector"
+   }
+  }
+ },
+ "forms": {
+  "applies_to": "1",
+  "computed": "1",
+  "concept": "1",
+  "example": "1",
+  "formula": "1",
+  "module": "1",
+  "property": "1",
+  "reaction": "1"
+ },
+ "module": "demo/dunning",
+ "version": "v1"
+}

@@ -1481,7 +1481,7 @@
     },
     "another_doctor_sees_nothing_of_it": {
       "domain": "clinic",
-      "explanation": "The result of another doctor's patient, in another doctor's ward, is not there.",
+      "explanation": "Dr Bela is neither on duty in the ward of r1 nor attending its patient, so r1 is closed to her. What belongs to her own patient p2 stays visible.",
       "facts": {
         "as_in": "the_doctor_on_duty_sees_the_result"
       },
@@ -1543,7 +1543,7 @@
       ],
       "read_at": "2026-11-16",
       "reader": "dr_bela",
-      "title": "A doctor who is neither on duty nor attending",
+      "title": "Nothing of another doctor's patient",
       "zone": "+07:00"
     },
     "attending": {

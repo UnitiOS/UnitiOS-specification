@@ -1,0 +1,646 @@
+{
+ "a_reminder_after_a_part_payment": {
+  "domain": "finance",
+  "facts": {
+   "recorded": "2026-10-29T09:00:00+07:00",
+   "rows": [
+    {
+     "entity": "ana",
+     "label": "c1",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Person"
+     }
+    },
+    {
+     "entity": "ana",
+     "label": "c2",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Ana"
+     }
+    },
+    {
+     "entity": "ana",
+     "label": "c3",
+     "property": "email",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "ana@toko.example"
+     }
+    },
+    {
+     "entity": "budi",
+     "label": "c4",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Person"
+     }
+    },
+    {
+     "entity": "budi",
+     "label": "c5",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Budi"
+     }
+    },
+    {
+     "entity": "budi",
+     "label": "c6",
+     "property": "email",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "budi@warung.example"
+     }
+    },
+    {
+     "entity": "toko",
+     "label": "c7",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Customer"
+     }
+    },
+    {
+     "entity": "toko",
+     "label": "c8",
+     "property": "billing_contact",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "ana"
+     }
+    },
+    {
+     "entity": "toko",
+     "label": "c9",
+     "property": "language",
+     "valid": "2026-10-01",
+     "value": {
+      "choice": "english"
+     }
+    },
+    {
+     "entity": "warung",
+     "label": "c10",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Customer"
+     }
+    },
+    {
+     "entity": "warung",
+     "label": "c11",
+     "property": "billing_contact",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "budi"
+     }
+    },
+    {
+     "entity": "warung",
+     "label": "c12",
+     "property": "language",
+     "valid": "2026-10-01",
+     "value": {
+      "choice": "indonesian"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "c13",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Invoice"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "c14",
+     "property": "document_number",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "INV-7"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "c15",
+     "property": "sequence",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "7"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "c16",
+     "property": "customer",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "toko"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "c17",
+     "property": "due",
+     "valid": "2026-10-01",
+     "value": {
+      "date": "2026-10-31"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "c18",
+     "property": "amount",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "1000000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "c19",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Invoice"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "c20",
+     "property": "document_number",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "INV-8"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "c21",
+     "property": "sequence",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "8"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "c22",
+     "property": "customer",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "warung"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "c23",
+     "property": "due",
+     "valid": "2026-10-01",
+     "value": {
+      "date": "2026-10-31"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "c24",
+     "property": "amount",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "250000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "inv9",
+     "label": "c25",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Invoice"
+     }
+    },
+    {
+     "entity": "inv9",
+     "label": "c26",
+     "property": "document_number",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "INV-9"
+     }
+    },
+    {
+     "entity": "inv9",
+     "label": "c27",
+     "property": "sequence",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "9"
+     }
+    },
+    {
+     "entity": "inv9",
+     "label": "c28",
+     "property": "customer",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "toko"
+     }
+    },
+    {
+     "entity": "inv9",
+     "label": "c29",
+     "property": "due",
+     "valid": "2026-10-01",
+     "value": {
+      "date": "2026-10-25"
+     }
+    },
+    {
+     "entity": "inv9",
+     "label": "c30",
+     "property": "amount",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "400000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "inv9",
+     "label": "c31",
+     "property": "paid",
+     "valid": "2026-10-28",
+     "value": {
+      "number": "100000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "message_out",
+  "result": {
+   "address": {
+    "text": "ana@toko.example"
+   },
+   "fields": {
+    "body": {
+     "text": "Invoice INV-9 of 300000 IDR was due on 2026-10-25."
+    },
+    "subject": {
+     "text": "Reminder: invoice INV-9"
+    }
+   },
+   "recipient": "ana"
+  },
+  "send": {
+   "about": "inv9",
+   "at": "2026-11-01T00:00:00+07:00",
+   "mapping": "reminder_email"
+  },
+  "title": "The content is computed at the time of the decision",
+  "zone": "+07:00"
+ },
+ "a_statement_lists_the_overdue_invoices": {
+  "domain": "finance",
+  "facts": {
+   "recorded": "2026-10-29T09:00:00+07:00",
+   "rows": [
+    {
+     "entity": "ana",
+     "label": "d1",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Person"
+     }
+    },
+    {
+     "entity": "ana",
+     "label": "d2",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Ana"
+     }
+    },
+    {
+     "entity": "ana",
+     "label": "d3",
+     "property": "email",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "ana@toko.example"
+     }
+    },
+    {
+     "entity": "budi",
+     "label": "d4",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Person"
+     }
+    },
+    {
+     "entity": "budi",
+     "label": "d5",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Budi"
+     }
+    },
+    {
+     "entity": "budi",
+     "label": "d6",
+     "property": "email",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "budi@warung.example"
+     }
+    },
+    {
+     "entity": "toko",
+     "label": "d7",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Customer"
+     }
+    },
+    {
+     "entity": "toko",
+     "label": "d8",
+     "property": "billing_contact",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "ana"
+     }
+    },
+    {
+     "entity": "toko",
+     "label": "d9",
+     "property": "language",
+     "valid": "2026-10-01",
+     "value": {
+      "choice": "english"
+     }
+    },
+    {
+     "entity": "warung",
+     "label": "d10",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Customer"
+     }
+    },
+    {
+     "entity": "warung",
+     "label": "d11",
+     "property": "billing_contact",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "budi"
+     }
+    },
+    {
+     "entity": "warung",
+     "label": "d12",
+     "property": "language",
+     "valid": "2026-10-01",
+     "value": {
+      "choice": "indonesian"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "d13",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Invoice"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "d14",
+     "property": "document_number",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "INV-7"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "d15",
+     "property": "sequence",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "7"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "d16",
+     "property": "customer",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "toko"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "d17",
+     "property": "due",
+     "valid": "2026-10-01",
+     "value": {
+      "date": "2026-10-31"
+     }
+    },
+    {
+     "entity": "inv7",
+     "label": "d18",
+     "property": "amount",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "1000000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "d19",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Invoice"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "d20",
+     "property": "document_number",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "INV-8"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "d21",
+     "property": "sequence",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "8"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "d22",
+     "property": "customer",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "warung"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "d23",
+     "property": "due",
+     "valid": "2026-10-01",
+     "value": {
+      "date": "2026-10-31"
+     }
+    },
+    {
+     "entity": "inv8",
+     "label": "d24",
+     "property": "amount",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "250000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "inv9",
+     "label": "d25",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Invoice"
+     }
+    },
+    {
+     "entity": "inv9",
+     "label": "d26",
+     "property": "document_number",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "INV-9"
+     }
+    },
+    {
+     "entity": "inv9",
+     "label": "d27",
+     "property": "sequence",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "9"
+     }
+    },
+    {
+     "entity": "inv9",
+     "label": "d28",
+     "property": "customer",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "toko"
+     }
+    },
+    {
+     "entity": "inv9",
+     "label": "d29",
+     "property": "due",
+     "valid": "2026-10-01",
+     "value": {
+      "date": "2026-10-25"
+     }
+    },
+    {
+     "entity": "inv9",
+     "label": "d30",
+     "property": "amount",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "400000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "inv9",
+     "label": "d31",
+     "property": "paid",
+     "valid": "2026-10-28",
+     "value": {
+      "number": "100000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "message_out",
+  "result": {
+   "address": {
+    "text": "ana@toko.example"
+   },
+   "fields": {
+    "body": {
+     "text": "INV-7, INV-9"
+    },
+    "subject": {
+     "text": "Overdue invoices"
+    }
+   },
+   "recipient": "ana"
+  },
+  "send": {
+   "about": "toko",
+   "at": "2026-11-01T00:00:00+07:00",
+   "mapping": "overdue_statement"
+  },
+  "title": "A summary: one message about a customer, with a list in its content",
+  "zone": "+07:00"
+ }
+}

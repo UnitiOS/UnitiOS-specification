@@ -1,0 +1,166 @@
+{
+ "distance_between_two_depots": {
+  "domain": "logistics",
+  "facts": {
+   "recorded": "2026-10-05T10:00:00+07:00",
+   "rows": [
+    {
+     "entity": "jakarta",
+     "label": "f1",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Depot"
+     }
+    },
+    {
+     "entity": "jakarta",
+     "label": "f2",
+     "property": "latitude",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "-6.2"
+     }
+    },
+    {
+     "entity": "jakarta",
+     "label": "f3",
+     "property": "longitude",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "106.8"
+     }
+    },
+    {
+     "entity": "surabaya",
+     "label": "f4",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Depot"
+     }
+    },
+    {
+     "entity": "surabaya",
+     "label": "f5",
+     "property": "latitude",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "-7.25"
+     }
+    },
+    {
+     "entity": "surabaya",
+     "label": "f6",
+     "property": "longitude",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "112.75"
+     }
+    },
+    {
+     "entity": "route1",
+     "label": "f7",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Route"
+     }
+    },
+    {
+     "entity": "route1",
+     "label": "f8",
+     "property": "origin",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "jakarta"
+     }
+    },
+    {
+     "entity": "route1",
+     "label": "f9",
+     "property": "destination",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "surabaya"
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "compute",
+  "questions": [
+   {
+    "R": "2026-10-06",
+    "T": "2026-10-06",
+    "entity": "route1",
+    "property": "distance",
+    "result": {
+     "value": {
+      "op": "value",
+      "value": {
+       "number": "667.3",
+       "unit": {
+        "km": "1"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "title": "The distance between two depots, from their coordinates",
+  "zone": "+07:00"
+ },
+ "side_not_exact": {
+  "domain": "land",
+  "facts": {
+   "recorded": "2026-10-05T10:00:00+07:00",
+   "rows": [
+    {
+     "entity": "plot2",
+     "label": "h1",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Plot"
+     }
+    },
+    {
+     "entity": "plot2",
+     "label": "h2",
+     "property": "area",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "2",
+      "unit": {
+       "m": "2"
+      }
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "compute",
+  "questions": [
+   {
+    "R": "2026-10-06",
+    "T": "2026-10-06",
+    "entity": "plot2",
+    "property": "side",
+    "result": {
+     "value": {
+      "op": "value",
+      "value": {
+       "number": "1.41",
+       "unit": {
+        "m": "1"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "title": "A root that is not exact is cut at the written precision",
+  "zone": "+07:00"
+ }
+}

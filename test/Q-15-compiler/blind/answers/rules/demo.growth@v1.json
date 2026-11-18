@@ -1,0 +1,72 @@
+{
+ "continuous_interest": {
+  "domain": "finance",
+  "facts": {
+   "recorded": "2026-10-05T10:00:00+07:00",
+   "rows": [
+    {
+     "entity": "dep1",
+     "label": "f1",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Deposit"
+     }
+    },
+    {
+     "entity": "dep1",
+     "label": "f2",
+     "property": "principal",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "10000000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "dep1",
+     "label": "f3",
+     "property": "yearly_rate",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "0.05"
+     }
+    },
+    {
+     "entity": "dep1",
+     "label": "f4",
+     "property": "years",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "10"
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "compute",
+  "questions": [
+   {
+    "R": "2026-10-06",
+    "T": "2026-10-06",
+    "entity": "dep1",
+    "property": "value_with_continuous_interest",
+    "result": {
+     "value": {
+      "op": "value",
+      "value": {
+       "number": "16487212",
+       "unit": {
+        "IDR": "1"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "title": "A deposit with interest compounded continuously",
+  "zone": "+07:00"
+ }
+}

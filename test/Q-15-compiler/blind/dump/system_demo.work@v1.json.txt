@@ -1,0 +1,21 @@
+forms {"action_kind": "1", "example": "1", "module": "1", "property": "1"}
+module "demo/work"
+version "v1"
+-- add_member {"entities": {"team": {"concept": "Team", "is": "existing"}}, "form": "action_kind", "given": {"member": {"entity": "team", "mode": "add", "property": "members", "required": true}}, "label": {"en": "Add a member to a team"}}
+
+-- ana_joins_the_team {"call": {"action_kind": "add_member", "actor": "eva", "entities": {"team": [{"given": {"member": {"entity": "ana"}}, "id": "support"}]}, "recorded": "2026-10-12T09:00:00+00:00", "result": "?", "valid": "2026-10-12"}, "domain": "organisation", "form": "example", "kind": "call", "title": "One more member"}
+
+-- ana_leaves_the_team {"facts": {"recorded": "2026-10-01", "rows": [{"entity": "support", "label": "f1", "property": "type", "valid": "2026-10-01", "value": {"concept": "Team"}}, {"entity": "support", "label": "f2", "property": "members", "valid": "2026-10-01", "value": {"entity": "ana"}}, {"entity": "support", "label": "f3", "property": "members", "valid": "2026-10-01", "value": {"entity": "budi"}}]}, "form": "example", "kind": "call", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": null}
+
+-- driver_released {"facts": {"recorded": "2026-10-01", "rows": [{"entity": "s7", "label": "f1", "property": "type", "valid": "2026-10-01", "value": {"concept": "Shipment"}}, {"entity": "s7", "label": "f2", "property": "driver", "valid": "2026-10-01", "value": {"entity": "joko"}}]}, "form": "example", "kind": "call", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": null}
+
+-- mark_delivered {"definition": {"en": "Several shipments at once, all or nothing."}, "entities": {"shipment": {"concept": "Shipment", "is": "existing", "repeats": true}}, "fixed": {"shipment": {"status": {"value": {"choice": "delivered"}}}}, "form": "action_kind", "given": {"received_by": {"entity": "shipment", "property": "received_by"}}, "label": {"en": "Mark shipments as delivered"}}
+
+-- members {"form": "property", "label": {"en": "Members"}, "type": {"many": true, "to": "Person", "type": "reference"}}
+
+-- release_driver {"definition": {"en": "The shipment has no driver from now on."}, "entities": {"shipment": {"concept": "Shipment", "is": "existing"}}, "fixed": {"shipment": {"driver": {"mode": "end"}}}, "form": "action_kind", "label": {"en": "Release the driver of a shipment"}}
+
+-- remove_member {"entities": {"team": {"concept": "Team", "is": "existing"}}, "form": "action_kind", "given": {"member": {"entity": "team", "mode": "end", "property": "members", "required": true}}, "label": {"en": "Remove a member from a team"}}
+
+-- three_shipments_delivered {"call": {"action_kind": "mark_delivered", "actor": "courier_bot", "approver": "eva", "entities": {"shipment": [{"given": {"received_by": {"text": "Rina"}}, "id": "s1"}, {"id": "s2"}, {"given": {"received_by": {"text": "front desk"}}, "id": "s3"}]}, "recorded": "2026-10-12T17:00:00+00:00", "result": "?", "valid": "2026-10-12"}, "domain": "logistics", "form": "example", "kind": "call", "title": "Three shipments in one action"}
+

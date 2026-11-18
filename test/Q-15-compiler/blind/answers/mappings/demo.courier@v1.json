@@ -1,0 +1,204 @@
+{
+ "a_code_not_in_the_table": {
+  "domain": "logistics",
+  "facts": {
+   "recorded": "2026-11-01T12:00:00+07:00",
+   "rows": [
+    {
+     "entity": "nusantara",
+     "label": "c1",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Organisation"
+     }
+    },
+    {
+     "entity": "courier_system",
+     "label": "c2",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "OutsideSystem"
+     }
+    },
+    {
+     "entity": "nusantara",
+     "label": "c3",
+     "property": "courier",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "courier_system"
+     }
+    },
+    {
+     "entity": "shipment_1",
+     "label": "c4",
+     "property": "type",
+     "valid": "2026-11-01",
+     "value": {
+      "concept": "Shipment"
+     }
+    },
+    {
+     "entity": "shipment_1",
+     "label": "c5",
+     "property": "tracking_number",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "880012345678"
+     }
+    },
+    {
+     "entity": "shipment_1",
+     "label": "c6",
+     "property": "reference",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "SO-1001"
+     }
+    },
+    {
+     "entity": "shipment_1",
+     "label": "c7",
+     "property": "status",
+     "valid": "2026-11-01",
+     "value": {
+      "choice": "in_transit"
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "message_in",
+  "message": {
+   "received": "2026-11-03T16:45:12+07:00",
+   "sender": "courier",
+   "text": "{\"event_id\":9003,\"awb\":880012345678,\"code\":\"HLD\",\"time_ms\":1793699110000}"
+  },
+  "result": {
+   "call": {
+    "action_kind": "report_shipment_status",
+    "actor": "courier_system",
+    "entities": {
+     "shipment": [
+      {
+       "given": {
+        "status": {
+         "choice": "to_be_checked"
+        }
+       },
+       "id": "shipment_1"
+      }
+     ]
+    },
+    "mapping": "courier_status",
+    "number": "9003",
+    "valid": "2026-11-03T16:45:10+07:00"
+   }
+  },
+  "title": "A code the table does not hold",
+  "zone": "+07:00"
+ },
+ "a_return_reported": {
+  "domain": "logistics",
+  "facts": {
+   "recorded": "2026-11-01T12:00:00+07:00",
+   "rows": [
+    {
+     "entity": "nusantara",
+     "label": "b1",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Organisation"
+     }
+    },
+    {
+     "entity": "courier_system",
+     "label": "b2",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "OutsideSystem"
+     }
+    },
+    {
+     "entity": "nusantara",
+     "label": "b3",
+     "property": "courier",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "courier_system"
+     }
+    },
+    {
+     "entity": "shipment_1",
+     "label": "b4",
+     "property": "type",
+     "valid": "2026-11-01",
+     "value": {
+      "concept": "Shipment"
+     }
+    },
+    {
+     "entity": "shipment_1",
+     "label": "b5",
+     "property": "tracking_number",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "880012345678"
+     }
+    },
+    {
+     "entity": "shipment_1",
+     "label": "b6",
+     "property": "reference",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "SO-1001"
+     }
+    },
+    {
+     "entity": "shipment_1",
+     "label": "b7",
+     "property": "status",
+     "valid": "2026-11-01",
+     "value": {
+      "choice": "in_transit"
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "message_in",
+  "message": {
+   "received": "2026-11-04T09:05:02+07:00",
+   "sender": "courier",
+   "text": "{\"event_id\":9002,\"awb\":\"880012345678\",\"code\":\"RTS\",\"time_ms\":1793757900500}"
+  },
+  "result": {
+   "call": {
+    "action_kind": "report_shipment_status",
+    "actor": "courier_system",
+    "entities": {
+     "shipment": [
+      {
+       "given": {
+        "status": {
+         "choice": "returned"
+        }
+       },
+       "id": "shipment_1"
+      }
+     ]
+    },
+    "mapping": "courier_status",
+    "number": "9002",
+    "valid": "2026-11-04T09:05:00+07:00"
+   }
+  },
+  "title": "Another code; the waybill as a text; half a second cut",
+  "zone": "+07:00"
+ }
+}

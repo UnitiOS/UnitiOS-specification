@@ -1,0 +1,75 @@
+{
+ "a_stock_point_outside_its_task": {
+  "attempts": [
+   {
+    "question": {
+     "R": "2026-11-16T08:10:00+07:00",
+     "T": "2026-11-16T08:10:00+07:00",
+     "entity": "sp2",
+     "result": {
+      "closed": true
+     }
+    },
+    "read_at": "2026-11-16T08:10:00+07:00",
+    "task": "t1"
+   },
+   {
+    "call": {
+     "action_kind": "change_setting",
+     "actor": "tuner_bot",
+     "entities": {
+      "target": [
+       {
+        "given": {
+         "setting": {
+          "property": "reorder_point",
+          "value": {
+           "number": "9"
+          }
+         }
+        },
+        "id": "sp2"
+       }
+      ]
+     },
+     "reason": "Ran out twice in October",
+     "recorded": "2026-11-16T08:11:00+07:00",
+     "result": {
+      "direct": true
+     },
+     "valid": "2026-11-16T08:11:00+07:00"
+    },
+    "task": "t1"
+   },
+   {
+    "question": {
+     "R": "2026-11-16T09:00:00+07:00",
+     "T": "2026-11-16T09:00:00+07:00",
+     "entity": "sp1",
+     "result": {
+      "closed": true
+     }
+    },
+    "read_at": "2026-11-16T09:00:00+07:00",
+    "task": "t1"
+   }
+  ],
+  "domain": "inventory",
+  "facts": {
+   "as_in": "it_never_changes_its_own_limits"
+  },
+  "form": "example",
+  "kind": "agent",
+  "tasks": {
+   "t1": {
+    "started": "2026-11-16T08:00:00+07:00",
+    "subject": [
+     "sp1"
+    ],
+    "workflow": "stock_tuner"
+   }
+  },
+  "title": "The agent changes the reorder point of a stock point it cannot see",
+  "zone": "+07:00"
+ }
+}

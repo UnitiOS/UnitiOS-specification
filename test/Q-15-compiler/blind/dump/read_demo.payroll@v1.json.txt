@@ -1,0 +1,19 @@
+applies_to {"Employee": {"bank_account": {}, "pay_grade": {}}}
+forms {"applies_to": "1", "example": "1", "formula": "1", "module": "1", "property": "1", "read_rule": "1"}
+module "demo/payroll"
+uses {"demo/hr": "v1"}
+version "v1"
+-- a_colleague_and_the_pay_grade {"domain": "payroll", "facts": {"as_in": "finance_staff_read_the_payroll"}, "form": "example", "kind": "sees", "questions": [{"R": "2026-11-16", "T": "2026-11-16", "entity": "hana", "property": "pay_grade", "result": "?"}, {"R": "2026-11-16", "T": "2026-11-16", "entity": "hana", "property": "position", "result": "?"}], "read_at": "2026-11-16", "reader": "ani", "title": "The same, for a colleague", "zone": "+07:00"}
+
+-- a_rule_opens_what_its_module_knows {"facts": {"as_in": "finance_staff_read_the_payroll"}, "form": "example", "kind": "sees", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- bank_account {"form": "property", "personal": true, "type": {"type": "text"}}
+
+-- finance_sees_employees {"applies_to": {"concept": "Employee"}, "condition": {"a": {"from": {"from": {"op": "reader"}, "name": "department", "op": "get"}, "name": "function", "op": "get"}, "b": {"name": "finance", "op": "name"}, "op": "equal"}, "form": "read_rule", "label": {"en": "Finance staff see the employees"}}
+
+-- finance_sees_what_is_paid {"applies_to": {"concept": "Employee", "properties": ["salary", "bank_account"]}, "condition": {"a": {"from": {"from": {"op": "reader"}, "name": "department", "op": "get"}, "name": "function", "op": "get"}, "b": {"name": "finance", "op": "name"}, "op": "equal"}, "form": "read_rule", "label": {"en": "Finance staff see what is paid, and where to"}}
+
+-- finance_staff_read_the_payroll {"facts": {"as_in": "a_colleague_sees_what_is_open", "rows": [{"entity": "ani", "label": "p1", "property": "pay_grade", "recorded": "2026-01-02T09:00:00+07:00", "valid": "2026-01-01", "value": {"text": "B2"}}, {"entity": "hana", "label": "p2", "property": "pay_grade", "recorded": "2026-01-02T09:00:00+07:00", "valid": "2026-01-01", "value": {"text": "C1"}}, {"entity": "dewi", "label": "p3", "property": "pay_grade", "recorded": "2026-01-02T09:00:00+07:00", "valid": "2026-01-01", "value": {"text": "D1"}}, {"entity": "gita", "label": "p4", "property": "pay_grade", "recorded": "2026-01-02T09:00:00+07:00", "valid": "2026-01-01", "value": {"text": "A1"}}, {"entity": "eko", "label": "p5", "property": "pay_grade", "recorded": "2026-01-02T09:00:00+07:00", "valid": "2026-01-01", "value": {"text": "B1"}}, {"entity": "ani", "label": "p6", "property": "bank_account", "recorded": "2026-01-02T09:00:00+07:00", "valid": "2026-01-01", "value": {"text": "BCA 123-456"}}, {"entity": "dewi", "label": "p7", "property": "bank_account", "recorded": "2026-01-02T09:00:00+07:00", "valid": "2026-01-01", "value": {"text": "BCA 999-000"}}]}, "form": "example", "kind": "sees", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- pay_grade {"form": "property", "personal": false, "type": {"type": "text"}}
+

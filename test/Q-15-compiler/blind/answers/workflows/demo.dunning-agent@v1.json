@@ -1,0 +1,261 @@
+{
+ "a_flood_is_stopped": {
+  "attempts": [
+   {
+    "call": {
+     "action_kind": "send_standard_reminder",
+     "actor": "dunning_bot",
+     "entities": {
+      "invoice": [
+       {
+        "id": "inv1"
+       }
+      ],
+      "reminder": [
+       {
+        "id": "r1"
+       }
+      ]
+     },
+     "recorded": "2026-11-16T08:10:00+07:00",
+     "result": {
+      "direct": true
+     },
+     "valid": "2026-11-16T08:10:00+07:00"
+    },
+    "task": "t1"
+   },
+   {
+    "call": {
+     "action_kind": "send_standard_reminder",
+     "actor": "dunning_bot",
+     "entities": {
+      "invoice": [
+       {
+        "id": "inv2"
+       }
+      ],
+      "reminder": [
+       {
+        "id": "r2"
+       }
+      ]
+     },
+     "recorded": "2026-11-16T08:10:01+07:00",
+     "result": {
+      "direct": true
+     },
+     "valid": "2026-11-16T08:10:01+07:00"
+    },
+    "task": "t2"
+   },
+   {
+    "call": {
+     "action_kind": "send_standard_reminder",
+     "actor": "dunning_bot",
+     "entities": {
+      "invoice": [
+       {
+        "id": "inv3"
+       }
+      ],
+      "reminder": [
+       {
+        "id": "r3"
+       }
+      ]
+     },
+     "recorded": "2026-11-16T08:10:02+07:00",
+     "result": {
+      "direct": true
+     },
+     "valid": "2026-11-16T08:10:02+07:00"
+    },
+    "task": "t3"
+   },
+   {
+    "call": {
+     "action_kind": "send_standard_reminder",
+     "actor": "dunning_bot",
+     "entities": {
+      "invoice": [
+       {
+        "id": "inv4"
+       }
+      ],
+      "reminder": [
+       {
+        "id": "r4"
+       }
+      ]
+     },
+     "recorded": "2026-11-16T08:10:03+07:00",
+     "result": {
+      "refused": [
+       "actions_per_period"
+      ]
+     },
+     "valid": "2026-11-16T08:10:03+07:00"
+    },
+    "task": "t4"
+   },
+   {
+    "call": {
+     "action_kind": "draft_custom_reminder",
+     "actor": "dunning_bot",
+     "entities": {
+      "invoice": [
+       {
+        "id": "inv4"
+       }
+      ],
+      "reminder": [
+       {
+        "given": {
+         "wording": {
+          "text": "You asked for two more weeks."
+         }
+        },
+        "id": "r5"
+       }
+      ]
+     },
+     "recorded": "2026-11-16T08:10:04+07:00",
+     "result": {
+      "refused": [
+       "actions_per_period"
+      ]
+     },
+     "valid": "2026-11-16T08:10:04+07:00"
+    },
+    "propose": true,
+    "task": "t4"
+   },
+   {
+    "question": {
+     "R": "2026-11-16T08:11:00+07:00",
+     "T": "2026-11-16T08:11:00+07:00",
+     "entity": "r1",
+     "property": "tone",
+     "result": {
+      "visible": true
+     }
+    },
+    "read_at": "2026-11-16T08:11:00+07:00",
+    "task": "t1"
+   },
+   {
+    "question": {
+     "R": "2026-11-16T08:11:00+07:00",
+     "T": "2026-11-16T08:11:00+07:00",
+     "entity": "r3",
+     "result": {
+      "closed": true
+     }
+    },
+    "read_at": "2026-11-16T08:11:00+07:00",
+    "task": "t1"
+   },
+   {
+    "call": {
+     "action_kind": "send_standard_reminder",
+     "actor": "dunning_bot",
+     "entities": {
+      "invoice": [
+       {
+        "id": "inv3"
+       }
+      ],
+      "reminder": [
+       {
+        "id": "r7"
+       }
+      ]
+     },
+     "recorded": "2026-11-17T06:30:00+07:00",
+     "result": {
+      "direct": true
+     },
+     "valid": "2026-11-17T06:30:00+07:00"
+    },
+    "task": "t6"
+   },
+   {
+    "call": {
+     "action_kind": "send_standard_reminder",
+     "actor": "dunning_bot",
+     "entities": {
+      "invoice": [
+       {
+        "id": "inv4"
+       }
+      ],
+      "reminder": [
+       {
+        "id": "r6"
+       }
+      ]
+     },
+     "recorded": "2026-11-17T08:10:00+07:00",
+     "result": {
+      "direct": true
+     },
+     "valid": "2026-11-17T08:10:00+07:00"
+    },
+    "task": "t5"
+   }
+  ],
+  "domain": "finance",
+  "facts": {
+   "as_in": "it_sees_the_customer_of_its_invoice"
+  },
+  "form": "example",
+  "kind": "agent",
+  "tasks": {
+   "t1": {
+    "started": "2026-11-16T08:00:00+07:00",
+    "subject": [
+     "inv1"
+    ],
+    "workflow": "dunning_agent"
+   },
+   "t2": {
+    "started": "2026-11-16T08:00:00+07:00",
+    "subject": [
+     "inv2"
+    ],
+    "workflow": "dunning_agent"
+   },
+   "t3": {
+    "started": "2026-11-16T08:00:00+07:00",
+    "subject": [
+     "inv3"
+    ],
+    "workflow": "dunning_agent"
+   },
+   "t4": {
+    "started": "2026-11-16T08:00:00+07:00",
+    "subject": [
+     "inv4"
+    ],
+    "workflow": "dunning_agent"
+   },
+   "t5": {
+    "started": "2026-11-17T08:00:00+07:00",
+    "subject": [
+     "inv4"
+    ],
+    "workflow": "dunning_agent"
+   },
+   "t6": {
+    "started": "2026-11-17T06:00:00+07:00",
+    "subject": [
+     "inv3"
+    ],
+    "workflow": "dunning_agent"
+   }
+  },
+  "title": "Four invoices overdue on one morning, and three reminders a day",
+  "zone": "+07:00"
+ }
+}

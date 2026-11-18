@@ -1,0 +1,118 @@
+{
+ "a_former_teacher_sees_their_own_time": {
+  "domain": "school",
+  "facts": {
+   "as_in": "a_guardian_sees_their_own_child"
+  },
+  "form": "example",
+  "kind": "sees",
+  "questions": [
+   {
+    "R": "2026-11-16",
+    "T": "2026-03-15",
+    "entity": "g1",
+    "property": "score",
+    "result": {
+     "visible": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "g1",
+    "property": "score",
+    "result": {
+     "closed": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "g2",
+    "property": "score",
+    "result": {
+     "closed": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-03-15",
+    "entity": "g2",
+    "result": {
+     "closed": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "kiki",
+    "result": {
+     "closed": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-03-15",
+    "entity": "kiki",
+    "property": "pupil_name",
+    "result": {
+     "closed": true
+    }
+   }
+  ],
+  "read_at": "2026-11-16",
+  "reader": "pak_rudi",
+  "title": "A former teacher sees the grades of their own time",
+  "zone": "+07:00"
+ },
+ "the_teacher_of_now_sees_the_whole_history": {
+  "domain": "school",
+  "facts": {
+   "as_in": "a_guardian_sees_their_own_child"
+  },
+  "form": "example",
+  "kind": "sees",
+  "questions": [
+   {
+    "R": "2026-11-16",
+    "T": "2026-03-15",
+    "entity": "g1",
+    "property": "score",
+    "result": {
+     "visible": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "g2",
+    "property": "score",
+    "result": {
+     "visible": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "lala",
+    "property": "pupil_name",
+    "result": {
+     "visible": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "g3",
+    "property": "score",
+    "result": {
+     "visible": true
+    }
+   }
+  ],
+  "read_at": "2026-11-16",
+  "reader": "bu_sari",
+  "title": "The teacher of now sees the whole history of the class",
+  "zone": "+07:00"
+ }
+}

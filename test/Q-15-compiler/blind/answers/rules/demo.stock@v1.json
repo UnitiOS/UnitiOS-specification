@@ -1,0 +1,222 @@
+{
+ "first_in_first_out": {
+  "domain": "inventory",
+  "facts": {
+   "recorded": "2026-10-06T10:00:00+07:00",
+   "rows": [
+    {
+     "entity": "tent",
+     "label": "f1",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "tent",
+     "label": "f2",
+     "property": "issued",
+     "valid": "2026-10-06",
+     "value": {
+      "number": "15"
+     }
+    },
+    {
+     "entity": "r1",
+     "label": "f3",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Receipt"
+     }
+    },
+    {
+     "entity": "r1",
+     "label": "f4",
+     "property": "item",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "tent"
+     }
+    },
+    {
+     "entity": "r1",
+     "label": "f5",
+     "property": "received",
+     "valid": "2026-10-01",
+     "value": {
+      "date": "2026-10-01"
+     }
+    },
+    {
+     "entity": "r1",
+     "label": "f6",
+     "property": "quantity",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "10"
+     }
+    },
+    {
+     "entity": "r1",
+     "label": "f7",
+     "property": "unit_cost",
+     "valid": "2026-10-01",
+     "value": {
+      "number": "100",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "r2",
+     "label": "f8",
+     "property": "type",
+     "valid": "2026-10-05",
+     "value": {
+      "concept": "Receipt"
+     }
+    },
+    {
+     "entity": "r2",
+     "label": "f9",
+     "property": "item",
+     "valid": "2026-10-05",
+     "value": {
+      "entity": "tent"
+     }
+    },
+    {
+     "entity": "r2",
+     "label": "f10",
+     "property": "received",
+     "valid": "2026-10-05",
+     "value": {
+      "date": "2026-10-05"
+     }
+    },
+    {
+     "entity": "r2",
+     "label": "f11",
+     "property": "quantity",
+     "valid": "2026-10-05",
+     "value": {
+      "number": "10"
+     }
+    },
+    {
+     "entity": "r2",
+     "label": "f12",
+     "property": "unit_cost",
+     "valid": "2026-10-05",
+     "value": {
+      "number": "120",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "r3",
+     "label": "f13",
+     "property": "type",
+     "valid": "2026-10-05",
+     "value": {
+      "concept": "Receipt"
+     }
+    },
+    {
+     "entity": "r3",
+     "label": "f14",
+     "property": "item",
+     "valid": "2026-10-05",
+     "value": {
+      "entity": "tent"
+     }
+    },
+    {
+     "entity": "r3",
+     "label": "f15",
+     "property": "received",
+     "valid": "2026-10-05",
+     "value": {
+      "date": "2026-10-05"
+     }
+    },
+    {
+     "entity": "r3",
+     "label": "f16",
+     "property": "quantity",
+     "valid": "2026-10-05",
+     "value": {
+      "number": "10"
+     }
+    },
+    {
+     "entity": "r3",
+     "label": "f17",
+     "property": "unit_cost",
+     "valid": "2026-10-05",
+     "value": {
+      "number": "150",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "compute",
+  "questions": [
+   {
+    "R": "2026-10-07",
+    "T": "2026-10-07",
+    "entity": "tent",
+    "property": "cost_of_issues_first_in",
+    "result": {
+     "value": {
+      "op": "value",
+      "value": {
+       "number": "1600",
+       "unit": {
+        "IDR": "1"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "title": "The cost of 15 issued, oldest receipts first",
+  "zone": "+07:00"
+ },
+ "several_receipts_on_a_day": {
+  "domain": "inventory",
+  "facts": {
+   "as_in": "first_in_first_out",
+   "rows": []
+  },
+  "form": "example",
+  "kind": "compute",
+  "questions": [
+   {
+    "R": "2026-10-07",
+    "T": "2026-10-07",
+    "entity": "tent",
+    "property": "days_with_several_receipts",
+    "result": {
+     "value": {
+      "op": "value",
+      "value": {
+       "number": "1"
+      }
+     }
+    }
+   }
+  ],
+  "title": "A filter over groups",
+  "zone": "+07:00"
+ }
+}

@@ -1,0 +1,26 @@
+applies_to {"Item": {"minimum_stock": {}}, "Organisation": {"approval_limit": {}, "rate_policy": {}}}
+forms {"action_kind": "1", "applies_to": "1", "choice_list": "1", "concept": "1", "example": "1", "formula": "1", "module": "1", "property": "1", "setting": "1"}
+module "demo/config"
+version "v1"
+-- Item {"form": "concept", "label": {"en": "Item"}}
+
+-- Organisation {"form": "concept", "label": {"en": "The organisation itself"}}
+
+-- RatePolicy {"choices": ["policy_a", "policy_b"], "form": "choice_list", "kind": "closed"}
+
+-- approval_limit {"default": {"number": "10000000", "unit": {"IDR": "1"}}, "definition": {"en": "A purchase above this amount needs an approver."}, "form": "property", "label": {"en": "Purchase approval limit"}, "setting": true, "type": {"direction": "no_direction", "quantity": {"money": "1"}, "type": "number"}}
+
+-- change_setting {"definition": {"en": "A generic kind: the entity is of any concept, and the caller names which setting. A reason is required."}, "entities": {"subject": {"is": "existing", "which_concept": "any"}}, "form": "action_kind", "given": {"setting": {"entity": "subject", "required": true, "which_property": "setting"}}, "label": {"en": "Change a setting"}, "reason_required": true}
+
+-- limit_lowered {"call": {"action_kind": "change_setting", "actor": "eva", "entities": {"subject": [{"given": {"setting": {"property": "approval_limit", "value": {"number": "5000000", "unit": {"IDR": "1"}}}}, "id": "nusantara"}]}, "reason": "New purchasing policy", "recorded": "2026-11-03T08:00:00+07:00", "result": "?", "valid": "2026-11-03"}, "domain": "organisation", "facts": {"recorded": "2026-01-01", "rows": [{"entity": "nusantara", "label": "f1", "property": "type", "valid": "2026-01-01", "value": {"concept": "Organisation"}}]}, "form": "example", "kind": "call", "title": "The approval limit is lowered", "zone": "+07:00"}
+
+-- limit_restored {"facts": {"recorded": "2026-01-01", "rows": [{"entity": "nusantara", "label": "f1", "property": "type", "valid": "2026-01-01", "value": {"concept": "Organisation"}}, {"entity": "nusantara", "label": "f2", "property": "approval_limit", "valid": "2026-01-01", "value": {"number": "10000000", "unit": {"IDR": "1"}}}, {"entity": "nusantara", "kind": "correction", "label": "f3", "property": "approval_limit", "recorded": "2026-11-02", "target": "f2", "valid": "2026-01-01", "value": {"number": "1000000", "unit": {"IDR": "1"}}}]}, "form": "example", "kind": "call", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- minimum_stock {"definition": {"en": "A setting per item: it has no default."}, "form": "property", "label": {"en": "Minimum stock"}, "setting": true, "type": {"direction": "no_direction", "type": "number"}}
+
+-- minimum_stock_of_one_item {"facts": {"recorded": "2026-01-01", "rows": [{"entity": "tent", "label": "f1", "property": "type", "valid": "2026-01-01", "value": {"concept": "Item"}}]}, "form": "example", "kind": "call", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- rate_policy {"default": {"choice": "policy_a"}, "form": "property", "label": {"en": "Rate policy"}, "setting": true, "type": {"to": "RatePolicy", "type": "choice"}}
+
+-- restore_previous_value {"definition": {"en": "A generic kind: the value in force was put there by a wrong correction. It is corrected back; the write gate checks that the value given is the one read before that correction."}, "entities": {"subject": {"is": "existing", "which_concept": "any"}}, "form": "action_kind", "given": {"value": {"entity": "subject", "mode": "correct", "required": true, "which_property": "any"}}, "label": {"en": "Restore the previous value"}}
+

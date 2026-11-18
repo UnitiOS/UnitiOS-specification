@@ -33,6 +33,10 @@ How does an agent understand the organisation's logic as a whole and propose imp
 Where: inputs to the shape now (B2 readable by a language model, B5 doors for agents); reading and building in part D, with C6 (D-91); the draft side in C10; then **one paper test of the whole loop** after C10, to show it is assembled from the mechanisms with no special one (D-05).
 
 
+### Q-35 — Whether an ended task still reads
+
+Found by the blind check of step 3 of the joint session (D-137). When an agent's task has ended or expired, may the agent still read what its workflow's "may see" opens? Two readings: **closed** — the task is over, nothing more is possible; **open** — the life of a task is a limit on actions, judged at stage 3 of the write gate, and reading follows "may see" only. D-83 says only that later actions are refused (case 1); the draft's rule that a task is alive up to its end, not at it, stands with the limits. Two examples of the draft (`demo.purchasing`, `demo.tuning`) expect *closed*, and the blind reader chose the same, unsure. Where: [the agent workflow](10-agent-workflows.md); it touches C12, which enforces what is read, and C7, which knows tasks.
+
 ### Discussion plan
 
 First agreed by Fareza on 29 Oct 2026; **revised on 30 Oct 2026**: the **shape of the component** is settled before the forms of its content, so that every later decision has a place to land, as the kernel's did. Order: concept → shape → content → agents → quality → closing. **Boundary with C10:** C2 holds and serves the graph; C10 changes it (drafting, freezing, installing).

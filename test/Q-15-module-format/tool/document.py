@@ -135,6 +135,13 @@ _OFFSET = re.compile(r"^[+-][0-9]{2}:[0-9]{2}$")
 _MODULE = re.compile(r"^[a-z0-9-]+/[a-z0-9-]+$")
 _KEY = re.compile(r"^[\x21-\x7e]+$")
 _LABEL = re.compile(r"^[a-z][a-z0-9_]*$")
+_UPPER_NAME = re.compile(r"^[A-Z][A-Za-z0-9]*$")
+_CODE = re.compile(r"^[A-Za-z0-9]+$")
+# The letters of a name, by the kind of its card (the standard: form/02 §2.4,
+# ADDRESS-2). The names of the system's cards are not the standard's to rule.
+_NAME_LETTERS = {"concept": _UPPER_NAME, "choice_list": _UPPER_NAME, "property": _LABEL, "choice": _LABEL,
+                 "computed": _LABEL, "helper": _LABEL, "constraint": _LABEL, "contribution": _LABEL,
+                 "example": _LABEL}
 
 
 class _Check:
@@ -322,7 +329,7 @@ class _Check:
             if not (isinstance(limit, str) and _INTEGER.match(limit) and not limit.startswith("-")
                     and "unit" not in named["limit"]["value"]):
                 self.bad(path, "the limit of steps is a whole number written in the formula")
-        if EXTENSION_OF.get(x.get("name")) == "functions" and "to" in named:
+        if isinstance(x.get("name"), str) and EXTENSION_OF.get(x["name"]) == "functions" and "to" in named:
             if not isinstance(fixed("to", "number"), str) or fixed("to", "number") == "0":
                 self.bad(path, "the precision is a number more than zero, written in the formula")
         if "descending" in named and fixed("descending", "yes_no") is not True:
@@ -1009,9 +1016,10 @@ class _Check:
             seen = set()
             for f in (f for part in parts if isinstance(part, list) for f in part):
                 label = f.get("label") if isinstance(f, dict) else None
-                if isinstance(label, str) and label in seen:
-                    self.bad(path, f"label written twice: {label!r}")
-                seen.add(label)
+                if isinstance(label, str):
+                    if label in seen:
+                        self.bad(path, f"label written twice: {label!r}")
+                    seen.add(label)
 
     def document(self, x):
         t = self.text
@@ -1024,8 +1032,28 @@ class _Check:
             "applies_to": lambda p, v: self.map(p, v, lambda q, w: self.map(
                 q, w, lambda r, s: self.obj(r, s, {"required": self.flag}))),
         }, ("module", "version", "forms"))
+        self.letters(x)
         if isinstance(x, dict) and isinstance(x.get("forms"), dict):
             self.forms(x)
+
+    def letters(self, x):
+        """The letters of every name, by the kind of its card: a concept and a
+        choice list start with a capital; a property, a choice, a calculation
+        rule, and an example are written in small letters, digits, and
+        underscores; a choice of a code list is its code (form/02 §2.4)."""
+        content = x.get("content") if isinstance(x, dict) and isinstance(x.get("content"), dict) else {}
+        for name, c in content.items():
+            if not isinstance(c, dict):
+                continue
+            pattern = _NAME_LETTERS.get(c["form"]) if isinstance(c.get("form"), str) else None
+            if pattern is not None and not pattern.fullmatch(name):
+                self.bad(f"module.content.{name}", f"the name {name!r} breaks the letters of its kind (ADDRESS-2)")
+            if c.get("form") == "choice_list" and isinstance(c.get("choices"), list):
+                pattern = _CODE if c.get("kind") == "code" else _LABEL
+                for i, choice in enumerate(c["choices"]):
+                    if isinstance(choice, str) and not pattern.fullmatch(choice):
+                        self.bad(f"module.content.{name}.choices[{i}]",
+                                 f"the choice {choice!r} breaks the letters of its kind (ADDRESS-2)")
 
     def forms(self, x):
         """Guard 1: the document names every form it uses, in a version this
@@ -1109,7 +1137,7 @@ def _extensions_used(x) -> set:
     used = set()
     if isinstance(x, dict):
         if x.get("op") == "call":
-            if x.get("name") in EXTENSION_OF:
+            if isinstance(x.get("name"), str) and x["name"] in EXTENSION_OF:
                 used.add(EXTENSION_OF[x["name"]])
             if isinstance(x.get("named"), dict) and "descending" in x["named"]:
                 used.add("order_and_filter")
@@ -1144,9 +1172,220 @@ def _nothing_but_json_text(path, x, problems):
             _nothing_but_json_text(f"{path}[{i}]", v, problems)
 
 
+# --- The standard's rules on what is written (D-137) ------------------------
+#
+# The rules the standard's reader applies to one module as it reads it, said
+# of the document: how a name, a call, a value type, a version, and a bridge
+# are written. Whether a part is there at all is completeness, the compiler's
+# (principle 7). Each rule is the standard's: appendix A §2.4-§2.8, form/02
+# §2.4, form/04 (CONCEPT-5), NOTATION-10, NOTATION-15, RELATION-8.
+
+_NAME_PIECE = r"[A-Za-z_][A-Za-z0-9_]*(?:-[A-Za-z0-9]+)*[²³]?"
+_NAME_TOKEN = re.compile(rf"{_NAME_PIECE}(?:[/·]{_NAME_PIECE})*")
+_LOCAL = re.compile(r"[a-z][a-z0-9_]*")
+_TYPE_TO = re.compile(r"[A-Za-z0-9_/-]+")
+_VERSION = re.compile(r"\S+")
+_MODULE_ADDRESS = re.compile(r"[a-z0-9-]+/[a-z0-9-]+")
+_CONTENT_ADDRESS = re.compile(r"[a-z0-9-]+/[a-z0-9-]+/[A-Za-z][A-Za-z0-9_]*")
+_IRI = re.compile(r"[a-z][a-z0-9+.-]*://\S+")
+QUANTITIES = ("money", "duration", "mass", "length")
+
+# The call form of each operation (appendix A §2.7, NOTATION-15): the forms
+# of the plain arguments, and the named arguments with their kind and whether
+# they are required. u a formula, p a binding of one name, p2 of two, k a
+# concept's name, s a unit. The extensions' forms are those of format.md.
+_PRECISION = {"to": ("u", True)}
+CALL_FORMS = {
+    "all": (("k", "k p"), {}), "single": (("u",), {}), "count": (("u",), {}), "exists": (("u",), {}),
+    "unit_of": (("u",), {}), "before_action": (("u",), {}), "each": (("u p",), {}),
+    "each_merged": (("u p",), {}), "group": (("u",), {"by": ("p", True)}), "sum": (("u", "u p"), {}),
+    "min": (("u", "u p", "u u"), {}), "max": (("u", "u p", "u u"), {}), "all_match": (("u p",), {}),
+    "any_match": (("u p",), {}), "power": (("u u",), {}), "floor_multiple": (("u",), {"of": ("u", True)}),
+    "range": (("u u",), {}), "overlap": (("u u",), {}), "at": (("u u",), {}), "append": (("u u",), {}),
+    "difference": (("u u s",), {}), "span": (("u s",), {}), "split": (("u",), {"step": ("u", True)}),
+    "history": (("u",), {"in": ("u", True)}), "convert": (("u",), {"to": ("s", True)}),
+    "not_computable": (("u",), {}),
+    "fold": (("u",), {"order_by": ("p", False), "descending": ("u", False), "initial": ("u", True),
+                      "step": ("p2", True)}),
+    "iterate": (("",), {"initial": ("u", True), "step": ("p", True), "until": ("p", True),
+                        "limit": ("u", True)}),
+    "length": (("u",), {}), "cut": (("u",), {"from": ("u", True), "count": ("u", True)}),
+    "join": (("u",), {"with": ("u", True)}), "contains": (("u u",), {}), "text": (("u",), {}),
+    "root": (("u u",), _PRECISION), "exp": (("u",), _PRECISION), "ln": (("u",), _PRECISION),
+    "sin": (("u",), _PRECISION), "cos": (("u",), _PRECISION), "atan": (("u",), _PRECISION),
+    "pi": (("",), _PRECISION), "filter": (("u p",), {}),
+}
+KEYWORDS = frozenset({"this", "T", "this_action", "contributions", "yes", "no", "if", "then", "else",
+                      "and", "or", "not", "in", "let", "with"}) | frozenset(CALL_FORMS)
+_AGAINST = "written against the standard's notation"
+
+
+def _full(pattern, x) -> bool:
+    return isinstance(x, str) and pattern.fullmatch(x) is not None
+
+
+def _name(x) -> bool:
+    return _full(_NAME_TOKEN, x) and x not in KEYWORDS
+
+
+def _local(x) -> bool:
+    return _full(_LOCAL, x) and x not in KEYWORDS
+
+
+def _argument_kind(a) -> str:
+    if isinstance(a, dict) and "bind" in a:
+        n = len(a["bind"]) if isinstance(a["bind"], list) else 0
+        return {1: "p", 2: "p2"}.get(n, "?")
+    if isinstance(a, dict) and "unit" in a:
+        return "s"
+    if isinstance(a, dict) and a.get("op") == "name":
+        return "k"
+    return "u"
+
+
+def _fits(kind: str, a) -> bool:
+    found = _argument_kind(a)
+    return found in ("u", "k") if kind == "u" else found == kind
+
+
+def _call_written(x) -> bool:
+    """What is written of a call fits its form: no argument it does not take,
+    none of the wrong kind. An argument not written yet is a half-done draft,
+    and its absence is the compiler's to find (principle 7)."""
+    positional, named_forms = CALL_FORMS[x["name"]]
+    args = x.get("args") if isinstance(x.get("args"), list) else []
+    named = x.get("named") if isinstance(x.get("named"), dict) else {}
+    if not any(len(f.split()) >= len(args) and all(_fits(k, a) for k, a in zip(f.split(), args))
+               for f in positional):
+        return False
+    if not all(k in named_forms and _fits(named_forms[k][0], v) for k, v in named.items()):
+        return False
+    return x["name"] != "history" or not args or (isinstance(args[0], dict) and args[0].get("op") == "get")
+
+
+def _standard_formula(path, x, problems):
+    """Every formula node of the document, wherever it stands."""
+    if isinstance(x, list):
+        for i, v in enumerate(x):
+            _standard_formula(f"{path}[{i}]", v, problems)
+        return
+    if not isinstance(x, dict):
+        return
+    op = x.get("op")
+    wrong = False
+    if op in ("name", "helper"):
+        wrong = not _name(x.get("name"))
+    elif op in ("get", "with"):
+        wrong = not _full(_NAME_TOKEN, x.get("name"))
+    elif op == "let":
+        wrong = not _local(x.get("name"))
+    elif op == "record" and isinstance(x.get("parts"), list):
+        names = [p.get("name") for p in x["parts"] if isinstance(p, dict)]
+        wrong = any(not _full(_NAME_TOKEN, n) for n in names) or len(set(map(str, names))) != len(names)
+    elif op == "call" and isinstance(x.get("name"), str) and x["name"] in CALL_FORMS:
+        wrong = not _call_written(x)
+    if wrong:
+        problems.append(f"{path}: {_AGAINST}")
+    for k, v in x.items():
+        if k == "bind" and isinstance(v, list):
+            for i, n in enumerate(v):
+                if not _local(n):
+                    problems.append(f"{path}.bind[{i}]: {_AGAINST}")
+        elif isinstance(v, (dict, list)):
+            _standard_formula(f"{path}.{k}", v, problems)
+
+
+def _standard_value_type(path, t, intermediate, problems):
+    if not isinstance(t, dict) or not isinstance(t.get("type"), str):
+        return
+    kind = t["type"]
+    wrong = ((kind in ("reference", "choice")) != ("to" in t)
+             or ("to" in t and not _full(_TYPE_TO, t["to"]))
+             or (kind != "number" and ("quantity" in t or "direction" in t))
+             or (kind == "number" and not intermediate and "direction" not in t)
+             or (isinstance(t.get("quantity"), dict) and any(q not in QUANTITIES for q in t["quantity"])))
+    if wrong:
+        problems.append(f"{path}: {_AGAINST}")
+
+
+def _standard_rules(doc, problems):
+    if not isinstance(doc, dict):
+        return
+    bad = lambda path: problems.append(f"{path}: {_AGAINST}")
+    if "version" in doc and not _full(_VERSION, doc["version"]):
+        bad("module.version")
+    if "module" in doc and not _full(_MODULE_ADDRESS, doc["module"]):
+        bad("module.module")
+    if isinstance(doc.get("uses"), dict):
+        for m, v in doc["uses"].items():
+            if not (_full(_VERSION, v) and _full(_MODULE_ADDRESS, m)):
+                bad(f"module.uses.{m}")
+    if isinstance(doc.get("applies_to"), dict):
+        for concept, props in doc["applies_to"].items():
+            if not _full(_NAME_TOKEN, concept) or (
+                    isinstance(props, dict) and any(not _full(_NAME_TOKEN, p) for p in props)):
+                bad(f"module.applies_to.{concept}")
+    content = doc.get("content") if isinstance(doc.get("content"), dict) else {}
+    for name, c in content.items():
+        if not isinstance(c, dict):
+            continue
+        path, form = f"module.content.{name}", c.get("form")
+        for i, b in enumerate(c.get("bridges") if isinstance(c.get("bridges"), list) else []):
+            if isinstance(b, dict) and isinstance(b.get("target"), str) and not (
+                    _full(_CONTENT_ADDRESS, b["target"]) or _full(_IRI, b["target"])):
+                bad(f"{path}.bridges[{i}]")
+        if form in ("concept", "computed", "helper", "constraint", "choice"):
+            for part in ("parent", "concept", "list"):
+                if isinstance(c.get(part), str) and not _full(_NAME_TOKEN, c[part]):
+                    bad(f"{path}.{part}")
+        if form == "contribution" and isinstance(c.get("to"), dict):
+            if not (_full(_NAME_TOKEN, c["to"].get("concept")) and _full(_LOCAL, c["to"].get("property"))):
+                bad(f"{path}.to")
+        if form == "property":
+            _standard_value_type(f"{path}.type", c.get("type"), False, problems)
+        if form in ("computed", "helper"):
+            _standard_value_type(f"{path}.result", c.get("result"), form == "helper", problems)
+            for i, p in enumerate(c.get("parameters") if isinstance(c.get("parameters"), list) else []):
+                if not _local(p):
+                    bad(f"{path}.parameters[{i}]")
+    seen = {n for n in content if isinstance(n, str)}
+    for name, c in content.items():
+        if isinstance(c, dict) and c.get("form") == "choice_list" and isinstance(c.get("choices"), list):
+            for i, choice in enumerate(c["choices"]):
+                if isinstance(choice, str):
+                    if choice in seen:  # ADDRESS-3: a name once in a module
+                        bad(f"module.content.{name}.choices[{i}]")
+                    seen.add(choice)
+    _standard_formula("module", doc, problems)
+    _units("module", doc, problems)
+
+
+def _units(path, x, problems):
+    """A unit, where one is written, has a code above the line: an empty unit
+    is no unit, and is left out (one writing); a unit of nothing but powers
+    below the line the standard cannot write (appendix A §2.4)."""
+    if isinstance(x, list):
+        for i, v in enumerate(x):
+            _units(f"{path}[{i}]", v, problems)
+        return
+    if not isinstance(x, dict):
+        return
+    unit = x.get("unit")
+    is_unit = ("number" in x or set(x) == {"unit"}) and isinstance(unit, dict) and all(isinstance(p, str) for p in unit.values())
+    if is_unit and not any(_full(_INTEGER_TEXT, p) and not p.startswith("-") for p in unit.values()):
+        problems.append(f"{path}.unit: {_AGAINST}")
+    for k, v in x.items():
+        if isinstance(v, (dict, list)):
+            _units(f"{path}.{k}", v, problems)
+
+
+_INTEGER_TEXT = re.compile(r"-?[1-9][0-9]*")
+
+
 def check(doc) -> list[str]:
     """What is wrong with the form of a document; empty if it is well formed."""
     c = _Check()
     _nothing_but_json_text("module", doc, c.problems)
     c.document(doc)
+    _standard_rules(doc, c.problems)
     return c.problems

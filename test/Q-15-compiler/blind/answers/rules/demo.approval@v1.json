@@ -1,0 +1,69 @@
+{
+ "agent_for_a_director": {
+  "action": {
+   "action_kind": "approve_order",
+   "actor": "helper_agent",
+   "facts": [
+    {
+     "entity": "o1",
+     "kind": "replacement",
+     "label": "d1",
+     "property": "status",
+     "target": "f10",
+     "valid": "2026-10-12",
+     "value": {
+      "choice": "approved"
+     }
+    }
+   ],
+   "on_behalf_of": "dina",
+   "recorded": "2026-10-12T09:00:00+07:00",
+   "result": {
+    "accepted": true
+   },
+   "task": "t1"
+  },
+  "domain": "organisation",
+  "facts": {
+   "as_in": "approved_through_its_kind",
+   "rows": []
+  },
+  "form": "example",
+  "kind": "accept",
+  "title": "An agent approves on behalf of a director",
+  "zone": "+07:00"
+ },
+ "approved_through_the_general_door": {
+  "action": {
+   "actor": "omar",
+   "facts": [
+    {
+     "entity": "o1",
+     "kind": "replacement",
+     "label": "b1",
+     "property": "status",
+     "target": "f10",
+     "valid": "2026-10-12",
+     "value": {
+      "choice": "approved"
+     }
+    }
+   ],
+   "recorded": "2026-10-12T09:00:00+07:00",
+   "result": {
+    "at": "2026-10-12",
+    "entity": "o1",
+    "rejected_by": "approved_only_through_its_kind"
+   }
+  },
+  "domain": "organisation",
+  "facts": {
+   "as_in": "approved_through_its_kind",
+   "rows": []
+  },
+  "form": "example",
+  "kind": "reject",
+  "title": "The same facts with no kind of action named",
+  "zone": "+07:00"
+ }
+}

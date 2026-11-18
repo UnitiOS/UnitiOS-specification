@@ -1,0 +1,1383 @@
+{
+ "applies_to": {
+  "Item": {
+   "item_name": {
+    "required": true
+   },
+   "preferred_supplier": {
+    "required": true
+   },
+   "purchase_price": {}
+  },
+  "OrderLine": {
+   "item": {
+    "required": true
+   },
+   "order": {
+    "required": true
+   },
+   "quantity": {
+    "required": true
+   },
+   "unit_price": {
+    "required": true
+   }
+  },
+  "Organisation": {
+   "agent_actions_per_day": {},
+   "agent_actions_per_task": {},
+   "agent_task_life": {},
+   "direct_suppliers": {},
+   "purchases_per_task_limit": {},
+   "purchasing_responsible": {},
+   "small_purchase_limit": {}
+  },
+  "Person": {
+   "person_name": {},
+   "salary": {}
+  },
+  "PurchaseOrder": {
+   "supplier": {
+    "required": true
+   }
+  },
+  "StockPoint": {
+   "item": {
+    "required": true
+   },
+   "on_hand": {},
+   "reorder_point": {}
+  },
+  "Supplier": {
+   "contact_person": {},
+   "supplier_name": {
+    "required": true
+   }
+  },
+  "TaskNote": {
+   "note_text": {
+    "required": true
+   }
+  }
+ },
+ "content": {
+  "Item": {
+   "form": "concept"
+  },
+  "OrderLine": {
+   "form": "concept"
+  },
+  "Organisation": {
+   "form": "concept"
+  },
+  "Person": {
+   "form": "concept"
+  },
+  "PurchaseOrder": {
+   "form": "concept"
+  },
+  "StockPoint": {
+   "form": "concept"
+  },
+  "Supplier": {
+   "form": "concept"
+  },
+  "TaskNote": {
+   "form": "concept"
+  },
+  "a_value_that_cannot_be_compared_counts_as_reached": {
+   "attempts": [
+    {
+     "call": {
+      "action_kind": "record_small_purchase",
+      "actor": "purchasing_bot",
+      "entities": {
+       "line": [
+        {
+         "given": {
+          "item": {
+           "entity": "tent"
+          },
+          "quantity": {
+           "number": "2"
+          },
+          "unit_price": {
+           "number": "25",
+           "unit": {
+            "USD": "1"
+           }
+          }
+         },
+         "id": "po1_l1"
+        }
+       ],
+       "order": [
+        {
+         "id": "po1"
+        }
+       ],
+       "supplier": [
+        {
+         "id": "nusa_supply"
+        }
+       ]
+      },
+      "recorded": "2026-11-16T08:10:00+07:00",
+      "result": "?",
+      "valid": "2026-11-16T08:10:00+07:00"
+     },
+     "task": "t1"
+    }
+   ],
+   "domain": "inventory",
+   "facts": {
+    "as_in": "it_reads_only_what_its_task_is_about"
+   },
+   "form": "example",
+   "kind": "agent",
+   "tasks": {
+    "t1": {
+     "key": {
+      "entity": "nusa_supply"
+     },
+     "started": "2026-11-16T08:00:00+07:00",
+     "subject": [
+      "tents_jkt",
+      "stoves_jkt"
+     ],
+     "workflow": "purchasing_agent"
+    }
+   },
+   "title": "A purchase in dollars, against limits in rupiah",
+   "zone": "+07:00"
+  },
+  "agent_actions_per_day": {
+   "default": {
+    "number": "200"
+   },
+   "form": "property",
+   "personal": false,
+   "setting": true,
+   "type": {
+    "direction": "no_direction",
+    "type": "number"
+   }
+  },
+  "agent_actions_per_task": {
+   "default": {
+    "number": "6"
+   },
+   "form": "property",
+   "personal": false,
+   "setting": true,
+   "type": {
+    "direction": "no_direction",
+    "type": "number"
+   }
+  },
+  "agent_task_life": {
+   "default": {
+    "number": "2",
+    "unit": {
+     "hour": "1"
+    }
+   },
+   "form": "property",
+   "personal": false,
+   "setting": true,
+   "type": {
+    "direction": "no_direction",
+    "quantity": {
+     "duration": "1"
+    },
+    "type": "number"
+   }
+  },
+  "amount": {
+   "concept": "OrderLine",
+   "form": "computed",
+   "formula": {
+    "a": {
+     "from": {
+      "op": "this"
+     },
+     "name": "quantity",
+     "op": "get"
+    },
+    "b": {
+     "from": {
+      "op": "this"
+     },
+     "name": "unit_price",
+     "op": "get"
+    },
+    "op": "multiply"
+   },
+   "open": false,
+   "result": {
+    "direction": "position",
+    "quantity": {
+     "money": "1"
+    },
+    "type": "number"
+   }
+  },
+  "below": {
+   "concept": "StockPoint",
+   "form": "computed",
+   "formula": {
+    "a": {
+     "from": {
+      "op": "this"
+     },
+     "name": "on_hand",
+     "op": "get"
+    },
+    "b": {
+     "from": {
+      "op": "this"
+     },
+     "name": "reorder_point",
+     "op": "get"
+    },
+    "op": "less"
+   },
+   "open": false,
+   "result": {
+    "type": "yes_no"
+   }
+  },
+  "contact_person": {
+   "form": "property",
+   "personal": true,
+   "type": {
+    "type": "text"
+   }
+  },
+  "direct_suppliers": {
+   "form": "property",
+   "personal": false,
+   "setting": true,
+   "type": {
+    "many": true,
+    "to": "Supplier",
+    "type": "reference"
+   }
+  },
+  "it_reads_only_what_its_task_is_about": {
+   "facts": {
+    "recorded": "2026-11-01T08:00:00+07:00",
+    "rows": [
+     {
+      "entity": "nusantara",
+      "label": "f1",
+      "property": "type",
+      "valid": "2026-01-01",
+      "value": {
+       "concept": "Organisation"
+      }
+     },
+     {
+      "entity": "nusantara",
+      "label": "f2",
+      "property": "direct_suppliers",
+      "valid": "2026-01-01",
+      "value": {
+       "entity": "nusa_supply"
+      }
+     },
+     {
+      "entity": "nusantara",
+      "label": "f3",
+      "property": "purchasing_responsible",
+      "valid": "2026-01-01",
+      "value": {
+       "entity": "maya"
+      }
+     },
+     {
+      "entity": "maya",
+      "label": "f4",
+      "property": "type",
+      "valid": "2026-01-01",
+      "value": {
+       "concept": "Person"
+      }
+     },
+     {
+      "entity": "maya",
+      "label": "f5",
+      "property": "person_name",
+      "valid": "2026-01-01",
+      "value": {
+       "text": "Maya"
+      }
+     },
+     {
+      "entity": "maya",
+      "label": "f6",
+      "property": "salary",
+      "valid": "2026-01-01",
+      "value": {
+       "number": "15000000",
+       "unit": {
+        "IDR": "1"
+       }
+      }
+     },
+     {
+      "entity": "nusa_supply",
+      "label": "f7",
+      "property": "type",
+      "valid": "2026-01-01",
+      "value": {
+       "concept": "Supplier"
+      }
+     },
+     {
+      "entity": "nusa_supply",
+      "label": "f8",
+      "property": "supplier_name",
+      "valid": "2026-01-01",
+      "value": {
+       "text": "Nusa Supply"
+      }
+     },
+     {
+      "entity": "nusa_supply",
+      "label": "f9",
+      "property": "contact_person",
+      "valid": "2026-01-01",
+      "value": {
+       "text": "Pak Hadi"
+      }
+     },
+     {
+      "entity": "rimba_gear",
+      "label": "f10",
+      "property": "type",
+      "valid": "2026-01-01",
+      "value": {
+       "concept": "Supplier"
+      }
+     },
+     {
+      "entity": "rimba_gear",
+      "label": "f11",
+      "property": "supplier_name",
+      "valid": "2026-01-01",
+      "value": {
+       "text": "Rimba Gear"
+      }
+     },
+     {
+      "entity": "rimba_gear",
+      "label": "f12",
+      "property": "contact_person",
+      "valid": "2026-01-01",
+      "value": {
+       "text": "Bu Wati"
+      }
+     },
+     {
+      "entity": "tent",
+      "label": "f13",
+      "property": "type",
+      "valid": "2026-01-01",
+      "value": {
+       "concept": "Item"
+      }
+     },
+     {
+      "entity": "tent",
+      "label": "f14",
+      "property": "item_name",
+      "valid": "2026-01-01",
+      "value": {
+       "text": "Tent"
+      }
+     },
+     {
+      "entity": "tent",
+      "label": "f15",
+      "property": "preferred_supplier",
+      "valid": "2026-01-01",
+      "value": {
+       "entity": "nusa_supply"
+      }
+     },
+     {
+      "entity": "tent",
+      "label": "f16",
+      "property": "purchase_price",
+      "valid": "2026-01-01",
+      "value": {
+       "number": "400000",
+       "unit": {
+        "IDR": "1"
+       }
+      }
+     },
+     {
+      "entity": "stove",
+      "label": "f17",
+      "property": "type",
+      "valid": "2026-01-01",
+      "value": {
+       "concept": "Item"
+      }
+     },
+     {
+      "entity": "stove",
+      "label": "f18",
+      "property": "item_name",
+      "valid": "2026-01-01",
+      "value": {
+       "text": "Stove"
+      }
+     },
+     {
+      "entity": "stove",
+      "label": "f19",
+      "property": "preferred_supplier",
+      "valid": "2026-01-01",
+      "value": {
+       "entity": "nusa_supply"
+      }
+     },
+     {
+      "entity": "stove",
+      "label": "f20",
+      "property": "purchase_price",
+      "valid": "2026-01-01",
+      "value": {
+       "number": "150000",
+       "unit": {
+        "IDR": "1"
+       }
+      }
+     },
+     {
+      "entity": "kayak",
+      "label": "f21",
+      "property": "type",
+      "valid": "2026-01-01",
+      "value": {
+       "concept": "Item"
+      }
+     },
+     {
+      "entity": "kayak",
+      "label": "f22",
+      "property": "item_name",
+      "valid": "2026-01-01",
+      "value": {
+       "text": "Kayak"
+      }
+     },
+     {
+      "entity": "kayak",
+      "label": "f23",
+      "property": "preferred_supplier",
+      "valid": "2026-01-01",
+      "value": {
+       "entity": "rimba_gear"
+      }
+     },
+     {
+      "entity": "kayak",
+      "label": "f24",
+      "property": "purchase_price",
+      "valid": "2026-01-01",
+      "value": {
+       "number": "3000000",
+       "unit": {
+        "IDR": "1"
+       }
+      }
+     },
+     {
+      "entity": "tents_jkt",
+      "label": "f25",
+      "property": "type",
+      "valid": "2026-01-01",
+      "value": {
+       "concept": "StockPoint"
+      }
+     },
+     {
+      "entity": "tents_jkt",
+      "label": "f26",
+      "property": "item",
+      "valid": "2026-01-01",
+      "value": {
+       "entity": "tent"
+      }
+     },
+     {
+      "entity": "tents_jkt",
+      "label": "f27",
+      "property": "on_hand",
+      "valid": "2026-01-01",
+      "value": {
+       "number": "4"
+      }
+     },
+     {
+      "entity": "tents_jkt",
+      "label": "f28",
+      "property": "reorder_point",
+      "valid": "2026-01-01",
+      "value": {
+       "number": "10"
+      }
+     },
+     {
+      "entity": "stoves_jkt",
+      "label": "f29",
+      "property": "type",
+      "valid": "2026-01-01",
+      "value": {
+       "concept": "StockPoint"
+      }
+     },
+     {
+      "entity": "stoves_jkt",
+      "label": "f30",
+      "property": "item",
+      "valid": "2026-01-01",
+      "value": {
+       "entity": "stove"
+      }
+     },
+     {
+      "entity": "stoves_jkt",
+      "label": "f31",
+      "property": "on_hand",
+      "valid": "2026-01-01",
+      "value": {
+       "number": "2"
+      }
+     },
+     {
+      "entity": "stoves_jkt",
+      "label": "f32",
+      "property": "reorder_point",
+      "valid": "2026-01-01",
+      "value": {
+       "number": "8"
+      }
+     },
+     {
+      "entity": "kayaks_jkt",
+      "label": "f33",
+      "property": "type",
+      "valid": "2026-01-01",
+      "value": {
+       "concept": "StockPoint"
+      }
+     },
+     {
+      "entity": "kayaks_jkt",
+      "label": "f34",
+      "property": "item",
+      "valid": "2026-01-01",
+      "value": {
+       "entity": "kayak"
+      }
+     },
+     {
+      "entity": "kayaks_jkt",
+      "label": "f35",
+      "property": "on_hand",
+      "valid": "2026-01-01",
+      "value": {
+       "number": "1"
+      }
+     },
+     {
+      "entity": "kayaks_jkt",
+      "label": "f36",
+      "property": "reorder_point",
+      "valid": "2026-01-01",
+      "value": {
+       "number": "2"
+      }
+     }
+    ]
+   },
+   "form": "example",
+   "kind": "agent",
+   "not_asked": "starting facts only, for the examples that use them through as_in",
+   "zone": "+07:00"
+  },
+  "item": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "to": "Item",
+    "type": "reference"
+   }
+  },
+  "item_name": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "type": "text"
+   }
+  },
+  "note_text": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "type": "text"
+   }
+  },
+  "on_hand": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "direction": "no_direction",
+    "type": "number"
+   }
+  },
+  "order": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "to": "PurchaseOrder",
+    "type": "reference"
+   }
+  },
+  "person_name": {
+   "form": "property",
+   "personal": true,
+   "type": {
+    "type": "text"
+   }
+  },
+  "preferred_supplier": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "to": "Supplier",
+    "type": "reference"
+   }
+  },
+  "purchase_price": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "direction": "position",
+    "quantity": {
+     "money": "1"
+    },
+    "type": "number"
+   }
+  },
+  "purchases_per_task_limit": {
+   "default": {
+    "number": "12000000",
+    "unit": {
+     "IDR": "1"
+    }
+   },
+   "form": "property",
+   "personal": false,
+   "setting": true,
+   "type": {
+    "direction": "position",
+    "quantity": {
+     "money": "1"
+    },
+    "type": "number"
+   }
+  },
+  "purchasing_agent": {
+   "brief": {
+    "en": "Group what is low by supplier. Respect the minimum order of the supplier. Buy directly only what is small and urgent; propose everything else, and say in a note why."
+   },
+   "definition": {
+    "en": "Proposes orders to a supplier when the stock of its items runs low, and buys small amounts directly."
+   },
+   "form": "agent_workflow",
+   "label": {
+    "en": "Purchasing agent"
+   },
+   "limits": {
+    "actions_per_period": {
+     "limit": "agent_actions_per_day",
+     "window": "day"
+    },
+    "actions_per_task": "agent_actions_per_task",
+    "only_for": {
+     "record_small_purchase": {
+      "supplier": "direct_suppliers"
+     }
+    },
+    "task_life": "agent_task_life",
+    "total_per_task": "purchases_per_task_limit",
+    "value_of": {
+     "record_small_purchase": {
+      "entity": "order",
+      "property": "total"
+     }
+    },
+    "value_per_action": "small_purchase_limit"
+   },
+   "may_do": {
+    "record_purchase_order": {},
+    "record_small_purchase": {
+     "direct": true
+    },
+    "record_task_note": {
+     "direct": true
+    }
+   },
+   "may_see": {
+    "the_contact_of_the_supplier": {
+     "applies_to": {
+      "concept": "Supplier",
+      "properties": [
+       "contact_person"
+      ]
+     },
+     "condition": {
+      "a": {
+       "op": "this"
+      },
+      "b": {
+       "op": "subject_key"
+      },
+      "op": "equal"
+     }
+    },
+    "the_items_of_the_task": {
+     "applies_to": {
+      "concept": "Item"
+     },
+     "condition": {
+      "args": [
+       {
+        "op": "subject"
+       },
+       {
+        "bind": [
+         "s"
+        ],
+        "body": {
+         "a": {
+          "from": {
+           "name": "s",
+           "op": "name"
+          },
+          "name": "item",
+          "op": "get"
+         },
+         "b": {
+          "op": "this"
+         },
+         "op": "equal"
+        }
+       }
+      ],
+      "name": "any_match",
+      "op": "call"
+     }
+    },
+    "the_lines_of_those_orders": {
+     "applies_to": {
+      "concept": "OrderLine"
+     },
+     "condition": {
+      "a": {
+       "from": {
+        "from": {
+         "op": "this"
+        },
+        "name": "order",
+        "op": "get"
+       },
+       "name": "supplier",
+       "op": "get"
+      },
+      "b": {
+       "op": "subject_key"
+      },
+      "op": "equal"
+     }
+    },
+    "the_orders_to_the_supplier": {
+     "applies_to": {
+      "concept": "PurchaseOrder"
+     },
+     "condition": {
+      "a": {
+       "from": {
+        "op": "this"
+       },
+       "name": "supplier",
+       "op": "get"
+      },
+      "b": {
+       "op": "subject_key"
+      },
+      "op": "equal"
+     }
+    },
+    "the_stock_points_of_the_task": {
+     "applies_to": {
+      "concept": "StockPoint"
+     },
+     "condition": {
+      "a": {
+       "op": "this"
+      },
+      "b": {
+       "op": "subject"
+      },
+      "op": "in"
+     }
+    },
+    "the_supplier_of_the_task": {
+     "applies_to": {
+      "concept": "Supplier"
+     },
+     "condition": {
+      "a": {
+       "op": "this"
+      },
+      "b": {
+       "op": "subject_key"
+      },
+      "op": "equal"
+     }
+    }
+   },
+   "responsible": "purchasing_responsible"
+  },
+  "purchasing_responsible": {
+   "form": "property",
+   "personal": false,
+   "setting": true,
+   "type": {
+    "to": "Person",
+    "type": "reference"
+   }
+  },
+  "quantity": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "direction": "no_direction",
+    "type": "number"
+   }
+  },
+  "record_purchase_order": {
+   "entities": {
+    "line": {
+     "concept": "OrderLine",
+     "is": "new",
+     "repeats": true,
+     "within": "order"
+    },
+    "order": {
+     "concept": "PurchaseOrder",
+     "is": "new"
+    },
+    "supplier": {
+     "concept": "Supplier",
+     "is": "existing"
+    }
+   },
+   "fixed": {
+    "line": {
+     "order": {
+      "value": {
+       "entity": "order"
+      }
+     }
+    },
+    "order": {
+     "supplier": {
+      "value": {
+       "entity": "supplier"
+      }
+     }
+    }
+   },
+   "form": "action_kind",
+   "given": {
+    "item": {
+     "entity": "line",
+     "property": "item",
+     "required": true
+    },
+    "quantity": {
+     "entity": "line",
+     "property": "quantity",
+     "required": true
+    },
+    "unit_price": {
+     "entity": "line",
+     "property": "unit_price",
+     "required": true
+    }
+   },
+   "label": {
+    "en": "Record a purchase order"
+   }
+  },
+  "record_small_purchase": {
+   "definition": {
+    "en": "A kind of its own, so that a workflow can allow small purchases directly and leave every other order to a person."
+   },
+   "entities": {
+    "line": {
+     "concept": "OrderLine",
+     "is": "new",
+     "repeats": true,
+     "within": "order"
+    },
+    "order": {
+     "concept": "PurchaseOrder",
+     "is": "new"
+    },
+    "supplier": {
+     "concept": "Supplier",
+     "is": "existing"
+    }
+   },
+   "fixed": {
+    "line": {
+     "order": {
+      "value": {
+       "entity": "order"
+      }
+     }
+    },
+    "order": {
+     "supplier": {
+      "value": {
+       "entity": "supplier"
+      }
+     }
+    }
+   },
+   "form": "action_kind",
+   "given": {
+    "item": {
+     "entity": "line",
+     "property": "item",
+     "required": true
+    },
+    "quantity": {
+     "entity": "line",
+     "property": "quantity",
+     "required": true
+    },
+    "unit_price": {
+     "entity": "line",
+     "property": "unit_price",
+     "required": true
+    }
+   },
+   "label": {
+    "en": "Record a small purchase"
+   }
+  },
+  "record_task_note": {
+   "entities": {
+    "note": {
+     "concept": "TaskNote",
+     "is": "new"
+    }
+   },
+   "form": "action_kind",
+   "given": {
+    "text": {
+     "entity": "note",
+     "property": "note_text",
+     "required": true
+    }
+   },
+   "label": {
+    "en": "Record a note of a task"
+   }
+  },
+  "reorder": {
+   "concept": "StockPoint",
+   "condition": {
+    "from": {
+     "op": "this"
+    },
+    "name": "below",
+    "op": "get"
+   },
+   "consequence": {
+    "workflow": "purchasing_agent"
+   },
+   "form": "reaction",
+   "gather": {
+    "key": {
+     "from": {
+      "from": {
+       "op": "this"
+      },
+      "name": "item",
+      "op": "get"
+     },
+     "name": "preferred_supplier",
+     "op": "get"
+    },
+    "window": {
+     "number": "15",
+     "unit": {
+      "minute": "1"
+     }
+    }
+   },
+   "label": {
+    "en": "Reorder when the stock is below its point"
+   }
+  },
+  "reorder_point": {
+   "form": "property",
+   "personal": false,
+   "setting": true,
+   "type": {
+    "direction": "no_direction",
+    "type": "number"
+   }
+  },
+  "salary": {
+   "form": "property",
+   "personal": true,
+   "type": {
+    "direction": "position",
+    "quantity": {
+     "money": "1"
+    },
+    "type": "number"
+   }
+  },
+  "set_purchase_price": {
+   "entities": {
+    "item": {
+     "concept": "Item",
+     "is": "existing"
+    }
+   },
+   "form": "action_kind",
+   "given": {
+    "price": {
+     "entity": "item",
+     "property": "purchase_price",
+     "required": true
+    }
+   },
+   "label": {
+    "en": "Set the purchase price of an item"
+   }
+  },
+  "small_is_direct_and_large_is_proposed": {
+   "facts": {
+    "as_in": "it_reads_only_what_its_task_is_about"
+   },
+   "form": "example",
+   "kind": "agent",
+   "not_asked": "starting facts only, for the examples that use them through as_in",
+   "zone": "+07:00"
+  },
+  "small_purchase_limit": {
+   "default": {
+    "number": "5000000",
+    "unit": {
+     "IDR": "1"
+    }
+   },
+   "form": "property",
+   "personal": false,
+   "setting": true,
+   "type": {
+    "direction": "position",
+    "quantity": {
+     "money": "1"
+    },
+    "type": "number"
+   }
+  },
+  "supplier": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "to": "Supplier",
+    "type": "reference"
+   }
+  },
+  "supplier_name": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "type": "text"
+   }
+  },
+  "the_task_ends_midway": {
+   "attempts": [
+    {
+     "question": {
+      "R": "2026-11-16T09:30:00+07:00",
+      "T": "2026-11-16T09:30:00+07:00",
+      "entity": "tents_jkt",
+      "result": "?"
+     },
+     "read_at": "2026-11-16T09:30:00+07:00",
+     "task": "t1"
+    },
+    {
+     "call": {
+      "action_kind": "record_task_note",
+      "actor": "purchasing_bot",
+      "entities": {
+       "note": [
+        {
+         "given": {
+          "text": {
+           "text": "Still waiting for the price list."
+          }
+         },
+         "id": "n1"
+        }
+       ]
+      },
+      "recorded": "2026-11-16T09:59:59+07:00",
+      "result": "?",
+      "valid": "2026-11-16T09:59:59+07:00"
+     },
+     "task": "t1"
+    },
+    {
+     "call": {
+      "action_kind": "record_task_note",
+      "actor": "purchasing_bot",
+      "entities": {
+       "note": [
+        {
+         "given": {
+          "text": {
+           "text": "Too late."
+          }
+         },
+         "id": "n2"
+        }
+       ]
+      },
+      "recorded": "2026-11-16T10:00:00+07:00",
+      "result": "?",
+      "valid": "2026-11-16T10:00:00+07:00"
+     },
+     "task": "t1"
+    },
+    {
+     "call": {
+      "action_kind": "record_purchase_order",
+      "actor": "purchasing_bot",
+      "entities": {
+       "line": [
+        {
+         "given": {
+          "item": {
+           "entity": "tent"
+          },
+          "quantity": {
+           "number": "60"
+          },
+          "unit_price": {
+           "number": "400000",
+           "unit": {
+            "IDR": "1"
+           }
+          }
+         },
+         "id": "po1_l1"
+        }
+       ],
+       "order": [
+        {
+         "id": "po1"
+        }
+       ],
+       "supplier": [
+        {
+         "id": "nusa_supply"
+        }
+       ]
+      },
+      "recorded": "2026-11-16T10:00:00+07:00",
+      "result": "?",
+      "valid": "2026-11-16T10:00:00+07:00"
+     },
+     "propose": true,
+     "task": "t1"
+    },
+    {
+     "question": {
+      "R": "2026-11-16T10:00:00+07:00",
+      "T": "2026-11-16T10:00:00+07:00",
+      "entity": "tents_jkt",
+      "result": "?"
+     },
+     "read_at": "2026-11-16T10:00:00+07:00",
+     "task": "t1"
+    }
+   ],
+   "domain": "inventory",
+   "facts": {
+    "as_in": "it_reads_only_what_its_task_is_about"
+   },
+   "form": "example",
+   "kind": "agent",
+   "tasks": {
+    "t1": {
+     "key": {
+      "entity": "nusa_supply"
+     },
+     "started": "2026-11-16T08:00:00+07:00",
+     "subject": [
+      "tents_jkt",
+      "stoves_jkt"
+     ],
+     "workflow": "purchasing_agent"
+    }
+   },
+   "title": "A task lives for two hours",
+   "zone": "+07:00"
+  },
+  "the_total_of_a_task": {
+   "facts": {
+    "as_in": "it_reads_only_what_its_task_is_about"
+   },
+   "form": "example",
+   "kind": "agent",
+   "not_asked": "starting facts only, for the examples that use them through as_in",
+   "zone": "+07:00"
+  },
+  "three_in_a_task_and_five_in_a_day": {
+   "facts": {
+    "as_in": "it_reads_only_what_its_task_is_about",
+    "rows": [
+     {
+      "entity": "nusantara",
+      "label": "g1",
+      "property": "agent_actions_per_task",
+      "recorded": "2026-11-02T08:00:00+07:00",
+      "valid": "2026-11-01",
+      "value": {
+       "number": "3"
+      }
+     },
+     {
+      "entity": "nusantara",
+      "label": "g2",
+      "property": "agent_actions_per_day",
+      "recorded": "2026-11-02T08:00:00+07:00",
+      "valid": "2026-11-01",
+      "value": {
+       "number": "5"
+      }
+     }
+    ]
+   },
+   "form": "example",
+   "kind": "agent",
+   "not_asked": "starting facts only, for the examples that use them through as_in",
+   "zone": "+07:00"
+  },
+  "total": {
+   "concept": "PurchaseOrder",
+   "form": "computed",
+   "formula": {
+    "args": [
+     {
+      "args": [
+       {
+        "name": "OrderLine",
+        "op": "name"
+       },
+       {
+        "bind": [
+         "l"
+        ],
+        "body": {
+         "a": {
+          "from": {
+           "name": "l",
+           "op": "name"
+          },
+          "name": "order",
+          "op": "get"
+         },
+         "b": {
+          "op": "this"
+         },
+         "op": "equal"
+        }
+       }
+      ],
+      "name": "all",
+      "op": "call"
+     },
+     {
+      "bind": [
+       "l"
+      ],
+      "body": {
+       "from": {
+        "name": "l",
+        "op": "name"
+       },
+       "name": "amount",
+       "op": "get"
+      }
+     }
+    ],
+    "name": "sum",
+    "op": "call"
+   },
+   "open": false,
+   "result": {
+    "direction": "position",
+    "quantity": {
+     "money": "1"
+    },
+    "type": "number"
+   }
+  },
+  "unit_price": {
+   "form": "property",
+   "personal": false,
+   "type": {
+    "direction": "position",
+    "quantity": {
+     "money": "1"
+    },
+    "type": "number"
+   }
+  }
+ },
+ "forms": {
+  "action_kind": "1",
+  "agent_workflow": "1",
+  "applies_to": "1",
+  "computed": "1",
+  "concept": "1",
+  "example": "1",
+  "formula": "1",
+  "module": "1",
+  "property": "1",
+  "reaction": "1",
+  "setting": "1"
+ },
+ "module": "demo/purchasing",
+ "version": "v1"
+}

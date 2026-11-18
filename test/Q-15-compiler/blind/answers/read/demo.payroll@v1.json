@@ -1,0 +1,34 @@
+{
+ "a_colleague_and_the_pay_grade": {
+  "domain": "payroll",
+  "facts": {
+   "as_in": "finance_staff_read_the_payroll"
+  },
+  "form": "example",
+  "kind": "sees",
+  "questions": [
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "hana",
+    "property": "pay_grade",
+    "result": {
+     "closed": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "hana",
+    "property": "position",
+    "result": {
+     "visible": true
+    }
+   }
+  ],
+  "read_at": "2026-11-16",
+  "reader": "ani",
+  "title": "The same, for a colleague",
+  "zone": "+07:00"
+ }
+}

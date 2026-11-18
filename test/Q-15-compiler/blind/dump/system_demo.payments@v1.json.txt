@@ -1,0 +1,9 @@
+forms {"action_kind": "1", "example": "1", "module": "1"}
+module "demo/payments"
+version "v1"
+-- payment_of_a_known_customer {"call": {"action_kind": "record_payment", "actor": "payment_service", "approver": "eva", "entities": {"customer": [{"id": "budi"}], "invoice": [{"id": "inv_7"}], "payment": [{"given": {"amount": {"number": "15000", "unit": {"IDR": "1"}}}, "id": "p1"}]}, "recorded": "2026-11-01T10:00:00+07:00", "result": "?", "valid": "2026-11-01"}, "domain": "finance", "form": "example", "kind": "call", "title": "The customer is found", "zone": "+07:00"}
+
+-- payment_of_a_new_customer {"facts": null, "form": "example", "kind": "call", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- record_payment {"definition": {"en": "A payment received for an invoice. The customer may be new: a web shop's first buyer."}, "entities": {"customer": {"concept": "Customer", "is": "existing_or_new"}, "invoice": {"concept": "Invoice", "is": "existing"}, "payment": {"concept": "Payment", "is": "new"}}, "fixed": {"payment": {"customer": {"value": {"entity": "customer"}}, "invoice": {"value": {"entity": "invoice"}}}}, "form": "action_kind", "given": {"amount": {"entity": "payment", "property": "amount", "required": true}, "name": {"entity": "customer", "property": "name"}, "outside_number": {"entity": "customer", "property": "outside_number"}}, "label": {"en": "Record a payment"}}
+

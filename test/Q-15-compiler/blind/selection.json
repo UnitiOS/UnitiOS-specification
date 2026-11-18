@@ -1,0 +1,124 @@
+{
+ "samples/mappings/demo.courier@v1.json": [
+  "a_code_not_in_the_table",
+  "a_return_reported"
+ ],
+ "samples/mappings/demo.reminder@v1.json": [
+  "a_reminder_after_a_part_payment",
+  "a_statement_lists_the_overdue_invoices"
+ ],
+ "samples/mappings/demo.shop@v1.json": [
+  "a_line_without_a_quantity",
+  "an_order_of_twelve_lines",
+  "two_items_share_a_sku"
+ ],
+ "samples/mappings/demo.stripe@v1.json": [
+  "a_payment_for_an_unknown_invoice",
+  "a_payment_with_cents",
+  "stripe_answers_with_its_number"
+ ],
+ "samples/mappings/demo.trade@v1.json": [
+  "a_purchase_order_goes_out"
+ ],
+ "samples/reactions/demo.dunning@v1.json": [
+  "payment_learned_after_the_reminder"
+ ],
+ "samples/reactions/demo.pricing@v1.json": [
+  "margin_stays_above"
+ ],
+ "samples/reactions/demo.reorder@v1.json": [
+  "two_points_of_one_supplier"
+ ],
+ "samples/reactions/demo.ward@v1.json": [
+  "reminder_one_hour_before"
+ ],
+ "samples/read/demo.clinic@v1.json": [
+  "a_critical_result_goes_to_the_doctor_on_duty",
+  "another_doctor_sees_nothing_of_it"
+ ],
+ "samples/read/demo.hr@v1.json": [
+  "a_colleague_sees_what_is_open",
+  "personnel_read_personal_data",
+  "the_lead_of_now_sees_the_whole_history"
+ ],
+ "samples/read/demo.payroll@v1.json": [
+  "a_colleague_and_the_pay_grade"
+ ],
+ "samples/read/demo.school@v1.json": [
+  "a_former_teacher_sees_their_own_time",
+  "the_teacher_of_now_sees_the_whole_history"
+ ],
+ "samples/read/nusantara.app@v1.json": [
+  "a_closing_that_cannot_tell_closes",
+  "and_to_no_one_else"
+ ],
+ "samples/read/nusantara.pricing@v1.json": [
+  "a_customer_sees_the_quote_and_not_the_item",
+  "sales_staff_get_the_price_and_not_the_cost"
+ ],
+ "samples/rules/demo.approval@v1.json": [
+  "agent_for_a_director",
+  "approved_through_the_general_door"
+ ],
+ "samples/rules/demo.documents@v1.json": [
+  "cut_beyond_the_text",
+  "reference_of_an_export"
+ ],
+ "samples/rules/demo.geo@v1.json": [
+  "distance_between_two_depots",
+  "side_not_exact"
+ ],
+ "samples/rules/demo.growth@v1.json": [
+  "continuous_interest"
+ ],
+ "samples/rules/demo.loan@v1.json": [
+  "limit_of_steps_reached",
+  "rate_of_a_loan"
+ ],
+ "samples/rules/demo.stock@v1.json": [
+  "first_in_first_out",
+  "several_receipts_on_a_day"
+ ],
+ "samples/system/demo.config@v1.json": [
+  "limit_lowered"
+ ],
+ "samples/system/demo.payments@v1.json": [
+  "payment_of_a_known_customer"
+ ],
+ "samples/system/demo.registry@v1.json": [
+  "a_company_is_registered",
+  "a_person_is_registered",
+  "approved_two_hours_later",
+  "toko_maju_recorded_twice"
+ ],
+ "samples/system/demo.restaurant@v1.json": [
+  "burger_with_two_extras"
+ ],
+ "samples/system/demo.sales@v1.json": [
+  "approve_a_cancelled_order"
+ ],
+ "samples/system/demo.team@v1.json": [
+  "a_lead_learned_later",
+  "an_empty_roster",
+  "never_a_member",
+  "the_lead_steps_down",
+  "two_join_at_once"
+ ],
+ "samples/system/demo.work@v1.json": [
+  "ana_joins_the_team",
+  "three_shipments_delivered"
+ ],
+ "samples/workflows/demo.assistant@v1.json": [
+  "quotes_within_an_hour"
+ ],
+ "samples/workflows/demo.dunning-agent@v1.json": [
+  "a_flood_is_stopped"
+ ],
+ "samples/workflows/demo.purchasing@v1.json": [
+  "a_value_that_cannot_be_compared_counts_as_reached",
+  "the_task_ends_midway"
+ ],
+ "samples/workflows/demo.tuning@v1.json": [
+  "a_stock_point_outside_its_task"
+ ]
+}

@@ -1,0 +1,966 @@
+{
+ "a_line_without_a_quantity": {
+  "domain": "sales",
+  "facts": {
+   "recorded": "2026-11-01T09:00:00+07:00",
+   "rows": [
+    {
+     "entity": "nusantara",
+     "label": "e1",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Organisation"
+     }
+    },
+    {
+     "entity": "shop_system",
+     "label": "e2",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "OutsideSystem"
+     }
+    },
+    {
+     "entity": "nusantara",
+     "label": "e3",
+     "property": "web_shop",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "shop_system"
+     }
+    },
+    {
+     "entity": "sari",
+     "label": "e4",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Customer"
+     }
+    },
+    {
+     "entity": "sari",
+     "label": "e5",
+     "property": "shop_customer_number",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "3301"
+     }
+    },
+    {
+     "entity": "sari",
+     "label": "e6",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Sari"
+     }
+    },
+    {
+     "entity": "item_01",
+     "label": "e7",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_01",
+     "label": "e8",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-01"
+     }
+    },
+    {
+     "entity": "item_01",
+     "label": "e9",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 01"
+     }
+    },
+    {
+     "entity": "item_02",
+     "label": "e10",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_02",
+     "label": "e11",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-02"
+     }
+    },
+    {
+     "entity": "item_02",
+     "label": "e12",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 02"
+     }
+    },
+    {
+     "entity": "item_03",
+     "label": "e13",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_03",
+     "label": "e14",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-03"
+     }
+    },
+    {
+     "entity": "item_03",
+     "label": "e15",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 03"
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "message_in",
+  "message": {
+   "received": "2026-11-06T08:15:04+07:00",
+   "sender": "web_shop",
+   "text": "{\"id\":\"msg_505\",\"event\":\"order.created\",\"order\":{\"number\":\"SO-1005\",\"placed_at\":\"2026-11-06T08:15:00+07:00\",\"customer\":{\"id\":3301,\"name\":\"Sari\",\"email\":\"sari@example.test\"},\"lines\":[{\"sku\":\"T-01\",\"qty\":null,\"price\":10000}]}}"
+  },
+  "result": {
+   "rejected": "field_missing"
+  },
+  "title": "A field of a required part is not there",
+  "zone": "+07:00"
+ },
+ "an_order_of_twelve_lines": {
+  "domain": "sales",
+  "facts": {
+   "recorded": "2026-11-01T09:00:00+07:00",
+   "rows": [
+    {
+     "entity": "nusantara",
+     "label": "a1",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Organisation"
+     }
+    },
+    {
+     "entity": "shop_system",
+     "label": "a2",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "OutsideSystem"
+     }
+    },
+    {
+     "entity": "nusantara",
+     "label": "a3",
+     "property": "web_shop",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "shop_system"
+     }
+    },
+    {
+     "entity": "sari",
+     "label": "a4",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Customer"
+     }
+    },
+    {
+     "entity": "sari",
+     "label": "a5",
+     "property": "shop_customer_number",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "3301"
+     }
+    },
+    {
+     "entity": "sari",
+     "label": "a6",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Sari"
+     }
+    },
+    {
+     "entity": "item_01",
+     "label": "a7",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_01",
+     "label": "a8",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-01"
+     }
+    },
+    {
+     "entity": "item_01",
+     "label": "a9",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 01"
+     }
+    },
+    {
+     "entity": "item_02",
+     "label": "a10",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_02",
+     "label": "a11",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-02"
+     }
+    },
+    {
+     "entity": "item_02",
+     "label": "a12",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 02"
+     }
+    },
+    {
+     "entity": "item_03",
+     "label": "a13",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_03",
+     "label": "a14",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-03"
+     }
+    },
+    {
+     "entity": "item_03",
+     "label": "a15",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 03"
+     }
+    },
+    {
+     "entity": "item_04",
+     "label": "a16",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_04",
+     "label": "a17",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-04"
+     }
+    },
+    {
+     "entity": "item_04",
+     "label": "a18",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 04"
+     }
+    },
+    {
+     "entity": "item_05",
+     "label": "a19",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_05",
+     "label": "a20",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-05"
+     }
+    },
+    {
+     "entity": "item_05",
+     "label": "a21",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 05"
+     }
+    },
+    {
+     "entity": "item_06",
+     "label": "a22",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_06",
+     "label": "a23",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-06"
+     }
+    },
+    {
+     "entity": "item_06",
+     "label": "a24",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 06"
+     }
+    },
+    {
+     "entity": "item_07",
+     "label": "a25",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_07",
+     "label": "a26",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-07"
+     }
+    },
+    {
+     "entity": "item_07",
+     "label": "a27",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 07"
+     }
+    },
+    {
+     "entity": "item_08",
+     "label": "a28",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_08",
+     "label": "a29",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-08"
+     }
+    },
+    {
+     "entity": "item_08",
+     "label": "a30",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 08"
+     }
+    },
+    {
+     "entity": "item_09",
+     "label": "a31",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_09",
+     "label": "a32",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-09"
+     }
+    },
+    {
+     "entity": "item_09",
+     "label": "a33",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 09"
+     }
+    },
+    {
+     "entity": "item_10",
+     "label": "a34",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_10",
+     "label": "a35",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-10"
+     }
+    },
+    {
+     "entity": "item_10",
+     "label": "a36",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 10"
+     }
+    },
+    {
+     "entity": "item_11",
+     "label": "a37",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_11",
+     "label": "a38",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-11"
+     }
+    },
+    {
+     "entity": "item_11",
+     "label": "a39",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 11"
+     }
+    },
+    {
+     "entity": "item_12",
+     "label": "a40",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_12",
+     "label": "a41",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-12"
+     }
+    },
+    {
+     "entity": "item_12",
+     "label": "a42",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 12"
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "message_in",
+  "message": {
+   "received": "2026-11-06T08:15:04+07:00",
+   "sender": "web_shop",
+   "text": "{\"id\":\"msg_501\",\"event\":\"order.created\",\"order\":{\"number\":\"SO-1001\",\"placed_at\":\"2026-11-06T08:15:00+07:00\",\"customer\":{\"id\":3301,\"name\":\"Sari\",\"email\":\"sari@example.test\"},\"lines\":[{\"sku\":\"T-01\",\"qty\":1,\"price\":\"10000.00\"},{\"sku\":\"T-02\",\"qty\":2,\"price\":20000.5},{\"sku\":\"T-03\",\"qty\":3,\"price\":\"30000.00\"},{\"sku\":\"T-04\",\"qty\":4,\"price\":40000.5},{\"sku\":\"T-05\",\"qty\":5,\"price\":\"50000.00\"},{\"sku\":\"T-06\",\"qty\":6,\"price\":60000.5},{\"sku\":\"T-07\",\"qty\":7,\"price\":\"70000.00\"},{\"sku\":\"T-08\",\"qty\":8,\"price\":80000.5},{\"sku\":\"T-09\",\"qty\":9,\"price\":\"90000.00\"},{\"sku\":\"T-10\",\"qty\":10,\"price\":100000.5},{\"sku\":\"T-11\",\"qty\":11,\"price\":\"110000.00\"},{\"sku\":\"T-12\",\"qty\":12,\"price\":120000.5}]}}"
+  },
+  "result": {
+   "call": {
+    "action_kind": "record_shop_order",
+    "actor": "shop_system",
+    "entities": {
+     "customer": [
+      {
+       "id": "sari"
+      }
+     ],
+     "line": [
+      {
+       "given": {
+        "item": {
+         "entity": "item_01"
+        },
+        "quantity": {
+         "number": "1"
+        },
+        "unit_price": {
+         "number": "10000",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       },
+       "id": "line_01"
+      },
+      {
+       "given": {
+        "item": {
+         "entity": "item_02"
+        },
+        "quantity": {
+         "number": "2"
+        },
+        "unit_price": {
+         "number": "20000.5",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       },
+       "id": "line_02"
+      },
+      {
+       "given": {
+        "item": {
+         "entity": "item_03"
+        },
+        "quantity": {
+         "number": "3"
+        },
+        "unit_price": {
+         "number": "30000",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       },
+       "id": "line_03"
+      },
+      {
+       "given": {
+        "item": {
+         "entity": "item_04"
+        },
+        "quantity": {
+         "number": "4"
+        },
+        "unit_price": {
+         "number": "40000.5",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       },
+       "id": "line_04"
+      },
+      {
+       "given": {
+        "item": {
+         "entity": "item_05"
+        },
+        "quantity": {
+         "number": "5"
+        },
+        "unit_price": {
+         "number": "50000",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       },
+       "id": "line_05"
+      },
+      {
+       "given": {
+        "item": {
+         "entity": "item_06"
+        },
+        "quantity": {
+         "number": "6"
+        },
+        "unit_price": {
+         "number": "60000.5",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       },
+       "id": "line_06"
+      },
+      {
+       "given": {
+        "item": {
+         "entity": "item_07"
+        },
+        "quantity": {
+         "number": "7"
+        },
+        "unit_price": {
+         "number": "70000",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       },
+       "id": "line_07"
+      },
+      {
+       "given": {
+        "item": {
+         "entity": "item_08"
+        },
+        "quantity": {
+         "number": "8"
+        },
+        "unit_price": {
+         "number": "80000.5",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       },
+       "id": "line_08"
+      },
+      {
+       "given": {
+        "item": {
+         "entity": "item_09"
+        },
+        "quantity": {
+         "number": "9"
+        },
+        "unit_price": {
+         "number": "90000",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       },
+       "id": "line_09"
+      },
+      {
+       "given": {
+        "item": {
+         "entity": "item_10"
+        },
+        "quantity": {
+         "number": "10"
+        },
+        "unit_price": {
+         "number": "100000.5",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       },
+       "id": "line_10"
+      },
+      {
+       "given": {
+        "item": {
+         "entity": "item_11"
+        },
+        "quantity": {
+         "number": "11"
+        },
+        "unit_price": {
+         "number": "110000",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       },
+       "id": "line_11"
+      },
+      {
+       "given": {
+        "item": {
+         "entity": "item_12"
+        },
+        "quantity": {
+         "number": "12"
+        },
+        "unit_price": {
+         "number": "120000.5",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       },
+       "id": "line_12"
+      }
+     ],
+     "order": [
+      {
+       "given": {
+        "order_number": {
+         "text": "SO-1001"
+        }
+       },
+       "id": "so_1001"
+      }
+     ]
+    },
+    "mapping": "shop_order_received",
+    "number": "msg_501",
+    "valid": "2026-11-06T08:15:00+07:00"
+   }
+  },
+  "title": "An order with twelve lines, of a customer already known",
+  "zone": "+07:00"
+ },
+ "two_items_share_a_sku": {
+  "domain": "sales",
+  "facts": {
+   "recorded": "2026-11-01T09:00:00+07:00",
+   "rows": [
+    {
+     "entity": "nusantara",
+     "label": "d1",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Organisation"
+     }
+    },
+    {
+     "entity": "shop_system",
+     "label": "d2",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "OutsideSystem"
+     }
+    },
+    {
+     "entity": "nusantara",
+     "label": "d3",
+     "property": "web_shop",
+     "valid": "2026-10-01",
+     "value": {
+      "entity": "shop_system"
+     }
+    },
+    {
+     "entity": "sari",
+     "label": "d4",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Customer"
+     }
+    },
+    {
+     "entity": "sari",
+     "label": "d5",
+     "property": "shop_customer_number",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "3301"
+     }
+    },
+    {
+     "entity": "sari",
+     "label": "d6",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Sari"
+     }
+    },
+    {
+     "entity": "item_01",
+     "label": "d7",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_01",
+     "label": "d8",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-01"
+     }
+    },
+    {
+     "entity": "item_01",
+     "label": "d9",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 01"
+     }
+    },
+    {
+     "entity": "item_02",
+     "label": "d10",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_02",
+     "label": "d11",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-02"
+     }
+    },
+    {
+     "entity": "item_02",
+     "label": "d12",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 02"
+     }
+    },
+    {
+     "entity": "item_03",
+     "label": "d13",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_03",
+     "label": "d14",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-03"
+     }
+    },
+    {
+     "entity": "item_03",
+     "label": "d15",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 03"
+     }
+    },
+    {
+     "entity": "item_twin",
+     "label": "d16",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "item_twin",
+     "label": "d17",
+     "property": "sku",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "T-01"
+     }
+    },
+    {
+     "entity": "item_twin",
+     "label": "d18",
+     "property": "display_name",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "Item 01, entered twice"
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "message_in",
+  "message": {
+   "received": "2026-11-06T08:15:04+07:00",
+   "sender": "web_shop",
+   "text": "{\"id\":\"msg_504\",\"event\":\"order.created\",\"order\":{\"number\":\"SO-1004\",\"placed_at\":\"2026-11-06T08:15:00+07:00\",\"customer\":{\"id\":3301,\"name\":\"Sari\",\"email\":\"sari@example.test\"},\"lines\":[{\"sku\":\"T-01\",\"qty\":2,\"price\":10000}]}}"
+  },
+  "result": {
+   "rejected": "several_entities"
+  },
+  "title": "Two items hold the same SKU",
+  "zone": "+07:00"
+ }
+}

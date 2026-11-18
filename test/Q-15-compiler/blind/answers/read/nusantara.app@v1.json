@@ -1,0 +1,65 @@
+{
+ "a_closing_that_cannot_tell_closes": {
+  "domain": "hr",
+  "facts": {
+   "as_in": "the_organisation_closes_directors_salaries"
+  },
+  "form": "example",
+  "kind": "sees",
+  "questions": [
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "gita",
+    "property": "salary",
+    "result": {
+     "closed": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "gita",
+    "property": "birth_date",
+    "result": {
+     "visible": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "gita",
+    "result": {
+     "visible": true
+    }
+   }
+  ],
+  "read_at": "2026-11-16",
+  "reader": "hana",
+  "title": "A closing whose condition cannot be computed closes - for everyone",
+  "zone": "+07:00"
+ },
+ "and_to_no_one_else": {
+  "domain": "hr",
+  "facts": {
+   "as_in": "the_organisation_closes_directors_salaries"
+  },
+  "form": "example",
+  "kind": "sees",
+  "questions": [
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "dewi",
+    "property": "salary",
+    "result": {
+     "visible": true
+    }
+   }
+  ],
+  "read_at": "2026-11-16",
+  "reader": "hana",
+  "title": "The closing holds for finance staff only",
+  "zone": "+07:00"
+ }
+}

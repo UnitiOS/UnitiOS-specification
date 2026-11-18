@@ -1,0 +1,40 @@
+applies_to {"Item": {"item_name": {"required": true}}, "Organisation": {"tuner_changes_per_task": {}, "tuner_changes_per_week": {}, "tuner_responsible": {}, "tuner_task_life": {}}, "StockPoint": {"item": {"required": true}, "on_hand": {}, "reorder_point": {}, "safety_days": {}}}
+forms {"action_kind": "1", "agent_workflow": "1", "applies_to": "1", "computed": "1", "concept": "1", "example": "1", "formula": "1", "module": "1", "property": "1", "setting": "1"}
+module "demo/tuning"
+version "v1"
+-- Item {"form": "concept"}
+
+-- Organisation {"form": "concept"}
+
+-- Person {"form": "concept"}
+
+-- StockPoint {"form": "concept"}
+
+-- a_stock_point_outside_its_task {"attempts": [{"question": {"R": "2026-11-16T08:10:00+07:00", "T": "2026-11-16T08:10:00+07:00", "entity": "sp2", "result": "?"}, "read_at": "2026-11-16T08:10:00+07:00", "task": "t1"}, {"call": {"action_kind": "change_setting", "actor": "tuner_bot", "entities": {"target": [{"given": {"setting": {"property": "reorder_point", "value": {"number": "9"}}}, "id": "sp2"}]}, "reason": "Ran out twice in October", "recorded": "2026-11-16T08:11:00+07:00", "result": "?", "valid": "2026-11-16T08:11:00+07:00"}, "task": "t1"}, {"question": {"R": "2026-11-16T09:00:00+07:00", "T": "2026-11-16T09:00:00+07:00", "entity": "sp1", "result": "?"}, "read_at": "2026-11-16T09:00:00+07:00", "task": "t1"}], "domain": "inventory", "facts": {"as_in": "it_never_changes_its_own_limits"}, "form": "example", "kind": "agent", "tasks": {"t1": {"started": "2026-11-16T08:00:00+07:00", "subject": ["sp1"], "workflow": "stock_tuner"}}, "title": "The agent changes the reorder point of a stock point it cannot see", "zone": "+07:00"}
+
+-- change_setting {"definition": {"en": "A generic kind: the entity is of any concept, and the caller names which setting. A reason is required."}, "entities": {"target": {"is": "existing", "which_concept": "any"}}, "form": "action_kind", "given": {"setting": {"entity": "target", "required": true, "which_property": "setting"}}, "label": {"en": "Change a setting"}, "reason_required": true}
+
+-- it_never_changes_its_own_limits {"facts": {"recorded": "2026-11-01T08:00:00+07:00", "rows": [{"entity": "nusantara", "label": "f1", "property": "type", "valid": "2026-01-01", "value": {"concept": "Organisation"}}, {"entity": "tent", "label": "f2", "property": "type", "valid": "2026-01-01", "value": {"concept": "Item"}}, {"entity": "tent", "label": "f3", "property": "item_name", "valid": "2026-01-01", "value": {"text": "Tent"}}, {"entity": "sp1", "label": "f4", "property": "type", "valid": "2026-01-01", "value": {"concept": "StockPoint"}}, {"entity": "sp1", "label": "f5", "property": "item", "valid": "2026-01-01", "value": {"entity": "tent"}}, {"entity": "sp1", "label": "f6", "property": "reorder_point", "valid": "2026-01-01", "value": {"number": "10"}}, {"entity": "sp1", "label": "f7", "property": "safety_days", "valid": "2026-01-01", "value": {"number": "7"}}, {"entity": "sp2", "label": "f8", "property": "type", "valid": "2026-01-01", "value": {"concept": "StockPoint"}}, {"entity": "sp2", "label": "f9", "property": "item", "valid": "2026-01-01", "value": {"entity": "tent"}}, {"entity": "sp2", "label": "f10", "property": "reorder_point", "valid": "2026-01-01", "value": {"number": "6"}}, {"entity": "sp3", "label": "f11", "property": "type", "valid": "2026-01-01", "value": {"concept": "StockPoint"}}, {"entity": "sp3", "label": "f12", "property": "item", "valid": "2026-01-01", "value": {"entity": "tent"}}, {"entity": "sp3", "label": "f13", "property": "reorder_point", "valid": "2026-01-01", "value": {"number": "4"}}]}, "form": "example", "kind": "agent", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- item {"form": "property", "personal": false, "type": {"to": "Item", "type": "reference"}}
+
+-- item_name {"form": "property", "personal": false, "type": {"type": "text"}}
+
+-- on_hand {"form": "property", "personal": false, "type": {"direction": "no_direction", "type": "number"}}
+
+-- reorder_point {"form": "property", "personal": false, "setting": true, "type": {"direction": "no_direction", "type": "number"}}
+
+-- safety_days {"default": {"number": "7"}, "form": "property", "personal": false, "setting": true, "type": {"direction": "no_direction", "type": "number"}}
+
+-- stock_tuner {"brief": {"en": "Raise a reorder point only where the stock ran out twice in a month. Say in the reason what you saw."}, "definition": {"en": "Adjusts the reorder point of a stock point from what was sold."}, "form": "agent_workflow", "label": {"en": "Stock tuner"}, "limits": {"actions_per_period": {"limit": "tuner_changes_per_week", "window": "week"}, "actions_per_task": "tuner_changes_per_task", "task_life": "tuner_task_life"}, "may_do": {"change_setting": {"direct": true, "settings": ["reorder_point"]}}, "may_see": {"the_stock_points_of_the_task": {"applies_to": {"concept": "StockPoint"}, "condition": {"a": {"op": "this"}, "b": {"op": "subject"}, "op": "in"}}}, "responsible": "tuner_responsible"}
+
+-- three_changes_a_week {"facts": {"as_in": "it_never_changes_its_own_limits"}, "form": "example", "kind": "agent", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- tuner_changes_per_task {"default": {"number": "2"}, "form": "property", "personal": false, "setting": true, "type": {"direction": "no_direction", "type": "number"}}
+
+-- tuner_changes_per_week {"default": {"number": "3"}, "form": "property", "personal": false, "setting": true, "type": {"direction": "no_direction", "type": "number"}}
+
+-- tuner_responsible {"form": "property", "personal": false, "setting": true, "type": {"to": "Person", "type": "reference"}}
+
+-- tuner_task_life {"default": {"number": "1", "unit": {"hour": "1"}}, "form": "property", "personal": false, "setting": true, "type": {"direction": "no_direction", "quantity": {"duration": "1"}, "type": "number"}}
+

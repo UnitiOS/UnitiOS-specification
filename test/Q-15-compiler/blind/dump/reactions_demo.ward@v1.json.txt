@@ -1,0 +1,30 @@
+applies_to {"Appointment": {"patient": {"required": true}, "start": {"required": true}}, "LabResult": {"patient": {"required": true}, "potassium": {"required": true}}}
+forms {"applies_to": "1", "computed": "1", "concept": "1", "example": "1", "formula": "1", "module": "1", "property": "1", "reaction": "1"}
+module "demo/ward"
+version "v1"
+-- Appointment {"form": "concept"}
+
+-- LabResult {"form": "concept"}
+
+-- Patient {"form": "concept"}
+
+-- appointment_learned_late {"facts": {"as_in": "critical_result_recorded"}, "form": "example", "kind": "react", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- appointment_reminder {"concept": "Appointment", "condition": {"a": {"a": {"op": "T"}, "b": {"a": {"from": {"op": "this"}, "name": "start", "op": "get"}, "b": {"op": "value", "value": {"number": "1", "unit": {"hour": "1"}}}, "op": "subtract"}, "op": "at_least"}, "b": {"a": {"op": "T"}, "b": {"from": {"op": "this"}, "name": "start", "op": "get"}, "op": "less"}, "op": "and"}, "consequence": {"mapping": "reminder_to_patient"}, "definition": {"en": "Only at that hour: an appointment learned of later gets no reminder."}, "form": "reaction", "label": {"en": "A reminder one hour before an appointment"}, "late": "skip"}
+
+-- critical_result {"concept": "LabResult", "condition": {"a": {"from": {"op": "this"}, "name": "potassium", "op": "get"}, "b": {"op": "value", "value": {"number": "6.5"}}, "op": "greater"}, "consequence": {"mapping": "tell_doctor_on_duty"}, "definition": {"en": "The doctor on duty is told of a potassium above 6.5."}, "form": "reaction", "label": {"en": "A critical lab result"}}
+
+-- critical_result_recorded {"facts": {"recorded": "2026-10-12T08:00:00+07:00", "rows": [{"entity": "ani", "label": "f1", "property": "type", "valid": "2026-10-01", "value": {"concept": "Patient"}}, {"entity": "visit", "label": "f2", "property": "type", "valid": "2026-10-12", "value": {"concept": "Appointment"}}, {"entity": "visit", "label": "f3", "property": "patient", "valid": "2026-10-12", "value": {"entity": "ani"}}, {"entity": "visit", "label": "f4", "property": "start", "valid": "2026-10-12", "value": {"instant": "2026-10-13T10:00:00+07:00"}}]}, "form": "example", "kind": "react", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- normal_result_recorded {"facts": {"as_in": "critical_result_recorded"}, "form": "example", "kind": "react", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- patient {"form": "property", "type": {"to": "Patient", "type": "reference"}}
+
+-- potassium {"form": "property", "type": {"direction": "no_direction", "type": "number"}}
+
+-- reminder_one_hour_before {"domain": "clinic", "facts": {"as_in": "critical_result_recorded"}, "form": "example", "kind": "react", "steps": [{"clock": "2026-10-13T08:30:00+07:00", "fires": "?"}, {"clock": "2026-10-13T09:30:00+07:00", "fires": "?"}, {"clock": "2026-10-13T11:00:00+07:00", "fires": "?"}], "title": "A reminder set off by time alone", "zone": "+07:00"}
+
+-- result_corrected_to_critical {"facts": {"as_in": "critical_result_recorded"}, "form": "example", "kind": "react", "not_asked": "starting facts only, for the examples that use them through as_in", "zone": "+07:00"}
+
+-- start {"form": "property", "type": {"type": "instant"}}
+

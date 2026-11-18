@@ -1,0 +1,359 @@
+{
+ "a_purchase_order_goes_out": {
+  "domain": "between organisations",
+  "facts": {
+   "recorded": "2026-11-02T08:00:00+07:00",
+   "rows": [
+    {
+     "entity": "sinar",
+     "label": "a1",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Partner"
+     }
+    },
+    {
+     "entity": "sinar",
+     "label": "a2",
+     "property": "account_number",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "ACC-204"
+     }
+    },
+    {
+     "entity": "sinar",
+     "label": "a3",
+     "property": "orders_address",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "https://sinar.example/in/orders"
+     }
+    },
+    {
+     "entity": "tent",
+     "label": "a4",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "tent",
+     "label": "a5",
+     "property": "code",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "TENT-4P"
+     }
+    },
+    {
+     "entity": "tent",
+     "label": "a6",
+     "property": "supplier_code",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "S-100"
+     }
+    },
+    {
+     "entity": "stove",
+     "label": "a7",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "stove",
+     "label": "a8",
+     "property": "code",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "STOVE-2"
+     }
+    },
+    {
+     "entity": "stove",
+     "label": "a9",
+     "property": "supplier_code",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "S-230"
+     }
+    },
+    {
+     "entity": "lamp",
+     "label": "a10",
+     "property": "type",
+     "valid": "2026-10-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "lamp",
+     "label": "a11",
+     "property": "code",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "LAMP-1"
+     }
+    },
+    {
+     "entity": "lamp",
+     "label": "a12",
+     "property": "supplier_code",
+     "valid": "2026-10-01",
+     "value": {
+      "text": "S-310"
+     }
+    },
+    {
+     "entity": "po_77",
+     "label": "a13",
+     "property": "type",
+     "valid": "2026-11-02",
+     "value": {
+      "concept": "PurchaseOrder"
+     }
+    },
+    {
+     "entity": "po_77",
+     "label": "a14",
+     "property": "document_number",
+     "valid": "2026-11-02",
+     "value": {
+      "text": "PO-77"
+     }
+    },
+    {
+     "entity": "po_77",
+     "label": "a15",
+     "property": "supplier",
+     "valid": "2026-11-02",
+     "value": {
+      "entity": "sinar"
+     }
+    },
+    {
+     "entity": "po_77",
+     "label": "a16",
+     "property": "ordered",
+     "valid": "2026-11-02",
+     "value": {
+      "date": "2026-11-02"
+     }
+    },
+    {
+     "entity": "pl_1",
+     "label": "a17",
+     "property": "type",
+     "valid": "2026-11-02",
+     "value": {
+      "concept": "PurchaseLine"
+     }
+    },
+    {
+     "entity": "pl_1",
+     "label": "a18",
+     "property": "purchase_order",
+     "valid": "2026-11-02",
+     "value": {
+      "entity": "po_77"
+     }
+    },
+    {
+     "entity": "pl_1",
+     "label": "a19",
+     "property": "item",
+     "valid": "2026-11-02",
+     "value": {
+      "entity": "tent"
+     }
+    },
+    {
+     "entity": "pl_1",
+     "label": "a20",
+     "property": "quantity",
+     "valid": "2026-11-02",
+     "value": {
+      "number": "10"
+     }
+    },
+    {
+     "entity": "pl_1",
+     "label": "a21",
+     "property": "price",
+     "valid": "2026-11-02",
+     "value": {
+      "number": "450000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "pl_2",
+     "label": "a22",
+     "property": "type",
+     "valid": "2026-11-02",
+     "value": {
+      "concept": "PurchaseLine"
+     }
+    },
+    {
+     "entity": "pl_2",
+     "label": "a23",
+     "property": "purchase_order",
+     "valid": "2026-11-02",
+     "value": {
+      "entity": "po_77"
+     }
+    },
+    {
+     "entity": "pl_2",
+     "label": "a24",
+     "property": "item",
+     "valid": "2026-11-02",
+     "value": {
+      "entity": "stove"
+     }
+    },
+    {
+     "entity": "pl_2",
+     "label": "a25",
+     "property": "quantity",
+     "valid": "2026-11-02",
+     "value": {
+      "number": "4"
+     }
+    },
+    {
+     "entity": "pl_2",
+     "label": "a26",
+     "property": "price",
+     "valid": "2026-11-02",
+     "value": {
+      "number": "275000.5",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "pl_3",
+     "label": "a27",
+     "property": "type",
+     "valid": "2026-11-02",
+     "value": {
+      "concept": "PurchaseLine"
+     }
+    },
+    {
+     "entity": "pl_3",
+     "label": "a28",
+     "property": "purchase_order",
+     "valid": "2026-11-02",
+     "value": {
+      "entity": "po_77"
+     }
+    },
+    {
+     "entity": "pl_3",
+     "label": "a29",
+     "property": "item",
+     "valid": "2026-11-02",
+     "value": {
+      "entity": "lamp"
+     }
+    },
+    {
+     "entity": "pl_3",
+     "label": "a30",
+     "property": "quantity",
+     "valid": "2026-11-02",
+     "value": {
+      "number": "25"
+     }
+    },
+    {
+     "entity": "pl_3",
+     "label": "a31",
+     "property": "price",
+     "valid": "2026-11-02",
+     "value": {
+      "number": "60000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "message_out",
+  "result": {
+   "address": {
+    "text": "https://sinar.example/in/orders"
+   },
+   "fields": {
+    "account": {
+     "text": "ACC-204"
+    },
+    "lines": [
+     {
+      "code": {
+       "text": "S-100"
+      },
+      "price": {
+       "number": "450000"
+      },
+      "quantity": {
+       "number": "10"
+      }
+     },
+     {
+      "code": {
+       "text": "S-230"
+      },
+      "price": {
+       "number": "275000.5"
+      },
+      "quantity": {
+       "number": "4"
+      }
+     },
+     {
+      "code": {
+       "text": "S-310"
+      },
+      "price": {
+       "number": "60000"
+      },
+      "quantity": {
+       "number": "25"
+      }
+     }
+    ],
+    "number": {
+     "text": "PO-77"
+    },
+    "ordered": {
+     "date": "2026-11-02"
+    }
+   },
+   "recipient": "sinar"
+  },
+  "send": {
+   "about": "po_77",
+   "at": "2026-11-02T09:00:00+07:00",
+   "mapping": "purchase_order_out"
+  },
+  "title": "The buyer: a purchase order with its lines",
+  "zone": "+07:00"
+ }
+}

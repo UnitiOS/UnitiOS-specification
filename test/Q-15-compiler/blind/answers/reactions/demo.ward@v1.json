@@ -1,0 +1,32 @@
+{
+ "reminder_one_hour_before": {
+  "domain": "clinic",
+  "facts": {
+   "as_in": "critical_result_recorded"
+  },
+  "form": "example",
+  "kind": "react",
+  "steps": [
+   {
+    "clock": "2026-10-13T08:30:00+07:00",
+    "fires": []
+   },
+   {
+    "clock": "2026-10-13T09:30:00+07:00",
+    "fires": [
+     {
+      "at": "2026-10-13T09:00:00+07:00",
+      "entity": "visit",
+      "reaction": "appointment_reminder"
+     }
+    ]
+   },
+   {
+    "clock": "2026-10-13T11:00:00+07:00",
+    "fires": []
+   }
+  ],
+  "title": "A reminder set off by time alone",
+  "zone": "+07:00"
+ }
+}

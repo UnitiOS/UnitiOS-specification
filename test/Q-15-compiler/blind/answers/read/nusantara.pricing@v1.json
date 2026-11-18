@@ -1,0 +1,379 @@
+{
+ "a_customer_sees_the_quote_and_not_the_item": {
+  "domain": "sales",
+  "facts": {
+   "as_in": "sales_staff_get_the_price_and_not_the_cost"
+  },
+  "form": "example",
+  "kind": "sees",
+  "questions": [
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "q1",
+    "result": {
+     "visible": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "q1",
+    "property": "amount",
+    "result": {
+     "visible": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "q1",
+    "property": "item_label",
+    "result": {
+     "visible": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "tent",
+    "result": {
+     "closed": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "tent",
+    "property": "price",
+    "result": {
+     "closed": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "q2",
+    "result": {
+     "closed": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "toko",
+    "property": "customer_name",
+    "result": {
+     "visible": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "warung",
+    "result": {
+     "closed": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "sinta",
+    "result": {
+     "closed": true
+    }
+   }
+  ],
+  "read_at": "2026-11-16",
+  "reader": "toko",
+  "title": "A customer is a reader: their own quote, and nothing behind it",
+  "zone": "+07:00"
+ },
+ "sales_staff_get_the_price_and_not_the_cost": {
+  "domain": "sales",
+  "facts": {
+   "recorded": "2026-11-02T09:00:00+07:00",
+   "rows": [
+    {
+     "entity": "sinta",
+     "label": "a1",
+     "property": "type",
+     "valid": "2026-11-01",
+     "value": {
+      "concept": "Staff"
+     }
+    },
+    {
+     "entity": "sinta",
+     "label": "a2",
+     "property": "staff_name",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "Sinta"
+     }
+    },
+    {
+     "entity": "sinta",
+     "label": "a3",
+     "property": "role",
+     "valid": "2026-11-01",
+     "value": {
+      "choice": "sales"
+     }
+    },
+    {
+     "entity": "pandu",
+     "label": "a4",
+     "property": "type",
+     "valid": "2026-11-01",
+     "value": {
+      "concept": "Staff"
+     }
+    },
+    {
+     "entity": "pandu",
+     "label": "a5",
+     "property": "staff_name",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "Pandu"
+     }
+    },
+    {
+     "entity": "pandu",
+     "label": "a6",
+     "property": "role",
+     "valid": "2026-11-01",
+     "value": {
+      "choice": "purchasing"
+     }
+    },
+    {
+     "entity": "toko",
+     "label": "a7",
+     "property": "type",
+     "valid": "2026-11-01",
+     "value": {
+      "concept": "Customer"
+     }
+    },
+    {
+     "entity": "toko",
+     "label": "a8",
+     "property": "customer_name",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "Toko Maju"
+     }
+    },
+    {
+     "entity": "toko",
+     "label": "a9",
+     "property": "contact_email",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "beli@tokomaju.example"
+     }
+    },
+    {
+     "entity": "warung",
+     "label": "a10",
+     "property": "type",
+     "valid": "2026-11-01",
+     "value": {
+      "concept": "Customer"
+     }
+    },
+    {
+     "entity": "warung",
+     "label": "a11",
+     "property": "customer_name",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "Warung Sejahtera"
+     }
+    },
+    {
+     "entity": "warung",
+     "label": "a12",
+     "property": "contact_email",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "halo@warung.example"
+     }
+    },
+    {
+     "entity": "tent",
+     "label": "a13",
+     "property": "type",
+     "valid": "2026-11-01",
+     "value": {
+      "concept": "Item"
+     }
+    },
+    {
+     "entity": "tent",
+     "label": "a14",
+     "property": "item_name",
+     "valid": "2026-11-01",
+     "value": {
+      "text": "Tent 4P"
+     }
+    },
+    {
+     "entity": "tent",
+     "label": "a15",
+     "property": "cost",
+     "valid": "2026-11-01",
+     "value": {
+      "number": "80000",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    },
+    {
+     "entity": "tent",
+     "label": "a16",
+     "property": "markup",
+     "valid": "2026-11-01",
+     "value": {
+      "number": "1.25"
+     }
+    },
+    {
+     "entity": "q1",
+     "label": "a17",
+     "property": "type",
+     "valid": "2026-11-01",
+     "value": {
+      "concept": "Quote"
+     }
+    },
+    {
+     "entity": "q1",
+     "label": "a18",
+     "property": "customer",
+     "valid": "2026-11-01",
+     "value": {
+      "entity": "toko"
+     }
+    },
+    {
+     "entity": "q1",
+     "label": "a19",
+     "property": "item",
+     "valid": "2026-11-01",
+     "value": {
+      "entity": "tent"
+     }
+    },
+    {
+     "entity": "q2",
+     "label": "a20",
+     "property": "type",
+     "valid": "2026-11-01",
+     "value": {
+      "concept": "Quote"
+     }
+    },
+    {
+     "entity": "q2",
+     "label": "a21",
+     "property": "customer",
+     "valid": "2026-11-01",
+     "value": {
+      "entity": "warung"
+     }
+    },
+    {
+     "entity": "q2",
+     "label": "a22",
+     "property": "item",
+     "valid": "2026-11-01",
+     "value": {
+      "entity": "tent"
+     }
+    }
+   ]
+  },
+  "form": "example",
+  "kind": "sees",
+  "questions": [
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "tent",
+    "result": {
+     "visible": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "tent",
+    "property": "price",
+    "result": {
+     "visible": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "tent",
+    "property": "cost",
+    "result": {
+     "closed": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "tent",
+    "property": "markup",
+    "result": {
+     "closed": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "tent",
+    "property": "item_name",
+    "result": {
+     "visible": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "q1",
+    "property": "amount",
+    "result": {
+     "visible": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "toko",
+    "property": "customer_name",
+    "result": {
+     "visible": true
+    }
+   },
+   {
+    "R": "2026-11-16",
+    "T": "2026-11-16",
+    "entity": "pandu",
+    "result": {
+     "visible": true
+    }
+   }
+  ],
+  "read_at": "2026-11-16",
+  "reader": "sinta",
+  "title": "A computed value is open, and what it reads is closed",
+  "zone": "+07:00"
+ }
+}
