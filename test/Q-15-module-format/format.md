@@ -574,7 +574,7 @@ The four variants the decision asks for, each in [`samples/reactions/`](samples/
 | Late knowledge | A step that is an action with an earlier valid time; the firing marked `late`, or none | `receipt_corrected`, `appointment_learned_late` |
 | Does not fire when a version is installed | Starting facts for which the condition is yes already; the clock run; an empty list | `already_overdue_at_the_start` |
 
-**What can be run today.** No part of the system runs a reaction yet, and in the prototype this form is compiled only (D-127). A condition is an ordinary rule, so the standard's reference calculator answers it at the times an example names. [`tool/reactions.py`](tool/reactions.py) checks, from "a reaction fires when its condition goes from not yes to yes" alone:
+**What can be run today.** No part of the system runs a reaction yet, and in the prototype this form was then to be compiled only (D-127; since D-133, run as far as its meaning is decided). A condition is an ordinary rule, so the standard's reference calculator answers it at the times an example names. [`tool/reactions.py`](tool/reactions.py) checks, from "a reaction fires when its condition goes from not yes to yes" alone:
 
 | # | Check |
 |---|---|

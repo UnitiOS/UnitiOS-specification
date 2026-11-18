@@ -10,7 +10,7 @@
 
 ## What is built
 
-A mini evaluator in Rust. Not product code; discarded when the session closes (D-112).
+A mini evaluator in Rust. Not product code; *since D-135* kept as a reference when the session closes.
 
 | Part | Content |
 |---|---|

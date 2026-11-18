@@ -9,7 +9,7 @@
 *(D-03)*
 
 - **As few tests as possible, and mostly mechanical.**
-- **"Correct" for v1** means: the standard's conformance tests ([`conformance/`](../../uniti-standard/conformance/README.md)), plus the mechanical tests each component file lists.
+- **"Correct" for v1** means *(D-132, which widened D-03)*: the standard's conformance tests ([`conformance/`](../../uniti-standard/conformance/README.md)); **the system's conformance suite** — for each of the system's own forms, a suite of examples as its contract, with a reference judge and the same proofs, **to the same bar as the standard's forms**; and the mechanical tests each component file lists. A part of a form whose meaning is not decided yet is tested to the same bar once it is decided.
 - **No separate test projects**, reference cases, pilot organisations, or evaluation tracks (D-02).
 - **One exception:** when a decision truly cannot be made by analysis, a small, time-boxed mechanical check is allowed, in [`test/`](../test/README.md) under its rules. Otherwise the decision is made by analysis and the risk is written down.
 - **Added by D-49: speed and load are measured, as part of the mechanical tests** — not a new test track, and no longer left to analysis alone:
@@ -27,12 +27,14 @@
   |---|---|---|
   | When a check is made | Only when analysis cannot decide | Also to **confirm** an analysis, and to **compare choices** side by side |
   | Number of checks | One per question | Several per question |
-  | Code | Discarded after its check | **Shared tools** (a data generator, measuring tools) reused across checks until the session closes; never product code |
+  | Code | Discarded after its check | **Shared tools** (a data generator, measuring tools) reused across checks until the session closes; never product code. *Since D-135:* kept as a reference when the session closes, not discarded |
   | Scope | One question | **Kept:** each check names its question, its time limit, and its failure criterion before it starts |
-  | What is touched | — | Only the core already designed: the kernel, the write gate, the evaluator, the graph's compiler |
+  | What is touched | — | Only the core already designed: the kernel, the write gate, the evaluator, the graph's compiler. *Since D-133:* for correctness, stand-ins for components not designed apply only what is decided; their speed is not measured (D-134) |
   | Result | A decision in the specification | **Kept:** decisions and numbers, never a prototype |
 
   When the session closes, D-03 holds again unchanged.
+- **Added by D-135: the results of the session's checks are kept**, not discarded. The example documents with their expected results become the system's conformance suite (D-132), placed in the specification with their forms; the Python judges stay as its **reference judge** — where they differ from the specification, the specification wins; the translator from the standard's notation stays. The Rust prototype is kept in git **as a reference, never the starting code base of v1** (D-02).
+  **The method of proof**, from [the module format](../test/Q-15-module-format/README.md): there and back, with the meaning and the fingerprint unchanged; every example giving the same result on the reference judge; one writing, whatever the order of keys and the spacing; and faults planted on purpose, which the proofs must catch.
 - **Added by D-14:** the outside agent's capability is tested, and must pass, as a completion criterion of v1 ([§1](1-scope.md#when-v1-is-done), criterion 8). This is the one test beyond the mechanical tests.
 
 ### Reference loads
@@ -98,7 +100,7 @@ Sources: [HCSC at a glance 2024](https://www.hcsc.com/documents/hcsc-glance_2024
 | Correct first | A result different from the reference calculator is a failure, however fast ([plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), S4) |
 | Where the joint session measures *(D-124)* | The reference machines above stay the reference. The session has **one machine only** (10 cores, about 48 GB, a consumer SSD) and **at most 3 hours per process**: it is limited to 4 cores and 16 GB for Nusantara; the insurer's numbers are **estimates from a curve**, not proofs — [C1, result of part S4](3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench) |
 | What the session's machine cannot judge *(D-130)* | **A longest time.** The machine is a desktop PC with Linux in a virtual machine: a thread with no memory and no work is stopped for 10 – 11 ms now and then (measured in [the gate for Rust](../test/Q-15-rust-gate/README.md#the-pauses)). So on this machine speed and pauses are stated as **shares** — 99 in 100; for pauses, 9,999 in 10,000 actions within 1 ms with about 30 GB in memory — and **set against a control** run on the same machine. The longest pause is measured in the load test at the insurer's scale in full ([stage 3 above](#testing)) |
-| Headroom *(D-124)* | The read gate and reactions are not in the prototype, and both add work per read and per write: a target must be met with room to spare |
+| Headroom *(D-124)* | The read gate and reactions are not measured in the prototype (their correctness is run, D-133), and both add work per read and per write: a target must be met with room to spare. *D-134:* **the targets for reading count as met only after the read gate is designed and its read rules measured** |
 
 Anchors (sources): Nielsen's limits — 0.1 second feels instant, 1 second keeps the flow of thought, 10 seconds holds attention — so if a person may wait 1 second, the core gets about 200 ms; CAQH CORE allows a real-time check of cover 20 seconds for the round trip, with 4 seconds or less per hop recommended — the tight targets come from people, not partners; the median monthly close takes about 6 calendar days (APQC, 2017) — the system must not be what slows it.
 

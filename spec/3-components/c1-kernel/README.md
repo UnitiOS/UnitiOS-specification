@@ -231,7 +231,7 @@ Why now: the six components still to design stand on this core, so a core that c
 | Long targets | Measured on a slice and computed — the valuation of 3 million policies from 30,000 — with the rate measured at several levels of filling, since it may fall as data grows |
 | The insurer's scale | **An estimate from a curve, not a proof.** Sizes above Nusantara's volume, with memory limited so that the data stays about ten times the memory, as at the insurer |
 | The full test | **An open risk with a trigger:** the insurer's scale on a reference machine is tested **before v1 is offered to a large organisation**. If it misses, only the technology of storage is reopened — it sits behind the kernel's doors |
-| Headroom | The prototype's numbers are too good: the read gate and reactions are not in it, and both add work per read and per write. A target must be met with room to spare |
+| Headroom | The prototype's numbers are too good: the read gate and reactions are not measured in it (their correctness is run, D-133), and both add work per read and per write. A target must be met with room to spare. *D-134:* the targets for reading count as met only after the read gate is designed and its read rules measured |
 
 Not provable on this machine: work in parallel on 32 cores (a curve from 1 to 10 only); files and databases at the scale of terabytes — the weak point of stack B; the real speed of writing and reading over billions of facts. **A or B is judged by the slope of the curve**, not by absolute numbers at a small size, where PostgreSQL is at ease.
 
@@ -240,14 +240,14 @@ Not provable on this machine: work in parallel on 32 cores (a curve from 1 to 10
 | Step | Content | Budget |
 |---|---|---|
 | 1. The gate for Rust | The exact number type and the reader of rules, against thresholds (D-126). **Passed 13 Nov 2026** (D-129) | 1 day |
-| 2. The module format | A draft format in JSON per form, the translator from the standard's notation, the five guards (D-127) | 1.5 days |
-| 3. The small compiler | The standard's forms first, until it reads as the Python reader does; then the system's forms one at a time (D-127) | 2 days |
+| 2. The module format | A draft format in JSON per form, the translator from the standard's notation, the five guards (D-127). **Passed 18 Nov 2026** (D-131), in about 2 days | 1.5 days |
+| 3. The small compiler | The standard's forms first, until it reads as the Python reader does; then the system's forms one at a time (D-127), to the same bar (D-132): mappings, read rules, and agent workflows run in full, reactions as far as decided (D-133) | 2 days |
 | 4. The core | The kernel on stack B, the write gate, the evaluator, and the judge of correctness | 3.5 days |
 | 5. Measuring | Synthetic data, measuring tools, Nusantara's volume, then the curve | 2 days |
-| 6. Deciding | The stack, which format enters the specification, closing | 1 day |
+| 6. Deciding | The stack, which format enters the specification, closing. *D-135:* the system's conformance suite placed with its forms; the holes of the draft moved to the components that own them | 1 day |
 | **Total** | | **about 11 working days** |
 
-**The brake:** a step that passes 1.5 times its budget stops, and one of three is chosen — cut its content, extend it once, or decide with the numbers at hand. The code is discarded when the session closes (D-112).
+**The brake:** a step that passes 1.5 times its budget stops, and one of three is chosen — cut its content, extend it once, or decide with the numbers at hand. *Changed by D-135:* the code is kept as a reference when the session closes — the Python judges as the reference judge of the system's forms, the Rust prototype in git, never the starting code base of v1.
 
 **The language: Rust, tried directly** *(D-126; changes D-123)*. Fareza: no need to weigh Go; an alternative is tried only if Rust fails. The small check of S3 becomes **the first gate**, specified in [`test/Q-15-rust-gate/README.md`](../../../test/Q-15-rust-gate/README.md): identical to Python's exact fractions on the same test data; at least 1 million evaluations of a simple rule a second per core; at most 100 bytes per kept value; no pause longer than 10 ms with about 30 GB in memory; built and passing within its budget. One formula with compound interest over 360 steps is measured too — the fractions of a life valuation swell to hundreds of digits, where the fast path for small numbers no longer serves; a question no one has answered, not a fault of the standard.
 
@@ -267,15 +267,16 @@ Not provable on this machine: work in parallel on 32 cores (a curve from 1 to 10
 - **Rust stays "tried directly"**: the gate shows the language can be used; S8 confirms it.
 - What the gate showed for the evaluator is noted [there](../c3-evaluator.md#for-the-joint-session-on-storage-and-speed).
 
-**Modules and the compiler** *(D-127)* — the module text is **JSON**; the compiler is written in Rust; the translator from the standard's notation is a Python tool on the reference calculator's reader. Decided in [the graph's shape](../c2-model-store/02-shape.md#module-text), with the five guards of the format. In the prototype the compiler is tested in **three tiers**:
+**Modules and the compiler** *(D-127)* — the module text is **JSON**; the compiler is written in Rust; the translator from the standard's notation is a Python tool on the reference calculator's reader. Decided in [the graph's shape](../c2-model-store/02-shape.md#module-text), with the five guards of the format. In the prototype the compiler is tested in **three tiers** *(changed by D-133)*:
 
 | Tier | Forms | How far |
 |---|---|---|
-| **1. Run in full** | The standard's forms; the extensions of the rule language; kinds of action; settings; several modules in one set, with contributions; a question about the past with the rules of the past; examples as proof | From the document to the result |
-| **2. Compiled only** | Reactions, read rules, mappings, agent workflows | Written, checked, and built into structures; the conditions of reactions followed by the evaluator. Not run: their components are not designed |
+| **1. Run in full** | The standard's forms; the extensions of the rule language; kinds of action; settings; several modules in one set, with contributions; a question about the past with the rules of the past; examples as proof. *Since D-133:* **mappings, read rules, and agent workflows** — where their component is not designed, by a stand-in that applies only what is decided — and **reactions as far as their meaning is decided** | From the document to the result. Correctness only for the forms run by a stand-in; the speed of read rules waits for the read gate (D-134) |
+| **2. Compiled only** | The parts of reactions whose meaning is not decided — among them a period, "skip", and whether "not computable" arms a reaction again. *Before D-133:* reactions, read rules, mappings, agent workflows | Written, checked, and built into structures. Not run: they wait for the reactions and clock |
 | **3. Not included** | Freezing and installing modules, the Studio, the base modules | Wait for their design |
 
 - **Why not the standard's forms alone** (Fareza: not realistic): those are proved twice already, by the PoC and the reference calculator. What is unproved is ours — the structured document, the new forms, and the promise that a form is added without changing the old ones. For speed, the standard's forms mostly suffice, except the extensions of the rule language, which make the evaluator much harder ([the graph, rules](../c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints)).
+- *(D-132)* **The same bar:** the system's forms are tested as the standard's are — each with a suite of examples as its contract, a reference judge, and the same proofs; not set aside because the standard does not hold them.
 - **Order:** the standard's forms first, until they pass; then ours, one at a time. If the brake falls, the step stops with a clear list of what is proved.
 - **Measured for the graph's technology:** the memory of a compiled model, the time to compile, one model shared by organisations with the same set.
 
@@ -287,7 +288,7 @@ Not provable on this machine: work in parallel on 32 cores (a curve from 1 to 10
 | **Knobs** | Most come from the [reference loads](../../6-implementation.md#reference-loads). Added, as assumptions: **backdated corrections are 2% of actions** — 70% within 30 days, 25% within a year, 5% beyond; 0.5% and 10% are run at Nusantara's volume only (Claude's reading, put to Fareza) |
 | **Sizes** | Nusantara's volume — about 6.5 million actions; then **15 and 30 million** for the curve |
 | **The judge, a ladder** | (1) the standard's conformance cases; (2) the Python calculator on a sample of about 1,000 questions over the synthetic data, **half of them hard cases** the generator marks — backdated corrections, corrections of corrections, retractions, redaction, hot items, long histories; (3) the slow path against the fast paths, over all data — kept values and the two-range cards answer as a calculation straight from the facts; (4) a replay in order — writing in parallel gives what one at a time gives, and rebuilding gives what following the stream gives. Python vouches for the slow path; the slow path vouches for the fast ones |
-| **The judge of our own forms** | The Python calculator reads the standard only. For the system's forms the judge is **the examples inside the modules**, their expected results written before the prototype runs — in the words of the business, so Fareza can check them without reading code |
+| **The judge of our own forms** | The Python calculator reads the standard only. For the system's forms the judge is **the examples inside the modules**, their expected results written before the prototype runs — in the words of the business, so Fareza can check them without reading code. *Since D-132 and D-135:* also the Python judges of [the module format](../../../test/Q-15-module-format/README.md), kept as the reference judge of the system's forms |
 | **The judge is tested** | Three to five faults are planted in the prototype on purpose; a judge that misses one is blind |
 | **When results differ** | An expected result is never changed to pass. Each difference is classed: a fault of the prototype, of the Python calculator, of the generator, or a hole in the standard — recorded in [`standard-findings.md`](../../../standard-findings.md) |
 | **Tools** | Everything runs **on Linux, in Docker**, with limits on cores and memory. **The speed of the disk is measured first** — the path of writing rests on one wait for the disk, guessed at 1–3 ms, and a consumer SSD behind a virtual disk may differ much from a server — and the numbers of writing are stated against it. Three tools: a player of load (the file of actions at a set rate, with mixed reads), a timer (99 of 100 requests under what), and a sheet of results per run |

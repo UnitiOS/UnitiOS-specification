@@ -59,7 +59,7 @@ Tested on five situations (30–31 Oct 2026): authoring and freezing in Communit
 |---|---|
 | 1 | **Every module states the versions of the forms it uses** (point 5 above): a format found lacking gets a new version, and old modules stay readable |
 | 2 | **A draft first, the specification later.** The exact format of each form — today decided as a list of parts, in the four boxes of part C — is written as a draft of the check; it enters the specification only after it has proved itself and Fareza asks |
-| 3 | **Tested on cases from many domains:** every module of the standard's conformance cases is translated into the format, and its results must stay exactly the same |
+| 3 | **Tested on cases from many domains:** every module of the standard's conformance cases is translated into the format, and its results must stay exactly the same; *(D-132)* the system's own forms to the same bar, on their own suite of examples |
 | 4 | **There and back:** from the standard's notation to the document and back to the view, the meaning must not change, and the fingerprint must always be the same |
 | 5 | **Fareza sees the draft as cards and examples** before the compiler uses it |
 
@@ -148,4 +148,4 @@ Compared with other systems (31 Oct 2026): Salesforce keeps metadata per tenant 
 
 - **The largest risk is the intermediate representation, not the compiler.** Box (c), "structure", for each form in part C **is the design of the intermediate representation**, one form at a time — where the care goes.
 - **C3 reads the same intermediate representation** and must never interpret rules on its own (one judge, D-52); "meaning never changes silently" holds for the evaluator too.
-- *(D-127)* **The compiler is written in the language of the core** — Rust, tried directly (D-126) — since the evaluator reads the compiled model straight from memory, and one compiler serves everything (D-60, point 5). It is not critical in speed, so it gets no contest of languages of its own. A small compiler is tested in the prototype of the joint session, in three tiers: [C1, result of part S4](../c1-kernel/README.md#result-of-part-s4--the-test-bench).
+- *(D-127)* **The compiler is written in the language of the core** — Rust, tried directly (D-126) — since the evaluator reads the compiled model straight from memory, and one compiler serves everything (D-60, point 5). It is not critical in speed, so it gets no contest of languages of its own. A small compiler is tested in the prototype of the joint session, in three tiers (changed by D-133): [C1, result of part S4](../c1-kernel/README.md#result-of-part-s4--the-test-bench).

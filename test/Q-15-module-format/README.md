@@ -5,12 +5,12 @@
 | **Question** | Q-15, language and stack ([§5](../../spec/5-technology.md#open)): does the module text in JSON hold every form of content without changing its meaning? Confirms the analysis behind the choice of JSON ([the graph's shape](../../spec/3-components/c2-model-store/02-shape.md#module-text), D-127) |
 | **Serves** | The joint session on storage and speed, step 2 of its [six steps](../../spec/3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench) (D-125, D-127) |
 | **Time limit** | 1.5 working days; the brake falls at 2.25 days. With all the system's forms drafted in this step (below), Claude's rough estimate is 2 days |
-| **Date** | Started 14 Nov 2026. The standard's forms run 14 Nov 2026, and again the same day with named facts. Of the system's forms, the mark for settings and the kind of action are drafted and run, and five holes of the kind of action were worked through and run the same day; the extensions of the rule language drafted and run the same day; the reaction drafted the same day, its conditions run; the mappings drafted the same day, applied by a stand-in; the read rule drafted 16 Nov 2026, applied by a stand-in; the agent workflow drafted the same day, applied by a stand-in. **All seven of the system's forms are drafted** |
+| **Date** | Started 14 Nov 2026. The standard's forms run 14 Nov 2026, and again the same day with named facts. Of the system's forms, the mark for settings and the kind of action are drafted and run, and five holes of the kind of action were worked through and run the same day; the extensions of the rule language drafted and run the same day; the reaction drafted the same day, its conditions run; the mappings drafted the same day, applied by a stand-in; the read rule drafted 16 Nov 2026, applied by a stand-in; the agent workflow drafted the same day, applied by a stand-in. **All seven of the system's forms are drafted.** **Passed 18 Nov 2026** ([verdict](#verdict), D-131) |
 | **Failure criterion** | Any of the seven proofs below shows a difference; or the translator meets something in the standard's cases that the document cannot hold; or Fareza rejects the cards |
 
 ## What is built
 
-Tools in Python, on the standard's reference calculator. Not product code; discarded when the session closes (D-112).
+Tools in Python, on the standard's reference calculator. Not product code. *Since D-135:* kept after the session — the tools as the reference judge of the system's forms, the documents with their examples as the system's conformance suite.
 
 | Part | Content |
 |---|---|
@@ -237,7 +237,7 @@ The holes are listed in [`format.md`](format.md#holes-of-the-extensions).
 
 ## Result — the system's forms: the reaction
 
-Run 14 Nov 2026. A reaction has no notation, so there is no "there and back"; and **no part of the system runs a reaction yet** — the reactions and clock are not designed, and in the prototype this form is compiled only (D-127). So no engine was built here: it would have decided the meaning of a period, of late knowledge, and of a window by itself. What can be run is the condition, an ordinary yes/no rule: the reference calculator answers it at the times an example names. Four documents, in domains chosen before the run. Their plain parts were written in the notation and translated; the reaction cards and the examples were added by hand. The times and values expected were worked out by hand, before the run.
+Run 14 Nov 2026. A reaction has no notation, so there is no "there and back"; and **no part of the system runs a reaction yet** — the reactions and clock are not designed, and in the prototype this form was then to be compiled only (D-127; since D-133, run as far as its meaning is decided). So no engine was built here: it would have decided the meaning of a period, of late knowledge, and of a window by itself. What can be run is the condition, an ordinary yes/no rule: the reference calculator answers it at the times an example names. Four documents, in domains chosen before the run. Their plain parts were written in the notation and translated; the reaction cards and the examples were added by hand. The times and values expected were worked out by hand, before the run.
 
 | Document | Domain | What it tries |
 |---|---|---|
@@ -447,9 +447,24 @@ Where the work stands on 16 Nov 2026, for the session that takes it up.
 | 2 | Handed to the mappings, and still open after them ([holes of the mappings](format.md#holes-of-the-mappings)): a message of a constraint that holds values (hole 24); `text` of an instant (hole 25). The release of a message with the recipient as reader was tried with the read rule; what stays open there is a computed property that gives a personal value ([holes of the read rule](format.md#holes-of-the-read-rule), hole 16) | The evaluator and the write gate; rules; the compiler |
 | 3 | The example that expects a rejection by a constraint; the label unique along "facts as in"; the kind of a fact's value checked against its property | Step 3, the compiler |
 | 4 | Left open by the read rule, and for Fareza to weigh ([holes of the read rule](format.md#holes-of-the-read-rule)): a vendor's module cannot keep an ordinary property narrower than its concept (hole 13); a closing that cannot tell closes for everyone (hole 14) | Read rules |
-| 5 | The verdict of the check, and what of the draft enters the specification | Fareza's: all seven forms are drafted; next |
+| 5 | What of the draft enters the specification; where the conformance suite is kept; the holes moved to the components that own them | Step 6 (D-131, D-135). The check itself passed: [verdict](#verdict) |
 
 **How the work is done here** — agreed with Fareza during this check: the yardstick is what the system needs, with the standard kept where it defines a result; a claim about the standard is run on the reference calculator where it can be; the specification is not touched, and what is new against a decision is listed in the result, not recorded.
+
+## Verdict
+
+*(D-131)* Judged by Fareza on 18 Nov 2026: **passed**.
+
+| Failure criterion | Result |
+|---|---|
+| Any proof shows a difference | None: seven proofs over the standard's forms, and the proofs of each of the system's seven forms |
+| The translator meets something in the standard's cases that the document cannot hold | Nothing, over 83 modules |
+| Fareza rejects the cards | Every card agreed |
+
+- **Time:** about 2 working days (14 and 16 Nov 2026), under the brake of 2.25.
+- **The draft is the input of step 3**, the small compiler; a change the compiler shows to be needed is put to Fareza first. What enters the specification is decided in step 6.
+- **Kept, not discarded** (D-135): the documents with their examples, as the system's conformance suite (D-132), and the tools, as its reference judge.
+- **The same bar** (D-132, D-133): in the prototype, mappings, read rules, and agent workflows are run in full, reactions as far as their meaning is decided; the speed of read rules waits for the read gate (D-134).
 
 ## How to run it again
 

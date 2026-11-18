@@ -90,7 +90,7 @@
 | Item | Decision |
 |---|---|
 | A reference case or pilot organisation as a work track | D-02 |
-| Test or evaluation projects beyond the standard's conformance tests and mechanical tests | D-02, D-03 |
+| Test or evaluation projects beyond the standard's conformance tests, the system's conformance suite (D-132), and mechanical tests | D-02, D-03 |
 | An end-user application or display beyond the API and MCP | D-07 |
 | An internal agent runtime, for now | D-08 |
 | A digital identity shared across organisations; linking the same person across organisations | D-17 |

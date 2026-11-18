@@ -17,8 +17,8 @@ A place for **short, time-boxed checks** allowed by D-03: only when a decision i
 
 - **Rule 1:** a check may also confirm an analysis, or compare choices side by side; several checks may answer one question. Each check still names its open question, and the part of the [session's plan](../spec/3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed) it serves.
 - **Rule 3:** a check also states its **failure criterion** before it starts.
-- **Rule 2:** tools shared by several checks (a data generator, measuring tools) are kept in one folder of their own, `shared/`, created when its first tool exists; reused until the session closes; never product code.
-- Only the core already designed is touched: the kernel, the write gate, the evaluator, the graph's compiler.
+- **Rule 2:** tools shared by several checks (a data generator, measuring tools) are kept in one folder of their own, `shared/`, created when its first tool exists; reused until the session closes; never product code. *Since D-135:* kept as a reference after the session, not discarded.
+- Only the core already designed is touched: the kernel, the write gate, the evaluator, the graph's compiler. *Since D-133:* for correctness, stand-ins for components not designed apply only what is decided; their speed is not measured (D-134).
 
 When the session closes, the rules above hold again unchanged.
 
@@ -27,4 +27,4 @@ When the session closes, the rules above hold again unchanged.
 | Check | Question | Status |
 |---|---|---|
 | [`Q-15-rust-gate/`](Q-15-rust-gate/README.md) | Can the core be written in Rust? Step 1 of the joint session's six steps (D-126) | **Passed**, run 13 Nov 2026 (D-129); the measure of pauses restated (D-130) |
-| [`Q-15-module-format/`](Q-15-module-format/README.md) | Does the module text in JSON hold every form without changing its meaning? Step 2 of the joint session's six steps (D-127) | **In progress**, started 14 Nov 2026. The standard's forms: seven proofs, no difference. The system's forms: the mark for settings and the kind of action drafted, with the rule from a call to facts; nine proofs, no difference, and the standard's reference calculator accepts the facts; the extensions of the rule language drafted, eight proofs, no difference; the reaction drafted, seven proofs, no difference, its conditions run and nothing fired; the mappings drafted, ten proofs, no difference, applied by a stand-in and nothing sent or received; the read rule drafted 16 Nov 2026, nine proofs, no difference, its conditions computed and combined by a stand-in and nothing filtered; the agent workflow drafted the same day, nine proofs, no difference, its fence applied by a stand-in and no agent woken. All seven forms drafted; the verdict is Fareza's |
+| [`Q-15-module-format/`](Q-15-module-format/README.md) | Does the module text in JSON hold every form without changing its meaning? Step 2 of the joint session's six steps (D-127) | **Passed** 18 Nov 2026 (D-131): the standard's forms, seven proofs, no difference; all seven of the system's forms drafted and proved, no difference. Its documents and tools kept as the system's conformance suite and reference judge (D-135) |
