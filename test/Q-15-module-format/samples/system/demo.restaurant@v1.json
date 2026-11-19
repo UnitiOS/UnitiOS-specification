@@ -1,8 +1,25 @@
 {
   "module": "demo/restaurant",
   "version": "v1",
-  "forms": {"module": "1", "action_kind": "1", "example": "1"},
+  "forms": {"module": "1", "concept": "1", "property": "1", "choice_list": "1", "applies_to": "1", "action_kind": "1", "example": "1"},
+  "applies_to": {
+    "TableOrder": {"table": {}},
+    "OrderLine": {"dish": {}, "quantity": {}, "order": {}},
+    "LineExtra": {"option": {}, "line": {}}
+  },
   "content": {
+    "TableOrder": {"form": "concept", "label": {"en": "Order at a table"}},
+    "OrderLine": {"form": "concept", "label": {"en": "Dish ordered"}},
+    "LineExtra": {"form": "concept", "label": {"en": "Extra asked for a dish"}},
+    "Table": {"form": "concept", "label": {"en": "Table"}},
+    "Dish": {"form": "concept", "label": {"en": "Dish"}},
+    "ExtraOption": {"form": "choice_list", "kind": "closed", "choices": ["no_onion", "extra_cheese"]},
+    "table": {"form": "property", "label": {"en": "Table"}, "type": {"type": "reference", "to": "Table"}},
+    "dish": {"form": "property", "label": {"en": "Dish"}, "type": {"type": "reference", "to": "Dish"}},
+    "quantity": {"form": "property", "label": {"en": "Quantity"}, "type": {"type": "number", "direction": "no_direction"}},
+    "order": {"form": "property", "label": {"en": "Order"}, "type": {"type": "reference", "to": "TableOrder"}},
+    "option": {"form": "property", "label": {"en": "Extra"}, "type": {"type": "choice", "to": "ExtraOption"}},
+    "line": {"form": "property", "label": {"en": "Dish ordered"}, "type": {"type": "reference", "to": "OrderLine"}},
     "take_order": {
       "form": "action_kind",
       "label": {"en": "Take an order at a table"},
@@ -29,6 +46,10 @@
       "title": "Two dishes, the first with two extras",
       "domain": "restaurant",
       "zone": "+07:00",
+      "facts": {"recorded": "2026-10-01", "rows": [
+        {"label": "f1", "entity": "table_4", "property": "type", "value": {"concept": "Table"}, "valid": "2026-10-01"},
+        {"label": "f2", "entity": "burger", "property": "type", "value": {"concept": "Dish"}, "valid": "2026-10-01"},
+        {"label": "f3", "entity": "iced_tea", "property": "type", "value": {"concept": "Dish"}, "valid": "2026-10-01"}]},
       "call": {
         "action_kind": "take_order",
         "recorded": "2026-10-12T19:05:00+07:00",

@@ -1,8 +1,18 @@
 {
   "module": "demo/work",
   "version": "v1",
-  "forms": {"module": "1", "concept": "1", "property": "1", "action_kind": "1", "example": "1"},
+  "forms": {"module": "1", "concept": "1", "property": "1", "choice_list": "1", "applies_to": "1", "action_kind": "1", "example": "1"},
+  "applies_to": {
+    "Team": {"members": {}},
+    "Shipment": {"driver": {}, "received_by": {}, "status": {}}
+  },
   "content": {
+    "Team": {"form": "concept", "label": {"en": "Team"}},
+    "Shipment": {"form": "concept", "label": {"en": "Shipment"}},
+    "ShipmentStatus": {"form": "choice_list", "kind": "closed", "choices": ["on_the_way", "delivered"]},
+    "driver": {"form": "property", "label": {"en": "Driver"}, "type": {"type": "reference", "to": "Person"}},
+    "received_by": {"form": "property", "label": {"en": "Received by"}, "type": {"type": "text"}},
+    "status": {"form": "property", "label": {"en": "Status"}, "type": {"type": "choice", "to": "ShipmentStatus"}},
     "Person": {"form": "concept", "label": {"en": "Person"}},
     "members": {
       "form": "property",
@@ -41,6 +51,9 @@
       "kind": "call",
       "title": "One more member",
       "domain": "organisation",
+      "facts": {"recorded": "2026-10-01", "rows": [
+        {"label": "f1", "entity": "support", "property": "type", "value": {"concept": "Team"}, "valid": "2026-10-01"},
+        {"label": "f2", "entity": "ana", "property": "type", "value": {"concept": "Person"}, "valid": "2026-10-01"}]},
       "call": {
         "action_kind": "add_member",
         "recorded": "2026-10-12T09:00:00+00:00",
@@ -104,6 +117,10 @@
       "kind": "call",
       "title": "Three shipments in one action",
       "domain": "logistics",
+      "facts": {"recorded": "2026-10-01", "rows": [
+        {"label": "f1", "entity": "s1", "property": "type", "value": {"concept": "Shipment"}, "valid": "2026-10-01"},
+        {"label": "f2", "entity": "s2", "property": "type", "value": {"concept": "Shipment"}, "valid": "2026-10-01"},
+        {"label": "f3", "entity": "s3", "property": "type", "value": {"concept": "Shipment"}, "valid": "2026-10-01"}]},
       "call": {
         "action_kind": "mark_delivered",
         "recorded": "2026-10-12T17:00:00+00:00",

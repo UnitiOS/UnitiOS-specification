@@ -1,9 +1,11 @@
 //! The core of the check Q-15-core: module → the small compiler →
 //! evaluator (stage 4.1). The compiler's sources are used as they are.
 //!
-//!   core compute <cases-root> <out.jsonl>
-//!       every compute example of every case, run on the compiled model;
-//!       one line per example, with the neutral answer to each question
+//!   core run <cases-root> <answers-folder>
+//!       every example of every case, run on the compiled model, one line
+//!       per example in the neutral form: compute (core.jsonl, and the sweep
+//!       in core-sweep.jsonl), accept and reject (core-actions.jsonl), and
+//!       calls of kinds of action (core-calls.jsonl)
 
 #![allow(dead_code)]
 
@@ -20,8 +22,10 @@ mod standard;
 #[path = "../../../Q-15-compiler/compiler/src/system.rs"]
 mod system;
 
+mod actions;
 mod eval;
 mod examples;
+mod gate;
 mod ops;
 mod store;
 mod value;
@@ -100,9 +104,21 @@ fn pools(root: &Path) -> Vec<(String, usize, Result<link::Pool, String>)> {
     out
 }
 
-fn compute(root: &Path, out: &Path) {
+fn write(out: &Path, file: &str, mut lines: Vec<String>) -> usize {
+    lines.sort();
+    let mut text = lines.join("\n");
+    text.push('\n');
+    fs::write(out.join(file), text).expect("the answers are written");
+    lines.len()
+}
+
+/// Every example of every case, by its kind: compute (with the sweep),
+/// accept and reject, and call.
+fn run(root: &Path, out: &Path) {
     let mut lines: Vec<String> = Vec::new();
     let mut sweeps: Vec<String> = Vec::new();
+    let mut actions: Vec<String> = Vec::new();
+    let mut calls: Vec<String> = Vec::new();
     for (case, n, pool) in pools(root) {
         let pool = match pool {
             Ok(p) => p,
@@ -114,6 +130,7 @@ fn compute(root: &Path, out: &Path) {
         };
         for m in 0..n {
             let module = pool.modules[m].full_name();
+            let whole = !pool.modules[m].applies_to.is_empty();
             let set = match eval::Set::new(&pool, m) {
                 Ok(s) => s,
                 Err(_) => {
@@ -121,36 +138,42 @@ fn compute(root: &Path, out: &Path) {
                     continue;
                 }
             };
+            let tag = |x: J| canonical(&x.with("case", J::s(&case)).with("module", J::s(&module)));
             for it in &pool.modules[m].content {
-                if it.kind != model::Kind::Example || it.card.get("kind").and_then(|k| k.as_str()) != Some("compute") {
+                if it.kind != model::Kind::Example {
                     continue;
                 }
-                let line = examples::run_compute(&set, m, &it.name, &it.card)
-                    .with("case", J::s(&case))
-                    .with("module", J::s(&module));
-                lines.push(canonical(&line));
-                if let Some(s) = examples::sweep(&set, m, &it.name, &it.card) {
-                    sweeps.push(canonical(&s.with("case", J::s(&case)).with("module", J::s(&module))));
+                match it.card.get("kind").and_then(|k| k.as_str()) {
+                    Some("compute") => {
+                        lines.push(tag(examples::run_compute(&set, m, &it.name, &it.card)));
+                        if let Some(s) = examples::sweep(&set, m, &it.name, &it.card) {
+                            sweeps.push(tag(s));
+                        }
+                    }
+                    Some("accept" | "reject") => actions.push(tag(actions::run_action(&set, m, &it.name, &it.card))),
+                    Some("call") => calls.push(tag(actions::run_call(&set, m, &it.name, &it.card, whole))),
+                    _ => {}
                 }
             }
         }
     }
-    lines.sort();
-    let mut text = lines.join("\n");
-    text.push('\n');
-    fs::write(out, text).expect("the answers are written");
-    sweeps.sort();
     let questions: usize = sweeps.iter().map(|l| l.matches("\"property\":").count()).sum();
-    fs::write(out.with_file_name("core-sweep.jsonl"), sweeps.join("\n") + "\n").expect("the sweep is written");
-    println!("{} compute examples; the sweep: {} questions", lines.len(), questions);
+    let c = write(out, "core.jsonl", lines);
+    write(out, "core-sweep.jsonl", sweeps);
+    let a = write(out, "core-actions.jsonl", actions);
+    let k = write(out, "core-calls.jsonl", calls);
+    println!("{c} compute examples; the sweep: {questions} questions; {a} accept and reject; {k} calls");
 }
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(|s| s.as_str()) {
-        Some("compute") if args.len() == 4 => compute(Path::new(&args[2]), Path::new(&args[3])),
+        Some("run") if args.len() == 4 => {
+            fs::create_dir_all(&args[3]).expect("the folder of the answers");
+            run(Path::new(&args[2]), Path::new(&args[3]))
+        }
         _ => {
-            eprintln!("usage: core compute <cases-root> <out.jsonl>");
+            eprintln!("usage: core run <cases-root> <answers-folder>");
             std::process::exit(2);
         }
     }

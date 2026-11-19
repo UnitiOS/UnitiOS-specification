@@ -19,7 +19,7 @@ FORMAT = ROOT.parent / "Q-15-module-format"
 CASES = ROOT / "cases"
 
 # The system's samples, in the cases of step 3 (Q-15-compiler/tool/system_dump.py).
-SAMPLES = {"80-paper": ["paper.s1@v1.json"], "84-rules": "rules"}
+SAMPLES = {"80-paper": ["paper.s1@v1.json"], "84-rules": "rules", "85-system": "system"}
 
 
 def main() -> int:

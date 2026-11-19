@@ -142,23 +142,23 @@ Run 14 Nov 2026; run again the same day after five holes of the kind of action w
 | `demo.team` | Organisation | Every mode on a property with one value and on one with many: set, add, end, correct, retract; a list of values; "replace all"; a value set in the past |
 | `demo.registry` | Customer data, purchasing | A new entity of a narrower concept; a fixed value copied from the call; two values on one date; a merge of two records, its facts given as written |
 
-The last three are **whole**: they declare their concepts, properties, and what applies to what, so the standard's reference calculator can judge their facts.
+All seven are **whole**: they declare their concepts, properties, and what applies to what, so the standard's reference calculator can judge their facts. *`demo.payments`, `demo.restaurant`, and `demo.work` were made whole on 19 Nov 2026, in step 4 (Fareza's choice): the core cannot store a fact of a property no document declares. Added: their concepts, properties, and `applies_to`, and the starting facts of the entities a call finds. No expected result was changed.*
 
 | # | Proof | Compared | Different |
 |---|---|---|---|
 | S1 | Every document is well formed | 7 documents: 22 kinds of action, 3 settings, 36 examples | 0 |
 | S2 | One writing: other order of keys, other spacing | 7 documents | 0 |
-| S3 | The examples: the facts worked out from the declaration, the call, and the starting facts are exactly those the example states | 32 examples | 0 |
+| S3 | The examples: the facts worked out from the declaration, the call, and the starting facts are exactly those the example states | 35 examples | 0 |
 | S4 | A fault planted in a declaration makes an example fail | 407 faults | 0 not caught |
 | S5 | A call that does not fit its declaration, or the state it meets, is refused | 294 calls | 0 |
 | S6 | A document of the new forms that is not well formed is refused; a half-done draft is not | 29 and 1 | 0 |
 | S7 | The way back to the standard's notation refuses these documents, instead of dropping what it cannot write | 7 documents | 0 |
-| S8 | **The standard agrees.** Every call of a whole document, written as the action it becomes — each fact with its kind and its target —, is accepted by the reference calculator, the questions asked after it get the answers stated, and a call the example expects to be rejected is rejected by the rule it names | 3 documents, 26 examples, of which 2 rejections and 1 action as written | 0 |
+| S8 | **The standard agrees.** Every call of a whole document, written as the action it becomes — each fact with its kind and its target —, is accepted by the reference calculator, the questions asked after it get the answers stated, and a call the example expects to be rejected is rejected by the rule it names | 7 documents, 36 examples, of which 3 rejections and 1 action as written | 0 |
 | S9 | S8 can fail: with "in force" read as nothing on purpose, and with another rule named in a rejection, the reference calculator objects | 14 and 2 | 0 passed |
 
 **What S8 shows, and what it does not.** The rule [from a call to facts](format.md#from-a-call-to-facts) keeps every result the standard defines: a set becomes a statement or a replacement of the right fact, an end an ending, a correction keeps the date of what it corrects, and reading at two times gives what the example says — also for a value set in the past between two known values, and for a wrong correction undone. It does not show that the real system will follow the rule: the program that carries it out here is a stand-in, written beside the format by the same hand.
 
-**Not run here.** One example expects a rejection by a constraint; it needs the evaluator, so it waits for step 3. The four documents that are not whole are proved by S1 – S7 only.
+**Run again 19 Nov 2026**, after the three documents were made whole: S1 – S9 hold, with the numbers above. The example that expects a rejection by a constraint is judged by the reference calculator here, and by the core of step 4 (`../Q-15-core/`).
 
 **What the runs showed.**
 

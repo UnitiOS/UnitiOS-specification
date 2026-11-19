@@ -20,11 +20,13 @@ pub struct Run<'a> {
     pub entity_order: Vec<String>,
     pub labels: HashMap<String, usize>,
     pub facts: Vec<Fact>,
+    /// The value of each fact as its row writes it, for a call's result.
+    pub written: Vec<Option<J>>,
     pub actions: Vec<Action>,
     visited: Vec<String>,
 }
 
-fn s<'j>(x: &'j J, k: &str) -> Option<&'j str> {
+pub fn s<'j>(x: &'j J, k: &str) -> Option<&'j str> {
     x.get(k).and_then(|v| v.as_str())
 }
 
@@ -51,6 +53,7 @@ impl<'a> Run<'a> {
             entity_order: Vec::new(),
             labels: HashMap::new(),
             facts: Vec::new(),
+            written: Vec::new(),
             actions: Vec::new(),
             visited: Vec::new(),
         })
@@ -104,6 +107,7 @@ impl<'a> Run<'a> {
         for row in &rows {
             let fact = self.fact(row, recorded, None)?;
             self.facts.push(fact);
+            self.written.push(row.get("value").cloned());
         }
         Ok(())
     }
@@ -196,7 +200,7 @@ impl<'a> Run<'a> {
     }
 
     /// The value, read as its property's value type (appendix A §2.9).
-    fn parse_value(&mut self, v: &J, prop: At) -> R<Value> {
+    pub fn parse_value(&mut self, v: &J, prop: At) -> R<Value> {
         let vt = self.set.pool.item(prop).value_type.clone().unwrap();
         match vt.type_name.as_str() {
             "number" => {

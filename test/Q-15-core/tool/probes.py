@@ -121,8 +121,8 @@ EVALUATOR = {
 def main() -> int:
     out = ROOT / "probes" / "91-evaluator"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "probe.evaluator@v1.json").write_text(
-        json.dumps(EVALUATOR, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (out / "probe.evaluator@v1.json").write_bytes(
+        (json.dumps(EVALUATOR, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
     print("1 document, 5 examples")
     return 0
 

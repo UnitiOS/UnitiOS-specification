@@ -17,7 +17,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 STAGES = {"compute": ("core.jsonl", "reference.jsonl"),
-          "sweep": ("core-sweep.jsonl", "reference-sweep.jsonl")}
+          "sweep": ("core-sweep.jsonl", "reference-sweep.jsonl"),
+          "accept and reject": ("core-actions.jsonl", "reference-actions.jsonl"),
+          "calls": ("core-calls.jsonl", "reference-calls.jsonl")}
+
+
+def as_expected(stage: str, d: dict) -> bool:
+    """Criterion 1: the example gives the result it states."""
+    if stage == "sweep":
+        return True
+    if d.get("status") == "replaced":
+        return True
+    answers = all(a["as_expected"] for a in d.get("answers", []))
+    if stage == "compute":
+        return d.get("status") == "ran" and answers
+    if stage == "accept and reject":
+        return d.get("status") == "ran" and d["action_as_expected"] and answers
+    return d.get("status") == "ran" and d["as_expected"] and answers
 
 
 def key(d: dict) -> tuple:
@@ -40,9 +56,7 @@ def main() -> int:
         by_reference = {key(json.loads(x)): x for x in reference}
         differ = [k for k in sorted(set(by_core) | set(by_reference), key=str)
                   if by_core.get(k) != by_reference.get(k)]
-        not_expected = [k for k, x in by_core.items() if stage == "compute" and (
-                        json.loads(x).get("status") not in ("ran", "replaced")
-                        or not all(a["as_expected"] for a in json.loads(x).get("answers", [])))]
+        not_expected = [k for k, x in by_core.items() if not as_expected(stage, json.loads(x))]
         print(f"{stage}: {len(core)} examples by the core, {len(reference)} by the reference; "
               f"{len(differ)} differ; {len(not_expected)} not as expected")
         for k in differ[:15]:

@@ -1,8 +1,20 @@
 {
   "module": "demo/payments",
   "version": "v1",
-  "forms": {"module": "1", "action_kind": "1", "example": "1"},
+  "forms": {"module": "1", "concept": "1", "property": "1", "applies_to": "1", "action_kind": "1", "example": "1"},
+  "applies_to": {
+    "Payment": {"amount": {}, "invoice": {}, "customer": {}},
+    "Customer": {"outside_number": {}, "name": {}}
+  },
   "content": {
+    "Payment": {"form": "concept", "label": {"en": "Payment"}},
+    "Invoice": {"form": "concept", "label": {"en": "Invoice"}},
+    "Customer": {"form": "concept", "label": {"en": "Customer"}},
+    "amount": {"form": "property", "label": {"en": "Amount"}, "type": {"type": "number", "quantity": {"money": "1"}, "direction": "no_direction"}},
+    "invoice": {"form": "property", "label": {"en": "Invoice"}, "type": {"type": "reference", "to": "Invoice"}},
+    "customer": {"form": "property", "label": {"en": "Customer"}, "type": {"type": "reference", "to": "Customer"}},
+    "outside_number": {"form": "property", "label": {"en": "Number in the outside system"}, "type": {"type": "text"}},
+    "name": {"form": "property", "label": {"en": "Name"}, "type": {"type": "text"}},
     "record_payment": {
       "form": "action_kind",
       "label": {"en": "Record a payment"},
@@ -30,6 +42,9 @@
       "title": "The customer is found",
       "domain": "finance",
       "zone": "+07:00",
+      "facts": {"recorded": "2026-10-01", "rows": [
+        {"label": "f1", "entity": "inv_7", "property": "type", "value": {"concept": "Invoice"}, "valid": "2026-10-01"},
+        {"label": "f2", "entity": "budi", "property": "type", "value": {"concept": "Customer"}, "valid": "2026-10-01"}]},
       "call": {
         "action_kind": "record_payment",
         "recorded": "2026-11-01T10:00:00+07:00",
@@ -55,6 +70,8 @@
       "title": "The customer is created in the same action",
       "domain": "finance",
       "zone": "+07:00",
+      "facts": {"recorded": "2026-10-01", "rows": [
+        {"label": "f1", "entity": "inv_8", "property": "type", "value": {"concept": "Invoice"}, "valid": "2026-10-01"}]},
       "call": {
         "action_kind": "record_payment",
         "recorded": "2026-11-01T10:00:00+07:00",

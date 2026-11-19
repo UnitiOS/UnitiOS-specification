@@ -29,10 +29,14 @@ sys.path.insert(0, str(FORMAT_TOOL))
 import document as D            # noqa: E402
 import extensions as X          # noqa: E402
 import rule_extensions as RX    # noqa: E402
+import system_forms as SF       # noqa: E402
+import to_notation as N         # noqa: E402
+import from_notation as F       # noqa: E402
 from calculator import examples as E    # noqa: E402
 from calculator import values as V      # noqa: E402
 from calculator.compute import Evaluator, FactStore  # noqa: E402
 from calculator.reader import Property, Rule  # noqa: E402
+from calculator.constraints import check  # noqa: E402
 from calculator.module_set import ModuleSet  # noqa: E402
 
 CASES = ROOT / "cases"
@@ -146,12 +150,102 @@ def sweep(ms: ModuleSet, example) -> list | None:
     return out
 
 
+def neutral_rejections(rejections) -> list:
+    return sorted(({"at": neutral(p.at), "by": p.by, "entity": p.entity.identifier, "reason": p.reason}
+                   for p in rejections), key=D.canonical)
+
+
+def asks(run, store, k: int) -> list:
+    answers = []
+    while k < len(run.following):
+        result = run._ask(run.following[k], store)
+        ok = run._compare_result(run.following[k + 1], result) is None
+        answers.append(neutral_result(result) | {"as_expected": ok})
+        k += 2
+    return answers
+
+
+def run_action(ms: ModuleSet, example) -> tuple[str, dict]:
+    """As the core's run_action: an example of the kind accept or reject."""
+    out = {"rejections": [], "action_as_expected": False, "answers": []}
+    try:
+        run = E._Run(ms, example)
+        for keyword in ("kind", "title", "explanation"):
+            if keyword not in run.parts:
+                raise V.NotationError(f"example without {keyword} (PROOF-2)")
+        if "status" in run.parts and run.parts["status"].text() == "replaced":
+            return "replaced", out
+        store = FactStore(run.facts(), run.zone)
+        if run.parts["kind"].text() == "reject" and len(run.following) != 2:
+            raise V.NotationError("a reject example holds one action and one result")
+        action, action_facts = run._action(run.following[0])
+        rejections = check(ms, run.installed, store, action_facts, action)
+        out["rejections"] = neutral_rejections(rejections)
+        out["action_as_expected"] = run._compare_action(run.following[1], rejections) is None
+        if out["action_as_expected"]:
+            out["answers"] = asks(run, store.with_facts(action_facts), 2)
+        return "ran", out
+    except V.NotDefined:
+        return "not defined", out
+    except V.NotationError:
+        return "notation error", out
+    except NotImplementedError:
+        return "calculator limit", out
+
+
+def run_call(ms: ModuleSet, module, doc: dict, name: str) -> tuple[str, dict]:
+    """As the core's run_call: the facts of a call, worked out by the stand-in
+    of step 2 (`system_forms.expand`); for a whole document, the action they
+    become judged by the reference calculator, as step 2 judged it."""
+    out = {"recorded": [], "rejections": None, "as_expected": False, "answers": []}
+    example = doc["content"][name]
+    call = example["call"]
+    kind = doc["content"].get(call.get("action_kind"))
+    if kind is None or kind.get("form") != "action_kind":
+        return "notation error", out
+    rows, _, wrong = SF.expand(kind, call, SF.State(doc, example))
+    if wrong:
+        return "does not fit", out
+    out["recorded"] = sorted(rows, key=D.canonical)
+    result = call.get("result", {})
+    rows_ok = SF.bag(rows) == SF.bag(result["recorded"]) if "recorded" in result else True
+    if not SF.whole(doc):
+        out["as_expected"] = "recorded" in result and rows_ok
+        return "ran", out
+    try:
+        run = E._Run(ms, module.content[name])
+        store = FactStore(run.facts(), run.zone)
+        action, action_facts = run._action(run.following[0])
+        rejections = check(ms, run.installed, store, action_facts, action)
+        out["rejections"] = neutral_rejections(rejections)
+        action_ok = run._compare_action(run.following[1], rejections) is None
+        out["as_expected"] = action_ok and ("rejected_by" in result or rows_ok)
+        if action_ok:
+            out["answers"] = asks(run, store.with_facts(action_facts), 2)
+        return "ran", out
+    except V.NotDefined:
+        return "not defined", out
+    except V.NotationError:
+        return "notation error", out
+    except NotImplementedError:
+        return "calculator limit", out
+
+
 _read: dict[Path, tuple[list, dict]] = {}
 
 
 def read(f: Path) -> tuple[list, dict]:
+    """The modules of a document, for the reader: through the notation, the
+    side table holding what the notation cannot say (step 2); a document of
+    the system's forms as the standard writes it, every call written as the
+    action it becomes (`system_forms.as_the_standard_writes_it`)."""
     if f not in _read:
-        _read[f] = RX.read(json.loads(f.read_text(encoding="utf-8")))
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        try:
+            _read[f] = RX.read(doc)
+        except N.CannotWrite:
+            _read[f] = (F.read(N.module(SF.as_the_standard_writes_it(doc)), markdown=False),
+                        {"ordered": {}, "kinds": set(), "actions": {}})
     return _read[f]
 
 
@@ -159,7 +253,7 @@ def main() -> int:
     X.install()
     cases = sorted(d for d in CASES.iterdir() if d.is_dir())
     library = [d for d in cases if not d.name[0].isdigit()]
-    lines, sweeps = [], []
+    lines, sweeps, actions, calls = [], [], [], []
     for case in cases:
         own = sorted(case.glob("*.json"))
         files = own + [f for d in library if d != case for f in sorted(d.glob("*.json"))]
@@ -177,8 +271,19 @@ def main() -> int:
             doc = json.loads(f.read_text(encoding="utf-8"))
             module = next(m for m in ms.all_modules()
                           if m.address == doc["module"] and m.version == doc["version"])
+            tag = {"case": case.name, "example": None, "module": f"{doc['module']}@{doc['version']}"}
             for name, c in doc.get("content", {}).items():
-                if c.get("form") != "example" or c.get("kind") != "compute":
+                if c.get("form") != "example":
+                    continue
+                if c.get("kind") in ("accept", "reject"):
+                    status, out = run_action(ms, module.content[name])
+                    actions.append(D.canonical(out | tag | {"example": name, "status": status}).decode("utf-8"))
+                    continue
+                if c.get("kind") == "call":
+                    status, out = run_call(ms, module, doc, name)
+                    calls.append(D.canonical(out | tag | {"example": name, "status": status}).decode("utf-8"))
+                    continue
+                if c.get("kind") != "compute":
                     continue
                 status, answers = run_compute(ms, module.content[name])
                 lines.append(D.canonical({"answers": answers, "case": case.name, "example": name,
@@ -195,7 +300,10 @@ def main() -> int:
     (out / "reference.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
     sweeps.sort()
     (out / "reference-sweep.jsonl").write_text("\n".join(sweeps) + "\n", encoding="utf-8")
-    print(f"{len(lines)} compute examples; the sweep: {sum(len(json.loads(x)['sweep']) for x in sweeps)} questions")
+    for file, items in (("reference-actions.jsonl", actions), ("reference-calls.jsonl", calls)):
+        (out / file).write_text("\n".join(sorted(items)) + "\n", encoding="utf-8")
+    print(f"{len(lines)} compute examples; the sweep: {sum(len(json.loads(x)['sweep']) for x in sweeps)} questions; "
+          f"{len(actions)} accept and reject; {len(calls)} calls")
     return 0
 
 
