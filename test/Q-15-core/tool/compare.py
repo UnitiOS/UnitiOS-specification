@@ -19,18 +19,22 @@ ROOT = Path(__file__).resolve().parent.parent
 STAGES = {"compute": ("core.jsonl", "reference.jsonl"),
           "sweep": ("core-sweep.jsonl", "reference-sweep.jsonl"),
           "accept and reject": ("core-actions.jsonl", "reference-actions.jsonl"),
-          "calls": ("core-calls.jsonl", "reference-calls.jsonl")}
+          "calls": ("core-calls.jsonl", "reference-calls.jsonl"),
+          "system's forms": ("core-forms.jsonl", "reference-forms.jsonl"),
+          "spoiled sets": ("core-spoiled.jsonl", "reference-spoiled.jsonl")}
 
 
 def as_expected(stage: str, d: dict) -> bool:
     """Criterion 1: the example gives the result it states."""
-    if stage == "sweep":
+    if stage in ("sweep", "spoiled sets"):     # a spoiled example is not as it states: only the answers count
         return True
     if d.get("status") == "replaced":
         return True
     answers = all(a["as_expected"] for a in d.get("answers", []))
     if stage == "compute":
         return d.get("status") == "ran" and answers
+    if stage == "system's forms":
+        return d["as_expected"]
     if stage == "accept and reject":
         return d.get("status") == "ran" and d["action_as_expected"] and answers
     return d.get("status") == "ran" and d["as_expected"] and answers

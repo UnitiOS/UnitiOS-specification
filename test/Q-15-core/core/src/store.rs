@@ -60,6 +60,19 @@ impl Store {
     }
 
     /// Every entity that has a type fact, in the order it was written.
+    /// Every entity that a fact is about, in the order the facts are written
+    /// (the stand-ins' `entities_of(state)`).
+    pub fn entities_all(&self) -> Vec<Rc<str>> {
+        let mut seen = HashSet::new();
+        let mut out = Vec::new();
+        for f in &self.facts {
+            if seen.insert(f.entity.clone()) {
+                out.push(f.entity.clone());
+            }
+        }
+        out
+    }
+
     pub fn entities(&self) -> Vec<Rc<str>> {
         let mut seen = HashSet::new();
         let mut out = Vec::new();

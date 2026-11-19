@@ -423,6 +423,7 @@ Run 16 Nov 2026. A workflow has no notation, so there is no "there and back". Wh
 - **The organisation's own limits narrow at once.** With three actions a task and five a day set in the facts, the fourth action in a task, the sixth of the day, and one over both are refused, each with every reason.
 - **A dead entry** — the key of the group read in a workflow woken without gathering — is found by the proof "every part", not by its form, as for read rules.
 - **Fence 3 is caught twice**: the document is refused where a workflow names one of its own settings among those it may change; and the generic kind, which could reach any setting, is refused at the call as `own_setting`.
+- **Found later, by the core of step 4 (19 Nov 2026, [`../Q-15-core/`](../Q-15-core/README.md)).** A fault of the stand-in: a value or a total that could not be computed made it stop, where it should count as reached — it raised a reason the reference calculator does not know. Seen on a spoiled document of W6 (the property of `value_of` changed to a reference), where the stand-in had only "caught" the fault by stopping. Fixed; W1 – W9 hold. And the example of the kind `sees` in `demo.assistant` was judged by no proof here; judged in step 4 by the stand-in of the read gate, it is as it states.
 
 **New against the decisions** — in the draft only; each enters the specification only if Fareza asks.
 

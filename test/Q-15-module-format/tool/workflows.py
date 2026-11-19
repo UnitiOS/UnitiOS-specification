@@ -216,6 +216,7 @@ class Fences:
         self.state = SF.State(installed.doc, {"zone": self.zone, "facts": {"rows": self.rows(self.card)}})
         self.done = []        # (task, instant, kind, direct, value or None) of every action recorded
         self.asked = collections.Counter()
+        self.outcomes = []    # what each attempt gave, for the core's comparison (Q-15-core)
 
     def rows(self, card: dict) -> list[dict]:
         """The starting facts, those of "facts as in" first."""
@@ -351,6 +352,7 @@ class Fences:
         now = self.instant(attempt["read_at"])
         T, R = self.instant(q["T"]), self.instant(q["R"])
         if R > now:
+            self.outcomes.append({"problem": True})
             return ["asked as known after the time of reading"]
         entity = self.entity(q["entity"]) if q["entity"] in self.run.entities else None
         prop = self.i.address(q["property"]) if "property" in q else None
@@ -370,6 +372,7 @@ class Fences:
                 why = "the fence: " + why
         self.asked["questions"] += 1
         self.asked["questions, " + ("visible" if visible else "closed")] += 1
+        self.outcomes.append({"visible": visible, "why": why})
         if visible != ("visible" in q["result"]):
             return [f"{q['entity']}{'.' + q['property'] if 'property' in q else ''} is "
                     f"{'visible' if visible else 'closed'} ({why}), and the example states the other"]
@@ -413,9 +416,9 @@ class Fences:
             return None
 
     def within(self, value, limit, zone) -> bool:
+        if value is None or limit is V.EMPTY:      # cannot be compared (before: a reason kind the calculator
+            return not self.o.unknown_is_reached    # does not know, which crashed; found by Q-15-core, 19 Nov 2026)
         try:
-            if value is None or limit is V.EMPTY:
-                raise V.NotComputable("limit", "cannot be compared")
             return op.compare("≤" if self.o.limit_inclusive else "<", value, limit, zone)
         except (V.NotComputable, V.NotationError):
             return not self.o.unknown_is_reached
@@ -516,6 +519,7 @@ class Fences:
             self.done.append((task_name, at, kind_name, True, value))
         self.asked["calls"] += 1
         self.asked["calls, " + next(iter(got))] += 1
+        self.outcomes.append(got)
         for reason in got.get("refused", []):
             self.asked["refusals: " + reason] += 1
         stated = call.get("result", {})
@@ -533,6 +537,7 @@ class Fences:
                 found += [f"attempt {k}: {p}" for p in (self.read(a) if "question" in a else self.call(a))]
             except Problem as p:
                 found.append(f"attempt {k}: {p}")
+                self.outcomes.append({"problem": True})
         return found
 
     # W5: the subject a reaction hands over

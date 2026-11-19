@@ -25,6 +25,7 @@ mod system;
 mod actions;
 mod eval;
 mod examples;
+mod forms;
 mod gate;
 mod ops;
 mod store;
@@ -119,6 +120,8 @@ fn run(root: &Path, out: &Path) {
     let mut sweeps: Vec<String> = Vec::new();
     let mut actions: Vec<String> = Vec::new();
     let mut calls: Vec<String> = Vec::new();
+    let mut forms_lines: Vec<String> = Vec::new();
+    let mut spoiled: Vec<String> = Vec::new();
     for (case, n, pool) in pools(root) {
         let pool = match pool {
             Ok(p) => p,
@@ -128,6 +131,9 @@ fn run(root: &Path, out: &Path) {
                 continue;
             }
         };
+        // The read rules of the set installed together: one that cannot be
+        // installed stops every example of the set (read_rules.Installed).
+        let refused = (0..n).any(|m| eval::Set::new(&pool, m).map(|s| forms::rules_refused(&s, m)).unwrap_or(false));
         for m in 0..n {
             let module = pool.modules[m].full_name();
             let whole = !pool.modules[m].applies_to.is_empty();
@@ -139,6 +145,14 @@ fn run(root: &Path, out: &Path) {
                 }
             };
             let tag = |x: J| canonical(&x.with("case", J::s(&case)).with("module", J::s(&module)));
+            for (name, line) in forms::run_forms(&set, m, refused) {
+                let line = tag(line.with("example", J::s(&name)));
+                if case.starts_with("99") {
+                    spoiled.push(line);
+                } else {
+                    forms_lines.push(line);
+                }
+            }
             for it in &pool.modules[m].content {
                 if it.kind != model::Kind::Example {
                     continue;
@@ -162,7 +176,9 @@ fn run(root: &Path, out: &Path) {
     write(out, "core-sweep.jsonl", sweeps);
     let a = write(out, "core-actions.jsonl", actions);
     let k = write(out, "core-calls.jsonl", calls);
-    println!("{c} compute examples; the sweep: {questions} questions; {a} accept and reject; {k} calls");
+    let f = write(out, "core-forms.jsonl", forms_lines);
+    let sp = write(out, "core-spoiled.jsonl", spoiled);
+    println!("{c} compute examples; the sweep: {questions} questions; {a} accept and reject; {k} calls; {f} of the system's forms; {sp} in spoiled sets");
 }
 
 fn main() {

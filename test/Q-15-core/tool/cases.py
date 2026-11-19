@@ -19,7 +19,8 @@ FORMAT = ROOT.parent / "Q-15-module-format"
 CASES = ROOT / "cases"
 
 # The system's samples, in the cases of step 3 (Q-15-compiler/tool/system_dump.py).
-SAMPLES = {"80-paper": ["paper.s1@v1.json"], "84-rules": "rules", "85-system": "system"}
+SAMPLES = {"80-paper": ["paper.s1@v1.json"], "81-mappings": "mappings", "82-reactions": "reactions",
+           "83-read": "read", "84-rules": "rules", "85-system": "system", "86-workflows": "workflows"}
 
 
 def main() -> int:
@@ -43,6 +44,10 @@ def main() -> int:
     for d in sorted((ROOT / "probes").iterdir()):   # the core's own probes (tool/probes.py)
         shutil.copytree(d, CASES / d.name)
         n += len(list(d.glob("*.json")))
+    if (ROOT / "spoiled").exists():                 # the spoiled sets of stage 4.3 (tool/spoiled.py)
+        for d in sorted((ROOT / "spoiled").iterdir()):
+            shutil.copytree(d, CASES / d.name)
+            n += len(list(d.glob("*.json")))
     print(f"{n} documents in {sum(1 for _ in CASES.iterdir())} cases")
     return 0
 

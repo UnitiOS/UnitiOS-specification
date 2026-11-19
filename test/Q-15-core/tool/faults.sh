@@ -23,8 +23,21 @@
 #   16  "in force" for a call is read at the end of time, not at its valid time (calls)
 #   17  a correction takes the call's valid time, not its target's (calls)
 #   18  a set over a value in force is a statement, not a replacement (calls)
+#   Stage 4.3, the system's forms:
+#   19  a number of a message read through a machine fraction (mappings)
+#   20  a closing whose condition cannot be computed does not close (read rules)
+#   21  a value is read where its entity is not there for the reader (read rules)
+#   22  the window of a period in UTC, not in the organisation's zone (workflows)
+#   23  a task is alive at the very end of its life (workflows)
+#   24  a firing marked late, yet known at its time, is let pass (reactions)
+#   25  in a fence, an entry that names properties does not make the entity there (workflows)
+#   26  the row "otherwise" of a table of codes is ignored (mappings)
+#   27  a firing whose condition was yes just before is let pass (reactions)
+#   28  a rule for a whole concept opens personal data (read rules)
+#   29  a proposal does not count toward the limits of an agent (workflows)
+#   30  a member of a list not there for the one who receives is not a closed part (messages out)
 B=/target/release/core
-for n in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18; do
+for n in $(seq 1 30); do
   mkdir -p Q-15-core/faults/$n
   CORE_FAULT=$n $B run Q-15-core/cases Q-15-core/faults/$n > /dev/null 2>&1
 done

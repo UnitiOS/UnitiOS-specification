@@ -231,6 +231,8 @@ def run_call(ms: ModuleSet, module, doc: dict, name: str) -> tuple[str, dict]:
         return "calculator limit", out
 
 
+FORMS = ("81-mappings", "82-reactions", "83-read", "86-workflows")
+
 _read: dict[Path, tuple[list, dict]] = {}
 
 
@@ -255,6 +257,8 @@ def main() -> int:
     library = [d for d in cases if not d.name[0].isdigit()]
     lines, sweeps, actions, calls = [], [], [], []
     for case in cases:
+        if case.name in FORMS:      # the system's forms of stage 4.3: tool/forms.py
+            continue
         own = sorted(case.glob("*.json"))
         files = own + [f for d in library if d != case for f in sorted(d.glob("*.json"))]
         modules, sides = [], []

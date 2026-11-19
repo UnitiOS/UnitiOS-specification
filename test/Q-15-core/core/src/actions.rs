@@ -149,13 +149,13 @@ pub fn run_action<'a>(set: &'a Set<'a>, module: usize, name: &str, card: &'a J) 
 // --- A call of a kind of action ---------------------------------------------------------
 
 /// A fact a call records, before it is read as a fact.
-struct Stored {
-    entity: String,
-    property: String,
-    value: Option<J>,
-    kind: Option<&'static str>,
-    target: Option<usize>,
-    valid: Value,
+pub struct Stored {
+    pub entity: String,
+    pub property: String,
+    pub value: Option<J>,
+    pub kind: Option<&'static str>,
+    pub target: Option<usize>,
+    pub valid: Value,
 }
 
 struct Expansion<'r, 'a> {
@@ -318,7 +318,7 @@ fn is_true(x: Option<&J>) -> bool {
 
 /// The facts a call records — as the example states them — and what is
 /// wrong with the call.
-fn expand<'a>(run: &mut Run<'a>, kind: &'a J, call: &'a J) -> R<(Vec<J>, Vec<Stored>, Vec<String>)> {
+pub fn expand<'a>(run: &mut Run<'a>, kind: &'a J, call: &'a J) -> R<(Vec<J>, Vec<Stored>, Vec<String>)> {
     let declared = pairs(kind.get("entities"));
     let given = pairs(kind.get("given"));
     let called = pairs(call.get("entities"));
@@ -529,6 +529,40 @@ fn expand<'a>(run: &mut Run<'a>, kind: &'a J, call: &'a J) -> R<(Vec<J>, Vec<Sto
     Ok((rows, stored, wrong))
 }
 
+/// The facts a call records, as facts of the action `index`.
+pub fn push_facts(run: &mut Run, stored: &[Stored], recorded: Instant, index: usize) -> R<()> {
+    let (set, module) = (run.set, run.module);
+    for f in stored {
+        let entity = run.entity_named(&f.entity)?;
+        let (prop, value) = if f.property == "type" {
+            let c = set.find(module, f.value.as_ref().and_then(|v| s(v, "concept")).unwrap_or(""), Want::Concept)?;
+            (TYPE_PROPERTY.to_string(), Value::Concept(Rc::from(set.pool.address(c))))
+        } else {
+            let p = set.find(module, &f.property, Want::Any)?;
+            let v = match &f.value {
+                Some(v) => run.parse_value(v, p)?,
+                None => Value::Empty,
+            };
+            (set.pool.address(p), v)
+        };
+        let order = run.facts.len() + 1;
+        run.facts.push(Fact {
+            entity,
+            prop,
+            value,
+            valid: f.valid.clone(),
+            recorded,
+            kind: f.kind.unwrap_or("statement").to_string(),
+            target: f.target,
+            label: None,
+            order,
+            action: index,
+        });
+        run.written.push(f.value.clone());
+    }
+    Ok(())
+}
+
 fn bag(rows: &[J]) -> Vec<String> {
     let mut b: Vec<String> = rows.iter().map(canonical).collect();
     b.sort();
@@ -578,34 +612,7 @@ pub fn run_call<'a>(set: &'a Set<'a>, module: usize, name: &str, card: &'a J, wh
         run.actions.push(Action { recorded, actor: actor.clone(), approver: approver.clone() });
         let index = run.actions.len() - 1;
         let n_before = run.facts.len();
-        for f in &stored {
-            let entity = run.entity_named(&f.entity)?;
-            let (prop, value) = if f.property == "type" {
-                let c = set.find(module, f.value.as_ref().and_then(|v| s(v, "concept")).unwrap_or(""), Want::Concept)?;
-                (TYPE_PROPERTY.to_string(), Value::Concept(Rc::from(set.pool.address(c))))
-            } else {
-                let p = set.find(module, &f.property, Want::Any)?;
-                let v = match &f.value {
-                    Some(v) => run.parse_value(v, p)?,
-                    None => Value::Empty,
-                };
-                (set.pool.address(p), v)
-            };
-            let order = run.facts.len() + 1;
-            run.facts.push(Fact {
-                entity,
-                prop,
-                value,
-                valid: f.valid.clone(),
-                recorded,
-                kind: f.kind.unwrap_or("statement").to_string(),
-                target: f.target,
-                label: None,
-                order,
-                action: index,
-            });
-            run.written.push(f.value.clone());
-        }
+        push_facts(&mut run, &stored, recorded, index)?;
         let p = parts(&mut run, call, actor, approver)?;
         let before = Store::new(run.facts[..n_before].to_vec(), run.actions.clone(), run.zone);
         let after = Store::new(run.facts.clone(), run.actions.clone(), run.zone);

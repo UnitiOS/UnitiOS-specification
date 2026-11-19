@@ -545,6 +545,13 @@ impl<'a> Ev<'a> {
                 }
                 Ok(Value::Coll(Rc::new(members), true))
             }
+            // The values of the system's forms (format.md): the reader and the
+            // time of the question in a read rule, the subject and its key in
+            // what a workflow may see; given by the read gate, as names.
+            v @ ("reader" | "question_time" | "subject" | "subject_key") => match env.names.get(v) {
+                Some(s) => self.force(&s.clone()),
+                None => nota(format!("unknown name: {v}")),
+            },
             other => nota(format!("cannot be computed here: {other}")),
         }
     }

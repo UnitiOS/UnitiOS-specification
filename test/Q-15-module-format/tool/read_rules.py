@@ -252,6 +252,7 @@ class Reading:
         self.run, self.store = _facts[key]
         self.rules = [r for r in installed.rules if r.module in self.run.installed]
         self.asked = collections.Counter()
+        self.outcomes = []      # what each question gave, for the core's comparison (Q-15-core)
 
     def instant(self, text: str):
         return SF.instant(text, self.zone)
@@ -341,15 +342,18 @@ class Reading:
             what = q.get("entity", "?") + ("." + q["property"] if "property" in q else "")
             if not all(part in q for part in ("entity", "T", "R", "result")):
                 found.append(f"question {k}: a question names its entity, its two times, and its result")
+                self.outcomes.append({"problem": True})
                 continue
             T, R = self.instant(q["T"]), self.instant(q["R"])
             if R > now:
                 found.append(f"question {k}: asked as known after the time of reading")
+                self.outcomes.append({"problem": True})
                 continue
             visible, why = self.judge(reader, now, self.entity(q["entity"]),
                                       self.property(q["property"]) if "property" in q else None, T, R)
             self.asked["questions"] += 1
             self.asked["answers: " + why] += 1
+            self.outcomes.append({"visible": visible, "why": why})
             if visible != ("visible" in q["result"]):
                 found.append(f"question {k}: {what} is {'visible' if visible else 'closed'} ({why}), "
                              "and the example states the other")
