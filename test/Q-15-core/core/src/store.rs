@@ -44,6 +44,11 @@ pub struct Store {
     pub actions: Vec<Action>,
     pub zone: i64,
     index: HashMap<(Rc<str>, String), Vec<usize>>,
+    /// The latest recorded time of any fact: a question at R at or after it
+    /// is asked as of the latest knowledge.
+    pub latest: i128,
+    /// The fast paths over storage (stage 4.5); none for a store in memory.
+    pub fast: Option<std::rc::Rc<crate::fast::Fast>>,
 }
 
 impl Store {
@@ -60,7 +65,8 @@ impl Store {
         for (i, f) in facts.iter().enumerate() {
             index.entry((f.entity.clone(), f.prop.clone())).or_default().push(i);
         }
-        Store { facts, actions, zone, index }
+        let latest = facts.iter().map(|f| f.recorded.us).max().unwrap_or(i128::MIN);
+        Store { facts, actions, zone, index, latest, fast: None }
     }
 
     fn of(&self, entity: &Rc<str>, prop: &str) -> &[usize] {
@@ -113,6 +119,15 @@ impl Store {
     /// The facts valid at T, as known as of R (01 §2.5, FACT-17). One value:
     /// one timeline; many values, the type included: per value (decision 0053).
     pub fn valid_facts(&self, entity: &Rc<str>, prop: &str, t: &Value, r: Instant, single: bool) -> Vec<usize> {
+        let slow = self.valid_facts_slow(entity, prop, t, r, single);
+        match &self.fast {
+            Some(fast) => fast.valid_facts(self, entity, prop, t, r, single, &slow),
+            None => slow,
+        }
+    }
+
+    /// The slow path: straight from the facts.
+    pub fn valid_facts_slow(&self, entity: &Rc<str>, prop: &str, t: &Value, r: Instant, single: bool) -> Vec<usize> {
         let known: Vec<usize> =
             self.of(entity, prop).iter().copied().filter(|&i| fault(8) || self.facts[i].recorded.us <= r.us).collect();
         let discarded: HashSet<usize> = known

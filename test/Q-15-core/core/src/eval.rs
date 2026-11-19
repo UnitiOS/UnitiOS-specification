@@ -16,7 +16,7 @@ use num_bigint::BigInt;
 use num_traits::{Signed, Zero};
 use std::cell::RefCell;
 use std::cmp::Ordering;
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::rc::Rc;
 
 
@@ -115,6 +115,10 @@ pub struct Ev<'a> {
     pub action: Option<ActionParts>,
     pub before: Option<&'a Ev<'a>>,
     stack: RefCell<Vec<Frame<'a>>>,
+    /// The write gate's use of kept values (stage 4.5), and what each value
+    /// being computed reads.
+    pub kept: Option<crate::kept::Use>,
+    reads: RefCell<Vec<HashSet<crate::kept::Dep>>>,
 }
 
 fn op_of(n: &J) -> &str {
@@ -223,7 +227,39 @@ type Tie = (i128, i128, Rc<str>);
 
 impl<'a> Ev<'a> {
     pub fn new(set: &'a Set<'a>, store: &'a Store, r: Instant) -> Ev<'a> {
-        Ev { set, store, r, zone: store.zone, action: None, before: None, stack: RefCell::new(Vec::new()) }
+        Ev {
+            set,
+            store,
+            r,
+            zone: store.zone,
+            action: None,
+            before: None,
+            stack: RefCell::new(Vec::new()),
+            kept: None,
+            reads: RefCell::new(Vec::new()),
+        }
+    }
+
+    /// What a value being computed reads.
+    fn read(&self, d: crate::kept::Dep) {
+        for r in self.reads.borrow_mut().iter_mut() {
+            r.insert(d.clone());
+        }
+    }
+
+    fn is_constraint(&self, rule: At) -> bool {
+        self.pool().item(rule).kind == Kind::Rule("constraint".into())
+    }
+
+    /// A rule whose value is kept for the write gate: a computed property,
+    /// or a constraint that does not read the action.
+    fn keepable(&self, rule: At) -> bool {
+        let item = self.pool().item(rule);
+        match item.kind.name().as_str() {
+            "computed" => item.parameters.is_empty() && item.concept.is_some(),
+            _ if self.is_constraint(rule) => !crate::gate::reads_action(item.formula.as_ref().unwrap()),
+            _ => false,
+        }
     }
 
     fn pool(&self) -> &'a Pool {
@@ -233,6 +269,7 @@ impl<'a> Ev<'a> {
     // --- Entities and type ----------------------------------------------------------
 
     pub fn type_facts(&self, entity: &Rc<str>, t: &Value) -> Vec<usize> {
+        self.read(crate::kept::Dep::Pair(entity.clone(), TYPE_PROPERTY.to_string()));
         self.store.valid_facts(entity, TYPE_PROPERTY, t, self.r, false)
     }
 
@@ -273,6 +310,7 @@ impl<'a> Ev<'a> {
 
     pub fn entities_of(&self, concept: &str, t: &Value) -> R<Vec<Rc<str>>> {
         let mut result: Vec<(Tie, Rc<str>)> = Vec::new();
+        self.read(crate::kept::Dep::Types);
         for h in self.store.entities() {
             let facts = self.type_facts(&h, t);
             let mut any = false;
@@ -342,6 +380,7 @@ impl<'a> Ev<'a> {
 
     pub fn property_value(&self, entity: &Rc<str>, prop: At, t: &Value) -> R<Value> {
         let many = self.pool().item(prop).value_type.as_ref().map(|v| v.many).unwrap_or(false);
+        self.read(crate::kept::Dep::Pair(entity.clone(), self.pool().address(prop)));
         let facts = self.store.valid_facts(entity, &self.pool().address(prop), t, self.r, !many);
         let values = facts.iter().map(|&f| self.store.value_of(f, self.r)).collect::<R<Vec<_>>>()?;
         if many {
@@ -355,8 +394,28 @@ impl<'a> Ev<'a> {
 
     // --- Computing rules ------------------------------------------------------------------
 
-    /// The result of a rule for an entity, at T (06 §2.3).
+    /// The result of a rule for an entity, at T (06 §2.3). For the write
+    /// gate, a kept value where one may be used, set against the facts.
     pub fn compute(&self, rule: At, entity: Option<Rc<str>>, args: Vec<Slot<'a>>, t: &Value) -> R<Value> {
+        if let (Some(u), Some(e)) = (&self.kept, &entity) {
+            if args.is_empty() && self.keepable(rule) && self.stack.borrow().iter().all(|f| self.is_constraint(f.rule)) {
+                let key = crate::kept::key(&self.pool().address(rule), e, t);
+                let latest = self.r.us >= self.store.latest;
+                crate::kernel::count(|c| if latest { c.asked += 1 } else { c.asked_past += 1 });
+                let kept = if latest { crate::kept::lookup(u, &key) } else { None };
+                self.reads.borrow_mut().push(HashSet::new());
+                let fresh = self.compute_from_facts(rule, entity.clone(), args, t);
+                let reads = self.reads.borrow_mut().pop().unwrap();
+                if latest {
+                    crate::kept::keep(u, key.clone(), &fresh, reads);
+                }
+                return crate::kept::used(&key, kept, fresh);
+            }
+        }
+        self.compute_from_facts(rule, entity, args, t)
+    }
+
+    fn compute_from_facts(&self, rule: At, entity: Option<Rc<str>>, args: Vec<Slot<'a>>, t: &Value) -> R<Value> {
         let item = self.pool().item(rule);
         if args.len() != item.parameters.len() {
             return nota(format!("{} requires {} parameters, given {}", item.name, item.parameters.len(), args.len()));
@@ -922,6 +981,7 @@ impl<'a> Ev<'a> {
             return nota("history only for a recorded property (06 §2.7)".into());
         }
         let many = item.value_type.as_ref().map(|v| v.many).unwrap_or(false);
+        self.read(crate::kept::Dep::Pair(e.clone(), self.pool().address(prop)));
         self.store.history(&e, &self.pool().address(prop), &r, self.r, many)
     }
 

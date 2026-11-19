@@ -27,8 +27,10 @@ mod system;
 mod actions;
 mod eval;
 mod examples;
+mod fast;
 mod forms;
 mod gate;
+mod kept;
 mod kernel;
 mod ops;
 mod store;
@@ -181,6 +183,11 @@ fn run(root: &Path, out: &Path) {
             ("stores", J::Int(r.stores as i64)),
             ("actions", J::Int(r.actions as i64)),
             ("facts", J::Int(r.facts as i64)),
+            ("reads", J::Int(r.reads as i64)),
+            ("past", J::Int(r.past as i64)),
+            ("kept", J::Int(r.kept as i64)),
+            ("asked", J::Int(r.asked as i64)),
+            ("asked_past", J::Int(r.asked_past as i64)),
             ("differ", J::Arr(r.differ.iter().map(|x| J::s(x)).collect())),
         ])));
     }

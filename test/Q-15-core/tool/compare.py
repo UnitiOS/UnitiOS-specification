@@ -49,15 +49,20 @@ def key(d: dict) -> tuple:
 def replay(where: Path) -> int:
     """Criterion 3: through storage, every fact store gave back what it was
     given; writing in groups gave what writing one at a time gave; the index
-    rebuilt from the journal is the index written while following."""
+    rebuilt from the journal is the index written while following.
+    Criterion 2: on every question of facts, the per-entity index and the
+    two-range cards answered what the slow path answers from the facts, and
+    every kept value the write gate used is what the facts give."""
     if not (where / "core-replay.jsonl").exists():
         print("storage: the core wrote no report")
         return 1
     lines = [json.loads(x) for x in (where / "core-replay.jsonl").read_text(encoding="utf-8").splitlines()]
     bad = [d for d in lines if d["differ"]]
     stores = sum(int(d["stores"]) for d in lines)
-    print(f"storage (criterion 3): {stores} fact stores through storage, "
-          f"{sum(int(d['actions']) for d in lines)} actions, {sum(int(d['facts']) for d in lines)} facts; "
+    total = lambda k: sum(int(d.get(k, 0)) for d in lines)
+    print(f"storage (criteria 2 and 3): {stores} fact stores through storage, {total('actions')} actions, "
+          f"{total('facts')} facts; {total('reads')} questions of facts by both fast paths "
+          f"({total('past')} of a past R, served by the cards); {total('kept')} kept values used; "
           f"{len(bad)} cases differ")
     for d in bad[:15]:
         print(f"  differs: {d['case']}: {d['differ'][:3]}")

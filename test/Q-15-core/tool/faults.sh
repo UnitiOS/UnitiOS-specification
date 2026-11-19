@@ -43,8 +43,13 @@
 #   34  every action of a group stored with the time of the group's first (the index)
 #   35  a number stored through a machine fraction          (the value store)
 #   36  a fingerprint not computed over the one before it   (the journal)
+#   Stage 4.5, the fast paths (run also with --ulimit nofile=65536:65536):
+#   37  a kept value is not discarded when a fact it read arrives (kept values)
+#   38  a kept value of the state before is used after an action that touched what it read (kept values)
+#   39  a new type fact does not discard what read the entities of a concept (kept values)
+#   40  the per-entity index reads facts recorded before R, not at it (the index)
+#   41  on a card, a value holds until a later valid time only, not a later recorded one (cards)
+#   42  on a card, a retraction does not discard its target  (cards)
+# The runs go in parallel, twelve at a time.
 B=/target/release/core
-for n in $(seq 1 36); do
-  mkdir -p Q-15-core/faults/$n
-  CORE_FAULT=$n $B run Q-15-core/cases Q-15-core/faults/$n > /dev/null 2>&1
-done
+seq 1 42 | xargs -P 12 -I N sh -c "mkdir -p Q-15-core/faults/N && CORE_FAULT=N $B run Q-15-core/cases Q-15-core/faults/N > /dev/null 2>&1"

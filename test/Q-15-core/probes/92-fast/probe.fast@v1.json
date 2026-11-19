@@ -1,0 +1,273 @@
+{
+ "module": "probe/fast",
+ "version": "v1",
+ "forms": {
+  "module": "1",
+  "concept": "1",
+  "property": "1",
+  "computed": "1",
+  "constraint": "1",
+  "example": "1",
+  "formula": "1",
+  "applies_to": "1"
+ },
+ "applies_to": {
+  "Account": {
+   "amount": {}
+  }
+ },
+ "content": {
+  "Account": {
+   "form": "concept"
+  },
+  "amount": {
+   "form": "property",
+   "type": {
+    "type": "number",
+    "direction": "no_direction"
+   }
+  },
+  "doubled": {
+   "form": "computed",
+   "concept": "Account",
+   "result": {
+    "type": "number",
+    "direction": "no_direction"
+   },
+   "open": false,
+   "formula": {
+    "op": "multiply",
+    "a": {
+     "op": "get",
+     "name": "amount",
+     "from": {
+      "op": "this"
+     }
+    },
+    "b": {
+     "op": "value",
+     "value": {
+      "number": "2"
+     }
+    }
+   }
+  },
+  "not_negative": {
+   "form": "constraint",
+   "concept": "Account",
+   "definition": {
+    "en": "The doubled amount of an account is not below zero."
+   },
+   "formula": {
+    "op": "at_least",
+    "a": {
+     "op": "get",
+     "name": "doubled",
+     "from": {
+      "op": "this"
+     }
+    },
+    "b": {
+     "op": "value",
+     "value": {
+      "number": "0"
+     }
+    }
+   }
+  },
+  "restated": {
+   "form": "example",
+   "kind": "compute",
+   "title": "An amount stated twice at one valid time",
+   "explanation": "The amount of a1 from 1 October was stated as 1, then stated again as 2 a day later. As known now the later statement holds (06 §2.6: the later recorded time); as known on 2 October, the first.",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-01T09:00:00+07:00",
+    "rows": [
+     {
+      "label": "r1",
+      "entity": "a1",
+      "property": "type",
+      "value": {
+       "concept": "Account"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "r2",
+      "entity": "a1",
+      "property": "amount",
+      "value": {
+       "number": "1"
+      },
+      "valid": "2026-10-01",
+      "recorded": "2026-10-02T09:00:00+07:00"
+     },
+     {
+      "label": "r3",
+      "entity": "a1",
+      "property": "amount",
+      "value": {
+       "number": "2"
+      },
+      "valid": "2026-10-01",
+      "recorded": "2026-10-03T09:00:00+07:00"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "entity": "a1",
+     "property": "amount",
+     "T": "2026-10-06",
+     "R": "2026-10-06",
+     "result": {
+      "value": {
+       "op": "value",
+       "value": {
+        "number": "2"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "restated_as_known_then": {
+   "form": "example",
+   "kind": "compute",
+   "title": "The amount stated twice, as known before the second",
+   "explanation": "The same facts, asked as known on 2 October, before the second statement: 1.",
+   "zone": "+07:00",
+   "facts": {
+    "as_in": "restated",
+    "rows": []
+   },
+   "questions": [
+    {
+     "entity": "a1",
+     "property": "amount",
+     "T": "2026-10-06",
+     "R": "2026-10-02T12:00:00+07:00",
+     "result": {
+      "value": {
+       "op": "value",
+       "value": {
+        "number": "1"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "first_change": {
+   "form": "example",
+   "kind": "accept",
+   "title": "The amount of a2 replaced",
+   "explanation": "Two accounts, 5 and 3. The amount of a2 becomes 4 from 5 October; both doubled amounts stay at least zero.",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-01T09:00:00+07:00",
+    "rows": [
+     {
+      "label": "p1",
+      "entity": "a1",
+      "property": "type",
+      "value": {
+       "concept": "Account"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "p2",
+      "entity": "a1",
+      "property": "amount",
+      "value": {
+       "number": "5"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "p3",
+      "entity": "a2",
+      "property": "type",
+      "value": {
+       "concept": "Account"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "p4",
+      "entity": "a2",
+      "property": "amount",
+      "value": {
+       "number": "3"
+      },
+      "valid": "2026-10-01"
+     }
+    ]
+   },
+   "action": {
+    "recorded": "2026-10-05T15:00:00+07:00",
+    "result": {
+     "accepted": true
+    },
+    "facts": [
+     {
+      "label": "p5",
+      "entity": "a2",
+      "property": "amount",
+      "value": {
+       "number": "4"
+      },
+      "valid": "2026-10-05",
+      "kind": "replacement",
+      "target": "p4"
+     }
+    ]
+   }
+  },
+  "second_change": {
+   "form": "example",
+   "kind": "accept",
+   "title": "Then the amount of a1 changed, and a2 again",
+   "explanation": "The facts of the first change before its action, and a1 restated as 7 from 3 October; then the amount of a2 becomes 1 from 5 October. The doubled amount of a1 is 14 now, not 10 as before.",
+   "zone": "+07:00",
+   "facts": {
+    "as_in": "first_change",
+    "rows": [
+     {
+      "label": "q1",
+      "entity": "a1",
+      "property": "amount",
+      "value": {
+       "number": "7"
+      },
+      "valid": "2026-10-03",
+      "recorded": "2026-10-03T09:00:00+07:00",
+      "kind": "replacement",
+      "target": "p2"
+     }
+    ]
+   },
+   "action": {
+    "recorded": "2026-10-05T15:00:00+07:00",
+    "result": {
+     "accepted": true
+    },
+    "facts": [
+     {
+      "label": "q2",
+      "entity": "a2",
+      "property": "amount",
+      "value": {
+       "number": "1"
+      },
+      "valid": "2026-10-05",
+      "kind": "replacement",
+      "target": "p4"
+     }
+    ]
+   }
+  }
+ }
+}

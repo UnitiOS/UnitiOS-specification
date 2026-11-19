@@ -92,10 +92,16 @@ pub fn check<'a>(set: &'a Set<'a>, before: &'a Store, after: &'a Store, n_before
     if after.facts.len() == n_before {
         return Err(Fail::Notation("action without facts".into()));
     }
+    // the kept values follow the recorded facts up to this action
+    let set_key: String = set.installed.iter().map(|&m| set.pool.modules[m].full_name()).collect::<Vec<_>>().join(" ");
+    crate::kept::follow(&set_key, before);
+    let touched = (n_before..after.facts.len()).flat_map(|i| crate::kept::touched_by(&after.facts[i].entity, &after.facts[i].prop)).collect();
     let mut ev_before = Ev::new(set, before, action.recorded);
     ev_before.action = Some(parts.clone());
+    ev_before.kept = Some(crate::kept::Use { set: set_key.clone(), after: None });
     let mut ev = Ev::new(set, after, action.recorded);
     ev.action = Some(parts);
+    ev.kept = Some(crate::kept::Use { set: set_key, after: Some(touched) });
     ev.before = Some(&ev_before);
     let c = Checker { set, before, after, n_before, action, ev_before: &ev_before, ev: &ev };
     let fact_rules = c.fact_rules()?;
@@ -358,6 +364,14 @@ impl<'a> Checker<'a> {
                 if !o.contains(&h) {
                     continue;
                 }
+            }
+            if existed_before.contains(&h) && only.is_none() {
+                // the value of the state before is kept ready for what judges
+                // (C3, what is kept ready): computed or taken from the kept
+                // values; the evaluation after then uses it where the action
+                // touches nothing it read. A pure calculation: its result is
+                // used below only as before.
+                let _ = Self::evaluate(self.ev_before, s, &h, t);
             }
             let (after, reason) = Self::evaluate(self.ev, s, &h, t)?;
             if after {

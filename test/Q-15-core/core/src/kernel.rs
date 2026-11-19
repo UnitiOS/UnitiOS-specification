@@ -150,6 +150,17 @@ pub struct Written {
     pub facts: Vec<Fact>,
 }
 
+/// One fact as the per-entity index holds it.
+#[derive(Clone, Debug)]
+pub struct Row {
+    pub pos: usize,
+    pub valid: i64,
+    pub recorded: i64,
+    pub kind: String,
+    pub target: Option<usize>,
+    pub known: bool,
+}
+
 pub struct Kernel {
     pub dir: PathBuf,
     journal: File,
@@ -162,14 +173,14 @@ pub struct Kernel {
 
 const SCHEMA: &str = "
     CREATE TABLE IF NOT EXISTS value(ref INTEGER PRIMARY KEY, enc TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS action(pos INTEGER PRIMARY KEY, recorded TEXT NOT NULL, actor TEXT NOT NULL, approver TEXT);
+    CREATE TABLE IF NOT EXISTS action(pos INTEGER PRIMARY KEY, recorded TEXT NOT NULL, recorded_us INTEGER NOT NULL, actor TEXT NOT NULL, approver TEXT);
     CREATE TABLE IF NOT EXISTS fact(pos INTEGER PRIMARY KEY, entity TEXT NOT NULL, prop TEXT NOT NULL,
         valid_key INTEGER NOT NULL, valid TEXT NOT NULL, action INTEGER NOT NULL, kind TEXT NOT NULL,
         target INTEGER, label TEXT, ref INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS per_entity ON fact(entity, prop, valid_key, pos);";
 
 const INDEX: &str = "
-    CREATE TABLE IF NOT EXISTS action(pos INTEGER PRIMARY KEY, recorded TEXT NOT NULL, actor TEXT NOT NULL, approver TEXT);
+    CREATE TABLE IF NOT EXISTS action(pos INTEGER PRIMARY KEY, recorded TEXT NOT NULL, recorded_us INTEGER NOT NULL, actor TEXT NOT NULL, approver TEXT);
     CREATE TABLE IF NOT EXISTS fact(pos INTEGER PRIMARY KEY, entity TEXT NOT NULL, prop TEXT NOT NULL,
         valid_key INTEGER NOT NULL, valid TEXT NOT NULL, action INTEGER NOT NULL, kind TEXT NOT NULL,
         target INTEGER, label TEXT, ref INTEGER NOT NULL);
@@ -274,7 +285,8 @@ impl Kernel {
         let first_recorded = order.first().map(|w| w.action.recorded);
         let tx = self.db.transaction().map_err(e)?;
         {
-            let mut act = tx.prepare_cached("INSERT INTO action(pos, recorded, actor, approver) VALUES (?1, ?2, ?3, ?4)").map_err(e)?;
+            let mut act =
+                tx.prepare_cached("INSERT INTO action(pos, recorded, recorded_us, actor, approver) VALUES (?1, ?2, ?3, ?4, ?5)").map_err(e)?;
             let mut fct = tx
                 .prepare_cached(
                     "INSERT INTO fact(pos, entity, prop, valid_key, valid, action, kind, target, label, ref)
@@ -286,6 +298,7 @@ impl Kernel {
                 act.execute(params![
                     *pos as i64,
                     canonical(&instant_j(&recorded)),
+                    recorded.us as i64,
                     w.action.actor.to_string(),
                     w.action.approver.as_ref().map(|a| a.to_string())
                 ])
@@ -360,6 +373,37 @@ impl Kernel {
         Ok(Store::in_memory(facts, actions, self.zone))
     }
 
+    /// The facts of one property of one entity, through the per-entity
+    /// index: position, valid time, recorded time, kind, target, and
+    /// whether it is known at R.
+    pub fn group(&self, entity: &str, prop: &str, r: i128) -> K<Vec<Row>> {
+        let sql = if fault(40) {
+            "SELECT f.pos, f.valid_key, a.recorded_us, f.kind, f.target, a.recorded_us < ?3
+             FROM fact f INDEXED BY per_entity JOIN action a ON a.pos = f.action
+             WHERE f.entity = ?1 AND f.prop = ?2 ORDER BY f.pos"
+        } else {
+            "SELECT f.pos, f.valid_key, a.recorded_us, f.kind, f.target, a.recorded_us <= ?3
+             FROM fact f INDEXED BY per_entity JOIN action a ON a.pos = f.action
+             WHERE f.entity = ?1 AND f.prop = ?2 ORDER BY f.pos"
+        };
+        let mut q = self.db.prepare_cached(sql).map_err(e)?;
+        let r = r.clamp(i64::MIN as i128, i64::MAX as i128) as i64; // the end of time is past every recorded time
+        let mut rows = q.query(params![entity, prop, r]).map_err(e)?;
+        let mut out = Vec::new();
+        while let Some(x) = rows.next().map_err(e)? {
+            let target: Option<i64> = x.get(4).map_err(e)?;
+            out.push(Row {
+                pos: x.get::<_, i64>(0).map_err(e)? as usize,
+                valid: x.get(1).map_err(e)?,
+                recorded: x.get(2).map_err(e)?,
+                kind: x.get(3).map_err(e)?,
+                target: target.map(|t| t as usize),
+                known: x.get(5).map_err(e)?,
+            });
+        }
+        Ok(out)
+    }
+
     pub fn journal_bytes(&self) -> K<Vec<u8>> {
         fs::read(self.dir.join("journal")).map_err(e)
     }
@@ -406,6 +450,7 @@ impl Kernel {
             acts.push((
                 pos,
                 canonical(j.get("recorded").ok_or("recorded")?),
+                instant_from(j.get("recorded"))?.us as i64,
                 text_of(j.get("actor"))?,
                 j.get("approver").and_then(|a| a.as_str()).map(|a| a.to_string()),
             ));
@@ -432,9 +477,10 @@ impl Kernel {
         rows.sort_by(|a, b| (&a.0, &a.1, a.2, a.3).cmp(&(&b.0, &b.1, b.2, b.3)));
         let tx = self.db.transaction().map_err(e)?;
         {
-            let mut act = tx.prepare("INSERT INTO action(pos, recorded, actor, approver) VALUES (?1, ?2, ?3, ?4)").map_err(e)?;
+            let mut act =
+                tx.prepare("INSERT INTO action(pos, recorded, recorded_us, actor, approver) VALUES (?1, ?2, ?3, ?4, ?5)").map_err(e)?;
             for a in &acts {
-                act.execute(params![a.0, a.1, a.2, a.3]).map_err(e)?;
+                act.execute(params![a.0, a.1, a.2, a.3, a.4]).map_err(e)?;
             }
             let mut fct = tx
                 .prepare(
@@ -453,7 +499,7 @@ impl Kernel {
     /// order of the per-entity index, and the values.
     pub fn dump(&self) -> K<String> {
         let mut out = String::new();
-        let mut q = self.db.prepare("SELECT pos, recorded, actor, ifnull(approver, '-') FROM action ORDER BY pos").map_err(e)?;
+        let mut q = self.db.prepare("SELECT pos, recorded || ' ' || recorded_us, actor, ifnull(approver, '-') FROM action ORDER BY pos").map_err(e)?;
         let mut rows = q.query([]).map_err(e)?;
         while let Some(r) = rows.next().map_err(e)? {
             let (a, b, c, d): (i64, String, String, String) = (r.get(0).map_err(e)?, r.get(1).map_err(e)?, r.get(2).map_err(e)?, r.get(3).map_err(e)?);
@@ -500,6 +546,14 @@ pub struct Report {
     pub stores: usize,
     pub actions: usize,
     pub facts: usize,
+    /// Questions of facts answered by the fast paths, and of them, of a past R.
+    pub reads: usize,
+    pub past: usize,
+    /// Kept values used by the write gate.
+    pub kept: usize,
+    /// Asked of the kept values: at the latest knowledge, and not.
+    pub asked: usize,
+    pub asked_past: usize,
     pub differ: Vec<String>,
 }
 
@@ -511,10 +565,15 @@ thread_local! {
 /// facts put through storage.
 pub fn take_report() -> Report {
     DONE.with(|d| d.borrow_mut().clear());
+    crate::fast::reset();
     REPORT.with(|r| std::mem::take(&mut *r.borrow_mut()))
 }
 
-fn note(what: String) {
+pub fn count(f: impl FnOnce(&mut Report)) {
+    REPORT.with(|r| f(&mut r.borrow_mut()));
+}
+
+pub fn note(what: String) {
     REPORT.with(|r| {
         let mut r = r.borrow_mut();
         if r.differ.len() < 20 {
@@ -564,7 +623,7 @@ fn same_action(a: &Action, b: &Action) -> bool {
     a.recorded.us == b.recorded.us && a.recorded.off == b.recorded.off && a.actor == b.actor && a.approver == b.approver
 }
 
-fn through_checked(facts: &[Fact], actions: &[Action], zone: i64) -> K<Store> {
+fn through_checked(facts: &[Fact], actions: &[Action], zone: i64) -> K<(Store, Kernel)> {
     // written in groups by the single writer
     let mut kernel = Kernel::create(zone)?;
     for g in grouped(per_action(facts, actions)?) {
@@ -602,13 +661,14 @@ fn through_checked(facts: &[Fact], actions: &[Action], zone: i64) -> K<Store> {
         r.actions += actions.len();
         r.facts += facts.len();
     });
-    Ok(store)
+    Ok((store, kernel))
 }
 
 thread_local! {
     /// The facts already put through storage: the same facts and actions are
     /// written once, and read back once, per run.
-    static DONE: RefCell<std::collections::HashMap<[u8; 32], (Vec<Fact>, Vec<Action>)>> = RefCell::new(Default::default());
+    static DONE: RefCell<std::collections::HashMap<[u8; 32], (Vec<Fact>, Vec<Action>, Option<Rc<crate::fast::Fast>>)>> =
+        RefCell::new(Default::default());
 }
 
 /// The fact store, through storage: written by the single writer, read back.
@@ -616,12 +676,18 @@ pub fn through(facts: Vec<Fact>, actions: Vec<Action>, zone: i64) -> Store {
     let mut h = Sha256::new();
     h.update(format!("{zone}|{facts:?}|{actions:?}").as_bytes());
     let key: [u8; 32] = h.finalize().into();
-    if let Some((f, a)) = DONE.with(|d| d.borrow().get(&key).cloned()) {
-        return Store::in_memory(f, a, zone);
+    if let Some((f, a, fast)) = DONE.with(|d| d.borrow().get(&key).cloned()) {
+        let mut s = Store::in_memory(f, a, zone);
+        s.fast = fast;
+        return s;
     }
     match through_checked(&facts, &actions, zone) {
-        Ok(s) => {
-            DONE.with(|d| d.borrow_mut().insert(key, (s.facts.clone(), s.actions.clone())));
+        Ok((mut s, kernel)) => {
+            match crate::fast::Fast::new(kernel, &s) {
+                Ok(f) => s.fast = Some(Rc::new(f)),
+                Err(x) => note(format!("the fast paths failed: {x}")),
+            }
+            DONE.with(|d| d.borrow_mut().insert(key, (s.facts.clone(), s.actions.clone(), s.fast.clone())));
             s
         }
         Err(x) => {
