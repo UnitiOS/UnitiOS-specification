@@ -67,8 +67,8 @@ The eight proofs of step 2 still pass with the draft as changed below.
 1. **The letters of a name were missing from the draft.** The draft accepted a concept written in small letters and a property with a capital; the standard refuses them (`form/02` §2.4, ADDRESS-2). Added to the draft, its check, and the compiler.
 2. **The draft accepted about 85 documents that the standard's reader refuses.** The draft checked the shape of a document, not the standard's rules on how a name, a call, a value type, a version, a bridge, and a unit are written — for example a number with no direction (CONCEPT-5), `sum()` with no argument (NOTATION-15), a version with a space (NOTATION-16), a choice with the name of a card (ADDRESS-3). Each rule is now checked where its kind belongs ([the table in the format](../Q-15-module-format/format.md#formulas)): how a thing is written, in the well-formed check; whether a part is there at all, in the compiler (principle 7). The measure is now the reader itself, kept as part of the check (`tool/agreement.py`, criterion 3).
 3. **The Python check failed with an error on 52 documents** — a name or a form written as a list or an object. Fixed; it now refuses them, as the compiler did.
-4. **The draft is stricter than the standard's reader in two places.** The reader reads an example and a contribution whose names break the letters of ADDRESS-2; the draft refuses them, as the rule says. A hole of the reference calculator, not of the draft. Such a document is refused by the draft, so it is not set before the reader, and the measure does not count it.
-5. **A record with a part written twice** is refused by the reader, but appendix A §2.6 does not say so: a hole of the standard's text.
+4. **The draft is stricter than the standard's reader in two places.** The reader reads an example and a contribution whose names break the letters of ADDRESS-2; the draft refuses them, as the rule says. A hole of the reference calculator, not of the draft (CF-39). Such a document is refused by the draft, so it is not set before the reader, and the measure does not count it.
+5. **A record with a part written twice** is refused by the reader, but appendix A §2.6 does not say so: a hole of the standard's text (CF-40).
 
 ## The blind check — result
 
@@ -85,7 +85,12 @@ Also from the notes: `demo.work` named a concept it did not hold — added; an e
 
 ## Verdict
 
-To be judged by Fareza. None of the five failure criteria is met.
+*(D-138)* Judged by Fareza on 19 Nov 2026: **passed**. None of the five failure criteria is met.
+
+- **Time:** about 1 working day (18 Nov 2026), under the budget of 3.5.
+- **Kept** (D-135): the compiler in git as a reference, never the starting code base of v1; the Python side, the agreement with the standard's reader, and the planted faults as part of the check; the blind check's material in `blind/`.
+- Two holes of the standard found here are noted as candidates for v0.2 ([CF-39, CF-40](../../standard-findings.md)).
+- **Next:** step 4, the core.
 
 ## How to run it again
 
