@@ -1,6 +1,6 @@
 //! The facts that were recorded, read as form/01 §2.5 reads them; ported
 //! from the reference calculator's `FactStore` (compute.py). A fact is never
-//! changed (FACT-3). In memory only: the kernel on storage is stage 4.4.
+//! changed (FACT-3). Built through storage: see kernel.rs (stage 4.4).
 
 use crate::ops::{instant_of, time_cmp};
 use crate::value::*;
@@ -47,7 +47,15 @@ pub struct Store {
 }
 
 impl Store {
+    /// The fact store, through storage (stage 4.4): written by the kernel's
+    /// single writer, then read back from the journal, the value store and
+    /// the per-entity index.
     pub fn new(facts: Vec<Fact>, actions: Vec<Action>, zone: i64) -> Store {
+        crate::kernel::through(facts, actions, zone)
+    }
+
+    /// The fact store held in memory only.
+    pub fn in_memory(facts: Vec<Fact>, actions: Vec<Action>, zone: i64) -> Store {
         let mut index: HashMap<(Rc<str>, String), Vec<usize>> = HashMap::new();
         for (i, f) in facts.iter().enumerate() {
             index.entry((f.entity.clone(), f.prop.clone())).or_default().push(i);

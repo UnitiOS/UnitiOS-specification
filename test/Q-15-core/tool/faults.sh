@@ -36,8 +36,15 @@
 #   28  a rule for a whole concept opens personal data (read rules)
 #   29  a proposal does not count toward the limits of an agent (workflows)
 #   30  a member of a list not there for the one who receives is not a closed part (messages out)
+#   Stage 4.4, the kernel on storage (run with --tmpfs /tmp):
+#   31  the last fact of a group points to the value before its own (the value store)
+#   32  the single writer stores a group in reverse order   (writing in groups)
+#   33  the rebuild leaves out the last record of the journal (rebuilding)
+#   34  every action of a group stored with the time of the group's first (the index)
+#   35  a number stored through a machine fraction          (the value store)
+#   36  a fingerprint not computed over the one before it   (the journal)
 B=/target/release/core
-for n in $(seq 1 30); do
+for n in $(seq 1 36); do
   mkdir -p Q-15-core/faults/$n
   CORE_FAULT=$n $B run Q-15-core/cases Q-15-core/faults/$n > /dev/null 2>&1
 done

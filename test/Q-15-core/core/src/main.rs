@@ -5,7 +5,9 @@
 //!       every example of every case, run on the compiled model, one line
 //!       per example in the neutral form: compute (core.jsonl, and the sweep
 //!       in core-sweep.jsonl), accept and reject (core-actions.jsonl), and
-//!       calls of kinds of action (core-calls.jsonl)
+//!       calls of kinds of action (core-calls.jsonl), the system's forms
+//!       (core-forms.jsonl, core-spoiled.jsonl); every fact store through
+//!       storage, and what criterion 3 found per case (core-replay.jsonl)
 
 #![allow(dead_code)]
 
@@ -27,6 +29,7 @@ mod eval;
 mod examples;
 mod forms;
 mod gate;
+mod kernel;
 mod ops;
 mod store;
 mod value;
@@ -122,7 +125,9 @@ fn run(root: &Path, out: &Path) {
     let mut calls: Vec<String> = Vec::new();
     let mut forms_lines: Vec<String> = Vec::new();
     let mut spoiled: Vec<String> = Vec::new();
+    let mut replay: Vec<String> = Vec::new();
     for (case, n, pool) in pools(root) {
+        kernel::take_report();
         let pool = match pool {
             Ok(p) => p,
             Err(e) => {
@@ -170,6 +175,14 @@ fn run(root: &Path, out: &Path) {
                 }
             }
         }
+        let r = kernel::take_report();
+        replay.push(canonical(&obj(vec![
+            ("case", J::s(&case)),
+            ("stores", J::Int(r.stores as i64)),
+            ("actions", J::Int(r.actions as i64)),
+            ("facts", J::Int(r.facts as i64)),
+            ("differ", J::Arr(r.differ.iter().map(|x| J::s(x)).collect())),
+        ])));
     }
     let questions: usize = sweeps.iter().map(|l| l.matches("\"property\":").count()).sum();
     let c = write(out, "core.jsonl", lines);
@@ -178,6 +191,7 @@ fn run(root: &Path, out: &Path) {
     let k = write(out, "core-calls.jsonl", calls);
     let f = write(out, "core-forms.jsonl", forms_lines);
     let sp = write(out, "core-spoiled.jsonl", spoiled);
+    write(out, "core-replay.jsonl", replay);
     println!("{c} compute examples; the sweep: {questions} questions; {a} accept and reject; {k} calls; {f} of the system's forms; {sp} in spoiled sets");
 }
 

@@ -4,7 +4,9 @@
 
 Criterion 1: every example of the core gives its expected result, and the
 core's answers are the reference's, byte for byte: the same status of each
-example, and the same neutral answer to each question. Exit 0 only if all
+example, and the same neutral answer to each question. Criterion 3: every
+fact store went through storage, and storage gave back what it was given,
+alike when written in groups and one at a time, and when rebuilt. Exit 0 only if all
 hold. A fault planted on purpose (tool/faults.sh) must make it exit 1.
 """
 
@@ -44,6 +46,24 @@ def key(d: dict) -> tuple:
     return d.get("case"), d.get("module"), d.get("example")
 
 
+def replay(where: Path) -> int:
+    """Criterion 3: through storage, every fact store gave back what it was
+    given; writing in groups gave what writing one at a time gave; the index
+    rebuilt from the journal is the index written while following."""
+    if not (where / "core-replay.jsonl").exists():
+        print("storage: the core wrote no report")
+        return 1
+    lines = [json.loads(x) for x in (where / "core-replay.jsonl").read_text(encoding="utf-8").splitlines()]
+    bad = [d for d in lines if d["differ"]]
+    stores = sum(int(d["stores"]) for d in lines)
+    print(f"storage (criterion 3): {stores} fact stores through storage, "
+          f"{sum(int(d['actions']) for d in lines)} actions, {sum(int(d['facts']) for d in lines)} facts; "
+          f"{len(bad)} cases differ")
+    for d in bad[:15]:
+        print(f"  differs: {d['case']}: {d['differ'][:3]}")
+    return len(bad) + (stores == 0)
+
+
 def main() -> int:
     where = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "answers"
     if not where.is_absolute():
@@ -68,6 +88,7 @@ def main() -> int:
         for k in not_expected[:15]:
             print(f"  not as expected: {k}")
         failed += len(differ) + len(not_expected) + (len(core) != len(reference))
+    failed += replay(where)
     print("PASS" if not failed else "FAIL")
     return 0 if not failed else 1
 

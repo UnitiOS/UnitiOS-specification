@@ -1,0 +1,632 @@
+//! The kernel on storage (stage 4.4), stack B (D-121): a journal file of our
+//! own, one record per action, only appended, each record fingerprinted over
+//! the one before it; the value store in SQLite, the journal holding only a
+//! reference to each value; the per-entity index in SQLite (entity,
+//! property, valid time, position). A single writer stores checked actions
+//! in groups: one wait for the disk per group.
+//!
+//! Every fact store the core builds passes through here: written, then read
+//! back from storage. Criterion 3 is checked on every one of them: writing
+//! in groups gives what writing one at a time gives, and an index rebuilt
+//! from the journal is the index written while following.
+//!
+//! All values go to the value store (the simpler of the two ways the kernel
+//! names; which is faster is step 5's). Reliability — crashes, cutting the
+//! power — is S7's, not this stage's.
+
+use crate::json::{canonical, parse, J};
+use crate::ops::instant_of;
+use crate::store::{Action, Fact, Store};
+use crate::value::*;
+use num_bigint::BigInt;
+use rusqlite::{params, Connection};
+use sha2::{Digest, Sha256};
+use std::cell::RefCell;
+use std::fs::{self, File, OpenOptions};
+use std::io::Write;
+use std::path::PathBuf;
+use std::rc::Rc;
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+type K<T> = Result<T, String>;
+
+// --- Values, written ---------------------------------------------------------
+
+fn st(s: &str) -> J {
+    J::s(s)
+}
+
+pub fn encode(v: &Value) -> J {
+    match v {
+        Value::Empty => J::Arr(vec![st("e")]),
+        Value::Bool(b) => J::Arr(vec![st("b"), J::Bool(*b)]),
+        Value::Num(n, u) => {
+            let text = if fault(35) {
+                // through a machine fraction
+                let f = n.numer().to_string().parse::<f64>().unwrap_or(0.0) / n.denom().to_string().parse::<f64>().unwrap_or(1.0);
+                match Q::from_float(f) {
+                    Some(x) => format!("{}/{}", x.numer(), x.denom()),
+                    None => format!("{}/{}", n.numer(), n.denom()),
+                }
+            } else {
+                format!("{}/{}", n.numer(), n.denom())
+            };
+            let unit = J::Arr(u.0.iter().map(|(c, p)| J::Arr(vec![st(c), int_j(*p)])).collect());
+            J::Arr(vec![st("n"), st(&text), unit])
+        }
+        Value::Text(t, l) => J::Arr(vec![st("t"), st(t), l.as_ref().map(|x| st(x)).unwrap_or(J::Null)]),
+        Value::Date(d) => J::Arr(vec![st("d"), int_j(d.y), int_j(d.m), int_j(d.d)]),
+        Value::Instant(i) => J::Arr(vec![st("i"), st(&i.us.to_string()), int_j(i.off)]),
+        Value::Choice(c) => J::Arr(vec![st("c"), st(c)]),
+        Value::Entity(e) => J::Arr(vec![st("x"), st(e)]),
+        Value::Concept(c) => J::Arr(vec![st("k"), st(c)]),
+        Value::Record(r) => J::Arr(vec![st("r"), J::Arr(r.iter().map(|(k, x)| J::Arr(vec![st(k), encode(x)])).collect())]),
+        Value::Coll(c, ordered) => J::Arr(vec![st("l"), J::Arr(c.iter().map(encode).collect()), J::Bool(*ordered)]),
+        Value::Range(r) => J::Arr(vec![st("g"), encode(&r.0), encode(&r.1)]),
+    }
+}
+
+/// A whole number, written as text: the reader of the documents takes no
+/// JSON numbers.
+fn int_j(i: i64) -> J {
+    J::s(&i.to_string())
+}
+
+fn text_of(j: Option<&J>) -> K<String> {
+    j.and_then(|x| x.as_str()).map(|s| s.to_string()).ok_or_else(|| "a text is missing".to_string())
+}
+
+fn int_of(j: Option<&J>) -> K<i64> {
+    text_of(j)?.parse::<i64>().map_err(|_| "a whole number is missing".to_string())
+}
+
+pub fn decode(j: &J) -> K<Value> {
+    let a = j.as_arr().ok_or("a value is not a list")?;
+    let tag = text_of(a.first())?;
+    Ok(match tag.as_str() {
+        "e" => Value::Empty,
+        "b" => Value::Bool(matches!(a.get(1), Some(J::Bool(true)))),
+        "n" => {
+            let text = text_of(a.get(1))?;
+            let (p, q) = text.split_once('/').ok_or("a number without its fraction")?;
+            let n = Q::new(p.parse::<BigInt>().map_err(|e| e.to_string())?, q.parse::<BigInt>().map_err(|e| e.to_string())?);
+            let mut unit = Vec::new();
+            for x in a.get(2).and_then(|u| u.as_arr()).ok_or("a number without its unit")? {
+                let pair = x.as_arr().ok_or("a part of a unit")?;
+                unit.push((text_of(pair.first())?, int_of(pair.get(1))?));
+            }
+            Value::Num(n, Unit(unit))
+        }
+        "t" => Value::Text(
+            Rc::from(text_of(a.get(1))?.as_str()),
+            match a.get(2) {
+                Some(J::Null) | None => None,
+                x => Some(Rc::from(text_of(x)?.as_str())),
+            },
+        ),
+        "d" => Value::Date(Date { y: int_of(a.get(1))?, m: int_of(a.get(2))?, d: int_of(a.get(3))? }),
+        "i" => Value::Instant(Instant {
+            us: text_of(a.get(1))?.parse::<i128>().map_err(|e| e.to_string())?,
+            off: int_of(a.get(2))?,
+        }),
+        "c" => Value::Choice(Rc::from(text_of(a.get(1))?.as_str())),
+        "x" => Value::Entity(Rc::from(text_of(a.get(1))?.as_str())),
+        "k" => Value::Concept(Rc::from(text_of(a.get(1))?.as_str())),
+        "r" => {
+            let mut parts = Vec::new();
+            for x in a.get(1).and_then(|r| r.as_arr()).ok_or("a record without parts")? {
+                let pair = x.as_arr().ok_or("a part of a record")?;
+                parts.push((text_of(pair.first())?, decode(pair.get(1).ok_or("a part without its value")?)?));
+            }
+            Value::Record(Rc::new(parts))
+        }
+        "l" => Value::Coll(
+            Rc::new(a.get(1).and_then(|c| c.as_arr()).ok_or("a collection")?.iter().map(decode).collect::<K<Vec<_>>>()?),
+            matches!(a.get(2), Some(J::Bool(true))),
+        ),
+        "g" => Value::Range(Rc::new((decode(a.get(1).ok_or("a range")?)?, decode(a.get(2).ok_or("a range")?)?))),
+        other => return Err(format!("unknown kind of value: {other}")),
+    })
+}
+
+fn instant_j(i: &Instant) -> J {
+    J::Arr(vec![st(&i.us.to_string()), int_j(i.off)])
+}
+
+fn instant_from(j: Option<&J>) -> K<Instant> {
+    let a = j.and_then(|x| x.as_arr()).ok_or("an instant")?;
+    Ok(Instant { us: text_of(a.first())?.parse::<i128>().map_err(|e| e.to_string())?, off: int_of(a.get(1))? })
+}
+
+fn hex(b: &[u8]) -> String {
+    b.iter().map(|x| format!("{x:02x}")).collect()
+}
+
+// --- The kernel ----------------------------------------------------------------
+
+/// One action as the single writer receives it: checked, with its facts.
+pub struct Written {
+    pub action: Action,
+    pub facts: Vec<Fact>,
+}
+
+pub struct Kernel {
+    pub dir: PathBuf,
+    journal: File,
+    db: Connection,
+    zone: i64,
+    prev: [u8; 32],
+    actions: usize,
+    facts: usize,
+}
+
+const SCHEMA: &str = "
+    CREATE TABLE IF NOT EXISTS value(ref INTEGER PRIMARY KEY, enc TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS action(pos INTEGER PRIMARY KEY, recorded TEXT NOT NULL, actor TEXT NOT NULL, approver TEXT);
+    CREATE TABLE IF NOT EXISTS fact(pos INTEGER PRIMARY KEY, entity TEXT NOT NULL, prop TEXT NOT NULL,
+        valid_key INTEGER NOT NULL, valid TEXT NOT NULL, action INTEGER NOT NULL, kind TEXT NOT NULL,
+        target INTEGER, label TEXT, ref INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS per_entity ON fact(entity, prop, valid_key, pos);";
+
+const INDEX: &str = "
+    CREATE TABLE IF NOT EXISTS action(pos INTEGER PRIMARY KEY, recorded TEXT NOT NULL, actor TEXT NOT NULL, approver TEXT);
+    CREATE TABLE IF NOT EXISTS fact(pos INTEGER PRIMARY KEY, entity TEXT NOT NULL, prop TEXT NOT NULL,
+        valid_key INTEGER NOT NULL, valid TEXT NOT NULL, action INTEGER NOT NULL, kind TEXT NOT NULL,
+        target INTEGER, label TEXT, ref INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS per_entity ON fact(entity, prop, valid_key, pos);";
+
+static KERNELS: AtomicUsize = AtomicUsize::new(0);
+
+fn e<T: std::fmt::Display>(x: T) -> String {
+    x.to_string()
+}
+
+impl Kernel {
+    pub fn create(zone: i64) -> K<Kernel> {
+        let n = KERNELS.fetch_add(1, Ordering::Relaxed);
+        let dir = std::env::temp_dir().join("q15-kernel").join(format!("{}-{n}", std::process::id()));
+        if dir.exists() {
+            fs::remove_dir_all(&dir).map_err(e)?;
+        }
+        fs::create_dir_all(&dir).map_err(e)?;
+        let journal = OpenOptions::new().create(true).append(true).read(true).open(dir.join("journal")).map_err(e)?;
+        let db = Connection::open(dir.join("index.sqlite")).map_err(e)?;
+        db.execute_batch("PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;").map_err(e)?;
+        db.execute_batch(SCHEMA).map_err(e)?;
+        Ok(Kernel { dir, journal, db, zone, prev: [0; 32], actions: 0, facts: 0 })
+    }
+
+    /// The single writer: one group of actions, stored together — the
+    /// values, then the journal with one wait for the disk, then the index.
+    pub fn write_group(&mut self, group: &[Written]) -> K<()> {
+        let mut order: Vec<&Written> = group.iter().collect();
+        if fault(32) {
+            order.reverse();
+        }
+        // 1. the values
+        let tx = self.db.transaction().map_err(e)?;
+        let mut refs: Vec<Vec<i64>> = Vec::new();
+        {
+            let mut put = tx.prepare_cached("INSERT INTO value(enc) VALUES (?1)").map_err(e)?;
+            for w in &order {
+                let mut r = Vec::new();
+                for f in &w.facts {
+                    put.execute(params![canonical(&encode(&f.value))]).map_err(e)?;
+                    r.push(tx.last_insert_rowid());
+                }
+                refs.push(r);
+            }
+        }
+        tx.commit().map_err(e)?;
+        if fault(31) && order.len() > 1 {
+            if let Some(last) = refs.iter_mut().rev().find(|r| !r.is_empty()) {
+                *last.last_mut().unwrap() -= 1;
+            }
+        }
+        // 2. the journal, one wait for the disk per group
+        let mut text = String::new();
+        let mut rows: Vec<(usize, &Written, Vec<(usize, i64)>)> = Vec::new();
+        for (w, r) in order.iter().zip(&refs) {
+            let pos = self.actions;
+            self.actions += 1;
+            let mut facts = Vec::new();
+            let mut numbered = Vec::new();
+            for (f, rf) in w.facts.iter().zip(r) {
+                let fpos = self.facts;
+                self.facts += 1;
+                if f.order != fpos + 1 {
+                    return Err(format!("fact {} written at position {fpos}", f.order));
+                }
+                facts.push(J::Obj(vec![
+                    ("entity".into(), st(&f.entity)),
+                    ("property".into(), st(&f.prop)),
+                    ("valid".into(), encode(&f.valid)),
+                    ("kind".into(), st(&f.kind)),
+                    ("target".into(), f.target.map(|t| int_j(t as i64)).unwrap_or(J::Null)),
+                    ("label".into(), f.label.as_ref().map(|l| st(l)).unwrap_or(J::Null)),
+                    ("value".into(), int_j(*rf)),
+                ]));
+                numbered.push((fpos, *rf));
+            }
+            let record = J::Obj(vec![
+                ("position".into(), int_j(pos as i64)),
+                ("recorded".into(), instant_j(&w.action.recorded)),
+                ("actor".into(), st(&w.action.actor)),
+                ("approver".into(), w.action.approver.as_ref().map(|a| st(a)).unwrap_or(J::Null)),
+                ("facts".into(), J::Arr(facts)),
+                ("previous".into(), st(&hex(&self.prev))),
+            ]);
+            let body = canonical(&record);
+            let mut h = Sha256::new();
+            if !fault(36) {
+                h.update(self.prev);
+            }
+            h.update(body.as_bytes());
+            let hash: [u8; 32] = h.finalize().into();
+            self.prev = hash;
+            text.push_str(&canonical(&record.with("fingerprint", st(&hex(&hash)))));
+            text.push('\n');
+            rows.push((pos, w, numbered));
+        }
+        self.journal.write_all(text.as_bytes()).map_err(e)?;
+        self.journal.sync_data().map_err(e)?;
+        // 3. the per-entity index
+        let first_recorded = order.first().map(|w| w.action.recorded);
+        let tx = self.db.transaction().map_err(e)?;
+        {
+            let mut act = tx.prepare_cached("INSERT INTO action(pos, recorded, actor, approver) VALUES (?1, ?2, ?3, ?4)").map_err(e)?;
+            let mut fct = tx
+                .prepare_cached(
+                    "INSERT INTO fact(pos, entity, prop, valid_key, valid, action, kind, target, label, ref)
+                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+                )
+                .map_err(e)?;
+            for (pos, w, numbered) in &rows {
+                let recorded = if fault(34) { first_recorded.unwrap() } else { w.action.recorded };
+                act.execute(params![
+                    *pos as i64,
+                    canonical(&instant_j(&recorded)),
+                    w.action.actor.to_string(),
+                    w.action.approver.as_ref().map(|a| a.to_string())
+                ])
+                .map_err(e)?;
+                for (f, (fpos, rf)) in w.facts.iter().zip(numbered) {
+                    fct.execute(params![
+                        *fpos as i64,
+                        f.entity.to_string(),
+                        f.prop,
+                        instant_of(&f.valid, self.zone).us as i64,
+                        canonical(&encode(&f.valid)),
+                        *pos as i64,
+                        f.kind,
+                        f.target.map(|t| t as i64),
+                        f.label,
+                        rf
+                    ])
+                    .map_err(e)?;
+                }
+            }
+        }
+        tx.commit().map_err(e)
+    }
+
+    /// The facts as storage holds them, read back.
+    pub fn read(&self) -> K<Store> {
+        let mut actions = Vec::new();
+        {
+            let mut q = self.db.prepare("SELECT recorded, actor, approver FROM action ORDER BY pos").map_err(e)?;
+            let mut rows = q.query([]).map_err(e)?;
+            while let Some(r) = rows.next().map_err(e)? {
+                let recorded: String = r.get(0).map_err(e)?;
+                let actor: String = r.get(1).map_err(e)?;
+                let approver: Option<String> = r.get(2).map_err(e)?;
+                actions.push(Action {
+                    recorded: instant_from(Some(&parse(&recorded)?))?,
+                    actor: Rc::from(actor.as_str()),
+                    approver: approver.map(|a| Rc::from(a.as_str())),
+                });
+            }
+        }
+        let mut facts = Vec::new();
+        let mut q = self
+            .db
+            .prepare(
+                "SELECT f.pos, f.entity, f.prop, f.valid, f.action, f.kind, f.target, f.label, v.enc
+                 FROM fact f JOIN value v ON v.ref = f.ref ORDER BY f.pos",
+            )
+            .map_err(e)?;
+        let mut rows = q.query([]).map_err(e)?;
+        while let Some(r) = rows.next().map_err(e)? {
+            let pos: i64 = r.get(0).map_err(e)?;
+            let entity: String = r.get(1).map_err(e)?;
+            let valid: String = r.get(3).map_err(e)?;
+            let action: i64 = r.get(4).map_err(e)?;
+            let target: Option<i64> = r.get(6).map_err(e)?;
+            let enc: String = r.get(8).map_err(e)?;
+            let recorded = actions.get(action as usize).ok_or("a fact of an action not stored")?.recorded;
+            facts.push(Fact {
+                entity: Rc::from(entity.as_str()),
+                prop: r.get(2).map_err(e)?,
+                value: decode(&parse(&enc)?)?,
+                valid: decode(&parse(&valid)?)?,
+                recorded,
+                kind: r.get(5).map_err(e)?,
+                target: target.map(|t| t as usize),
+                label: r.get(7).map_err(e)?,
+                order: pos as usize + 1,
+                action: action as usize,
+            });
+        }
+        Ok(Store::in_memory(facts, actions, self.zone))
+    }
+
+    pub fn journal_bytes(&self) -> K<Vec<u8>> {
+        fs::read(self.dir.join("journal")).map_err(e)
+    }
+
+    /// Every fingerprint holds: each record is fingerprinted over the one before.
+    pub fn verify(&self) -> K<()> {
+        let mut prev = [0u8; 32];
+        for (n, line) in String::from_utf8(self.journal_bytes()?).map_err(e)?.lines().enumerate() {
+            let j = parse(line)?;
+            let stated = text_of(j.get("fingerprint"))?;
+            let body = J::Obj(j.as_obj().ok_or("a record")?.iter().filter(|(k, _)| k != "fingerprint").cloned().collect());
+            if text_of(body.get("previous"))? != hex(&prev) {
+                return Err(format!("record {n}: the previous fingerprint differs"));
+            }
+            let mut h = Sha256::new();
+            h.update(prev);
+            h.update(canonical(&body).as_bytes());
+            let hash: [u8; 32] = h.finalize().into();
+            if hex(&hash) != stated {
+                return Err(format!("record {n}: the fingerprint does not hold"));
+            }
+            prev = hash;
+        }
+        Ok(())
+    }
+
+    /// The per-entity index and the actions, dropped and built again from the
+    /// journal in bulk: read, sorted by entity, property, valid time and
+    /// position, written.
+    pub fn rebuild(&mut self) -> K<()> {
+        self.db.execute_batch("DROP INDEX per_entity; DROP TABLE fact; DROP TABLE action;").map_err(e)?;
+        self.db.execute_batch(INDEX).map_err(e)?;
+        let text = String::from_utf8(self.journal_bytes()?).map_err(e)?;
+        let mut lines: Vec<&str> = text.lines().collect();
+        if fault(33) {
+            lines.pop();
+        }
+        let mut acts = Vec::new();
+        let mut rows: Vec<(String, String, i64, i64, String, i64, String, Option<i64>, Option<String>, i64)> = Vec::new();
+        let mut fpos = 0i64;
+        for line in lines {
+            let j = parse(line)?;
+            let pos = int_of(j.get("position"))?;
+            acts.push((
+                pos,
+                canonical(j.get("recorded").ok_or("recorded")?),
+                text_of(j.get("actor"))?,
+                j.get("approver").and_then(|a| a.as_str()).map(|a| a.to_string()),
+            ));
+            for f in j.get("facts").and_then(|f| f.as_arr()).ok_or("facts")? {
+                let valid = decode(f.get("valid").ok_or("valid")?)?;
+                rows.push((
+                    text_of(f.get("entity"))?,
+                    text_of(f.get("property"))?,
+                    instant_of(&valid, self.zone).us as i64,
+                    fpos,
+                    canonical(f.get("valid").unwrap()),
+                    pos,
+                    text_of(f.get("kind"))?,
+                    match f.get("target") {
+                        Some(J::Null) | None => None,
+                        x => Some(int_of(x)?),
+                    },
+                    f.get("label").and_then(|l| l.as_str()).map(|l| l.to_string()),
+                    int_of(f.get("value"))?,
+                ));
+                fpos += 1;
+            }
+        }
+        rows.sort_by(|a, b| (&a.0, &a.1, a.2, a.3).cmp(&(&b.0, &b.1, b.2, b.3)));
+        let tx = self.db.transaction().map_err(e)?;
+        {
+            let mut act = tx.prepare("INSERT INTO action(pos, recorded, actor, approver) VALUES (?1, ?2, ?3, ?4)").map_err(e)?;
+            for a in &acts {
+                act.execute(params![a.0, a.1, a.2, a.3]).map_err(e)?;
+            }
+            let mut fct = tx
+                .prepare(
+                    "INSERT INTO fact(entity, prop, valid_key, pos, valid, action, kind, target, label, ref)
+                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+                )
+                .map_err(e)?;
+            for r in &rows {
+                fct.execute(params![r.0, r.1, r.2, r.3, r.4, r.5, r.6, r.7, r.8, r.9]).map_err(e)?;
+            }
+        }
+        tx.commit().map_err(e)
+    }
+
+    /// Everything storage holds, as text: the actions, the index in the
+    /// order of the per-entity index, and the values.
+    pub fn dump(&self) -> K<String> {
+        let mut out = String::new();
+        let mut q = self.db.prepare("SELECT pos, recorded, actor, ifnull(approver, '-') FROM action ORDER BY pos").map_err(e)?;
+        let mut rows = q.query([]).map_err(e)?;
+        while let Some(r) = rows.next().map_err(e)? {
+            let (a, b, c, d): (i64, String, String, String) = (r.get(0).map_err(e)?, r.get(1).map_err(e)?, r.get(2).map_err(e)?, r.get(3).map_err(e)?);
+            out.push_str(&format!("A {a} {b} {c} {d}\n"));
+        }
+        let mut q = self
+            .db
+            .prepare(
+                "SELECT entity, prop, valid_key, pos, valid, action, kind, ifnull(target, -1), ifnull(label, '-'), ref
+                 FROM fact INDEXED BY per_entity ORDER BY entity, prop, valid_key, pos",
+            )
+            .map_err(e)?;
+        let mut rows = q.query([]).map_err(e)?;
+        while let Some(r) = rows.next().map_err(e)? {
+            let mut parts = Vec::new();
+            for i in 0..10 {
+                let v: rusqlite::types::Value = r.get(i).map_err(e)?;
+                parts.push(format!("{v:?}"));
+            }
+            out.push_str(&format!("F {}\n", parts.join(" ")));
+        }
+        let mut q = self.db.prepare("SELECT ref, enc FROM value ORDER BY ref").map_err(e)?;
+        let mut rows = q.query([]).map_err(e)?;
+        while let Some(r) = rows.next().map_err(e)? {
+            let (a, b): (i64, String) = (r.get(0).map_err(e)?, r.get(1).map_err(e)?);
+            out.push_str(&format!("V {a} {b}\n"));
+        }
+        Ok(out)
+    }
+}
+
+impl Drop for Kernel {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.dir);
+    }
+}
+
+// --- Through storage -----------------------------------------------------------
+
+/// What criterion 3 found, per case: fact stores built through storage, and
+/// those where storage gave other than it was given.
+#[derive(Default)]
+pub struct Report {
+    pub stores: usize,
+    pub actions: usize,
+    pub facts: usize,
+    pub differ: Vec<String>,
+}
+
+thread_local! {
+    static REPORT: RefCell<Report> = RefCell::new(Report::default());
+}
+
+/// What criterion 3 found since the last call; a new case starts with no
+/// facts put through storage.
+pub fn take_report() -> Report {
+    DONE.with(|d| d.borrow_mut().clear());
+    REPORT.with(|r| std::mem::take(&mut *r.borrow_mut()))
+}
+
+fn note(what: String) {
+    REPORT.with(|r| {
+        let mut r = r.borrow_mut();
+        if r.differ.len() < 20 {
+            r.differ.push(what);
+        } else if r.differ.len() == 20 {
+            r.differ.push("…".into());
+        }
+    });
+}
+
+/// The facts as the writer receives them: per action, in order.
+fn per_action(facts: &[Fact], actions: &[Action]) -> K<Vec<Written>> {
+    let mut out: Vec<Written> = actions.iter().map(|a| Written { action: a.clone(), facts: vec![] }).collect();
+    let mut last = 0;
+    for f in facts {
+        if f.action < last {
+            return Err(format!("fact {} belongs to an action before the one of the fact before it", f.order));
+        }
+        last = f.action;
+        let w = out.get_mut(f.action).ok_or("a fact of no action")?;
+        if f.recorded.us != w.action.recorded.us || f.recorded.off != w.action.recorded.off {
+            return Err(format!("fact {}: recorded at another time than its action", f.order));
+        }
+        w.facts.push(f.clone());
+    }
+    Ok(out)
+}
+
+/// Groups of varied sizes — 1, 2, 3, 4, 5, then again — so that every
+/// boundary of a group is met.
+fn grouped(all: Vec<Written>) -> Vec<Vec<Written>> {
+    let mut groups = Vec::new();
+    let mut size = 1;
+    let mut it = all.into_iter().peekable();
+    while it.peek().is_some() {
+        groups.push(it.by_ref().take(size).collect());
+        size = size % 5 + 1;
+    }
+    groups
+}
+
+fn same_fact(a: &Fact, b: &Fact) -> bool {
+    format!("{a:?}") == format!("{b:?}")
+}
+
+fn same_action(a: &Action, b: &Action) -> bool {
+    a.recorded.us == b.recorded.us && a.recorded.off == b.recorded.off && a.actor == b.actor && a.approver == b.approver
+}
+
+fn through_checked(facts: &[Fact], actions: &[Action], zone: i64) -> K<Store> {
+    // written in groups by the single writer
+    let mut kernel = Kernel::create(zone)?;
+    for g in grouped(per_action(facts, actions)?) {
+        kernel.write_group(&g)?;
+    }
+    // written one action at a time
+    let mut single = Kernel::create(zone)?;
+    for w in per_action(facts, actions)? {
+        single.write_group(&[w])?;
+    }
+    if kernel.journal_bytes()? != single.journal_bytes()? {
+        note("the journal written in groups differs from the journal written one at a time".into());
+    }
+    let followed = kernel.dump()?;
+    if followed != single.dump()? {
+        note("storage written in groups differs from storage written one at a time".into());
+    }
+    if let Err(x) = kernel.verify() {
+        note(format!("the journal's fingerprints: {x}"));
+    }
+    let store = kernel.read()?;
+    if store.facts.len() != facts.len() || !store.facts.iter().zip(facts).all(|(a, b)| same_fact(a, b)) {
+        note("the facts read back differ from the facts written".into());
+    }
+    if store.actions.len() != actions.len() || !store.actions.iter().zip(actions).all(|(a, b)| same_action(a, b)) {
+        note("the actions read back differ from the actions written".into());
+    }
+    kernel.rebuild()?;
+    if kernel.dump()? != followed {
+        note("the index rebuilt from the journal differs from the index written while following".into());
+    }
+    REPORT.with(|r| {
+        let mut r = r.borrow_mut();
+        r.stores += 1;
+        r.actions += actions.len();
+        r.facts += facts.len();
+    });
+    Ok(store)
+}
+
+thread_local! {
+    /// The facts already put through storage: the same facts and actions are
+    /// written once, and read back once, per run.
+    static DONE: RefCell<std::collections::HashMap<[u8; 32], (Vec<Fact>, Vec<Action>)>> = RefCell::new(Default::default());
+}
+
+/// The fact store, through storage: written by the single writer, read back.
+pub fn through(facts: Vec<Fact>, actions: Vec<Action>, zone: i64) -> Store {
+    let mut h = Sha256::new();
+    h.update(format!("{zone}|{facts:?}|{actions:?}").as_bytes());
+    let key: [u8; 32] = h.finalize().into();
+    if let Some((f, a)) = DONE.with(|d| d.borrow().get(&key).cloned()) {
+        return Store::in_memory(f, a, zone);
+    }
+    match through_checked(&facts, &actions, zone) {
+        Ok(s) => {
+            DONE.with(|d| d.borrow_mut().insert(key, (s.facts.clone(), s.actions.clone())));
+            s
+        }
+        Err(x) => {
+            note(format!("storage failed: {x}"));
+            Store::in_memory(facts, actions, zone)
+        }
+    }
+}
