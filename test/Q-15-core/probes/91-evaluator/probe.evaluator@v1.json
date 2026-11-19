@@ -1,0 +1,561 @@
+{
+ "module": "probe/evaluator",
+ "version": "v1",
+ "forms": {
+  "module": "1",
+  "concept": "1",
+  "property": "1",
+  "computed": "1",
+  "example": "1",
+  "formula": "1",
+  "iterate": "1"
+ },
+ "content": {
+  "Account": {
+   "form": "concept"
+  },
+  "Report": {
+   "form": "concept"
+  },
+  "amount": {
+   "form": "property",
+   "type": {
+    "type": "number",
+    "direction": "no_direction"
+   }
+  },
+  "third": {
+   "form": "computed",
+   "concept": "Account",
+   "result": {
+    "type": "number",
+    "direction": "no_direction"
+   },
+   "open": false,
+   "formula": {
+    "op": "divide",
+    "a": {
+     "op": "get",
+     "name": "amount",
+     "from": {
+      "op": "this"
+     }
+    },
+    "b": {
+     "op": "value",
+     "value": {
+      "number": "3"
+     }
+    }
+   }
+  },
+  "steps_short": {
+   "form": "computed",
+   "concept": "Account",
+   "result": {
+    "type": "number",
+    "direction": "no_direction"
+   },
+   "open": false,
+   "formula": {
+    "op": "call",
+    "name": "iterate",
+    "args": [],
+    "named": {
+     "initial": {
+      "op": "value",
+      "value": {
+       "number": "0"
+      }
+     },
+     "step": {
+      "bind": [
+       "n"
+      ],
+      "body": {
+       "op": "add",
+       "a": {
+        "op": "name",
+        "name": "n"
+       },
+       "b": {
+        "op": "value",
+        "value": {
+         "number": "1"
+        }
+       }
+      }
+     },
+     "until": {
+      "bind": [
+       "n"
+      ],
+      "body": {
+       "op": "at_least",
+       "a": {
+        "op": "name",
+        "name": "n"
+       },
+       "b": {
+        "op": "value",
+        "value": {
+         "number": "3"
+        }
+       }
+      }
+     },
+     "limit": {
+      "op": "value",
+      "value": {
+       "number": "2"
+      }
+     }
+    }
+   }
+  },
+  "steps_exact": {
+   "form": "computed",
+   "concept": "Account",
+   "result": {
+    "type": "number",
+    "direction": "no_direction"
+   },
+   "open": false,
+   "formula": {
+    "op": "call",
+    "name": "iterate",
+    "args": [],
+    "named": {
+     "initial": {
+      "op": "value",
+      "value": {
+       "number": "0"
+      }
+     },
+     "step": {
+      "bind": [
+       "n"
+      ],
+      "body": {
+       "op": "add",
+       "a": {
+        "op": "name",
+        "name": "n"
+       },
+       "b": {
+        "op": "value",
+        "value": {
+         "number": "1"
+        }
+       }
+      }
+     },
+     "until": {
+      "bind": [
+       "n"
+      ],
+      "body": {
+       "op": "at_least",
+       "a": {
+        "op": "name",
+        "name": "n"
+       },
+       "b": {
+        "op": "value",
+        "value": {
+         "number": "3"
+        }
+       }
+      }
+     },
+     "limit": {
+      "op": "value",
+      "value": {
+       "number": "3"
+      }
+     }
+    }
+   }
+  },
+  "order_code": {
+   "form": "computed",
+   "concept": "Report",
+   "result": {
+    "type": "number",
+    "direction": "no_direction"
+   },
+   "open": false,
+   "formula": {
+    "op": "call",
+    "name": "fold",
+    "args": [
+     {
+      "op": "call",
+      "name": "all",
+      "args": [
+       {
+        "op": "name",
+        "name": "Account"
+       }
+      ]
+     }
+    ],
+    "named": {
+     "order_by": {
+      "bind": [
+       "x"
+      ],
+      "body": {
+       "op": "value",
+       "value": {
+        "number": "0"
+       }
+      }
+     },
+     "initial": {
+      "op": "value",
+      "value": {
+       "number": "0"
+      }
+     },
+     "step": {
+      "bind": [
+       "s",
+       "x"
+      ],
+      "body": {
+       "op": "add",
+       "a": {
+        "op": "multiply",
+        "a": {
+         "op": "name",
+         "name": "s"
+        },
+        "b": {
+         "op": "value",
+         "value": {
+          "number": "10"
+         }
+        }
+       },
+       "b": {
+        "op": "get",
+        "name": "amount",
+        "from": {
+         "op": "name",
+         "name": "x"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "sixths": {
+   "form": "computed",
+   "concept": "Report",
+   "result": {
+    "type": "number",
+    "direction": "no_direction"
+   },
+   "open": false,
+   "formula": {
+    "op": "call",
+    "name": "sum",
+    "args": [
+     {
+      "op": "call",
+      "name": "each",
+      "args": [
+       {
+        "op": "call",
+        "name": "all",
+        "args": [
+         {
+          "op": "name",
+          "name": "Account"
+         }
+        ]
+       },
+       {
+        "bind": [
+         "x"
+        ],
+        "body": {
+         "op": "get",
+         "name": "amount",
+         "from": {
+          "op": "name",
+          "name": "x"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "bind": [
+       "v"
+      ],
+      "body": {
+       "op": "divide",
+       "a": {
+        "op": "value",
+        "value": {
+         "number": "6"
+        }
+       },
+       "b": {
+        "op": "name",
+        "name": "v"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "rounding_needed": {
+   "form": "example",
+   "kind": "compute",
+   "title": "A third that does not end",
+   "explanation": "One divided by three does not terminate; a computed property is not rounded by itself (CALC-21).",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-05T10:00:00+07:00",
+    "rows": [
+     {
+      "label": "f1",
+      "entity": "a1",
+      "property": "type",
+      "value": {
+       "concept": "Account"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "f2",
+      "entity": "a1",
+      "property": "amount",
+      "value": {
+       "number": "1"
+      },
+      "valid": "2026-10-01"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "entity": "a1",
+     "property": "third",
+     "T": "2026-10-06",
+     "R": "2026-10-06",
+     "result": {
+      "not_computable": "needs rounding"
+     }
+    }
+   ]
+  },
+  "limit_one_short": {
+   "form": "example",
+   "kind": "compute",
+   "title": "One step short of the condition",
+   "explanation": "From 0, adding 1, the condition n ≥ 3 holds after 3 steps; a limit of 2 is reached first.",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-05T10:00:00+07:00",
+    "rows": [
+     {
+      "label": "f1",
+      "entity": "a1",
+      "property": "type",
+      "value": {
+       "concept": "Account"
+      },
+      "valid": "2026-10-01"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "entity": "a1",
+     "property": "steps_short",
+     "T": "2026-10-06",
+     "R": "2026-10-06",
+     "result": {
+      "not_computable": "limit of steps reached"
+     }
+    }
+   ]
+  },
+  "limit_exact": {
+   "form": "example",
+   "kind": "compute",
+   "title": "The condition holds at the limit",
+   "explanation": "With a limit of 3 the third step is taken, and the condition holds.",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-05T10:00:00+07:00",
+    "rows": [
+     {
+      "label": "f1",
+      "entity": "a1",
+      "property": "type",
+      "value": {
+       "concept": "Account"
+      },
+      "valid": "2026-10-01"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "entity": "a1",
+     "property": "steps_exact",
+     "T": "2026-10-06",
+     "R": "2026-10-06",
+     "result": {
+      "value": {
+       "op": "value",
+       "value": {
+        "number": "3"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "tie_by_recorded_time": {
+   "form": "example",
+   "kind": "compute",
+   "title": "Two types valid at the same time",
+   "explanation": "a2 was recorded first, so it comes first in the tie-breaker (06 §2.6): 2, then 1.",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-05T10:00:00+07:00",
+    "rows": [
+     {
+      "label": "f1",
+      "entity": "a1",
+      "property": "type",
+      "value": {
+       "concept": "Account"
+      },
+      "valid": "2026-10-01",
+      "recorded": "2026-10-05T10:00:00+07:00"
+     },
+     {
+      "label": "f2",
+      "entity": "a2",
+      "property": "type",
+      "value": {
+       "concept": "Account"
+      },
+      "valid": "2026-10-01",
+      "recorded": "2026-10-03T10:00:00+07:00"
+     },
+     {
+      "label": "f3",
+      "entity": "a1",
+      "property": "amount",
+      "value": {
+       "number": "1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "f4",
+      "entity": "a2",
+      "property": "amount",
+      "value": {
+       "number": "2"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "f5",
+      "entity": "r",
+      "property": "type",
+      "value": {
+       "concept": "Report"
+      },
+      "valid": "2026-10-01"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "entity": "r",
+     "property": "order_code",
+     "T": "2026-10-06",
+     "R": "2026-10-06",
+     "result": {
+      "value": {
+       "op": "value",
+       "value": {
+        "number": "21"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "topmost_reason": {
+   "form": "example",
+   "kind": "compute",
+   "title": "Two members fail",
+   "explanation": "Over values with no order, every member is computed; a zero and an empty amount fail, and the reason reported is the topmost (06 §2.9): empty value.",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-05T10:00:00+07:00",
+    "rows": [
+     {
+      "label": "f1",
+      "entity": "a1",
+      "property": "type",
+      "value": {
+       "concept": "Account"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "f2",
+      "entity": "a2",
+      "property": "type",
+      "value": {
+       "concept": "Account"
+      },
+      "valid": "2026-10-02"
+     },
+     {
+      "label": "f3",
+      "entity": "a1",
+      "property": "amount",
+      "value": {
+       "number": "0"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "f4",
+      "entity": "r",
+      "property": "type",
+      "value": {
+       "concept": "Report"
+      },
+      "valid": "2026-10-01"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "entity": "r",
+     "property": "sixths",
+     "T": "2026-10-06",
+     "R": "2026-10-06",
+     "result": {
+      "not_computable": "empty value"
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,58 @@
+"""The judge of the check Q-15-core.
+
+    python -I -X utf8 tool/compare.py [answers-dir]
+
+Criterion 1: every example of the core gives its expected result, and the
+core's answers are the reference's, byte for byte: the same status of each
+example, and the same neutral answer to each question. Exit 0 only if all
+hold. A fault planted on purpose (tool/faults.sh) must make it exit 1.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+STAGES = {"compute": ("core.jsonl", "reference.jsonl"),
+          "sweep": ("core-sweep.jsonl", "reference-sweep.jsonl")}
+
+
+def key(d: dict) -> tuple:
+    return d.get("case"), d.get("module"), d.get("example")
+
+
+def main() -> int:
+    where = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "answers"
+    if not where.is_absolute():
+        where = ROOT / where
+    failed = 0
+    for stage, (core_file, reference_file) in STAGES.items():
+        if not (where / core_file).exists():   # the core stopped before it wrote its answers
+            print(f"{stage}: the core wrote no answers")
+            failed += 1
+            continue
+        core = (where / core_file).read_text(encoding="utf-8").splitlines()
+        reference = (ROOT / "answers" / reference_file).read_text(encoding="utf-8").splitlines()
+        by_core = {key(json.loads(x)): x for x in core}
+        by_reference = {key(json.loads(x)): x for x in reference}
+        differ = [k for k in sorted(set(by_core) | set(by_reference), key=str)
+                  if by_core.get(k) != by_reference.get(k)]
+        not_expected = [k for k, x in by_core.items() if stage == "compute" and (
+                        json.loads(x).get("status") not in ("ran", "replaced")
+                        or not all(a["as_expected"] for a in json.loads(x).get("answers", [])))]
+        print(f"{stage}: {len(core)} examples by the core, {len(reference)} by the reference; "
+              f"{len(differ)} differ; {len(not_expected)} not as expected")
+        for k in differ[:15]:
+            print(f"  differs: {k}\n    core:      {by_core.get(k)}\n    reference: {by_reference.get(k)}")
+        for k in not_expected[:15]:
+            print(f"  not as expected: {k}")
+        failed += len(differ) + len(not_expected) + (len(core) != len(reference))
+    print("PASS" if not failed else "FAIL")
+    return 0 if not failed else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
