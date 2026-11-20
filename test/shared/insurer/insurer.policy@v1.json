@@ -1,0 +1,3243 @@
+{
+ "module": "insurer/policy",
+ "version": "v1",
+ "forms": {
+  "module": "1",
+  "concept": "1",
+  "property": "1",
+  "applies_to": "1",
+  "computed": "1",
+  "constraint": "1",
+  "example": "1",
+  "formula": "1",
+  "setting": "1",
+  "action_kind": "1"
+ },
+ "uses": {
+  "uniti/calc": "v1"
+ },
+ "applies_to": {
+  "Insured": {
+   "birth_date": {}
+  },
+  "Policy": {
+   "insured": {
+    "required": true
+   },
+   "sum_insured": {
+    "required": true
+   },
+   "premium": {
+    "required": true
+   },
+   "term_months": {
+    "required": true
+   },
+   "valuation_rate": {
+    "required": true
+   },
+   "claim_cap": {
+    "required": true
+   }
+  },
+  "Claim": {
+   "policy": {
+    "required": true
+   },
+   "amount": {
+    "required": true
+   },
+   "service": {
+    "required": true
+   }
+  },
+  "Bill": {
+   "policy": {
+    "required": true
+   },
+   "amount": {
+    "required": true
+   },
+   "due": {
+    "required": true
+   }
+  },
+  "Payment": {
+   "bill": {
+    "required": true
+   },
+   "amount": {
+    "required": true
+   }
+  }
+ },
+ "content": {
+  "Insured": {
+   "form": "concept",
+   "label": {
+    "en": "Insured person"
+   }
+  },
+  "Policy": {
+   "form": "concept",
+   "label": {
+    "en": "Policy"
+   }
+  },
+  "Claim": {
+   "form": "concept",
+   "label": {
+    "en": "Claim"
+   }
+  },
+  "Bill": {
+   "form": "concept",
+   "label": {
+    "en": "Premium bill"
+   }
+  },
+  "Payment": {
+   "form": "concept",
+   "label": {
+    "en": "Payment"
+   }
+  },
+  "birth_date": {
+   "form": "property",
+   "label": {
+    "en": "Date of birth"
+   },
+   "type": {
+    "type": "date"
+   },
+   "personal": true
+  },
+  "insured": {
+   "form": "property",
+   "label": {
+    "en": "Insured person"
+   },
+   "type": {
+    "type": "reference",
+    "to": "Insured"
+   }
+  },
+  "sum_insured": {
+   "form": "property",
+   "label": {
+    "en": "Sum insured"
+   },
+   "type": {
+    "type": "number",
+    "quantity": {
+     "money": "1"
+    },
+    "direction": "position"
+   }
+  },
+  "premium": {
+   "form": "property",
+   "label": {
+    "en": "Monthly premium"
+   },
+   "type": {
+    "type": "number",
+    "quantity": {
+     "money": "1"
+    },
+    "direction": "position"
+   }
+  },
+  "term_months": {
+   "form": "property",
+   "label": {
+    "en": "Term in months"
+   },
+   "type": {
+    "type": "number",
+    "direction": "position"
+   }
+  },
+  "valuation_rate": {
+   "form": "property",
+   "label": {
+    "en": "Monthly rate of the valuation"
+   },
+   "type": {
+    "type": "number",
+    "direction": "position"
+   },
+   "setting": true,
+   "definition": {
+    "en": "A setting per policy: the rate its reserve is discounted at."
+   }
+  },
+  "claim_cap": {
+   "form": "property",
+   "label": {
+    "en": "Cap on claims"
+   },
+   "type": {
+    "type": "number",
+    "quantity": {
+     "money": "1"
+    },
+    "direction": "position"
+   },
+   "setting": true,
+   "definition": {
+    "en": "A setting per policy: the total its claims may reach."
+   }
+  },
+  "policy": {
+   "form": "property",
+   "label": {
+    "en": "Policy"
+   },
+   "type": {
+    "type": "reference",
+    "to": "Policy"
+   }
+  },
+  "bill": {
+   "form": "property",
+   "label": {
+    "en": "Bill"
+   },
+   "type": {
+    "type": "reference",
+    "to": "Bill"
+   }
+  },
+  "amount": {
+   "form": "property",
+   "label": {
+    "en": "Amount"
+   },
+   "type": {
+    "type": "number",
+    "quantity": {
+     "money": "1"
+    },
+    "direction": "position"
+   }
+  },
+  "service": {
+   "form": "property",
+   "label": {
+    "en": "Date of the service"
+   },
+   "type": {
+    "type": "date"
+   }
+  },
+  "due": {
+   "form": "property",
+   "label": {
+    "en": "Due date"
+   },
+   "type": {
+    "type": "date"
+   }
+  },
+  "claimed": {
+   "form": "computed",
+   "concept": "Policy",
+   "result": {
+    "type": "number",
+    "quantity": {
+     "money": "1"
+    },
+    "direction": "position"
+   },
+   "open": false,
+   "label": {
+    "en": "Claimed so far"
+   },
+   "formula": {
+    "op": "add",
+    "a": {
+     "op": "call",
+     "name": "sum",
+     "args": [
+      {
+       "op": "call",
+       "name": "all",
+       "args": [
+        {
+         "op": "name",
+         "name": "Claim"
+        },
+        {
+         "bind": [
+          "c"
+         ],
+         "body": {
+          "op": "equal",
+          "a": {
+           "op": "get",
+           "name": "policy",
+           "from": {
+            "op": "name",
+            "name": "c"
+           }
+          },
+          "b": {
+           "op": "this"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "bind": [
+        "c"
+       ],
+       "body": {
+        "op": "get",
+        "name": "amount",
+        "from": {
+         "op": "name",
+         "name": "c"
+        }
+       }
+      }
+     ]
+    },
+    "b": {
+     "op": "value",
+     "value": {
+      "number": "0",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    }
+   }
+  },
+  "paid": {
+   "form": "computed",
+   "concept": "Bill",
+   "result": {
+    "type": "number",
+    "quantity": {
+     "money": "1"
+    },
+    "direction": "position"
+   },
+   "open": false,
+   "label": {
+    "en": "Paid so far"
+   },
+   "formula": {
+    "op": "add",
+    "a": {
+     "op": "call",
+     "name": "sum",
+     "args": [
+      {
+       "op": "call",
+       "name": "all",
+       "args": [
+        {
+         "op": "name",
+         "name": "Payment"
+        },
+        {
+         "bind": [
+          "p"
+         ],
+         "body": {
+          "op": "equal",
+          "a": {
+           "op": "get",
+           "name": "bill",
+           "from": {
+            "op": "name",
+            "name": "p"
+           }
+          },
+          "b": {
+           "op": "this"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "bind": [
+        "p"
+       ],
+       "body": {
+        "op": "get",
+        "name": "amount",
+        "from": {
+         "op": "name",
+         "name": "p"
+        }
+       }
+      }
+     ]
+    },
+    "b": {
+     "op": "value",
+     "value": {
+      "number": "0",
+      "unit": {
+       "IDR": "1"
+      }
+     }
+    }
+   }
+  },
+  "reserve": {
+   "form": "computed",
+   "concept": "Policy",
+   "result": {
+    "type": "number",
+    "quantity": {
+     "money": "1"
+    },
+    "direction": "position"
+   },
+   "open": false,
+   "label": {
+    "en": "Reserve"
+   },
+   "definition": {
+    "en": "The valuation: the sum insured discounted over the months left, less the premiums still due, discounted alike, to the rupiah."
+   },
+   "formula": {
+    "op": "let",
+    "name": "i",
+    "value": {
+     "op": "get",
+     "name": "valuation_rate",
+     "from": {
+      "op": "this"
+     }
+    },
+    "body": {
+     "op": "let",
+     "name": "n",
+     "value": {
+      "op": "subtract",
+      "a": {
+       "op": "get",
+       "name": "term_months",
+       "from": {
+        "op": "this"
+       }
+      },
+      "b": {
+       "op": "call",
+       "name": "count",
+       "args": [
+        {
+         "op": "call",
+         "name": "all",
+         "args": [
+          {
+           "op": "name",
+           "name": "Bill"
+          },
+          {
+           "bind": [
+            "b"
+           ],
+           "body": {
+            "op": "equal",
+            "a": {
+             "op": "get",
+             "name": "policy",
+             "from": {
+              "op": "name",
+              "name": "b"
+             }
+            },
+            "b": {
+             "op": "this"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "body": {
+      "op": "let",
+      "name": "vn",
+      "value": {
+       "op": "call",
+       "name": "power",
+       "args": [
+        {
+         "op": "divide",
+         "a": {
+          "op": "value",
+          "value": {
+           "number": "1"
+          }
+         },
+         "b": {
+          "op": "add",
+          "a": {
+           "op": "value",
+           "value": {
+            "number": "1"
+           }
+          },
+          "b": {
+           "op": "name",
+           "name": "i"
+          }
+         }
+        },
+        {
+         "op": "name",
+         "name": "n"
+        }
+       ]
+      },
+      "body": {
+       "op": "helper",
+       "name": "round",
+       "args": [
+        {
+         "op": "subtract",
+         "a": {
+          "op": "multiply",
+          "a": {
+           "op": "get",
+           "name": "sum_insured",
+           "from": {
+            "op": "this"
+           }
+          },
+          "b": {
+           "op": "name",
+           "name": "vn"
+          }
+         },
+         "b": {
+          "op": "divide",
+          "a": {
+           "op": "multiply",
+           "a": {
+            "op": "get",
+            "name": "premium",
+            "from": {
+             "op": "this"
+            }
+           },
+           "b": {
+            "op": "subtract",
+            "a": {
+             "op": "value",
+             "value": {
+              "number": "1"
+             }
+            },
+            "b": {
+             "op": "name",
+             "name": "vn"
+            }
+           }
+          },
+          "b": {
+           "op": "name",
+           "name": "i"
+          }
+         }
+        },
+        {
+         "op": "value",
+         "value": {
+          "number": "1",
+          "unit": {
+           "IDR": "1"
+          }
+         }
+        },
+        {
+         "op": "name",
+         "name": "nearest"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "within_cap": {
+   "form": "constraint",
+   "concept": "Policy",
+   "message": {
+    "en": "The claims of a policy stay within its cap."
+   },
+   "formula": {
+    "op": "at_most",
+    "a": {
+     "op": "get",
+     "name": "claimed",
+     "from": {
+      "op": "this"
+     }
+    },
+    "b": {
+     "op": "get",
+     "name": "claim_cap",
+     "from": {
+      "op": "this"
+     }
+    }
+   }
+  },
+  "not_overpaid": {
+   "form": "constraint",
+   "concept": "Bill",
+   "message": {
+    "en": "A bill is not paid beyond its amount."
+   },
+   "formula": {
+    "op": "at_most",
+    "a": {
+     "op": "get",
+     "name": "paid",
+     "from": {
+      "op": "this"
+     }
+    },
+    "b": {
+     "op": "get",
+     "name": "amount",
+     "from": {
+      "op": "this"
+     }
+    }
+   }
+  },
+  "issue_policy": {
+   "form": "action_kind",
+   "label": {
+    "en": "Issue a policy"
+   },
+   "entities": {
+    "insured": {
+     "concept": "Insured",
+     "is": "existing_or_new"
+    },
+    "policy": {
+     "concept": "Policy",
+     "is": "new"
+    }
+   },
+   "given": {
+    "birth_date": {
+     "entity": "insured",
+     "property": "birth_date"
+    },
+    "sum_insured": {
+     "entity": "policy",
+     "property": "sum_insured",
+     "required": true
+    },
+    "premium": {
+     "entity": "policy",
+     "property": "premium",
+     "required": true
+    },
+    "term_months": {
+     "entity": "policy",
+     "property": "term_months",
+     "required": true
+    },
+    "valuation_rate": {
+     "entity": "policy",
+     "property": "valuation_rate",
+     "required": true
+    },
+    "claim_cap": {
+     "entity": "policy",
+     "property": "claim_cap",
+     "required": true
+    }
+   },
+   "fixed": {
+    "policy": {
+     "insured": {
+      "value": {
+       "entity": "insured"
+      }
+     }
+    }
+   }
+  },
+  "bill_premium": {
+   "form": "action_kind",
+   "label": {
+    "en": "Bill a premium"
+   },
+   "entities": {
+    "bill": {
+     "concept": "Bill",
+     "is": "new"
+    },
+    "policy": {
+     "concept": "Policy",
+     "is": "existing"
+    }
+   },
+   "given": {
+    "amount": {
+     "entity": "bill",
+     "property": "amount",
+     "required": true
+    },
+    "due": {
+     "entity": "bill",
+     "property": "due",
+     "required": true
+    }
+   },
+   "fixed": {
+    "bill": {
+     "policy": {
+      "value": {
+       "entity": "policy"
+      }
+     }
+    }
+   }
+  },
+  "record_payment": {
+   "form": "action_kind",
+   "label": {
+    "en": "Record a payment"
+   },
+   "entities": {
+    "payment": {
+     "concept": "Payment",
+     "is": "new"
+    },
+    "bill": {
+     "concept": "Bill",
+     "is": "existing"
+    }
+   },
+   "given": {
+    "amount": {
+     "entity": "payment",
+     "property": "amount",
+     "required": true
+    }
+   },
+   "fixed": {
+    "payment": {
+     "bill": {
+      "value": {
+       "entity": "bill"
+      }
+     }
+    }
+   }
+  },
+  "record_claim": {
+   "form": "action_kind",
+   "label": {
+    "en": "Record a claim"
+   },
+   "entities": {
+    "claim": {
+     "concept": "Claim",
+     "is": "new"
+    },
+    "policy": {
+     "concept": "Policy",
+     "is": "existing"
+    }
+   },
+   "given": {
+    "amount": {
+     "entity": "claim",
+     "property": "amount",
+     "required": true
+    },
+    "service": {
+     "entity": "claim",
+     "property": "service",
+     "required": true
+    }
+   },
+   "fixed": {
+    "claim": {
+     "policy": {
+      "value": {
+       "entity": "policy"
+      }
+     }
+    }
+   }
+  },
+  "change_cover": {
+   "form": "action_kind",
+   "label": {
+    "en": "Change the cover"
+   },
+   "entities": {
+    "policy": {
+     "concept": "Policy",
+     "is": "existing"
+    }
+   },
+   "given": {
+    "sum_insured": {
+     "entity": "policy",
+     "property": "sum_insured"
+    },
+    "premium": {
+     "entity": "policy",
+     "property": "premium"
+    }
+   }
+  },
+  "correct_claim": {
+   "form": "action_kind",
+   "label": {
+    "en": "Correct the amount of a claim"
+   },
+   "reason_required": true,
+   "entities": {
+    "claim": {
+     "concept": "Claim",
+     "is": "existing"
+    }
+   },
+   "given": {
+    "amount": {
+     "entity": "claim",
+     "property": "amount",
+     "required": true,
+     "mode": "correct"
+    }
+   }
+  },
+  "retract_birth_date": {
+   "form": "action_kind",
+   "label": {
+    "en": "Retract a date of birth"
+   },
+   "definition": {
+    "en": "A date of birth entered by mistake: it was never true, and nothing takes its place."
+   },
+   "reason_required": true,
+   "entities": {
+    "insured": {
+     "concept": "Insured",
+     "is": "existing"
+    }
+   },
+   "fixed": {
+    "insured": {
+     "birth_date": {
+      "mode": "retract"
+     }
+    }
+   }
+  },
+  "correct_payment": {
+   "form": "action_kind",
+   "label": {
+    "en": "Correct the amount of a payment"
+   },
+   "reason_required": true,
+   "entities": {
+    "payment": {
+     "concept": "Payment",
+     "is": "existing"
+    }
+   },
+   "given": {
+    "amount": {
+     "entity": "payment",
+     "property": "amount",
+     "required": true,
+     "mode": "correct"
+    }
+   }
+  },
+  "reserve_of_a_new_policy": {
+   "form": "example",
+   "kind": "compute",
+   "title": "The reserve of a new policy",
+   "explanation": "12,000,000 insured for 12 months at 1% a month, 500,000 a month, no bill yet: 12,000,000 × 1.01⁻¹² − 500,000 × (1 − 1.01⁻¹²) ÷ 1% = 5,021,851.97, to the rupiah 5,021,852.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-01T09:00:00+07:00",
+    "rows": [
+     {
+      "label": "n1",
+      "entity": "i1",
+      "property": "type",
+      "value": {
+       "concept": "Insured"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n2",
+      "entity": "p1",
+      "property": "type",
+      "value": {
+       "concept": "Policy"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n3",
+      "entity": "p1",
+      "property": "insured",
+      "value": {
+       "entity": "i1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n4",
+      "entity": "p1",
+      "property": "sum_insured",
+      "value": {
+       "number": "12000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n5",
+      "entity": "p1",
+      "property": "premium",
+      "value": {
+       "number": "500000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n6",
+      "entity": "p1",
+      "property": "term_months",
+      "value": {
+       "number": "12"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n7",
+      "entity": "p1",
+      "property": "valuation_rate",
+      "value": {
+       "percent": "1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n8",
+      "entity": "p1",
+      "property": "claim_cap",
+      "value": {
+       "number": "10000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "entity": "p1",
+     "property": "reserve",
+     "T": "2026-10-06",
+     "R": "2026-12-31T12:00:00+07:00",
+     "result": {
+      "value": {
+       "op": "value",
+       "value": {
+        "number": "5021852",
+        "unit": {
+         "IDR": "1"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "reserve_as_bills_are_issued": {
+   "form": "example",
+   "kind": "compute",
+   "title": "The reserve falls with every month billed",
+   "explanation": "The same policy, billed on 1 November and 1 December. Valued on 15 October, 12 months are left; on 15 November, 11: 5,572,070.49, so 5,572,070; on 15 December, 10: 6,127,791.19, to the rupiah 6,127,791.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-01T09:00:00+07:00",
+    "rows": [
+     {
+      "label": "n1",
+      "entity": "i1",
+      "property": "type",
+      "value": {
+       "concept": "Insured"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n2",
+      "entity": "p1",
+      "property": "type",
+      "value": {
+       "concept": "Policy"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n3",
+      "entity": "p1",
+      "property": "insured",
+      "value": {
+       "entity": "i1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n4",
+      "entity": "p1",
+      "property": "sum_insured",
+      "value": {
+       "number": "12000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n5",
+      "entity": "p1",
+      "property": "premium",
+      "value": {
+       "number": "500000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n6",
+      "entity": "p1",
+      "property": "term_months",
+      "value": {
+       "number": "12"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n7",
+      "entity": "p1",
+      "property": "valuation_rate",
+      "value": {
+       "percent": "1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n8",
+      "entity": "p1",
+      "property": "claim_cap",
+      "value": {
+       "number": "10000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "b1_1",
+      "entity": "b1",
+      "property": "type",
+      "value": {
+       "concept": "Bill"
+      },
+      "valid": "2026-11-01"
+     },
+     {
+      "label": "b1_2",
+      "entity": "b1",
+      "property": "policy",
+      "value": {
+       "entity": "p1"
+      },
+      "valid": "2026-11-01"
+     },
+     {
+      "label": "b1_3",
+      "entity": "b1",
+      "property": "amount",
+      "value": {
+       "number": "500000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-11-01"
+     },
+     {
+      "label": "b1_4",
+      "entity": "b1",
+      "property": "due",
+      "value": {
+       "date": "2026-11-01"
+      },
+      "valid": "2026-11-01"
+     },
+     {
+      "label": "b2_1",
+      "entity": "b2",
+      "property": "type",
+      "value": {
+       "concept": "Bill"
+      },
+      "valid": "2026-12-01"
+     },
+     {
+      "label": "b2_2",
+      "entity": "b2",
+      "property": "policy",
+      "value": {
+       "entity": "p1"
+      },
+      "valid": "2026-12-01"
+     },
+     {
+      "label": "b2_3",
+      "entity": "b2",
+      "property": "amount",
+      "value": {
+       "number": "500000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-12-01"
+     },
+     {
+      "label": "b2_4",
+      "entity": "b2",
+      "property": "due",
+      "value": {
+       "date": "2026-12-01"
+      },
+      "valid": "2026-12-01"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "entity": "p1",
+     "property": "reserve",
+     "T": "2026-10-15",
+     "R": "2026-12-31T12:00:00+07:00",
+     "result": {
+      "value": {
+       "op": "value",
+       "value": {
+        "number": "5021852",
+        "unit": {
+         "IDR": "1"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "reserve_as_bills_are_issued_2": {
+   "form": "example",
+   "kind": "compute",
+   "title": "The reserve falls with every month billed, question 2",
+   "explanation": "The same policy, billed on 1 November and 1 December. Valued on 15 October, 12 months are left; on 15 November, 11: 5,572,070.49, so 5,572,070; on 15 December, 10: 6,127,791.19, to the rupiah 6,127,791.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "as_in": "reserve_as_bills_are_issued",
+    "rows": []
+   },
+   "questions": [
+    {
+     "entity": "p1",
+     "property": "reserve",
+     "T": "2026-11-15",
+     "R": "2026-12-31T12:00:00+07:00",
+     "result": {
+      "value": {
+       "op": "value",
+       "value": {
+        "number": "5572070",
+        "unit": {
+         "IDR": "1"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "reserve_as_bills_are_issued_3": {
+   "form": "example",
+   "kind": "compute",
+   "title": "The reserve falls with every month billed, question 3",
+   "explanation": "The same policy, billed on 1 November and 1 December. Valued on 15 October, 12 months are left; on 15 November, 11: 5,572,070.49, so 5,572,070; on 15 December, 10: 6,127,791.19, to the rupiah 6,127,791.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "as_in": "reserve_as_bills_are_issued",
+    "rows": []
+   },
+   "questions": [
+    {
+     "entity": "p1",
+     "property": "reserve",
+     "T": "2026-12-15",
+     "R": "2026-12-31T12:00:00+07:00",
+     "result": {
+      "value": {
+       "op": "value",
+       "value": {
+        "number": "6127791",
+        "unit": {
+         "IDR": "1"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "reserve_of_a_thirty_year_policy": {
+   "form": "example",
+   "kind": "compute",
+   "title": "The reserve of a policy of thirty years",
+   "explanation": "500,000,000 insured for 360 months at 0.4% a month, 300,000 a month: 61,625,332.99, to the rupiah 61,625,333; with two months billed, 358 are left: 62,720,521.66, so 62,720,522. The power of the discount has 864 digits above the line.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-01T09:00:00+07:00",
+    "rows": [
+     {
+      "label": "n1",
+      "entity": "i1",
+      "property": "type",
+      "value": {
+       "concept": "Insured"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n2",
+      "entity": "p1",
+      "property": "type",
+      "value": {
+       "concept": "Policy"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n3",
+      "entity": "p1",
+      "property": "insured",
+      "value": {
+       "entity": "i1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n4",
+      "entity": "p1",
+      "property": "sum_insured",
+      "value": {
+       "number": "500000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n5",
+      "entity": "p1",
+      "property": "premium",
+      "value": {
+       "number": "300000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n6",
+      "entity": "p1",
+      "property": "term_months",
+      "value": {
+       "number": "360"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n7",
+      "entity": "p1",
+      "property": "valuation_rate",
+      "value": {
+       "percent": "0.4"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n8",
+      "entity": "p1",
+      "property": "claim_cap",
+      "value": {
+       "number": "100000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "b1_1",
+      "entity": "b1",
+      "property": "type",
+      "value": {
+       "concept": "Bill"
+      },
+      "valid": "2026-11-01"
+     },
+     {
+      "label": "b1_2",
+      "entity": "b1",
+      "property": "policy",
+      "value": {
+       "entity": "p1"
+      },
+      "valid": "2026-11-01"
+     },
+     {
+      "label": "b1_3",
+      "entity": "b1",
+      "property": "amount",
+      "value": {
+       "number": "300000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-11-01"
+     },
+     {
+      "label": "b1_4",
+      "entity": "b1",
+      "property": "due",
+      "value": {
+       "date": "2026-11-01"
+      },
+      "valid": "2026-11-01"
+     },
+     {
+      "label": "b2_1",
+      "entity": "b2",
+      "property": "type",
+      "value": {
+       "concept": "Bill"
+      },
+      "valid": "2026-12-01"
+     },
+     {
+      "label": "b2_2",
+      "entity": "b2",
+      "property": "policy",
+      "value": {
+       "entity": "p1"
+      },
+      "valid": "2026-12-01"
+     },
+     {
+      "label": "b2_3",
+      "entity": "b2",
+      "property": "amount",
+      "value": {
+       "number": "300000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-12-01"
+     },
+     {
+      "label": "b2_4",
+      "entity": "b2",
+      "property": "due",
+      "value": {
+       "date": "2026-12-01"
+      },
+      "valid": "2026-12-01"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "entity": "p1",
+     "property": "reserve",
+     "T": "2026-10-15",
+     "R": "2026-12-31T12:00:00+07:00",
+     "result": {
+      "value": {
+       "op": "value",
+       "value": {
+        "number": "61625333",
+        "unit": {
+         "IDR": "1"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "reserve_of_a_thirty_year_policy_2": {
+   "form": "example",
+   "kind": "compute",
+   "title": "The reserve of a policy of thirty years, question 2",
+   "explanation": "500,000,000 insured for 360 months at 0.4% a month, 300,000 a month: 61,625,332.99, to the rupiah 61,625,333; with two months billed, 358 are left: 62,720,521.66, so 62,720,522. The power of the discount has 864 digits above the line.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "as_in": "reserve_of_a_thirty_year_policy",
+    "rows": []
+   },
+   "questions": [
+    {
+     "entity": "p1",
+     "property": "reserve",
+     "T": "2026-12-15",
+     "R": "2026-12-31T12:00:00+07:00",
+     "result": {
+      "value": {
+       "op": "value",
+       "value": {
+        "number": "62720522",
+        "unit": {
+         "IDR": "1"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "claims_counted": {
+   "form": "example",
+   "kind": "compute",
+   "title": "The claims of a policy, counted as they come",
+   "explanation": "A claim of 3,000,000 for a service on 2 October and one of 2,000,000 on 5 October. On 3 October the policy has claimed 3,000,000; on 6 October, 5,000,000.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-01T09:00:00+07:00",
+    "rows": [
+     {
+      "label": "n1",
+      "entity": "i1",
+      "property": "type",
+      "value": {
+       "concept": "Insured"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n2",
+      "entity": "p1",
+      "property": "type",
+      "value": {
+       "concept": "Policy"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n3",
+      "entity": "p1",
+      "property": "insured",
+      "value": {
+       "entity": "i1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n4",
+      "entity": "p1",
+      "property": "sum_insured",
+      "value": {
+       "number": "12000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n5",
+      "entity": "p1",
+      "property": "premium",
+      "value": {
+       "number": "500000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n6",
+      "entity": "p1",
+      "property": "term_months",
+      "value": {
+       "number": "12"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n7",
+      "entity": "p1",
+      "property": "valuation_rate",
+      "value": {
+       "percent": "1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n8",
+      "entity": "p1",
+      "property": "claim_cap",
+      "value": {
+       "number": "10000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "c1_1",
+      "entity": "c1",
+      "property": "type",
+      "value": {
+       "concept": "Claim"
+      },
+      "valid": "2026-10-02"
+     },
+     {
+      "label": "c1_2",
+      "entity": "c1",
+      "property": "policy",
+      "value": {
+       "entity": "p1"
+      },
+      "valid": "2026-10-02"
+     },
+     {
+      "label": "c1_3",
+      "entity": "c1",
+      "property": "amount",
+      "value": {
+       "number": "3000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-02"
+     },
+     {
+      "label": "c1_4",
+      "entity": "c1",
+      "property": "service",
+      "value": {
+       "date": "2026-10-02"
+      },
+      "valid": "2026-10-02"
+     },
+     {
+      "label": "c2_1",
+      "entity": "c2",
+      "property": "type",
+      "value": {
+       "concept": "Claim"
+      },
+      "valid": "2026-10-05"
+     },
+     {
+      "label": "c2_2",
+      "entity": "c2",
+      "property": "policy",
+      "value": {
+       "entity": "p1"
+      },
+      "valid": "2026-10-05"
+     },
+     {
+      "label": "c2_3",
+      "entity": "c2",
+      "property": "amount",
+      "value": {
+       "number": "2000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-05"
+     },
+     {
+      "label": "c2_4",
+      "entity": "c2",
+      "property": "service",
+      "value": {
+       "date": "2026-10-05"
+      },
+      "valid": "2026-10-05"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "entity": "p1",
+     "property": "claimed",
+     "T": "2026-10-03",
+     "R": "2026-12-31T12:00:00+07:00",
+     "result": {
+      "value": {
+       "op": "value",
+       "value": {
+        "number": "3000000",
+        "unit": {
+         "IDR": "1"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "claims_counted_2": {
+   "form": "example",
+   "kind": "compute",
+   "title": "The claims of a policy, counted as they come, question 2",
+   "explanation": "A claim of 3,000,000 for a service on 2 October and one of 2,000,000 on 5 October. On 3 October the policy has claimed 3,000,000; on 6 October, 5,000,000.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "as_in": "claims_counted",
+    "rows": []
+   },
+   "questions": [
+    {
+     "entity": "p1",
+     "property": "claimed",
+     "T": "2026-10-06",
+     "R": "2026-12-31T12:00:00+07:00",
+     "result": {
+      "value": {
+       "op": "value",
+       "value": {
+        "number": "5000000",
+        "unit": {
+         "IDR": "1"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "nothing_claimed_yet": {
+   "form": "example",
+   "kind": "compute",
+   "title": "A policy with no claim",
+   "explanation": "No claim yet: the policy has claimed 0 IDR, not an empty value.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-01T09:00:00+07:00",
+    "rows": [
+     {
+      "label": "n1",
+      "entity": "i1",
+      "property": "type",
+      "value": {
+       "concept": "Insured"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n2",
+      "entity": "p1",
+      "property": "type",
+      "value": {
+       "concept": "Policy"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n3",
+      "entity": "p1",
+      "property": "insured",
+      "value": {
+       "entity": "i1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n4",
+      "entity": "p1",
+      "property": "sum_insured",
+      "value": {
+       "number": "12000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n5",
+      "entity": "p1",
+      "property": "premium",
+      "value": {
+       "number": "500000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n6",
+      "entity": "p1",
+      "property": "term_months",
+      "value": {
+       "number": "12"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n7",
+      "entity": "p1",
+      "property": "valuation_rate",
+      "value": {
+       "percent": "1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n8",
+      "entity": "p1",
+      "property": "claim_cap",
+      "value": {
+       "number": "10000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "entity": "p1",
+     "property": "claimed",
+     "T": "2026-10-06",
+     "R": "2026-12-31T12:00:00+07:00",
+     "result": {
+      "value": {
+       "op": "value",
+       "value": {
+        "number": "0",
+        "unit": {
+         "IDR": "1"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "claim_corrected_later": {
+   "form": "example",
+   "kind": "compute",
+   "title": "A claim corrected later, read at two times",
+   "explanation": "The first claim was 1,000,000, not 3,000,000; the correction was recorded on 20 October. As known on 10 October the policy had claimed 5,000,000 by 6 October; as known now, 3,000,000.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-01T09:00:00+07:00",
+    "rows": [
+     {
+      "label": "n1",
+      "entity": "i1",
+      "property": "type",
+      "value": {
+       "concept": "Insured"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n2",
+      "entity": "p1",
+      "property": "type",
+      "value": {
+       "concept": "Policy"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n3",
+      "entity": "p1",
+      "property": "insured",
+      "value": {
+       "entity": "i1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n4",
+      "entity": "p1",
+      "property": "sum_insured",
+      "value": {
+       "number": "12000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n5",
+      "entity": "p1",
+      "property": "premium",
+      "value": {
+       "number": "500000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n6",
+      "entity": "p1",
+      "property": "term_months",
+      "value": {
+       "number": "12"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n7",
+      "entity": "p1",
+      "property": "valuation_rate",
+      "value": {
+       "percent": "1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n8",
+      "entity": "p1",
+      "property": "claim_cap",
+      "value": {
+       "number": "10000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "c1_1",
+      "entity": "c1",
+      "property": "type",
+      "value": {
+       "concept": "Claim"
+      },
+      "valid": "2026-10-02",
+      "recorded": "2026-10-02T10:00:00+07:00"
+     },
+     {
+      "label": "c1_2",
+      "entity": "c1",
+      "property": "policy",
+      "value": {
+       "entity": "p1"
+      },
+      "valid": "2026-10-02",
+      "recorded": "2026-10-02T10:00:00+07:00"
+     },
+     {
+      "label": "c1_3",
+      "entity": "c1",
+      "property": "amount",
+      "value": {
+       "number": "3000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-02",
+      "recorded": "2026-10-02T10:00:00+07:00"
+     },
+     {
+      "label": "c1_4",
+      "entity": "c1",
+      "property": "service",
+      "value": {
+       "date": "2026-10-02"
+      },
+      "valid": "2026-10-02",
+      "recorded": "2026-10-02T10:00:00+07:00"
+     },
+     {
+      "label": "c2_1",
+      "entity": "c2",
+      "property": "type",
+      "value": {
+       "concept": "Claim"
+      },
+      "valid": "2026-10-05",
+      "recorded": "2026-10-05T10:00:00+07:00"
+     },
+     {
+      "label": "c2_2",
+      "entity": "c2",
+      "property": "policy",
+      "value": {
+       "entity": "p1"
+      },
+      "valid": "2026-10-05",
+      "recorded": "2026-10-05T10:00:00+07:00"
+     },
+     {
+      "label": "c2_3",
+      "entity": "c2",
+      "property": "amount",
+      "value": {
+       "number": "2000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-05",
+      "recorded": "2026-10-05T10:00:00+07:00"
+     },
+     {
+      "label": "c2_4",
+      "entity": "c2",
+      "property": "service",
+      "value": {
+       "date": "2026-10-05"
+      },
+      "valid": "2026-10-05",
+      "recorded": "2026-10-05T10:00:00+07:00"
+     },
+     {
+      "label": "k1",
+      "entity": "c1",
+      "property": "amount",
+      "value": {
+       "number": "1000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-02",
+      "recorded": "2026-10-20T10:00:00+07:00",
+      "kind": "correction",
+      "target": "c1_3"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "entity": "p1",
+     "property": "claimed",
+     "T": "2026-10-06",
+     "R": "2026-10-10T12:00:00+07:00",
+     "result": {
+      "value": {
+       "op": "value",
+       "value": {
+        "number": "5000000",
+        "unit": {
+         "IDR": "1"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "claim_corrected_later_2": {
+   "form": "example",
+   "kind": "compute",
+   "title": "A claim corrected later, read at two times, question 2",
+   "explanation": "The first claim was 1,000,000, not 3,000,000; the correction was recorded on 20 October. As known on 10 October the policy had claimed 5,000,000 by 6 October; as known now, 3,000,000.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "as_in": "claim_corrected_later",
+    "rows": []
+   },
+   "questions": [
+    {
+     "entity": "p1",
+     "property": "claimed",
+     "T": "2026-10-06",
+     "R": "2026-12-31T12:00:00+07:00",
+     "result": {
+      "value": {
+       "op": "value",
+       "value": {
+        "number": "3000000",
+        "unit": {
+         "IDR": "1"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "claim_within_cap": {
+   "form": "example",
+   "kind": "accept",
+   "title": "A claim within the cap",
+   "explanation": "The cap is 10,000,000 and 5,000,000 is claimed; a claim of 4,000,000 brings it to 9,000,000.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "as_in": "claims_counted",
+    "rows": []
+   },
+   "action": {
+    "recorded": "2026-10-07T10:00:00+07:00",
+    "result": {
+     "accepted": true
+    },
+    "facts": [
+     {
+      "label": "c3_1",
+      "entity": "c3",
+      "property": "type",
+      "value": {
+       "concept": "Claim"
+      },
+      "valid": "2026-10-07"
+     },
+     {
+      "label": "c3_2",
+      "entity": "c3",
+      "property": "policy",
+      "value": {
+       "entity": "p1"
+      },
+      "valid": "2026-10-07"
+     },
+     {
+      "label": "c3_3",
+      "entity": "c3",
+      "property": "amount",
+      "value": {
+       "number": "4000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-07"
+     },
+     {
+      "label": "c3_4",
+      "entity": "c3",
+      "property": "service",
+      "value": {
+       "date": "2026-10-07"
+      },
+      "valid": "2026-10-07"
+     }
+    ]
+   }
+  },
+  "claim_up_to_the_cap": {
+   "form": "example",
+   "kind": "accept",
+   "title": "A claim that reaches the cap exactly",
+   "explanation": "A claim of 5,000,000 brings the claims of the policy to 10,000,000: the cap itself, still within it.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "as_in": "claims_counted",
+    "rows": []
+   },
+   "action": {
+    "recorded": "2026-10-07T10:00:00+07:00",
+    "result": {
+     "accepted": true
+    },
+    "facts": [
+     {
+      "label": "c3_1",
+      "entity": "c3",
+      "property": "type",
+      "value": {
+       "concept": "Claim"
+      },
+      "valid": "2026-10-07"
+     },
+     {
+      "label": "c3_2",
+      "entity": "c3",
+      "property": "policy",
+      "value": {
+       "entity": "p1"
+      },
+      "valid": "2026-10-07"
+     },
+     {
+      "label": "c3_3",
+      "entity": "c3",
+      "property": "amount",
+      "value": {
+       "number": "5000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-07"
+     },
+     {
+      "label": "c3_4",
+      "entity": "c3",
+      "property": "service",
+      "value": {
+       "date": "2026-10-07"
+      },
+      "valid": "2026-10-07"
+     }
+    ]
+   }
+  },
+  "claim_over_cap": {
+   "form": "example",
+   "kind": "reject",
+   "title": "A claim over the cap",
+   "explanation": "A claim of 6,000,000 would bring the claims of the policy to 11,000,000, over its cap of 10,000,000.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "as_in": "claims_counted",
+    "rows": []
+   },
+   "action": {
+    "recorded": "2026-10-07T10:00:00+07:00",
+    "result": {
+     "rejected_by": "within_cap",
+     "entity": "p1"
+    },
+    "facts": [
+     {
+      "label": "c3_1",
+      "entity": "c3",
+      "property": "type",
+      "value": {
+       "concept": "Claim"
+      },
+      "valid": "2026-10-07"
+     },
+     {
+      "label": "c3_2",
+      "entity": "c3",
+      "property": "policy",
+      "value": {
+       "entity": "p1"
+      },
+      "valid": "2026-10-07"
+     },
+     {
+      "label": "c3_3",
+      "entity": "c3",
+      "property": "amount",
+      "value": {
+       "number": "6000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-07"
+     },
+     {
+      "label": "c3_4",
+      "entity": "c3",
+      "property": "service",
+      "value": {
+       "date": "2026-10-07"
+      },
+      "valid": "2026-10-07"
+     }
+    ]
+   }
+  },
+  "payment_over_bill": {
+   "form": "example",
+   "kind": "reject",
+   "title": "A payment beyond the bill",
+   "explanation": "A bill of 500,000 paid 600,000.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-01T09:00:00+07:00",
+    "rows": [
+     {
+      "label": "n1",
+      "entity": "i1",
+      "property": "type",
+      "value": {
+       "concept": "Insured"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n2",
+      "entity": "p1",
+      "property": "type",
+      "value": {
+       "concept": "Policy"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n3",
+      "entity": "p1",
+      "property": "insured",
+      "value": {
+       "entity": "i1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n4",
+      "entity": "p1",
+      "property": "sum_insured",
+      "value": {
+       "number": "12000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n5",
+      "entity": "p1",
+      "property": "premium",
+      "value": {
+       "number": "500000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n6",
+      "entity": "p1",
+      "property": "term_months",
+      "value": {
+       "number": "12"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n7",
+      "entity": "p1",
+      "property": "valuation_rate",
+      "value": {
+       "percent": "1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n8",
+      "entity": "p1",
+      "property": "claim_cap",
+      "value": {
+       "number": "10000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "b1_1",
+      "entity": "b1",
+      "property": "type",
+      "value": {
+       "concept": "Bill"
+      },
+      "valid": "2026-11-01"
+     },
+     {
+      "label": "b1_2",
+      "entity": "b1",
+      "property": "policy",
+      "value": {
+       "entity": "p1"
+      },
+      "valid": "2026-11-01"
+     },
+     {
+      "label": "b1_3",
+      "entity": "b1",
+      "property": "amount",
+      "value": {
+       "number": "500000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-11-01"
+     },
+     {
+      "label": "b1_4",
+      "entity": "b1",
+      "property": "due",
+      "value": {
+       "date": "2026-11-01"
+      },
+      "valid": "2026-11-01"
+     }
+    ]
+   },
+   "action": {
+    "recorded": "2026-11-02T10:00:00+07:00",
+    "result": {
+     "rejected_by": "not_overpaid",
+     "entity": "b1"
+    },
+    "facts": [
+     {
+      "label": "y1",
+      "entity": "pay1",
+      "property": "type",
+      "value": {
+       "concept": "Payment"
+      },
+      "valid": "2026-11-02"
+     },
+     {
+      "label": "y2",
+      "entity": "pay1",
+      "property": "bill",
+      "value": {
+       "entity": "b1"
+      },
+      "valid": "2026-11-02"
+     },
+     {
+      "label": "y3",
+      "entity": "pay1",
+      "property": "amount",
+      "value": {
+       "number": "600000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-11-02"
+     }
+    ]
+   }
+  },
+  "a_claim_recorded": {
+   "form": "example",
+   "kind": "call",
+   "title": "A claim recorded through its kind of action",
+   "explanation": "The claim is new; its policy is named; the fixed fact ties the claim to the policy.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-01T09:00:00+07:00",
+    "rows": [
+     {
+      "label": "n1",
+      "entity": "i1",
+      "property": "type",
+      "value": {
+       "concept": "Insured"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n2",
+      "entity": "p1",
+      "property": "type",
+      "value": {
+       "concept": "Policy"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n3",
+      "entity": "p1",
+      "property": "insured",
+      "value": {
+       "entity": "i1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n4",
+      "entity": "p1",
+      "property": "sum_insured",
+      "value": {
+       "number": "12000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n5",
+      "entity": "p1",
+      "property": "premium",
+      "value": {
+       "number": "500000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n6",
+      "entity": "p1",
+      "property": "term_months",
+      "value": {
+       "number": "12"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n7",
+      "entity": "p1",
+      "property": "valuation_rate",
+      "value": {
+       "percent": "1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n8",
+      "entity": "p1",
+      "property": "claim_cap",
+      "value": {
+       "number": "10000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     }
+    ]
+   },
+   "call": {
+    "action_kind": "record_claim",
+    "recorded": "2026-10-07T10:00:00+07:00",
+    "actor": "claims_service",
+    "valid": "2026-10-07",
+    "entities": {
+     "claim": [
+      {
+       "id": "c9",
+       "given": {
+        "amount": {
+         "number": "1000000",
+         "unit": {
+          "IDR": "1"
+         }
+        },
+        "service": {
+         "date": "2026-10-07"
+        }
+       }
+      }
+     ],
+     "policy": [
+      {
+       "id": "p1"
+      }
+     ]
+    },
+    "result": {
+     "recorded": [
+      {
+       "entity": "c9",
+       "property": "type",
+       "value": {
+        "concept": "Claim"
+       }
+      },
+      {
+       "entity": "c9",
+       "property": "amount",
+       "value": {
+        "number": "1000000",
+        "unit": {
+         "IDR": "1"
+        }
+       }
+      },
+      {
+       "entity": "c9",
+       "property": "service",
+       "value": {
+        "date": "2026-10-07"
+       }
+      },
+      {
+       "entity": "c9",
+       "property": "policy",
+       "value": {
+        "entity": "p1"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "cover_changed_backdated": {
+   "form": "example",
+   "kind": "call",
+   "title": "The cover changed from a date already past",
+   "explanation": "On 20 October the sum insured is raised to 15,000,000 from 3 October: the value in force then is replaced.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-01T09:00:00+07:00",
+    "rows": [
+     {
+      "label": "n1",
+      "entity": "i1",
+      "property": "type",
+      "value": {
+       "concept": "Insured"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n2",
+      "entity": "p1",
+      "property": "type",
+      "value": {
+       "concept": "Policy"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n3",
+      "entity": "p1",
+      "property": "insured",
+      "value": {
+       "entity": "i1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n4",
+      "entity": "p1",
+      "property": "sum_insured",
+      "value": {
+       "number": "12000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n5",
+      "entity": "p1",
+      "property": "premium",
+      "value": {
+       "number": "500000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n6",
+      "entity": "p1",
+      "property": "term_months",
+      "value": {
+       "number": "12"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n7",
+      "entity": "p1",
+      "property": "valuation_rate",
+      "value": {
+       "percent": "1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n8",
+      "entity": "p1",
+      "property": "claim_cap",
+      "value": {
+       "number": "10000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     }
+    ]
+   },
+   "call": {
+    "action_kind": "change_cover",
+    "recorded": "2026-10-20T10:00:00+07:00",
+    "actor": "eva",
+    "valid": "2026-10-03",
+    "entities": {
+     "policy": [
+      {
+       "id": "p1",
+       "given": {
+        "sum_insured": {
+         "number": "15000000",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       }
+      }
+     ]
+    },
+    "result": {
+     "recorded": [
+      {
+       "entity": "p1",
+       "property": "sum_insured",
+       "value": {
+        "number": "15000000",
+        "unit": {
+         "IDR": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "claim_amount_corrected": {
+   "form": "example",
+   "kind": "call",
+   "title": "The amount of a claim corrected",
+   "explanation": "The claim of 3,000,000 was 1,000,000 all along.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-01T09:00:00+07:00",
+    "rows": [
+     {
+      "label": "n1",
+      "entity": "i1",
+      "property": "type",
+      "value": {
+       "concept": "Insured"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n2",
+      "entity": "p1",
+      "property": "type",
+      "value": {
+       "concept": "Policy"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n3",
+      "entity": "p1",
+      "property": "insured",
+      "value": {
+       "entity": "i1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n4",
+      "entity": "p1",
+      "property": "sum_insured",
+      "value": {
+       "number": "12000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n5",
+      "entity": "p1",
+      "property": "premium",
+      "value": {
+       "number": "500000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n6",
+      "entity": "p1",
+      "property": "term_months",
+      "value": {
+       "number": "12"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n7",
+      "entity": "p1",
+      "property": "valuation_rate",
+      "value": {
+       "percent": "1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n8",
+      "entity": "p1",
+      "property": "claim_cap",
+      "value": {
+       "number": "10000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "c1_1",
+      "entity": "c1",
+      "property": "type",
+      "value": {
+       "concept": "Claim"
+      },
+      "valid": "2026-10-02"
+     },
+     {
+      "label": "c1_2",
+      "entity": "c1",
+      "property": "policy",
+      "value": {
+       "entity": "p1"
+      },
+      "valid": "2026-10-02"
+     },
+     {
+      "label": "c1_3",
+      "entity": "c1",
+      "property": "amount",
+      "value": {
+       "number": "3000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-02"
+     },
+     {
+      "label": "c1_4",
+      "entity": "c1",
+      "property": "service",
+      "value": {
+       "date": "2026-10-02"
+      },
+      "valid": "2026-10-02"
+     },
+     {
+      "label": "c2_1",
+      "entity": "c2",
+      "property": "type",
+      "value": {
+       "concept": "Claim"
+      },
+      "valid": "2026-10-05"
+     },
+     {
+      "label": "c2_2",
+      "entity": "c2",
+      "property": "policy",
+      "value": {
+       "entity": "p1"
+      },
+      "valid": "2026-10-05"
+     },
+     {
+      "label": "c2_3",
+      "entity": "c2",
+      "property": "amount",
+      "value": {
+       "number": "2000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-05"
+     },
+     {
+      "label": "c2_4",
+      "entity": "c2",
+      "property": "service",
+      "value": {
+       "date": "2026-10-05"
+      },
+      "valid": "2026-10-05"
+     }
+    ]
+   },
+   "call": {
+    "action_kind": "correct_claim",
+    "recorded": "2026-10-20T10:00:00+07:00",
+    "actor": "eva",
+    "valid": "2026-10-02",
+    "reason": "Typing mistake",
+    "entities": {
+     "claim": [
+      {
+       "id": "c1",
+       "given": {
+        "amount": {
+         "number": "1000000",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       }
+      }
+     ]
+    },
+    "result": {
+     "recorded": [
+      {
+       "entity": "c1",
+       "property": "amount",
+       "value": {
+        "number": "1000000",
+        "unit": {
+         "IDR": "1"
+        }
+       },
+       "corrected": true
+      }
+     ]
+    }
+   }
+  },
+  "claim_corrected_back": {
+   "form": "example",
+   "kind": "call",
+   "title": "A wrong correction corrected back",
+   "explanation": "The correction of the first claim to 1,000,000 was itself wrong: 3,000,000 was right all along. Restoring a value is a correction of the correction (D-76), not a retraction, which would leave the claim with no amount.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-01T09:00:00+07:00",
+    "rows": [
+     {
+      "label": "n1",
+      "entity": "i1",
+      "property": "type",
+      "value": {
+       "concept": "Insured"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n2",
+      "entity": "p1",
+      "property": "type",
+      "value": {
+       "concept": "Policy"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n3",
+      "entity": "p1",
+      "property": "insured",
+      "value": {
+       "entity": "i1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n4",
+      "entity": "p1",
+      "property": "sum_insured",
+      "value": {
+       "number": "12000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n5",
+      "entity": "p1",
+      "property": "premium",
+      "value": {
+       "number": "500000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n6",
+      "entity": "p1",
+      "property": "term_months",
+      "value": {
+       "number": "12"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n7",
+      "entity": "p1",
+      "property": "valuation_rate",
+      "value": {
+       "percent": "1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n8",
+      "entity": "p1",
+      "property": "claim_cap",
+      "value": {
+       "number": "10000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "c1_1",
+      "entity": "c1",
+      "property": "type",
+      "value": {
+       "concept": "Claim"
+      },
+      "valid": "2026-10-02",
+      "recorded": "2026-10-02T10:00:00+07:00"
+     },
+     {
+      "label": "c1_2",
+      "entity": "c1",
+      "property": "policy",
+      "value": {
+       "entity": "p1"
+      },
+      "valid": "2026-10-02",
+      "recorded": "2026-10-02T10:00:00+07:00"
+     },
+     {
+      "label": "c1_3",
+      "entity": "c1",
+      "property": "amount",
+      "value": {
+       "number": "3000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-02",
+      "recorded": "2026-10-02T10:00:00+07:00"
+     },
+     {
+      "label": "c1_4",
+      "entity": "c1",
+      "property": "service",
+      "value": {
+       "date": "2026-10-02"
+      },
+      "valid": "2026-10-02",
+      "recorded": "2026-10-02T10:00:00+07:00"
+     },
+     {
+      "label": "c2_1",
+      "entity": "c2",
+      "property": "type",
+      "value": {
+       "concept": "Claim"
+      },
+      "valid": "2026-10-05",
+      "recorded": "2026-10-05T10:00:00+07:00"
+     },
+     {
+      "label": "c2_2",
+      "entity": "c2",
+      "property": "policy",
+      "value": {
+       "entity": "p1"
+      },
+      "valid": "2026-10-05",
+      "recorded": "2026-10-05T10:00:00+07:00"
+     },
+     {
+      "label": "c2_3",
+      "entity": "c2",
+      "property": "amount",
+      "value": {
+       "number": "2000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-05",
+      "recorded": "2026-10-05T10:00:00+07:00"
+     },
+     {
+      "label": "c2_4",
+      "entity": "c2",
+      "property": "service",
+      "value": {
+       "date": "2026-10-05"
+      },
+      "valid": "2026-10-05",
+      "recorded": "2026-10-05T10:00:00+07:00"
+     },
+     {
+      "label": "k1",
+      "entity": "c1",
+      "property": "amount",
+      "value": {
+       "number": "1000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-02",
+      "recorded": "2026-10-20T10:00:00+07:00",
+      "kind": "correction",
+      "target": "c1_3"
+     }
+    ]
+   },
+   "call": {
+    "action_kind": "correct_claim",
+    "recorded": "2026-10-25T10:00:00+07:00",
+    "actor": "eva",
+    "valid": "2026-10-02",
+    "reason": "The correction was wrong",
+    "entities": {
+     "claim": [
+      {
+       "id": "c1",
+       "given": {
+        "amount": {
+         "number": "3000000",
+         "unit": {
+          "IDR": "1"
+         }
+        }
+       }
+      }
+     ]
+    },
+    "result": {
+     "recorded": [
+      {
+       "entity": "c1",
+       "property": "amount",
+       "value": {
+        "number": "3000000",
+        "unit": {
+         "IDR": "1"
+        }
+       },
+       "corrected": true
+      }
+     ]
+    }
+   }
+  },
+  "birth_date_retracted": {
+   "form": "example",
+   "kind": "call",
+   "title": "A date of birth retracted",
+   "explanation": "The date of birth of the insured was entered by mistake; no other is known.",
+   "domain": "insurance",
+   "zone": "+07:00",
+   "facts": {
+    "recorded": "2026-10-01T09:00:00+07:00",
+    "rows": [
+     {
+      "label": "n1",
+      "entity": "i1",
+      "property": "type",
+      "value": {
+       "concept": "Insured"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n2",
+      "entity": "p1",
+      "property": "type",
+      "value": {
+       "concept": "Policy"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n3",
+      "entity": "p1",
+      "property": "insured",
+      "value": {
+       "entity": "i1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n4",
+      "entity": "p1",
+      "property": "sum_insured",
+      "value": {
+       "number": "12000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n5",
+      "entity": "p1",
+      "property": "premium",
+      "value": {
+       "number": "500000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n6",
+      "entity": "p1",
+      "property": "term_months",
+      "value": {
+       "number": "12"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n7",
+      "entity": "p1",
+      "property": "valuation_rate",
+      "value": {
+       "percent": "1"
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "n8",
+      "entity": "p1",
+      "property": "claim_cap",
+      "value": {
+       "number": "10000000",
+       "unit": {
+        "IDR": "1"
+       }
+      },
+      "valid": "2026-10-01"
+     },
+     {
+      "label": "d1",
+      "entity": "i1",
+      "property": "birth_date",
+      "value": {
+       "date": "1980-05-17"
+      },
+      "valid": "2026-10-01"
+     }
+    ]
+   },
+   "call": {
+    "action_kind": "retract_birth_date",
+    "recorded": "2026-10-20T10:00:00+07:00",
+    "actor": "eva",
+    "valid": "2026-10-01",
+    "reason": "Entered by mistake",
+    "entities": {
+     "insured": [
+      {
+       "id": "i1"
+      }
+     ]
+    },
+    "result": {
+     "recorded": [
+      {
+       "entity": "i1",
+       "property": "birth_date",
+       "retracted": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

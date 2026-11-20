@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -39,7 +40,10 @@ from calculator.reader import Property, Rule  # noqa: E402
 from calculator.constraints import check  # noqa: E402
 from calculator.module_set import ModuleSet  # noqa: E402
 
-CASES = ROOT / "cases"
+# Another check may run these answers over its own cases and answers
+# (Q15_ROOT, step 5); by default, this check's own.
+OWN = Path(os.environ["Q15_ROOT"]).resolve() if "Q15_ROOT" in os.environ else ROOT
+CASES = OWN / "cases"
 EPOCH = dt.datetime(1970, 1, 1, tzinfo=dt.timezone.utc)
 
 
@@ -300,7 +304,7 @@ def main() -> int:
                                                "module": f"{doc['module']}@{doc['version']}",
                                                "sweep": swept}).decode("utf-8"))
     lines.sort()
-    out = ROOT / "answers"
+    out = OWN / "answers"
     out.mkdir(exist_ok=True)
     (out / "reference.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
     sweeps.sort()

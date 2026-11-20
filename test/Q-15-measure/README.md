@@ -76,3 +76,32 @@ Read by Claude:
 - **The SSD meets the guess of 1 – 3 ms; the virtual machine doubles it.** Natively, a wait takes about 2 ms. Inside Docker, on a volume, about 4 ms — sharply at 4.0 ms, which looks like the tick of the virtual machine's clock, not the disk. Every number of writing in this step is stated against 4 ms, as D-128 asks.
 - **What it means for the path of writing**, to be measured in stage 5.3: the kernel built in step 4 waits for the disk **three times** per group — the value store, the journal, and the index — about 12 ms here. A commit with `synchronous=NORMAL` does not wait at all. Which stores must wait is a question of the kernel's physical form, brought to Fareza when stage 5.3 meets it.
 - **The machine's own floor**: 99 in 100 of a fixed unit of work lie within 1.25 times its usual time; the rare stalls of 10 ms belong to the machine, not to any program measured here.
+
+### Stage 5.2 — the model and the data
+
+Run on 20 Nov 2026. The model, the generator, and its judge are in [`../shared/insurer/`](../shared/README.md).
+
+**The model** — one module, `insurer/policy@v1`: policies, the insured, claims, bills, payments; **a cap on the claims of a policy, read by every claim**; **a valuation** — the sum insured discounted over the months left, less the premiums still due — over terms of up to 480 months; the system's forms: two settings per policy and eight kinds of action. Proved before any measure (`tool/prove.py`):
+
+| Judge | Result |
+|---|---|
+| The well-formed check of step 2 | 0 problems |
+| The reference calculator, through the tools of step 4 | **All 20 examples as they state** — 11 compute, 4 accept and reject, 5 calls |
+| The core of step 4, judged as in step 4 | The same answers, byte for byte; through storage and both fast paths, 0 differences |
+| Three faults planted in the model (`MODEL_FAULT`) | **All caught** — after two examples were added: one claim reaching the cap exactly, one policy with no claim. Without them, a cap read as "below" and a sum of money with no unit would have passed |
+
+**The file of actions** — 6.5 million actions, seed 1, 1.86 GB, fingerprint `bb0fa6ab…59cb` ([summary](results/insurer-6.5m.summary.json)), written in 4 minutes:
+
+| Part | Actions | Content |
+|---|---|---|
+| Migration | 5,455,092 (84%) | The full history of 15,026 policies — 15 of them group policies — recorded over the weekend before the live part, valid times up to 30 years back |
+| Live | 1,044,908, over 487 days | Bills 33.2%, payments 30.2%, claims 32.3%; 16,000 new policies; **backdated corrections 2.01%** — 71.3% within 30 days, 24.3% within a year, 4.3% beyond; 1,058 corrections of corrections; 145 retractions |
+| Hard cases marked | | 304,343 claims on group policies, about 20,000 a policy, each read by its cap (**hot**); 691,428 actions on policies more than 20 years old (**long histories**) |
+
+**The generator's judge** (`check.py`): every call fits the model, names entities that exist, and keeps the valid times of the rules; the mix follows the knobs — **PASS**. It caught one real fault of the generator on its first run — a claim dated before its policy began — and the four planted on purpose (`GEN_FAULT`).
+
+Read by Claude:
+
+- **The model was wrong twice; the reference was right both times.** (1) A sum of money over no members is a zero without a unit, so the claims of a policy with none could not be computed: the standard asks the author to write `+ 0 IDR` (`form/06` §2.8). (2) An example read "undo a wrong correction" as a retraction; by the format, a retraction leaves the claim with no amount, and restoring a value is a correction of the correction (D-76). The example was the fault: it was replaced by one of the decided meaning, and a real retraction — a date of birth entered by mistake — was added.
+- **A fault of the stand-in of step 2 was found:** writing a document with the system's forms as the standard writes it, it dropped the modules the document uses. Fixed; every proof of step 2 holds, and the reference answers of step 4 are the same, byte for byte ([recorded there](../Q-15-module-format/README.md)). Two limits of the reference side met, and served without changing it: a compute example holds one question (so 5 examples became 11), and the stand-in does not follow "facts as in" for a call.
+- **Assumptions of the data**, not decisions: each step of a claim counted as a claim of its own; a quarter of the claims asked for group policies, 18% reached, since group policies are younger; new business at 1.6% of actions doubles the policies over the live part, since no policy ends; redaction left out (S7).

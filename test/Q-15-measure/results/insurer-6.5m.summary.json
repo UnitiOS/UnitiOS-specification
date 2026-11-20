@@ -1,0 +1,30 @@
+{
+ "actions": 6500000,
+ "migrated": 5455092,
+ "live_days": 487,
+ "policies": 31022,
+ "group_policies": 15,
+ "kinds": {
+  "bill_premium": 2309205,
+  "change_cover": 11826,
+  "correct_claim": 10762,
+  "correct_payment": 6397,
+  "issue_policy": 31022,
+  "record_claim": 1916213,
+  "record_payment": 2214430,
+  "retract_birth_date": 145
+ },
+ "hard": {
+  "backdated": 20987,
+  "backdated_beyond_a_year": 910,
+  "backdated_within_30_days": 14967,
+  "backdated_within_a_year": 5110,
+  "correction_of_correction": 1058,
+  "hot": 304343,
+  "long_history": 691428,
+  "retraction": 145
+ },
+ "sha256": "bb0fa6ab2645b8d0f63533eadf66ad6a181953f75433d87735403ff31f3c59cb",
+ "seed": 1,
+ "file": "insurer-6.5m.jsonl"
+}

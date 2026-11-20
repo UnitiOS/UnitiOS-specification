@@ -13,10 +13,14 @@ hold. A fault planted on purpose (tool/faults.sh) must make it exit 1.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Another check may judge its own answers (Q15_ROOT, step 5); by default, this check's own.
+if "Q15_ROOT" in os.environ:
+    ROOT = Path(os.environ["Q15_ROOT"]).resolve()
 
 STAGES = {"compute": ("core.jsonl", "reference.jsonl"),
           "sweep": ("core-sweep.jsonl", "reference-sweep.jsonl"),
@@ -79,8 +83,8 @@ def main() -> int:
             print(f"{stage}: the core wrote no answers")
             failed += 1
             continue
-        core = (where / core_file).read_text(encoding="utf-8").splitlines()
-        reference = (ROOT / "answers" / reference_file).read_text(encoding="utf-8").splitlines()
+        core = [x for x in (where / core_file).read_text(encoding="utf-8").splitlines() if x]   # an empty stage: no line
+        reference = [x for x in (ROOT / "answers" / reference_file).read_text(encoding="utf-8").splitlines() if x]
         by_core = {key(json.loads(x)): x for x in core}
         by_reference = {key(json.loads(x)): x for x in reference}
         differ = [k for k in sorted(set(by_core) | set(by_reference), key=str)

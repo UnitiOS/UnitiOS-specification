@@ -393,8 +393,11 @@ def as_the_standard_writes_it(doc: dict) -> dict:
             c = copy.deepcopy(c)
             del c["action"]["action_kind"]
         content[name] = c
-    return {"module": doc["module"], "version": doc["version"], "content": content,
-            "applies_to": doc.get("applies_to", {})}
+    out = {"module": doc["module"], "version": doc["version"], "content": content,
+           "applies_to": doc.get("applies_to", {})}
+    if "uses" in doc:   # the modules it uses stay used (lost before; found in step 5, 20 Nov 2026)
+        out["uses"] = doc["uses"]
+    return out
 
 
 _LIBRARY = None
