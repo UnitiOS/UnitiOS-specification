@@ -40,3 +40,39 @@ The core passed in [step 4](../Q-15-core/README.md) — module → small compile
 ## Where it runs
 
 On the one machine of the session, on Linux in Docker, with limits on cores and memory (D-124, D-128). The version of SQLite used is stated with the result; the one named in [the facts of the products](../../spec/3-components/c1-kernel/README.md#product-facts-checked-for-part-s3-13-nov-2026) is preferred.
+
+## Result
+
+### Stage 5.1 — the tools
+
+Run on 20 Nov 2026. The tools are in [`../shared/`](../shared/README.md); every measure is a line of [`results/sheet.jsonl`](results/sheet.jsonl). Limited to 4 cores and 16 GB, as for Nusantara.
+
+**The timer is proved by a test.** Two faults planted in it: the share rounded down instead of up, and the share read one sample too high. The second was caught at once; the first escaped, since every count in the test divided evenly. A count that does not divide was added (99% of 150 is the 149th sample), and both are caught.
+
+**The wait for the disk** — 5,000 waits each (1,000 on the Windows folder; 2,000 natively), in ms:
+
+| Where | Wait | p50 | p99 | p99.9 |
+|---|---|---|---|---|
+| **A Docker volume** — where the kernel's data will be | A record appended and made durable (256 B to 64 KiB alike) | **4.0** | **8.5 – 10.1** | 18 – 22 |
+| | A SQLite commit, WAL, `synchronous=FULL` | 4.0 | 10.1 – 10.5 | 20 – 30 |
+| | A SQLite commit, WAL, `synchronous=NORMAL` — no wait for the disk | 0.005 | 0.015 | 4.0 |
+| Memory (tmpfs), no disk — a control | Any of the above | ≤ 0.03 | ≤ 0.05 | ≤ 0.12 |
+| A Windows folder shared into Docker | A record made durable | 2.0 | 4.0 – 6.0 | 6 – 11 |
+| **Windows itself, no Docker** — the SSD | A record made durable (`fsync`) | **2.0** | **4.1 – 4.6** | 7.6 – 9.4 |
+
+Rare long waits on the volume: once in 5,000 a record took 298 ms, and once a commit 76 ms; every other wait within 31 ms.
+
+**The control of the machine** — 4 threads, 60 seconds, two runs:
+
+| Control | p50 | p99 | p99.99 | Longest |
+|---|---|---|---|---|
+| Threads that only read the clock: gaps over 20 µs | 0.035 ms | 0.28 – 0.42 ms | 2.4 – 6.2 ms | 10.7 – 11.4 ms |
+| A fixed unit of work (about 6 µs) | 0.0059 ms | 0.0073 ms | 0.11 ms | 5.7 – 10.3 ms |
+
+The threads were stopped by the machine about 1% of the time. As in [the gate for Rust](../Q-15-rust-gate/README.md#the-pauses): the machine alone stalls for 10 – 11 ms now and then.
+
+Read by Claude:
+
+- **The SSD meets the guess of 1 – 3 ms; the virtual machine doubles it.** Natively, a wait takes about 2 ms. Inside Docker, on a volume, about 4 ms — sharply at 4.0 ms, which looks like the tick of the virtual machine's clock, not the disk. Every number of writing in this step is stated against 4 ms, as D-128 asks.
+- **What it means for the path of writing**, to be measured in stage 5.3: the kernel built in step 4 waits for the disk **three times** per group — the value store, the journal, and the index — about 12 ms here. A commit with `synchronous=NORMAL` does not wait at all. Which stores must wait is a question of the kernel's physical form, brought to Fareza when stage 5.3 meets it.
+- **The machine's own floor**: 99 in 100 of a fixed unit of work lie within 1.25 times its usual time; the rare stalls of 10 ms belong to the machine, not to any program measured here.

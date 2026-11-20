@@ -1,0 +1,18 @@
+[package]
+name = "bench"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# The session's shared measuring tools (test/README.md, D-112): the timer, the
+# sheet of results, the speed of the disk, and the control of the machine.
+# Every dependency under a permissive licence (MIT or Apache 2.0; SQLite is
+# public domain). rusqlite 0.43.0 bundles SQLite 3.54.1, the version of the
+# facts of the products (C1).
+[dependencies]
+rusqlite = { version = "=0.43.0", features = ["bundled"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
