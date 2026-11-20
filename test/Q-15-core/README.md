@@ -5,7 +5,7 @@
 | **Question** | Q-05 and Q-15 ([C1](../../spec/3-components/c1-kernel/README.md#open), [§5](../../spec/5-technology.md#open)), the session's second question (D-125): do the components already designed — the kernel on stack B, the write gate, the evaluator — run together behind the small compiler, with results exactly those of the reference, for the standard's forms and the system's own forms alike (D-132, D-133)? Speed is step 5's |
 | **Serves** | The joint session on storage and speed, step 4 of its [six steps](../../spec/3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench) (D-125, D-136, D-139) |
 | **Time limit** | 4.5 working days, in six stages below. The brake falls at 6.75 days (D-136) |
-| **Date** | Specified 19 Nov 2026 |
+| **Date** | Specified 19 Nov 2026; passed 20 Nov 2026 (D-140) |
 | **Failure criterion** | Any of the five below (D-139) |
 
 | # | Fails if |
@@ -92,6 +92,14 @@ Each is either out of the step by its specification, or a hole of the check note
 - **The values of the state before an action are kept ready** for the constraints that judge it: a choice made in building, not a decision of the design.
 - **Calls:** the concept of an existing entity named by a call is not checked; nor `which_property: setting`; nor "as known when recorded" for a call.
 - **Storage runs in memory** (`--tmpfs /tmp`), and every value goes to the value store; one DuckDB engine serves a whole run. The disk and speed are step 5's.
+
+## Verdict
+
+*(D-140)* Judged by Fareza on 20 Nov 2026: **passed**. None of the five failure criteria is met.
+
+- **Time:** built on 19 Nov 2026 and closed on 20 Nov 2026, under the budget of 4.5 days.
+- **Passed for now:** what this check does not cover, and the faults caught thinly, stay noted above; their solutions are looked for as the later steps meet them.
+- **Next:** step 5, measuring.
 
 ## How to run it again
 
