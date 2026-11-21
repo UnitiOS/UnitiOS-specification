@@ -19,7 +19,7 @@ The core passed in [step 4](../Q-15-core/README.md) — module → small compile
 | 5.1 The tools | The speed of the disk measured first — one wait for the disk, guessed at 1 – 3 ms (D-128); a control of the machine (D-130); the timer (99 of 100 requests under what) and a sheet of results per run | 0.25 day |
 | 5.2 The model and the data | Modules shaped like the insurer — policies thirty years old, a cap read by every claim, a valuation — using the system's forms too; their examples proved by the reference first. The generator: one file of actions, a fixed seed, the [reference loads](../../spec/6-implementation.md#reference-loads) as knobs, backdated corrections 2% of actions (70% within 30 days, 25% within a year, 5% beyond), hard cases marked | 1 day |
 | 5.3 The core, running on | Filled through the path of writing, the cards and the kept values updated per action; the judge on the synthetic data: the Python calculator on about 1,000 questions, half of them hard cases (rung 2); the fast paths against the slow path over all data (rung 3); a replay in order (rung 4); faults planted for this stage | 1 day |
-| 5.4 Nusantara's volume | About 6.5 million actions, on 4 cores and 16 GB: writing (p99, p50, actions a second), light and medium reads, the heavy report at two times, migration, rebuilding derived storage, kept values keeping up; backdated corrections at 0.5%, 2%, and 10% | 0.75 day |
+| 5.4 Nusantara's volume | *D-142:* first, the recovery of the index and the cards from the journal on start, built and tested by stopping the process in the middle of writing. About 6.5 million actions, on 4 cores and 16 GB: writing (p99, p50, actions a second), light and medium reads, the heavy report at two times, migration, rebuilding derived storage, kept values keeping up; backdated corrections at 0.5%, 2%, and 10% | 0.75 day |
 | 5.5 The curve | 15 and 30 million actions, memory limited so that the data stays about ten times the memory; the rates at several levels of filling, and from 1 to 10 cores; the insurer estimated — the valuation from a slice of 30,000 policies, the bulk mode of migration, 200 actions a second | 0.75 day |
 | 5.6 Closing | Everything run again from the start; the result written | 0.25 day |
 
@@ -105,3 +105,57 @@ Read by Claude:
 - **The model was wrong twice; the reference was right both times.** (1) A sum of money over no members is a zero without a unit, so the claims of a policy with none could not be computed: the standard asks the author to write `+ 0 IDR` (`form/06` §2.8). (2) An example read "undo a wrong correction" as a retraction; by the format, a retraction leaves the claim with no amount, and restoring a value is a correction of the correction (D-76). The example was the fault: it was replaced by one of the decided meaning, and a real retraction — a date of birth entered by mistake — was added.
 - **A fault of the stand-in of step 2 was found:** writing a document with the system's forms as the standard writes it, it dropped the modules the document uses. Fixed; every proof of step 2 holds, and the reference answers of step 4 are the same, byte for byte ([recorded there](../Q-15-module-format/README.md)). Two limits of the reference side met, and served without changing it: a compute example holds one question (so 5 examples became 11), and the stand-in does not follow "facts as in" for a call.
 - **Assumptions of the data**, not decisions: each step of a claim counted as a claim of its own; a quarter of the claims asked for group policies, 18% reached, since group policies are younger; new business at 1.6% of actions doubles the policies over the live part, since no policy ends; redaction left out (S7).
+
+### Stage 5.3 — the core, running on
+
+Run on 20 – 21 Nov 2026, in about 9.5 hours of its day. The core is a copy of step 4's, in [`core/`](core/); step 4's own is kept as it was. After every change, step 4's judge was run on the copy: **PASS**, 0 cases differ, 9,928 fact stores through storage. The tools of the stage are in [`tool/`](tool/): `rung2.py` (the questions, the reference's answers, the comparison, the refusals foreseen), `slice.py` (a slice of the hard cases), `traps.py` (actions only one path of the gate refuses), `faults.sh` (the faults, one run each).
+
+**What was added to the core** — the two-range cards kept per action on disk, in DuckDB beside the kernel; the kept values of the write gate kept as timelines per member and updated by the difference each action makes; and the judge's rungs 3 and 4 (`core judge`).
+
+**The whole file filled through the path of writing** — 6.5 million actions in 66 minutes; 6,498,932 accepted, **1,068 refused, exactly those foreseen** (an overpaid payment); 9.5 GB in memory at the end, of it 2 GB the cache of SQLite; the store 11 GB (journal 5.3 GB, index 5.3 GB, cards 0.4 GB).
+
+**The judge**
+
+| Rung | Over | Result |
+|---|---|---|
+| 2. The reference calculator | 1,000 questions, 500 of them hard cases; 745 answered by kept values | **0 differ**; the refusals 1,068 foreseen, 1,068 by the core |
+| 3. The fast paths against the slow path | All data: 23,820,956 pairs of entity and property, 95,349,740 questions of facts, 47,738,846 cards | **0 differ**, in 8 minutes |
+| 4. Built again from the journal | Every fingerprint followed; 23,853,914 facts and 6,469,802 references rebuilt and set against those written | **0 differ**, in 4 minutes |
+
+**The faults planted** — each run over a slice of the hard cases (158,103 actions: every action of the policies with 40 each of a corrected claim, a corrected payment, a change of cover, a retraction) and over 24 traps (5 to be refused). **All caught:**
+
+| The fault | Caught by |
+|---|---|
+| A reference left out of what a rule reads; the readers of a fact dropped; the breakpoints of a pair dropped | The traps, run without kept values only |
+| The table of references not written | Rung 4 |
+| The last reference of an action dropped | The refusals; rung 2 (200 differ) |
+| A retraction that does not discard | Rung 3 (164 differ); rung 2 (25 differ) |
+| The difference of the first member lost | The refusals; the kept values set against a calculation from the facts |
+| A count one too few | Rung 2 (229 differ) |
+| The breakpoints of a total dropped | The traps, with kept values |
+| A correction that keeps what it corrects | Rung 3 (759 differ) |
+| The closing of a card skipped | Rung 3 (894 differ) |
+| The keys of a member not checked again | The refusals |
+| The cards kept with a group's facts both written and waiting | The guard on reading a fact twice; rung 3 |
+
+Clean, every run: the slice — 9 of 9 refusals, rungs 3 and 4 at 0 differ; the traps — 5 of 5 refused, with kept values and without; the kept values set against a calculation from the facts at every question, on the traps and the first 30,000 actions of the slice — 0 differ.
+
+**Two real faults found, and fixed:**
+
+1. **The cards kept too early.** They were kept while a group's facts were both in storage and still waiting, so a property read then held a fact twice; the first full filling stopped at action 5,559,019. Fixed by the order; a guard stops the core if a fact is ever read twice, rung 3 counts a card kept twice, and a fault was planted to prove both.
+2. **The heap corrupted when the program ends.** Step 4's column engine holds its connection to DuckDB in the thread's own storage; closed at the end of the thread, after DuckDB's own state of the thread was gone, it read freed memory (found by valgrind). After all data was stored, so no result was touched. Fixed by closing it before the program ends. Step 4's core holds the same pattern but does not meet it: it opens no file of cards. Valgrind still reports two uses of unset bytes inside DuckDB's own checkpoint — not corrupted memory, not fixed.
+
+**The waits for the disk** — the kernel waits four times per group: the values (SQLite), the journal, the index (SQLite), the cards (DuckDB). With SQLite not waiting, two remain:
+
+| Actions per group | All four wait | Two wait |
+|---|---|---|
+| 1 | 18 ms an action (5,000 actions) | 9.6 ms |
+| 100 | 77 s per 200,000 actions | 62 s |
+
+**Decided by Fareza (D-142):** in the prototype only the values and the journal wait; the index and the cards do not, and on start the core builds again from the journal what they lack. The recovery is built and tested first in stage 5.4.
+
+Read by Claude:
+
+- **A group policy slows as its claims grow** — 2,318 actions a second with 5,000 claims, 688 with 30,000 — and stays correct; a cost per member remains in the gate. Left to be measured in stage 5.4. The slowest single action of the filling took 2.1 s.
+- **In this model, three paths of the gate are covered by others:** a reference dropped, the readers dropped, and the breakpoints of a pair dropped give the same answers, since the kept values let a rule read its own entity; only the traps without kept values show them. The judge is not blind to them, but the data alone would be.
+- **Rung 2 needed the questions fixed twice**, both on the side of the questions: a payment asked about before its bill existed, and the form of a value of the reference. No expected result was changed.
