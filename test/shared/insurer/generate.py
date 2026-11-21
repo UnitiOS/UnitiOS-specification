@@ -1,7 +1,7 @@
 """The generator of the bench (D-128): one file of actions, the same for
 every run, from a fixed seed.
 
-    python -I -X utf8 shared/insurer/generate.py --actions 6500000 --out FILE [--seed 1]
+    python -I -X utf8 shared/insurer/generate.py --actions 6500000 --out FILE [--seed 1] [--corrections 21]
 
 Every action is a call of a kind of action of the model
 (`insurer.policy@v1.json`), one JSON line each, in the order of recording:
@@ -114,8 +114,9 @@ class Policy:
 
 
 class Generator:
-    def __init__(self, actions: int, policies: int, seed: int, out: Path):
+    def __init__(self, actions: int, policies: int, seed: int, out: Path, corrections: int = 21):
         self.r = Rng(seed)
+        self.corrections = corrections                    # per mille of the plain work of a day (stage 5.4)
         self.total = actions
         self.n_policies = policies
         self.out = out.open("w", encoding="utf-8", newline="\n")
@@ -390,7 +391,7 @@ class Generator:
                 work.append(("issue", None))
             for _ in range(share(8)):                    # changes of cover, 0.8%
                 work.append(("cover", None))
-            for _ in range(share(5 if FAULT == 3 else 21)):   # backdated corrections, 2% of all, plain and these
+            for _ in range(share(5 if FAULT == 3 else self.corrections)):   # backdated corrections, 2% of all by default
                 work.append(("correct", None))
             if r.per_mille(300):                         # a retraction now and then
                 work.append(("retract", None))
@@ -460,10 +461,12 @@ def main() -> int:
     a.add_argument("--policies", type=int, default=0, help="individual policies; default actions / 433")
     a.add_argument("--seed", type=int, default=1)
     a.add_argument("--out", required=True)
+    a.add_argument("--corrections", type=int, default=21,
+                   help="backdated corrections per mille of a day's plain work: 21 gives 2%% of all actions (stage 5.4: 5 and 114 give 0.5%% and 10%%)")
     x = a.parse_args()
     out = Path(x.out)
-    g = Generator(x.actions, x.policies or x.actions // 433, x.seed, out)
-    summary = g.run() | {"seed": x.seed, "file": out.name}
+    g = Generator(x.actions, x.policies or x.actions // 433, x.seed, out, x.corrections)
+    summary = g.run() | {"seed": x.seed, "file": out.name} | ({"corrections": x.corrections} if x.corrections != 21 else {})
     out.with_suffix(".summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=1))
     return 0

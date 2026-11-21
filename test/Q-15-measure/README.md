@@ -159,3 +159,62 @@ Read by Claude:
 - **A group policy slows as its claims grow** — 2,318 actions a second with 5,000 claims, 688 with 30,000 — and stays correct; a cost per member remains in the gate. Left to be measured in stage 5.4. The slowest single action of the filling took 2.1 s.
 - **In this model, three paths of the gate are covered by others:** a reference dropped, the readers dropped, and the breakpoints of a pair dropped give the same answers, since the kept values let a rule read its own entity; only the traps without kept values show them. The judge is not blind to them, but the data alone would be.
 - **Rung 2 needed the questions fixed twice**, both on the side of the questions: a payment asked about before its bill existed, and the form of a value of the reference. No expected result was changed.
+
+### Stage 5.4 — Nusantara's volume
+
+Run on 21 – 22 Nov 2026, in about 8 hours — past its budget of 0.75 day, within the brake. On 4 cores and 16 GB (the container's limits), SQLite 3.54.1. After every change to the core, step 4's judge was run on it: **PASS**, 0 cases differ. The tools of the stage are in [`tool/`](tool/): `recovery.sh` (the stops and the faults of the recovery), `latency.py` (the time of writing, from a filling's own record of every action), `reads.py` (the reads: chosen from a fixed seed, then summed), `stage54.sh` (the measures, one after another). The sheet of results is [`results/sheet.jsonl`](results/sheet.jsonl).
+
+**The recovery first (D-142)** — on start, the core puts right what a stop in the middle of writing left: a record cut short at the end of the journal dropped, the records the index lacks built into it from the journal, the values no fact names dropped, and the cards built again from the index as far as they lack. A filling keeps where it came, before and after each group, and on start takes back what the journal does not hold. Each test is set against a filling never stopped, over the slice of the hard cases (158,103 actions):
+
+| Test | Result |
+|---|---|
+| Stopped on purpose at each of four points of writing a group — after the values, half a record of the journal written, after the journal, after the index — then started again | The journal the same, byte for byte; the same 9 refusals; rungs 3 and 4 at **0 differ** |
+| Killed six times at random | The same |
+| The index and the cards cut back to action 50,000, then started again | The same |
+| The index and the cards dropped, built again from the journal | The same; 23 s |
+| A second process started on the same store | Refused |
+
+**The faults planted** — five, **all caught:** a record cut short kept (the start stops, the record unreadable); the references not built again (rung 4, 200 differ); the cards not built again (rung 3, 611,397 differ); the place of the filling not taken back (the refusals differ); the lock of the store skipped (the test of two processes).
+
+**A real fault found, and fixed:** the kernel did not keep a second process from writing to the same store; only DuckDB's own lock on the cards refused it, and too late. Found when a test killed the shell around the core instead of the core. The kernel now holds a lock of its own while the store is open.
+
+**The measures**, on the whole file of 6.5 million actions. Writing one action at a time — a group of one, the values and the journal waiting for the disk — is measured over the first 100,000 live actions, each time on a copy of the migrated store, with backdated corrections at three levels (the generator's `--corrections`):
+
+| Path | Measured | Target (§6) | Outcome |
+|---|---|---|---|
+| Correctness | Rungs 3 and 4 over the whole store: **0 differ**; again after derived storage was built again: **0 differ**. The reads: kept values set against a calculation from the facts, 0 differ | 0 | Met |
+| Writing one action, corrections 0.5% / 2% / 10% | p99 **66 / 61 / 66 ms**; p50 11 / 10 / 11 ms | p99 ≤ 200 ms, p50 ≤ 50 ms | Met |
+| Writing, as fast as one after another | **68 / 70 / 65 actions a second** | Failed below about 55 | Met, **thin** |
+| Writing on a hot item | p99 59 – 68 ms | p99 ≤ 1 s | Met |
+| Writing, growth | p99 about the same at 0.5% and at 10% backdated; a backdated correction p99 71 – 79 ms against 61 – 66 ms for all; a long history p99 75 – 82 ms | Not slower with the data or the history | Met |
+| Kept values keeping up | Built 16 – 18% of the time of writing; the difference and applying it 0.1% | Not most of the time | Met |
+| A light read (8,536) | p99 **30 ms**; p50 0.2 ms; of them the claims of a policy p99 45 ms | p99 ≤ 50 ms | Met, **thin**; counts only after the read gate (D-134) |
+| A medium read (1,464) | p99 **30 ms** | p99 ≤ 300 ms | Met; counts only after the read gate |
+| Migration | 5,455,092 actions in 41 minutes: **2,200 a second**; 915 refused | ≥ 40 a second | Met |
+| Rebuilding derived storage | The index and the cards dropped and built again from the journal: **19 minutes** | ≤ 1 hour | Met |
+| **Nusantara's heavy report at two times** | **About 78 s after tuning** (about 1,000 s before) | ≤ 10 s; failed above 60 s | **Failed** |
+
+Of the time of writing one action, 77 – 79% is writing the group — mostly the two waits for the disk — and of it the cards 15 – 17%; the gate's check 19 – 20%, most of it building the kept values. In groups of 100 the rest of the file was written at 755 actions a second.
+
+**The heavy report** — the valuation and the claims of every one of 31,022 policies at the end of 2024, as known now and as known at mid-2024, the process started fresh. As first built, it asked each policy alone, and each of its bills and claims alone: about 4 queries for every member, so 230 – 270 s for one property at one time. **Tuned**, with no decision reopened: who refers to a policy is read in bulk, one query per property for all its members; the policies are shared among 4 threads, the cores of Nusantara's machine, each with its own reading connection; a small index lists the entities by their type. The answers are the same as before tuning and with one thread or four, by a fingerprint of all of them:
+
+| The report: valuation and claims, 31,022 policies | Time |
+|---|---|
+| Before tuning, one property at one time | 230 – 270 s |
+| As known at mid-2024, started fresh | 37.5 s |
+| As known now, started fresh | 47.5 s; then at mid-2024, 26.4 s more |
+| The policies listed | 3.8 – 4.6 s |
+| **At two times, started fresh, with the listing** | **about 78 s** |
+| One time with every fact already in memory | 9 – 12 s |
+| One thread instead of four, at mid-2024 | 143.6 s |
+
+Tuning cannot reach the target: with every fact already in memory, one time still takes 9 – 12 s on 4 cores — the evaluator computes each policy over each of its members — and reading the facts from the disk adds 25 – 40 s. By §6, criterion 5, what is reopened first is **the analytical copy (a columnar form), and who computes — the evaluator in memory, or rules translated for the database**.
+
+**Decided by Fareza (D-143):** the heavy report is recorded as failed after tuning; reopening the analytical copy and who computes is brought to the closing of the joint session, not done in this step; step 5 goes on to stage 5.5, whose estimate of the insurer's valuation runs on the same tuned path.
+
+Read by Claude:
+
+- **The slowest actions.** A few took 1 – 7 s, most of them the first after the start, with the caches empty; on a hot item, 1 in 1,000 took more than 1 s. The longest time cannot be judged on this machine (D-130); noted.
+- **A group policy is still slow to read** — two reads of one, 0.27 s and 0.98 s, above the light read's failure line of 250 ms, too few to move its p99. The cost per member in the gate, noted in stage 5.3, shows in reading too.
+- **The caches have fixed limits.** With one thread the report overflows them and its second run is slower than its first (391 s); with four, each holds its share. Their size is still a number, not a rule.
+- **"Who read what" is not kept between runs.** The write gate's list of what each result read lives in memory only, so after a start a later action does not check again what was read before it. In this data the journal came out the same, byte for byte, since other paths cover it; in general it is a hole. It belongs to the evaluator.

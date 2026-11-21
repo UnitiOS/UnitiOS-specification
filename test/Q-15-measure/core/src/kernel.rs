@@ -171,6 +171,32 @@ pub struct Kernel {
     pub facts: usize,
     /// Removed when dropped: the stores of the examples (step 4).
     temporary: bool,
+    /// Which stores wait for the disk (D-142): TRUTH — the values and the
+    /// journal only, the default; FULL — all, as in step 4; NORMAL — the
+    /// journal only, a measure.
+    mode: String,
+    /// The `synchronous` of SQLite now set.
+    sync_now: String,
+    /// The groups written in this run, for the planted stops (CORE_STOP).
+    groups: usize,
+    /// The one writer of a store that stays: held while it is open (stage 5.4).
+    _lock: Option<File>,
+}
+
+/// A stop planted on purpose (stage 5.4): CORE_STOP=<point>:<group>, the
+/// group counted from 1 in this run; the process ends at once, as if it
+/// were killed. Points: `values` (stored, the journal not), `torn` (half
+/// of the group's records in the journal, no wait), `journal` (the journal
+/// waited for, the index not), `index` (the index stored, the cards not).
+pub fn stop_at(point: &str, group: usize) -> bool {
+    std::env::var("CORE_STOP").map(|v| v == format!("{point}:{group}")).unwrap_or(false)
+}
+
+pub fn stop(point: &str, group: usize) {
+    if stop_at(point, group) {
+        eprintln!("stopped on purpose: {point}, group {group}");
+        std::process::abort();
+    }
 }
 
 const SCHEMA: &str = "
@@ -181,7 +207,8 @@ const SCHEMA: &str = "
         target INTEGER, label TEXT, ref INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS per_entity ON fact(entity, prop, valid_key, pos);
     CREATE TABLE IF NOT EXISTS refs(prop TEXT NOT NULL, target TEXT NOT NULL, entity TEXT NOT NULL, pos INTEGER NOT NULL);
-    CREATE INDEX IF NOT EXISTS who_refers ON refs(prop, target, pos);";
+    CREATE INDEX IF NOT EXISTS who_refers ON refs(prop, target, pos);
+    CREATE INDEX IF NOT EXISTS typed ON fact(pos, entity) WHERE prop = 'standard/type';";
 
 const INDEX: &str = "
     CREATE TABLE IF NOT EXISTS action(pos INTEGER PRIMARY KEY, recorded TEXT NOT NULL, recorded_us INTEGER NOT NULL, actor TEXT NOT NULL, approver TEXT);
@@ -190,7 +217,8 @@ const INDEX: &str = "
         target INTEGER, label TEXT, ref INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS per_entity ON fact(entity, prop, valid_key, pos);
     CREATE TABLE IF NOT EXISTS refs(prop TEXT NOT NULL, target TEXT NOT NULL, entity TEXT NOT NULL, pos INTEGER NOT NULL);
-    CREATE INDEX IF NOT EXISTS who_refers ON refs(prop, target, pos);";
+    CREATE INDEX IF NOT EXISTS who_refers ON refs(prop, target, pos);
+    CREATE INDEX IF NOT EXISTS typed ON fact(pos, entity) WHERE prop = 'standard/type';";
 
 static KERNELS: AtomicUsize = AtomicUsize::new(0);
 
@@ -210,52 +238,320 @@ impl Kernel {
         let db = Connection::open(dir.join("index.sqlite")).map_err(e)?;
         db.execute_batch("PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;").map_err(e)?;
         db.execute_batch(SCHEMA).map_err(e)?;
-        Ok(Kernel { dir, journal, db, zone, prev: [0; 32], actions: 0, facts: 0, temporary: true })
+        Ok(Kernel {
+            dir,
+            journal,
+            db,
+            zone,
+            prev: [0; 32],
+            actions: 0,
+            facts: 0,
+            temporary: true,
+            mode: "FULL".into(),
+            sync_now: "FULL".into(),
+            groups: 0,
+            _lock: None,
+        })
     }
 
     /// A kernel that stays (step 5): opened in `dir`, created if new; an
-    /// existing one goes on after its last record. `synchronous`: the wait
-    /// for the disk of the value store and the index, FULL as in step 4.
-    pub fn open(dir: &std::path::Path, zone: i64, synchronous: &str, cache_mb: i64) -> K<Kernel> {
+    /// existing one goes on after its last record. `mode`: which stores wait
+    /// for the disk (D-142). On opening, what a stop in the middle of writing
+    /// left is put right from the journal (`settle`).
+    pub fn open(dir: &std::path::Path, zone: i64, mode: &str, cache_mb: i64) -> K<Kernel> {
         fs::create_dir_all(dir).map_err(e)?;
+        // one process at a time: found when a stopped filling was started
+        // again while the one before still ran, and only the cards refused it
+        let lock = OpenOptions::new().create(true).truncate(false).write(true).open(dir.join("lock")).map_err(e)?;
+        if !fault(62) {
+            lock.try_lock().map_err(|_| format!("{}: another process holds this store", dir.display()))?;
+        }
         let journal = OpenOptions::new().create(true).append(true).read(true).open(dir.join("journal")).map_err(e)?;
         let db = Connection::open(dir.join("index.sqlite")).map_err(e)?;
-        db.execute_batch(&format!("PRAGMA journal_mode=WAL; PRAGMA synchronous={synchronous}; PRAGMA cache_size=-{};", cache_mb * 1024))
-            .map_err(e)?;
+        db.execute_batch(&format!("PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA cache_size=-{};", cache_mb * 1024)).map_err(e)?;
         db.execute_batch(SCHEMA).map_err(e)?;
-        let actions: i64 = db.query_row("SELECT count(*) FROM action", [], |r| r.get(0)).map_err(e)?;
-        let facts: i64 = db.query_row("SELECT count(*) FROM fact", [], |r| r.get(0)).map_err(e)?;
-        // the fingerprint of the last record, read from the end of the journal
-        let mut prev = [0u8; 32];
-        let len = journal.metadata().map_err(e)?.len();
+        let mut k = Kernel {
+            dir: dir.to_path_buf(),
+            journal,
+            db,
+            zone,
+            prev: [0; 32],
+            actions: 0,
+            facts: 0,
+            temporary: false,
+            mode: mode.to_string(),
+            sync_now: "FULL".into(),
+            groups: 0,
+            _lock: Some(lock),
+        };
+        k.settle()?;
+        Ok(k)
+    }
+
+    /// A store opened to read only, beside its writer (stage 5.4, a heavy
+    /// report read by several threads): no lock, nothing settled, nothing
+    /// written; the facts and actions as far as the index holds them.
+    pub fn open_read(dir: &std::path::Path, zone: i64, cache_mb: i64) -> K<Kernel> {
+        let journal = OpenOptions::new().read(true).open(dir.join("journal")).map_err(e)?;
+        let db = Connection::open_with_flags(dir.join("index.sqlite"), rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY).map_err(e)?;
+        db.execute_batch(&format!("PRAGMA cache_size=-{};", cache_mb * 1024)).map_err(e)?;
+        let next = |t: &str| -> K<usize> {
+            let n: Option<i64> = db.query_row(&format!("SELECT max(pos) FROM {t}"), [], |r| r.get(0)).map_err(e)?;
+            Ok(n.map(|x| x as usize + 1).unwrap_or(0))
+        };
+        let (actions, facts) = (next("action")?, next("fact")?);
+        Ok(Kernel {
+            dir: dir.to_path_buf(),
+            journal,
+            db,
+            zone,
+            prev: [0; 32],
+            actions,
+            facts,
+            temporary: false,
+            mode: "READ".into(),
+            sync_now: "FULL".into(),
+            groups: 0,
+            _lock: None,
+        })
+    }
+
+    fn set_sync(&mut self, s: &str) -> K<()> {
+        if self.sync_now != s {
+            self.db.execute_batch(&format!("PRAGMA synchronous={s};")).map_err(e)?;
+            self.sync_now = s.to_string();
+        }
+        Ok(())
+    }
+
+    /// The records of the journal from position `from` on, read from its
+    /// end: each with its length in bytes, the newline counted.
+    fn journal_from(&self, from: usize) -> K<Vec<String>> {
+        use std::io::{Read, Seek, SeekFrom};
+        let path = self.dir.join("journal");
+        let len = fs::metadata(&path).map_err(e)?.len();
+        let mut back = len.min(1 << 20);
+        loop {
+            let mut f = File::open(&path).map_err(e)?;
+            f.seek(SeekFrom::Start(len - back)).map_err(e)?;
+            let mut buf = Vec::with_capacity(back as usize);
+            f.read_to_end(&mut buf).map_err(e)?;
+            let text = String::from_utf8_lossy(&buf).into_owned();
+            let mut lines: Vec<&str> = text.split_inclusive('\n').collect();
+            if back < len {
+                lines.remove(0); // a part of a record
+            }
+            let first = match lines.first() {
+                Some(l) => int_of(parse(l.trim_end())?.get("position"))? as usize,
+                None => usize::MAX,
+            };
+            if first <= from || back == len {
+                let mut out = Vec::new();
+                for l in lines {
+                    if int_of(parse(l.trim_end())?.get("position"))? as usize >= from {
+                        out.push(l.to_string());
+                    }
+                }
+                return Ok(out);
+            }
+            back = (back * 4).min(len);
+        }
+    }
+
+    /// What a stop in the middle of writing left, put right (D-142): a
+    /// record cut short at the end of the journal dropped (it was never
+    /// waited for); the records the index lacks built into it from the
+    /// journal; the values no fact names dropped (stored before a journal
+    /// that was not). The journal is the truth: an index ahead of it is an
+    /// error.
+    pub fn settle(&mut self) -> K<()> {
+        use std::io::{Read, Seek, SeekFrom};
+        let path = self.dir.join("journal");
+        let len = fs::metadata(&path).map_err(e)?.len();
         if len > 0 {
-            use std::io::{Read, Seek, SeekFrom};
-            let mut f = File::open(dir.join("journal")).map_err(e)?;
+            let mut f = File::open(&path).map_err(e)?;
+            f.seek(SeekFrom::Start(len - 1)).map_err(e)?;
+            let mut last = [0u8; 1];
+            f.read_exact(&mut last).map_err(e)?;
+            if last[0] != b'\n' {
+                // back to the last whole record
+                let mut back = len.min(1 << 20);
+                let cut = loop {
+                    f.seek(SeekFrom::Start(len - back)).map_err(e)?;
+                    let mut buf = vec![0u8; back as usize];
+                    f.read_exact(&mut buf).map_err(e)?;
+                    if let Some(i) = buf.iter().rposition(|&b| b == b'\n') {
+                        break len - back + i as u64 + 1;
+                    }
+                    if back == len {
+                        break 0;
+                    }
+                    back = (back * 4).min(len);
+                };
+                if !fault(58) {
+                    OpenOptions::new().write(true).open(&path).map_err(e)?.set_len(cut).map_err(e)?;
+                    eprintln!("settled: a record cut short at the end of the journal dropped ({} bytes)", len - cut);
+                }
+            }
+        }
+        let indexed: i64 = self.db.query_row("SELECT count(*) FROM action", [], |r| r.get(0)).map_err(e)?;
+        let indexed = indexed as usize;
+        let len = fs::metadata(&path).map_err(e)?.len();
+        let mut journaled = 0usize;
+        if len > 0 {
+            // the last record: its position and fingerprint
+            let mut f = File::open(&path).map_err(e)?;
             let back = len.min(1 << 20);
             f.seek(SeekFrom::Start(len - back)).map_err(e)?;
             let mut tail = String::new();
             f.read_to_string(&mut tail).map_err(e)?;
-            let last = tail.trim_end().rsplit('\n').next().ok_or("an empty journal")?;
-            let j = parse(last)?;
-            if int_of(j.get("position"))? as usize + 1 != actions as usize {
-                return Err("the journal and the index do not end at the same action".into());
-            }
+            let j = parse(tail.trim_end().rsplit('\n').next().ok_or("an empty journal")?)?;
+            journaled = int_of(j.get("position"))? as usize + 1;
             let hexed = text_of(j.get("fingerprint"))?;
-            for (i, b) in prev.iter_mut().enumerate() {
+            for (i, b) in self.prev.iter_mut().enumerate() {
                 *b = u8::from_str_radix(&hexed[2 * i..2 * i + 2], 16).map_err(e)?;
             }
+        } else {
+            self.prev = [0; 32];
         }
-        Ok(Kernel { dir: dir.to_path_buf(), journal, db, zone, prev, actions: actions as usize, facts: facts as usize, temporary: false })
+        if indexed > journaled {
+            return Err(format!("the index holds {indexed} actions, the journal {journaled}: the index is ahead of the truth"));
+        }
+        if indexed < journaled && journaled - indexed <= 100_000 {
+            let records = self.journal_from(indexed)?;
+            self.index_records(&records)?;
+            eprintln!("settled: {} actions built into the index from the journal", records.len());
+        } else if indexed < journaled {
+            // far behind (the derived storage rebuilt): the journal read
+            // through, not held whole, and stored a million actions at a time
+            use std::io::BufRead;
+            let reader = std::io::BufReader::with_capacity(1 << 22, File::open(&path).map_err(e)?);
+            let mut batch: Vec<String> = Vec::new();
+            for (n, line) in reader.lines().enumerate() {
+                if n < indexed {
+                    continue;
+                }
+                batch.push(line.map_err(e)?);
+                if batch.len() == 1_000_000 {
+                    self.index_records(&batch)?;
+                    batch.clear();
+                    eprintln!("settled: {} actions built into the index so far", n + 1);
+                }
+            }
+            self.index_records(&batch)?;
+            eprintln!("settled: {} actions built into the index from the journal", journaled - indexed);
+        }
+        let actions: i64 = self.db.query_row("SELECT count(*) FROM action", [], |r| r.get(0)).map_err(e)?;
+        let facts: i64 = self.db.query_row("SELECT count(*) FROM fact", [], |r| r.get(0)).map_err(e)?;
+        self.actions = actions as usize;
+        self.facts = facts as usize;
+        // the values stored for records the journal never held
+        let named: i64 = self.db.query_row("SELECT ifnull((SELECT ref FROM fact ORDER BY pos DESC LIMIT 1), 0)", [], |r| r.get(0)).map_err(e)?;
+        let dropped = self.db.execute("DELETE FROM value WHERE ref > ?1", params![named]).map_err(e)?;
+        if dropped > 0 {
+            eprintln!("settled: {dropped} values no fact names dropped");
+        }
+        Ok(())
+    }
+
+    /// Records of the journal built into the index, in order: their actions,
+    /// facts, and who refers to whom, from the values the facts name.
+    fn index_records(&mut self, records: &[String]) -> K<()> {
+        let mut fpos: i64 = self.db.query_row("SELECT count(*) FROM fact", [], |r| r.get(0)).map_err(e)?;
+        let zone = self.zone;
+        self.set_sync("FULL")?;
+        let tx = self.db.transaction().map_err(e)?;
+        {
+            let mut act =
+                tx.prepare("INSERT INTO action(pos, recorded, recorded_us, actor, approver) VALUES (?1, ?2, ?3, ?4, ?5)").map_err(e)?;
+            let mut fct = tx
+                .prepare(
+                    "INSERT INTO fact(pos, entity, prop, valid_key, valid, action, kind, target, label, ref)
+                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+                )
+                .map_err(e)?;
+            let mut val = tx.prepare("SELECT enc FROM value WHERE ref = ?1").map_err(e)?;
+            let mut refs = tx.prepare("INSERT INTO refs(prop, target, entity, pos) VALUES (?1, ?2, ?3, ?4)").map_err(e)?;
+            for line in records {
+                let j = parse(line.trim_end())?;
+                let pos = int_of(j.get("position"))?;
+                act.execute(params![
+                    pos,
+                    canonical(j.get("recorded").ok_or("recorded")?),
+                    instant_from(j.get("recorded"))?.us as i64,
+                    text_of(j.get("actor"))?,
+                    j.get("approver").and_then(|a| a.as_str()).map(|a| a.to_string())
+                ])
+                .map_err(e)?;
+                for f in j.get("facts").and_then(|f| f.as_arr()).ok_or("facts")? {
+                    let entity = text_of(f.get("entity"))?;
+                    let prop = text_of(f.get("property"))?;
+                    let valid = decode(f.get("valid").ok_or("valid")?)?;
+                    let rf = int_of(f.get("value"))?;
+                    let target = match f.get("target") {
+                        Some(J::Null) | None => None,
+                        x => Some(int_of(x)?),
+                    };
+                    fct.execute(params![
+                        fpos,
+                        entity,
+                        prop,
+                        instant_of(&valid, zone).us as i64,
+                        canonical(f.get("valid").unwrap()),
+                        pos,
+                        text_of(f.get("kind"))?,
+                        target,
+                        f.get("label").and_then(|l| l.as_str()).map(|l| l.to_string()),
+                        rf
+                    ])
+                    .map_err(e)?;
+                    let enc: String = val.query_row(params![rf], |x| x.get(0)).map_err(e)?;
+                    if let Value::Entity(x) = decode(&parse(&enc)?)? {
+                        if !fault(59) {
+                            refs.execute(params![prop, x.to_string(), entity, fpos]).map_err(e)?;
+                        }
+                    }
+                    fpos += 1;
+                }
+            }
+        }
+        tx.commit().map_err(e)
+    }
+
+    /// The journal cut back to its first `n` actions, and the index with it:
+    /// a group whose records were written in part, never waited for, is
+    /// dropped whole (D-142). Then settled.
+    pub fn truncate_to(&mut self, n: usize) -> K<()> {
+        let records = self.journal_from(n)?;
+        let bytes: u64 = records.iter().map(|l| l.len() as u64).sum();
+        let path = self.dir.join("journal");
+        let len = fs::metadata(&path).map_err(e)?.len();
+        OpenOptions::new().write(true).open(&path).map_err(e)?.set_len(len - bytes).map_err(e)?;
+        self.set_sync("FULL")?;
+        let tx = self.db.transaction().map_err(e)?;
+        tx.execute("DELETE FROM refs WHERE pos >= ifnull((SELECT min(pos) FROM fact WHERE action >= ?1), 9223372036854775807)", params![n as i64])
+            .map_err(e)?;
+        tx.execute("DELETE FROM fact WHERE action >= ?1", params![n as i64]).map_err(e)?;
+        tx.execute("DELETE FROM action WHERE pos >= ?1", params![n as i64]).map_err(e)?;
+        tx.commit().map_err(e)?;
+        eprintln!("settled: {} actions of a group written in part dropped", records.len());
+        self.settle()
     }
 
     /// The single writer: one group of actions, stored together — the
     /// values, then the journal with one wait for the disk, then the index.
+    /// Under TRUTH (D-142) the values and the journal wait for the disk, the
+    /// index does not: what it lacks after a stop is built from the journal.
     pub fn write_group(&mut self, group: &[Written]) -> K<()> {
+        self.groups += 1;
+        let g = self.groups;
         let mut order: Vec<&Written> = group.iter().collect();
         if fault(32) {
             order.reverse();
         }
         // 1. the values
+        let values_sync = if self.mode == "NORMAL" { "NORMAL" } else { "FULL" };
+        self.set_sync(values_sync)?;
         let tx = self.db.transaction().map_err(e)?;
         let mut refs: Vec<Vec<i64>> = Vec::new();
         {
@@ -320,10 +616,20 @@ impl Kernel {
             text.push('\n');
             rows.push((pos, w, numbered));
         }
+        stop("values", g);
+        if stop_at("torn", g) {
+            // half of the group's records, the last of them cut short
+            let half = &text.as_bytes()[..text.len() / 2];
+            self.journal.write_all(half).map_err(e)?;
+            stop("torn", g);
+        }
         self.journal.write_all(text.as_bytes()).map_err(e)?;
         self.journal.sync_data().map_err(e)?;
+        stop("journal", g);
         // 3. the per-entity index
         let first_recorded = order.first().map(|w| w.action.recorded);
+        let index_sync = if self.mode == "FULL" { "FULL" } else { "NORMAL" };
+        self.set_sync(index_sync)?;
         let tx = self.db.transaction().map_err(e)?;
         {
             let mut act =
@@ -367,7 +673,44 @@ impl Kernel {
                 }
             }
         }
-        tx.commit().map_err(e)
+        tx.commit().map_err(e)?;
+        stop("index", g);
+        Ok(())
+    }
+
+    /// A loss planted on purpose (stage 5.4), as a machine stopped with the
+    /// index and the cards not yet on the disk would leave it: the index cut
+    /// back to its first `n` actions, the cards gone; the journal kept.
+    ///
+    ///   core cut <data-dir> <actions>
+    pub fn cut(dir: &std::path::Path, n: usize) -> K<()> {
+        let db = Connection::open(dir.join("index.sqlite")).map_err(e)?;
+        if n == 0 {
+            // all of it: the tables dropped and made again, not emptied row by row
+            db.execute_batch("DROP INDEX per_entity; DROP TABLE fact; DROP TABLE action; DROP INDEX who_refers; DROP TABLE refs; VACUUM;").map_err(e)?;
+            db.execute_batch(INDEX).map_err(e)?;
+            for x in ["cards.duckdb", "cards.duckdb.wal"] {
+                let _ = fs::remove_file(dir.join(x));
+            }
+            eprintln!("cut: the index dropped whole, the cards removed");
+            return Ok(());
+        }
+        let first: i64 = db
+            .query_row("SELECT ifnull((SELECT pos FROM fact WHERE action < ?1 ORDER BY pos DESC LIMIT 1) + 1, 0)", params![n as i64], |r| r.get(0))
+            .map_err(e)?;
+        db.execute("DELETE FROM refs WHERE pos >= ?1", params![first]).map_err(e)?;
+        let f = db.execute("DELETE FROM fact WHERE pos >= ?1", params![first]).map_err(e)?;
+        let a = db.execute("DELETE FROM action WHERE pos >= ?1", params![n as i64]).map_err(e)?;
+        for x in ["cards.duckdb", "cards.duckdb.wal"] {
+            let _ = fs::remove_file(dir.join(x));
+        }
+        eprintln!("cut: {a} actions and {f} facts taken from the index, the cards removed");
+        Ok(())
+    }
+
+    /// Which stores wait for the disk.
+    pub fn mode(&self) -> &str {
+        &self.mode
     }
 
     /// The facts as storage holds them, read back.

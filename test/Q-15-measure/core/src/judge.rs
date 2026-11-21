@@ -529,6 +529,12 @@ fn rung4(zone: i64, dir: &Path) -> K<()> {
         eprintln!("rung 4: {table}: {a} rows built again, {b} written while following; {only_built} only built again, {only_kept} only written");
         differ += (a - b).abs() + only_built + only_kept;
     }
+    // every value named by one fact, none left by a record never journaled (stage 5.4)
+    let values = db_count(&db, "SELECT count(*) FROM o.value")?;
+    let unnamed = db_count(&db, "SELECT count(*) FROM o.value WHERE ref NOT IN (SELECT ref FROM o.fact)")?;
+    let facts = db_count(&db, "SELECT count(*) FROM o.fact")?;
+    eprintln!("rung 4: value: {values} values, {facts} facts; {unnamed} named by no fact");
+    differ += (values - facts).abs() + unnamed;
     drop(db);
     for x in ["", "-wal", "-shm", "-journal"] {
         let _ = std::fs::remove_file(format!("{}{x}", built.display()));

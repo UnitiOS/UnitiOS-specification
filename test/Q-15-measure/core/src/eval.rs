@@ -472,6 +472,7 @@ impl<'a> Ev<'a> {
         // the timeline at the accepted facts, built when first asked or touched unasked
         let build = aggs.map.borrow().get(&key).map(|t| t.stale).unwrap_or(true);
         if build {
+            let since = std::time::Instant::now();
             let view = Store::view(&live, accepted, live.latest.get());
             let ev = Ev::new(self.set, &view, self.r);
             let mut tl = crate::agg::Timeline::new();
@@ -485,6 +486,7 @@ impl<'a> Ev<'a> {
                 }
             }
             aggs.map.borrow_mut().insert(key.clone(), tl);
+            crate::agg::spend(crate::agg::BUILD, since);
         }
         if !aggs.map.borrow().get(&key).map(|t| t.plain).unwrap_or(false) {
             return Ok(None);
@@ -498,6 +500,7 @@ impl<'a> Ev<'a> {
             overlay = match known {
                 Some(o) => o,
                 None => {
+                    let since = std::time::Instant::now();
                     // a member: an entity with a fact of the property naming x,
                     // read from its own facts, not from the list of all members
                     let is_member = |c: &Rc<str>| {
@@ -533,6 +536,7 @@ impl<'a> Ev<'a> {
                         }
                     }
                     aggs.overlay.borrow_mut().insert(okey, o.clone());
+                    crate::agg::spend(crate::agg::DIFFERENCE, since);
                     o
                 }
             };

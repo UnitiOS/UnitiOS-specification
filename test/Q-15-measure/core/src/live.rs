@@ -67,6 +67,26 @@ pub struct Live {
     pub aggs: crate::agg::Aggs,
     /// The two-range cards, kept per group (none: not kept).
     pub cards: Option<Cards>,
+    /// Reads in bulk (stage 5.4, the heavy report): who refers to an
+    /// entity read, the facts of the referring property and of the type of
+    /// every entity found are read with it, in one query.
+    pub bulk: Cell<bool>,
+    /// Read in bulk: per entity found by who refers to whom, its group — the
+    /// property and entity it refers to, all members, and the properties
+    /// already read for all of them. A property of a member not yet read is
+    /// read for the whole group in one query.
+    groups: RefCell<HashMap<Rc<str>, Rc<Group>>>,
+    /// How many facts and lists the caches hold before they are emptied.
+    pub cache_facts: Cell<usize>,
+    pub cache_lists: Cell<usize>,
+}
+
+/// Entities that refer to one entity by one property, read in bulk.
+struct Group {
+    prop: Rc<str>,
+    target: Rc<str>,
+    members: Vec<Rc<str>>,
+    read: RefCell<HashSet<Rc<str>>>,
 }
 
 #[derive(Default, Debug)]
@@ -75,6 +95,12 @@ pub struct Stats {
     pub pair_loads: usize,
     pub referring_loads: usize,
     pub groups: usize,
+    /// The time spent keeping the cards, in ns (stage 5.4).
+    pub cards_ns: u64,
+    /// Reads in bulk: the queries, and the facts they brought.
+    pub bulk_loads: usize,
+    pub bulk_facts: usize,
+    pub bulk_ns: u64,
 }
 
 impl Live {
@@ -100,6 +126,10 @@ impl Live {
             accepted: Cell::new(facts),
             aggs: Default::default(),
             cards: None,
+            bulk: Cell::new(false),
+            groups: Default::default(),
+            cache_facts: Cell::new(CACHE_FACTS),
+            cache_lists: Cell::new(CACHE_LISTS),
         })
     }
 
@@ -150,7 +180,7 @@ impl Live {
         }
         let f = Rc::new(self.load_fact(pos).unwrap_or_else(|x| panic!("fact {pos} could not be read: {x}")));
         let mut cache = self.facts.borrow_mut();
-        if cache.len() >= CACHE_FACTS {
+        if cache.len() >= self.cache_facts.get() {
             cache.clear();
         }
         cache.insert(pos, f.clone());
@@ -182,25 +212,144 @@ impl Live {
         })
         .map_err(e)
         .and_then(|(entity, prop, valid, action, kind, target, label, enc, recorded)| {
-            let rec = parse(&recorded)?;
-            let a = rec.as_arr().ok_or("a recorded time")?;
-            let recorded = Instant {
-                us: a[0].as_str().ok_or("us")?.parse::<i128>().map_err(e)?,
-                off: a[1].as_str().ok_or("off")?.parse::<i64>().map_err(e)?,
-            };
-            Ok(Fact {
-                entity: self.name(&entity),
-                prop,
-                value: decode(&parse(&enc)?)?,
-                valid: decode(&parse(&valid)?)?,
-                recorded,
-                kind,
-                target: target.map(|t| t as usize),
-                label,
-                order: pos + 1,
-                action: action as usize,
-            })
+            self.make_fact(pos, &entity, prop, &valid, action, kind, target, label, &enc, &recorded)
         })
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn make_fact(
+        &self,
+        pos: usize,
+        entity: &str,
+        prop: String,
+        valid: &str,
+        action: i64,
+        kind: String,
+        target: Option<i64>,
+        label: Option<String>,
+        enc: &str,
+        recorded: &str,
+    ) -> K<Fact> {
+        let rec = parse(recorded)?;
+        let a = rec.as_arr().ok_or("a recorded time")?;
+        let recorded = Instant {
+            us: a[0].as_str().ok_or("us")?.parse::<i128>().map_err(e)?,
+            off: a[1].as_str().ok_or("off")?.parse::<i64>().map_err(e)?,
+        };
+        Ok(Fact {
+            entity: self.name(entity),
+            prop,
+            value: decode(&parse(enc)?)?,
+            valid: decode(&parse(valid)?)?,
+            recorded,
+            kind,
+            target: target.map(|t| t as usize),
+            label,
+            order: pos + 1,
+            action: action as usize,
+        })
+    }
+
+    /// Who refers to `target` by `prop`, read in bulk: the facts of `prop`
+    /// and of the type of every referring entity, with their values, in one
+    /// query, into the caches. Only when nothing waits to be written, so a
+    /// list in the cache is never short of a waiting fact.
+    fn prefetch_referring(&self, prop: &str, target: &Rc<str>, members: Vec<Rc<str>>) -> K<()> {
+        if !self.pending.borrow().is_empty() {
+            return Ok(());
+        }
+        let g = Rc::new(Group { prop: self.text(prop), target: target.clone(), members, read: Default::default() });
+        {
+            let mut groups = self.groups.borrow_mut();
+            if groups.len() + g.members.len() > self.cache_facts.get() {
+                groups.clear();
+            }
+            for m in &g.members {
+                groups.insert(m.clone(), g.clone());
+            }
+        }
+        self.read_group(&g, prop)?;
+        self.read_group(&g, crate::store::TYPE_PROPERTY)
+    }
+
+    /// One property of every member of a group, in one query, into the
+    /// caches; a member without a fact of it gets an empty list.
+    fn read_group(&self, g: &Group, wanted: &str) -> K<()> {
+        let wanted = self.text(wanted);
+        if !g.read.borrow_mut().insert(wanted.clone()) {
+            return Ok(());
+        }
+        let (prop, target) = (&*g.prop, &g.target);
+        let t0 = std::time::Instant::now();
+        let mut seen = HashSet::new();
+        let mut lists: HashMap<(Rc<str>, Rc<str>), Vec<Row>> = HashMap::new();
+        let mut facts: Vec<(usize, Rc<Fact>)> = Vec::new();
+        {
+            let k = self.kernel.borrow();
+            let mut q = k
+                .db
+                .prepare_cached(
+                    "SELECT f.pos, f.entity, f.prop, f.valid_key, a.recorded_us, f.kind, f.target, f.valid, f.action, f.label, v.enc, a.recorded
+                     FROM refs r JOIN fact f INDEXED BY per_entity ON f.entity = r.entity AND f.prop = ?3
+                     JOIN action a ON a.pos = f.action JOIN value v ON v.ref = f.ref
+                     WHERE r.prop = ?1 AND r.target = ?2",
+                )
+                .map_err(e)?;
+            let mut rows = q.query(params![prop, target.as_ref(), wanted.as_ref()]).map_err(e)?;
+            while let Some(x) = rows.next().map_err(e)? {
+                let pos = x.get::<_, i64>(0).map_err(e)? as usize;
+                if !seen.insert(pos) {
+                    continue;
+                }
+                let entity: String = x.get(1).map_err(e)?;
+                let p: String = x.get(2).map_err(e)?;
+                let kind: String = x.get(5).map_err(e)?;
+                let tg: Option<i64> = x.get(6).map_err(e)?;
+                let name = self.name(&entity);
+                lists.entry((name, self.text(&p))).or_default().push(Row {
+                    pos,
+                    valid: x.get::<_, i64>(3).map_err(e)? as i128,
+                    recorded: x.get::<_, i64>(4).map_err(e)? as i128,
+                    kind: self.text(&kind),
+                    target: tg.map(|t| t as usize),
+                });
+                let valid: String = x.get(7).map_err(e)?;
+                let enc: String = x.get(10).map_err(e)?;
+                let recorded: String = x.get(11).map_err(e)?;
+                let f = self.make_fact(pos, &entity, p, &valid, x.get(8).map_err(e)?, kind, tg, x.get(9).map_err(e)?, &enc, &recorded)?;
+                facts.push((pos, Rc::new(f)));
+            }
+        }
+        {
+            let mut st = self.stats.borrow_mut();
+            st.bulk_loads += 1;
+            st.bulk_facts += facts.len();
+        }
+        {
+            let mut cache = self.facts.borrow_mut();
+            if cache.len() + facts.len() > self.cache_facts.get() {
+                cache.clear();
+            }
+            for (pos, f) in facts {
+                cache.entry(pos).or_insert(f);
+            }
+        }
+        for m in &g.members {
+            lists.entry((m.clone(), wanted.clone())).or_default();
+        }
+        let mut cache = self.pairs.borrow_mut();
+        if cache.len() + lists.len() > self.cache_lists.get() {
+            cache.clear();
+        }
+        for (key, mut list) in lists {
+            if cache.contains_key(&key) {
+                continue;
+            }
+            list.sort_by_key(|r| r.pos);
+            cache.insert(key, Rc::new(list));
+        }
+        self.stats.borrow_mut().bulk_ns += t0.elapsed().as_nanos() as u64;
+        Ok(())
     }
 
     fn row_of(&self, f: &Fact, pos: usize) -> Row {
@@ -218,6 +367,15 @@ impl Live {
         let key = (entity.clone(), self.text(prop));
         if let Some(r) = self.pairs.borrow().get(&key) {
             return r.clone();
+        }
+        if self.bulk.get() && self.pending.borrow().is_empty() {
+            let g = self.groups.borrow().get(entity).cloned();
+            if let Some(g) = g {
+                self.read_group(&g, prop).unwrap_or_else(|x| panic!("{entity}.{prop}, read in bulk: {x}"));
+                if let Some(r) = self.pairs.borrow().get(&key) {
+                    return r.clone();
+                }
+            }
         }
         self.stats.borrow_mut().pair_loads += 1;
         let mut out = Vec::new();
@@ -255,7 +413,7 @@ impl Live {
         }
         let out = Rc::new(out);
         let mut cache = self.pairs.borrow_mut();
-        if cache.len() >= CACHE_LISTS {
+        if cache.len() >= self.cache_lists.get() {
             cache.clear();
         }
         cache.insert(key, out.clone());
@@ -298,11 +456,18 @@ impl Live {
                     }
                 }
                 let out = Rc::new(out);
-                let mut cache = self.referring.borrow_mut();
-                if cache.len() >= CACHE_LISTS {
-                    cache.clear();
+                {
+                    let mut cache = self.referring.borrow_mut();
+                    if cache.len() >= self.cache_lists.get() {
+                        cache.clear();
+                    }
+                    cache.insert(key, out.clone());
                 }
-                cache.insert(key, out.clone());
+                if self.bulk.get() {
+                    let mut seen = HashSet::new();
+                    let members: Vec<Rc<str>> = out.iter().filter(|(x, _)| seen.insert(x.clone())).map(|(x, _)| x.clone()).collect();
+                    self.prefetch_referring(prop, target, members).unwrap_or_else(|x| panic!("who refers to {target}, read in bulk: {x}"));
+                }
                 out
             }
         };
@@ -325,8 +490,9 @@ impl Live {
         let mut seen = HashSet::new();
         {
             let k = self.kernel.borrow();
-            let mut q = k.db.prepare_cached("SELECT entity FROM fact WHERE prop = ?1 ORDER BY pos").expect("the types");
-            let mut rows = q.query(params![crate::store::TYPE_PROPERTY]).expect("the types");
+            // the partial index `typed` (stage 5.4): the property written out, so it is used
+            let mut q = k.db.prepare_cached("SELECT entity FROM fact INDEXED BY typed WHERE prop = 'standard/type' ORDER BY pos").expect("the types");
+            let mut rows = q.query([]).expect("the types");
             while let Some(x) = rows.next().expect("a type") {
                 let entity: String = x.get(0).unwrap();
                 let n = self.name(&entity);
@@ -479,6 +645,7 @@ impl Live {
                 refs.push((f.prop.clone(), x.clone(), f.entity.clone()));
             }
         }
+        let since = std::time::Instant::now();
         let mut timelines: Vec<(usize, Rc<str>)> = Vec::new();
         for c in &touched {
             for t in self.timelines_of(c, self.len()) {
@@ -489,6 +656,7 @@ impl Live {
         }
         let _ = refs;
         self.aggs.accept(&timelines, self.len());
+        crate::agg::spend(crate::agg::APPLY, since);
         if action.recorded.us > self.latest.get() {
             self.latest.set(action.recorded.us);
         }
@@ -511,7 +679,7 @@ impl Live {
         let written: Vec<Rc<Fact>> = self.pending.borrow_mut().drain(..n).collect();
         {
             let mut cache = self.facts.borrow_mut();
-            if cache.len() + written.len() >= CACHE_FACTS {
+            if cache.len() + written.len() >= self.cache_facts.get() {
                 cache.clear();
             }
             for (i, f) in written.into_iter().enumerate() {
@@ -521,7 +689,9 @@ impl Live {
         self.committed.set(c + n);
         if !fault(57) {
             // the facts are read from storage alone now
+            let since = std::time::Instant::now();
             self.keep_cards(&group, c)?;
+            self.stats.borrow_mut().cards_ns += since.elapsed().as_nanos() as u64;
         }
         self.stats.borrow_mut().groups += 1;
         Ok(group.len())
@@ -657,10 +827,26 @@ pub fn cards_of_rows(rows: &[&Row], many: bool) -> Vec<(usize, i64, i64)> {
 
 pub struct Cards {
     pub db: duckdb::Connection,
+    /// Groups kept in the transaction still open; committed every `every`
+    /// groups or every second (D-142: the cards do not wait for the disk
+    /// per group; what a stop loses is kept again from the index).
+    open: Cell<usize>,
+    since: Cell<std::time::Instant>,
+    every: usize,
+}
+
+/// One action as the cards need it: its recorded time and the pairs of
+/// entity and property its facts touch, in order.
+pub struct Step {
+    pub recorded: i64,
+    pub facts: usize,
+    pub pairs: Vec<(Rc<str>, Rc<str>)>,
 }
 
 impl Cards {
-    pub fn open(dir: &std::path::Path) -> K<Cards> {
+    /// `actions`: those the index holds, taken as kept by a store of cards
+    /// made before the cards knew how far they had come (stage 5.3).
+    pub fn open(dir: &std::path::Path, every: usize, actions: usize) -> K<Cards> {
         let config = duckdb::Config::default().threads(1).map_err(e)?.max_memory("1GB").map_err(e)?;
         let db = duckdb::Connection::open_with_flags(dir.join("cards.duckdb"), config).map_err(e)?;
         db.execute_batch(
@@ -668,16 +854,120 @@ impl Cards {
                 vkey BIGINT, rkey BIGINT, valid_from BIGINT, valid_until BIGINT, known_from BIGINT, known_until BIGINT);",
         )
         .map_err(e)?;
-        Ok(Cards { db })
+        let has: i64 = db
+            .query_row("SELECT count(*) FROM information_schema.tables WHERE table_name = 'kept_upto'", [], |r| r.get(0))
+            .map_err(e)?;
+        if has == 0 {
+            let cards: i64 = db.query_row("SELECT count(*) FROM card", [], |r| r.get(0)).map_err(e)?;
+            let upto = if cards > 0 { actions as i64 } else { 0 };
+            db.execute_batch(&format!("CREATE TABLE kept_upto(actions BIGINT); INSERT INTO kept_upto VALUES ({upto});")).map_err(e)?;
+        }
+        Ok(Cards { db, open: Cell::new(0), since: Cell::new(std::time::Instant::now()), every })
+    }
+
+    /// The actions whose cards are kept.
+    pub fn upto(&self) -> K<usize> {
+        let n: i64 = self.db.query_row("SELECT actions FROM kept_upto", [], |r| r.get(0)).map_err(e)?;
+        Ok(n as usize)
+    }
+
+    /// The transaction still open, committed.
+    pub fn flush(&self) -> K<()> {
+        if self.open.get() > 0 {
+            self.db.execute_batch("COMMIT").map_err(e)?;
+            self.open.set(0);
+        }
+        Ok(())
     }
 }
 
 impl Live {
-    /// The cards of a group, kept: per action in order, per property of an
+    /// The cards of the actions the index holds and the cards do not, kept
+    /// again from the index after a stop (D-142), a hundred actions at a time.
+    pub fn recover_cards(&self) -> K<usize> {
+        let cards = match &self.cards {
+            Some(c) => c,
+            None => return Ok(0),
+        };
+        let (from, to) = (cards.upto()?, self.actions());
+        if from > to {
+            return Err(format!("the cards are kept for {from} actions, the index holds {to}"));
+        }
+        if fault(60) {
+            cards.db.execute("UPDATE kept_upto SET actions = ?", duckdb::params![to as i64]).map_err(e)?;
+            return Ok(0);
+        }
+        // the first fact of action `from`: the facts are in the order of their actions
+        let mut start: i64 = if from == 0 {
+            0
+        } else {
+            let k = self.kernel.borrow();
+            k.db.query_row(
+                "SELECT ifnull((SELECT pos FROM fact WHERE action < ?1 ORDER BY pos DESC LIMIT 1) + 1, 0)",
+                params![from as i64],
+                |r| r.get(0),
+            )
+            .map_err(e)?
+        };
+        let mut a = from;
+        while a < to {
+            let b = (a + 100).min(to);
+            let mut steps: Vec<Step> = Vec::new();
+            let first = start as usize;
+            {
+                let k = self.kernel.borrow();
+                let mut q = k.db.prepare_cached("SELECT recorded_us FROM action WHERE pos >= ?1 AND pos < ?2 ORDER BY pos").map_err(e)?;
+                let mut rows = q.query(params![a as i64, b as i64]).map_err(e)?;
+                while let Some(r) = rows.next().map_err(e)? {
+                    steps.push(Step { recorded: r.get(0).map_err(e)?, facts: 0, pairs: vec![] });
+                }
+                let mut q = k.db.prepare_cached("SELECT pos, action, entity, prop FROM fact WHERE pos >= ?1 ORDER BY pos").map_err(e)?;
+                let mut rows = q.query(params![start]).map_err(e)?;
+                while let Some(r) = rows.next().map_err(e)? {
+                    let action: i64 = r.get(1).map_err(e)?;
+                    if action as usize >= b {
+                        break;
+                    }
+                    let (entity, prop): (String, String) = (r.get(2).map_err(e)?, r.get(3).map_err(e)?);
+                    let s = &mut steps[action as usize - a];
+                    s.facts += 1;
+                    start += 1;
+                    let pair = (self.name(&entity), self.text(&prop));
+                    if !s.pairs.contains(&pair) {
+                        s.pairs.push(pair);
+                    }
+                }
+            }
+            self.keep_cards_of(&steps, first, b)?;
+            a = b;
+        }
+        cards.flush()?;
+        Ok(to - from)
+    }
+
+    /// The cards of a group, kept.
+    pub fn keep_cards(&self, group: &[Written], first_fact: usize) -> K<()> {
+        let steps: Vec<Step> = group
+            .iter()
+            .map(|w| {
+                let mut pairs: Vec<(Rc<str>, Rc<str>)> = Vec::new();
+                for f in &w.facts {
+                    let k = (f.entity.clone(), self.text(&f.prop));
+                    if !pairs.contains(&k) {
+                        pairs.push(k);
+                    }
+                }
+                Step { recorded: w.action.recorded.us as i64, facts: w.facts.len(), pairs }
+            })
+            .collect();
+        self.keep_cards_of(&steps, first_fact, self.actions.get())
+    }
+
+    /// The cards of actions in order, kept: per action, per property of an
     /// entity it touches, the cards in force before and after it; those
     /// gone are closed at its recorded time (or dropped, if opened at that
-    /// same time), those new are opened.
-    pub fn keep_cards(&self, group: &[Written], first_fact: usize) -> K<()> {
+    /// same time), those new are opened. `upto`: the actions kept after.
+    fn keep_cards_of(&self, group: &[Step], first_fact: usize, upto: usize) -> K<()> {
         let cards = match &self.cards {
             Some(c) => c,
             None => return Ok(()),
@@ -689,16 +979,9 @@ impl Live {
         let mut pos = first_fact;
         for w in group {
             let first = pos;
-            pos += w.facts.len();
-            let r = w.action.recorded.us as i64;
-            let mut pairs: Vec<(Rc<str>, Rc<str>)> = Vec::new();
-            for f in &w.facts {
-                let k = (f.entity.clone(), self.text(&f.prop));
-                if !pairs.contains(&k) {
-                    pairs.push(k);
-                }
-            }
-            for (entity, prop) in pairs {
+            pos += w.facts;
+            let r = w.recorded;
+            for (entity, prop) in w.pairs.iter().cloned() {
                 let rows = self.rows(&entity, &prop);
                 let before: Vec<&Row> = rows.iter().filter(|x| x.pos < first).collect();
                 let after: Vec<&Row> = rows.iter().filter(|x| x.pos < pos).collect();
@@ -732,7 +1015,10 @@ impl Live {
             }
         }
         let db = &cards.db;
-        db.execute_batch("BEGIN").map_err(e)?;
+        if cards.open.get() == 0 {
+            db.execute_batch("BEGIN").map_err(e)?;
+            cards.since.set(std::time::Instant::now());
+        }
         {
             let mut del = db
                 .prepare_cached(
@@ -764,7 +1050,11 @@ impl Live {
             }
             app.flush().map_err(e)?;
         }
-        db.execute_batch("COMMIT").map_err(e)?;
+        db.execute("UPDATE kept_upto SET actions = ?", duckdb::params![upto as i64]).map_err(e)?;
+        cards.open.set(cards.open.get() + 1);
+        if cards.open.get() >= cards.every || cards.since.get().elapsed().as_secs_f64() >= 1.0 {
+            cards.flush()?;
+        }
         Ok(())
     }
 }

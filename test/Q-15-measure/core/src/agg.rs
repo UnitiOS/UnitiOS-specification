@@ -117,6 +117,30 @@ impl Timeline {
 /// A member's shares before and after an action being checked.
 pub type Overlay = Vec<(Rc<str>, Steps, Steps)>;
 
+thread_local! {
+    /// The time spent on the kept values, in ns (stage 5.4): building a
+    /// timeline from all its members, working out an action's difference,
+    /// and applying it when the action is accepted.
+    static SPENT: std::cell::Cell<[u64; 3]> = const { std::cell::Cell::new([0; 3]) };
+}
+
+pub const BUILD: usize = 0;
+pub const DIFFERENCE: usize = 1;
+pub const APPLY: usize = 2;
+
+pub fn spend(what: usize, since: std::time::Instant) {
+    let ns = since.elapsed().as_nanos() as u64;
+    SPENT.with(|s| {
+        let mut x = s.get();
+        x[what] += ns;
+        s.set(x);
+    });
+}
+
+pub fn spent() -> [u64; 3] {
+    SPENT.with(|s| s.get())
+}
+
 /// The kept timelines of a store that runs on, per place in a formula and
 /// entity.
 #[derive(Default)]

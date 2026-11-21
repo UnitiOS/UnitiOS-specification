@@ -220,7 +220,7 @@ fn main() {
             let o = feed::Options {
                 to: opt("--to", &usize::MAX.to_string()).parse().expect("--to"),
                 group: opt("--group", "100").parse().expect("--group"),
-                sync: opt("--sync", "FULL"),
+                sync: opt("--sync", "TRUTH"),
                 every: opt("--every", "10000").parse().expect("--every"),
                 cache_mb: opt("--cache-mb", "1024").parse().expect("--cache-mb"),
                 no_cards: args.iter().any(|a| a == "--no-cards"),
@@ -232,6 +232,18 @@ fn main() {
         }
         Some("ask") if args.len() == 7 => {
             if let Err(e) = feed::ask(Path::new(&args[2]), &args[3], Path::new(&args[4]), Path::new(&args[5]), Path::new(&args[6])) {
+                eprintln!("{e}");
+                std::process::exit(1);
+            }
+        }
+        Some("report") if args.len() >= 8 => {
+            if let Err(e) = feed::report(Path::new(&args[2]), &args[3], Path::new(&args[4]), &args[5], &args[6], &args[7..]) {
+                eprintln!("{e}");
+                std::process::exit(1);
+            }
+        }
+        Some("cut") if args.len() == 4 => {
+            if let Err(e) = kernel::Kernel::cut(Path::new(&args[2]), args[3].parse().expect("<actions>")) {
                 eprintln!("{e}");
                 std::process::exit(1);
             }
@@ -254,7 +266,7 @@ fn main() {
         }
         _ => {
             eprintln!("usage: core run <cases-root> <answers-folder>");
-            eprintln!("       core feed <cases-root> <case> <actions> <data-dir> [--to N] [--group G] [--sync FULL|NORMAL] [--every K] [--cache-mb M]");
+            eprintln!("       core feed <cases-root> <case> <actions> <data-dir> [--to N] [--group G] [--sync TRUTH|FULL|NORMAL] [--every K] [--cache-mb M]");
             std::process::exit(2);
         }
     }
