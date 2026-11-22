@@ -485,7 +485,17 @@ impl<'a> Ev<'a> {
                     }
                 }
             }
-            aggs.map.borrow_mut().insert(key.clone(), tl);
+            {
+                let mut map = aggs.map.borrow_mut();
+                let limit = aggs.limit.get();
+                if limit > 0 && map.len() >= limit && !map.contains_key(&key) {
+                    map.clear();
+                }
+                if fault(65) && limit > 0 && map.len() + 1 >= limit {
+                    tl.change(&vec![], &vec![(i128::MIN, crate::value::Value::Bool(true), Some((crate::value::Q::from_integer(1.into()), true)))]);
+                }
+                map.insert(key.clone(), tl);
+            }
             crate::agg::spend(crate::agg::BUILD, since);
         }
         if !aggs.map.borrow().get(&key).map(|t| t.plain).unwrap_or(false) {

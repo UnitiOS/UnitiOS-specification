@@ -320,14 +320,16 @@ pub fn report(root: &Path, case: &str, dir: &Path, prop: &str, t: &str, rs: &[St
         eprintln!("the store opened in {:.1} s", t0.elapsed().as_secs_f64());
         let t1 = Clock::now();
         let live = Live::new(kernel, zone)?;
-        let out = live.typed(live.len()).into_iter().filter(|x| x.starts_with('p')).map(|x| x.to_string()).collect();
+        let out = live.typed_starting('p');
         eprintln!("the policies listed in {:.2} s", t1.elapsed().as_secs_f64());
         out
     };
     if let Some(n) = env_n("CORE_REPORT_LIMIT") {
         policies.truncate(n);
     }
-    let passes: Vec<(String, &str)> = rs.iter().flat_map(|r| ["cold", "warm"].into_iter().map(move |p| (r.clone(), p))).collect();
+    // CORE_NO_WARM (stage 5.5): each time asked once, the process started fresh
+    let kinds: &[&str] = if std::env::var("CORE_NO_WARM").is_ok() { &["cold"] } else { &["cold", "warm"] };
+    let passes: Vec<(String, &str)> = rs.iter().flat_map(|r| kinds.iter().map(move |p| (r.clone(), *p))).collect();
     let barrier = std::sync::Barrier::new(threads + 1);
     // per thread: per pass, the answers (place, text); and its counts
     type Out = (Vec<Vec<(usize, String)>>, String);
@@ -341,12 +343,13 @@ pub fn report(root: &Path, case: &str, dir: &Path, prop: &str, t: &str, rs: &[St
                         let pools = crate::pools(root);
                         let (_, _, pool) = pools.into_iter().find(|(c, _, _)| c == case).ok_or(format!("no case {case}"))?;
                         let pool = pool?;
-                        let kernel = Kernel::open_read(dir, zone, 512)?;
+                        let kernel = Kernel::open_read(dir, zone, env_n("CORE_READ_CACHE_MB").unwrap_or(512) as i64)?;
                         let live = Rc::new(Live::new(kernel, zone)?);
                         live.bulk.set(std::env::var("CORE_NO_BULK").is_err());
                         let n = env_n("CORE_CACHE_FACTS").unwrap_or(8_000_000);
                         live.cache_facts.set(n);
                         live.cache_lists.set(n);
+                        live.aggs.limit.set(env_n("CORE_CACHE_KEPT").unwrap_or(0));
                         Ok((pool, live))
                     })();
                     let mut per_pass = Vec::new();

@@ -7,12 +7,15 @@ the timer of stage 5.1 (shared/bench): "99 of 100 under what" is the 99th
 sample of 100 in order. Each class of action — all, per kind, the hard cases
 the generator marks — is one line of the sheet of results.
 
-    python -I -X utf8 tool/latency.py <times.tsv> <actions.jsonl> <from-line> <to-line> <run> [--sheet results/sheet.jsonl]
+    python -I -X utf8 tool/latency.py <times.tsv> <actions.jsonl> <from-line> <to-line> <run> [--sheet results/sheet.jsonl] [--memory "2.5 GB"]
 """
 
 import json
 import sys
 import time
+
+# the memory limit of the container measured (stage 5.5: a tenth of the data)
+MEMORY = sys.argv[sys.argv.index("--memory") + 1] if "--memory" in sys.argv else "16.0 GB"
 
 PARTS = ["check", "kept_build", "kept_difference", "kept_apply", "write", "cards"]
 
@@ -65,13 +68,13 @@ def main() -> None:
     out = []
     for name, us in classes.items():
         s = summary(us)
-        out.append({"at_unix": int(time.time()), "limits": {"cores": 4.0, "memory": "16.0 GB"}, "measure": f"writing one action: {name}",
+        out.append({"at_unix": int(time.time()), "limits": {"cores": 4.0, "memory": MEMORY}, "measure": f"writing one action: {name}",
                     "run": run, "sqlite": "3.54.1", "summary": s})
         print(f"{name:32} n {s['n']:>8}  p50 {s['p50_ms']:8.2f} ms  p99 {s['p99_ms']:8.2f} ms  p99.9 {s['p999_ms']:8.2f} ms  max {s['max_ms']:9.2f} ms")
     shares = {p: round(100 * v / total, 1) for p, v in zip(PARTS, parts)} if total else {}
     rate = len(rows) / (total / 1e6) if total else 0
     print(f"the parts of the time, % of all: {shares}; {rate:.0f} actions a second, one after another")
-    out.append({"at_unix": int(time.time()), "limits": {"cores": 4.0, "memory": "16.0 GB"}, "measure": "writing: the parts of the time, %",
+    out.append({"at_unix": int(time.time()), "limits": {"cores": 4.0, "memory": MEMORY}, "measure": "writing: the parts of the time, %",
                 "run": run, "sqlite": "3.54.1", "parts": shares, "actions_a_second": round(rate)})
     if sheet:
         with open(sheet, "a", encoding="utf-8", newline="\n") as f:

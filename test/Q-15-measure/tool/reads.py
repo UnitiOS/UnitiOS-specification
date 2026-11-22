@@ -12,7 +12,7 @@ question at a time and place. Writes questions to OUT.
 --sheet, one line per class is added to the sheet of results.
 
     python -I -X utf8 tool/reads.py make <actions.jsonl> <out.jsonl> [--n 10000] [--seed 7]
-    python -I -X utf8 tool/reads.py sum <questions.jsonl> <answers.jsonl> <run> [--sheet results/sheet.jsonl]
+    python -I -X utf8 tool/reads.py sum <questions.jsonl> <answers.jsonl> <run> [--sheet results/sheet.jsonl] [--memory "2.5 GB"]
 """
 
 import importlib.util
@@ -21,6 +21,9 @@ import random
 import sys
 import time
 from pathlib import Path
+
+# the memory limit of the container measured (stage 5.5: a tenth of the data)
+MEMORY = sys.argv[sys.argv.index("--memory") + 1] if "--memory" in sys.argv else "16.0 GB"
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("rung2", HERE / "rung2.py")
@@ -82,7 +85,7 @@ def total(questions: Path, answers: Path, run: str, sheet: str | None) -> None:
     for name in sorted(classes):
         s = summary(classes[name])
         print(f"{name:24} n {s['n']:>6}  p50 {s['p50_ms']:8.3f} ms  p99 {s['p99_ms']:8.3f} ms  max {s['max_ms']:9.3f} ms")
-        lines.append({"at_unix": int(time.time()), "limits": {"cores": 4.0, "memory": "16.0 GB"}, "measure": f"a read: {name}",
+        lines.append({"at_unix": int(time.time()), "limits": {"cores": 4.0, "memory": MEMORY}, "measure": f"a read: {name}",
                       "run": run, "sqlite": "3.54.1", "summary": s})
     print(f"answers without a value: {bad}")
     if sheet:

@@ -151,6 +151,10 @@ pub struct Aggs {
     /// Shares worked out for a view after an action, not yet accepted:
     /// (place, entity, limit) -> the members it touches.
     pub overlay: RefCell<HashMap<(usize, Rc<str>, usize), Overlay>>,
+    /// At most this many timelines kept, 0 for no limit (stage 5.5: the heavy
+    /// report in a tenth of the memory); past it, all are dropped and each is
+    /// built again from the facts when next asked.
+    pub limit: std::cell::Cell<usize>,
 }
 
 impl Aggs {

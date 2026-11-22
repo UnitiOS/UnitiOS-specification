@@ -218,3 +218,64 @@ Read by Claude:
 - **A group policy is still slow to read** — two reads of one, 0.27 s and 0.98 s, above the light read's failure line of 250 ms, too few to move its p99. The cost per member in the gate, noted in stage 5.3, shows in reading too.
 - **The caches have fixed limits.** With one thread the report overflows them and its second run is slower than its first (391 s); with four, each holds its share. Their size is still a number, not a rule.
 - **"Who read what" is not kept between runs.** The write gate's list of what each result read lives in memory only, so after a start a later action does not check again what was read before it. In this data the journal came out the same, byte for byte, since other paths cover it; in general it is a hole. It belongs to the evaluator.
+
+### Stage 5.5 — the curve
+
+Run on 22 – 23 Nov 2026, in about 7.6 hours of work — past its budget of 0.75 day, within the brake. SQLite 3.54.1. The tool of the stage is [`tool/stage55.sh`](tool/stage55.sh): the filling in processes of at most 6 million lines, then each measure in its own container with its own limits. The reads are [`reads/questions-15m.jsonl`](reads/questions-15m.jsonl) (and `-30m`, chosen but not run). The lines of the stage in [`results/sheet.jsonl`](results/sheet.jsonl) are those of the run "5.5 15m".
+
+**The data.** The generator wrote two files from the same seed: **15 million** actions (12,591,711 of migration, 71,538 policies, 34 group policies; 4.3 GB) and **30 million** (25,095,302 of migration, 144,447 policies, 69 group policies; 8.6 GB). The generator's judge passed on both. **Only 15 million was measured** (D-144): the two fillings side by side ran the machine short of memory, and the 30 million could not be finished within the brake. Its store is kept, filled to about 13.2 million actions.
+
+**The limits.** The 15 million store is about 25 GB; the measures run in **2.5 GB of memory** — the data about ten times the memory — on 4 cores unless said. The filling itself is not a measure: 4 cores and 16 GB.
+
+| Path | Measured at 15 million, 2.5 GB | At 6.5 million, 16 GB (stage 5.4) | Target (§6) |
+|---|---|---|---|
+| Correctness | The heavy report: the same answers on 1, 2 and 4 cores, by a fingerprint of all of them; step 4's judge **PASS** after every change to the core | — | 0 |
+| Writing one action, the first 100,000 live actions | p99 **118 ms**; p50 13 ms; a long history p99 177 ms; a backdated correction p99 90 ms | p99 61 – 66 ms; p50 10 – 11 ms | p99 ≤ 200 ms, p50 ≤ 50 ms |
+| Writing, as fast as one after another | **42 actions a second** — 52 at first, 30 at the end | 68 – 70 | Failed below about 55 |
+| The parts of the time of writing | The gate's check **47%**, most of it building the kept values (42%); the group written 51% | Check 19 – 20%; the group 77 – 79% | Kept values not most of the time |
+| A light read (8,540) | p99 **37 ms**; p50 0.3 ms | p99 30 ms | p99 ≤ 50 ms; flat as data grows |
+| A medium read (1,460) | p99 **33 ms** | p99 30 ms | p99 ≤ 300 ms |
+| A group policy read (3) | 0.54 – 0.60 s | 0.27 – 0.98 s | — |
+| Writing in groups of 100, 16 GB | 550 – 600 actions a second | 755 | The insurer: ≥ 200 a second |
+| **The heavy report at two times, 71,538 policies, 4 cores** | **About 220 s** (121 s as known now, 96 s as known at mid-2024, each started fresh) | About 78 s, 31,022 policies | Nusantara: ≤ 10 s, failed above 60 s |
+
+**The rates as the store fills** — migration in the bulk mode, two fillings side by side, each on 4 cores and 16 GB, in actions a second:
+
+| Filled | 0 – 2 M | 2 – 4 M | 4 – 6 M | 6 – 8 M | 8 – 10 M | 10 – 12 M | 12 – 14 M |
+|---|---|---|---|---|---|---|---|
+| 15 million file | 2,028 | 1,920 | 1,847 | 2,014 | 1,863 | 1,883 | 1,194 (the end of its migration) |
+| 30 million file | 2,028 | 1,925 | 1,850 | 2,015 | 1,864 | 1,885 | 2,244 |
+
+**The heavy report on 1 to 10 cores** — valuation and claims of every policy, each time in a process started fresh, 2.5 GB, without swap:
+
+| Cores | 1 | 2 | 4 | 10 |
+|---|---|---|---|---|
+| As known now | 428 s | 211 s | 121 s | **Ran out of memory** |
+| As known at mid-2024 | 340 s | 174 s | 96 s | **Ran out of memory** |
+
+**The insurer, estimated** (D-124: estimates from the curve, never a failure of this step; a target the curve says may be missed is an open risk):
+
+| Target (§6) | Estimate | Outcome |
+|---|---|---|
+| The valuation of all 3 million policies at a past time ≤ 1 hour | A slice of the first 30,000 policies, at mid-2024, started fresh: 47.7 s on 4 cores, 40.6 s on 10; times 100: **about 80 and 68 minutes** — growth with the policies assumed even, in 2.5 GB, not on the insurer's machine (32 cores, 256 GB) | **May be missed: an open risk**; below the failure line of 4 hours |
+| Migration ≥ 1,000 actions a second in the bulk mode | 1,850 – 2,030 a second up to 12 million actions, flat as the store fills | Met |
+| ≥ 200 actions a second sustained | Writing in groups of 100: 550 – 600 a second at 15 million (16 GB) | Met, at 16 GB; one at a time in 2.5 GB, 42 a second |
+
+**The core of the measure, changed for the report only** — the write path untouched; step 4's judge **PASS** after each change:
+
+1. **The policies listed without every entity's name held.** The listing kept the names of all typed entities, 2.4 GB at 15 million; now only the policies: 0.3 GB, 1.6 s instead of 21 s.
+2. **A limit on the kept timelines in the report** (`CORE_CACHE_KEPT`). The kept values of the latest time stayed in memory without a limit — about 0.9 GB for 8,000 policies on one thread. Past the limit they are dropped and built again from the facts. The answers are the same with and without the limit.
+3. **A cache overflowing drops the groups read with it.** A thread's facts were dropped from its cache while it still held which groups it had read, so their members were read one by one: 5.6 million reads of single facts per thread, and the report slower on more cores (2,215 s on 4). Now 59,000, and 96 s.
+4. **Each time asked once, the process started fresh** (`CORE_NO_WARM`), and in the containers of the report no swap, so memory run out stops the process instead of stalling it.
+
+**The faults planted** — three, **all caught:** the policies listed in the order of their names (the fingerprint differs); a cache overflowing without dropping who refers to whom (single reads 105,000 instead of 59,000, and slower); a kept timeline given a share it does not have (the fingerprint differs, one answer missing). Two faults first planted — the listing taking a policy twice, and the groups not dropped — changed nothing: no policy in the data is typed twice, and the second path already covers the first. They were replaced.
+
+**Decided by Fareza (D-144):** stage 5.5 measures 15 million only; the 30 million is not run, its store kept. The results are recorded as they are; writing one after another in a tenth of the memory and the insurer's valuation are brought to the closing of the joint session with the heavy report (D-143), not tried in this step; step 5 goes on to stage 5.6.
+
+Read by Claude:
+
+- **One root under the three that fall short.** The kept values and the evaluator's work live in memory without a limit. In writing, the process reached the 2.5 GB of its container by the 20,000th action, and writing slowed from the 50,000th. In writing one at a time swap was still allowed, so part of the slowing may be swap.
+- **On 10 cores the whole report does not fit in 2.5 GB;** the slice of 30,000 does. Each thread holds its own caches and its own connection.
+- **The heavy report scales with the cores** — 2.0 times on 2, 3.5 times on 4 — and is about 2.8 times slower at 2.3 times the policies than at 6.5 million, in a sixth of the memory.
+- **A group policy is still slow to read**, as in stage 5.4.
+- **Writing at 15 million is set against 6.5 million with two things changed at once,** the data and the memory; the growth of writing alone is not separated here.

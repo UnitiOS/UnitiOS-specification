@@ -182,6 +182,7 @@ impl Live {
         let mut cache = self.facts.borrow_mut();
         if cache.len() >= self.cache_facts.get() {
             cache.clear();
+            self.spill();
         }
         cache.insert(pos, f.clone());
         f
@@ -248,6 +249,22 @@ impl Live {
             order: pos + 1,
             action: action as usize,
         })
+    }
+
+    /// When a cache of facts or lists overflows in bulk reading (stage 5.5):
+    /// who refers to whom and the groups read go too, so a group is read in
+    /// bulk again, not its members one by one.
+    fn spill(&self) {
+        if self.bulk.get() {
+            if let Ok(mut g) = self.groups.try_borrow_mut() {
+                g.clear();
+            }
+            if let Ok(mut r) = self.referring.try_borrow_mut() {
+                if !fault(64) {
+                    r.clear();
+                }
+            }
+        }
     }
 
     /// Who refers to `target` by `prop`, read in bulk: the facts of `prop`
@@ -329,6 +346,7 @@ impl Live {
             let mut cache = self.facts.borrow_mut();
             if cache.len() + facts.len() > self.cache_facts.get() {
                 cache.clear();
+                self.spill();
             }
             for (pos, f) in facts {
                 cache.entry(pos).or_insert(f);
@@ -340,6 +358,7 @@ impl Live {
         let mut cache = self.pairs.borrow_mut();
         if cache.len() + lists.len() > self.cache_lists.get() {
             cache.clear();
+            self.spill();
         }
         for (key, mut list) in lists {
             if cache.contains_key(&key) {
@@ -415,6 +434,7 @@ impl Live {
         let mut cache = self.pairs.borrow_mut();
         if cache.len() >= self.cache_lists.get() {
             cache.clear();
+            self.spill();
         }
         cache.insert(key, out.clone());
         out
@@ -485,6 +505,27 @@ impl Live {
     }
 
     /// Every entity with a type fact, in the order of its first one.
+    /// The typed entities whose name starts with `first`, in the order they
+    /// were typed, as far as the index holds them (stage 5.5: the heavy
+    /// report lists its policies without holding every entity's name).
+    pub fn typed_starting(&self, first: char) -> Vec<String> {
+        let mut out = Vec::new();
+        let mut seen = HashSet::new();
+        let k = self.kernel.borrow();
+        let mut q = k.db.prepare_cached("SELECT entity FROM fact INDEXED BY typed WHERE prop = 'standard/type' ORDER BY pos").expect("the types");
+        let mut rows = q.query([]).expect("the types");
+        while let Some(x) = rows.next().expect("a type") {
+            let entity: String = x.get(0).unwrap();
+            if entity.starts_with(first) && seen.insert(entity.clone()) {
+                out.push(entity);
+            }
+        }
+        if fault(63) {
+            out.sort(); // in the order of the names, not of their typing
+        }
+        out
+    }
+
     pub fn typed(&self, limit: usize) -> Vec<Rc<str>> {
         let mut out = Vec::new();
         let mut seen = HashSet::new();
