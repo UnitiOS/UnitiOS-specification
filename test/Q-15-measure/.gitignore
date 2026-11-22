@@ -3,3 +3,5 @@ answers/
 faults/
 data/
 step4/
+__pycache__/
+rung2-make-log.txt
