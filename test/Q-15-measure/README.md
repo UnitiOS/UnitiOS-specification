@@ -5,7 +5,7 @@
 | **Question** | Q-05 and Q-15 ([C1](../../spec/3-components/c1-kernel/README.md#open), [§5](../../spec/5-technology.md#open)), the session's third question (D-125): is the speed of the core reasonable against [the targets](../../spec/6-implementation.md#targets-and-failure-criteria) — met at Nusantara's volume on this machine, and estimated for the insurer from a curve? |
 | **Serves** | The joint session on storage and speed, step 5 of its [six steps](../../spec/3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench): parts S5 and S6 of [its plan](../../spec/3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), as narrowed by D-124 and D-125 (D-141) |
 | **Time limit** | **4 working days** *(D-141; was 2)*, in six stages below. The brake falls at 6 days |
-| **Date** | Specified 20 Nov 2026 |
+| **Date** | Specified 20 Nov 2026; closed 24 Nov 2026 (D-145) |
 | **Failure criterion** | Below (D-141) |
 
 ## What is measured
@@ -227,6 +227,8 @@ Run on 22 – 23 Nov 2026, in about 7.6 hours of work — past its budget of 0.7
 
 **The limits.** The 15 million store is about 25 GB; the measures run in **2.5 GB of memory** — the data about ten times the memory — on 4 cores unless said. The filling itself is not a measure: 4 cores and 16 GB.
 
+> **Found in stage 5.6:** the limit of memory did not hold for the store. Its filling, in 16 GB, left the store in the cache of the virtual machine, outside the 2.5 GB of each measure, which read it from there. **The numbers of 15 million below were measured with a warm cache.** With the cache empty the report is about 16 times slower and the valuation slice about 30 times — see [stage 5.6](#stage-56--closing).
+
 | Path | Measured at 15 million, 2.5 GB | At 6.5 million, 16 GB (stage 5.4) | Target (§6) |
 |---|---|---|---|
 | Correctness | The heavy report: the same answers on 1, 2 and 4 cores, by a fingerprint of all of them; step 4's judge **PASS** after every change to the core | — | 0 |
@@ -279,3 +281,53 @@ Read by Claude:
 - **The heavy report scales with the cores** — 2.0 times on 2, 3.5 times on 4 — and is about 2.8 times slower at 2.3 times the policies than at 6.5 million, in a sixth of the memory.
 - **A group policy is still slow to read**, as in stage 5.4.
 - **Writing at 15 million is set against 6.5 million with two things changed at once,** the data and the memory; the growth of writing alone is not separated here.
+
+### Stage 5.6 — closing
+
+Run on 23 – 24 Nov 2026, in about 8.5 hours of work — past its budget of 0.25 day. Scope set by Fareza: correctness run again from the start, Nusantara's measures run again on the final core; the 15 million store not filled again, but used again for its report and its faults. The tool of the stage is [`tool/stage56.sh`](tool/stage56.sh), one step at a time; the lines of the stage in [`results/sheet.jsonl`](results/sheet.jsonl) are those of the runs "5.6 …".
+
+**From the start.** Step 4's reference and the bench's model made again: the same as committed; the model proved by the reference, its three faults caught. The three files of 6.5 million actions, the slice and the traps written again: **the same, byte for byte**; the generator's judge PASS, its four faults caught. The core built again from an empty target: **the same bytes as the last core of stage 5.5**. The disk: one wait p50 4.0 ms, p99 6.1 – 7.1 ms; the control of the machine as in stage 5.1.
+
+**Correctness — all green:**
+
+| Check | Result |
+|---|---|
+| Step 4's judge on the final core | **PASS**, 0 cases differ; **42 of 42** faults caught |
+| Rung 2, on the store filled by migration and then live writing (stage 5.3's was filled in one go) | **0 differ** of 1,000; 1,068 refusals, exactly those foreseen; the answers the same as committed, the times aside |
+| Rungs 3 and 4 over the whole store | **0 differ**; again after derived storage was built again: 0 differ |
+| The faults of stage 5.3, over the slice and the traps | All caught, each by the same rung and with the same count as in stage 5.3; the clean runs at 0 |
+| The recovery of stage 5.4 | The journal and the refusals the same after every stop; rungs 3 and 4 at 0; a second process refused; **its five faults caught** |
+| The report at 15 million | The fingerprints the same as stage 5.5's; **its three faults caught** (the fingerprint 03fe29419b53041b; single reads 67,000 – 158,000 a thread against about 59,000; one answer missing) |
+
+**Nusantara's measures on the final core** — 4 cores, 16 GB:
+
+| Path | Stage 5.6 | Stage 5.4 |
+|---|---|---|
+| Migration | 5,455,092 actions in 41.6 minutes; 915 refused | 41 minutes; 915 |
+| Writing one action, corrections 0.5% / 2% / 10%, p99 | 68 / 69 / 82 ms; **the 10% again, alone: 65 ms** | 66 / 61 / 66 ms |
+| Writing, as fast as one after another | 66 / 66 / 58 actions a second; the 10% again: 65 | 68 / 70 / 65 |
+| A light read / a medium read, p99 | 32 / 32 ms | 30 / 30 ms |
+| Rebuilding derived storage | 20.6 minutes | 19 minutes |
+| The heavy report, each time started fresh | 50.9 s now; 37.7 s at mid-2024; one thread 144.9 s | 47.5 s; 37.5 s; 143.6 s |
+| The heavy report, both times in one process | **117 s** | about 78 s |
+
+The work of writing was the same as stage 5.4's to the last count — the same facts and pairs loaded, the same caches — so the slower first run at 10% is the machine: run again alone, it is 65 ms. Both times in one process cannot be repeated: on the final core the second time no longer gains from the facts the first read (cold 64 – 66 s each, warm 10 – 11 s). Stage 5.4's core cannot read the store any more (no answers), so the cause is not separated. Each time alone is as in stage 5.4. The heavy report fails as before (D-143).
+
+**The cache at 15 million.** Opening the 15 million store took 150 – 420 s, against 1.2 s in stage 5.5, and listing the policies 16 s, against 1.5 s, with the same store and the same core. On this machine the cache of a file read in a container with no limit stays for the next container (2 GB read again at 8.1 GB/s, against 63.5 MB/s from the disk); a single read of the index from the disk takes about 1 ms. In stage 5.5 the store was measured after its filling in 16 GB, so it was read mostly from that cache — outside the 2.5 GB. **With the cache empty first** (as known at mid-2024, 2.5 GB, as in stage 5.5):
+
+| Measure | Cache empty | Stage 5.5 (warm) |
+|---|---|---|
+| The report, reserve and claims of 71,538 policies, 4 cores | **1,481 – 1,643 s** | 96 s |
+| The valuation of a slice of 30,000 policies, 4 cores | **1,434 s** | 47.7 s |
+| The same slice, 10 cores | **1,131 s** | 40.6 s |
+
+The answers are the same, by the fingerprints. By stage 5.5's method — the slice times 100 — the insurer's valuation of 3 million policies would take **about 31 – 40 hours**, against the failure line of 4 hours. The method is shaky with the cache empty: the whole report of 71,538 policies took about as long as the slice of 30,000.
+
+**Two faults of the closing's own script, found and fixed;** no result changed: rung 2 was first asked over the reference's cases (70 MB of examples), not the model's, and loaded them for an hour before it was stopped; and its refusals were first set against the store's alone, without the 915 of the migration.
+
+**Decided by Fareza (D-145):** step 5 is closed. The results are recorded as they are; the numbers of 15 million in stage 5.5 stand as measured with a warm cache. The insurer's valuation stays an open risk (D-124), as a range — about 68 – 80 minutes with a warm cache to about 31 – 40 hours with the cache empty on this machine's disk, the bad end above the failure line of 4 hours. The heavy report, writing one after another in little memory, and the insurer's valuation go to step 6, deciding (D-143, D-144).
+
+Read by Claude:
+
+- **The heavy report and the insurer's valuation are read from the disk.** With the cache empty, most of their time is reading, not computing: in stage 5.4 one time took 9 – 12 s with every fact in memory.
+- **Writing and the reads at 15 million in 2.5 GB** (stage 5.5) were measured with the same warm cache, and are not measured again here.
