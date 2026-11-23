@@ -331,3 +331,20 @@ Read by Claude:
 
 - **The heavy report and the insurer's valuation are read from the disk.** With the cache empty, most of their time is reading, not computing: in stage 5.4 one time took 9 – 12 s with every fact in memory.
 - **Writing and the reads at 15 million in 2.5 GB** (stage 5.5) were measured with the same warm cache, and are not measured again here.
+
+## Step 6 — the heavy report through the cards
+
+*(D-146)* A short try within step 6 of the joint session, specified on 24 Nov 2026 before it runs.
+
+**Why.** Step 5's heavy report read the facts one entity at a time from the per-entity index — the path of the light reads. The analytical copy designed for heavy reports ([C1, path 3](../../spec/3-components/c1-kernel/README.md#result-of-part-s2--hypotheses-to-measure), D-117) — the two-range cards in DuckDB, filtered by range, handed sorted per entity, computed by the evaluator in batches — was written for every action and proved by rung 3, but never read for speed. The failure of D-143 judges the first path, not the design.
+
+| | |
+|---|---|
+| **What changes** | Only the report's path: the cards of many policies and their members read at once, filtered by valid at *T* and known at *R*, sorted per entity, computed by the evaluator in batches over threads. The path of writing untouched; rules computed by the evaluator, none translated into SQL |
+| **Correct** | The fingerprints of the answers equal those of the present path; step 4's judge PASS; rung 3 at 0 differ. One answer different is a failure |
+| **Measured** | (1) Nusantara's heavy report at two times, 4 cores, 16 GB, the cache empty and then warm. (2) The valuation slice of 30,000 policies at 15 million, 2.5 GB, 4 and 10 cores, the cache empty and warm |
+| **Outcome, Nusantara** | ≤ 10 s **met**; ≤ 30 s **missed** — tuned, nothing reopened; > 60 s **failed** — then who computes is reopened (criterion 5) |
+| **The insurer** | An estimate still (D-124): its range updated, set against 1 hour and the failure line of 4 hours |
+| **Faults planted** | Two or three — among them a range filter one off, and a closed card still read — each must be caught |
+| **Budget** | **1.5 days; the brake at 2.25** — past it, decided with the numbers at hand |
+
