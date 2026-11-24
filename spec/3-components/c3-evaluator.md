@@ -40,6 +40,8 @@
 
 **The direction of speed.** The evaluator is fast because it **keeps results ready and updates them step by step**, per action — not because of where the arithmetic runs. Computing outside the database does not make it faster by itself: data must still be brought to it. The numbers are measured in the joint session on storage and speed (D-49, D-91), including a scale that does not fit in memory (the large insurer).
 
+*(D-148)* **Who computes: the evaluator in memory, alone.** Rules are never translated into SQL or into another engine's language, also for heavy reports: one reader of the rule language. Heavy reports read the two-range cards (D-147) and are computed by the evaluator in batches. Measured in the joint session: about 3.4 ms a policy against about 1 ms assumed (D-117), while one simple rule runs at about 9 million evaluations a second per core (D-129) — the cost lies in how the evaluator handles data, so making it faster is work for implementation. Reports asked again and again use **summaries kept ready** (D-117), the step that comes after the cards by failure criterion 5 ([§6](../6-implementation.md#targets-and-failure-criteria)). Nusantara's heavy report keeps its target of 10 seconds; reading the cards alone took 15 – 20 seconds a time, so it is reachable only with summaries kept ready. **An open risk with a trigger:** measured again in the load test of the whole system ([§6](../6-implementation.md#testing), stage 3).
+
 **Free questions are in v1.** Five kinds of question, and what v1 does with each:
 
 | # | Kind | Example | In v1 |

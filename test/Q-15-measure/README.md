@@ -403,3 +403,5 @@ The cache no longer decides. What varies is one step: DuckDB joining the 13.9 mi
 - Nusantara's ≤ 10 s cannot be reached by reading: computing alone took about 26 s a time a thread on 4 cores.
 - About 5,000 pairs a thread at Nusantara were still read from the index although no reading fell back from the cards; not traced.
 - The copy beside the cards and the work file of each report are costs on disk not counted in D-117's design; keeping the copy as actions are written is not measured.
+
+**Decided by Fareza (D-148):** who computes is answered without a further try — the evaluator in memory, alone; rules are not translated. Making the evaluator faster is work for implementation; reports asked again and again use summaries kept ready. Nusantara's heavy report stays failed here, an open risk measured again in the load test of the whole system ([§6](../../spec/6-implementation.md#testing), stage 3). No more code is written in this session (D-149).
