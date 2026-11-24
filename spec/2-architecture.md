@@ -516,11 +516,13 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
   - F11 — installing a new version gives a baseline and an impact report, not a flood of reactions;
   - scale — the cost of one condition evaluation matters, not the number of reactions.
 - Candidate findings CF-01 – CF-05 in [`standard-findings.md`](../standard-findings.md).
+- *(D-152)* **The draft of the reaction form**, proved, with its holes: [the draft](../test/Q-15-module-format/format.md#the-reaction), [its holes](../test/Q-15-module-format/format.md#holes-of-the-reaction) — entering the specification with this design.
 
 ### C11 Doors out
 
 - **Decided by D-110** ([main path 6](#main-paths)): C11 only delivers. The content of a message follows the read rules of its recipient (D-80, D-82) and is released by C12, computed at the position of the decision to send it (D-107); **a message holding a part closed to its recipient is not sent** — the result is recorded as a fact and the responsible person told. C11 never calls the evaluator and reads no read rules. Waking an agent carries only the task and the one-time permission. An answer to our call comes back through C6.
 - **A crack in D-22:** a message body is produced again from the facts, the module version, and the times. If the compiler or the evaluator changed meaning, a body produced again could differ from what was really sent. Closed for now by D-64 (meaning never changes silently); to be checked when C11 is discussed.
+- *(D-152)* **The draft of the outgoing mapping**, proved, with its holes: [the draft](../test/Q-15-module-format/format.md#the-mappings), [its holes](../test/Q-15-module-format/format.md#holes-of-the-mappings) — entering the specification with this design.
 
 ### C10 Module lifecycle
 
@@ -554,6 +556,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - The compiler and generator do not disappear; they move behind the doors. Something still has to run the rules.
 - The agent is an MCP client (D-08); the read and write tools it uses are exposed here (Q-13).
 - Writing through the API needs access rights (C7). Every write goes through the gate (C4).
+- *(D-152)* **The draft of the incoming mapping**, proved, with its holes: [the draft](../test/Q-15-module-format/format.md#the-mappings), [its holes](../test/Q-15-module-format/format.md#holes-of-the-mappings) — entering the specification with this design.
 
 ### C7 Identity
 
@@ -584,6 +587,7 @@ Decided in [§1](1-scope.md#users) (D-12): identity recognises both the **client
 - **From the crossings and triggers (D-110):** C12 is **the judge of meaning out to any reader**, and its duty widens accordingly: the content of outgoing messages, with the recipient as reader, asked of C3 at the position of the decision as a frozen rule, never cut; calls to outside systems; which part of the schema of the doors each reader sees; files and rejection records, fetched from the kernel; "does the condition still hold" when a proposal is read; an export, with **the organisation itself as reader**, released on the approval recorded. A whole item — a file, an export — is decided and passes whole; meaning that may be partly closed is filtered. How C12 calls C3 for a message, and its doors, are decided when C12 is designed.
 - **From the joint session (D-119):** for work lists, a count ("143 claims waiting") can reveal rows closed to the asker, and rows removed after a page is cut leave pages uneven — so filtering comes before counting and before paging; searching is reading, so a match on a closed property never appears; who may read the actions of an agent is a read rule ([C1, reading needs added after S2](3-components/c1-kernel/README.md#reading-needs-added-after-s2)).
 - **From the write gate (D-98):** the answer to a writer and every reading of a rejection record are filtered — entities, times, and values the reader may not read marked "closed to you"; a constraint's address and message stay.
+- *(D-152)* **The draft of the read rule form**, proved, with its holes: [the draft](../test/Q-15-module-format/format.md#the-read-rule), [its holes](../test/Q-15-module-format/format.md#holes-of-the-read-rule) — entering the specification with this design.
 
 ### Agents (notes)
 

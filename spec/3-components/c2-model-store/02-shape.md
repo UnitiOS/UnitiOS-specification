@@ -65,6 +65,7 @@ Tested on five situations (30–31 Oct 2026): authoring and freezing in Communit
 
 - **A trap to guard, as an example:** many JSON readers take a number as inexact; the standard requires exact numbers (VALUE-4), so a number is written as text.
 - **The translator from the standard's notation** (point 3 above) is a Python tool built on the reference calculator's reader — an importer, never a second compiler.
+- *(D-152)* **Guard 2 applied:** the base of the format entered the specification — [the module text format](12-module-text-format.md); the system's seven forms stay a draft, each entering with the design of the component that owns it.
 
 *Costs:* the source moves away from the standard's notation (meaning kept equal, proved mechanically by the translator and the conformance tests); developers may find a structured document less pleasant than the notation (a notation could later be offered as a way in, translated into the document); the view for agents is not yet proven. Answers Q-14.
 

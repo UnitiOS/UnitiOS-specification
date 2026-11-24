@@ -19,6 +19,7 @@ The specification of the component, one file per part, in reading order. *Split 
 | [`09-read-rules.md`](09-read-rules.md) | [Read rules](09-read-rules.md#read-rules) |
 | [`10-agent-workflows.md`](10-agent-workflows.md) | [Agent workflows](10-agent-workflows.md#agent-workflows) |
 | [`11-base-modules.md`](11-base-modules.md) | [Base modules, the application, and the birth package](11-base-modules.md#base-modules-the-application-and-the-birth-package) |
+| [`12-module-text-format.md`](12-module-text-format.md) | [The format of the module text](12-module-text-format.md#specification), the base: principles, the document, values, cards, formulas, examples, one writing and the fingerprint *(D-152)* |
 
 ## Open
 
@@ -98,6 +99,11 @@ Precedents (checked 30 Oct 2026): Salesforce's metadata-driven kernel and its me
 **Rules of the discussion:** as for the kernel — one part at a time, closed with clear decisions; every proposal checked against the standard and the PoC without trusting either fully; **from first principles** (agreed 30 Oct 2026): derive each form from the root question it answers, test it against cases from several domains (the standard's conformance cases first), and use a story only to explain; recorded at the end of each part when Fareza asks.
 
 ## Notes
+
+### The module text — what is left (D-152)
+
+- **Open points of the format** (from the draft): (1) units are spelled as the notation spells them (`day`), not by their code in the list of units (`d`); (2) lists whose order means nothing — the bridges of a card, the facts a call records — are kept as written, so two orders give two fingerprints; a rule of one order would close it; (3) the view for agents belongs to part D ([Q-03](#q-03--which-form-of-the-model-is-given-to-agents)).
+- **The holes of the system's forms stay in the draft**, not copied (*changes D-135*, which moved them to the components that own them); each owner has one line pointing to its own. For the graph: [the mark for settings and the kind of action](../../../test/Q-15-module-format/format.md#holes-of-the-systems-forms) and [the extensions of the rule language](../../../test/Q-15-module-format/format.md#holes-of-the-extensions), taken up at the paper test across the main paths; [the agent workflow](../../../test/Q-15-module-format/format.md#holes-of-the-agent-workflow), with part D.
 
 ### Root questions — starting point for part B (30 Oct 2026)
 
