@@ -1,6 +1,6 @@
 # §5 — Technology
 
-**Status: In discussion.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127).
+**Status: In discussion.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127); **the stack of v1** (D-151). Still open: Q-16 (in the joint session's closing) and Q-33.
 
 ## Specification
 
@@ -14,6 +14,22 @@
 | 4. Language-model access for agents | Closed briefly in the joint session: agents run outside v1 as MCP clients (D-08) |
 | 5. Tooling | The joint session, following the language |
 
+*(D-151)* **The stack of v1**, decided in step 6 of the joint session by analysis, on the prototype's results. Answers Q-15.
+
+| Item | Decided |
+|---|---|
+| 1. Language | **Rust**, confirmed: its gate passed (D-129), and the whole prototype — compiler, write gate, evaluator, kernel — ran in it, correct. The compiler in the same language (D-127) |
+| 2. Storage | **Stack B** ([C1, result of part S3](3-components/c1-kernel/README.md#result-of-part-s3--two-stacks-to-measure)): a journal file of our own; the per-entity index and the value store in SQLite; the two-range cards in DuckDB; all embedded in one program, one folder per organisation; RocksDB in reserve for the index. **Stack A**, PostgreSQL at the centre, **the written fallback**. The graph: structures in memory. The module text: JSON (D-127) |
+| 3. The API and MCP | **Feasible:** official MCP SDKs exist for Rust. How they are produced is decided with C6 |
+| 4. Language-model access | **None in v1:** agents run outside v1 as MCP clients (D-08) |
+| 5. Tooling | Rust's standard tools; the detail in implementation ([§6](6-implementation.md)) |
+
+| | |
+|---|---|
+| **Why B** | The only stack proved in the session: correct, Nusantara's targets met except where the evaluator computes (D-148), recovery after the process is stopped in the middle of writing. One program, easy to install on an organisation's own servers; one folder per organisation fits thousands of small organisations; the least reliance on outside systems |
+| **Its risk, written down** | Replication, backup, and moving to the standby machine are assembled by us — in the layer where losing one confirmed action cannot be traded ([§6](6-implementation.md#targets-and-failure-criteria)); SQLite at the scale of terabytes is unproved. Designed on paper in part S7; tested in implementation |
+| **The trigger for A** | B fails a test of implementation — cutting the power and crashes, replication, or the insurer's scale in full ([§6](6-implementation.md#testing), stage 3). Then only the technology of storage is reopened, behind the kernel's doors; nothing above it changes |
+
 **Risk accepted openly:** six components are not designed yet (C5, C6, C7, C10, C11, C12), and one of them may ask for something the chosen stack cannot give. Judged by Claude when the change was agreed: **doors in (C6)** may press on the choice — generating the API and MCP from the graph, and a mature MCP library; the others are unlikely to (a scheduler, authentication by common practice, sending exactly once with a transactional database, filtering and module lifecycle resting on the evaluator and the compiler tested in the session).
 
 *(D-120)* **Two filters for every choice of technology**, agreed by Fareza on 13 Nov 2026, at the start of part S3 of the joint session:
@@ -25,21 +41,14 @@
 
 ## Open
 
-For each decision: what was chosen, why, what was rejected, and the known risk. Where each is decided: see Specification (D-113).
-
-1. Programming language(s).
-2. Storage for the kernel (C1) and the model store (C2).
-3. How the API and MCP are produced (C6).
-4. Language-model access for agents (provider-neutral or not).
-5. Tooling: build, lockfiles, formatting, type checking, CI.
+The five items of the section are decided (D-151); the detail of the API and MCP stays with C6, of tooling with implementation.
 
 | ID | Question |
 |---|---|
-| Q-15 | Language and stack |
 | Q-16 | Which PoC components are reused, reworked, or rebuilt? *Community OS MVP: Direction and Plan* speaks of migrating the prototype's components; decision 0052 says the first system is built new, and components may be reused if they follow the standard |
 | Q-33 | Is v1 open source? Not decided by Fareza (10 Nov 2026); Claude proposed open source as the default, following "as little reliance on outside systems as possible" — for example, XTDB depends on one small vendor. *Since D-120:* v1 is built only from permissive open source, so either answer stays possible and the question no longer blocks a choice of technology |
 
-*Answered:* Q-32 (where v1 runs), by D-120.
+*Answered:* Q-32 (where v1 runs), by D-120; Q-15 (language and stack), by D-151.
 
 ## Notes
 
