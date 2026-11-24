@@ -441,6 +441,8 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 | What a screen gets | The evaluator's answer with its position; it does not know the source, and one screen may mix projections, timelines, facts, and traces. Nothing reads the kernel directly: every reading goes through the doors and the read gate (D-110) |
 | The test | **With all derived storage dropped, every answer stays the same — only slower.** Widens the double run of point 3 from kept values to all derived storage, in the session's tests |
 
+6. **Kept values in little memory** *(D-150, from step 6 of the joint session)*: kept values have **a limit of memory**; past it they are **kept on disk as derived storage** and read back, not built again from the facts. Why: at 15 million actions in 2.5 GB — the data about ten times the memory, as at the insurer — writing one after another fell to 42 actions a second (failure line about 55), and building kept values again took 42% of the time of writing (16 – 18% at Nusantara's volume in 16 GB, where writing met its target, thin). The cause is kept values dropped from memory and built again, not the order of writing. Tested in implementation; at the insurer's scale **an open risk** (D-124), measured in the load test of the whole system ([§6](../6-implementation.md#testing), stage 3).
+
 **Tested on eight cases** (5 Nov 2026):
 
 | # | Domain | Case | Result |
