@@ -210,7 +210,7 @@ A table has **one head** — *T*, *R*, the module set, and *(added by D-108)* th
 | **New facts** | What judges or acts — the write gate, reactions, read rules — **always reads the latest state**. People and agents may be served a kept result, marked "computed as of position *X*; *n* relevant new facts since" — **relevant** by the dependency index (D-73), not every new fact, or the mark would always show |
 | **The module set** | A kept result of another module set **is never served** — prototype 2's stock table that kept showing an old number, silently, after a module swap (`PoC/P2.md` §6.1) |
 
-The default for people and agents: **the latest state when it is cheap; otherwise a kept result, marked**. What is cheap is set in the joint session on storage and speed (D-91). An answer at an *R* already past is never stale (`form/06` §2.15); the exception is redaction **[provisional]**: a kept result that used a redacted value is discarded.
+The default for people and agents: **the latest state when it is cheap; otherwise a kept result, marked**. What is cheap is set in the joint session on storage and speed (D-91). *D-155:* its number, and that of "too costly", set in implementation, in the load test. An answer at an *R* already past is never stale (`form/06` §2.15); the exception is redaction **[provisional]**: a kept result that used a redacted value is discarded.
 
 **The standard's gaps left in the reference calculator** (`../../../uniti-standard/reference/README.md`, Findings): almost all are decided in the standard. What is left belongs elsewhere, or here:
 
@@ -386,7 +386,7 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 
 ### What is kept ready
 
-*(D-106)* Root question: **how to answer fast without ever answering differently** from computing from the facts? The shape only; numbers, where values are stored, and technology go to the joint session on storage and speed (D-91).
+*(D-106)* Root question: **how to answer fast without ever answering differently** from computing from the facts? The shape only; numbers, where values are stored, and technology go to the joint session on storage and speed (D-91). *Answered there:* the evaluator a long-lived process per organisation, its kept values in memory with a limit, on disk past it (D-150), with snapshots for sleep and recovery (D-155).
 
 **From the standard.** A kept value may be discarded and rebuilt at any time; if it differs from a calculation from the facts, the facts win (CALC-46); it names the last fact taken into account (CALC-45); any way of computing is allowed if the result is exactly the same (CALC-19). **Lessons:** prototype 1 was fast but fragile, on hints to the database's planner; prototype 2's stale table was silent (`PoC/P2.md` §6.1); the reactions paper test found that the cost is **one evaluation**, not the number of reactions — a dependency index plus step-by-step updates ([paper test](../../appendix/reactions-paper-test.md) §4).
 
@@ -733,9 +733,8 @@ Agreed by Fareza on 4 Nov 2026, after studying the first design and both prototy
 
 ### For the joint session on storage and speed
 
-*Its plan:* [C1, plan of the joint session](c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed) (D-111). The evaluator's questions are in its parts S1, S2, S5, and S6.
+*Its plan:* [C1, plan of the joint session](c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed) (D-111). *Closed 24 Nov 2026* ([C1 closing](c1-kernel/06-closing.md#closing), D-155): what is below is left for implementation.
 
-- Shares Q-05 with C1 ([C1 Open](c1-kernel/README.md#open), moved from §2 on 8 Nov 2026): the numbers of what is kept ready (D-106) and of the doors' load (D-107), including the cost of the second layer of reading rights. The dependency index and step-by-step updates are described in the [reactions paper test](../../appendix/reactions-paper-test.md) §4. Since D-109, also the load of following the stream and of doors 11 and 12.
 - **From the gate for Rust (D-129), two points for part S5**, measured in [the check](../../test/Q-15-rust-gate/README.md#result):
   - **A long iteration reduces its fraction once at the end, not at every step.** Compound interest over 360 steps: 18.5 – 41.1 ms reduced at every step, 0.15 – 0.33 ms reduced at the end, the same number to the last digit. CALC-19 allows any way of calculating that gives the identical result. The usual open-source library for large numbers in Rust is slow at reducing; faster ones exist but are — from memory, not checked — under the LGPL, which the licence filter (D-120) does not accept.
   - **Kept values grow in small pieces**, or in a structure that never moves what it holds. A hash map of about 30,000 values takes about 1 ms to grow, and the time rises with its size. Finding a value by key cost about 3 times the memory and 1.6 times the time of finding it by position.

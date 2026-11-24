@@ -1,6 +1,6 @@
 # §5 — Technology
 
-**Status: In discussion.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127); **the stack of v1** (D-151). Still open: Q-16 (in the joint session's closing) and Q-33.
+**Status: In discussion.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127); **the stack of v1** (D-151). Still open: Q-33. *D-156:* what the PoC leaves.
 
 ## Specification
 
@@ -32,6 +32,14 @@
 
 **Risk accepted openly:** six components are not designed yet (C5, C6, C7, C10, C11, C12), and one of them may ask for something the chosen stack cannot give. Judged by Claude when the change was agreed: **doors in (C6)** may press on the choice — generating the API and MCP from the graph, and a mature MCP library; the others are unlikely to (a scheduler, authentication by common practice, sending exactly once with a transactional database, filtering and module lifecycle resting on the evaluator and the compiler tested in the session).
 
+*(D-156)* **What the PoC leaves** — decided at the closing of the joint session ([C1 closing](3-components/c1-kernel/06-closing.md#closing)). Answers Q-16.
+
+| | |
+|---|---|
+| **Code** | **No code of the PoC is used in v1.** The PoC is Python on PostgreSQL; v1 is Rust on stack B (D-151). The first system is built new ([decision 0052](../../uniti-standard/decisions/0052-quick-test-then-lock.md), item 5); its components may be reused only if they follow the standard, and the PoC's kernel does not — its reading rule is not the standard's ([C1, relation to the first design](3-components/c1-kernel/README.md#relation-to-the-first-kernel-design)) |
+| **Lessons** | Kept as a source, each taken up by the component that owns it: the double guard of "only appended" and a correction pointing at the fact it corrects (already in the kernel); refusals as data with a closed list of codes (already in the write gate); the Studio's closed steps, the catalogue, and the health of modules (C10, and the graph's part E); an agent building through the Studio's steps (the graph's part D) |
+| **Python kept beside v1** | Not from the PoC: the standard's reference calculator, the translator from the standard's notation (D-127), and the session's judges (D-135) |
+
 *(D-120)* **Two filters for every choice of technology**, agreed by Fareza on 13 Nov 2026, at the start of part S3 of the joint session:
 
 | Filter | Rule | Why | Its cost |
@@ -45,10 +53,9 @@ The five items of the section are decided (D-151); the detail of the API and MCP
 
 | ID | Question |
 |---|---|
-| Q-16 | Which PoC components are reused, reworked, or rebuilt? *Community OS MVP: Direction and Plan* speaks of migrating the prototype's components; decision 0052 says the first system is built new, and components may be reused if they follow the standard |
 | Q-33 | Is v1 open source? Not decided by Fareza (10 Nov 2026); Claude proposed open source as the default, following "as little reliance on outside systems as possible" — for example, XTDB depends on one small vendor. *Since D-120:* v1 is built only from permissive open source, so either answer stays possible and the question no longer blocks a choice of technology |
 
-*Answered:* Q-32 (where v1 runs), by D-120; Q-15 (language and stack), by D-151.
+*Answered:* Q-32 (where v1 runs), by D-120; Q-15 (language and stack), by D-151; Q-16 (what the PoC leaves), by D-156.
 
 ## Notes
 

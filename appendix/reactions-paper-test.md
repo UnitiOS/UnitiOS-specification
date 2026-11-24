@@ -372,7 +372,7 @@ There is an open note. Reading the past with the module set of a given *R* is st
 
 **Conclusion on scale.** The number of reactions is not the problem. The problem is **the cost of one evaluation of a condition**. If an account's `exposure` is recalculated from five years of invoices at every order, 60,000 evaluations per day become expensive. If it is maintained incrementally, the number is small.
 
-So **the reaction engine and the kernel's performance problem ([C1 notes](../spec/3-components/c1-kernel/README.md#inputs-for-part-e-storage-and-speed)) are one and the same investment**: a dependency index plus incremental evaluation whose results are identical to recalculating from the facts (CALC-14, CALC-19).
+So **the reaction engine and the kernel's performance problem ([C1 closing](../spec/3-components/c1-kernel/06-closing.md#closing)) are one and the same investment**: a dependency index plus incremental evaluation whose results are identical to recalculating from the facts (CALC-14, CALC-19).
 
 ---
 
@@ -403,7 +403,7 @@ Also listed in [`standard-findings.md`](../standard-findings.md).
 - **A proposals store** with statuses and links to the condition that set each proposal off (Q-09).
 - **An outbox** for `call` to outside systems, with safe retries.
 - **Tool limits for agents per reaction** (`tools`), enforced by the system, not entrusted to the agent.
-- **A dependency index and incremental evaluation shared** with the kernel ([C1 notes](../spec/3-components/c1-kernel/README.md#inputs-for-part-e-storage-and-speed)).
+- **A dependency index and incremental evaluation shared** with the kernel ([C1 closing](../spec/3-components/c1-kernel/06-closing.md#closing)).
 
 ---
 

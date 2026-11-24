@@ -295,9 +295,7 @@
 
 ## Open
 
-### Q-25 — The speed target for the write gate and the kernel
-
-Moved from [§2](../2-architecture.md#open) when this file was created. Proposed reference: three years of Nusantara-scale data (about 6.5 million actions, an assumption) migrated in one weekend, about 40 actions per second sustained (D-29). Measured in the joint session on storage and speed (D-49, D-91), by its [plan](c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed) (D-111). **The targets are set** (D-115, in [§6](../6-implementation.md#targets-and-failure-criteria)): writing p99 ≤ 200 ms, ≥ 200 actions a second per insurer kernel, migration about 40 actions a second for Nusantara and ≥ 1,000 in the bulk mode for the insurer. Left: the grain of the read set and when hot items are queued (D-97), in part S2; then measuring, in parts S5 and S6.
+*Answered:* Q-25, the speed target for the write gate and the kernel — at the closing of the joint session ([C1 closing](c1-kernel/06-closing.md#closing), D-155): the targets set (D-115) and met at Nusantara's volume, writing one after another thin; when hot items are queued is set in implementation.
 
 ### Discussion plan
 
