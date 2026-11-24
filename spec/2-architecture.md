@@ -367,7 +367,7 @@ Installation in three phases:
 | 5 | Installing a version | A request from outside → the model in → facts in (the cut) |
 | 6 | **Effect out** (*added by D-110*) | Goes on from path 3, or from the approval of a proposal (a request from outside): a fact of decision → meaning out to its recipient, released by C12 → C11 delivers → an answer comes back through C6 as facts in |
 
-Every step names its component.
+Every step names its component. *(D-157)* The paths are tested on paper across the components designed, with what those not designed must deliver: [the paper test across the main paths](../appendix/main-paths-paper-test.md).
 
 **1. Write**
 

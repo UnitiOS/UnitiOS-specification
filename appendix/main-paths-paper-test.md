@@ -1,0 +1,100 @@
+# Paper test across the main paths
+
+*Planned 25 Nov 2026 (D-157). In the order of work after the joint session on storage and speed (D-91, D-155). Cited by [§2 Main paths](../spec/2-architecture.md#main-paths). The result is written in this file when the test is run.*
+
+## Goals
+
+| # | Goal | Question |
+|---|---|---|
+| 1 | **Seams** | Do the components designed — the kernel, the graph, the write gate, the evaluator — work together along the paths, with no gap, no contradiction, and every step owned by one component? |
+| 2 | **Promises** | What must each component not designed yet — doors in, identity, the read gate, reactions and clock, the module lifecycle, doors out — deliver for the paths to hold? A list per component, kept in its notes; nothing of it designed here |
+| 3 | **Three forms enter** | The mark for settings, the kind of action, and the extensions of the rule language enter the specification from [the draft](../test/Q-15-module-format/format.md#the-systems-forms) (D-152) |
+| 4 | **Holes** | The holes of the draft handed to this test are sorted, and those of the components designed are decided ([below](#holes-handed-to-this-test)) |
+
+**What it does not prove:** the paths whole. Of the three judges at the boundary, only the write gate is designed; the read gate and the module lifecycle are traced as black boxes that apply only what is decided, as the stand-ins of the core did (D-133). Nothing of a component not designed is decided here: what a trace needs from one becomes a promise.
+
+## Paths
+
+| Path | In this test |
+|---|---|
+| 1. Write | Whole, through doors in and identity as black boxes |
+| 2. Read | Whole, through the read gate as a black box applying the read rules decided |
+| 3. Reaction | Whole, through reactions and clock as a black box applying what is decided of reactions |
+| 6. Effect out | Up to the hand-over to doors out, and the answer coming back as facts in; doors out itself a black box |
+| 5. Installing a version | Not in this test: the module lifecycle |
+
+## Method
+
+1. **Inputs, prepared by Claude:** the cases and their expected results.
+2. **A blind trace by a fresh agent**, as at the closings of the write gate (D-99) and the evaluator (D-108). It reads only the system's specification, the standard's normative text, [the draft format](../test/Q-15-module-format/format.md) as the reference for the system's forms (D-152), and the sample modules with the results of their examples removed. Not: the results in the conformance files, the reference calculator, the guides, the decisions, or the reports of the checks. Cases are given without title, explanation, or result.
+3. **The agent reports, per case:** the steps, component by component, by [the main paths](../spec/2-architecture.md#main-paths); the outcome; the facts recorded; and every point where the specification is silent, contradicts itself, or relies on a component not designed.
+4. **Compared** with the expected results. Differences and gaps discussed with Fareza; fixes and holes brought as cards, each with a proposed answer, agreed together.
+5. **Closing:** the three forms into the specification; the promises into the notes of the components not designed; a consistency check ([`CLAUDE.md`](../CLAUDE.md) §8, rule 11); a comparison with this plan.
+
+**Where the expected results come from:**
+
+| Cases | Source |
+|---|---|
+| The standard's conformance cases | Their files, each confirmed by running the reference calculator |
+| The system's forms | The examples of the sample modules, proved in the check of the module format (D-131), by the small compiler (D-138), and in the core (D-140) |
+| The steps of a path | [§2 Main paths](../spec/2-architecture.md#main-paths) as written |
+| The insurer's story | Written by Claude from the specification before the run, and marked so: no proved example exists |
+
+## Cases
+
+Chosen before the test; none added during it. Samples are in [`test/Q-15-module-format/samples/`](../test/Q-15-module-format/samples/system/demo.sales@v1.json).
+
+| # | Path | Case (source) | Domain | What it tests |
+|---|---|---|---|---|
+| 1 | Write | `order_with_two_lines` (`demo.sales`) | Sales | A call with repeating lines → the facts recorded; the kind of action |
+| 2 | Write | `approve_a_cancelled_order` (`demo.sales`) | Sales | A status flow: a kind of action and a constraint; the rejection and its reasons, filtered |
+| 3 | Write | `limit_lowered` (`demo.config`) | Inventory | Changing a setting with a reason; the mark for settings |
+| 4 | Write | `approved_two_hours_later`, `an_agent_approves_for_sari` (`demo.registry`) | Registry of parties | Approval later; approval never through an agent |
+| 5 | Write | `approved_through_the_general_door`, `approved_through_its_kind` (`demo.approval`) | Approvals | The general door against a kind of action |
+| 6 | Write | `violating_backdated_correction` (conformance 14) | Inventory | A backdated correction; the time a rejection names |
+| 7 | Write, read | `limit_of_steps_reached` (`demo.loan`) | Loans | An extension at its limit of steps: the answer on the read path, and the gate when a constraint meets it |
+| 8 | Read | `june_change_learned_late` (conformance 19) | Finance | Reading at two times; a projection or computing directly |
+| 9 | Read | `sales_staff_get_the_price_and_not_the_cost` (`nusantara.pricing`) | Trade | Read rules; a trace with a closed part |
+| 10 | Read | `rights_are_judged_when_reading` (`demo.hr`) | Personnel | Rights judged when reading; the time of the question |
+| 11 | Reaction | `price_raised_at_most_once_a_day` (`demo.pricing`) | Retail | Knowledge grows → the reaction's own action through the gate, the system as actor |
+| 12 | Reaction, effect out | `reminder_on_the_first_day` (`demo.dunning`); `a_reminder_in_indonesian` (`demo.reminder`) | Billing | Time passes → a decision to send → the content at the position of the decision → hand-over |
+| 13 | Reaction, effect out | `result_corrected_to_critical` (`demo.ward`); `a_message_with_a_closed_part_is_not_sent` (`demo.clinic`) | Clinic | Late knowledge; the recipient as reader; nothing released |
+| 14 | Reaction, agent | `two_points_of_one_supplier` (`demo.reorder`); `small_is_direct_and_large_is_proposed` (`demo.purchasing`); `a_stock_point_outside_its_task` (`demo.tuning`) | Inventory | Gathering; waking an agent; direct and proposed actions; an approved proposal recorded automatically |
+| 15 | Effect out, answer | `an_invoice_sent_to_stripe`, `stripe_answers_with_its_number`, `a_payment_from_stripe` (`demo.stripe`) | Payments | The answer back as facts in, through an incoming mapping |
+| S1 | All four | **Nusantara:** an order → stock below its point → the purchasing agent proposes → a manager approves → the purchase order goes out → the supplier answers (`demo.trade`) | Trade | The paths chained |
+| S2 | All four | **The insurer:** a claim → a large claim wakes an agent → approval → the payment goes out; a correction of the policy learned late | Life and health insurance | The paths chained at the insurer; expected results written from the specification |
+
+## Holes handed to this test
+
+The holes of [the draft](../test/Q-15-module-format/format.md) that the specification hands to this test — from the graph, the evaluator, and the write gate (D-152). 22 after duplicates are joined. The other holes of the system's forms stay with the components that own them.
+
+**Decided here (18)** — brought as cards, each with a proposed answer:
+
+| # | Hole | Owner |
+|---|---|---|
+| 1 | Which part turns a call into facts and makes a new entity's identifier ([system's forms 1](../test/Q-15-module-format/format.md#holes-of-the-systems-forms)) — the write gate's side of the seam with doors in | The write gate |
+| 2 | Facts stated only when an entity is created (system's forms 3) | Kinds of action |
+| 3 | The fence of a kind whose facts are given as written (system's forms 4) | The write gate; base modules |
+| 4 | Which generic kinds the base modules hold (system's forms 5) | Base modules |
+| 5 | What no kind of action writes (system's forms 6) | Kinds of action |
+| 6 | The same value twice in a property with many values (system's forms 7) | Kinds of action |
+| 7 | A label unique along "facts as in" (system's forms 9) | The compiler |
+| 8 | The most a limit of steps, and the finest a precision, may be ([extensions 1](../test/Q-15-module-format/format.md#holes-of-the-extensions)) | The evaluator; base modules |
+| 9 | `text` of an instant, a choice, yes or no (extensions 3; [mappings 25](../test/Q-15-module-format/format.md#holes-of-the-mappings)) | Rules |
+| 10 | A text worked out is not normalised again (extensions 4) | Rules |
+| 11 | Upper and lower case; the language of a joined text (extensions 5) | Rules |
+| 12 | An odd root of a negative number; the other functions (extensions 6) | Rules |
+| 13 | A rejection does not say "no" or "not computable" (extensions 8) | The write gate; the evaluator |
+| 14 | A kind of action of another module named in a formula (extensions 9) | The compiler |
+| 15 | A message of a constraint that holds values (extensions 10; mappings 24) | The evaluator; the write gate |
+| 16 | Two names taken from the notation's own words (extensions 11) | The format |
+| 17 | A computed property that gives a personal value ([read rule 16](../test/Q-15-module-format/format.md#holes-of-the-read-rule)) | The compiler |
+| 18 | What an agent may do is not tied to the subject of its task ([agent workflow 16](../test/Q-15-module-format/format.md#holes-of-the-agent-workflow)) — the write gate's side only; the form of the workflow with the graph's part D | The write gate |
+
+**Pointed to their owner (3):** the valid time when a caller names none (system's forms 2) and hints for the doors (system's forms 8) — doors in; a step that does not round (extensions 2) — the Studio, with the module lifecycle and the graph's part E.
+
+**Proposed to the standard (1):** whether `each_merged` keeps the order of its parts (extensions 7) — a candidate finding.
+
+## Budget
+
+About **2 working days**, the brake at **3**: the inputs about half a day; the blind trace; the comparison and the cards about one day; the closing about half a day.
