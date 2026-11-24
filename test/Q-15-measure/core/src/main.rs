@@ -26,6 +26,7 @@ mod system;
 
 mod actions;
 mod agg;
+mod cardreport;
 mod eval;
 mod examples;
 mod fast;
@@ -238,6 +239,24 @@ fn main() {
         }
         Some("report") if args.len() >= 8 => {
             if let Err(e) = feed::report(Path::new(&args[2]), &args[3], Path::new(&args[4]), &args[5], &args[6], &args[7..]) {
+                eprintln!("{e}");
+                std::process::exit(1);
+            }
+        }
+        Some("cards-build") if args.len() == 3 => {
+            if let Err(e) = cardreport::build(Path::new(&args[2])) {
+                eprintln!("{e}");
+                std::process::exit(1);
+            }
+        }
+        Some("cards-look") if args.len() == 4 => {
+            if let Err(e) = cardreport::look(Path::new(&args[2]), &args[3]) {
+                eprintln!("{e}");
+                std::process::exit(1);
+            }
+        }
+        Some("report-cards") if args.len() >= 9 => {
+            if let Err(e) = cardreport::report(Path::new(&args[2]), &args[3], Path::new(&args[4]), &args[5], &args[6], &args[7], &args[8..]) {
                 eprintln!("{e}");
                 std::process::exit(1);
             }

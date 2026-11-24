@@ -5,7 +5,7 @@
 | **Question** | Q-05 and Q-15 ([C1](../../spec/3-components/c1-kernel/README.md#open), [§5](../../spec/5-technology.md#open)), the session's third question (D-125): is the speed of the core reasonable against [the targets](../../spec/6-implementation.md#targets-and-failure-criteria) — met at Nusantara's volume on this machine, and estimated for the insurer from a curve? |
 | **Serves** | The joint session on storage and speed, step 5 of its [six steps](../../spec/3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench): parts S5 and S6 of [its plan](../../spec/3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), as narrowed by D-124 and D-125 (D-141) |
 | **Time limit** | **4 working days** *(D-141; was 2)*, in six stages below. The brake falls at 6 days |
-| **Date** | Specified 20 Nov 2026; closed 24 Nov 2026 (D-145) |
+| **Date** | Specified 20 Nov 2026; closed 24 Nov 2026 (D-145); step 6's try run and closed 24 Nov 2026 (D-147) |
 | **Failure criterion** | Below (D-141) |
 
 ## What is measured
@@ -348,3 +348,58 @@ Read by Claude:
 | **Faults planted** | Two or three — among them a range filter one off, and a closed card still read — each must be caught |
 | **Budget** | **1.5 days; the brake at 2.25** — past it, decided with the numbers at hand |
 
+
+### The result of the try
+
+Run on 24 Nov 2026, in about 1.5 days of work — within its budget. The code is [`core/src/cardreport.rs`](core/src/cardreport.rs) with its hooks in [`core/src/live.rs`](core/src/live.rs); the tool is [`tool/step6.sh`](tool/step6.sh); the logs are in `data/step6/`.
+
+**What was built.** The cards of step 5 hold only the number of a fact, so the facts' contents and who refers to whom were copied into DuckDB beside them once, from the index, as derived storage (`core cards-build`); the path of writing was not changed, and keeping the copy as actions are written is not measured. The report (`core report-cards`), per *R*: the members of every policy — the entities whose `policy` fact in force names it — then the cards in force at (*T*, *R*) of the policies and their members, with their contents, written into a work file beside the store, ordered by policy; threads take batches of policies from it and compute them with the evaluator. The properties handed are those the evaluator asked for in a first batch handed whole; any other would be read from the index and counted — none was.
+
+| The copy beside the cards | Facts | References | Built in | The file of the cards |
+|---|---|---|---|---|
+| Nusantara, 6.5 million actions | 23,853,914 | 6,469,802 | 77 s | 384 MB → 903 MB |
+| 15 million actions | 55,075,989 | 14,930,585 | 183 s | 893 MB → 1,952 MB |
+
+**Correct.** On the final core:
+
+| Check | Result |
+|---|---|
+| The fingerprints | Nusantara now a95922783c38d6bc, mid-2024 c4d3c0f183f48e88; the slice at 15 million e1111048054eeaa0 — **all the same as the present path's**, cold and warm, on 4 and 10 cores |
+| Step 4's judge | PASS, 0 cases differ |
+| Rungs 3 and 4 on Nusantara's store | 0 differ |
+| Fault 66: the valid range read one too far | Caught as known now (25 answers not computable); as known at mid-2024 the answers were the same |
+| Fault 67: a card closed in knowledge still read | Caught at both times (14,487 and 5,303 answers not computable) |
+| Fault 68: a member of a policy lost | Caught at both times (other fingerprints; which member is lost differs from run to run) |
+
+**Nusantara's report, 4 cores, 16 GB** — 31,022 policies, reserve and claims:
+
+| | Now | Mid-2024 |
+|---|---|---|
+| The present path, each time started fresh (stage 5.6) | 50.9 s | 37.7 s |
+| The cards, the cache emptied | 66.4 s | 70.2 s |
+| The cards, warm | 68.3 s | 73.9 s |
+| Of it, the cards handed by DuckDB | 15.0 – 15.3 s, 12.2 million cards | 17.6 – 20.4 s, 11.3 million cards |
+
+Per thread over both times, about 21 s reading and arranging the batches and **about 52 s computing**, of which about 11 s making the facts from their contents. **The outcome: failed** (> 60 s). The time is the evaluator's, about 26 s a time a thread over about 130 members a policy (4.0 million members now, 3.7 million at mid-2024) — not storage's.
+
+**The valuation slice at 15 million, 2.5 GB** — 30,000 policies, reserve, as known at mid-2024; DuckDB given 1.6 GB while it hands the cards and 256 MB while the threads compute:
+
+| | 4 cores | 10 cores |
+|---|---|---|
+| The present path (stage 5.6) | 1,481 – 1,643 s cold; 96 s warm | — |
+| The cards, the cache emptied | 71.3 s | 58.2 s |
+| The cards, warm, twice | 165.6 s; 100.4 s | 132.6 s; 49.8 s |
+| Of it, the threads reading and computing | about 38 s | about 20 s |
+
+The cache no longer decides. What varies is one step: DuckDB joining the 13.9 million cards in force with their contents and ordering them, **26 – 168 s over nine runs** with the same settings. Settings tried: with 1 GB it was 66 – 116 s; with 1.4 – 1.6 GB, 24 – 168 s; writing the disk back between runs was not the cause. The cause was not found within the budget; the likeliest is DuckDB and the cache of the 2 GB file sharing 2.5 GB.
+
+**The insurer**, an estimate (D-124) by stage 5.5's method — the slice times 100: **about 1.4 – 5.8 hours**, against about 31 – 40 hours with the cache empty on the present path; the target is 1 hour and the failure line 4 hours. The worst end is a run whose join took 168 s.
+
+**Decided by Fareza (D-147):** the try is closed as measured. Nusantara's heavy report failed criterion 5, and the cause is computing, not storage: **who computes is reopened** (criterion 5) as the next decision of step 6. The path through the cards is kept as the path of heavy reports and the valuation. The insurer's valuation stays an open risk (D-124), its range now about 1.4 – 5.8 hours.
+
+**Read by Claude** (not decided):
+
+- The cards did what they were designed for: reading at two times became a range filter, the same answers, and the empty cache stopped mattering — the insurer's range moved from tens of hours to hours.
+- Nusantara's ≤ 10 s cannot be reached by reading: computing alone took about 26 s a time a thread on 4 cores.
+- About 5,000 pairs a thread at Nusantara were still read from the index although no reading fell back from the cards; not traced.
+- The copy beside the cards and the work file of each report are costs on disk not counted in D-117's design; keeping the copy as actions are written is not measured.

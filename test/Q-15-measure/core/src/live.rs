@@ -79,6 +79,47 @@ pub struct Live {
     /// How many facts and lists the caches hold before they are emptied.
     pub cache_facts: Cell<usize>,
     pub cache_lists: Cell<usize>,
+    /// Step 6 (D-146): the facts in force at one (T, R) for a batch of
+    /// entities, read from the two-range cards; none outside the report.
+    pub at_cards: RefCell<Option<AtCards>>,
+}
+
+/// The facts in force at one (T, R), from the two-range cards, for a batch
+/// of entities: every property of each, so a pair with no card in force has
+/// no fact in force. Asked at another time, or of another entity, the
+/// reading falls back to the per-entity index (counted).
+pub struct AtCards {
+    pub t: i128,
+    pub r: i128,
+    /// The property the members of the report's entities refer to them by.
+    pub group: Rc<str>,
+    pub entities: HashSet<Rc<str>>,
+    /// (entity, property, many) → (fact, valid key, recorded key).
+    pub inforce: HashMap<(Rc<str>, Rc<str>, bool), Vec<(usize, i64, i64)>>,
+    /// The entity referred to → the entities whose fact of `group` in force names it.
+    pub members: HashMap<Rc<str>, Vec<Rc<str>>>,
+    /// The contents of the facts handed, made into facts when first read.
+    pub raw: HashMap<usize, RawFact>,
+    pub made: RefCell<HashMap<usize, Rc<Fact>>>,
+    /// The facts redacted as known at R.
+    pub redacted: std::sync::Arc<HashSet<usize>>,
+    /// The (property, many) handed, when not every one is; another is read
+    /// from the index. And those the evaluator asked for.
+    pub projected: Option<HashSet<(Rc<str>, bool)>>,
+    pub asked: RefCell<HashSet<(Rc<str>, bool)>>,
+}
+
+/// The contents of one fact, as the cards' copy hands them.
+pub struct RawFact {
+    pub entity: String,
+    pub prop: String,
+    pub valid: String,
+    pub action: i64,
+    pub kind: String,
+    pub target: Option<i64>,
+    pub label: Option<String>,
+    pub enc: String,
+    pub recorded: String,
 }
 
 /// Entities that refer to one entity by one property, read in bulk.
@@ -101,6 +142,11 @@ pub struct Stats {
     pub bulk_loads: usize,
     pub bulk_facts: usize,
     pub bulk_ns: u64,
+    /// Step 6: readings answered from the cards, and those that fell back.
+    pub card_served: usize,
+    pub card_fallback: usize,
+    /// Step 6: the time spent making the handed facts from their contents.
+    pub card_make_ns: u64,
 }
 
 impl Live {
@@ -130,6 +176,7 @@ impl Live {
             groups: Default::default(),
             cache_facts: Cell::new(CACHE_FACTS),
             cache_lists: Cell::new(CACHE_LISTS),
+            at_cards: RefCell::new(None),
         })
     }
 
@@ -144,7 +191,7 @@ impl Live {
         v
     }
 
-    fn text(&self, x: &str) -> Rc<str> {
+    pub fn text(&self, x: &str) -> Rc<str> {
         let mut n = self.texts.borrow_mut();
         if let Some(v) = n.get(x) {
             return v.clone();
@@ -174,6 +221,21 @@ impl Live {
         let c = self.committed.get();
         if pos >= c {
             return self.pending.borrow()[pos - c].clone();
+        }
+        if let Some(a) = self.at_cards.borrow().as_ref() {
+            if let Some(f) = a.made.borrow().get(&pos) {
+                return f.clone();
+            }
+            if let Some(x) = a.raw.get(&pos) {
+                let t0 = std::time::Instant::now();
+                let f = Rc::new(
+                    self.make_fact(pos, &x.entity, x.prop.clone(), &x.valid, x.action, x.kind.clone(), x.target, x.label.clone(), &x.enc, &x.recorded)
+                        .unwrap_or_else(|e| panic!("fact {pos} of the cards could not be made: {e}")),
+                );
+                a.made.borrow_mut().insert(pos, f.clone());
+                self.stats.borrow_mut().card_make_ns += t0.elapsed().as_nanos() as u64;
+                return f;
+            }
         }
         if let Some(f) = self.facts.borrow().get(&pos) {
             return f.clone();
@@ -218,7 +280,7 @@ impl Live {
     }
 
     #[allow(clippy::too_many_arguments)]
-    fn make_fact(
+    pub(crate) fn make_fact(
         &self,
         pos: usize,
         entity: &str,
@@ -447,6 +509,16 @@ impl Live {
     /// The entities with a fact of `prop` whose value is `target`, each once,
     /// in the order of its first such fact.
     pub fn refs(&self, prop: &str, target: &Rc<str>, limit: usize) -> Vec<Rc<str>> {
+        if let Some(a) = self.at_cards.borrow().as_ref() {
+            if &*a.group == prop && a.entities.contains(target) {
+                self.stats.borrow_mut().card_served += 1;
+                let mut out = a.members.get(target).cloned().unwrap_or_default();
+                if fault(46) {
+                    out.pop();
+                }
+                return out;
+            }
+        }
         let key = (self.text(prop), target.clone());
         let list = match self.referring.borrow().get(&key) {
             Some(r) => Some(r.clone()),
@@ -554,6 +626,9 @@ impl Live {
     /// The facts valid at T, as known at R (01 §2.5), read from the facts
     /// of the property as the per-entity index holds them.
     pub fn valid_facts(&self, entity: &Rc<str>, prop: &str, t: i128, r: i128, single: bool, limit: usize) -> Vec<usize> {
+        if let Some(v) = self.from_cards(entity, prop, t, r, single, limit) {
+            return v;
+        }
         let rows = self.rows(entity, prop);
         let at: HashMap<usize, &Row> = rows.iter().map(|x| (x.pos, x)).collect();
         let known: Vec<&Row> = rows.iter().filter(|x| x.pos < limit && x.recorded <= r).collect();
@@ -597,7 +672,43 @@ impl Live {
         out.into_iter().map(|x| x.pos).collect()
     }
 
+    /// Step 6: the facts in force, from the cards of the batch.
+    fn from_cards(&self, entity: &Rc<str>, prop: &str, t: i128, r: i128, single: bool, limit: usize) -> Option<Vec<usize>> {
+        let a = self.at_cards.borrow();
+        let a = a.as_ref()?;
+        if !a.entities.contains(entity) {
+            return None;
+        }
+        if a.t != t || a.r != r {
+            self.stats.borrow_mut().card_fallback += 1;
+            return None;
+        }
+        let p = self.text(prop);
+        match &a.projected {
+            Some(handed) if handed.contains(&(p.clone(), !single)) => {}
+            Some(_) => {
+                a.asked.borrow_mut().insert((p, !single));
+                self.stats.borrow_mut().card_fallback += 1;
+                return None;
+            }
+            None => {
+                a.asked.borrow_mut().insert((p.clone(), !single));
+            }
+        }
+        self.stats.borrow_mut().card_served += 1;
+        // the lists are sorted when the batch is arranged: one value by fact, many by (valid, recorded, fact)
+        Some(match a.inforce.get(&(entity.clone(), p, !single)) {
+            Some(v) => v.iter().map(|x| x.0).filter(|&p| p < limit).collect(),
+            None => vec![],
+        })
+    }
+
     pub fn is_redacted(&self, f: usize, r: i128, limit: usize) -> bool {
+        if let Some(a) = self.at_cards.borrow().as_ref() {
+            if a.r == r && a.raw.contains_key(&f) {
+                return a.redacted.contains(&f);
+            }
+        }
         let x = self.fact(f);
         self.rows(&x.entity, &x.prop).iter().any(|g| g.pos < limit && g.target == Some(f) && &*g.kind == "redaction" && g.recorded <= r)
     }
