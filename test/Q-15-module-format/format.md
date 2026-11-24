@@ -136,7 +136,7 @@ The measure is the standard's reader itself: every document of the corpus that t
 | `zone` | The default zone, as an offset: `"+07:00"` |
 | `status`, `reason`, `replaced_by` | For an example that is replaced |
 | `facts` | `as_in` (another example), or `recorded` (for all rows); `rows`, a list of facts |
-| `action` | `recorded`, `actor`, `approver`, `facts`, and its `result`; the system's: `action_kind`, the kind of action it names, and with it a `reason`; `task` and `on_behalf_of`, two entities by name ([reading the action](#reading-the-action)) |
+| `action` | `recorded`, `actor`, `approver`, `facts`, and its `result`; the system's: `action_kind`, the kind of action it names; a `reason`, on any action (*since D-159*); `task` and `on_behalf_of`, two entities by name ([reading the action](#reading-the-action)) |
 | `call` | The system's: a call of a kind of action, with its result ([below](#the-example-of-a-kind-of-action-a-call)) |
 | `steps` | The system's: the steps of an example of a reaction, each with the firings it sets off ([below](#the-example-of-a-reaction-steps)) |
 | `message`, `send`, `result` | The system's: a message received, a decision to send, and what the message becomes ([below](#the-examples-of-a-mapping)) |
@@ -155,6 +155,8 @@ A **result** is one of: `{"value": …}` (a formula node), `{"empty": true}`, `{
 Drafted from the decisions of [the graph](../../spec/3-components/c2-model-store/README.md), and from the discussions with Fareza on 14 Nov 2026. The yardstick is what the system needs; the standard is kept where it defines a result. What is new against the decisions is marked **new**; it enters the specification only if Fareza asks.
 
 ### The mark for settings
+
+*Entered the specification at the paper test across the main paths (D-161): [the format](../../spec/3-components/c2-model-store/12-module-text-format.md#three-of-the-systems-forms). Where the two differ, the specification wins; the holes below are decided there (D-159, D-160), or pointed to their owners (D-161).*
 
 Two parts of the property card ([settings](../../spec/3-components/c2-model-store/06-settings.md), D-79). A document that uses either states the form `setting`.
 
@@ -365,6 +367,8 @@ Details the format needs and no decision gives. Not decided here. *Worked throug
 
 ### The extensions of the rule language
 
+*Entered the specification at the paper test across the main paths (D-161): [the format](../../spec/3-components/c2-model-store/12-module-text-format.md#three-of-the-systems-forms). Where the two differ, the specification wins; the holes below are decided there (D-159, D-160), or pointed to their owners (D-161).*
+
 From [calculation rules and constraints](../../spec/3-components/c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints) (D-73, D-89), [values](../../spec/3-components/c2-model-store/04-vocabulary.md#values) (D-78, ordered choices), and [honest answers](../../spec/3-components/c3-evaluator.md#honest-answers) (D-102, the two reason kinds). Shown to Fareza as cards on 14 Nov 2026, with ten holes and an answer proposed for each; agreed the same day. The names, the call forms, and those ten answers are **new**, and stay in this draft.
 
 **The frame.** Nothing new in the shape of a formula.
@@ -510,7 +514,7 @@ A card of the form `reaction` ([reactions](../../spec/3-components/c2-model-stor
 4. **Only a reaction that wakes a workflow gathers**: what a group is, is decided for the task of an agent only (D-89).
 5. **A formula of the consequence reads `this` and nothing of the firing** — not since when the condition has been yes, nor when that was learned.
 6. **A reaction gives each entity of its kind of action once**: no entity that repeats.
-7. The name of a mapping or a workflow stays a name, as every name does (principle 6). A mapping so named is [an outgoing mapping](#the-outgoing-mapping), and is about the concept the reaction watches; the form of workflows is not drafted yet.
+7. The name of a mapping or a workflow stays a name, as every name does (principle 6). A mapping so named is [an outgoing mapping](#the-outgoing-mapping), and is about the concept the reaction watches; the form of workflows is [drafted below](#the-agent-workflow).
 
 ```json
 "raise_price_on_low_margin": {

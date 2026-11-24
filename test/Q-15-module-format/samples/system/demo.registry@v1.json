@@ -189,6 +189,7 @@
         "recorded": "2026-10-12T09:00:00+07:00",
         "actor": "buyer_agent",
         "approver": "sari",
+        "task": "chat_1",
         "valid": "2026-10-12",
         "entities": {"purchase": [{"id": "po1"}]},
         "result": {"recorded": [

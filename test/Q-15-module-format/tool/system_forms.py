@@ -602,8 +602,6 @@ NOT_WELL_FORMED = [
      '{"entity":"t","property":"lead","value":{"entity":"ana"},"corrected":true,"retracted":true}]}}}'),
     ("an expected fact with no property",
      '"e":{"form":"example","kind":"call","call":{"result":{"recorded":[{"entity":"o1"}]}}}'),
-    ("an action with a reason that names no kind of action",
-     '"e":{"form":"example","kind":"accept","action":{"reason":"a typo","facts":[]}}'),
 ]
 FORMS_NOT_STATED = [
     ("the form action_kind used and not stated",

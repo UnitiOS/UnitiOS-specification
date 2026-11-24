@@ -417,7 +417,8 @@
                 }
               }
             ],
-            "recorded": "2026-10-12T09:40:00+07:00"
+            "recorded": "2026-10-12T09:40:00+07:00",
+            "reason": "Measured again"
           },
           "fires": [
             {

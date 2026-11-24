@@ -891,7 +891,7 @@ class _Check:
             "given": lambda q, w: self.map(q, w, given_value, _LABEL)}, ("id",))
         self.obj(path, x, {
             "action_kind": t, "recorded": self.time, "actor": t, "approver": t,
-            "valid": self.time, "reason": t,
+            "valid": self.time, "reason": t, "task": t, "on_behalf_of": t,
             "entities": lambda p, v: self.map(p, v, lambda q, w: self.many(q, w, one), _LABEL),
             "result": result or (lambda p, v: self.result(p, v, of_call=True))})
 
@@ -966,8 +966,7 @@ class _Check:
                 "T": self.time, "R": self.time, "result": self.result})),
         })
         if isinstance(x, dict) and isinstance(x.get("action"), dict):
-            if "reason" in x["action"] and "action_kind" not in x["action"]:
-                self.bad(path, "an action carries a reason only where it names its kind of action")
+            pass  # D-159: a reason may be written on any action of an example
         if isinstance(x, dict) and "steps" in x and x.get("kind", "react") != "react":
             self.bad(path, "only an example of the kind 'react' has steps")
         if isinstance(x, dict) and x.get("kind") == "react":

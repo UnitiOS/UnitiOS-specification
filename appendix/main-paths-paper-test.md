@@ -98,3 +98,47 @@ The holes of [the draft](../test/Q-15-module-format/format.md) that the specific
 ## Budget
 
 About **2 working days**, the brake at **3**: the inputs about half a day; the blind trace; the comparison and the cards about one day; the closing about half a day.
+
+## Result
+
+*Run 25 Nov 2026 (D-158). Cards decided the same day (D-159, D-160); the forms entered and the rest pointed to its owners (D-161).*
+
+**The run.** The inputs were prepared as planned: the 17 sample modules and the two conformance modules copied with the results, titles, and explanations of their examples removed and their names hidden; the specification and the draft copied with the tables and the three examples that held the expected results removed. One case was sharpened before the run: in case 6 the person gives a reason, or the trace would stop at the rule that a correction names one (FACT-21) and never reach the constraint the case is about. A fresh agent traced all 17 cases and reported 46 findings: 9 contradictions, 14 ambiguous, 16 silent, and 7 groups of promises.
+
+| # | Traced by the specification as written | Expected | Same? |
+|---|---|---|---|
+| 1 | Accepted; the 11 facts | The same | ✓ |
+| 2 | Rejected by `only_a_draft_is_approved`, o2, 12 Oct | The same | ✓ |
+| 3 | Accepted; a statement in an example kernel, a replacement of the default in a main kernel | The same | ✓ |
+| 4 | Accepted; draft, then approved; approved by Sari | The same | ✓ |
+| 5 | Accepted through its kind; rejected through the general door | The same | ✓ |
+| 6 | Rejected by `stock_not_negative`, t4, 5 Oct | The same | ✓ |
+| 7 | Not computable, limit of steps reached; a constraint reading it rejects | The same | ✓ |
+| 8 | 120 IDR; 100 IDR | The same | ✓ |
+| 9 | The eight questions; the trace with cost and markup closed | The same | ✓ |
+| 10 | The salary closed; the name visible | The same | ✓ |
+| 11 | Fires at 10,300 IDR; three times nothing; fires at 10,600 IDR; the system as actor, the installer as approver | The same | ✓ |
+| 12 | Fires on 1 Nov; the content as expected, but **not sent** | Sent | ✗ — no read rule in the sample |
+| 13 | Fires on the correction; not sent, the patient closed | The same | ✓ |
+| 14 | **The issues of stock rejected** (VALUE-18), nothing fires; as expected once accepted; the eleven attempts and the approvals as expected; the change outside the task recorded | Fires twice | ✗ — a negative quantity of no direction in the sample |
+| 15 | The content as expected, but **not sent**; the answer and the message in exactly as expected | Sent | ✗ — no read rule in the sample |
+| S1 | The chain as expected; the modules do not fit; the purchase order not sent; the confirmation not traceable | As expected | ✓ |
+| S2 | As expected; reaction C fires late and marked; the notice not sent, the story giving no read rule for the manager | As expected | ✓ |
+
+**Every outcome the inputs allowed was the expected one.** The three differences come from the samples, not the specification: the gate rightly rejects a negative value of no direction, and closed unless opened (D-25) rightly sends nothing that no read rule opens.
+
+**The findings, sorted** (D-158):
+
+| Sort | What was done |
+|---|---|
+| **Faults of the samples** — no read rules where messages go out; names of mappings and workflows not in the module; a negative quantity of no direction; settings with no rule on who may change them; generic kinds outside the configuration layer; an agent typed as a person; the modules of story S1 not fitting | Fixed now only where the three forms entering the specification are touched: an agent's call names its task; a reason on a correction in an example. The rest noted with the components that own them (D-161) |
+| **Not a fault of the samples** — no personal mark on properties | The standard's own conformance modules leave it out, the mark being provisional (appendix A); when the system requires it is for the module lifecycle (D-161) |
+| **The standard** | The reference calculator checks VALUE-18 only for computed results (CF-41) |
+| **Gaps of the components designed** | Decided as cards: 10 of 11 for the write path (D-159), 11 for the rule language (D-160); card A10 held |
+| **Promises of the components not designed** | In the notes of each, in §2 (D-161) |
+
+**The cards.** Write path (D-159): A1 the gate turns a call into facts and makes new identifiers; A2 `when_new`; A3 the fence of a merge; A4 "correct a value" and "retract a value"; A5 what no kind writes, left to the general door; A6 `add` of a value in force refused (CF-42); A7 an agent's action with no task refused, also in an example kernel; A8 warnings with a rejection; A9 in an example kernel the source filled in by the system, a reason on any action; A11 "only the subject of the task". Rule language (D-160): B1 labels unique along `as_in`; B2 bounds of steps and precision in the mandatory quality rules; B3 `text` of an instant, a choice, yes or no; B4 text results in NFC; B5 no upper and lower case in v1; B6 an odd root of a negative number; B7 a rejection says no or not computable; B8 a kind of another module by the rules of address; B9 a message holds values, filtered; B10 `count` and `with` kept; B11 a computed property states the personal mark (CF-43).
+
+**Card A10 held.** Proposed: installing in an example kernel records the defaults of settings, as in a main kernel. Found while recording: the bare birth of an example kernel has no organisation (C4, closing, fix 11), so a default of the organisation has no entity to be recorded on. Brought back to Fareza.
+
+**Run again.** The proofs of the module format, after the fixes: all eight tools pass, no difference. The small compiler's reader (Rust) changed in the same two places — a reason on any action of an example, a task in a call — **not built or run again**: Docker was not running. To be run again, with the core's check, at the next occasion.

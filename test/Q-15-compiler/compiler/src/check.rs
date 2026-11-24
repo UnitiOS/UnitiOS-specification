@@ -1431,6 +1431,8 @@ impl C {
                 ("approver", &|c, p, v| c.text(p, v)),
                 ("valid", &|c, p, v| c.time(p, v)),
                 ("reason", &|c, p, v| c.text(p, v)),
+                ("task", &|c, p, v| c.text(p, v)),
+                ("on_behalf_of", &|c, p, v| c.text(p, v)),
                 ("entities", &|c, p, v| c.map(p, v, &|c, q, w| c.many(q, w, one), Some(Pat::Label))),
                 ("result", result),
             ],
@@ -1591,11 +1593,7 @@ impl C {
             return;
         }
         let k = kind.as_ref().and_then(|k| k.as_str());
-        if let Some(a @ J::Obj(_)) = x.get("action") {
-            if a.has("reason") && !a.has("action_kind") {
-                self.bad(path);
-            }
-        }
+        // D-159: a reason may be written on any action of an example.
         if x.has("steps") && kind.as_ref().map(|k| k.as_str() != Some("react")).unwrap_or(false) {
             self.bad(path);
         }
