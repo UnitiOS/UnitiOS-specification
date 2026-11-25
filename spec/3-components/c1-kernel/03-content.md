@@ -105,7 +105,7 @@
 | Approvals and proposals | Approval at once, later, and in advance (D-21) | C4 |
 | Documents | The meaning of files and attachments (D-34) | C4, navigating the archive |
 
-  These form the **configuration layer of the birth package** (D-54), the layer the mechanisms depend on; it cannot be uninstalled and may only grow (D-84). The **birth action installs the birth package**, with the founder as actor, so the properties for the founder and the time zone exist from the first action. Later versions follow the module lifecycle. Mechanism code depends on the **addresses** of these modules, which never disappear and never change meaning (CHANGE-6, CHANGE-7).
+  These form the **configuration layer of the birth package** (D-54), the layer the mechanisms depend on; it cannot be uninstalled and may only grow (D-84). The **birth action installs the birth package**, with the founder as actor — planned by C10 as every installation, recorded by C4 (D-163) — so the properties for the founder and the time zone exist from the first action. Later versions follow the module lifecycle. Mechanism code depends on the **addresses** of these modules, which never disappear and never change meaning (CHANGE-6, CHANGE-7).
 - **Which module set computes a question about a past time** is not the kernel's: it belongs to C3 and C10; decided by D-101: the set installed as known at *R* ([C3](../c3-evaluator.md#the-questions-that-can-be-asked); CF-05, CF-08).
 
 ### Example: one day in Nusantara

@@ -135,7 +135,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 | C7 | Identity | Authentication; maps a session to the client and the person (D-12) | The list of organisations and routing to the right kernel; the vault for secrets (D-27); secrets kept per kind of kernel (D-57); the vault and the login map move with a relocation and go with a destruction (D-58) |
 | ~~C8~~ | ~~Agent runtime~~ | Withdrawn by D-08. The ID is not reused | |
 | ~~C9~~ | ~~Change tracker~~ | Withdrawn by D-109: it owned nothing of its own; its duty joined C3. The ID is not reused | |
-| C10 | Module lifecycle | Draft → freezing → installation (D-23); owns the draft workspace and the freeze gate, the one judge (D-60) | The install plan for chained versions; the behaviour-change report and the list of outgoing effects shown before installing; writing the kernel's register of the number of values (D-46) |
+| C10 | Module lifecycle | Draft → freezing → installation (D-23); owns the draft workspace and the freeze gate, the one judge (D-60) | The install plan for chained versions; the behaviour-change report and the list of outgoing effects shown before installing; writing the kernel's register of the number of values (D-46); judging packages from any source before they enter a local store, and planning the birth's installation (D-163) |
 | C11 | Doors out | Delivers outgoing effects: calls to outside systems, waking an agent, e-mail — **only delivers** content released by C12 (*narrowed by D-110*; before, it ran the mappings and asked C3 for their content) | Fills the fields of the mapping (D-27); retries; never sends twice; refuses every effect from a scenario; uses only secrets registered for its kernel's kind (D-57) |
 | C12 | Read gate | Enforces who may read what, at every door — **decides every release of meaning out, to any reader** (*widened by D-110*) | Filters traces; the narrowest rights for agents (D-25); alone calls the evaluator for meaning out (D-107); the content of outgoing messages, with the recipient as reader; which part of the schema each reader sees; files and rejection records; an export, with the organisation as reader (D-110) |
 
@@ -310,7 +310,7 @@ Installation in three phases:
 | Crossing | Judge | Covers |
 |---|---|---|
 | **Facts in** | Write gate (C4) | Actions of people, agents, and outside systems; imports; a reaction's own actions; the cut of an installation (I-B2) |
-| **The model in** | Module lifecycle (C10) | Drafts, freezing, installing (I-B2) |
+| **The model in** | Module lifecycle (C10) | Drafts, freezing, installing — the birth's included; packages from any source entering a local store (I-B2, D-163) |
 | **Meaning out** | Read gate (C12) | Values and traces; reasons of rejection and error messages; the model read through the meta view; the schema of the doors per reader; files; rejection records; the content of outgoing messages; an export (I-B4) |
 
 **Three triggers** — a closed list:

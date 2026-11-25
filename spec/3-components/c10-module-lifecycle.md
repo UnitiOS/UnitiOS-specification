@@ -4,7 +4,44 @@
 
 ## Specification
 
-Nothing is decided in this file yet. What is already decided of the lifecycle stays where it was decided — [§2 Module lifecycle](../2-architecture.md#module-lifecycle) (D-23, D-24, D-39, D-66) and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts below take it up.
+### Concept and boundaries
+
+*(D-163)* Root question: **how does a change of meaning enter the model an organisation uses, without anything breaking silently?** Its role in one sentence, from the boundary review (D-110): **the one way in for changes to the model.**
+
+| The module lifecycle does | It does not (whose it is) |
+|---|---|
+| Keeps drafts in its workspace, changed only through closed steps (D-60) | Compile (C2; it asks) |
+| Judges freezing — the one judge (D-52, D-60) | Run examples or compute the impact (C3; it asks, doors 6 – 8) |
+| Hands a frozen version to C2's store, which re-checks integrity only (D-60) | Store versions (C2) |
+| **Judges a package from any source before it enters a local store** — the three checks of D-62: the fingerprint matches, the freeze record is complete, every module used is present or fetched with it | Record facts: the cut and the installation are recorded by C4 (D-23) |
+| Plans chained installs; runs the three phases of installing; shows the behaviour-change report and the outgoing effects before installing (D-23) | Decide who may read the model, a draft, or a report (C12) |
+| **Plans the installation of the birth action**, as of every installation; C4 records it, with the two exceptions of birth (D-41) | Hosting, review, and distribution in the community (Community OS, D-09); governance (D-24) |
+| Answers which module set a kernel uses at *R* or at order number *N* — the set resolver (D-65) | |
+
+**Seven disciplines**
+
+| # | Discipline | From |
+|---|---|---|
+| 1 | **The one way in for changes to the model.** Drafts, freezing, packages from outside, installing — the birth's included — all pass it. No side way: no editing the store, no change of a model that skips it | I-B2, D-110 |
+| 2 | **One judge.** The Studio, agents, and editors that want to check first call the same judge | D-52, D-66 |
+| 3 | **Mechanism, not policy.** The closed steps are code; which quality rules apply, and procedures, are content in modules | D-66, D-86, I-S4 |
+| 4 | **A floor that never depends on content.** The lifecycle works without the Studio, so a broken Studio version can always be replaced | D-66 |
+| 5 | **A person decides every move that binds.** Agents draft and propose; a person freezes and installs | D-23, D-24 |
+| 6 | **Nothing changes silently for a user.** An organisation moves to a new version only by its own installation, and sees its effects first | CHANGE-1, CHANGE-15, D-23 |
+| 7 | **The same wherever it runs** — in Community OS or in an organisation's own environment. Freezing needs the module's home; reading and installing do not | D-24, D-62 |
+
+**Tested on six cases** (26 Nov 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Finance, tax | A member freezes a tax module that uses another owner's finance module | ✓ Frozen at its home, Community OS, by the rules installed there (D-86). *Found:* a draft written in an organisation's environment must reach the home to be frozen — part F |
+| 2 | Sales | An organisation installs a new version of a sales module that sends messages | ✓ As decided (D-23, D-80, D-81, D-105) |
+| 3 | Any | An agent fixes a module through the Studio; a person freezes it | ✓ *Found:* whether freezing, like an approval (D-26), is never accepted through an agent's door — part C |
+| 4 | Any | A package from GitHub enters an organisation with no connection | ✓ once judged here; before, D-62 named the checks but not their judge, so the model could come in with none |
+| 5 | System | A broken version of the Studio is replaced | ✓ Through the floor (discipline 4) |
+| 6 | System | The birth action installs the birth package | ✓ once planned here; before, the birth installed past the lifecycle. Nothing is shown before it, since nothing is installed yet |
+
+What else is already decided of the lifecycle stays where it was decided — [§2 Module lifecycle](../2-architecture.md#module-lifecycle) (D-23, D-24, D-39, D-66) and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts below take it up.
 
 ## Open
 
@@ -14,7 +51,7 @@ Agreed by Fareza on 26 Nov 2026. One part at a time, closed with clear decisions
 
 | Part | Main question |
 |---|---|
-| **A. Concept, role, and boundaries** | What the lifecycle is and is not; its boundary with the graph; the floor that never depends on content (D-66) |
+| **A. Concept, role, and boundaries** | **Decided (D-163)**; see Specification |
 | **B. The draft workspace** | Who may read and change a draft; the closed list of draft operations; drafts made by agents |
 | **C. Freezing** | The freeze gate, the one judge: which rules judge a freeze, the mandatory quality rules, what freezing refuses |
 | **D. Quality** — *the graph's part E (D-91)* | Examples as contracts (`form/08`); the health of the graph (the PoC's six diagnoses, P2 §2.7, and what else is needed); mandatory quality rules apart from the Studio's advice; where the one judge sits |
@@ -40,6 +77,11 @@ Gathered when this file was created, so that the discussion starts from them. No
 | The evaluator's doors for the lifecycle: running examples, the impact of a change, preparing the next set | [C3 doors](c3-evaluator.md#the-evaluators-doors), doors 6 – 8 (D-105 – D-107) |
 | The cut through the write gate; a cut rejected after another cut is prepared again | [C4 special actions](c4-write-gate.md#special-actions) (D-96) |
 | Writing the kernel's register of the number of values | [C1 content](c1-kernel/03-content.md#relation-to-the-model) (D-46) |
+
+### From part A (D-163)
+
+- **For part C:** whether freezing, like an approval (D-26), is accepted only from a door a person uses directly, never through an agent's door.
+- **For part F:** a draft written in an organisation's environment must reach the module's home to be frozen; with publishing to Community OS.
 
 ### From the discussion of 26 Nov 2026 — modules building on one another
 
