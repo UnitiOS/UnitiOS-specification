@@ -277,7 +277,7 @@
 | 8 | "Door 10" could be the kernel's or the graph's | The kernel's door 10 |
 | 9 | "The stage where checking stopped" for reasons gathered | The stage of **each** reason, and where checking stopped if it stopped |
 | 10 | FACT-20 in an example kernel only implied | Stated: the gate enforces FACT-20 through the kinds of actor (D-94), so it is not checked there (CF-30) |
-| 11 | What the bare birth of an example kernel records | Only its installations: no organisation, founder, or system entity |
+| 11 | What the bare birth of an example kernel records | Only its installations: no organisation, founder, or system entity. *Kept by D-162:* so no defaults of settings either; an example states the settings it needs |
 
 **Consistency check** (4 Nov 2026). Six texts left behind by the decisions above were fixed: the stage in D-94's case 2; main path 1 in §2 (the frame, fences, and structure before constraints; the place and recorded time given at storing, D-97; the answer filtered, D-98); main path 4 (an approved proposal rejected is ended, D-94); the kernel's door for request keys (also rejection records, D-97); the note on "find the entity" (D-96); and the hand-offs to C6 gathered in its notes in §2. Every open question has its place: Q-25 in the joint session on storage and speed; Q-30 answered (D-96); the hand-offs noted in C5, C6, C7, C10, C12, the joint session, and the graph's Approvals.
 
