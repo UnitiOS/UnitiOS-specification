@@ -72,6 +72,43 @@
 | 5 | Payroll | A draft of payroll tried in a scenario by a person who may not read salaries | ✓ The scenario inherits the creator's rights; salaries stay closed |
 | 6 | Any | The person who started a draft leaves the organisation | ✓ The draft is the organisation's; an administrator takes it over |
 
+### Freezing
+
+*(D-165)* Root question: **when may a draft become a version that never changes again, and who decides?** Most of the checks were already decided, form by form, each in its four boxes; this part **assembles them into one gate** and closes three gaps.
+
+1. **The stages of the freeze gate:**
+
+| Stage | Content | From |
+|---|---|---|
+| **0. Admission** | The person holds "may freeze" and belongs to the module's owner account; at the module's home; the draft's base is the latest version; the draft is not empty | D-62, D-164; the PoC |
+| **1. Compiling** | No holes: every check of the forms at freezing — properties, rules, kinds of action (generic kinds only in the configuration layer), settings, reactions, mappings, read rules, workflows | D-68 – D-85 |
+| **2. Against the previous version** | Addresses never disappear (CHANGE-6); no change of meaning at an address (CHANGE-7); the kind of change computed, not stated (CHANGE-5); configuration modules only grow (D-84); widening of authority marked (D-80 – D-83) | The standard; D-84 |
+| **3. Per module set** | One version per module (CHANGE-16, D-77); no withdrawn version used (CHANGE-11); no cycle of reactions (D-80); every mapping and workflow a consequence names is found in the set (D-161). For an application: it holds every configuration module and changes no computed result (D-87) | The standard; D-77 – D-87 |
+| **4. Mandatory quality rules** | Those installed at the module's home (D-86): every setting has a rule on who may change it (D-79); the bounds of the rule language (D-160); the personal mark (point 3) | D-86 |
+| **5. Examples** | Every example passes with its module's own set (PROOF-6), those of accept and reject submitted through C4 in their example kernel (D-108); run again with every new version of a module used (PROOF-24); an example replaced because it failed reported as a behaviour change (PROOF-22) | The standard; D-108 |
+| **6. A person decides** | They see the differences as cards, the Studio's warnings, and the behaviour-change report; they freeze; the freeze record is stored with the authors of the draft (D-164) | D-23, D-61, D-86 |
+
+   **After admission, every finding is gathered**, not stopped at the first, so that an author sees every hole at once — as the write gate gathers (D-93). The Studio's warnings never refuse (D-86).
+2. **Freezing only from a door a person uses directly.** An agent may prepare everything and **ask** for freezing; the freezing counts only when the person confirms it from their own door — an app, a link — never through an agent's door, even with the person's token, as for approvals (D-26). Otherwise an agent holding a person's token could freeze in their name.
+3. **The personal mark** (CONCEPT-20, a MUST of the standard, its notation provisional, appendix A; the standard's vocabulary already states it):
+
+| Case | Rule |
+|---|---|
+| **A version frozen in the system** | Always required, by the mandatory quality rules (D-23, D-42) |
+| **A package frozen at another home** | Not judged again by our quality rules; only the three checks of integrity (D-163) |
+| **A property with no mark in such a package** — the standard's conformance modules among them | **Treated as personal**: closed unless opened (D-25). Conformance results do not change, since examples run without the read gate |
+
+**Tested on six cases** (26 Nov 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Trade | Nusantara freezes its private module with a credit rule | ✓ Its examples pass; the warning on an optional value not guarded is shown and does not refuse |
+| 2 | Any | An agent asks to freeze through MCP | ✓ Recorded only as a request; the person confirms in an app |
+| 3 | Finance | Version 4 of a community finance module removes an address | ✓ Refused at stage 2, naming the address |
+| 4 | Any | A module of the standard's conformance cases, with no personal mark, enters as a package | ✓ Accepted; its unmarked properties treated as personal |
+| 5 | Any | An application that leaves out Permissions | ✓ Refused at stage 3 |
+| 6 | Pricing | Two reactions of two authors set each other off | ✓ Refused at stage 3; the way out — a proposal, or once per day (D-80) |
+
 What else is already decided of the lifecycle stays where it was decided — [§2 Module lifecycle](../2-architecture.md#module-lifecycle) (D-23, D-24, D-39, D-66) and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts below take it up.
 
 ## Open
@@ -84,7 +121,7 @@ Agreed by Fareza on 26 Nov 2026. One part at a time, closed with clear decisions
 |---|---|
 | **A. Concept, role, and boundaries** | **Decided (D-163)**; see Specification |
 | **B. The draft workspace** | **Decided (D-164)**; see Specification |
-| **C. Freezing** | The freeze gate, the one judge: which rules judge a freeze, the mandatory quality rules, what freezing refuses |
+| **C. Freezing** | **Decided (D-165)**; see Specification |
 | **D. Quality** — *the graph's part E (D-91)* | Examples as contracts (`form/08`); the health of the graph (the PoC's six diagnoses, P2 §2.7, and what else is needed); mandatory quality rules apart from the Studio's advice; where the one judge sits |
 | **E. Installing** | The plan of chained installs; the three phases; what is shown before installing; proposals still pending |
 | **F. Modules in and out** | The form of a module package and the door to install it (D-13); publishing a module to Community OS |
@@ -111,7 +148,6 @@ Gathered when this file was created, so that the discussion starts from them. No
 
 ### From part A (D-163)
 
-- **For part C:** whether freezing, like an approval (D-26), is accepted only from a door a person uses directly, never through an agent's door.
 - **For part F:** a draft written in an organisation's environment must reach the module's home to be frozen; with publishing to Community OS.
 
 ### From part B (D-164)
@@ -125,7 +161,7 @@ Fareza asked how modules build on one another, seen from the user's side: a tax 
 | Point | Part |
 |---|---|
 | **The chain of versions** — a module names the exact version it uses (`form/07` §2.5), so when a base module moves on, every module using it must freeze a new version before an organisation can move | E. Installing |
-| **A slot and counting twice** — a replaceable part can already be written as an open computed property with one contribution per replacement module (`form/06` §2.11); two installed together count twice. *Proposed by Claude:* an application refused at freezing when a slot marked "one only" has two contributors | C. Freezing; D. Quality |
+| **A slot and counting twice** — a replaceable part can already be written as an open computed property with one contribution per replacement module (`form/06` §2.11); two installed together count twice. *Proposed by Claude:* an application refused at freezing when a slot marked "one only" has two contributors | D. Quality |
 | **Advice to authors** — leave seams for what differs per country or organisation (settings, open properties, a separate module); a warning when two modules compute the same thing on one concept | D. Quality (the Studio's advice, not a mandatory rule) |
 
 The stories of this discussion — finance and tax, swapping a module, the chain of versions — are candidate cases for the closing's paper test.
@@ -139,7 +175,7 @@ The stories of this discussion — finance and tax, swapping a module, the chain
 - **From the write gate (D-96, case 6):** a cut rejected because another cut entered since its preparation is prepared again automatically, and the person installing is told.
 - **From the write gate (D-93, case 5):** proposals still waiting for approval that a new version would affect are named in the behaviour-change report, since an approved proposal is checked with the module set in force at approval.
 - **From the evaluator (D-105, D-106):** the behaviour-change report gains the numbers of the impact on real data — computed by C3 in the background during preparation, complete or openly partial; in the same preparation C3 builds the kept values of the next set, ready at the cut.
-- **From the evaluator (D-108):** examples of the kinds accept and reject are submitted by C10 through C4 in their example kernel, and compared by the evaluator; the decision to install comes after the preparation, so that the impact report is seen first.
+- **From the evaluator (D-108):** the decision to install comes after the preparation, so that the impact report is seen first. *(Examples of accept and reject submitted through C4: in [Freezing](#freezing), D-165.)*
 - **From the crossings and triggers (D-110):** publishing a module to Community OS is the model going out — named outside the three crossings for now, to be placed here.
 - **From the evaluator (D-107):** C10 calls the evaluator's doors 6 – 8 (examples, impact, the next set) and door 4 for quality rules over the meta view of a draft; the impact and the next set's values are computed in one pass, and during the preparation the evaluator keeps both sets up to date; the impact report shown to the person installing passes C12.
-- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: refuse at freezing a consequence that names a mapping or a workflow not found in the set; a setting with no rule on who may change it; a generic kind outside the configuration layer; **when the personal mark is required** — the standard's own conformance modules leave it out, the mark being provisional (appendix A); which entity is "the organisation" that carries its settings; filling the responsible person of a workflow and the organisation's settings at installing; the installer's advance approval covering reactions, workflows, mappings, and their kinds; which modules are the organisation's own, for closings; the Studio's warning on a step of `iterate` that does not round; proposals pending when a new version is installed.
+- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: *(the checks at freezing and the personal mark: in [Freezing](#freezing), D-165)* which entity is "the organisation" that carries its settings; filling the responsible person of a workflow and the organisation's settings at installing; the installer's advance approval covering reactions, workflows, mappings, and their kinds; which modules are the organisation's own, for closings; the Studio's warning on a step of `iterate` that does not round; proposals pending when a new version is installed.
