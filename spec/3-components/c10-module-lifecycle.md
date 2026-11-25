@@ -41,6 +41,18 @@ Gathered when this file was created, so that the discussion starts from them. No
 | The cut through the write gate; a cut rejected after another cut is prepared again | [C4 special actions](c4-write-gate.md#special-actions) (D-96) |
 | Writing the kernel's register of the number of values | [C1 content](c1-kernel/03-content.md#relation-to-the-model) (D-46) |
 
+### From the discussion of 26 Nov 2026 — modules building on one another
+
+Fareza asked how modules build on one another, seen from the user's side: a tax module on someone else's finance module, and a conflict when the finance module already computes tax that does not fit. **Agreed:** how modules are cut, and where they leave seams, is for their authors and the community, not regulated by the system. What touches this component's mechanisms is placed in its parts — not decided:
+
+| Point | Part |
+|---|---|
+| **The chain of versions** — a module names the exact version it uses (`form/07` §2.5), so when a base module moves on, every module using it must freeze a new version before an organisation can move | E. Installing |
+| **A slot and counting twice** — a replaceable part can already be written as an open computed property with one contribution per replacement module (`form/06` §2.11); two installed together count twice. *Proposed by Claude:* an application refused at freezing when a slot marked "one only" has two contributors | C. Freezing; D. Quality |
+| **Advice to authors** — leave seams for what differs per country or organisation (settings, open properties, a separate module); a warning when two modules compute the same thing on one concept | D. Quality (the Studio's advice, not a mandatory rule) |
+
+The stories of this discussion — finance and tax, swapping a module, the chain of versions — are candidate cases for the closing's paper test.
+
 ### From the architecture discussion
 
 *Moved from [§2 Notes](../2-architecture.md#notes) when this file was created.*
