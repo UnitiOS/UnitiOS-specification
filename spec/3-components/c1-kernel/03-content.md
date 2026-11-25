@@ -101,7 +101,7 @@
 | Base module | Holds | Used by |
 |---|---|---|
 | System | The organisation, its founder, its time zone, the system entity (D-94), installations | Birth (D-54), C10 |
-| Permissions | Roles, who may install, recovery contacts; the constraint **"there is always at least one administrator"** (D-54) | C4, birth |
+| Permissions | Roles, who may install, who may draft and freeze the organisation's own modules (D-164), recovery contacts; the constraint **"there is always at least one administrator"** (D-54) | C4, birth |
 | Approvals and proposals | Approval at once, later, and in advance (D-21) | C4 |
 | Documents | The meaning of files and attachments (D-34) | C4, navigating the archive |
 

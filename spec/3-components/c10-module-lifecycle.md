@@ -41,6 +41,37 @@
 | 5 | System | A broken version of the Studio is replaced | ✓ Through the floor (discipline 4) |
 | 6 | System | The birth action installs the birth package | ✓ once planned here; before, the birth installed past the lifecycle. Nothing is shown before it, since nothing is installed yet |
 
+### The draft workspace
+
+*(D-164)* Root question: **before it is frozen, where does a change of meaning live, who may touch it, and how?**
+
+**Kept:** a draft is not a fact and is not referred to by other content (CHANGE-4); it lives in this component's workspace, compiled by C2 on demand, never stored as a version (D-60); it may be used in a scenario over real data (D-40, D-57), which inherits its creator's read permissions (D-25); an agent touches a draft only through the draft operations its workflow's "may do" names, and never freezes (D-83, D-89); expected results written by an agent stay proposals until a person confirms them (D-77); a developer may edit the document directly, since the judge is the same (D-61).
+
+1. **Several drafts of one module may exist at once.** Every draft names **its base** — the frozen version it starts from, or none for a new module. **At freezing, the base must be the latest version**; a draft overtaken by another freezing is refused, with the differences shown, and is brought up to date first — as a cut overtaken by another cut is prepared again (D-96).
+2. **Who may touch a draft:**
+
+| Matter | Rule |
+|---|---|
+| **Starting a draft** | Anyone, from any version they may read |
+| **The owner of a draft** | **The owner account of its module** — for a private module, the organisation, not the person who started it — so that a draft never leaves with a person, and an administrator can take it over |
+| **Reading and changing** | Its creator and the people they invite; the administrators of the owner account always |
+| **Rights within an organisation** | **"May draft"** and **"may freeze"** the organisation's own modules are content in the base module Permissions, like "who may install" (D-54) — mechanism, not policy (D-163, discipline 3) |
+| **A draft of another owner's module** | May be made, but **never frozen** by its maker — only the owner creates addresses under its name (ADDRESS-6); it may only be **offered to the owner** (how: part F) |
+
+3. **Who wrote it is recorded.** The freeze record names **the authors of the draft** — the people and agents who made its steps, an agent with the party it acted for — beside who froze it (CHANGE-3). Closes a hole: a complete record of who drafted, froze, and installed, required from day one (D-24, condition 3), had no place for who drafted.
+4. **The closed list of draft operations is derived from the forms**, never written by hand: for every kind of card (concept, property, choice list, rule, constraint, bridge, kind of action, reaction, mapping, read rule, workflow, example), **add, change, remove**; and a small set at the level of the module — start a draft, change the version of a module used, ask for its holes, run its examples, discard the draft. Removing what exists in the base is allowed in a draft and refused at freezing, since an address never disappears (CHANGE-6). The exact list is generated from the forms in implementation.
+
+**Tested on six cases** (26 Nov 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Sales | Two members of staff change version 3 of a sales module at once | ✓ The first freezes version 4; the second is refused, sees the differences, brings the draft up to date, and freezes version 5 |
+| 2 | Finance | A community member drafts a fix to another owner's finance module | ✓ The draft may be made, never frozen by its maker; offered to the owner (part F) |
+| 3 | Any | A person and the Studio's agent build a private module in a chat | ✓ The agent uses draft operations; its expected results stay proposals; both are named as authors |
+| 4 | Any | A developer edits the JSON document directly | ✓ The same judge; the developer named as author |
+| 5 | Payroll | A draft of payroll tried in a scenario by a person who may not read salaries | ✓ The scenario inherits the creator's rights; salaries stay closed |
+| 6 | Any | The person who started a draft leaves the organisation | ✓ The draft is the organisation's; an administrator takes it over |
+
 What else is already decided of the lifecycle stays where it was decided — [§2 Module lifecycle](../2-architecture.md#module-lifecycle) (D-23, D-24, D-39, D-66) and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts below take it up.
 
 ## Open
@@ -52,7 +83,7 @@ Agreed by Fareza on 26 Nov 2026. One part at a time, closed with clear decisions
 | Part | Main question |
 |---|---|
 | **A. Concept, role, and boundaries** | **Decided (D-163)**; see Specification |
-| **B. The draft workspace** | Who may read and change a draft; the closed list of draft operations; drafts made by agents |
+| **B. The draft workspace** | **Decided (D-164)**; see Specification |
 | **C. Freezing** | The freeze gate, the one judge: which rules judge a freeze, the mandatory quality rules, what freezing refuses |
 | **D. Quality** — *the graph's part E (D-91)* | Examples as contracts (`form/08`); the health of the graph (the PoC's six diagnoses, P2 §2.7, and what else is needed); mandatory quality rules apart from the Studio's advice; where the one judge sits |
 | **E. Installing** | The plan of chained installs; the three phases; what is shown before installing; proposals still pending |
@@ -83,6 +114,10 @@ Gathered when this file was created, so that the discussion starts from them. No
 - **For part C:** whether freezing, like an approval (D-26), is accepted only from a door a person uses directly, never through an agent's door.
 - **For part F:** a draft written in an organisation's environment must reach the module's home to be frozen; with publishing to Community OS.
 
+### From part B (D-164)
+
+- **For part F:** how a draft of another owner's module is offered to its owner.
+
 ### From the discussion of 26 Nov 2026 — modules building on one another
 
 Fareza asked how modules build on one another, seen from the user's side: a tax module on someone else's finance module, and a conflict when the finance module already computes tax that does not fit. **Agreed:** how modules are cut, and where they leave seams, is for their authors and the community, not regulated by the system. What touches this component's mechanisms is placed in its parts — not decided:
@@ -101,12 +136,10 @@ The stories of this discussion — finance and tax, swapping a module, the chain
 
 - **From paper test B (F5):** installing one module means freezing a new version of the application (D-87); a closed step "add to the application and install" would make it easy.
 - **From base modules (D-86):** whose rules judge a freeze — those installed at the module's home (Community OS for community modules, the organisation for private ones).
-- **From agent workflows (D-89):** the closed list of draft operations that a workflow's "may do" may name.
 - **From the write gate (D-96, case 6):** a cut rejected because another cut entered since its preparation is prepared again automatically, and the person installing is told.
 - **From the write gate (D-93, case 5):** proposals still waiting for approval that a new version would affect are named in the behaviour-change report, since an approved proposal is checked with the module set in force at approval.
 - **From the evaluator (D-105, D-106):** the behaviour-change report gains the numbers of the impact on real data — computed by C3 in the background during preparation, complete or openly partial; in the same preparation C3 builds the kept values of the next set, ready at the cut.
 - **From the evaluator (D-108):** examples of the kinds accept and reject are submitted by C10 through C4 in their example kernel, and compared by the evaluator; the decision to install comes after the preparation, so that the impact report is seen first.
-- **From the end-to-end scenario of the boundary review (7 Nov 2026), not decided:** who may read and change a draft. Read rules apply to the model installed, read through the meta view (D-82), while a draft lives in C10's workspace (D-60).
 - **From the crossings and triggers (D-110):** publishing a module to Community OS is the model going out — named outside the three crossings for now, to be placed here.
 - **From the evaluator (D-107):** C10 calls the evaluator's doors 6 – 8 (examples, impact, the next set) and door 4 for quality rules over the meta view of a draft; the impact and the next set's values are computed in one pass, and during the preparation the evaluator keeps both sets up to date; the impact report shown to the person installing passes C12.
 - *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: refuse at freezing a consequence that names a mapping or a workflow not found in the set; a setting with no rule on who may change it; a generic kind outside the configuration layer; **when the personal mark is required** — the standard's own conformance modules leave it out, the mark being provisional (appendix A); which entity is "the organisation" that carries its settings; filling the responsible person of a workflow and the organisation's settings at installing; the installer's advance approval covering reactions, workflows, mappings, and their kinds; which modules are the organisation's own, for closings; the Studio's warning on a step of `iterate` that does not round; proposals pending when a new version is installed.

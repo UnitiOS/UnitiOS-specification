@@ -207,7 +207,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 
 | Stage | Owner | Rule |
 |---|---|---|
-| **Draft** | C10 (C2 compiles it, D-60) | Freely editable; not a fact; not referred to by other content (CHANGE-4) |
+| **Draft** | C10 (C2 compiles it, D-60) | Freely editable; not a fact; not referred to by other content (CHANGE-4); several at once, each naming its base; owned by the module's owner account; its authors recorded at freezing ([C10](3-components/c10-module-lifecycle.md#the-draft-workspace), D-164) |
 | **Freezing** | C10 | Needs proof (examples pass) and a person; the result never changes (CHANGE-1) and records who froze it (CHANGE-3). A matter for the module's author |
 | **Installation** | C10, C4 | An event of the organisation that uses the module, recorded as a **fact in its kernel**, in the same order as all other actions; the actor is the person who installs |
 

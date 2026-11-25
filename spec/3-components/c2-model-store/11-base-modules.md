@@ -42,6 +42,7 @@ Two modules of the standard sit in the configuration layer; safe, since the stan
 | The kinds of action **"change a setting"** (D-79) and **"restore the previous value"** (D-76) | System |
 | **Kinds of action for acts the mechanisms record themselves** — starting a task, the decision to send, the result of sending (D-22, D-26, D-83) — added by D-89 | System |
 | **Default read rules** for the model and for outside parties (D-82) | Permissions |
+| The rights **"may draft"** and **"may freeze"** the organisation's own modules (D-164) | Permissions |
 | Proposals linked to their task, reaction, and subject; the advance approvals given by installers (D-80, D-81, D-83) | Approvals and proposals |
 
 - **Generic kinds of action** (extends D-71): "change a setting" and "restore the previous value" must serve **any** property; one kind per property would multiply MCP tools. A kind of action may have a part of the type **"which property"**, limited to "properties carrying the setting marker" or "any property"; since C4 must check it in a special way, **generic kinds exist only in the configuration layer**. *(D-159)* **Two more generic kinds: "correct a value" and "retract a value"**, for any property, a reason required — so that a typing mistake can be repaired by an agent, which acts only through kinds of action (D-71); an agent uses them only where its workflow lists them. With "merge entities" (D-96), given as written, the generic kinds are five.
