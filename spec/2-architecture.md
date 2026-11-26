@@ -227,7 +227,7 @@ Installation in three phases:
 *(D-24)* **Mechanism now, governance later.**
 
 - Decided now: the three stages; drafts are not facts; frozen versions never change; installation is a fact; freezing and installing by a person, with proof of approval; one version per module per organisation (CHANGE-16); **the lifecycle works the same wherever it runs** — in Community OS or in an organisation's own environment.
-- Postponed until the system runs: where a module or an application should be made; who may publish to the community and how it is reviewed; who keeps the shared vocabulary; mentors' holds, stakes, and revenue sharing; privacy of an organisation's applications. These rules can later be written as modules, for example in Community OS's own kernel.
+- Postponed until the system runs: where a module or an application should be made; who may publish to the community and how it is reviewed (the mechanism: D-168); who keeps the shared vocabulary; mentors' holds, stakes, and revenue sharing; privacy of an organisation's applications. These rules can later be written as modules, for example in Community OS's own kernel.
 - Conditions that keep the postponement safe: (1) no single place of authoring is assumed; (2) owner names are kept in a local list in v1 — *risk:* two organisations may use the same owner name and clash only when they share modules (ADDRESS-5 leaves registration to v0.2) — closed by D-39: owner names are accounts registered in Community OS; (3) a complete record from day one of who drafted, froze, installed, and derived what.
 *(D-39)* **Community OS and organisations around modules.**
 
@@ -354,7 +354,7 @@ Installation in three phases:
 | A file uploaded before its action | A waiting room, not yet testimony; an orphan file is removed ([C1](3-components/c1-kernel/01-concept.md), D-34); limits of size and rate at the door |
 | Technical logs for operators | Not meaning; they hold no personal values |
 | Relocation and backups | Move records that exist; no new content |
-| Publishing a module to Community OS | The model going out; placed when the module lifecycle (C10) is discussed |
+| Publishing a module to Community OS | *Placed by D-168:* **not a crossing of its own** — a person's decision on the sending side, and the model in at Community OS, judged by its C10 ([C10](3-components/c10-module-lifecycle.md#modules-in-and-out)) |
 
 **The paths, derived:**
 

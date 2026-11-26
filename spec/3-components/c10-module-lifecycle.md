@@ -188,6 +188,42 @@
 | 5 | Sales | A new version brings a commission setting with no default | ✓ Filled at installing; left empty, the commission shown as not computable |
 | 6 | Purchasing | A purchase proposal is waiting when a stricter purchasing version is installed | ✓ Named in the report and left waiting; the approver sees "would be rejected now" |
 
+### Modules in and out
+
+*(D-168)* Root question: **how does a module move between places — from GitHub into an organisation, from a laptop to its home, from an organisation to the community — without losing its trace, and without anything else leaving with it?**
+
+**Kept:** every module has **one home**, which gives its numbers — Community OS for a community module, the organisation's store for a private one; freezing needs the home, reading and installing do not (D-62); a package from any source enters a local store after three checks, judged here (D-62, D-163); downloading is not installing (D-39); the authenticity of a package — signatures — with security in §4 (Q-27); an export carries every module version used (D-41).
+
+1. **The module package and its door** (D-13, criterion 6):
+
+| Matter | Rule |
+|---|---|
+| **What a package holds** | One or more frozen versions, each **the module document and its freeze record**; the modules they use, or fetched later; the markers "deprecated" and "withdrawn" known when it was made, copied as at the home (D-62) |
+| **What it never holds** | **Drafts and facts** |
+| **One form for every way** | A download from Community OS, GitHub, a file carried by hand, and the export of a kernel |
+| **The door "bring in a package"** | From a file or an address: the three checks, then into the local store. **Installing stays a step of its own**, through "add a module" (D-167). A package holding a draft is refused at the door |
+
+2. **A draft goes home.** A draft may be **sent to its module's home**, naming its base and its authors (D-164):
+
+| Sent by | At the home |
+|---|---|
+| A person of the owner who may draft there | **A draft** in the workspace, frozen there as usual (D-165) |
+| Anyone else | **An offer to the owner**, who **accepts** it — it becomes the owner's draft, the sender named among its authors — or **declines** it with a reason; both recorded as facts at the home |
+
+   For a module whose home is an organisation, offers **wait in Community OS** until the organisation connects, so that an organisation opens no door from outside. How offers are reviewed — who judges, mentors — is governance (D-24).
+3. **Publishing is sending a package to Community OS; the home stays.** No new mechanism: later versions are frozen at the home and sent again; at Community OS the package is judged by its own C10 like any other, and whether it is listed in the catalog is Community OS's policy, governance later (D-24). **Only the module text and its freeze record leave**, never facts; examples holding real personal data are already refused at freezing (PROOF-9). Since a private module's text may show an organisation's logic, publishing needs the right **"may publish"**, content in Permissions like "may freeze" (D-164), and is decided by a person **from their own door**, after seeing what will leave (D-165, D-167). **Not a fourth crossing** (D-110): a person's decision on the sending side, and **the model in** on the receiving side, with its judge. *Not chosen:* moving the home to Community OS — it needs a way to hand over the numbers safely; a copy under a member's name — a new address, so that moving the organisation's facts to it is costly.
+
+**Tested on six cases** (27 Nov 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Any | A package from GitHub brought into an organisation with no connection | ✓ The three checks pass; into the local store; installed later through "add a module" |
+| 2 | Tax | Andi drafts his own tax module with no connection | ✓ Sent when connected; frozen at Community OS |
+| 3 | Finance | Budi fixes Andi's finance module | ✓ An offer; Andi accepts it, Budi named among the authors — or declines it with a reason |
+| 4 | Retail | Nusantara publishes its retail module | ✓ A package sent; the home stays Nusantara's; version 2 frozen there and sent again |
+| 5 | Any | A kernel exported | ✓ The versions it used in the same form of package |
+| 6 | Any | A package holding a draft | ✓ Refused at the door; a draft moves only by being sent to its home |
+
 What else is already decided of the lifecycle stays where it was decided — [§2 Module lifecycle](../2-architecture.md#module-lifecycle) (D-23, D-24, D-39, D-66) and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts below take it up.
 
 ## Open
@@ -203,7 +239,7 @@ Agreed by Fareza on 26 Nov 2026. One part at a time, closed with clear decisions
 | **C. Freezing** | **Decided (D-165)**; see Specification |
 | **D. Quality** — *the graph's part E (D-91)* | **Decided (D-166)**; see Specification |
 | **E. Installing** | **Decided (D-167)**; see Specification |
-| **F. Modules in and out** | The form of a module package and the door to install it (D-13); publishing a module to Community OS |
+| **F. Modules in and out** | **Decided (D-168)**; see Specification |
 | **Closing** | A blind paper test, a consistency check, and a comparison with this plan |
 
 ## Notes
@@ -225,14 +261,6 @@ Gathered when this file was created, so that the discussion starts from them. No
 | The cut through the write gate; a cut rejected after another cut is prepared again | [C4 special actions](c4-write-gate.md#special-actions) (D-96) |
 | Writing the kernel's register of the number of values | [C1 content](c1-kernel/03-content.md#relation-to-the-model) (D-46) |
 
-### From part A (D-163)
-
-- **For part F:** a draft written in an organisation's environment must reach the module's home to be frozen; with publishing to Community OS.
-
-### From part B (D-164)
-
-- **For part F:** how a draft of another owner's module is offered to its owner.
-
 ### From the discussion of 26 Nov 2026 — modules building on one another
 
 Fareza asked how modules build on one another, seen from the user's side: a tax module on someone else's finance module, and a conflict when the finance module already computes tax that does not fit. **Agreed:** how modules are cut, and where they leave seams, is for their authors and the community, not regulated by the system. Its points of mechanism are answered: the slot and the advice to authors in [Quality](#quality) (D-166) — the mark "at most one contribution", a tool authors may use; how modules are cut stays theirs; the chain of versions in [Installing](#installing) (D-167) — refused naming the module waited for, with the newest set that can be installed now.
@@ -241,7 +269,6 @@ The stories of this discussion — finance and tax, swapping a module, the chain
 
 ### From the architecture discussion
 
-*Moved from [§2 Notes](../2-architecture.md#notes) when this file was created. Answered and removed: in [Freezing](#freezing) (D-165) and [Installing](#installing) (D-167).*
+*Moved from [§2 Notes](../2-architecture.md#notes) when this file was created. Answered and removed: in [Freezing](#freezing) (D-165), [Installing](#installing) (D-167), and [Modules in and out](#modules-in-and-out) (D-168).*
 
-- **From the crossings and triggers (D-110):** publishing a module to Community OS is the model going out — named outside the three crossings for now, to be placed here.
 - *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: *(answered: the checks at freezing and the personal mark in [Freezing](#freezing), D-165; the organisation's entity, settings and the responsible person at installing, the advance approval, the organisation's own modules, and pending proposals in [Installing](#installing), D-167)* the Studio's warning on a step of `iterate` that does not round.
