@@ -153,6 +153,41 @@
 | 5 | Rental | A shop moves from Alex's rental module to RentPro | ✓ Alex's module stays installed, shown as "installed, not recording"; no orphaned fact |
 | 6 | Stock | A stock number wrong because of a wrong conversion of units | ✓ Health does **not** find it, nor promises to; the organisation's acceptance tests catch it |
 
+### Installing
+
+*(D-167)* Root question: **how does an organisation move to a new version without anything changing silently?**
+
+**Kept:** installing is a fact in the organisation's kernel, its actor the person who installs; three phases — preparation beside the old set, one cut, clean-up (D-23, D-109); the behaviour-change report and every outgoing effect shown before installing, the effects of door 38 apart (D-23, D-80 – D-83); the numbers of the impact on real data, computed by C3 in the background with the kept values of the next set, in one pass, complete or openly partial, passing C12 (D-105 – D-107); the decision after the preparation (D-108); the defaults of settings recorded in the installation action (D-79); one version per module (CHANGE-16); the cut names the state its preparation was built on, and an old violation of a new constraint does not block and is reported apart (D-96); **a module whose content is used by recorded facts is never uninstalled** (CHANGE-17).
+
+1. **The way to install.** Installing is always freezing a new version of the application and installing it (D-87). So that this is easy:
+   - **Three closed steps** make the application's next draft from the installed one: **add a module**, **move a module to a version**, **remove a module**. C10 computes the plan of chained installs — every version that must change with it (door 37).
+   - **Freezing the application and installing it are one confirmation**, by a person who holds both "may freeze" (D-164) and "who may install" (D-54), **from a door that person uses directly** — never through an agent's door, as for freezing (D-165) and approvals (D-26). An agent may prepare and propose; it never installs.
+   - **When the chain is not ready** — a module of another author has no version using the new one — the install is refused, naming the module waited for (D-23), and the plan shows **the newest set that can be installed now**.
+   - Removing a module whose content is used by recorded facts is refused, naming it (CHANGE-17); it stays installed, and health shows it as "installed, not recording" (D-166).
+2. **What the person sees before deciding** — beside what is kept above:
+
+| Added | Rule |
+|---|---|
+| **Settings with no value** | A new setting with no default and no fact may be filled in the installation action itself. Left empty, a rule reading it is honestly not computable (D-102) |
+| **The responsible person of a workflow** | By default the installer (D-26, D-89); another may be named in the installation action, kept as a setting |
+| **Proposals still waiting** | Those the new version would affect are named in the report and **not cancelled**; an approver later sees "would be rejected now" (D-93, D-94), since an approved proposal is checked with the set in force at approval |
+
+3. **The advance approval is per module version.** The person who installs a version of a module gives the advance approval for its reactions, the direct actions of its workflows within their limits (D-95), and its incoming mappings and their kinds of action (D-81) — while that version is installed. **A module not changed by an installation keeps the approval of the person who installed its version.** So a handover when a person leaves (C7) names exactly the versions they installed.
+4. **A cut overtaken by another cut** is prepared again automatically, and **the person is asked again**, shown what changed (D-96). A person always decides on the latest effects; it happens rarely.
+
+**Two points made precise** (promises of D-161): settings for the whole organisation are recorded on **the organisation's own entity**, recorded at birth (D-85, D-88); **the organisation's own modules** — where closing read rules may be written (D-82) — are those whose owner is the organisation's account (D-39).
+
+**Tested on six cases** (27 Nov 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Sales | Nusantara installs a sales version that sends messages | ✓ The outgoing effects seen first; Sari installs; the advance approval of the sales reactions hers only |
+| 2 | Finance, tax | Finance v3 is released; Andi's tax module still uses v2 | ✓ Refused, naming Andi's tax; the plan shows staying at v2; once Andi freezes a tax version using v3, the install goes through |
+| 3 | System | Budi and Eva install at the same time | ✓ Budi's cut prepared again; Budi asked again, shown the differences |
+| 4 | Rental | A shop removes Alex's rental module after moving to RentPro | ✓ Refused, its facts use it; it stays installed |
+| 5 | Sales | A new version brings a commission setting with no default | ✓ Filled at installing; left empty, the commission shown as not computable |
+| 6 | Purchasing | A purchase proposal is waiting when a stricter purchasing version is installed | ✓ Named in the report and left waiting; the approver sees "would be rejected now" |
+
 What else is already decided of the lifecycle stays where it was decided — [§2 Module lifecycle](../2-architecture.md#module-lifecycle) (D-23, D-24, D-39, D-66) and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts below take it up.
 
 ## Open
@@ -167,7 +202,7 @@ Agreed by Fareza on 26 Nov 2026. One part at a time, closed with clear decisions
 | **B. The draft workspace** | **Decided (D-164)**; see Specification |
 | **C. Freezing** | **Decided (D-165)**; see Specification |
 | **D. Quality** — *the graph's part E (D-91)* | **Decided (D-166)**; see Specification |
-| **E. Installing** | The plan of chained installs; the three phases; what is shown before installing; proposals still pending |
+| **E. Installing** | **Decided (D-167)**; see Specification |
 | **F. Modules in and out** | The form of a module package and the door to install it (D-13); publishing a module to Community OS |
 | **Closing** | A blind paper test, a consistency check, and a comparison with this plan |
 
@@ -200,24 +235,13 @@ Gathered when this file was created, so that the discussion starts from them. No
 
 ### From the discussion of 26 Nov 2026 — modules building on one another
 
-Fareza asked how modules build on one another, seen from the user's side: a tax module on someone else's finance module, and a conflict when the finance module already computes tax that does not fit. **Agreed:** how modules are cut, and where they leave seams, is for their authors and the community, not regulated by the system. What touches this component's mechanisms is placed in its parts — not decided. *(The slot and the advice to authors: answered in [Quality](#quality), D-166 — the mark "at most one contribution" a tool authors may use; how modules are cut stays theirs.)*
-
-| Point | Part |
-|---|---|
-| **The chain of versions** — a module names the exact version it uses (`form/07` §2.5), so when a base module moves on, every module using it must freeze a new version before an organisation can move | E. Installing |
+Fareza asked how modules build on one another, seen from the user's side: a tax module on someone else's finance module, and a conflict when the finance module already computes tax that does not fit. **Agreed:** how modules are cut, and where they leave seams, is for their authors and the community, not regulated by the system. Its points of mechanism are answered: the slot and the advice to authors in [Quality](#quality) (D-166) — the mark "at most one contribution", a tool authors may use; how modules are cut stays theirs; the chain of versions in [Installing](#installing) (D-167) — refused naming the module waited for, with the newest set that can be installed now.
 
 The stories of this discussion — finance and tax, swapping a module, the chain of versions — are candidate cases for the closing's paper test.
 
 ### From the architecture discussion
 
-*Moved from [§2 Notes](../2-architecture.md#notes) when this file was created.*
+*Moved from [§2 Notes](../2-architecture.md#notes) when this file was created. Answered and removed: in [Freezing](#freezing) (D-165) and [Installing](#installing) (D-167).*
 
-- **From paper test B (F5):** installing one module means freezing a new version of the application (D-87); a closed step "add to the application and install" would make it easy.
-- **From base modules (D-86):** whose rules judge a freeze — those installed at the module's home (Community OS for community modules, the organisation for private ones).
-- **From the write gate (D-96, case 6):** a cut rejected because another cut entered since its preparation is prepared again automatically, and the person installing is told.
-- **From the write gate (D-93, case 5):** proposals still waiting for approval that a new version would affect are named in the behaviour-change report, since an approved proposal is checked with the module set in force at approval.
-- **From the evaluator (D-105, D-106):** the behaviour-change report gains the numbers of the impact on real data — computed by C3 in the background during preparation, complete or openly partial; in the same preparation C3 builds the kept values of the next set, ready at the cut.
-- **From the evaluator (D-108):** the decision to install comes after the preparation, so that the impact report is seen first. *(Examples of accept and reject submitted through C4: in [Freezing](#freezing), D-165.)*
 - **From the crossings and triggers (D-110):** publishing a module to Community OS is the model going out — named outside the three crossings for now, to be placed here.
-- **From the evaluator (D-107):** C10 calls the evaluator's doors 6 – 8 (examples, impact, the next set) and door 4 for quality rules over the meta view of a draft; the impact and the next set's values are computed in one pass, and during the preparation the evaluator keeps both sets up to date; the impact report shown to the person installing passes C12.
-- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: *(the checks at freezing and the personal mark: in [Freezing](#freezing), D-165)* which entity is "the organisation" that carries its settings; filling the responsible person of a workflow and the organisation's settings at installing; the installer's advance approval covering reactions, workflows, mappings, and their kinds; which modules are the organisation's own, for closings; the Studio's warning on a step of `iterate` that does not round; proposals pending when a new version is installed.
+- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: *(answered: the checks at freezing and the personal mark in [Freezing](#freezing), D-165; the organisation's entity, settings and the responsible person at installing, the advance approval, the organisation's own modules, and pending proposals in [Installing](#installing), D-167)* the Studio's warning on a step of `iterate` that does not round.
