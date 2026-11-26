@@ -69,7 +69,7 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `property` | `type` (a value type), `personal`; the system's: `setting`, `default` ([below](../../../test/Q-15-module-format/format.md#the-mark-for-settings)) |
 | `choice_list` | `kind` (`open`, `closed`, `code`), `choices` (a list, in order); the system's: `ordered` ([below](../../../test/Q-15-module-format/format.md#ordered-choices)) |
 | `choice` | `list` — the open list of another owner it is added to |
-| `computed` | `concept`, `parameters`, `result` (a value type), `open`, `personal`, `formula`. *(D-160)* `personal` is stated as on a property; the compiler refuses "not personal" where the formula passes a personal value on unchanged — read directly, through a branch, or joined into a text; a value worked out of many, as a sum or a count, is not personal |
+| `computed` | `concept`, `parameters`, `result` (a value type), `open` (*D-166:* with an optional mark **at most one contribution**), `personal`, `formula`. *(D-160)* `personal` is stated as on a property; the compiler refuses "not personal" where the formula passes a personal value on unchanged — read directly, through a branch, or joined into a text; a value worked out of many, as a sum or a count, is not personal |
 | `helper` | `concept` (if it has one), `parameters`, `result`, `formula` |
 | `constraint` | `concept`, `message` (by language), `formula` |
 | `contribution` | `to` (`concept` and `property`), `formula` |

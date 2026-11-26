@@ -83,9 +83,9 @@
 | **0. Admission** | The person holds "may freeze" and belongs to the module's owner account; at the module's home; the draft's base is the latest version; the draft is not empty | D-62, D-164; the PoC |
 | **1. Compiling** | No holes: every check of the forms at freezing — properties, rules, kinds of action (generic kinds only in the configuration layer), settings, reactions, mappings, read rules, workflows | D-68 – D-85 |
 | **2. Against the previous version** | Addresses never disappear (CHANGE-6); no change of meaning at an address (CHANGE-7); the kind of change computed, not stated (CHANGE-5); configuration modules only grow (D-84); widening of authority marked (D-80 – D-83) | The standard; D-84 |
-| **3. Per module set** | One version per module (CHANGE-16, D-77); no withdrawn version used (CHANGE-11); no cycle of reactions (D-80); every mapping and workflow a consequence names is found in the set (D-161). For an application: it holds every configuration module and changes no computed result (D-87) | The standard; D-77 – D-87 |
+| **3. Per module set** | One version per module (CHANGE-16, D-77); no withdrawn version used (CHANGE-11); no cycle of reactions (D-80); every mapping and workflow a consequence names is found in the set (D-161); a property marked "at most one contribution" has at most one (D-166). For an application: it holds every configuration module and changes no computed result (D-87) | The standard; D-77 – D-87 |
 | **4. Mandatory quality rules** | Those installed at the module's home (D-86): every setting has a rule on who may change it (D-79); the bounds of the rule language (D-160); the personal mark (point 3) | D-86 |
-| **5. Examples** | Every example passes with its module's own set (PROOF-6), those of accept and reject submitted through C4 in their example kernel (D-108); run again with every new version of a module used (PROOF-24); an example replaced because it failed reported as a behaviour change (PROOF-22) | The standard; D-108 |
+| **5. Examples** | Every expected result confirmed by a person or an independent session (D-166); every example passes with its module's own set (PROOF-6), those of accept and reject submitted through C4 in their example kernel (D-108); run again with every new version of a module used (PROOF-24); an example replaced because it failed reported as a behaviour change (PROOF-22) | The standard; D-108 |
 | **6. A person decides** | They see the differences as cards, the Studio's warnings, and the behaviour-change report; they freeze; the freeze record is stored with the authors of the draft (D-164) | D-23, D-61, D-86 |
 
    **After admission, every finding is gathered**, not stopped at the first, so that an author sees every hole at once — as the write gate gathers (D-93). The Studio's warnings never refuse (D-86).
@@ -109,6 +109,50 @@
 | 5 | Any | An application that leaves out Permissions | ✓ Refused at stage 3 |
 | 6 | Pricing | Two reactions of two authors set each other off | ✓ Refused at stage 3; the way out — a proposal, or once per day (D-80) |
 
+### Quality
+
+*(D-166)* Root question: **how do we know a graph is good, and who says so when it is not?** This part is also **the graph's part E** (D-91).
+
+**Kept:** examples are proof, contract, and teaching material (D-77; `form/08` §2.7); the mandatory quality rules apart from the Studio's advice, both inside the one judge (D-86); an agent never proves itself (D-77); the map of coverage through the meta view (D-73, D-77). **Lesson of the PoC:** its health report meant something only when read against one installed set, its readers included mechanisms, not only rules, and over a month of data **it found no wrong number** — people found them (`PoC/DESIGN_NOTES.md` §8.4; `PoC/archived/COMPOSITION_EXPERIMENT.md`).
+
+1. **Three layers of quality:**
+
+| Layer | What it is | Refuses? |
+|---|---|---|
+| **Mandatory** — the mandatory quality rules, configuration layer (D-86) | Rules that must hold everywhere | **Yes**, at freezing (stage 4, D-165) |
+| **Advice** — the Studio (D-86) | Warnings to the author | No |
+| **Health** — the graph in use | Measures read **against one installed set and its facts**; content in the Studio, over the meta view and the kernel together (D-73; C3, two sources in one formula), never code | **Never** |
+
+   **The correctness of numbers comes only from examples** — a module's examples, and the organisation's acceptance tests (D-77). Health shows only what is dead or lagging; it does not promise to find a wrong number.
+2. **The health measures of v1** — the PoC's six, adapted, and three of the system's own. Content of the Studio, so the list grows without a new version of the system:
+
+| Measure | Meaning in the system | From the PoC |
+|---|---|---|
+| **Never filled, never read** | A property no fact fills and no rule or mechanism reads — a problem | Dead term, split in two |
+| **Filled, not read by rules** | Information only: a date or a label is read by people (in the PoC this list grew too long to use) | Dead term, split in two |
+| **Never filled** | A property no fact ever fills | Empty column |
+| **Empty concept** | A concept with no entity in the kernel | Empty class |
+| **Not written by any kind of action** | A concept or property that no kind of action of the set writes | Replaces the unfilled role |
+| **Lagging version** | A newer version exists, or the version used is deprecated or withdrawn | Lagging pin |
+| **Installed, not recording** | A module still installed whose properties no new fact uses. Replaces the orphaned fact, **which cannot happen**: a module whose facts exist is never uninstalled | Replaces the orphaned fact |
+| **A reaction not computable** | A reaction whose condition is not computable for some entity | New |
+| **A rule with no example** | The map of coverage (D-77) | New |
+| **A concept open to no one** | No read rule opens it (D-82) | New |
+
+3. **Who confirms an expected result.** Every example records **who confirmed its expected result**: a person, or **an independent session that does not see the rule** (as the PoC's "accountant"). **Freezing is refused** while any active example has an expected result written by an agent alone (stage 5, D-165). Without this, one agent could write a rule and its proof.
+4. **A slot: "at most one contribution"** — an **extension of the system** (`form/06` §2.11 has no such mark). An open computed property may carry the mark **at most one contribution**; a module set with two contributors to such a property is **refused at freezing** (stage 3, D-165), naming both modules. With it, a replaceable part — a tax computed by one of several modules — is written safely, and two installed together never count twice. **A tool authors may use, not a rule on how modules are cut** (the discussion of 26 Nov 2026). As closing an open property is refused (`form/06` §2.11), adding the mark to an open property in a later version is refused at stage 2; removing it is allowed. Proved by examples, then proposed to the standard (CF-44).
+
+**Tested on six cases** (27 Nov 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Finance, tax | Andi's finance module with tax as a slot marked "at most one" | ✓ An organisation chooses Andi's tax or Budi's |
+| 2 | Finance, tax | An organisation puts both tax modules in its application | ✓ Refused when the application is frozen, naming both modules |
+| 3 | Pricing | The Studio's agent writes a discount rule and its examples | ✓ Freezing refused until a person confirms the expected results |
+| 4 | Trade | Nusantara after a month of use | ✓ Document dates shown as information, not a problem; one empty concept seen |
+| 5 | Rental | A shop moves from Alex's rental module to RentPro | ✓ Alex's module stays installed, shown as "installed, not recording"; no orphaned fact |
+| 6 | Stock | A stock number wrong because of a wrong conversion of units | ✓ Health does **not** find it, nor promises to; the organisation's acceptance tests catch it |
+
 What else is already decided of the lifecycle stays where it was decided — [§2 Module lifecycle](../2-architecture.md#module-lifecycle) (D-23, D-24, D-39, D-66) and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts below take it up.
 
 ## Open
@@ -122,7 +166,7 @@ Agreed by Fareza on 26 Nov 2026. One part at a time, closed with clear decisions
 | **A. Concept, role, and boundaries** | **Decided (D-163)**; see Specification |
 | **B. The draft workspace** | **Decided (D-164)**; see Specification |
 | **C. Freezing** | **Decided (D-165)**; see Specification |
-| **D. Quality** — *the graph's part E (D-91)* | Examples as contracts (`form/08`); the health of the graph (the PoC's six diagnoses, P2 §2.7, and what else is needed); mandatory quality rules apart from the Studio's advice; where the one judge sits |
+| **D. Quality** — *the graph's part E (D-91)* | **Decided (D-166)**; see Specification |
 | **E. Installing** | The plan of chained installs; the three phases; what is shown before installing; proposals still pending |
 | **F. Modules in and out** | The form of a module package and the door to install it (D-13); publishing a module to Community OS |
 | **Closing** | A blind paper test, a consistency check, and a comparison with this plan |
@@ -156,13 +200,11 @@ Gathered when this file was created, so that the discussion starts from them. No
 
 ### From the discussion of 26 Nov 2026 — modules building on one another
 
-Fareza asked how modules build on one another, seen from the user's side: a tax module on someone else's finance module, and a conflict when the finance module already computes tax that does not fit. **Agreed:** how modules are cut, and where they leave seams, is for their authors and the community, not regulated by the system. What touches this component's mechanisms is placed in its parts — not decided:
+Fareza asked how modules build on one another, seen from the user's side: a tax module on someone else's finance module, and a conflict when the finance module already computes tax that does not fit. **Agreed:** how modules are cut, and where they leave seams, is for their authors and the community, not regulated by the system. What touches this component's mechanisms is placed in its parts — not decided. *(The slot and the advice to authors: answered in [Quality](#quality), D-166 — the mark "at most one contribution" a tool authors may use; how modules are cut stays theirs.)*
 
 | Point | Part |
 |---|---|
 | **The chain of versions** — a module names the exact version it uses (`form/07` §2.5), so when a base module moves on, every module using it must freeze a new version before an organisation can move | E. Installing |
-| **A slot and counting twice** — a replaceable part can already be written as an open computed property with one contribution per replacement module (`form/06` §2.11); two installed together count twice. *Proposed by Claude:* an application refused at freezing when a slot marked "one only" has two contributors | D. Quality |
-| **Advice to authors** — leave seams for what differs per country or organisation (settings, open properties, a separate module); a warning when two modules compute the same thing on one concept | D. Quality (the Studio's advice, not a mandatory rule) |
 
 The stories of this discussion — finance and tax, swapping a module, the chain of versions — are candidate cases for the closing's paper test.
 
