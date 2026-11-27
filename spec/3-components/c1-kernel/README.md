@@ -335,6 +335,7 @@ Checked by Claude against the sources named, on 13 Nov 2026. Facts, not decision
 - **Storing one at a time, checking in parallel, hot items:** decided in [C4](../c4-write-gate.md#order-and-actions-at-the-same-time) (D-97), from this paper test (X1). Left to the joint session: the grain of the read set, when hot items are queued, and the numbers. *D-155:* the grain stays as decided (D-97); when hot items are queued is set in implementation.
 - **Load notes:** a backdated change of a setting re-checks many actions only through constraints on state that read it; approval rules read the action and are checked only for the entities it touches (D-79); long histories per entity (insurance policies living for years) matter for indexes; reading through a long-lived scenario layer has a cost; backdated actions have wide read sets and collide more often (D-97, case 2).
 - **Testing needs synthetic data**, since a test kernel never copies real data.
+- **Identifiers of entities moved to another kernel** (selling a subsidiary, D-38): may they stay the same? Touches the standard's open question on entities across organisations (CF-16). *Moved from C2 by D-171.*
 
 ### From closing the graph's part C (2 Nov 2026)
 

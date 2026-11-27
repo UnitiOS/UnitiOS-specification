@@ -20,6 +20,7 @@ The specification of the component, one file per part, in reading order. *Split 
 | [`10-agent-workflows.md`](10-agent-workflows.md) | [Agent workflows](10-agent-workflows.md#agent-workflows) |
 | [`11-base-modules.md`](11-base-modules.md) | [Base modules, the application, and the birth package](11-base-modules.md#base-modules-the-application-and-the-birth-package) |
 | [`12-module-text-format.md`](12-module-text-format.md) | [The format of the module text](12-module-text-format.md#specification), the base: principles, the document, values, cards, formulas, examples, one writing and the fingerprint *(D-152)* |
+| [`13-closing.md`](13-closing.md) | [Closing](13-closing.md#closing); [Load map](13-closing.md#load-map) *(D-171)* |
 
 ## Open
 
@@ -34,9 +35,7 @@ How does an agent understand the organisation's logic as a whole and propose imp
 Where: inputs to the shape now (B2 readable by a language model, B5 doors for agents); reading and building in part D, with C6 (D-91); the draft side in C10; then **one paper test of the whole loop** — *moved by D-170:* with part D (agents), where reading and building are discussed — to show it is assembled from the mechanisms with no special one (D-05).
 
 
-### Q-35 — Whether an ended task still reads
-
-Found by the blind check of step 3 of the joint session (D-137). When an agent's task has ended or expired, may the agent still read what its workflow's "may see" opens? Two readings: **closed** — the task is over, nothing more is possible; **open** — the life of a task is a limit on actions, judged at stage 3 of the write gate, and reading follows "may see" only. D-83 says only that later actions are refused (case 1); the draft's rule that a task is alive up to its end, not at it, stands with the limits. Two examples of the draft (`demo.purchasing`, `demo.tuning`) expect *closed*, and the blind reader chose the same, unsure. Where: [the agent workflow](10-agent-workflows.md); it touches C12, which enforces what is read, and C7, which knows tasks.
+*Moved by D-171:* Q-35, whether an ended task still reads, to [§2 Open](../../2-architecture.md#open), for the read gate (C12).
 
 ### Discussion plan
 
@@ -92,7 +91,7 @@ Precedents (checked 30 Oct 2026): Salesforce's metadata-driven kernel and its me
 
 **E. Quality** — **done (D-166)**, as part D of [C10's discussion plan](../c10-module-lifecycle.md#discussion-plan): [Quality](../c10-module-lifecycle.md#quality). *Before: with C10 module lifecycle (D-91).* Examples as contracts (`form/08`); health of the graph (the PoC's six diagnoses, P2 §2.7, and what else is needed); where the one judge sits, and the boundary with C10.
 
-**F. Load and closing** — *load and technology in the joint session on storage and speed with C1 and C3, by its [plan](../c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed) (D-111), parts S2, S3, and S8; closing after part E (D-91); *D-170:* next, right after C10's closing.* Load map (D-49); **technology** (graph database or structures in memory — *since D-121:* structures in memory, no graph database, in [part S3](../c1-kernel/README.md#result-of-part-s3--two-stacks-to-measure); *since D-127:* the module text in JSON and the compiler in the language of the core, in [02 shape](02-shape.md#module-text), with a small compiler tested in the session's prototype, in [part S4](../c1-kernel/README.md#result-of-part-s4--the-test-bench); where the store lives; measured where needed); what the PoC leaves (the file store, the seal, the transcript, the computed catalog); minimal mechanical tests; recording. *D-155:* load and technology **done** in the joint session ([C1 closing](../c1-kernel/06-closing.md#closing)); the closing after part E stays.
+**F. Load and closing** — *load and technology in the joint session on storage and speed with C1 and C3, by its [plan](../c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed) (D-111), parts S2, S3, and S8; closing after part E (D-91); *D-170:* next, right after C10's closing.* Load map (D-49); **technology** (graph database or structures in memory — *since D-121:* structures in memory, no graph database, in [part S3](../c1-kernel/README.md#result-of-part-s3--two-stacks-to-measure); *since D-127:* the module text in JSON and the compiler in the language of the core, in [02 shape](02-shape.md#module-text), with a small compiler tested in the session's prototype, in [part S4](../c1-kernel/README.md#result-of-part-s4--the-test-bench); where the store lives; measured where needed); what the PoC leaves (the file store, the seal, the transcript, the computed catalog); minimal mechanical tests; recording. *D-155:* load and technology **done** in the joint session ([C1 closing](../c1-kernel/06-closing.md#closing)); the closing after part E stays. **Closed (D-171)**, 28 Nov 2026: [Closing](13-closing.md#closing) — where the store lives, the load map, two points of the format, proposals kept as facts, seven texts aligned. **The graph is closed, except part D.**
 
 **Not graph topics** — parked when they come up: the procedures of drafting, freezing, and installing (C10); running rules (C3); tracking changes at run time (C3, D-109; C9 withdrawn); enforcing read rules (C12); the detail of generating the API and MCP (C6); governance of the community (D-24).
 
@@ -102,7 +101,7 @@ Precedents (checked 30 Oct 2026): Salesforce's metadata-driven kernel and its me
 
 ### The module text — what is left (D-152)
 
-- **Open points of the format** (from the draft): (1) units are spelled as the notation spells them (`day`), not by their code in the list of units (`d`); (2) lists whose order means nothing — the bridges of a card, the facts a call records — are kept as written, so two orders give two fingerprints; a rule of one order would close it; (3) the view for agents belongs to part D ([Q-03](#q-03--which-form-of-the-model-is-given-to-agents)).
+- **Open points of the format** (from the draft): the view for agents belongs to part D ([Q-03](#q-03--which-form-of-the-model-is-given-to-agents)). *The spelling of units and the order of lists whose order means nothing were decided by D-171* ([format](12-module-text-format.md)).
 - **The holes of the system's forms stay in the draft**, not copied (*changes D-135*, which moved them to the components that own them); each owner has one line pointing to its own. For the graph: [the mark for settings and the kind of action](../../../test/Q-15-module-format/format.md#holes-of-the-systems-forms) and [the extensions of the rule language](../../../test/Q-15-module-format/format.md#holes-of-the-extensions), taken up at the paper test across the main paths — decided by D-159 and D-160, or pointed to their owners, and the two forms entered the specification (D-161); [the agent workflow](../../../test/Q-15-module-format/format.md#holes-of-the-agent-workflow), with part D.
 
 ### Root questions — starting point for part B (30 Oct 2026)
@@ -142,14 +141,6 @@ Proposed by Claude and agreed by Fareza as the starting point, not as a decision
 
   Agents reason on the model graph, then ask the system to compute an answer from the facts, with its trace (CALC-44).
 - Standard: `form/02`, `form/04`, `form/05`, `form/07`, `appendix/A-notation.md`.
-
-### From the kernel–graph paper test
-
-- **Identifiers of entities moved to another kernel** (selling a subsidiary, D-38): may they stay the same? Touches the standard's open question on entities across organisations (CF-16).
-
-### From the write gate (3 Nov 2026)
-
-- **Approvals and proposals (D-98, case 6):** a proposal keeps its proposed facts in a form that keeps the marks of their properties (personal data among them), so that redaction reaches them — never as one block of text.
 
 ### Understanding the graph (29 Oct 2026)
 

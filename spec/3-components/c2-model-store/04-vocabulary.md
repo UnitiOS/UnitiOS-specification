@@ -69,7 +69,7 @@ Three goal questions: **held?** yes — the three gaps each have a way; **easy?*
 | Parts given by the caller | The order; a note (may be empty) |
 | Fixed facts stated | Status = approved |
 
-**Generic kinds of action** (added by D-85): a part of the type "which property", limited to settings or to any property — only in the configuration layer ("change a setting", "restore the previous value").
+**Generic kinds of action** (added by D-85): a part of the type "which property", limited to settings or to any property — only in the configuration layer ("change a setting", "restore the previous value"). *D-171:* five since D-159 and D-96 — "correct a value", "retract a value", and "merge entities" added — listed in [base modules](11-base-modules.md#base-modules-the-application-and-the-birth-package); the form of a kind of action as written: [the module text format](12-module-text-format.md#the-kind-of-action) (D-161).
 
 **Repeating parts** (added by D-81): a part given by the caller may be a **repeating group** with parts of its own — the lines of an order — for incoming mappings and MCP tools alike.
 

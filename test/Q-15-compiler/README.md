@@ -81,7 +81,7 @@ A fresh agent, with no context of the discussion, answered 140 blanks in 58 exam
 | The names of entities created by a mapping (`demo.shop`) | The judge's: compared as written | Two results are compared up to the names of the entities created — in the comparison of step 4 |
 | The reasons of a refusal, in another order (2) | The draft's: silent | Compared without their order |
 
-Also from the notes: `demo.work` named a concept it did not hold — added; an example of `demo.clinic` had a title that promised more than it showed — retitled. One question no source answers — whether an agent's task that has ended still reads — is open with the agent workflow ([Q-35](../../spec/3-components/c2-model-store/README.md#q-35--whether-an-ended-task-still-reads)).
+Also from the notes: `demo.work` named a concept it did not hold — added; an example of `demo.clinic` had a title that promised more than it showed — retitled. One question no source answers — whether an agent's task that has ended still reads — is open with the agent workflow ([Q-35](../../spec/2-architecture.md#open)).
 
 ## Verdict
 

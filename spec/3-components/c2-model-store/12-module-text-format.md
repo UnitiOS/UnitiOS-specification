@@ -22,7 +22,7 @@ Where this file and the draft differ, this file wins.
 | 2 | **No JSON number, anywhere.** Numbers, dates, instants, powers, and versions are text, each with one way of writing. `null` is not used | Readers of JSON take numbers as inexact; one value written two ways |
 | 3 | **A formula is a tree; the name of an operation is a plain word** (`multiply`, not `×`) | Characters that look alike: `×` and `x`, `−` and `-` |
 | 4 | **Structure, not small languages inside text.** A unit is a map of codes and powers, not `"IDR/day"` | A second grammar to read, with its own traps (`a/b·c` is read from the left) |
-| 5 | **What has no order is kept without order** — cards, "applies to", labels by language. What has an order is a list — arguments, choices, facts of an example | The fingerprint changing when two cards swap places |
+| 5 | **What has no order is kept without order** — cards, "applies to", labels by language. What has an order is a list — arguments, choices, facts of an example. *D-171:* **two lists whose order means nothing are kept as written** — the bridges of a card, and the facts a call records — **an exception named openly:** two orders give two fingerprints for one meaning. Accepted, since a frozen version is written once and versions are compared by their content, never by their fingerprint | The fingerprint changing when two cards swap places |
 | 6 | **The document keeps what the author wrote, and looks nothing up.** A short name stays a short name; "facts as in" stays a reference. *(Chosen by Fareza, 14 Nov 2026.)* One exception: the value of a fact in an example names its kind | A translator that judges meaning before the fingerprint is taken: a second compiler |
 | 7 | **Well formed is not complete.** A half-done draft is a well-formed document; completeness is checked by the compiler | Writing tools that cannot save a draft |
 | 8 | **Keys are plain ASCII; text is in the Unicode normal form NFC.** A key written twice is refused | Two texts that look the same with two fingerprints |
@@ -57,7 +57,7 @@ A value is an object with exactly one kind.
 | Instant | ISO 8601, to the second, always with its offset | `{"instant": "2026-10-06T09:00:00+07:00"}` |
 | In an example only: choice, entity, concept | The name as written | `{"choice": "paid"}`, `{"entity": "tent"}`, `{"concept": "Item"}` |
 
-A unit code is spelled as the standard's notation spells it, in the singular: `day`, not `d` and not `days`.
+A unit code is spelled as the standard's notation spells it, in the singular: `day`, not `d` and not `days`. *Confirmed by D-171:* the small compiler passed with it (D-138), and spelling by the code of the list of units would make the translator look the unit up, against principle 6.
 
 ### Cards
 
