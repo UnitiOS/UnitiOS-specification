@@ -154,9 +154,9 @@ Plus one **build tool**, not part of the running system: a checker that compares
 | The edge | C6 Doors in | Opens the system to outside parties |
 | | C7 Identity | Recognises who comes |
 
-- **Four findings:** outgoing messages went past the read gate, and "does it still hold" sat in C5 — both decided by D-110, with the paths restated as crossings and triggers; **who owns "now"**, and **the vault in C7** — left to those components ([C5 notes](#c5-reaction-engine-and-scheduler), [C7 notes](#c7-identity)), at Fareza's request.
+- **Four findings:** outgoing messages went past the read gate, and "does it still hold" sat in C5 — both decided by D-110, with the paths restated as crossings and triggers; **who owns "now"**, and **the vault in C7** — left to those components ([C5 notes](#c5-reaction-engine-and-scheduler), [C7 notes](3-components/c7-identity.md#notes)), at Fareza's request.
 - **Checked and kept:** C6 and C11 as two components — a request waited for, and sending exactly once with retries, fail in different ways; the set resolver in C10, which installs versions; the evaluator, now the largest, one role with three parts inside (D-109). The boundary between C10 and C2, first seen as thin, is clear since D-110: C2 stores and compiles; C10 judges the model coming in.
-- **One module traced end to end** (a billing module: drafting, freezing, installing, the doors formed, daily use, late knowledge, an agent woken): every step has one owner, and the graph runs deterministically. Its gaps lie in components not designed yet and are noted with them ([C5](#c5-reaction-engine-and-scheduler), [C10](3-components/c10-module-lifecycle.md#notes)); the stability of the API across versions is Q-06, and making sure a message comes from its sender is noted in [C7](#c7-identity).
+- **One module traced end to end** (a billing module: drafting, freezing, installing, the doors formed, daily use, late knowledge, an agent woken): every step has one owner, and the graph runs deterministically. Its gaps lie in components not designed yet and are noted with them ([C5](#c5-reaction-engine-and-scheduler), [C10](3-components/c10-module-lifecycle.md#notes)); the stability of the API across versions is Q-06, and making sure a message comes from its sender is noted in [C7](3-components/c7-identity.md#notes).
 
 ### Approval
 
@@ -445,13 +445,12 @@ Nothing is left to decide for the architecture itself. Questions that belong to 
 | ID | Question | Component |
 |---|---|---|
 | Q-06 | How does the API stay stable when a module moves to a new version? Basis: a frozen version never changes (CHANGE-1), and users are not affected until they choose to move (CHANGE-15) | C6 |
-| Q-07 | Which authentication mechanism, and how is a session mapped to an acting entity? | C7 |
 | Q-13 | The exact read and write tools exposed through MCP, and how the identity of an agent limits them (roles: D-08) | C6, C7 |
 | Q-19 | What counts as one component, what technical form the manifest takes, and what is the best way to declare and check it? To be discussed in technical detail | Component declarations |
 | Q-35 | **Whether an ended task still reads.** Found by the blind check of step 3 of the joint session (D-137). When an agent's task has ended or expired, may the agent still read what its workflow's "may see" opens? Two readings: **closed** — the task is over, nothing more is possible; **open** — the life of a task is a limit on actions, judged at stage 3 of the write gate, and reading follows "may see" only. D-83 says only that later actions are refused (case 1); the draft's rule that a task is alive up to its end, not at it, stands with the limits. Two examples of the draft (`demo.purchasing`, `demo.tuning`) expect *closed*, and the blind reader chose the same, unsure. The form: [the agent workflow](3-components/c2-model-store/10-agent-workflows.md); C7 knows tasks. *Moved from C2 by D-171* | C12 |
 | Q-27 | **Authenticity of module packages:** a fingerprint proves a package is whole, not that its owner froze it. Are versions signed by their home store, and how is a signature checked when a package comes from any source (D-24, D-62)? | §4 (security) |
 
-*Moved:* Q-03 to [C2](3-components/c2-model-store/README.md#open) (D-90); the notes gathered for C10 moved to [C10](3-components/c10-module-lifecycle.md#notes) when its file was created (26 Nov 2026); Q-25 and Q-30 to [C4](3-components/c4-write-gate.md#open), when its file was created (3 Nov 2026); Q-30 answered there by D-96, with the notes gathered for C4. The notes gathered for C3 moved to [C3](3-components/c3-evaluator.md#notes) when its file was created (4 Nov 2026). Q-05 to [C1](3-components/c1-kernel/README.md#open), when the joint session on storage and speed was planned (8 Nov 2026, D-111).
+*Moved:* Q-07 to [C7](3-components/c7-identity.md#open), with the notes gathered for C7, when its file was created (28 Nov 2026); Q-03 to [C2](3-components/c2-model-store/README.md#open) (D-90); the notes gathered for C10 moved to [C10](3-components/c10-module-lifecycle.md#notes) when its file was created (26 Nov 2026); Q-25 and Q-30 to [C4](3-components/c4-write-gate.md#open), when its file was created (3 Nov 2026); Q-30 answered there by D-96, with the notes gathered for C4. The notes gathered for C3 moved to [C3](3-components/c3-evaluator.md#notes) when its file was created (4 Nov 2026). Q-05 to [C1](3-components/c1-kernel/README.md#open), when the joint session on storage and speed was planned (8 Nov 2026, D-111).
 
 ## Notes
 
@@ -531,7 +530,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 
 ### C6 Doors (API and MCP)
 
-- **From the closing of the module lifecycle (D-169):** the MCP tools for the draft operations and for offers; telling a person's own door from an agent's door for freezing, installing, and confirming an expected result (with C7, Q-07).
+- **From the closing of the module lifecycle (D-169):** the MCP tools for the draft operations and for offers; telling a person's own door from an agent's door for freezing, installing, and confirming an expected result — moved to [C7](3-components/c7-identity.md#from-the-architecture-discussion), shared with C6.
 
 - **From the write gate (D-93 – D-98):** the form of a request carrying several actions, with "stop" or "continue" and the answer "not tried"; the five answers and errors at the door; rate limits, also for attempts rejected again and again; a request key per action and its fingerprint; the door "check only", only through doors a person uses directly.
 - **From the evaluator (D-105):** the rate limits of an agent's doors also count its attempts in scenarios, so a scenario is never a cheaper door than the real one.
@@ -552,26 +551,6 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - Writing through the API needs access rights (C7). Every write goes through the gate (C4).
 - *(D-152)* **The draft of the incoming mapping**, proved, with its holes: [the draft](../test/Q-15-module-format/format.md#the-mappings), [its holes](../test/Q-15-module-format/format.md#holes-of-the-mappings) — entering the specification with this design.
 - *(D-161)* **From [the paper test across the main paths](../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: carry a call to the write gate, which turns it into facts (D-159), and return the identifiers of new entities; **the valid time when a caller names none** — "now" to the second avoids a rejection of two values on one date ([the draft, hole 2 of the system's forms](../test/Q-15-module-format/format.md#holes-of-the-systems-forms)); hints for the doors (hole 8); at the general door, the source and the request key, a recorded time stated by the caller ignored (FACT-15), targets named by their real identifiers, and who may use it; what keeps an answer from outside from being recorded twice, since an answer has no number of its own; whether a bank's "paid" is an answer or a new message; an answer that is a failure.
-
-### C7 Identity
-
-- **From agent workflows (D-83):** the one-time permission names its workflow and task; every chat session within a workflow opens a task.
-- **From mappings (D-81):** an outside system is an entity of its own and the actor of its incoming messages; making sure a message really comes from its sender (for example a signature) belongs here and to §4.
-- **From the boundary review (7 Nov 2026), not decided — the vault:** at first sight it lies outside "recognising who comes", since only C11 uses the keys for outside systems. *Claude's reading:* C7 holds **all credentials, both ways** — proving who comes to us, and proving us to outside parties — and both move with a relocation and go with a destruction (D-58); so the vault stays in C7, with its sentence of role sharpened.
-- **From the write gate (D-94, case 5):** when a person leaves, a **handover list** — the approvals they gave, the work they are the responsible person for, the versions they installed, *and their drafts* (D-169) — so that advance approvals do not lapse unseen and someone is told.
-| Part | Where | Note |
-|---|---|---|
-| Authentication (identities, passwords, tokens) | A common authentication system, as in standard practice; the session reads it *(concept stated by Fareza)* | Its result: this session belongs to entity *X* |
-| Who someone is, which role they have, what they may access, what they may do | Content in the graph and the kernel; every access is checked against the session and its role *(concept stated by Fareza, not yet discussed in detail)* | The standard separates type from role (`form/04` §2.5, CONCEPT-13) |
-| Write authorisation | Constraints in the graph, run by the gate (C4) | Example in the standard: a purchase above 10 million must be approved by someone else who is a manager (`form/06` §2.12) |
-| Read authorisation | Decided in [Read permissions](#read-permissions) (D-25); enforced by C12 | The form of a read rule: [C2](3-components/c2-model-store/09-read-rules.md#read-rules) (D-82) |
-
-Every action has an actor, a recorded time, and a source (FACT-19); an AI or a machine acting for someone else must name an approver (FACT-20).
-
-Decided in [§1](1-scope.md#users) (D-12): identity recognises both the **client** and the **person** on whose behalf it acts. How it does so is Q-07. One login may be mapped to a different entity in each kernel it enters (see [Identity across organisations](#identity-across-organisations), D-17).
-
-**Suggestion by Claude, not decided:** a person's record in each kernel can keep **identifiers from outside** — an e-mail address, an account ID, a tax number for an organisation — as ordinary properties. This needs no new mechanism or form, only a content convention, as ordinary systems do. It lets two organisations recognise each other when they exchange data, without sharing internal identifiers; and if v0.2 of the standard, or a digital identity across organisations, comes later, old records can be linked without being changed — which matters because a defined result may never change ([decision 0059](../../uniti-standard/decisions/0059-compatibility-promise.md)).
-- *(D-161)* **From [the paper test across the main paths](../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: a login → the acting entity and its kind of actor; an outside sender recognised by the setting that names it; a login → the reader for the read gate; who may approve a proposal, and from which door; the secrets mappings name; the one-time permission of a woken agent; who may use a workflow in a chat.
 
 ### C12 Read gate
 
