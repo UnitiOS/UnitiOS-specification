@@ -208,7 +208,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 | Stage | Owner | Rule |
 |---|---|---|
 | **Draft** | C10 (C2 compiles it, D-60) | Freely editable; not a fact; not referred to by other content (CHANGE-4); several at once, each naming its base; owned by the module's owner account; its authors recorded at freezing ([C10](3-components/c10-module-lifecycle.md#the-draft-workspace), D-164) |
-| **Freezing** | C10 | Needs proof (examples pass) and a person; the result never changes (CHANGE-1) and records who froze it (CHANGE-3). A matter for the module's author |
+| **Freezing** | C10 | Needs proof (examples pass) and a person; the result never changes (CHANGE-1) and records who froze it (CHANGE-3). A matter for the module's **owner** (ADDRESS-6, D-164; *corrected by D-169*, before "author") |
 | **Installation** | C10, C4 | An event of the organisation that uses the module, recorded as a **fact in its kernel**, in the same order as all other actions; the actor is the person who installs |
 
 Installation in three phases:
@@ -519,6 +519,8 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - *(D-152)* **The draft of the reaction form**, proved, with its holes: [the draft](../test/Q-15-module-format/format.md#the-reaction), [its holes](../test/Q-15-module-format/format.md#holes-of-the-reaction) — entering the specification with this design.
 - *(D-161)* **From [the paper test across the main paths](../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: what "current only" means for a correction learned late; what a period means, and whether a condition still yes fires again at its end; the source, valid time, reason, and request key of a reaction's own action, also of a firing set off by the clock alone; **who is responsible when a reaction's action or message fails** — a reaction has none of its own, only a workflow has; a late notice cannot say it is late, and the *T* its content is read at; when a window of gathering opens and closes, and who stays in the group; the list of firings set off by knowledge later corrected.
 
+- **From the closing of the module lifecycle (D-169):** a way to pause the reactions and workflows of a module kept installed but no longer used — it cannot be uninstalled while facts use it (CHANGE-17).
+
 ### C11 Doors out
 
 - **Decided by D-110** ([main path 6](#main-paths)): C11 only delivers. The content of a message follows the read rules of its recipient (D-80, D-82) and is released by C12, computed at the position of the decision to send it (D-107); **a message holding a part closed to its recipient is not sent** — the result is recorded as a fact and the responsible person told. C11 never calls the evaluator and reads no read rules. Waking an agent carries only the task and the one-time permission. An answer to our call comes back through C6.
@@ -527,6 +529,8 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - *(D-161)* **From [the paper test across the main paths](../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: send once, keyed by the decision fact, and have C4 record sent, failed, or not sent; link an answer to the decision it answers; a field taken from a property of another concept (the account number of a policy's holder) is read as empty today; waking an agent hands over only the task and the one-time permission, the task as an entity of the base module System (D-85), which the samples of the draft do not use yet ([hole 12 of the agent workflow](../test/Q-15-module-format/format.md#holes-of-the-agent-workflow)).
 
 ### C6 Doors (API and MCP)
+
+- **From the closing of the module lifecycle (D-169):** the MCP tools for the draft operations and for offers; telling a person's own door from an agent's door for freezing, installing, and confirming an expected result (with C7, Q-07).
 
 - **From the write gate (D-93 – D-98):** the form of a request carrying several actions, with "stop" or "continue" and the answer "not tried"; the five answers and errors at the door; rate limits, also for attempts rejected again and again; a request key per action and its fingerprint; the door "check only", only through doors a person uses directly.
 - **From the evaluator (D-105):** the rate limits of an agent's doors also count its attempts in scenarios, so a scenario is never a cheaper door than the real one.
@@ -553,7 +557,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - **From agent workflows (D-83):** the one-time permission names its workflow and task; every chat session within a workflow opens a task.
 - **From mappings (D-81):** an outside system is an entity of its own and the actor of its incoming messages; making sure a message really comes from its sender (for example a signature) belongs here and to §4.
 - **From the boundary review (7 Nov 2026), not decided — the vault:** at first sight it lies outside "recognising who comes", since only C11 uses the keys for outside systems. *Claude's reading:* C7 holds **all credentials, both ways** — proving who comes to us, and proving us to outside parties — and both move with a relocation and go with a destruction (D-58); so the vault stays in C7, with its sentence of role sharpened.
-- **From the write gate (D-94, case 5):** when a person leaves, a **handover list** — the approvals they gave, the work they are the responsible person for, the versions they installed — so that advance approvals do not lapse unseen and someone is told.
+- **From the write gate (D-94, case 5):** when a person leaves, a **handover list** — the approvals they gave, the work they are the responsible person for, the versions they installed, *and their drafts* (D-169) — so that advance approvals do not lapse unseen and someone is told.
 | Part | Where | Note |
 |---|---|---|
 | Authentication (identities, passwords, tokens) | A common authentication system, as in standard practice; the session reads it *(concept stated by Fareza)* | Its result: this session belongs to entity *X* |

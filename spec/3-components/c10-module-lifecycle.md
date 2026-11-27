@@ -45,21 +45,21 @@
 
 *(D-164)* Root question: **before it is frozen, where does a change of meaning live, who may touch it, and how?**
 
-**Kept:** a draft is not a fact and is not referred to by other content (CHANGE-4); it lives in this component's workspace, compiled by C2 on demand, never stored as a version (D-60); it may be used in a scenario over real data (D-40, D-57), which inherits its creator's read permissions (D-25); an agent touches a draft only through the draft operations its workflow's "may do" names, and never freezes (D-83, D-89); expected results written by an agent stay proposals until a person confirms them (D-77); a developer may edit the document directly, since the judge is the same (D-61).
+**Kept:** a draft is not a fact and is not referred to by other content (CHANGE-4); it lives in this component's workspace, compiled by C2 on demand, never stored as a version (D-60); it may be used in a scenario over real data (D-40, D-57), which inherits its creator's read permissions (D-25); an agent touches a draft only through the draft operations its workflow's "may do" names — *guarded by C10 (D-169)* — and never freezes (D-83, D-89); expected results written by an agent stay proposals until a person confirms them (D-77); a developer may edit the document directly, since the judge is the same (D-61).
 
 1. **Several drafts of one module may exist at once.** Every draft names **its base** — the frozen version it starts from, or none for a new module. **At freezing, the base must be the latest version**; a draft overtaken by another freezing is refused, with the differences shown, and is brought up to date first — as a cut overtaken by another cut is prepared again (D-96).
 2. **Who may touch a draft:**
 
 | Matter | Rule |
 |---|---|
-| **Starting a draft** | Anyone, from any version they may read |
+| **Starting a draft** | Anyone, from any version they may read. *(D-169)* Of the organisation's own modules, those holding "may draft"; a draft of another owner's module is always an offer |
 | **The owner of a draft** | **The owner account of its module** — for a private module, the organisation, not the person who started it — so that a draft never leaves with a person, and an administrator can take it over |
-| **Reading and changing** | Its creator and the people they invite; the administrators of the owner account always |
+| **Reading and changing** | Its creator and the people they invite; the administrators of the owner account always. *(D-169)* A creator's access ends when they leave the owner account; their drafts go on the handover list (C7) |
 | **Rights within an organisation** | **"May draft"** and **"may freeze"** the organisation's own modules are content in the base module Permissions, like "who may install" (D-54) — mechanism, not policy (D-163, discipline 3) |
-| **A draft of another owner's module** | May be made, but **never frozen** by its maker — only the owner creates addresses under its name (ADDRESS-6); it may only be **offered to the owner** (how: part F) |
+| **A draft of another owner's module** | May be made, but **never frozen** by its maker — only the owner creates addresses under its name (ADDRESS-6); it may only be **offered to the owner** ([Modules in and out](#modules-in-and-out), D-168). *(D-169)* It belongs to its maker's account until accepted |
 
-3. **Who wrote it is recorded.** The freeze record names **the authors of the draft** — the people and agents who made its steps, an agent with the party it acted for — beside who froze it (CHANGE-3). Closes a hole: a complete record of who drafted, froze, and installed, required from day one (D-24, condition 3), had no place for who drafted.
-4. **The closed list of draft operations is derived from the forms**, never written by hand: for every kind of card (concept, property, choice list, rule, constraint, bridge, kind of action, reaction, mapping, read rule, workflow, example), **add, change, remove**; and a small set at the level of the module — start a draft, change the version of a module used, ask for its holes, run its examples, discard the draft. Removing what exists in the base is allowed in a draft and refused at freezing, since an address never disappears (CHANGE-6). The exact list is generated from the forms in implementation.
+3. **Who wrote it is recorded.** The freeze record names **the authors of the draft** — the people and agents who made its steps, an agent with the party it acted for — beside who froze it (CHANGE-3). *(D-169)* The party is named as such, and as an author only if it made steps; who confirmed each expected result is noted apart (D-166). Closes a hole: a complete record of who drafted, froze, and installed, required from day one (D-24, condition 3), had no place for who drafted.
+4. **The closed list of draft operations is derived from the forms**, never written by hand: for every kind of card (concept, property, choice list, rule, constraint, bridge, kind of action, reaction, mapping, read rule, workflow, example), **add, change, remove**; and a small set at the level of the module — start a draft, change the version of a module used, ask for its holes, run its examples, **bring it up to date** (*D-169:* its steps replayed on the new base; a card changed by both, the person chooses), discard the draft. Removing a card that exists in the base is allowed in a draft and refused at freezing, since an address never disappears (CHANGE-6); removing a module from an application is judged by CHANGE-17 instead ([Installing](#installing), D-169). The exact list is generated from the forms in implementation.
 
 **Tested on six cases** (26 Nov 2026), chosen before the test:
 
@@ -83,7 +83,7 @@
 | **0. Admission** | The person holds "may freeze" and belongs to the module's owner account; at the module's home; the draft's base is the latest version; the draft is not empty | D-62, D-164; the PoC |
 | **1. Compiling** | No holes: every check of the forms at freezing — properties, rules, kinds of action (generic kinds only in the configuration layer), settings, reactions, mappings, read rules, workflows | D-68 – D-85 |
 | **2. Against the previous version** | Addresses never disappear (CHANGE-6); no change of meaning at an address (CHANGE-7); the kind of change computed, not stated (CHANGE-5); configuration modules only grow (D-84); widening of authority marked (D-80 – D-83) | The standard; D-84 |
-| **3. Per module set** | One version per module (CHANGE-16, D-77); no withdrawn version used (CHANGE-11); no cycle of reactions (D-80); every mapping and workflow a consequence names is found in the set (D-161); a property marked "at most one contribution" has at most one (D-166). For an application: it holds every configuration module and changes no computed result (D-87) | The standard; D-77 – D-87 |
+| **3. Per module set** | One version per module (CHANGE-16, D-77); no withdrawn version added or installed again (CHANGE-11) — *D-169:* one already installed may be kept, shown in the report and in health with its replacement; no cycle of reactions (D-80); every mapping and workflow a consequence names is found in the set (D-161); a property marked "at most one contribution" has at most one (D-166). For an application: it holds every configuration module and changes no computed result (D-87); no module used by recorded facts removed (CHANGE-17, D-169) | The standard; D-77 – D-87 |
 | **4. Mandatory quality rules** | Those installed at the module's home (D-86): every setting has a rule on who may change it (D-79); the bounds of the rule language (D-160); the personal mark (point 3) | D-86 |
 | **5. Examples** | Every expected result confirmed by a person or an independent session (D-166); every example passes with its module's own set (PROOF-6), those of accept and reject submitted through C4 in their example kernel (D-108); run again with every new version of a module used (PROOF-24); an example replaced because it failed reported as a behaviour change (PROOF-22) | The standard; D-108 |
 | **6. A person decides** | They see the differences as cards, the Studio's warnings, and the behaviour-change report; they freeze; the freeze record is stored with the authors of the draft (D-164) | D-23, D-61, D-86 |
@@ -96,7 +96,7 @@
 |---|---|
 | **A version frozen in the system** | Always required, by the mandatory quality rules (D-23, D-42) |
 | **A package frozen at another home** | Not judged again by our quality rules; only the three checks of integrity (D-163) |
-| **A property with no mark in such a package** — the standard's conformance modules among them | **Treated as personal**: closed unless opened (D-25). Conformance results do not change, since examples run without the read gate |
+| **A property with no mark in such a package** — the standard's conformance modules among them | **Treated as personal**: closed unless opened (D-25), and open to redaction (D-169). Conformance results do not change, since examples run without the read gate |
 
 **Tested on six cases** (26 Nov 2026), chosen before the test:
 
@@ -134,13 +134,13 @@
 | **Empty concept** | A concept with no entity in the kernel | Empty class |
 | **Not written by any kind of action** | A concept or property that no kind of action of the set writes | Replaces the unfilled role |
 | **Lagging version** | A newer version exists, or the version used is deprecated or withdrawn | Lagging pin |
-| **Installed, not recording** | A module still installed whose properties no new fact uses. Replaces the orphaned fact, **which cannot happen**: a module whose facts exist is never uninstalled | Replaces the orphaned fact |
+| **Installed, not recording** | A module still installed whose properties no new fact uses within the window the measure states (D-169). Replaces the orphaned fact, **which cannot happen**: a module whose facts exist is never uninstalled | Replaces the orphaned fact |
 | **A reaction not computable** | A reaction whose condition is not computable for some entity | New |
 | **A rule with no example** | The map of coverage (D-77) | New |
 | **A concept open to no one** | No read rule opens it (D-82) | New |
 
-3. **Who confirms an expected result.** Every example records **who confirmed its expected result**: a person, or **an independent session that does not see the rule** (as the PoC's "accountant"). **Freezing is refused** while any active example has an expected result written by an agent alone (stage 5, D-165). Without this, one agent could write a rule and its proof.
-4. **A slot: "at most one contribution"** — an **extension of the system** (`form/06` §2.11 has no such mark). An open computed property may carry the mark **at most one contribution**; a module set with two contributors to such a property is **refused at freezing** (stage 3, D-165), naming both modules. With it, a replaceable part — a tax computed by one of several modules — is written safely, and two installed together never count twice. **A tool authors may use, not a rule on how modules are cut** (the discussion of 26 Nov 2026). As closing an open property is refused (`form/06` §2.11), adding the mark to an open property in a later version is refused at stage 2; removing it is allowed. Proved by examples, then proposed to the standard (CF-44).
+3. **Who confirms an expected result.** For every example, **who confirmed its expected result** is noted — *D-169:* in the freeze record, not in the module text; a confirmation accepted only from a door the person uses directly —: a person, or **an independent session that does not see the rule** (as the PoC's "accountant"). **Freezing is refused** while any active example has an expected result written by an agent alone (stage 5, D-165). Without this, one agent could write a rule and its proof.
+4. **A slot: "at most one contribution"** — an **extension of the system** (`form/06` §2.11 has no such mark). An open computed property may carry the mark **at most one contribution**; a module set with two contributors to such a property is **refused at freezing** (stage 3, D-165), naming both modules — counted by the compiler's linking per set, reported at stage 3 (D-169). With it, a replaceable part — a tax computed by one of several modules — is written safely, and two installed together never count twice. **A tool authors may use, not a rule on how modules are cut** (the discussion of 26 Nov 2026). As closing an open property is refused (`form/06` §2.11), adding the mark to an open property in a later version is refused at stage 2; removing it is allowed. Proved by examples, then proposed to the standard (CF-44).
 
 **Tested on six cases** (27 Nov 2026), chosen before the test:
 
@@ -161,19 +161,19 @@
 
 1. **The way to install.** Installing is always freezing a new version of the application and installing it (D-87). So that this is easy:
    - **Three closed steps** make the application's next draft from the installed one: **add a module**, **move a module to a version**, **remove a module**. C10 computes the plan of chained installs — every version that must change with it (door 37).
-   - **Freezing the application and installing it are one confirmation**, by a person who holds both "may freeze" (D-164) and "who may install" (D-54), **from a door that person uses directly** — never through an agent's door, as for freezing (D-165) and approvals (D-26). An agent may prepare and propose; it never installs.
-   - **When the chain is not ready** — a module of another author has no version using the new one — the install is refused, naming the module waited for (D-23), and the plan shows **the newest set that can be installed now**.
-   - Removing a module whose content is used by recorded facts is refused, naming it (CHANGE-17); it stays installed, and health shows it as "installed, not recording" (D-166).
+   - **Freezing the application and installing it are one confirmation**, by a person who holds both "may freeze" (D-164) and "who may install" (D-54), **from a door that person uses directly** — never through an agent's door, as for freezing (D-165) and approvals (D-26). An agent may prepare and propose; it never installs. *(D-169)* The preparation runs on the set of the application's draft (D-63); the freeze gate runs on it then, and once more at the confirmation, which freezes the application and makes the cut.
+   - **When the chain is not ready** — a module of another author has no version using the new one — the install is refused, naming the module waited for and both versions that would be needed (D-23, CHANGE-16; D-169), and the plan shows **the newest set that can be installed now**.
+   - Removing a module whose content is used by recorded facts is refused, naming it (CHANGE-17) — checked at the application's freezing and **again at the cut** by C4, since a fact may enter between (D-169); it stays installed, and health shows it as "installed, not recording" (D-166).
 2. **What the person sees before deciding** — beside what is kept above:
 
 | Added | Rule |
 |---|---|
 | **Settings with no value** | A new setting with no default and no fact may be filled in the installation action itself. Left empty, a rule reading it is honestly not computable (D-102) |
-| **The responsible person of a workflow** | By default the installer (D-26, D-89); another may be named in the installation action, kept as a setting |
-| **Proposals still waiting** | Those the new version would affect are named in the report and **not cancelled**; an approver later sees "would be rejected now" (D-93, D-94), since an approved proposal is checked with the set in force at approval |
+| **The responsible person of a workflow** | By default the installer (D-26, D-89); another may be named in the installation action, kept as a setting of the workflow (D-83), changed under its rule like any setting (D-79; D-169) |
+| **Proposals still waiting** | Those the new version would affect — *D-169:* found in the preparation, C10 asking C4's door "check only" with the next set for each — are named in the report and **not cancelled**; an approver later sees "would be rejected now" (D-93, D-94), since an approved proposal is checked with the set in force at approval |
 
 3. **The advance approval is per module version.** The person who installs a version of a module gives the advance approval for its reactions, the direct actions of its workflows within their limits (D-95), and its incoming mappings and their kinds of action (D-81) — while that version is installed. **A module not changed by an installation keeps the approval of the person who installed its version.** So a handover when a person leaves (C7) names exactly the versions they installed.
-4. **A cut overtaken by another cut** is prepared again automatically, and **the person is asked again**, shown what changed (D-96). A person always decides on the latest effects; it happens rarely.
+4. **A cut overtaken by another cut** is prepared again automatically, and **the person is asked again**, shown what changed (D-96). *(D-169)* The application's draft, overtaken too, is brought up to date by replaying its closed steps on the application now installed. A person always decides on the latest effects; it happens rarely.
 
 **Two points made precise** (promises of D-161): settings for the whole organisation are recorded on **the organisation's own entity**, recorded at birth (D-85, D-88); **the organisation's own modules** — where closing read rules may be written (D-82) — are those whose owner is the organisation's account (D-39).
 
@@ -201,16 +201,16 @@
 | **What a package holds** | One or more frozen versions, each **the module document and its freeze record**; the modules they use, or fetched later; the markers "deprecated" and "withdrawn" known when it was made, copied as at the home (D-62) |
 | **What it never holds** | **Drafts and facts** |
 | **One form for every way** | A download from Community OS, GitHub, a file carried by hand, and the export of a kernel |
-| **The door "bring in a package"** | From a file or an address: the three checks, then into the local store. **Installing stays a step of its own**, through "add a module" (D-167). A package holding a draft is refused at the door |
+| **The door "bring in a package"** | From a file or an address: the three checks, then into the local store. *(D-169)* It needs "who may install"; versions missing are fetched when connected. **Installing stays a step of its own**, through "add a module" (D-167). A package holding a draft is refused at the door |
 
 2. **A draft goes home.** A draft may be **sent to its module's home**, naming its base and its authors (D-164):
 
 | Sent by | At the home |
 |---|---|
 | A person of the owner who may draft there | **A draft** in the workspace, frozen there as usual (D-165) |
-| Anyone else | **An offer to the owner**, who **accepts** it — it becomes the owner's draft, the sender named among its authors — or **declines** it with a reason; both recorded as facts at the home |
+| Anyone else | **An offer to the owner**, who **accepts** it — it becomes the owner's draft, the sender named among its authors — or **declines** it with a reason; both recorded as facts at the home. *(D-169)* Through three kinds of action in System — send an offer, accept, decline; for an organisation's module, those who may freeze may accept |
 
-   For a module whose home is an organisation, offers **wait in Community OS** until the organisation connects, so that an organisation opens no door from outside. How offers are reviewed — who judges, mentors — is governance (D-24).
+   For a module whose home is an organisation, offers **wait in Community OS** until the organisation connects, so that an organisation opens no door from outside; a reason for declining returns to the sender the same way (D-169). How offers are reviewed — who judges, mentors — is governance (D-24).
 3. **Publishing is sending a package to Community OS; the home stays.** No new mechanism: later versions are frozen at the home and sent again; at Community OS the package is judged by its own C10 like any other, and whether it is listed in the catalog is Community OS's policy, governance later (D-24). **Only the module text and its freeze record leave**, never facts; examples holding real personal data are already refused at freezing (PROOF-9). Since a private module's text may show an organisation's logic, publishing needs the right **"may publish"**, content in Permissions like "may freeze" (D-164), and is decided by a person **from their own door**, after seeing what will leave (D-165, D-167). **Not a fourth crossing** (D-110): a person's decision on the sending side, and **the model in** on the receiving side, with its judge. *Not chosen:* moving the home to Community OS — it needs a way to hand over the numbers safely; a copy under a member's name — a new address, so that moving the organisation's facts to it is costly.
 
 **Tested on six cases** (27 Nov 2026), chosen before the test:
@@ -223,6 +223,28 @@
 | 4 | Retail | Nusantara publishes its retail module | ✓ A package sent; the home stays Nusantara's; version 2 frozen there and sent again |
 | 5 | Any | A kernel exported | ✓ The versions it used in the same form of package |
 | 6 | Any | A package holding a draft | ✓ Refused at the door; a draft moves only by being sent to its home |
+
+### Closing
+
+*(D-169, 28 Nov 2026)* By the plan's closing: a blind paper test, a consistency check, and a comparison with the plan ([CLAUDE.md](../../CLAUDE.md) §8, rules 11 and 14).
+
+**The blind paper test.** Eight cases, their expected results written before the test and hidden: the chain of versions; a slot; removing a module; an agent building a module; two drafts; a fix to another owner's module; a package with no connection; installing a version with effects. A fresh agent traced them by a copy of the specification with this file's tested cases removed, and the standard's normative text. **Every outcome was the expected one**; in one point the trace was right and the expectation wrong — the facts of a module kept installed may also be corrected, since its properties stay in force. It reported **36 findings**: 4 contradictions, 12 ambiguous, 16 silent, 4 promises.
+
+| Sort | Count | What was done |
+|---|---|---|
+| **Texts unclear or left behind**, the answer following the decisions | 14 | Fixed in their places, marked D-169 — among them: the application's draft prepared, judged, and frozen at the one confirmation; a removal of a module checked against facts at freezing and again at the cut; a draft of the application overtaken brought up to date by replaying its closed steps; freezing a matter of the owner, not the author (§2); facts of "a module uninstalled" no longer possible (C4) |
+| **Gaps decided** | 4 groups | Below |
+| **Promises** of components not designed | 5 | In their notes: C5, C6, C7; C11 and C12 already noted; authenticity in §4 (Q-27) |
+| **As designed** | 1 | A slot on an existing open property: a new property carrying the mark |
+
+**The gaps decided:**
+
+1. **A withdrawn version already installed.** Keeping a version already installed is **not a new use**: stage 3 refuses only adding a withdrawn version or installing it again (CHANGE-11). It is shown plainly in the report and in health (lagging version, D-166), with the replacement suggested. Otherwise an organisation that recorded facts with it would be locked: never removed (CHANGE-17), never frozen again. Proposed to the standard (CF-45).
+2. **The fences of agents in a draft.** **C10 guards** the draft operations a workflow's "may do" names, as C4 guards actions (C2 door 11 serves C10 too). **Confirming an expected result is accepted only from a door a person uses directly**, as freezing (D-165). Who confirmed each is noted in **the freeze record**, not in the module text, which keeps what its author wrote (D-61).
+3. **Drafts made precise.** A draft operation **"bring up to date"**: its steps replayed on the new base; a card changed by both, the person chooses. **"May draft"** governs drafts of the organisation's own modules; a draft of another owner's module is always an offer. **A creator's access ends when they leave the owner account**; their drafts go on the handover list (C7).
+4. **Offers and packages made precise.** A draft of another owner's module **belongs to its maker until accepted**. Three kinds of action in System — **send an offer, accept, decline**; for an organisation's module, those who may freeze may accept; a reason for declining returns through Community OS. **Bringing in a package needs "who may install"**; versions missing are fetched when connected.
+
+**Compared with the plan:** every decision falls within parts A – F. Named as widening when proposed: the mark "at most one contribution" (D-166) and the right "may publish" (D-168). The Studio's warning on a step of `iterate` that does not round (D-161) placed among the Studio's first warnings, with no new decision ([C2 base modules](c2-model-store/11-base-modules.md#base-modules-the-application-and-the-birth-package)). **The module lifecycle is closed.**
 
 What else is already decided of the lifecycle stays where it was decided — [§2 Module lifecycle](../2-architecture.md#module-lifecycle) (D-23, D-24, D-39, D-66) and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts below take it up.
 
@@ -240,7 +262,7 @@ Agreed by Fareza on 26 Nov 2026. One part at a time, closed with clear decisions
 | **D. Quality** — *the graph's part E (D-91)* | **Decided (D-166)**; see Specification |
 | **E. Installing** | **Decided (D-167)**; see Specification |
 | **F. Modules in and out** | **Decided (D-168)**; see Specification |
-| **Closing** | A blind paper test, a consistency check, and a comparison with this plan |
+| **Closing** | **Done (D-169)**; see [Closing](#closing) |
 
 ## Notes
 
@@ -271,4 +293,3 @@ The stories of this discussion — finance and tax, swapping a module, the chain
 
 *Moved from [§2 Notes](../2-architecture.md#notes) when this file was created. Answered and removed: in [Freezing](#freezing) (D-165), [Installing](#installing) (D-167), and [Modules in and out](#modules-in-and-out) (D-168).*
 
-- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: *(answered: the checks at freezing and the personal mark in [Freezing](#freezing), D-165; the organisation's entity, settings and the responsible person at installing, the advance approval, the organisation's own modules, and pending proposals in [Installing](#installing), D-167)* the Studio's warning on a step of `iterate` that does not round.

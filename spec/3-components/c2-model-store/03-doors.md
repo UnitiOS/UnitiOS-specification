@@ -38,7 +38,7 @@
 | 8 | C4 | The declaration of a kind of action — generic kinds and repeating parts included — and does an action fit it | c | D-71, D-81, D-85 |
 | 9 | C4 | Which constraints must be checked for an action, which may be skipped, which read the action (its kind, task, and on behalf of included) | c | D-73, D-89 |
 | 10 | C4 | Is a fact a change of a setting; which settings belong to the workflow running | c | D-79, D-83 |
-| 11 | C4 | A workflow's fences: kinds of action and draft operations allowed, direct or proposal, limits and their settings, settings named | c | D-83, D-89 |
+| 11 | C4, C10 (D-169) | A workflow's fences: kinds of action and draft operations allowed, direct or proposal, limits and their settings, settings named | c | D-83, D-89 |
 | 12 | C4 | The kind of action of an incoming mapping; the properties for "find (or create) the entity" | c | D-81, D-89 |
 | 13 | C4 | The kind of an actor: *Person*, agent, outside system, or the system (D-94) | c | D-85 |
 | 14 | C3 | Computing plans: typed formula trees, contributions per open property, levels | c | D-73 |
