@@ -4,7 +4,43 @@
 
 ## Specification
 
-Nothing is decided in this file yet. What is already decided of identity stays where it was decided — [§1 Users](../1-scope.md#users) (D-12), [§2](../2-architecture.md#identity-across-organisations) (D-17, D-26, D-27), and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts below take it up.
+What is already decided of identity elsewhere stays where it was decided — [§1 Users](../1-scope.md#users) (D-12), [§2](../2-architecture.md#identity-across-organisations) (D-17, D-26, D-27), and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts below take it up.
+
+### Concept and boundaries
+
+*(D-172)* Root question: **who comes, and on whose behalf?** Every request from outside is bound to one entity in the right kernel before any judge acts. Its role in one sentence, sharpened from the boundary review (D-110): **identity keeps the credentials between the organisation and every party outside it** — both ways: recognising who comes, and proving the organisation to outside parties.
+
+| Identity does | It does not (whose it is) |
+|---|---|
+| Recognises the client — an agent platform, an application, an outside system — and the person behind it (D-12) | Decide rights: what may be written (content in the Permissions base module, judged by C4, D-21, D-94) or read (C12, D-25, D-110) |
+| Routes a request to the right organisation and kernel | Record facts: that a person joined, holds a role, or left is a fact in the kernel, through the write gate |
+| Maps a login to an entity in each kernel (D-17) | Decide the kind of actor: whether an entity is a person, an agent, or an outside system is a fact about it in the kernel (`form/01` §2.4; D-94) |
+| Marks whether a request comes from a person's own door — how, in [part B](#discussion-plan) | Limit the rate or size of requests: doors in (C6, D-110) |
+| Issues and checks the one-time permission of an agent's task (D-26, D-83) | |
+| **Keeps the vault**: the secrets for outside systems, per kind of kernel (D-27, D-57) | |
+
+**Five disciplines**
+
+1. **It knows who, never what they may do.** No business rule lives in identity.
+2. **It is never a source of testimony.** Its store holds only credentials and the map of logins; everything with meaning is in the kernel.
+3. **It fails closed.** A request not recognised is refused at the door, for a mechanism ([§2 main paths](../2-architecture.md#main-paths), rule 3).
+4. **The system entity has no credential** (D-94), so no party outside can act as the system.
+5. **It never depends on Community OS while running** (D-38); it moves with the organisation in a relocation and goes with a destruction (D-58).
+
+**The vault stays in identity.** Secrets are credentials both ways: checking the signature of an incoming message, from Stripe for example, needs a secret from the same vault that doors out use to call outside. Doors out only deliver (D-110) and keep no secrets. *Answers the note of the boundary review* (7 Nov 2026).
+
+**Personal data in identity is minimal.** Identity keeps only what authentication needs; a person's name and contacts live in the kernel as properties marked personal (CONCEPT-20, D-42). **Erasing a person's personal data also removes their login**, so that personal data does not stay in a second place that redaction cannot reach (seam 2 of [C1](c1-kernel/02-boundaries-and-life-cycle.md#personal-data-and-redaction)). How the erasure reaches identity is part E.
+
+**Tested on six cases** (29 Nov 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Sales | Sari records a quotation through a chat agent | ✓ Client: the agent platform; person: Sari; actor: the agent, on behalf of Sari; her rights come from content |
+| 2 | Payments | Stripe sends a notice of payment | ✓ Client: an outside system, proved by a signature — checked with a secret from the vault. *Found:* the vault serves the way in too → the vault stays in identity |
+| 3 | Subscriptions | A reaction records the monthly invoices | ✓ No login; actor: the system entity, which has no credential |
+| 4 | Clinic | A doctor works in two clinics | ✓ One login, two entities, routed per organisation; where such a login lives is part C |
+| 5 | Conformance | An example of a module of the standard | ✓ No login; actor and approver as the example states them (D-88) |
+| 6 | HR | An employee leaves | ✓ "Left" is a fact in the kernel; whether it ends the login is part E |
 
 ## Open
 
@@ -20,7 +56,7 @@ Part B was placed right after part A at Fareza's agreement: the safety of every 
 
 | Part | Main question |
 |---|---|
-| **A. Concept, role, and boundaries** | What identity owns and what it does not; whether the vault belongs here |
+| **A. Concept, role, and boundaries** | **Decided (D-172)**; see Specification |
 | **B. A person's own door** | The proof that a person is present for approving, freezing, installing, and confirming an expected result — while people reach v1 only through agents and applications built by others (D-11) |
 | **C. Who comes** | Kinds of client and of person; the authentication mechanism, built in or from outside (Q-07); the map of logins to entities per kernel; routing to the organisation; where a login across organisations lives, since Community OS sees no logins (D-38) |
 | **D. Agents and outside systems** | Client credentials; the one-time permission of a woken agent; chat tasks; proving that a message comes from its sender |
@@ -57,7 +93,6 @@ Gathered when this file was created, so that the discussion starts from them. No
 
 - **From agent workflows (D-83):** the one-time permission names its workflow and task; every chat session within a workflow opens a task.
 - **From mappings (D-81):** an outside system is an entity of its own and the actor of its incoming messages; making sure a message really comes from its sender (for example a signature) belongs here and to §4.
-- **From the boundary review (7 Nov 2026), not decided — the vault:** at first sight it lies outside "recognising who comes", since only C11 uses the keys for outside systems. *Claude's reading:* C7 holds **all credentials, both ways** — proving who comes to us, and proving us to outside parties — and both move with a relocation and go with a destruction (D-58); so the vault stays in C7, with its sentence of role sharpened.
 - **From the write gate (D-94, case 5):** when a person leaves, a **handover list** — the approvals they gave, the work they are the responsible person for, the versions they installed, *and their drafts* (D-169) — so that advance approvals do not lapse unseen and someone is told.
 - **From the closing of the module lifecycle (D-169), shared with C6:** telling a person's own door from an agent's door for freezing, installing, and confirming an expected result (Q-07).
 
