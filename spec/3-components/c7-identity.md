@@ -38,7 +38,7 @@ What is already decided of identity elsewhere stays where it was decided — [§
 | 1 | Sales | Sari records a quotation through a chat agent | ✓ Client: the agent platform; person: Sari; actor: the agent, on behalf of Sari; her rights come from content |
 | 2 | Payments | Stripe sends a notice of payment | ✓ Client: an outside system, proved by a signature — checked with a secret from the vault. *Found:* the vault serves the way in too → the vault stays in identity |
 | 3 | Subscriptions | A reaction records the monthly invoices | ✓ No login; actor: the system entity, which has no credential |
-| 4 | Clinic | A doctor works in two clinics | ✓ One login, two entities, routed per organisation; where such a login lives is part C |
+| 4 | Clinic | A doctor works in two clinics | ✓ Two entities, routed per organisation; *changed by D-174:* two logins, one per organisation |
 | 5 | Conformance | An example of a module of the standard | ✓ No login; actor and approver as the example states them (D-88) |
 | 6 | HR | An employee leaves | ✓ "Left" is a fact in the kernel; whether it ends the login is part E |
 
@@ -75,11 +75,46 @@ What is already decided of identity elsewhere stays where it was decided — [§
 | 5 | Conformance | An example of a module of the standard | ✓ No confirmation; the approver only named (D-88) |
 | 6 | Relocation | An organisation moves from the cloud to its own servers | *Found:* a passkey is bound to a domain name; a new domain means every person registers again → part E |
 
+### Who comes
+
+*(D-174)* Root question: **how does a request become "this client, this person, this entity, in this kernel"?** Answers Q-07.
+
+**Fixed from outside:** the MCP specification requires OAuth for an MCP server reached over the internet — the agent sends the person to the server's own login page, the person logs in and allows the agent, the agent receives a token; the server publishes metadata naming its authorisation server; registering a client by a document at the client's own address is recommended (MCP authorization, 2025-11-25; checked 29 Nov 2026). So v1 has an OAuth authorisation server of its own — an outside one was not adopted (D-173, point 6).
+
+1. **The mechanism:** OAuth, as MCP requires, with v1 as its own authorisation server **per organisation**; persons log in with a passkey; outside systems prove themselves by a signature, or a key issued by an administrator. A session resolves to the client, its kind, and the person's login; the login resolves to an entity through the map of the kernel asked.
+2. **Persons log in with a passkey only — no password.** Identity keeps no password at all (D-172). **A login through an organisation's own provider (SSO) is not in v1**; it can be added later as another way to the same login page. A passkey is needed for confirmations anyway (D-173).
+3. **One small set of pages:** the login page, the page "allow this application or agent", and the confirmation page (D-173). The narrow exception to D-11 covers all three; none shows a business display.
+4. **Logins live per organisation**, in its folder — with the vault, they move with a relocation and go with a destruction (D-58); Community OS sees none of them (D-38). **One login per organisation**, mapped to the person's entity in each kernel of that organisation — main and test; a scenario reads with its creator's rights (D-25). *Changes* "one login may be a different entity in each kernel it enters": **a person in two organisations has two logins**; their device keeps both passkeys.
+5. **Every organisation has its own address**: a subdomain by default, or a domain of its own. Requests are routed by the address; **a token is bound to one organisation** and refused at any other. An organisation served under its own domain from the start keeps its passkeys through a relocation (part E).
+6. **The kind of a client is set by an administrator, not by the client.** A client not yet known is treated as **an agent platform** — it fails closed; an administrator may mark a client as **a person's own application**, which may then use "check only" (D-173, level 2). Clients register as MCP allows: by their document, or by an administrator in advance (for a network with no internet).
+7. **The actor, by kind of client:**
+
+| Client | Actor | On behalf of |
+|---|---|---|
+| A person's own application | The person | — |
+| An agent platform | The agent entity of that client — which entity, in part D | The person logged in |
+| An outside system | Its own entity, recognised by the setting that names it (D-81) | — |
+
+8. **No request without an identity**, except the pages themselves, the metadata OAuth requires, and incoming messages proved by a signature.
+
+**What v1 builds for it:** the pages above, the usual endpoints of an OAuth authorisation server, the check of a passkey, and a store of logins per organisation. A permissive Rust library exists (`oxide-auth` 0.5, MIT or Apache 2.0); whether it covers OAuth 2.1 is not confirmed — chosen in implementation.
+
+**Tested on six cases** (29 Nov 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Sales | Sari connects Claude to Nusantara | ✓ Sent to Nusantara's login page; a passkey; "allow Claude"; the token holds only at Nusantara; actor the agent, on behalf of Sari |
+| 2 | Clinic | A doctor works in two clinics | ✓ Two logins at two addresses; a token of clinic A refused at clinic B |
+| 3 | Payments | Stripe sends a payment | ✓ The signature checked with a secret from the vault; actor Stripe's entity |
+| 4 | Retail | A cashier application made by a developer | ✓ An administrator marks it a person's own application; it may use "check only" |
+| 5 | Sales | Sari works in a test kernel | ✓ The same login, mapped to her entity in the test kernel |
+| 6 | Organisation | An organisation on its own servers, with no internet | ✓ Agents from outside cannot reach it anyway; clients inside are registered by an administrator in advance |
+
+Not in this part: how a person first registers a passkey — an invitation, the founder at birth — is part E; the agent's entity and the permission of a task are part D.
+
 ## Open
 
-| ID | Question |
-|---|---|
-| Q-07 | Which authentication mechanism, and how is a session mapped to an acting entity? *Moved from [§2](../2-architecture.md#open) when this file was created* |
+*Answered:* Q-07 (the authentication mechanism, and how a session is mapped to an acting entity), by D-174.
 
 ### Discussion plan
 
@@ -91,7 +126,7 @@ Part B was placed right after part A at Fareza's agreement: the safety of every 
 |---|---|
 | **A. Concept, role, and boundaries** | **Decided (D-172)**; see Specification |
 | **B. A person's own door** | **Decided (D-173)**; see Specification |
-| **C. Who comes** | Kinds of client and of person; the authentication mechanism, built in or from outside (Q-07); the map of logins to entities per kernel; routing to the organisation; where a login across organisations lives, since Community OS sees no logins (D-38) |
+| **C. Who comes** | **Decided (D-174)**; see Specification |
 | **D. Agents and outside systems** | Client credentials; the one-time permission of a woken agent; chat tasks; proving that a message comes from its sender |
 | **E. The life of an identity** | Joining; leaving — the handover list, and whether a fact recorded in the kernel ends a login; recovery and lock-out; relocation and destruction; operator access |
 | **F. The vault** | Secrets per kind of kernel, used by doors out |
@@ -109,7 +144,7 @@ Gathered when this file was created, so that the discussion starts from them. No
 | Identity kept outside the kernel; it maps a session to the acting entity | [§2 Places of content and mechanisms](../2-architecture.md#places-of-content-and-mechanisms) (D-06) |
 | The actor always taken from the login, never from the content of a request; the only exception an example kernel | [§2 Principles](../2-architecture.md#principles-and-invariants), I-S3 (D-21, D-88) |
 | Its role and what it also owns: the list of organisations and routing to the right kernel, the vault, secrets per kind of kernel, the vault and the login map moving with a relocation and going with a destruction | [§2 Components](../2-architecture.md#components) (D-20, D-27, D-57, D-58, D-110) |
-| Every organisation keeps its own record of a person; one login may be a different entity in each kernel; linking across organisations out of v1 | [§2 Identity across organisations](../2-architecture.md#identity-across-organisations) (D-17, D-75) |
+| Every organisation keeps its own record of a person; linking across organisations out of v1 (*one login per organisation since D-174*) | [§2 Identity across organisations](../2-architecture.md#identity-across-organisations) (D-17, D-75) |
 | Agents: an entity of their own; four roles; one task and a one-time permission per wake-up, the call carrying no business data; **approvals and freezing never through an agent's door** | [§2 Agents](../2-architecture.md#agents) (D-26, D-110, D-165) |
 | Approval recorded by the approver from their own login; the proof of approval a closed list, through a door a person uses directly; four kinds of actor | [§2 Approval](../2-architecture.md#approval) (D-21); [C4 who acts](c4-write-gate.md#who-acts-and-approval) (D-94) |
 | One organisation = one account = one main kernel; Community OS sees only the account, never people or logins | [C1 boundaries](c1-kernel/02-boundaries-and-life-cycle.md#what-one-organisation-is) (D-38) |
@@ -122,9 +157,8 @@ Gathered when this file was created, so that the discussion starts from them. No
 
 ### For later parts
 
-*From part B (D-173), not decided:*
+*From parts B and C (D-173, D-174), not decided:*
 
-- **Part C:** a passkey may serve as the way of logging in too; then identity keeps no password at all.
 - **Part E:** moving to another domain — a relocation from the cloud to an organisation's own servers — makes every person register their passkey again, unless the organisation is served under a domain of its own from the start.
 
 ### From the architecture discussion
@@ -144,7 +178,7 @@ Gathered when this file was created, so that the discussion starts from them. No
 
 Every action has an actor, a recorded time, and a source (FACT-19); an AI or a machine acting for someone else must name an approver (FACT-20).
 
-Decided in [§1](../1-scope.md#users) (D-12): identity recognises both the **client** and the **person** on whose behalf it acts. How it does so is Q-07. One login may be mapped to a different entity in each kernel it enters (see [Identity across organisations](../2-architecture.md#identity-across-organisations), D-17).
+Decided in [§1](../1-scope.md#users) (D-12): identity recognises both the **client** and the **person** on whose behalf it acts. How it does so: [Who comes](#who-comes) (D-174), which answered Q-07 — one login per organisation, mapped to an entity in each of its kernels.
 
 **Suggestion by Claude, not decided:** a person's record in each kernel can keep **identifiers from outside** — an e-mail address, an account ID, a tax number for an organisation — as ordinary properties. This needs no new mechanism or form, only a content convention, as ordinary systems do. It lets two organisations recognise each other when they exchange data, without sharing internal identifiers; and if v0.2 of the standard, or a digital identity across organisations, comes later, old records can be linked without being changed — which matters because a defined result may never change ([decision 0059](../../../uniti-standard/decisions/0059-compatibility-promise.md)).
 
