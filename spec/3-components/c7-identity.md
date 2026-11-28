@@ -161,6 +161,26 @@ Not in this part: whether an ended task still reads — Q-35, C12; the MCP tools
 | 5 | Operations | A cloud operator is asked to look at a wrong report | ✓ An administrator invites the operator for two hours; the access is recorded |
 | 6 | Clinic | A patient who also uses the portal asks for erasure | ✓ The erasure ends the login in the same act |
 
+### The vault
+
+*(D-177)* Root question: **secrets for outside systems — API keys, signing keys — must be usable by the machine, yet never leak. How?** **Kept:** the vault is identity's (D-27, D-172); content names a secret, never holds it; secrets per kind of kernel under the same name (D-57); the vault moves with a relocation and goes with a destruction (D-58); secrets never leave in an export (D-41); used by C11 to call out and by identity to check incoming signatures (D-172, D-175).
+
+1. **Entered only on the confirmation page** (D-173, level 1), **never shown again** — not even to an administrator; a secret can only be replaced or removed. So a secret never passes through an agent or an application. Only its name, the kind of kernel, who entered it, and when are recorded as facts — never its value. **Who may enter a secret is content** in the Permissions base module.
+2. **Backed up with the organisation's folder, encrypted by a key of the installation kept apart from that folder.** A recovery after a failed disk restores the vault; a copy of the folder taken away does not open the secrets. Encryption of the rest stays as decided (D-153, row 8) and with §4.
+3. **Only secrets that are entered, in v1:** API keys, signing keys, the key of a Google service account. **Connections by OAuth outward** — a person pressing "allow Uniti" at Google or Slack — **are not in the core of v1**; they come with the showcase modules, after the core is stable (D-27).
+4. **Replacing a secret** takes effect from the next use; no overlap of old and new in v1 — providers such as Stripe give the overlap on their side. **A secret missing or wrong:** C11 records the sending as failed and the responsible person is told (D-22, D-26).
+
+**Tested on six cases** (29 Nov 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Payments | An administrator enters Stripe's real key in the main kernel and its test key in a test kernel | ✓ One name, two values, never mixed |
+| 2 | Studio | The Studio's agent builds a Stripe module and asks for the key | ✓ It cannot; it writes only the name "Stripe key", and an administrator enters the value on the page |
+| 3 | Operations | A disk fails; the organisation is recovered | ✓ The vault restored from the backup with the installation's key |
+| 4 | Security | A copy of an organisation's folder is stolen | ✓ The secrets cannot be read without the installation's key |
+| 5 | Organisation | An organisation exports its data | ✓ No secret goes with it |
+| 6 | Spreadsheets | Writing to Google Sheets | ✓ The service account's key entered as a secret; "allow" at Google comes later |
+
 ## Open
 
 *Answered:* Q-07 (the authentication mechanism, and how a session is mapped to an acting entity), by D-174.
@@ -178,7 +198,7 @@ Part B was placed right after part A at Fareza's agreement: the safety of every 
 | **C. Who comes** | **Decided (D-174)**; see Specification |
 | **D. Agents and outside systems** | **Decided (D-175)**; see Specification |
 | **E. The life of an identity** | **Decided (D-176)**; see Specification |
-| **F. The vault** | Secrets per kind of kernel, used by doors out |
+| **F. The vault** | **Decided (D-177)**; see Specification |
 | **Closing** | A blind paper test, a consistency check, and a comparison with this plan |
 
 ## Notes
