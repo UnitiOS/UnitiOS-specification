@@ -54,6 +54,7 @@ The five items of the section are decided (D-151); the detail of the API and MCP
 | ID | Question |
 |---|---|
 | Q-33 | Is v1 open source? Not decided by Fareza (10 Nov 2026); Claude proposed open source as the default, following "as little reliance on outside systems as possible" — for example, XTDB depends on one small vendor. *Since D-120:* v1 is built only from permissive open source, so either answer stays possible and the question no longer blocks a choice of technology |
+| Q-36 | **The licence of the passkey library.** The most mature Rust library for passkeys, `webauthn-rs`, is under MPL-2.0 (checked 29 Nov 2026): it binds only its own files, not our code, but is not one of the permissive licences of the first filter (D-120). Accept MPL-2.0 on that ground, or write the check of a passkey signature on permissive cryptographic libraries? *Claude's estimate, not checked:* the core of the check is a few hundred lines. Found with [C7, a person's own door](3-components/c7-identity.md#a-persons-own-door) (D-173) |
 
 *Answered:* Q-32 (where v1 runs), by D-120; Q-15 (language and stack), by D-151; Q-16 (what the PoC leaves), by D-156.
 

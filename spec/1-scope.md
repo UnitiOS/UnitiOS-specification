@@ -18,7 +18,7 @@
 
 ### Users
 
-- **People never interact with v1 directly.** v1 is only a foundation. People reach it through an agent, through Community OS, or through applications built by others. *(D-11)*
+- **People never interact with v1 directly.** *One narrow exception (D-173):* a small confirmation page, where a person confirms an act of will with a passkey; it shows no business display ([C7](3-components/c7-identity.md#a-persons-own-door)). v1 is only a foundation. People reach it through an agent, through Community OS, or through applications built by others. *(D-11)*
 - **Developers contribute to the source code directly.** How they do so is governed by Community OS and is out of scope. *(D-11)*
 
 *(D-12)* All users reach v1 through its doors:

@@ -42,6 +42,39 @@ What is already decided of identity elsewhere stays where it was decided — [§
 | 5 | Conformance | An example of a module of the standard | ✓ No login; actor and approver as the example states them (D-88) |
 | 6 | HR | An employee leaves | ✓ "Left" is a fact in the kernel; whether it ends the login is part E |
 
+### A person's own door
+
+*(D-173)* Root question: **how does the system know that an act was willed by that person, at that moment — not by software that holds the person's credential?** People reach v1 only through agents and applications built by others (D-11), and a button in such an application cannot prove that a person pressed it: the application can be driven by an agent.
+
+**Two levels.** The phrase "a door a person uses directly", used by earlier decisions, covers two different things:
+
+| Level | Acts | What it proves |
+|---|---|---|
+| **1. Confirmation of will** | Approving a proposal, "at once" included, and giving or withdrawing an advance approval (D-21, D-94); freezing (D-165); installing (D-167); confirming an expected result (D-169); redaction (D-55); merging entities (D-96); approving an export or a destruction, and cancelling a destruction (D-41, D-58) | That the person, present at that moment, willed exactly this act |
+| **2. A door for persons only** | "Check only" (D-98) | Only that the client is not an agent platform: an application registered as a person's own, not an agent's. Weaker; the risk accepted, since nothing is recorded |
+
+**How a confirmation of will is made**
+
+1. **On a small confirmation page served by the system itself**, never inside a client — the pattern of a login's consent page or a bank's "is this you?". The client that asks — an application or an agent — only hands the person a link to it. **A narrow exception to "people never interact with v1 directly"** ([§1 Users](../1-scope.md#users), D-11), named openly: the page confirms and shows no business display.
+2. **Presence proved by a passkey only** — a key on the person's device, used with a touch or a face (WebAuthn, an open standard). A passkey cannot be relayed through a chat, while a code can: an agent may ask "tell me the code" and use it itself. So **no code as a fallback**, by an authenticator application or by e-mail, which would also be one more kind of secret to keep. A person with no device that supports passkeys uses a physical security key.
+3. **Bound to the content.** The page shows exactly what is confirmed, released by the read gate with that person as reader (I-B4); the confirmation carries **a fingerprint of what was shown**, is used once, and lives briefly — so "approve" cannot be swapped for another act. The approval is then recorded through the write gate as before (D-21), the person as actor.
+4. **What must be seen is shown on the page**, not only in the client — the behaviour-change report and the list of outgoing effects before installing (D-23), what a redaction erases — so that no one confirms what they were never shown.
+5. **The system sends no notices of its own.** The link is handed over by the client that asks; telling an approver that something waits is content — a reaction and the mapping "e-mail a person" (D-86).
+6. **A pattern followed, not a protocol adopted:** "a client asks, the person approves on their own device, bound to a message" is the shape of OpenID CIBA; v1 follows its shape without implementing the protocol. **Not adopted:** passkeys used across several domains (related origins — about five names at most, and browsers support them unevenly); an outside identity provider, which would be a large outside system to run, also on an organisation's own servers.
+
+**What v1 builds for it:** one small page and one check of a passkey signature. Registering a passkey is part C, with the way of logging in.
+
+**Tested on six cases** (29 Nov 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Purchasing | An agent proposes an order; the manager approves | ✓ The link reaches the manager's phone; the page shows "order of 12 million to supplier X"; a touch confirms. The agent cannot press it |
+| 2 | Sales | Sari's agent uses Sari's token to approve its own proposal | ✓ Refused: a token is not enough; the passkey is on Sari's phone |
+| 3 | Organisation | An administrator installs application version 8 | ✓ The behaviour-change report is on the page. *Found:* the page grows with the report → point 4 |
+| 4 | Clinic | A patient's personal data erased | ✓ The page shows what will be erased |
+| 5 | Conformance | An example of a module of the standard | ✓ No confirmation; the approver only named (D-88) |
+| 6 | Relocation | An organisation moves from the cloud to its own servers | *Found:* a passkey is bound to a domain name; a new domain means every person registers again → part E |
+
 ## Open
 
 | ID | Question |
@@ -57,7 +90,7 @@ Part B was placed right after part A at Fareza's agreement: the safety of every 
 | Part | Main question |
 |---|---|
 | **A. Concept, role, and boundaries** | **Decided (D-172)**; see Specification |
-| **B. A person's own door** | The proof that a person is present for approving, freezing, installing, and confirming an expected result — while people reach v1 only through agents and applications built by others (D-11) |
+| **B. A person's own door** | **Decided (D-173)**; see Specification |
 | **C. Who comes** | Kinds of client and of person; the authentication mechanism, built in or from outside (Q-07); the map of logins to entities per kernel; routing to the organisation; where a login across organisations lives, since Community OS sees no logins (D-38) |
 | **D. Agents and outside systems** | Client credentials; the one-time permission of a woken agent; chat tasks; proving that a message comes from its sender |
 | **E. The life of an identity** | Joining; leaving — the handover list, and whether a fact recorded in the kernel ends a login; recovery and lock-out; relocation and destruction; operator access |
@@ -87,6 +120,13 @@ Gathered when this file was created, so that the discussion starts from them. No
 | Freezing, installing, and confirming an expected result only from a person's own door | [C10](c10-module-lifecycle.md#freezing) (D-165, D-167, D-169) |
 | Authentication follows common practice; the graph states who someone is and what they may do | [log, settled](../../log.md#settled--do-not-revisit) |
 
+### For later parts
+
+*From part B (D-173), not decided:*
+
+- **Part C:** a passkey may serve as the way of logging in too; then identity keeps no password at all.
+- **Part E:** moving to another domain — a relocation from the cloud to an organisation's own servers — makes every person register their passkey again, unless the organisation is served under a domain of its own from the start.
+
 ### From the architecture discussion
 
 *Moved from [§2 Notes](../2-architecture.md#notes) when this file was created.*
@@ -94,7 +134,6 @@ Gathered when this file was created, so that the discussion starts from them. No
 - **From agent workflows (D-83):** the one-time permission names its workflow and task; every chat session within a workflow opens a task.
 - **From mappings (D-81):** an outside system is an entity of its own and the actor of its incoming messages; making sure a message really comes from its sender (for example a signature) belongs here and to §4.
 - **From the write gate (D-94, case 5):** when a person leaves, a **handover list** — the approvals they gave, the work they are the responsible person for, the versions they installed, *and their drafts* (D-169) — so that advance approvals do not lapse unseen and someone is told.
-- **From the closing of the module lifecycle (D-169), shared with C6:** telling a person's own door from an agent's door for freezing, installing, and confirming an expected result (Q-07).
 
 | Part | Where | Note |
 |---|---|---|
