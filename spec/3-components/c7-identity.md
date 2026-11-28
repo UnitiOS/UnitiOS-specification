@@ -112,6 +112,30 @@ What is already decided of identity elsewhere stays where it was decided — [§
 
 Not in this part: how a person first registers a passkey — an invitation, the founder at birth — is part E; the agent's entity and the permission of a task are part D.
 
+### Agents and outside systems
+
+*(D-175)* Root question: **agents and outside systems are not persons — how are they recognised, and how is their authority bounded in time and by task?**
+
+**Found:** every action of an agent names its task, limits are counted per task, and an agent never opens a task (D-95, point 2). If every MCP session opened a task of its own, an agent could **disconnect and connect again** to receive a new task with its limits back at zero.
+
+1. **A chat task is one allowing.** A person opens a task on the page "allow this client" (D-174, point 3): the workflow, if any, and how long the task lives, within the workflow's limit "life of a task"; there the person may also give an advance approval for that one task (D-94). **The token lives as long as the task.** Connecting again uses the same task; when it ends, the agent's client sends the person back to that page, as OAuth does anyway. No new mechanism. *Changes* "every chat session within a workflow opens a task" (D-83, decision 8). *Accepted:* a person allows again whenever a task ends — how often is the workflow's setting.
+2. **One agent entity per client per organisation** — for example "Claude at Nusantara". It is recorded through the write gate when the client is first allowed. Every action names on whose behalf it is done (D-26), so "what did Claude do for Sari" stays readable; the agent has no rights of its own — the person's rights ∩ the workflow (D-83, D-94). **Who may allow a client is content** in the Permissions base module; its default: every person, for themselves.
+3. **A woken agent's permission is a token for that one task.** Identity issues it when the reaction's task is opened; C11 delivers it with the task, with no business data (D-110); it holds only for that task, in that organisation, and ends with the task. The assumption of D-26 stays: if an agent platform cannot carry such a token into the agent's session, the fallback is a wider permission per workflow, with more risk.
+4. **An outside system proves itself in one of two ways:** (a) **a signature** by the sender's own scheme, from **a closed list of schemes** as mechanism — for example an HMAC with a time stamp, as Stripe signs — the scheme a sender uses being a setting of its mapping, the secret in the vault per kind of kernel (D-57); or (b) **a key issued by an administrator** from a person's own door (D-173, level 1), kept only as a fingerprint, revocable. No code for one provider. OAuth between systems is not in v1; it can be added later.
+
+**Tested on six cases** (29 Nov 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Sales | Sari opens Claude in the morning | ✓ The page: "Claude, workflow sales assistant, 8 hours, quotations up to 5 million"; at noon Claude connects again, the same task |
+| 2 | Sales | The agent tries to reset its limits by connecting again | ✓ The same task; a new one only through Sari |
+| 3 | Inventory | The reorder reaction wakes the purchasing agent | ✓ The token holds only for its task and ends with it |
+| 4 | Payments | Stripe sends a payment to a test kernel | ✓ The signature checked with the test key, kept per kind of kernel |
+| 5 | Banking | A bank's API key leaks | ✓ An administrator revokes it from their own door; facts recorded before keep the bank as actor |
+| 6 | Sales | Two persons use Claude | ✓ One agent entity; every action names on whose behalf; the rights always that person's ∩ the workflow |
+
+Not in this part: whether an ended task still reads — Q-35, C12; the MCP tools per workflow — C6 (Q-13); the credentials to call outside systems — part F.
+
 ## Open
 
 *Answered:* Q-07 (the authentication mechanism, and how a session is mapped to an acting entity), by D-174.
@@ -127,7 +151,7 @@ Part B was placed right after part A at Fareza's agreement: the safety of every 
 | **A. Concept, role, and boundaries** | **Decided (D-172)**; see Specification |
 | **B. A person's own door** | **Decided (D-173)**; see Specification |
 | **C. Who comes** | **Decided (D-174)**; see Specification |
-| **D. Agents and outside systems** | Client credentials; the one-time permission of a woken agent; chat tasks; proving that a message comes from its sender |
+| **D. Agents and outside systems** | **Decided (D-175)**; see Specification |
 | **E. The life of an identity** | Joining; leaving — the handover list, and whether a fact recorded in the kernel ends a login; recovery and lock-out; relocation and destruction; operator access |
 | **F. The vault** | Secrets per kind of kernel, used by doors out |
 | **Closing** | A blind paper test, a consistency check, and a comparison with this plan |
@@ -150,7 +174,7 @@ Gathered when this file was created, so that the discussion starts from them. No
 | One organisation = one account = one main kernel; Community OS sees only the account, never people or logins | [C1 boundaries](c1-kernel/02-boundaries-and-life-cycle.md#what-one-organisation-is) (D-38) |
 | Secrets per kind of kernel under the same name; the birth of the founder as administrator; recovery contacts, Community OS as last resort; relocation, destruction, operator access | [C1 boundaries and life cycle](c1-kernel/02-boundaries-and-life-cycle.md#life-cycle) (D-41, D-54, D-57, D-58) |
 | *Person*, *Agent*, outside system, and the system entity; *Task*; the administrator role and "always at least one administrator"; the founder's login mapped by identity at birth | [C2 base modules](c2-model-store/11-base-modules.md#base-modules-the-application-and-the-birth-package) (D-85, D-88) |
-| Every chat session within a workflow opens a task; the one-time permission names its workflow and task | [C2 agent workflows](c2-model-store/10-agent-workflows.md#agent-workflows) (D-83) |
+| Every chat session within a workflow opens a task (*changed by D-175:* one allowing, one task); the one-time permission names its workflow and task | [C2 agent workflows](c2-model-store/10-agent-workflows.md#agent-workflows) (D-83) |
 | An outside system as the actor of its incoming messages | [C2 mappings](c2-model-store/08-mappings.md#mappings) (D-81) |
 | Freezing, installing, and confirming an expected result only from a person's own door | [C10](c10-module-lifecycle.md#freezing) (D-165, D-167, D-169) |
 | Authentication follows common practice; the graph states who someone is and what they may do | [log, settled](../../log.md#settled--do-not-revisit) |
@@ -165,8 +189,6 @@ Gathered when this file was created, so that the discussion starts from them. No
 
 *Moved from [§2 Notes](../2-architecture.md#notes) when this file was created.*
 
-- **From agent workflows (D-83):** the one-time permission names its workflow and task; every chat session within a workflow opens a task.
-- **From mappings (D-81):** an outside system is an entity of its own and the actor of its incoming messages; making sure a message really comes from its sender (for example a signature) belongs here and to §4.
 - **From the write gate (D-94, case 5):** when a person leaves, a **handover list** — the approvals they gave, the work they are the responsible person for, the versions they installed, *and their drafts* (D-169) — so that advance approvals do not lapse unseen and someone is told.
 
 | Part | Where | Note |
