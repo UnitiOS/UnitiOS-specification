@@ -136,6 +136,31 @@ Not in this part: how a person first registers a passkey — an invitation, the 
 
 Not in this part: whether an ended task still reads — Q-35, C12; the MCP tools per workflow — C6 (Q-13); the credentials to call outside systems — part F.
 
+### The life of an identity
+
+*(D-176)* Root question: **how does a person get a login, lose or change a device, and leave — and how do logins go with an organisation that moves or ends?**
+
+**Found:** the kernel's life cycle states that operator access "is an exception and must be visible to the organisation", its detail promised to the kernel's part E (D-41); the joint session on storage and speed did not decide it. A hole no one had answered, placed here.
+
+1. **Joining by an invitation.** An administrator records the person as an entity through the write gate, as usual, then makes **an invitation**: a link used once, short-lived, bound to that entity, handed over by the administrator or sent through the mapping "e-mail a person" (D-86). The person registers a passkey on the system's page (D-173). **Who may invite is content** in the Permissions base module. **The founder** receives the first invitation from Community OS when the organisation account is made (D-41, D-88). *Risk accepted:* a link caught by someone else — limited by its short life and single use; an administrator sees that it was used.
+2. **Several passkeys per login** — a phone, a laptop, a physical key — allowed and advised, against lock-out. Adding a passkey needs one already registered.
+3. **All passkeys lost:** an administrator makes a new invitation for the same entity; the old passkeys are revoked. **The last administrator lost:** recovery contacts record a recovery (D-54), and its result is an invitation; Community OS stays the last resort.
+4. **Leaving: an administrator ends the login by an explicit act** on the confirmation page (D-173, level 1). The page shows **the handover list** — the approvals the person gave, the work they answer for, the versions they installed, their drafts (D-94, D-169) — computed from facts and released by the read gate. Ending a login also ends every token and every agent's task on that person's behalf. *Not chosen:* ending it automatically from a fact "left" in the kernel — identity would read content (discipline 1), and the handover list would be seen by no one. If the act is forgotten, the person is still closed by content, since their rights end with their role.
+5. **Erasure:** the confirmed erasure of a person's personal data ends their login in the same act (D-172).
+6. **A relocation to another domain:** every person receives an invitation to register a passkey again; the map of logins stays. An organisation is advised to use a domain of its own from the start (D-174, point 5). **A destruction:** logins and the vault go (D-58).
+7. **Operator access.** Those who run the servers **have no login in any organisation**. To read meaning they need **a login the organisation grants** — an invitation from an administrator, short-lived, recorded as facts — so their access is always seen and always by consent. Raw access to disks and backups cannot be prevented without encryption: §4 (security).
+
+**Tested on six cases** (29 Nov 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Retail | A new employee at a shop | ✓ Recorded, invited, a passkey on their phone |
+| 2 | Purchasing | The purchasing manager leaves | ✓ The login ended; the page shows two advance approvals and a workflow they answer for, handed to another person |
+| 3 | Clinic | A doctor's phone is lost | ✓ Logs in with the laptop's passkey and revokes the phone's |
+| 4 | Organisation | The only administrator dies | ✓ Two of three recovery contacts record a recovery; an invitation for a new administrator |
+| 5 | Operations | A cloud operator is asked to look at a wrong report | ✓ An administrator invites the operator for two hours; the access is recorded |
+| 6 | Clinic | A patient who also uses the portal asks for erasure | ✓ The erasure ends the login in the same act |
+
 ## Open
 
 *Answered:* Q-07 (the authentication mechanism, and how a session is mapped to an acting entity), by D-174.
@@ -152,7 +177,7 @@ Part B was placed right after part A at Fareza's agreement: the safety of every 
 | **B. A person's own door** | **Decided (D-173)**; see Specification |
 | **C. Who comes** | **Decided (D-174)**; see Specification |
 | **D. Agents and outside systems** | **Decided (D-175)**; see Specification |
-| **E. The life of an identity** | Joining; leaving — the handover list, and whether a fact recorded in the kernel ends a login; recovery and lock-out; relocation and destruction; operator access |
+| **E. The life of an identity** | **Decided (D-176)**; see Specification |
 | **F. The vault** | Secrets per kind of kernel, used by doors out |
 | **Closing** | A blind paper test, a consistency check, and a comparison with this plan |
 
@@ -179,17 +204,10 @@ Gathered when this file was created, so that the discussion starts from them. No
 | Freezing, installing, and confirming an expected result only from a person's own door | [C10](c10-module-lifecycle.md#freezing) (D-165, D-167, D-169) |
 | Authentication follows common practice; the graph states who someone is and what they may do | [log, settled](../../log.md#settled--do-not-revisit) |
 
-### For later parts
-
-*From parts B and C (D-173, D-174), not decided:*
-
-- **Part E:** moving to another domain — a relocation from the cloud to an organisation's own servers — makes every person register their passkey again, unless the organisation is served under a domain of its own from the start.
-
 ### From the architecture discussion
 
 *Moved from [§2 Notes](../2-architecture.md#notes) when this file was created.*
 
-- **From the write gate (D-94, case 5):** when a person leaves, a **handover list** — the approvals they gave, the work they are the responsible person for, the versions they installed, *and their drafts* (D-169) — so that advance approvals do not lapse unseen and someone is told.
 
 | Part | Where | Note |
 |---|---|---|
