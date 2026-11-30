@@ -536,7 +536,7 @@ An example of the kind `sees` has no `action`, `call`, `steps`, `message`, or `s
 
 **The one who receives a message** is stated in the result of an example of the kind `message_out`, by `closed`: the fields closed to the one who receives, each by its path ([the draft](../../../test/Q-15-module-format/format.md#the-example-of-a-read-rule-sees)) — a form of the mappings, entering with doors out. How a trace shows its closed parts, a group that repeats, and the address of a message: [C12](../c12-read-gate.md#notes), parts E and F.
 
-**Quality.** A read rule that no example sees — dropped from the set, no example fails — is a health measure, never a refusal ([C10 Quality](../c10-module-lifecycle.md#quality)).
+**Quality.** A read rule that no example sees — dropped from the set, no example fails — is a health measure, never a refusal ([C10 Quality](../c10-module-lifecycle.md#quality)). *D-182:* the Studio warns where a closing reads a value that may be empty, and advises where an example shows a value visible and the entity it refers to not there ([C12](../c12-read-gate.md#how-it-judges)).
 
 **Its conformance suite:** the six documents of [`samples/read/`](../../../test/Q-15-module-format/samples/read/demo.hr@v1.json), entering with the form (D-135), their closed answers to be given their reasons.
 

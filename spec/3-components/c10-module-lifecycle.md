@@ -124,7 +124,7 @@
 | **Health** — the graph in use | Measures read **against one installed set and its facts**; content in the Studio, over the meta view and the kernel together (D-73; C3, two sources in one formula), never code | **Never** |
 
    **The correctness of numbers comes only from examples** — a module's examples, and the organisation's acceptance tests (D-77). Health shows only what is dead or lagging; it does not promise to find a wrong number.
-2. **The health measures of v1** — the PoC's six, adapted, and four of the system's own (the fourth added by D-181). Content of the Studio, so the list grows without a new version of the system:
+2. **The health measures of v1** — the PoC's six, adapted, and five of the system's own (added by D-181 and D-182). Content of the Studio, so the list grows without a new version of the system:
 
 | Measure | Meaning in the system | From the PoC |
 |---|---|---|
@@ -138,6 +138,7 @@
 | **A reaction not computable** | A reaction whose condition is not computable for some entity | New |
 | **A rule with no example** | The map of coverage (D-77) | New |
 | **A concept open to no one** | No read rule opens it (D-82) | New |
+| **Closed because a rule cannot tell** *(D-182)* | The values and entities closed because the condition of a closing is not computable or empty — for readers it was not written about too ([C12](c12-read-gate.md#how-it-judges)) | New |
 | **A read rule no example sees** *(D-181)* | Dropped from the set, no example fails: a dead rule, such as one opening a property to readers for whom its concept is not open ([format](c2-model-store/12-module-text-format.md#the-read-rule)) | New |
 
 3. **Who confirms an expected result.** For every example, **who confirmed its expected result** is noted — *D-169:* in the freeze record, not in the module text; a confirmation accepted only from a door the person uses directly —: a person, or **an independent session that does not see the rule** (as the PoC's "accountant"). **Freezing is refused** while any active example has an expected result written by an agent alone (stage 5, D-165). Without this, one agent could write a rule and its proof.
