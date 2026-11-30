@@ -40,6 +40,28 @@ What is already decided of the read gate and not yet taken up by a part below st
 
 **The record of releases.** Every release of a **personal value** (CONCEPT-20) is recorded: the reader, the readable thing, the entity it belongs to, and the time. **Not facts** — an answer to a request is not recorded as testimony ([§2 main paths](../2-architecture.md#main-paths), rule 4); kept by the read gate in the organisation's folder ([C1 physical form](c1-kernel/05-physical-form.md#physical-form)); **redacted with the person's erasure** (D-42, D-55); **read only through the read gate**, under read rules. Every release is not recorded: at the insurer's 3 – 10 million reads a day it would be too heavy (D-114). Its cost per reading is measured in [part G](#discussion-plan).
 
+### Who reads
+
+*(D-180)* Root question: **for every release, who is the reader, and whose rights is it judged by?** **The reader is the party that will see the meaning** — always **one entity** in the kernel; **there is no anonymous reader**, as there is no request without an identity ([C7](c7-identity.md#who-comes), D-174, point 8).
+
+| Who receives | The reader | Judged by |
+|---|---|---|
+| A person, through their own application | That person | Their rights |
+| An agent used by a person in a chat | The agent, on behalf of that person | The person's rights ∩ the workflow (D-83); with no workflow, below |
+| An agent woken by a reaction | The agent, on behalf of the organisation | Below |
+| An outside system that reads (an accounting system) | Its own entity (D-81, D-174) | What read rules open to it |
+| The recipient of a message (a customer, the doctor on duty) | That recipient (D-82, point 5) | Their rights; a part closed to them: the message is not sent (D-110) |
+| A message to **a system** (Stripe, a bank) | **The entity of the outside system it goes to** | What read rules open to it: the module that sends must open the content to it, or nothing is sent (D-25, D-161) |
+| An export | The organisation itself (D-110) | All its data; the floor still holds — no secrets, redacted values as redacted |
+| The confirmation page | The person confirming (D-178) | Their rights |
+| An operator | The login the organisation grants (D-176) | As any person |
+
+What the address of a message shows to whoever carries it is [part F](#discussion-plan).
+
+1. **An agent in a chat with no workflow** sees what the person sees, **except the values of personal properties** (CONCEPT-20): those open to an agent only through a workflow whose "may see" names them — as personal data opens only when named (D-25; D-82, fence 5). Sending a salary or a diagnosis to an AI outside is the organisation's deliberate choice, not a side effect. *Changes* "with no workflow, the person's own rights" ([C2 agent workflows](c2-model-store/10-agent-workflows.md#agent-workflows), D-83, point 5).
+2. **An agent woken by a reaction** reads by **its workflow alone**, since the organisation it acts for holds rights to all its data (D-83, point 1) — not narrowed by the responsible person's rights, which change when that person changes. **What the workflow may see, its personal properties apart, is shown before installing** ([C10](c10-module-lifecycle.md#installing)).
+3. **An application that shows data to many persons** (a parent portal, a public page) **reads as the person it serves**, who logs in — the application then a person's own application (D-174, point 6). An application reading as itself is an outside system: it receives only what read rules open to it, and a public page is such an application reading what is open to everyone. What it shows again to others is its own responsibility; the record of releases shows what it received. **The read gate never hands its judging to an application.**
+
 ## Open
 
 No open question is held here yet.
@@ -53,7 +75,7 @@ Part C was placed right after parts A and B at Fareza's agreement: the parts aft
 | Part | Main question |
 |---|---|
 | **A. Concept, role, and boundaries** | **Decided (D-179)**; see [Specification](#concept-and-boundaries) |
-| **B. Who reads** | Kinds of reader — a person, an agent with the narrowest rights, an outside system, the recipient of a message, the organisation itself for an export, a reader that is no entity (a public page); who is the reader when a message goes to a system such as a bank |
+| **B. Who reads** | **Decided (D-180)**; see [Specification](#who-reads) |
 | **C. The form of a read rule, made final** | The holes of the draft ([its holes](../../test/Q-15-module-format/format.md#holes-of-the-read-rule)), so that the form enters the specification with this design (D-152) |
 | **D. How it judges** | The two layers; the effective rules per readable thing; the time of reading; a rule that cannot tell; rules of several concepts together |
 | **E. What is released, and how** | Marks of closed parts; "not there" apart from "closed"; lists, counts, paging, and search; traces, rejection records, error messages, files, the schema per reader, the model itself; inference by subtraction |
