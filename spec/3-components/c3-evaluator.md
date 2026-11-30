@@ -478,7 +478,7 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 | Layer | When | Who | What |
 |---|---|---|---|
 | 1 | Before computing | The compiler names what a formula **may** read (the graph's door 44); C12 judges | Refused at once if something it reads is wholly closed to the asker |
-| 2 | After computing, **before anything is released** | The evaluator reports, **per cell**, the readable things it **really** read — from the tags of its trace (D-103, point 7); C12 judges | A cell that read something closed is "not answered" (D-102); the others are answered |
+| 2 | After computing, **before anything is released** | The evaluator reports, **per cell**, the readable things it **really** read — from the tags of its trace (D-103, point 7); C12 judges | A cell that read something closed is "not answered" (D-102); the others are answered. *Sharpened by D-183:* a value closed on an entity that is there; an entity not there for the asker is left out of what a question ranges over, and every answer states its scope ([C12](c12-read-gate.md#what-is-released-and-how)) |
 
 - **What was read stops at a computed property of a module**, which counts as one value under its own read rule (D-101, point 5); otherwise the read gate would refuse a summary the module's owner opened on purpose, such as a student's rank (found in case 2).
 - **A free question identical to a computed property of a module**, by fingerprint (D-103, point 4), is judged by that property's read rule. Similar meaning is not enough (found in case 8).

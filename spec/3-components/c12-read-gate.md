@@ -75,7 +75,7 @@ What the address of a message shows to whoever carries it is [part F](#discussio
 | 16 — a computed property passing a personal value | Already decided by D-160: the compiler refuses "not personal" there |
 | 9, 10, 11 — the organisation's own modules; the reader of an agent with no person; a reader that is no entity | Already answered: D-39 and [C10](c10-module-lifecycle.md#installing); [who reads](#who-reads) (D-180) |
 | 6, 14, 21 — a rule that cannot tell; rules of several concepts together | [Part D](#discussion-plan) |
-| 8 (traces), 12, 17 — how a trace shows closed parts; read rules on the model; an open reference to an entity not there | [Part E](#discussion-plan) |
+| 8 (traces), 12, 17 — how a trace shows closed parts; read rules on the model; an open reference to an entity not there | [Part E](#discussion-plan) — *decided by D-183* ([what is released](#what-is-released-and-how)); the vocabulary of the meta view with the graph's part D |
 | 22, 23 — a closed member of a group that repeats; the address of a message | [Part F](#discussion-plan) |
 
 ### How it judges
@@ -87,6 +87,33 @@ What the address of a message shows to whoever carries it is [part F](#discussio
 1. **Rights are judged now, with the latest knowledge** — whatever the two times the question asks about. **One time of reading for one whole request**, so that a list is never judged under two states of rights. A right taken away holds at once: no one reads the past by asking "as known at" an old date. *For a message out*, the recipient's rights are judged **at the position of the decision to send**, as its content is computed (D-107, D-110), so that it can be produced again exactly. Who owns "now" in a scenario with a simulated clock stays with reactions and clock ([§2 notes](../2-architecture.md#c5-reaction-engine-and-scheduler)).
 2. **A closing that cannot tell closes** — for every reader, also those it was not written about (D-104; [the format](c2-model-store/12-module-text-format.md#the-read-rule), rule 6). Nothing leaks because data is incomplete. Its side effect is made visible: **a warning of the Studio** where a closing reads a value that may be empty, and **a health measure** "closed because a rule cannot tell" ([C10](c10-module-lifecycle.md#quality)), so that an administrator sees it and fills the data or mends the rule.
 3. **Rules of several concepts do not follow one another.** Opening a value never opens the entity it refers to; only what a rule opens is open (D-25). **An advice of the Studio**, found by examples, where a value is visible and the entity it refers to is not. How such a reference is shown is [part E](#discussion-plan).
+
+### What is released, and how
+
+*(D-183)* Root question: **once the gate has decided, what exactly does the reader see — above all where something is closed?**
+
+**Lists and counts range over what is there for the asker.** Two earlier decisions meet here: existence follows the read rule of the concept, so an entity closed to a reader appears in no list (D-82, point 6); and an answer over part of the rows is never shown unmarked (D-102). So:
+
+1. **A question from outside ranges only over the entities that are there for the asker** — as work lists filter before counting and before paging (D-119) — and **every answer states its scope, "as far as you may see", always**: since it is always there, it reveals nothing of what was left out. **A computed property of a module is not narrowed**: it counts as one value under its own read rule (D-101, D-107), so a total the module opened on purpose — the number of all claims — is computed over all.
+2. *Sharpens layer 2 of D-107:* **"not answered" per cell is for a value closed on an entity that is there**; an entity not there for the asker is left out of what a question ranges over, never counted as read.
+
+**How what is closed appears:**
+
+| What | Shown |
+|---|---|
+| A value closed on an entity that is there | **"Closed to you"** — never empty or 0 (D-25, D-102) |
+| An entity not there for the reader | **The same answer as "no such entity"**: the reader never learns whether it does not exist or is closed (D-82, point 6) |
+| An open reference to an entity not there (a class's teacher) | "Closed", without its identity |
+| A trace | A closed part as "closed", without identity or value (D-25, D-103); a formula shown unless the model closes it, such as a private price formula (D-82, point 7) |
+| The provenance of a fact | Its recorded time always; its actor only if the actor's entity is there for the reader, else "closed" |
+| A file | Released whole if a fact in force that refers to it is readable by the reader (D-34, D-110) |
+| The schema of the doors | A field appears for a reader if some rule **may** open it to that reader — as layer 1 judges what a formula may read (D-107, D-110) |
+| Search | Matches only on values the reader may read (D-119) |
+| Rejection records and error messages | Filtered as decided: entities, times, and values marked "closed to you"; a constraint's address and message stay (D-98) |
+| The handover list (D-176) | A part closed to the administrator marked "closed to you" |
+| The model itself | By the defaults of D-82, point 7, through the meta view; the vocabulary of the meta view is written with the graph's part D ([C2 README](c2-model-store/README.md#open)) |
+
+**Inference by subtraction is not prevented** — a total open while nine of ten salaries are open reveals the tenth (D-103). Stated openly, as D-25 decided; module authors design what is readable by whom.
 
 ## Open
 
@@ -104,7 +131,7 @@ Part C was placed right after parts A and B at Fareza's agreement: the parts aft
 | **B. Who reads** | **Decided (D-180)**; see [Specification](#who-reads) |
 | **C. The form of a read rule, made final** | **Decided (D-181)**; see [Specification](#the-form-of-a-read-rule) |
 | **D. How it judges** | **Decided (D-182)**; see [Specification](#how-it-judges) |
-| **E. What is released, and how** | Marks of closed parts; "not there" apart from "closed"; lists, counts, paging, and search; traces, rejection records, error messages, files, the schema per reader, the model itself; inference by subtraction |
+| **E. What is released, and how** | **Decided (D-183)**; see [Specification](#what-is-released-and-how) |
 | **F. Messages out and exports** | The recipient as reader; a message with a closed part not sent; calls to outside systems; an export with the organisation as reader |
 | **G. Speed** | The cost of the second layer on large reports; a result filtered for one reader never reused for another; what may be kept ready; the targets for reading, met only after this design (D-134) |
 | **Closing** | A blind paper test, a consistency check, and a comparison with this plan |
@@ -148,4 +175,4 @@ Gathered when this file was created, so that the discussion starts from them. No
 - **From the joint session (D-119):** for work lists, a count ("143 claims waiting") can reveal rows closed to the asker, and rows removed after a page is cut leave pages uneven — so filtering comes before counting and before paging; searching is reading, so a match on a closed property never appears; who may read the actions of an agent is a read rule ([C1, reading needs added after S2](c1-kernel/README.md#reading-needs-added-after-s2)).
 - **From the write gate (D-98):** the answer to a writer and every reading of a rejection record are filtered — entities, times, and values the reader may not read marked "closed to you"; a constraint's address and message stay.
 - *(D-152)* **The draft of the read rule form** — *entered the specification by D-181* ([the form of a read rule](#the-form-of-a-read-rule)); its holes left to parts D – F are listed there.
-- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: whether a read rule for a concept opens its computed properties; telling "not there" from "closed"; **who is the reader when a message goes to a system**, not a recipient (Stripe, a bank); "now" as the time of reading (*answered by D-182:* [how it judges](#how-it-judges), point 1); how a trace shows its closed parts, and whether formulas and provenance are shown; whether an ended task still reads (Q-35, *answered by D-178:* it reads nothing, [C7](c7-identity.md#closing)); **an agent acts only on what it may see** — beyond "only the subject of the task" (D-159). Found on the way: a module that sends messages must open their fields to the recipient, or nothing is sent — closed unless opened (D-25).
+- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: whether a read rule for a concept opens its computed properties; telling "not there" from "closed" (*answered by D-183*); **who is the reader when a message goes to a system**, not a recipient (Stripe, a bank); "now" as the time of reading (*answered by D-182:* [how it judges](#how-it-judges), point 1); how a trace shows its closed parts, and whether formulas and provenance are shown (*answered by D-183*); whether an ended task still reads (Q-35, *answered by D-178:* it reads nothing, [C7](c7-identity.md#closing)); **an agent acts only on what it may see** — beyond "only the subject of the task" (D-159). Found on the way: a module that sends messages must open their fields to the recipient, or nothing is sent — closed unless opened (D-25).
