@@ -124,7 +124,7 @@
 | **Health** — the graph in use | Measures read **against one installed set and its facts**; content in the Studio, over the meta view and the kernel together (D-73; C3, two sources in one formula), never code | **Never** |
 
    **The correctness of numbers comes only from examples** — a module's examples, and the organisation's acceptance tests (D-77). Health shows only what is dead or lagging; it does not promise to find a wrong number.
-2. **The health measures of v1** — the PoC's six, adapted, and three of the system's own. Content of the Studio, so the list grows without a new version of the system:
+2. **The health measures of v1** — the PoC's six, adapted, and four of the system's own (the fourth added by D-181). Content of the Studio, so the list grows without a new version of the system:
 
 | Measure | Meaning in the system | From the PoC |
 |---|---|---|
@@ -138,6 +138,7 @@
 | **A reaction not computable** | A reaction whose condition is not computable for some entity | New |
 | **A rule with no example** | The map of coverage (D-77) | New |
 | **A concept open to no one** | No read rule opens it (D-82) | New |
+| **A read rule no example sees** *(D-181)* | Dropped from the set, no example fails: a dead rule, such as one opening a property to readers for whom its concept is not open ([format](c2-model-store/12-module-text-format.md#the-read-rule)) | New |
 
 3. **Who confirms an expected result.** For every example, **who confirmed its expected result** is noted — *D-169:* in the freeze record, not in the module text; a confirmation accepted only from a door the person uses directly —: a person, or **an independent session that does not see the rule** (as the PoC's "accountant"). **Freezing is refused** while any active example has an expected result written by an agent alone (stage 5, D-165). Without this, one agent could write a rule and its proof.
 4. **A slot: "at most one contribution"** — an **extension of the system** (`form/06` §2.11 has no such mark). An open computed property may carry the mark **at most one contribution**; a module set with two contributors to such a property is **refused at freezing** (stage 3, D-165), naming both modules — counted by the compiler's linking per set, reported at stage 3 (D-169). With it, a replaceable part — a tax computed by one of several modules — is written safely, and two installed together never count twice. **A tool authors may use, not a rule on how modules are cut** (the discussion of 26 Nov 2026). As closing an open property is refused (`form/06` §2.11), adding the mark to an open property in a later version is refused at stage 2; removing it is allowed. Proved by examples, then proposed to the standard (CF-44).

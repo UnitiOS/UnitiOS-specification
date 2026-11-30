@@ -9,7 +9,7 @@
 | Part | Where |
 |---|---|
 | **The base** — principles, the document, values, cards, formulas, examples, one writing and the fingerprint: everything the standard's forms need | **Here** |
-| **The seven forms of the system** — the mark for settings, the kind of action, the extensions of the rule language, the reaction, the mappings, the read rule, the agent workflow | **The first three: here**, [below](#three-of-the-systems-forms), since the paper test across the main paths (D-161). **The other four: still a draft**, proved, kept in [the draft](../../../test/Q-15-module-format/format.md#the-systems-forms) as the reference for the component that owns each, entering **with the design of that component**. Where the base below names a part of those four, it points to the draft |
+| **The seven forms of the system** — the mark for settings, the kind of action, the extensions of the rule language, the reaction, the mappings, the read rule, the agent workflow | **The first three: here**, [below](#three-of-the-systems-forms), since the paper test across the main paths (D-161); **the read rule: here**, [below](#the-read-rule), with the read gate (D-181). **The other three: still a draft**, proved, kept in [the draft](../../../test/Q-15-module-format/format.md#the-systems-forms) as the reference for the component that owns each, entering **with the design of that component**. Where the base below names a part of those four, it points to the draft |
 | **Its conformance suite** | The standard's forms: the standard's conformance cases. The system's forms: the example documents of the check, entering with their forms (D-135) |
 
 Where this file and the draft differ, this file wins.
@@ -26,7 +26,7 @@ Where this file and the draft differ, this file wins.
 | 6 | **The document keeps what the author wrote, and looks nothing up.** A short name stays a short name; "facts as in" stays a reference. *(Chosen by Fareza, 14 Nov 2026.)* One exception: the value of a fact in an example names its kind | A translator that judges meaning before the fingerprint is taken: a second compiler |
 | 7 | **Well formed is not complete.** A half-done draft is a well-formed document; completeness is checked by the compiler | Writing tools that cannot save a draft |
 | 8 | **Keys are plain ASCII; text is in the Unicode normal form NFC.** A key written twice is refused | Two texts that look the same with two fingerprints |
-| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written`, `late` in an example, `when_new`, `about`, `closes`, `visible`, `closed`, `direct`, `used_by_people`, `propose`, `proposal` appear only as `true`; the mode of a part, the way a reaction is late, the change "direct", and a scale of 1 appear only when not the usual one. *(Added with the system's forms.)* Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
+| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written`, `late` in an example, `when_new`, `about`, `closes`, `named_only`, `visible`, `direct`, `used_by_people`, `propose`, `proposal` appear only as `true`; the mode of a part, the way a reaction is late, the change "direct", and a scale of 1 appear only when not the usual one. *(Added with the system's forms.)* Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
 
 ### The document
 
@@ -66,7 +66,7 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `form` | Its own parts |
 |---|---|
 | `concept` | `parent` |
-| `property` | `type` (a value type), `personal`; the system's: `setting`, `default` ([below](../../../test/Q-15-module-format/format.md#the-mark-for-settings)) |
+| `property` | `type` (a value type), `personal`; the system's: `named_only` ([below](#the-read-rule), D-181), `setting`, `default` ([below](../../../test/Q-15-module-format/format.md#the-mark-for-settings)) |
 | `choice_list` | `kind` (`open`, `closed`, `code`), `choices` (a list, in order); the system's: `ordered` ([below](../../../test/Q-15-module-format/format.md#ordered-choices)) |
 | `choice` | `list` — the open list of another owner it is added to |
 | `computed` | `concept`, `parameters`, `result` (a value type), `open` (*D-166:* with an optional mark **at most one contribution**), `personal`, `formula`. *(D-160)* `personal` is stated as on a property; the compiler refuses "not personal" where the formula passes a personal value on unchanged — read directly, through a branch, or joined into a text; a value worked out of many, as a sum or a count, is not personal |
@@ -77,7 +77,7 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `action_kind` | The system's. See [below](../../../test/Q-15-module-format/format.md#the-kind-of-action) |
 | `reaction` | The system's. See [below](../../../test/Q-15-module-format/format.md#the-reaction) |
 | `outgoing_mapping`, `incoming_mapping` | The system's. See [below](../../../test/Q-15-module-format/format.md#the-mappings) |
-| `read_rule` | The system's. See [below](../../../test/Q-15-module-format/format.md#the-read-rule) |
+| `read_rule` | The system's. See [below](#the-read-rule) |
 | `agent_workflow` | The system's. See [below](../../../test/Q-15-module-format/format.md#the-agent-workflow) |
 
 **The letters of a name** are the standard's, by the kind of the card (`form/02` §2.4, ADDRESS-2): a concept and a choice list start with a capital, then letters and digits; a property, a choice, a calculation rule, and an example are written in small letters, digits, and underscores, starting with a letter; a choice of a code list is its code, letters and digits. A name that breaks them is refused. *(Added 18 Nov 2026, D-137: missing from the draft, found by the small compiler.)* The names of the system's cards are not the standard's to rule; the draft sets none.
@@ -150,9 +150,9 @@ The measure is the standard's reader itself: every document of the corpus that t
 | `call` | The system's: a call of a kind of action, with its result ([below](../../../test/Q-15-module-format/format.md#the-example-of-a-kind-of-action-a-call)) |
 | `steps` | The system's: the steps of an example of a reaction, each with the firings it sets off ([below](../../../test/Q-15-module-format/format.md#the-example-of-a-reaction-steps)) |
 | `message`, `send`, `result` | The system's: a message received, a decision to send, and what the message becomes ([below](../../../test/Q-15-module-format/format.md#the-examples-of-a-mapping)) |
-| `reader`, `read_at` | The system's: who reads, and when, in an example of the kind `sees` ([below](../../../test/Q-15-module-format/format.md#the-example-of-a-read-rule-sees)) |
+| `reader`, `read_at` | The system's: who reads, and when, in an example of the kind `sees` ([below](#the-example-of-a-read-rule-sees)) |
 | `tasks`, `attempts` | The system's: the tasks of agents, and what they try, in order, in an example of the kind `agent` ([below](../../../test/Q-15-module-format/format.md#the-example-of-a-workflow-agent)) |
-| `questions` | A list; each has `entity`, `property`, `args`, `T`, `R`, and its `result`. In an example of the kind `sees`: no `args`, `property` may be left out, and the result is visible or closed |
+| `questions` | A list; each has `entity`, `property`, `args`, `T`, `R`, and its `result`. In an example of the kind `sees`: no `args`, `property` may be left out, and the result is visible, or closed with its reason ([below](#the-example-of-a-read-rule-sees)) |
 
 A **fact**: `label`, `entity`, `property`, `value`, `valid`, and where written `recorded`, `kind` (`replacement`, `ending`, `correction`, `retraction`, `redaction`) with its `target`. A time is a date or an instant; a date where an instant is expected means the start of that day in the example's zone, as the standard says (appendix A §2.9; VALUE-10).
 
@@ -464,6 +464,81 @@ In an example, the action states them as it states its actor: `"action_kind": "a
 ##### Ordered choices
 
 `"ordered": true` on the card of a **closed** list: its choices are in order as listed, and `<`, `≤`, `>`, `≥` hold between two choices of that list. Written only as `true`. On an open list or a code list it is refused.
+
+### The read rule
+
+*(D-181)* **The read rule enters the specification** with the design of the read gate (D-152), from [the draft](../../../test/Q-15-module-format/format.md#the-read-rule), where it was proved with no difference (D-131), read by the small compiler (D-138), and run in the core (D-140). The meaning of combining rules is the graph's ([read rules](09-read-rules.md#read-rules), D-82); how the read gate judges with them is [C12](../c12-read-gate.md). Changed against the draft, by D-181: the mark **opened only when named**; the reason of a closed answer in an example; which modules are the organisation's own.
+
+| Part | Content |
+|---|---|
+| `applies_to` | `concept` — the concept. `properties` — a list of its properties and computed properties, by name. Without `properties` the rule is for the whole concept |
+| `closes` | Written only as `true`. A rule opens, unless it says this |
+| `condition` | A formula that gives yes or no. `this` is the entity read. Two values are the read rule's own: `{"op": "reader"}`, the entity that reads, and `{"op": "question_time"}`, the valid time asked about |
+
+```json
+"a_lead_sees_the_salaries_of_the_team": {
+  "form": "read_rule",
+  "label": {"en": "A lead sees the salaries of the team"},
+  "applies_to": {"concept": "Employee", "properties": ["salary"]},
+  "condition": {"op": "equal",
+                "a": {"op": "get", "name": "lead",
+                      "from": {"op": "get", "name": "department", "from": {"op": "this"}}},
+                "b": {"op": "reader"}}
+}
+```
+
+**The mark "opened only when named"** — the property card's `named_only`, written only as `true` ([principle 9](#principles)). A property so marked is **not opened by a rule for its concept**; only a rule that names it opens it. **Every personal property is opened only when named** (D-25), with or without the mark. Set by the owner of the property, so that a vendor can keep an ordinary property — a cost price — narrower than its concept without marking it personal, which would also make it open to redaction (FACT-23). Changing it is a change of who may see what, reported as a behaviour change (D-82). Candidate for the standard: CF-46.
+
+**What the card means.**
+
+| # | Rule |
+|---|---|
+| 1 | **A rule for a concept** makes an entity of that concept *be there* for the reader — it appears in lists, and can be asked about — and opens every property of it **that its module knows** — its own, and those of the modules it uses — **except properties opened only when named**, personal ones among them. A property that another module adds is opened by that module's own rules |
+| 2 | **A rule that names properties** opens or closes those, personal ones included, and says nothing of whether the entity is there. One rule may name several properties of one concept |
+| 3 | **Readable = some rule opens it, and no rule of the organisation closes it.** A closing wins over every opening (D-82, point 3) |
+| 4 | **A value is read only where its entity is there for the reader.** A rule that opens a property to readers for whom no rule opens the concept opens nothing |
+| 5 | **A closing for a concept closes the entity**: whether it is there, and so every property of it. A closing that names properties closes those only |
+| 6 | **A condition that is not computable, or empty:** an opening does not open, and a closing closes (D-104). *What this means for readers a closing was not written about is [C12 part D](../c12-read-gate.md#discussion-plan)* |
+| 7 | **Two times.** `T` in a condition is the time of reading, given by the read gate; everything the condition reads is read at that time, as known then. `question_time` is the valid time the question asks about; `at(question_time, …)` reads at it. **The time "as known at" of a question is given to no rule**: rights do not depend on when something became known |
+| 8 | **Which rules apply** — whether the entity is of the concept a rule names — is read at the two times of the question, not at the time of reading |
+| 9 | **A rule for a concept holds for the concepts below it** |
+| 10 | **The condition is always written.** "Open to everyone" is a condition that is yes. A card with no condition is a half-done draft, and opens nothing |
+| 11 | **`reader` and `question_time` are written in the condition of a read rule, and nowhere else**; *in "may see" of an agent workflow too, with its own two values ([the draft](../../../test/Q-15-module-format/format.md#the-agent-workflow))*. A condition shared by several rules is a helper that takes the reader as a parameter |
+| 12 | **The organisation's own modules** — where a closing may be written — are those whose owner is the organisation's account ([C10](../c10-module-lifecycle.md#installing), D-39); checked for a set of modules when it is installed |
+
+Refused by form: what a rule applies to written as one text with a dot; a list of properties with no member, or one that names a property twice; `closes` written as `false`; a condition written as text; a list of readers on the card; an unknown value in a formula; `named_only` written as `false`.
+
+#### The example of a read rule: sees
+
+| Part | Content |
+|---|---|
+| `facts` | The starting facts, as in every example |
+| `reader` | The entity that reads. It may be one of which the facts say nothing |
+| `read_at` | The time of reading |
+| `questions` | A list. Each has `entity`; `property`, or none for "is this entity there for the reader"; `T` and `R`, the two times of the question; and its `result` |
+| `result` of a question | `{"visible": true}`, or a closed answer **with its reason**: `{"closed": "no_opening"}` — no rule opens it, or none could tell; `{"closed_by": "<the address of the closing rule>"}`; `{"closed": "not_there"}` — the property of an entity that is not there for the reader. Not the value: a value is stated by an example of the kind `compute` |
+
+**A closed answer always states why** (D-181), as a rejection names the constraint that rejected (`form/08`): an answer closed for another reason than the author meant fails, instead of passing.
+
+```json
+"the_organisation_closes_directors_salaries": {
+  "form": "example", "kind": "sees", "zone": "+07:00",
+  "facts": {"as_in": "finance_staff_read_the_payroll", "rows": [ … ]},
+  "reader": "fina", "read_at": "2026-11-16",
+  "questions": [
+    {"entity": "dewi", "property": "salary", "T": "2026-11-16", "R": "2026-11-16", "result": {"closed_by": "directors_salaries_are_closed_to_finance"}},
+    {"entity": "dewi", "T": "2026-11-16", "R": "2026-11-16", "result": {"visible": true}},
+    {"entity": "ani", "property": "salary", "T": "2026-11-16", "R": "2026-11-16", "result": {"visible": true}}]
+}
+```
+
+An example of the kind `sees` has no `action`, `call`, `steps`, `message`, or `send`; a question of it takes no arguments. `reader` and `read_at` belong to this kind only. The rules that count are those of the module set of the example (`form/08` §2.2): the example of a vendor's module proves its defaults, and the example of the organisation's module proves how the three layers combine.
+
+**The one who receives a message** is stated in the result of an example of the kind `message_out`, by `closed`: the fields closed to the one who receives, each by its path ([the draft](../../../test/Q-15-module-format/format.md#the-example-of-a-read-rule-sees)) — a form of the mappings, entering with doors out. How a trace shows its closed parts, a group that repeats, and the address of a message: [C12](../c12-read-gate.md#notes), parts E and F.
+
+**Quality.** A read rule that no example sees — dropped from the set, no example fails — is a health measure, never a refusal ([C10 Quality](../c10-module-lifecycle.md#quality)).
+
+**Its conformance suite:** the six documents of [`samples/read/`](../../../test/Q-15-module-format/samples/read/demo.hr@v1.json), entering with the form (D-135), their closed answers to be given their reasons.
 
 ### One writing, and the fingerprint
 

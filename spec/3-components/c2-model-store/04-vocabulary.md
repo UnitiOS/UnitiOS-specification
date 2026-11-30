@@ -15,7 +15,7 @@
 | Module | **Module header** | Module address; modules used with exact versions (CHANGE-14); versions of the forms used (D-61) | Standard, plus the form versions | C5 |
 | | Examples as proof | Three kinds: compute, accept, reject (`form/08`) | Standard | C5 |
 | Vocabulary | Concept card | Label, definition, includes, excludes, one parent (`form/04`) | Standard | C1 |
-| | Property card | Value type, number of values, quantity and direction for numbers, personal data mark | Standard | C1 |
+| | Property card | Value type, number of values, quantity and direction for numbers, personal data mark; the system's mark "opened only when named" ([format](12-module-text-format.md#the-read-rule), D-181) | Standard | C1 |
 | | "Applies to", and required | | Standard | C1 |
 | | Choice lists and choices | Open, closed, or code; a choice may be added to another owner's open list | Standard | C2 |
 | | Bridges | Same as, broader, narrower, similar (`form/05`) | Standard | C3 |

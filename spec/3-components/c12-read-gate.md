@@ -62,6 +62,22 @@ What the address of a message shows to whoever carries it is [part F](#discussio
 2. **An agent woken by a reaction** reads by **its workflow alone**, since the organisation it acts for holds rights to all its data (D-83, point 1) — not narrowed by the responsible person's rights, which change when that person changes. **What the workflow may see, its personal properties apart, is shown before installing** ([C10](c10-module-lifecycle.md#installing)).
 3. **An application that shows data to many persons** (a parent portal, a public page) **reads as the person it serves**, who logs in — the application then a person's own application (D-174, point 6). An application reading as itself is an outside system: it receives only what read rules open to it, and a public page is such an application reading what is open to everyone. What it shows again to others is its own responsibility; the record of releases shows what it received. **The read gate never hands its judging to an application.**
 
+### The form of a read rule
+
+*(D-181)* **The form is final and enters the specification** in [the graph's format](c2-model-store/12-module-text-format.md#the-read-rule); its meaning is in [the graph's read rules](c2-model-store/09-read-rules.md#read-rules). Its 23 holes ([the draft](../../test/Q-15-module-format/format.md#holes-of-the-read-rule)), sorted:
+
+| Holes | Where |
+|---|---|
+| 1 – 5, 7, 18, 20 — the names of the two values; a list of properties; a rule opens what its module knows; a value only where its entity is there; "open to everyone"; concepts below; the time "as known at" given to no rule; the value stated by an example of the kind `compute` | Confirmed as drafted |
+| 13 — a vendor keeping an ordinary property narrower than its concept | **A mark "opened only when named"** on the property card, set by its owner; personal properties always opened only when named |
+| 19 — an example cannot say why a thing is closed | **A closed answer states its reason**: no opening, closed by a rule, or not there |
+| 15 — a dead rule | A health measure, never a refusal ([C10](c10-module-lifecycle.md#quality)) |
+| 16 — a computed property passing a personal value | Already decided by D-160: the compiler refuses "not personal" there |
+| 9, 10, 11 — the organisation's own modules; the reader of an agent with no person; a reader that is no entity | Already answered: D-39 and [C10](c10-module-lifecycle.md#installing); [who reads](#who-reads) (D-180) |
+| 6, 14, 21 — a rule that cannot tell; rules of several concepts together | [Part D](#discussion-plan) |
+| 8 (traces), 12, 17 — how a trace shows closed parts; read rules on the model; an open reference to an entity not there | [Part E](#discussion-plan) |
+| 22, 23 — a closed member of a group that repeats; the address of a message | [Part F](#discussion-plan) |
+
 ## Open
 
 No open question is held here yet.
@@ -76,7 +92,7 @@ Part C was placed right after parts A and B at Fareza's agreement: the parts aft
 |---|---|
 | **A. Concept, role, and boundaries** | **Decided (D-179)**; see [Specification](#concept-and-boundaries) |
 | **B. Who reads** | **Decided (D-180)**; see [Specification](#who-reads) |
-| **C. The form of a read rule, made final** | The holes of the draft ([its holes](../../test/Q-15-module-format/format.md#holes-of-the-read-rule)), so that the form enters the specification with this design (D-152) |
+| **C. The form of a read rule, made final** | **Decided (D-181)**; see [Specification](#the-form-of-a-read-rule) |
 | **D. How it judges** | The two layers; the effective rules per readable thing; the time of reading; a rule that cannot tell; rules of several concepts together |
 | **E. What is released, and how** | Marks of closed parts; "not there" apart from "closed"; lists, counts, paging, and search; traces, rejection records, error messages, files, the schema per reader, the model itself; inference by subtraction |
 | **F. Messages out and exports** | The recipient as reader; a message with a closed part not sent; calls to outside systems; an export with the organisation as reader |
@@ -121,5 +137,5 @@ Gathered when this file was created, so that the discussion starts from them. No
 - **From the crossings and triggers (D-110):** C12 is **the judge of meaning out to any reader**, and its duty widens accordingly: the content of outgoing messages, with the recipient as reader, asked of C3 at the position of the decision as a frozen rule, never cut; calls to outside systems; which part of the schema of the doors each reader sees; files and rejection records, fetched from the kernel; "does the condition still hold" when a proposal is read; an export, with **the organisation itself as reader**, released on the approval recorded. A whole item — a file, an export — is decided and passes whole; meaning that may be partly closed is filtered. How C12 calls C3 for a message, and its doors, are decided when C12 is designed.
 - **From the joint session (D-119):** for work lists, a count ("143 claims waiting") can reveal rows closed to the asker, and rows removed after a page is cut leave pages uneven — so filtering comes before counting and before paging; searching is reading, so a match on a closed property never appears; who may read the actions of an agent is a read rule ([C1, reading needs added after S2](c1-kernel/README.md#reading-needs-added-after-s2)).
 - **From the write gate (D-98):** the answer to a writer and every reading of a rejection record are filtered — entities, times, and values the reader may not read marked "closed to you"; a constraint's address and message stay.
-- *(D-152)* **The draft of the read rule form**, proved, with its holes: [the draft](../../test/Q-15-module-format/format.md#the-read-rule), [its holes](../../test/Q-15-module-format/format.md#holes-of-the-read-rule) — entering the specification with this design.
+- *(D-152)* **The draft of the read rule form** — *entered the specification by D-181* ([the form of a read rule](#the-form-of-a-read-rule)); its holes left to parts D – F are listed there.
 - *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: whether a read rule for a concept opens its computed properties; telling "not there" from "closed"; **who is the reader when a message goes to a system**, not a recipient (Stripe, a bank); "now" as the time of reading; how a trace shows its closed parts, and whether formulas and provenance are shown; whether an ended task still reads (Q-35, *answered by D-178:* it reads nothing, [C7](c7-identity.md#closing)); **an agent acts only on what it may see** — beyond "only the subject of the task" (D-159). Found on the way: a module that sends messages must open their fields to the recipient, or nothing is sent — closed unless opened (D-25).
