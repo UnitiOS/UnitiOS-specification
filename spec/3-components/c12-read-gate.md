@@ -38,7 +38,7 @@ What is already decided of the read gate and not yet taken up by a part below st
 
 **No hidden reader above the rules.** No role, the administrator included, reads all data by default. Against an organisation locking itself out of its own data: **an administrator can always read the read rules in force and change them through the module lifecycle** — a widening of access is then an installation, recorded as a fact and shown as a change of behaviour before installing (D-82, D-167) — **not the data itself**; and the organisation can always take **an export** of its whole kernel on an approval (D-41, D-110).
 
-**The record of releases.** Every release of a **personal value** (CONCEPT-20) is recorded: the reader, the readable thing, the entity it belongs to, and the time. **Not facts** — an answer to a request is not recorded as testimony ([§2 main paths](../2-architecture.md#main-paths), rule 4); kept by the read gate in the organisation's folder ([C1 physical form](c1-kernel/05-physical-form.md#physical-form)); **redacted with the person's erasure** (D-42, D-55); **read only through the read gate**, under read rules. Every release is not recorded: at the insurer's 3 – 10 million reads a day it would be too heavy (D-114). *D-184:* an export is one entry ([messages out and exports](#messages-out-and-exports)). Its cost per reading is measured in [part G](#discussion-plan).
+**The record of releases.** Every release of a **personal value** (CONCEPT-20) is recorded: the reader, the readable thing, the entity it belongs to, and the time. **Not facts** — an answer to a request is not recorded as testimony ([§2 main paths](../2-architecture.md#main-paths), rule 4); kept by the read gate in the organisation's folder ([C1 physical form](c1-kernel/05-physical-form.md#physical-form)); **redacted with the person's erasure** (D-42, D-55); **read only through the read gate**, under read rules. Every release is not recorded: at the insurer's 3 – 10 million reads a day it would be too heavy (D-114). *D-184:* an export is one entry ([messages out and exports](#messages-out-and-exports)). Its cost per reading is measured in [part G](#discussion-plan) — *D-185:* written before the answer leaves, in groups ([speed](#speed)).
 
 ### Who reads
 
@@ -126,6 +126,21 @@ What the address of a message shows to whoever carries it is [part F](#discussio
 3. **The notice "not sent"** to the responsible person names **which fields were closed, by path, and why** — no opening, closed by a rule, or not there ([the format](c2-model-store/12-module-text-format.md#the-example-of-a-read-rule-sees)) — **never their values**. It is itself meaning out, judged with the responsible person as reader.
 4. **The record of releases** ([concept](#concept-and-boundaries)): a message carrying personal values is recorded with its recipient as reader; **an export is one entry** — who approved it, up to which position, when — not one per value.
 
+### Speed
+
+*(D-185)* Root question: **judging rights on every read adds work — how are the targets for reading still met?** The targets: a light read p99 ≤ 50 ms; a medium read, a page of a work list, and a search ≤ 300 ms; checking rights adds **at most 50%** to the cost of a read (criterion 6); the targets for reading count as met only after this design is measured (D-134) — [§6](../6-implementation.md#targets-and-failure-criteria).
+
+| # | Principle |
+|---|---|
+| 1 | **The compiler sorts the rules.** A rule whose condition reads only the reader ("HR staff see every salary") is judged **once per request**; a rule that reads the entity ("a lead sees the salaries of the team") per entity — from what each rule reads, which the graph already gives (D-82, box c) |
+| 2 | **The conditions are read from kept values**, through the evaluator's door for frozen rules (D-106, D-107), not computed from the facts |
+| 3 | **An access path with the same answer may be used.** For "the claims this reader handles", the evaluator may take the claims that refer to the reader (kernel door 10, D-56) instead of judging 10,000 claims one by one. Choosing a path, **not translating a rule**: the evaluator alone computes, rules never translated (D-148) |
+| 4 | **Kept values are shared**, since they are not filtered; **a result filtered for one reader is never reused for another** (D-25) |
+| 5 | **Measured in implementation**, in the load test of the whole system ([§6](../6-implementation.md#testing)); the correctness of read rules by the system's conformance suite (D-132, D-135). No new prototype now (D-149) |
+
+1. **Verdicts are kept only within one request in v1** — one time of reading per request ([how it judges](#how-it-judges), point 1). A right taken away holds at once, and no derived store must be kept right. **If criterion 6 fails**, the first step is to keep, per reader, the verdicts of rules that read only the reader, refreshed when what they read changes — the evaluator already knows what changed (D-109).
+2. **The record of releases is written before the answer leaves, in groups**, as the journal is ([C1 physical form](c1-kernel/05-physical-form.md#physical-form)): no personal value leaves without its entry. Only reads that carry personal values wait, for a few milliseconds. Not after the answer: a machine failing would lose the entries of the last moments, a gap for the audit of a clinic or an insurer.
+
 ## Open
 
 No open question is held here yet.
@@ -144,7 +159,7 @@ Part C was placed right after parts A and B at Fareza's agreement: the parts aft
 | **D. How it judges** | **Decided (D-182)**; see [Specification](#how-it-judges) |
 | **E. What is released, and how** | **Decided (D-183)**; see [Specification](#what-is-released-and-how) |
 | **F. Messages out and exports** | **Decided (D-184)**; see [Specification](#messages-out-and-exports) |
-| **G. Speed** | The cost of the second layer on large reports; a result filtered for one reader never reused for another; what may be kept ready; the targets for reading, met only after this design (D-134) |
+| **G. Speed** | **Decided (D-185)**; see [Specification](#speed) |
 | **Closing** | A blind paper test, a consistency check, and a comparison with this plan |
 
 ## Notes
