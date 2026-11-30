@@ -21,15 +21,15 @@ What is already decided of identity elsewhere stays where it was decided — [§
 
 **Five disciplines**
 
-1. **It knows who, never what they may do.** No business rule lives in identity.
-2. **It is never a source of testimony.** Its store holds only credentials and the map of logins; everything with meaning is in the kernel.
+1. **It knows who, never what they may do.** No business rule lives in identity. *D-178:* its own acts that grant or end access are kinds of action, judged by the write gate; identity carries them out only once recorded ([Closing](#closing)).
+2. **It is never a source of testimony.** Its store holds only credentials and the map of logins — *D-178:* tokens only as fingerprints; everything with meaning is in the kernel.
 3. **It fails closed.** A request not recognised is refused at the door, for a mechanism ([§2 main paths](../2-architecture.md#main-paths), rule 3).
 4. **The system entity has no credential** (D-94), so no party outside can act as the system.
 5. **It never depends on Community OS while running** (D-38); it moves with the organisation in a relocation and goes with a destruction (D-58).
 
 **The vault stays in identity.** Secrets are credentials both ways: checking the signature of an incoming message, from Stripe for example, needs a secret from the same vault that doors out use to call outside. Doors out only deliver (D-110) and keep no secrets. *Answers the note of the boundary review* (7 Nov 2026).
 
-**Personal data in identity is minimal.** Identity keeps only what authentication needs; a person's name and contacts live in the kernel as properties marked personal (CONCEPT-20, D-42). **Erasing a person's personal data also removes their login**, so that personal data does not stay in a second place that redaction cannot reach (seam 2 of [C1](c1-kernel/02-boundaries-and-life-cycle.md#personal-data-and-redaction)). How the erasure reaches identity is part E.
+**Personal data in identity is minimal.** Identity keeps only what authentication needs; a person's name and contacts live in the kernel as properties marked personal (CONCEPT-20, D-42). **Erasing a person's personal data also ends their login, its passkeys removed**, so that personal data does not stay in a second place that redaction cannot reach (seam 2 of [C1](c1-kernel/02-boundaries-and-life-cycle.md#personal-data-and-redaction)). *D-178:* by one kind of action, "erase a person" ([Closing](#closing)).
 
 **Tested on six cases** (29 Nov 2026):
 
@@ -50,16 +50,16 @@ What is already decided of identity elsewhere stays where it was decided — [§
 
 | Level | Acts | What it proves |
 |---|---|---|
-| **1. Confirmation of will** | Approving a proposal, "at once" included, and giving or withdrawing an advance approval (D-21, D-94); freezing (D-165); installing (D-167); confirming an expected result (D-169); redaction (D-55); merging entities (D-96); approving an export or a destruction, and cancelling a destruction (D-41, D-58) | That the person, present at that moment, willed exactly this act |
+| **1. Confirmation of will** | Approving a proposal, "at once" included, and giving or withdrawing an advance approval (D-21, D-94); freezing (D-165); installing (D-167); confirming an expected result (D-169); redaction (D-55); merging entities (D-96); approving an export or a destruction, and cancelling a destruction (D-41, D-58); *D-178:* every act of identity that grants or ends access — inviting, marking a client's kind, ending a login, issuing or revoking a key, entering or removing a secret, granting an operator's login — "take over", "erase a person", and a relocation | That the person, present at that moment, willed exactly this act |
 | **2. A door for persons only** | "Check only" (D-98) | Only that the client is not an agent platform: an application registered as a person's own, not an agent's. Weaker; the risk accepted, since nothing is recorded |
 
 **How a confirmation of will is made**
 
 1. **On a small confirmation page served by the system itself**, never inside a client — the pattern of a login's consent page or a bank's "is this you?". The client that asks — an application or an agent — only hands the person a link to it. **A narrow exception to "people never interact with v1 directly"** ([§1 Users](../1-scope.md#users), D-11), named openly: the page confirms and shows no business display.
 2. **Presence proved by a passkey only** — a key on the person's device, used with a touch or a face (WebAuthn, an open standard). A passkey cannot be relayed through a chat, while a code can: an agent may ask "tell me the code" and use it itself. So **no code as a fallback**, by an authenticator application or by e-mail, which would also be one more kind of secret to keep. A person with no device that supports passkeys uses a physical security key.
-3. **Bound to the content.** The page shows exactly what is confirmed, released by the read gate with that person as reader (I-B4); the confirmation carries **a fingerprint of what was shown**, is used once, and lives briefly — so "approve" cannot be swapped for another act. The approval is then recorded through the write gate as before (D-21), the person as actor.
-4. **What must be seen is shown on the page**, not only in the client — the behaviour-change report and the list of outgoing effects before installing (D-23), what a redaction erases — so that no one confirms what they were never shown.
-5. **The system sends no notices of its own.** The link is handed over by the client that asks; telling an approver that something waits is content — a reaction and the mapping "e-mail a person" (D-86).
+3. **Bound to the content.** *D-178:* the person logs in with a passkey before anything is shown; a part closed to them refuses the confirmation. The page shows exactly what is confirmed, released by the read gate with that person as reader (I-B4); the confirmation carries **a fingerprint of what was shown**, is used once, and lives briefly — so "approve" cannot be swapped for another act. The approval is then recorded through the write gate as before (D-21), the person as actor.
+4. **What must be seen is shown on the page**, not only in the client — the behaviour-change report and the list of outgoing effects before installing (D-23), what a redaction erases; *D-178:* also "does the condition still hold" (D-85) and "would be rejected now" (D-98), and the name of the organisation — so that no one confirms what they were never shown.
+5. **The system sends no notices of its own.** The link is handed over by the client that asks — *D-178:* the system makes it, and it holds no secret, so content may carry it; telling an approver that something waits is content — a reaction and the mapping "e-mail a person" (D-86).
 6. **A pattern followed, not a protocol adopted:** "a client asks, the person approves on their own device, bound to a message" is the shape of OpenID CIBA; v1 follows its shape without implementing the protocol. **Not adopted:** passkeys used across several domains (related origins — about five names at most, and browsers support them unevenly); an outside identity provider, which would be a large outside system to run, also on an organisation's own servers.
 
 **What v1 builds for it:** one small page and one check of a passkey signature. Registering a passkey is part C, with the way of logging in.
@@ -85,8 +85,8 @@ What is already decided of identity elsewhere stays where it was decided — [§
 2. **Persons log in with a passkey only — no password.** Identity keeps no password at all (D-172). **A login through an organisation's own provider (SSO) is not in v1**; it can be added later as another way to the same login page. A passkey is needed for confirmations anyway (D-173).
 3. **One small set of pages:** the login page, the page "allow this application or agent", and the confirmation page (D-173). The narrow exception to D-11 covers all three; none shows a business display.
 4. **Logins live per organisation**, in its folder — with the vault, they move with a relocation and go with a destruction (D-58); Community OS sees none of them (D-38). **One login per organisation**, mapped to the person's entity in each kernel of that organisation — main and test; a scenario reads with its creator's rights (D-25). *Changes* "one login may be a different entity in each kernel it enters": **a person in two organisations has two logins**; their device keeps both passkeys.
-5. **Every organisation has its own address**: a subdomain by default, or a domain of its own. Requests are routed by the address; **a token is bound to one organisation** and refused at any other. An organisation served under its own domain from the start keeps its passkeys through a relocation (part E).
-6. **The kind of a client is set by an administrator, not by the client.** A client not yet known is treated as **an agent platform** — it fails closed; an administrator may mark a client as **a person's own application**, which may then use "check only" (D-173, level 2). Clients register as MCP allows: by their document, or by an administrator in advance (for a network with no internet).
+5. **Every organisation has its own address**: a subdomain by default, or a domain of its own. Requests are routed by the address; **a token is bound to one organisation** and refused at any other. An organisation served under its own domain from the start keeps its passkeys through a relocation (part E). *D-178:* a passkey's scope is the organisation's address; each of its kernels has an address under it; every outside sender has an incoming address of its own.
+6. **The kind of a client is set by an administrator, not by the client.** A client not yet known is treated as **an agent platform** — it fails closed; an administrator may mark a client as **a person's own application**, which may then use "check only" (D-173, level 2) — *D-178:* a kind of action recorded through the write gate. Clients register as MCP allows: by their document, or by an administrator in advance (for a network with no internet).
 7. **The actor, by kind of client:**
 
 | Client | Actor | On behalf of |
@@ -119,8 +119,8 @@ Not in this part: how a person first registers a passkey — an invitation, the 
 **Found:** every action of an agent names its task, limits are counted per task, and an agent never opens a task (D-95, point 2). If every MCP session opened a task of its own, an agent could **disconnect and connect again** to receive a new task with its limits back at zero.
 
 1. **A chat task is one allowing.** A person opens a task on the page "allow this client" (D-174, point 3): the workflow, if any, and how long the task lives, within the workflow's limit "life of a task"; there the person may also give an advance approval for that one task (D-94). **The token lives as long as the task.** Connecting again uses the same task; when it ends, the agent's client sends the person back to that page, as OAuth does anyway. No new mechanism. *Changes* "every chat session within a workflow opens a task" (D-83, decision 8). *Accepted:* a person allows again whenever a task ends — how often is the workflow's setting.
-2. **One agent entity per client per organisation** — for example "Claude at Nusantara". It is recorded through the write gate when the client is first allowed. Every action names on whose behalf it is done (D-26), so "what did Claude do for Sari" stays readable; the agent has no rights of its own — the person's rights ∩ the workflow (D-83, D-94). **Who may allow a client is content** in the Permissions base module; its default: every person, for themselves.
-3. **A woken agent's permission is a token for that one task.** Identity issues it when the reaction's task is opened; C11 delivers it with the task, with no business data (D-110); it holds only for that task, in that organisation, and ends with the task. The assumption of D-26 stays: if an agent platform cannot carry such a token into the agent's session, the fallback is a wider permission per workflow, with more risk.
+2. **One agent entity per client per organisation** — for example "Claude at Nusantara". It is recorded through the write gate when the client is first allowed — *D-178:* for a woken agent's platform, when the workflow that names it is installed. Every action names on whose behalf it is done (D-26), so "what did Claude do for Sari" stays readable; the agent has no rights of its own — the person's rights ∩ the workflow (D-83, D-94). **Who may allow a client is content** in the Permissions base module; its default: every person, for themselves.
+3. **A woken agent's permission is a token for that one task.** Identity issues it when the reaction's task is opened; C11 delivers it with the task — *D-178:* the token kept only as a fingerprint; its action after the task is refused at the door — with no business data (D-110); it holds only for that task, in that organisation, and ends with the task. The assumption of D-26 stays: if an agent platform cannot carry such a token into the agent's session, the fallback is a wider permission per workflow, with more risk.
 4. **An outside system proves itself in one of two ways:** (a) **a signature** by the sender's own scheme, from **a closed list of schemes** as mechanism — for example an HMAC with a time stamp, as Stripe signs — the scheme a sender uses being a setting of its mapping, the secret in the vault per kind of kernel (D-57); or (b) **a key issued by an administrator** from a person's own door (D-173, level 1), kept only as a fingerprint, revocable. No code for one provider. OAuth between systems is not in v1; it can be added later.
 
 **Tested on six cases** (29 Nov 2026):
@@ -134,7 +134,7 @@ Not in this part: how a person first registers a passkey — an invitation, the 
 | 5 | Banking | A bank's API key leaks | ✓ An administrator revokes it from their own door; facts recorded before keep the bank as actor |
 | 6 | Sales | Two persons use Claude | ✓ One agent entity; every action names on whose behalf; the rights always that person's ∩ the workflow |
 
-Not in this part: whether an ended task still reads — Q-35, C12; the MCP tools per workflow — C6 (Q-13); the credentials to call outside systems — part F.
+Not in this part: the MCP tools per workflow — C6 (Q-13); the credentials to call outside systems — part F. *Q-35, whether an ended task still reads, answered by D-178: it reads nothing* ([Closing](#closing)).
 
 ### The life of an identity
 
@@ -145,10 +145,10 @@ Not in this part: whether an ended task still reads — Q-35, C12; the MCP tools
 1. **Joining by an invitation.** An administrator records the person as an entity through the write gate, as usual, then makes **an invitation**: a link used once, short-lived, bound to that entity, handed over by the administrator or sent through the mapping "e-mail a person" (D-86). The person registers a passkey on the system's page (D-173). **Who may invite is content** in the Permissions base module. **The founder** receives the first invitation from Community OS when the organisation account is made (D-41, D-88). *Risk accepted:* a link caught by someone else — limited by its short life and single use; an administrator sees that it was used.
 2. **Several passkeys per login** — a phone, a laptop, a physical key — allowed and advised, against lock-out. Adding a passkey needs one already registered.
 3. **All passkeys lost:** an administrator makes a new invitation for the same entity; the old passkeys are revoked. **The last administrator lost:** recovery contacts record a recovery (D-54), and its result is an invitation; Community OS stays the last resort.
-4. **Leaving: an administrator ends the login by an explicit act** on the confirmation page (D-173, level 1). The page shows **the handover list** — the approvals the person gave, the work they answer for, the versions they installed, their drafts (D-94, D-169) — computed from facts and released by the read gate. Ending a login also ends every token and every agent's task on that person's behalf. *Not chosen:* ending it automatically from a fact "left" in the kernel — identity would read content (discipline 1), and the handover list would be seen by no one. If the act is forgotten, the person is still closed by content, since their rights end with their role.
-5. **Erasure:** the confirmed erasure of a person's personal data ends their login in the same act (D-172).
-6. **A relocation to another domain:** every person receives an invitation to register a passkey again; the map of logins stays. An organisation is advised to use a domain of its own from the start (D-174, point 5). **A destruction:** logins and the vault go (D-58).
-7. **Operator access.** Those who run the servers **have no login in any organisation**. To read meaning they need **a login the organisation grants** — an invitation from an administrator, short-lived, recorded as facts — so their access is always seen and always by consent. Raw access to disks and backups cannot be prevented without encryption: §4 (security).
+4. **Leaving: an administrator ends the login by an explicit act** on the confirmation page (D-173, level 1) — *D-178:* a kind of action through the write gate; the last administrator's login cannot be ended; what the person answered for is moved by "take over". The page shows **the handover list** — the approvals the person gave, the work they answer for, the versions they installed, their drafts (D-94, D-169) — computed from facts and released by the read gate. Ending a login also ends every token and every agent's task on that person's behalf. *Not chosen:* ending it automatically from a fact "left" in the kernel — identity would read content (discipline 1), and the handover list would be seen by no one. If the act is forgotten, the person is still closed by content, since their rights end with their role.
+5. **Erasure:** the confirmed erasure of a person's personal data ends their login in the same act (D-172) — *D-178:* the kind "erase a person", showing the handover list.
+6. **A relocation to another domain:** every person receives an invitation to register a passkey again — *D-178:* made by the relocation act itself; the map of logins stays. An organisation is advised to use a domain of its own from the start (D-174, point 5). **A destruction:** logins and the vault go (D-58).
+7. **Operator access.** Those who run the servers **have no login in any organisation**. To read meaning they need **a login the organisation grants** — an invitation from an administrator, short-lived, recorded as facts — *D-178:* the login carrying an end — so their access is always seen and always by consent. Raw access to disks and backups cannot be prevented without encryption: §4 (security).
 
 **Tested on six cases** (29 Nov 2026):
 
@@ -166,7 +166,7 @@ Not in this part: whether an ended task still reads — Q-35, C12; the MCP tools
 *(D-177)* Root question: **secrets for outside systems — API keys, signing keys — must be usable by the machine, yet never leak. How?** **Kept:** the vault is identity's (D-27, D-172); content names a secret, never holds it; secrets per kind of kernel under the same name (D-57); the vault moves with a relocation and goes with a destruction (D-58); secrets never leave in an export (D-41); used by C11 to call out and by identity to check incoming signatures (D-172, D-175).
 
 1. **Entered only on the confirmation page** (D-173, level 1), **never shown again** — not even to an administrator; a secret can only be replaced or removed. So a secret never passes through an agent or an application. Only its name, the kind of kernel, who entered it, and when are recorded as facts — never its value. **Who may enter a secret is content** in the Permissions base module.
-2. **Backed up with the organisation's folder, encrypted by a key of the installation kept apart from that folder.** A recovery after a failed disk restores the vault; a copy of the folder taken away does not open the secrets. Encryption of the rest stays as decided (D-153, row 8) and with §4.
+2. **Backed up with the organisation's folder, encrypted by a key of the installation kept apart from that folder** — *D-178:* in a relocation, opened with the old key and closed with the new; it also holds the signing keys of the authorisation server. A recovery after a failed disk restores the vault; a copy of the folder taken away does not open the secrets. Encryption of the rest stays as decided (D-153, row 8) and with §4.
 3. **Only secrets that are entered, in v1:** API keys, signing keys, the key of a Google service account. **Connections by OAuth outward** — a person pressing "allow Uniti" at Google or Slack — **are not in the core of v1**; they come with the showcase modules, after the core is stable (D-27).
 4. **Replacing a secret** takes effect from the next use; no overlap of old and new in v1 — providers such as Stripe give the overlap on their side. **A secret missing or wrong:** C11 records the sending as failed and the responsible person is told (D-22, D-26).
 
@@ -181,13 +181,39 @@ Not in this part: whether an ended task still reads — Q-35, C12; the MCP tools
 | 5 | Organisation | An organisation exports its data | ✓ No secret goes with it |
 | 6 | Spreadsheets | Writing to Google Sheets | ✓ The service account's key entered as a secret; "allow" at Google comes later |
 
+### Closing
+
+*(D-178, 30 Nov 2026)* By the plan's closing: a blind paper test, a consistency check, and a comparison with the plan ([CLAUDE.md](../../CLAUDE.md) §8, rules 11 and 14).
+
+**The blind paper test.** Eight cases, their expected results written before the test and hidden: an agent's proposal approved after its task ended; a person in two organisations at the wrong organisation's page; an administrator who leaves while answering for a workflow and having installed a version with reactions; a wrong signature, and a right one made with the main kernel's secret sent to a test kernel; "check only" before and after a client is marked; an operator, and a stolen copy of the folder; the erasure of a person with passkeys, an open chat task, and advance approvals; a relocation under a new domain. A fresh agent traced them by a copy of the specification with this file's tested cases removed, and the standard's normative text. **Every outcome was the expected one**, and every gap expected was found. It reported **28 findings**; two more texts left behind were found by the consistency check (passwords, where the login is now a passkey).
+
+| Sort | Count | What was done |
+|---|---|---|
+| **Texts unclear or left behind**, the answer following the decisions | 9, and 2 of the check | Fixed in their places, marked D-178 — among them: a woken agent's action after its task is refused at the door, its token gone, while the gate's check of a live task stays (D-95); "removes" and "ends" a login made one; the list of acts of level 1 completed; "would be rejected now" and "does the condition still hold" shown on the page (D-98, D-85); a relocation is not an export for the vault; passwords in two older texts |
+| **Gaps decided** | 14, in 5 groups | Below |
+| **Promises** of components not designed | 5 | In their notes: C5 (who is told when a responsible person's login has ended), C6 (failed attempts, the incoming address per sender), C11 (the token of a woken agent's task), C12 (closed parts on the confirmation page and in the handover list); §4 below |
+
+**The gaps decided:**
+
+1. **Identity's own acts are judged by the write gate.** Discipline 1 said identity knows who, never what they may do — yet inviting, allowing a client, marking a client's kind, ending a login, issuing or revoking a key, entering or removing a secret, and granting an operator's login were only "an administrator's" or "content", with no judge named. **Every act that grants or ends access is a kind of action of the configuration layer, recorded through the write gate and judged by content** like any action; **identity carries it out only once it is recorded**. All are confirmations of will on the confirmation page (D-173, level 1), except allowing a client for oneself, made on the page "allow this client" with a passkey. So: **"always at least one administrator who can log in"** is content, and ending the last administrator's login is refused; every grant and end of access is a fact; a login granted to an operator **carries an end**, and identity ends it then; **the erasure of a person is one kind of action, "erase a person"** — it redacts their personal values (D-55) and ends their login in the same act, its passkeys removed. Identity reads only the facts of its own kinds, whose addresses its declaration names (D-84) — never a business fact such as "left" (D-176, point 4).
+2. **The authority of a person who left or was erased.** Advance approvals — the installer's among them — stay in force, failing safely by content (D-94, case 5). **A kind of action "take over"**: a person with the right takes over another's advance approval of a module version, or their place as responsible person, with no new version — a confirmation of will. Ending a login, by leaving or by erasure, **always shows the handover list**, and never waits for it to be emptied.
+3. **The confirmation link and woken agents.** **The system makes the link**; it names the organisation and what is confirmed, and **holds no secret**, so content may carry it, by e-mail for example (D-173, point 5). The person **logs in with a passkey before anything is shown**, then confirms with a second touch bound to the fingerprint of what was shown. **If any part of what is confirmed is closed to that person, the confirmation is refused** — no one approves what they cannot see, as a message with a part closed to its recipient is not sent (§2 main path 6). **The entity of a woken agent's platform** is recorded when the workflow that names it is installed. **The installer's advance approval covers recording the proposals of its workflows**, as their approver of record; approving what is proposed stays a person's act (D-21).
+4. **Relocation and the credentials in identity's store.** **A relocation is a confirmation of will.** The vault is **opened with the old installation's key and closed with the new one's** while it moves; it moves beside the export, never in it (D-41). Under a new domain, **the invitations to register again are made by the relocation act itself**, since no one can log in at the new address before them. Allowing agents again and changing the address at outside systems are the organisation's procedure (I-S4). **Tokens are kept only as fingerprints**; **the signing keys of the authorisation server live in the vault** — so a stolen copy of the folder holds no credential that works.
+5. **Addresses.** **A passkey's scope is the organisation's address**; **each kernel of the organisation has an address under it** — a test kernel at `test.<organisation address>` — using the same passkeys. **The confirmation page names the organisation.** **Every outside sender has an incoming address of its own**, so the sender is known before its signature is checked, and the mapping is chosen after.
+
+**Q-35 answered: an ended task reads nothing.** The token lives as long as the task (D-175), so once a task has ended its agent cannot come in at all, to read or to act. The reading "closed", which the draft's two examples expected (D-137).
+
+**Handed to §4 (security)**, until its file is created: raw access to disks and backups; the encryption of backups at rest (D-153, row 8 names only connections); watching failed attempts of passkeys and signatures.
+
+**Compared with the plan:** every decision falls within parts A – F. Named as widening when proposed: none. The kinds of action of gaps 1 and 2 are added to the configuration layer, which may only grow (D-84). **Identity is closed.**
+
 ## Open
 
 *Answered:* Q-07 (the authentication mechanism, and how a session is mapped to an acting entity), by D-174.
 
 ### Discussion plan
 
-Agreed by Fareza on 28 Nov 2026. One part at a time, closed with clear decisions; from first principles, tested on cases from several domains, the standard's conformance cases first ([CLAUDE.md](../../CLAUDE.md) §8). The standard leaves security, access rights, and how to enter the system out of its scope (`00-principles.md` §2), so the choices here are the system's. **Boundary:** identity recognises who comes; it does not decide what they may do (content in the Permissions base module, judged by C4, D-21, D-94) or what they may read (C12, D-25, D-110); doors carry and never judge (C6, C11, D-110). **Touched only at its boundary:** the MCP tools and how an agent's identity limits them — Q-13, with C6; whether an ended task still reads — Q-35, C12; the authenticity of module packages — Q-27, §4 (security).
+Agreed by Fareza on 28 Nov 2026. One part at a time, closed with clear decisions; from first principles, tested on cases from several domains, the standard's conformance cases first ([CLAUDE.md](../../CLAUDE.md) §8). The standard leaves security, access rights, and how to enter the system out of its scope (`00-principles.md` §2), so the choices here are the system's. **Boundary:** identity recognises who comes; it does not decide what they may do (content in the Permissions base module, judged by C4, D-21, D-94) or what they may read (C12, D-25, D-110); doors carry and never judge (C6, C11, D-110). **Touched only at its boundary:** the MCP tools and how an agent's identity limits them — Q-13, with C6; whether an ended task still reads — Q-35, C12 (*answered at the closing, D-178*); the authenticity of module packages — Q-27, §4 (security).
 
 Part B was placed right after part A at Fareza's agreement: the safety of every approval, freezing, and installing rests on it.
 
@@ -199,7 +225,7 @@ Part B was placed right after part A at Fareza's agreement: the safety of every 
 | **D. Agents and outside systems** | **Decided (D-175)**; see Specification |
 | **E. The life of an identity** | **Decided (D-176)**; see Specification |
 | **F. The vault** | **Decided (D-177)**; see Specification |
-| **Closing** | A blind paper test, a consistency check, and a comparison with this plan |
+| **Closing** | **Done (D-178)**; see [Closing](#closing) |
 
 ## Notes
 
@@ -222,24 +248,12 @@ Gathered when this file was created, so that the discussion starts from them. No
 | Every chat session within a workflow opens a task (*changed by D-175:* one allowing, one task); the one-time permission names its workflow and task | [C2 agent workflows](c2-model-store/10-agent-workflows.md#agent-workflows) (D-83) |
 | An outside system as the actor of its incoming messages | [C2 mappings](c2-model-store/08-mappings.md#mappings) (D-81) |
 | Freezing, installing, and confirming an expected result only from a person's own door | [C10](c10-module-lifecycle.md#freezing) (D-165, D-167, D-169) |
-| Authentication follows common practice; the graph states who someone is and what they may do | [log, settled](../../log.md#settled--do-not-revisit) |
+| Authentication follows common practice (*by a passkey since D-174*); the graph states who someone is and what they may do | [log, settled](../../log.md#settled--do-not-revisit) |
 
 ### From the architecture discussion
 
-*Moved from [§2 Notes](../2-architecture.md#notes) when this file was created.*
-
-
-| Part | Where | Note |
-|---|---|---|
-| Authentication (identities, passwords, tokens) | A common authentication system, as in standard practice; the session reads it *(concept stated by Fareza)* | Its result: this session belongs to entity *X* |
-| Who someone is, which role they have, what they may access, what they may do | Content in the graph and the kernel; every access is checked against the session and its role *(concept stated by Fareza, not yet discussed in detail)* | The standard separates type from role (`form/04` §2.5, CONCEPT-13) |
-| Write authorisation | Constraints in the graph, run by the gate (C4) | Example in the standard: a purchase above 10 million must be approved by someone else who is a manager (`form/06` §2.12) |
-| Read authorisation | Decided in [Read permissions](../2-architecture.md#read-permissions) (D-25); enforced by C12 | The form of a read rule: [C2](c2-model-store/09-read-rules.md#read-rules) (D-82) |
-
-Every action has an actor, a recorded time, and a source (FACT-19); an AI or a machine acting for someone else must name an approver (FACT-20).
-
-Decided in [§1](../1-scope.md#users) (D-12): identity recognises both the **client** and the **person** on whose behalf it acts. How it does so: [Who comes](#who-comes) (D-174), which answered Q-07 — one login per organisation, mapped to an entity in each of its kernels.
+*Moved from [§2 Notes](../2-architecture.md#notes) when this file was created; what was decided removed at the closing (D-178).*
 
 **Suggestion by Claude, not decided:** a person's record in each kernel can keep **identifiers from outside** — an e-mail address, an account ID, a tax number for an organisation — as ordinary properties. This needs no new mechanism or form, only a content convention, as ordinary systems do. It lets two organisations recognise each other when they exchange data, without sharing internal identifiers; and if v0.2 of the standard, or a digital identity across organisations, comes later, old records can be linked without being changed — which matters because a defined result may never change ([decision 0059](../../../uniti-standard/decisions/0059-compatibility-promise.md)).
 
-- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: a login → the acting entity and its kind of actor; an outside sender recognised by the setting that names it; a login → the reader for the read gate; who may approve a proposal, and from which door; the secrets mappings name; the one-time permission of a woken agent; who may use a workflow in a chat.
+- *(D-161)* The promises to this component from [the paper test across the main paths](../../appendix/main-paths-paper-test.md) are kept by parts C – F and the closing (D-174 – D-178).
