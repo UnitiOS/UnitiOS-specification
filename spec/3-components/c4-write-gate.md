@@ -125,6 +125,7 @@
 6. **A new kind of limit: per period, across all tasks of a workflow** (for example at most 200 actions a day), so that a reaction firing often cannot open a thousand tasks a day, each within its own limits. **The period is a fixed window by recorded time, in the organisation's time zone** (D-54), so the outcome stays deterministic.
 7. **An approved proposal is not checked against the life and limits of its task.** Those fences guard what an agent does alone; the approval is a person's act. The kind of action, structure, constraints, and the proof of approval are still checked (D-93, point 5).
 8. **In an example kernel, the actor is only a name** (D-88): no approver is required by kind of actor, and no fence of agents applies. *Stated by D-99:* the gate enforces FACT-20 through the kinds of actor, so FACT-20 is not checked there. Otherwise the standard's examples with a machine actor and no approver fail (conformance 13, `b1_sales_forecast`).
+9. *(D-186, a widening named openly)* **An agent's action may only touch entities there for the agent** — the check is the write gate's, using the read gate's verdict through a declared door between components; its detail with the graph's part D ([C12](c12-read-gate.md#closing), gap 9).
 
 **Tested on six cases** (3 Nov 2026), chosen before the test:
 

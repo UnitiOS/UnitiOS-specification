@@ -27,7 +27,7 @@ What is already decided of the read gate and not yet taken up by a part below st
 | # | Discipline |
 |---|---|
 | 1 | **One judge, every way out.** No meaning leaves to a reader outside except through it ([§2 main paths](../2-architecture.md#main-paths), rule 1) |
-| 2 | **It changes no result.** It releases or withholds; it never changes a value (D-82, fence 1) |
+| 2 | **It changes no result.** It releases or withholds; it never changes a value (D-82, fence 1). *D-186:* what is there for the asker is an input of the question, not a filtering ([closing](#closing), gap 1) |
 | 3 | **Closed unless opened.** A rule that cannot tell means closed (D-25, D-104) |
 | 4 | **Never silent.** What is withheld is never shown as empty or 0 (D-25, D-102) |
 | 5 | **One reader, one judgement.** A result released to one reader is never reused for another (D-25) |
@@ -38,7 +38,7 @@ What is already decided of the read gate and not yet taken up by a part below st
 
 **No hidden reader above the rules.** No role, the administrator included, reads all data by default. Against an organisation locking itself out of its own data: **an administrator can always read the read rules in force and change them through the module lifecycle** — a widening of access is then an installation, recorded as a fact and shown as a change of behaviour before installing (D-82, D-167) — **not the data itself**; and the organisation can always take **an export** of its whole kernel on an approval (D-41, D-110).
 
-**The record of releases.** Every release of a **personal value** (CONCEPT-20) is recorded: the reader, the readable thing, the entity it belongs to, and the time. **Not facts** — an answer to a request is not recorded as testimony ([§2 main paths](../2-architecture.md#main-paths), rule 4); kept by the read gate in the organisation's folder ([C1 physical form](c1-kernel/05-physical-form.md#physical-form)); **redacted with the person's erasure** (D-42, D-55); **read only through the read gate**, under read rules. Every release is not recorded: at the insurer's 3 – 10 million reads a day it would be too heavy (D-114). *D-184:* an export is one entry ([messages out and exports](#messages-out-and-exports)). Its cost per reading is measured in [part G](#discussion-plan) — *D-185:* written before the answer leaves, in groups ([speed](#speed)).
+**The record of releases.** Every release of a **personal value** (CONCEPT-20) is recorded: the reader, the readable thing, the entity it belongs to, and the time. **Not facts** — an answer to a request is not recorded as testimony ([§2 main paths](../2-architecture.md#main-paths), rule 4); kept by the read gate in the organisation's folder ([C1 physical form](c1-kernel/05-physical-form.md#physical-form)); **redacted with the person's erasure** (D-42, D-55); **read only through the read gate**, under read rules. Not every release is recorded: at the insurer's 3 – 10 million reads a day it would be too heavy (D-114). *D-184:* an export is one entry ([messages out and exports](#messages-out-and-exports)). Its cost per reading is measured in [part G](#discussion-plan) — *D-185:* written before the answer leaves, in groups ([speed](#speed)).
 
 ### Who reads
 
@@ -51,7 +51,7 @@ What is already decided of the read gate and not yet taken up by a part below st
 | An agent woken by a reaction | The agent, on behalf of the organisation | Below |
 | An outside system that reads (an accounting system) | Its own entity (D-81, D-174) | What read rules open to it |
 | The recipient of a message (a customer, the doctor on duty) | That recipient (D-82, point 5) | Their rights; a part closed to them: the message is not sent (D-110) |
-| A message to **a system** (Stripe, a bank) | **The entity of the outside system it goes to** | What read rules open to it: the module that sends must open the content to it, or nothing is sent (D-25, D-161) |
+| A message to **a system** (Stripe, a bank) | **The entity of the outside system it goes to** — *made precise by D-186:* the recipient the mapping names; a system it only travels through is a channel ([closing](#closing), gap 6) | What read rules open to it: the module that sends must open the content to it, or nothing is sent (D-25, D-161) |
 | An export | The organisation itself (D-110) | All its data; the floor still holds — no secrets, redacted values as redacted |
 | The confirmation page | The person confirming (D-178) | Their rights |
 | An operator | The login the organisation grants (D-176) | As any person |
@@ -59,8 +59,8 @@ What is already decided of the read gate and not yet taken up by a part below st
 What the address of a message shows to whoever carries it is [part F](#discussion-plan).
 
 1. **An agent in a chat with no workflow** sees what the person sees, **except the values of personal properties** (CONCEPT-20): those open to an agent only through a workflow whose "may see" names them — as personal data opens only when named (D-25; D-82, fence 5). Sending a salary or a diagnosis to an AI outside is the organisation's deliberate choice, not a side effect. *Changes* "with no workflow, the person's own rights" ([C2 agent workflows](c2-model-store/10-agent-workflows.md#agent-workflows), D-83, point 5).
-2. **An agent woken by a reaction** reads by **its workflow alone**, since the organisation it acts for holds rights to all its data (D-83, point 1) — not narrowed by the responsible person's rights, which change when that person changes. **What the workflow may see, its personal properties apart, is shown before installing** ([C10](c10-module-lifecycle.md#installing)).
-3. **An application that shows data to many persons** (a parent portal, a public page) **reads as the person it serves**, who logs in — the application then a person's own application (D-174, point 6). An application reading as itself is an outside system: it receives only what read rules open to it, and a public page is such an application reading what is open to everyone. What it shows again to others is its own responsibility; the record of releases shows what it received. **The read gate never hands its judging to an application.**
+2. **An agent woken by a reaction** reads by **its workflow alone**, since the organisation it acts for holds rights to all its data (D-83, point 1) — not narrowed by the responsible person's rights, which change when that person changes. **What the workflow may see is shown before installing, its personal properties shown apart** ([C10](c10-module-lifecycle.md#installing)).
+3. **An application that shows data to many persons** (a parent portal, a public page) **reads as the person it serves**, who logs in — the application then a person's own application (D-174, point 6). An application reading as itself is an outside system: it receives only what read rules open to it, and a public page is such an application reading what is open to everyone. What it shows again to others is its own responsibility; the record of releases shows the personal values it received (*D-186*). **The read gate never hands its judging to an application.**
 
 ### The form of a read rule
 
@@ -107,7 +107,7 @@ What the address of a message shows to whoever carries it is [part F](#discussio
 | A trace | A closed part as "closed", without identity or value (D-25, D-103); a formula shown unless the model closes it, such as a private price formula (D-82, point 7) |
 | The provenance of a fact | Its recorded time always; its actor only if the actor's entity is there for the reader, else "closed" |
 | A file | Released whole if a fact in force that refers to it is readable by the reader (D-34, D-110) |
-| The schema of the doors | A field appears for a reader if some rule **may** open it to that reader — as layer 1 judges what a formula may read (D-107, D-110) |
+| The schema of the doors | A field appears for a reader if some rule **may** open it to that reader — as layer 1 judges what a formula may read (D-107, D-110); *D-186:* never a personal field for an agent with no workflow ([who reads](#who-reads), point 1) |
 | Search | Matches only on values the reader may read (D-119) |
 | Rejection records and error messages | Filtered as decided: entities, times, and values marked "closed to you"; a constraint's address and message stay (D-98) |
 | The handover list (D-176) | A part closed to the administrator marked "closed to you" |
@@ -124,7 +124,7 @@ What the address of a message shows to whoever carries it is [part F](#discussio
 1. **A group that repeats with a member closed: the whole message is not sent**, as for any closed part. A member is never left out silently — a supplier receiving four lines of five would take the order as whole. The author chooses the members in the formula of the content — only the items of that supplier — so that meaning stays in content, not in the gate.
 2. **The address of a message is not judged as content.** It belongs to delivering: taken from the recipient's entity, given only to the channel the module names (D-27), and stated openly. The recipient knows their own address; whoever carries a message is not a reader, since doors carry (D-110). *Answers hole 23 of [the draft](../../test/Q-15-module-format/format.md#holes-of-the-read-rule).*
 3. **The notice "not sent"** to the responsible person names **which fields were closed, by path, and why** — no opening, closed by a rule, or not there ([the format](c2-model-store/12-module-text-format.md#the-example-of-a-read-rule-sees)) — **never their values**. It is itself meaning out, judged with the responsible person as reader.
-4. **The record of releases** ([concept](#concept-and-boundaries)): a message carrying personal values is recorded with its recipient as reader; **an export is one entry** — who approved it, up to which position, when — not one per value.
+4. **The record of releases** ([concept](#concept-and-boundaries)): a message carrying personal values is recorded with its recipient as reader; **an export is one entry** — who approved it, up to which position, when — not one per value. *D-186:* a release recorded for a message that later fails stays; the failure is a fact of its own (D-22).
 
 ### Speed
 
@@ -140,6 +140,34 @@ What the address of a message shows to whoever carries it is [part F](#discussio
 
 1. **Verdicts are kept only within one request in v1** — one time of reading per request ([how it judges](#how-it-judges), point 1). A right taken away holds at once, and no derived store must be kept right. **If criterion 6 fails**, the first step is to keep, per reader, the verdicts of rules that read only the reader, refreshed when what they read changes — the evaluator already knows what changed (D-109).
 2. **The record of releases is written before the answer leaves, in groups**, as the journal is ([C1 physical form](c1-kernel/05-physical-form.md#physical-form)): no personal value leaves without its entry. Only reads that carry personal values wait, for a few milliseconds. Not after the answer: a machine failing would lose the entries of the last moments, a gap for the audit of a clinic or an insurer.
+
+### Closing
+
+*(D-186, 30 Nov 2026)* By the plan's closing: a blind paper test, a consistency check, and a comparison with the plan ([CLAUDE.md](../../CLAUDE.md) §8, rules 11 and 14).
+
+**The blind paper test.** Eight cases, their expected results written before the test and hidden: a nurse through an agent with no workflow, and through her own application (clinic); a claims handler counting open claims, the organisation's total, and another handler's claim (insurer); a closing that cannot tell (HR); a purchase order with one line the supplier does not supply (purchasing); a former lead asking the past, then an export (HR); a woken dunning agent reading an e-mail its responsible person may not read; a cost price opened only when named, a selling price computed from it, and another vendor's opening (inventory); a parent portal, a public website, and a request with no identity (school). A fresh agent traced them by a copy of the specification and the standard's normative text. **Every outcome was the expected one**, one of them ambiguous (gap 2 below), and the three gaps expected were found. It reported **33 findings**.
+
+| Sort | Count | What was done |
+|---|---|---|
+| **Texts unclear or left behind**, the answer following the decisions | 13 | Fixed in their places, marked D-186 — among them: "not every release is recorded"; "shown apart", not "excluded"; the closed list of meaning out in §2 completed; the mark "opened only when named" in the graph's door 35; the schema hiding personal fields from an agent with no workflow; the record shows the personal values an application received; D-180 marked in the graph's read rules; a release recorded for a message that later fails stays, the failure a fact of its own |
+| **Gaps decided** | 17, in 9 groups | Below |
+| **Promises** of components not designed | 3 | In their notes: C6 (an identifier that does not exist answered exactly as an entity not there), C5 (who is told when a reaction's message is not sent, and by which channel; "now" as the time of reading) |
+
+**The gaps decided:**
+
+1. **Narrowing is an input, not a filtering.** What is there for the asker is **given by the read gate to the evaluator as part of the question** — the asker of door 1 ([C3](c3-evaluator.md#the-evaluators-doors)); the gate still changes no value (discipline 2). **A free question identical to a computed property of a module is that property** (D-107): computed over all, under its own rule. **Every answer states its scope, one of two, always:** "as far as you may see", or "the whole organisation, as the module opens it" — fixed by the kind of question, so neither reveals anything.
+2. **A value only shown, or used.** A value a question only **shows** and the asker may not read is "closed to you" per cell; a value it **uses** — to compute, filter, or sort — that is wholly closed refuses the question at layer 1 (D-101, point 5; D-107).
+3. **A question at a past *R*:** its values are computed with the rules of then (D-101, point 4); **its rights are judged by the read rules installed now** — rights are a matter of the present ([how it judges](#how-it-judges), point 1).
+4. **The organisation's closings hold for every reader**, a woken agent reading by its workflow alone included (D-82, point 3).
+5. **Notices to the organisation's own persons** — a workflow's summary to its responsible person (D-83), the notice "not sent" (D-184) — **are released like answers**: closed parts marked "closed to you", never stopped. "Not sent" stays the rule for recipients outside (D-110).
+6. **The reader of a message is the recipient the mapping names** (D-81) — the supplier, for a purchase order sent over HTTP; the outside system it travels through is a channel, as an e-mail service is. For a service that acts for the organisation, such as Stripe, the recipient is that service's entity. *Makes precise* [who reads](#who-reads).
+7. **The form of a read rule** ([the format](c2-model-store/12-module-text-format.md#the-read-rule)): (a) a computed property that passes a value **opened only when named** on unchanged must carry the mark too — the compiler refuses it otherwise, as D-160 does for personal values; (b) an example of the kind `sees` may state `on_behalf_of` and `workflow`, and a closed answer the reason `floor`; (c) `question_time` for a history is each row's own valid time, for a range its start, as the standard reads `at` with a range; (d) **`and` and `or` are read from the left** (`form/06` §2.9): a side that cannot tell, written first, decides — the Studio advises writing the reader's side first, and **the gate never reorders a condition** (CF-47).
+8. **The record of releases** is read through **a concept of the base module System**, so that read rules apply to it — by default open to administrators only; **its entries about a person are removed with that person's erasure**; **it goes with an export**. An export is handed to **the person who approved it**, from their own door, and its entry names that person; who may approve is content (Permissions).
+9. **An agent acts only on what it may see** — *a widening, named openly*, since it touches the write gate, closed (D-99): **an agent's action may only touch entities there for the agent**; the check is the write gate's, using the read gate's verdict through a declared door between components (§2 main paths, rule 7); its detail with the graph's part D ([C4](c4-write-gate.md#agents-and-workflows-at-the-gate)). Answers the promise of D-161, "beyond only the subject of the task" (D-159).
+
+**Accepted and stated openly:** an open reference to an entity not there shows "closed", so it reveals that such an entity exists — the reference itself was opened by a rule (D-183); an outside carrier of a message — an e-mail service — sees its content and address, as the channel the module chose.
+
+**Compared with the plan:** every decision falls within parts A – G, except gap 9, named as widening when proposed. Added to the configuration layer, which may only grow (D-84): the concept of the record of releases, and a default rule opening the organisation's own entity to its members — without it a total of the organisation opened to all staff opens nothing (fmt rule 4). **The read gate is closed.**
 
 ## Open
 
@@ -160,7 +188,7 @@ Part C was placed right after parts A and B at Fareza's agreement: the parts aft
 | **E. What is released, and how** | **Decided (D-183)**; see [Specification](#what-is-released-and-how) |
 | **F. Messages out and exports** | **Decided (D-184)**; see [Specification](#messages-out-and-exports) |
 | **G. Speed** | **Decided (D-185)**; see [Specification](#speed) |
-| **Closing** | A blind paper test, a consistency check, and a comparison with this plan |
+| **Closing** | **Done (D-186)**; see [Closing](#closing) |
 
 ## Notes
 
@@ -189,16 +217,6 @@ Gathered when this file was created, so that the discussion starts from them. No
 
 ### From the architecture discussion
 
-*Moved from [§2 Notes](../2-architecture.md#notes) when this file was created.*
+The notes moved from §2 when this file was created were all taken up by parts A – G and the closing (D-179 – D-186) and are removed. What the read gate's design leaves to others is in their notes: C5, C6, and C11 in [§2 Notes](../2-architecture.md#notes); the graph's part D in [C2 README](c2-model-store/README.md#open); §4 below.
 
-- **From the closing of identity (D-178):** how closed parts appear on the confirmation page — where a part closed to the person refuses the confirmation — and in the handover list.
-- **From the evaluator (D-101):** every value a question reads must be readable by the asker, values used to filter included; a computed property of a module counts as one value, under its own read rule; judged before computing (D-100) — *sharpened by D-107:* and on what was really read, per cell, before release.
-- **From the evaluator (D-102):** a refusal is never shown as empty or 0; whether an unreadable row is marked or left out of a list is for C12 to decide.
-- **From the evaluator (D-103):** inference by subtraction — a total open while some of its details are open reveals the rest, with or without a trace (payroll: the total of ten salaries and nine of them).
-- **From the evaluator (D-104):** a read rule whose condition is not computable or empty means closed.
-- **From the evaluator (D-107):** C12 alone calls the evaluator for outside askers ([C3 doors](c3-evaluator.md#the-evaluators-doors), doors 1 and 2) — the one path for meaning out; it judges in two layers, the second on the readable things the evaluator reports it really read per cell, stopping at a computed property of a module; a free question identical to a computed property, by fingerprint, is judged by that property's read rule; the impact report shown to the person installing is filtered by that person's read rules; the cost of the second layer for a large report is measured in the joint session on storage and speed.
-- **From the crossings and triggers (D-110):** C12 is **the judge of meaning out to any reader**, and its duty widens accordingly: the content of outgoing messages, with the recipient as reader, asked of C3 at the position of the decision as a frozen rule, never cut; calls to outside systems; which part of the schema of the doors each reader sees; files and rejection records, fetched from the kernel; "does the condition still hold" when a proposal is read; an export, with **the organisation itself as reader**, released on the approval recorded. A whole item — a file, an export — is decided and passes whole; meaning that may be partly closed is filtered. How C12 calls C3 for a message, and its doors, are decided when C12 is designed.
-- **From the joint session (D-119):** for work lists, a count ("143 claims waiting") can reveal rows closed to the asker, and rows removed after a page is cut leave pages uneven — so filtering comes before counting and before paging; searching is reading, so a match on a closed property never appears; who may read the actions of an agent is a read rule ([C1, reading needs added after S2](c1-kernel/README.md#reading-needs-added-after-s2)).
-- **From the write gate (D-98):** the answer to a writer and every reading of a rejection record are filtered — entities, times, and values the reader may not read marked "closed to you"; a constraint's address and message stay.
-- *(D-152)* **The draft of the read rule form** — *entered the specification by D-181* ([the form of a read rule](#the-form-of-a-read-rule)); its holes left to parts D – F are listed there.
-- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: whether a read rule for a concept opens its computed properties; telling "not there" from "closed" (*answered by D-183*); **who is the reader when a message goes to a system**, not a recipient (Stripe, a bank); "now" as the time of reading (*answered by D-182:* [how it judges](#how-it-judges), point 1); how a trace shows its closed parts, and whether formulas and provenance are shown (*answered by D-183*); whether an ended task still reads (Q-35, *answered by D-178:* it reads nothing, [C7](c7-identity.md#closing)); **an agent acts only on what it may see** — beyond "only the subject of the task" (D-159). Found on the way: a module that sends messages must open their fields to the recipient, or nothing is sent — closed unless opened (D-25).
+- **For §4 (cross-cutting)**, until its file is created: protecting the record of releases in the organisation's folder falls under the encryption already handed to §4 ([C7 closing](c7-identity.md#closing)).

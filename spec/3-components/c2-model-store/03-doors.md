@@ -62,7 +62,7 @@
 | ~~32~~ | ~~C11~~ | *Withdrawn by D-110:* a recipient is a reader, judged by C12 through door 33. The number is not reused | | |
 | 33 | C12 | The effective read rules per readable thing, parts of the model included through the meta view — for every reader, recipients of messages and the schema of the doors included (D-110) | c | D-82, D-110 |
 | 34 | C12 | A workflow's read limits | c | D-83 |
-| 35 | C12 | Personal data marks; the properties that refer to files | c | D-70, D-85 |
+| 35 | C12 | Personal data marks; the mark "opened only when named" (D-181); the properties that refer to files | c | D-70, D-85, D-186 |
 | 36 | C10 | The number of values per property, for the kernel's register | b | D-46, D-70 |
 | 37 | C10 | The plan of chained installs; one version per module | c | D-77 |
 | 38 | C10 | The effects shown apart before installing: reactions recording automatically, incoming mappings, workflows and their widening, openings on others' content and on personal data | c | D-80 – D-83 |

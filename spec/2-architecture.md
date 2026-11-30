@@ -277,7 +277,7 @@ Installation in three phases:
 - **Every reader, every way out** (*widened by D-110*): the read gate judges meaning going out to people, agents, outside systems, the recipients of messages, and the organisation itself for an export (I-B4, [main paths](#main-paths)).
 - C12 never reuses a result filtered for one reader for another reader.
 - **The model itself** is read under the same rules, through the meta view (D-82): by default community modules are open to everyone, private modules open to the organisation's members and closed to outside parties; the organisation may close parts, such as a price formula.
-- *Assumption:* row-level rules over large reports may be slow; measured at implementation.
+- *Assumption:* row-level rules over large reports may be slow; measured at implementation. *D-185:* how it is kept fast, and where it is measured — [C12](3-components/c12-read-gate.md#speed).
 
 ### Smaller boundary decisions
 
@@ -311,7 +311,7 @@ Installation in three phases:
 |---|---|---|
 | **Facts in** | Write gate (C4) | Actions of people, agents, and outside systems; imports; a reaction's own actions; the cut of an installation (I-B2) |
 | **The model in** | Module lifecycle (C10) | Drafts, freezing, installing — the birth's included; packages from any source entering a local store (I-B2, D-163) |
-| **Meaning out** | Read gate (C12) | Values and traces; reasons of rejection and error messages; the model read through the meta view; the schema of the doors per reader; files; rejection records; the content of outgoing messages; an export (I-B4) |
+| **Meaning out** | Read gate (C12) | Values and traces; reasons of rejection and error messages; the model read through the meta view; the schema of the doors per reader; files; rejection records; the content of outgoing messages; an export (I-B4); *D-186:* the confirmation page, the impact report, "does the condition still hold", "valid until …", examples run — the closed list in [C12](3-components/c12-read-gate.md#concept-and-boundaries) |
 
 **Three triggers** — a closed list:
 
@@ -501,6 +501,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 - **From the evaluator (D-107):** the list of conditions that cannot be computed is kept by C5; the evaluator only answers, with its reason. *Changed by D-109:* kept by C3, as a reading of the timelines of conditions.
 - **From the evaluator (D-108):** **the clock gives *T* only on its tick**, so that "when may this change" always has a bound — at worst the next tick; the size of the tick is decided here. A condition whose bound is only the next tick is checked at every tick, and is shown before installing. **The list of conditions that cannot be computed conflicts with the Studio's warning** to guard optional values with `exists` ([C2 rules](3-components/c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints)): a guarded condition turns a missing value into a silent "no" — to be resolved here, with the Studio's quality rules. Whether reactions run in a scenario kernel is decided here.
 - **From the evaluator (D-109):** C5 **holds the clock and decides what fires**; detecting when a condition changes is C3's ([knowing what changed](3-components/c3-evaluator.md#knowing-what-changed)). C5 asks C3's door 12 with the position and the tick it reached, and gets the changes of the timelines of conditions in order, one entry per action and per tick, each with its cause — an action, time reached, a new module set, or a redaction. C5 keeps no schedule. **Material, not decided** — the treatment per cause: proposed that a redaction does not fire, since it changes neither the world nor what is known of it, only what can be read; and that "not computable → yes" fires as "no → yes" does, since the need is real (a reorder).
+- **From the closing of the read gate (D-186):** who is told when a reaction's message is not sent, since a reaction has no responsible person of its own, and by which channel the notice goes.
 - **From the read gate (D-182):** the reader's rights are judged now, one time of reading for a whole request; for a message out, at the position of the decision to send ([C12](3-components/c12-read-gate.md#how-it-judges)). Which "now" a reader in a scenario with a simulated clock uses is still decided here.
 - **From the boundary review (7 Nov 2026), not decided — who owns "now":** it is taken in three places — the recorded time (C4), the default *T* of a reading (C6, main path 2), and the tick (C5). In the main kernel all three follow the wall clock; in a scenario with a simulated clock ("one month ahead", to train staff) it is not said which "now" a reader there uses. *Proposed by Claude, for the shape:* one source of "now" per kernel, the clock, used by readings and reactions; the recorded time stays the write gate's, since it is the order of knowledge, not the time of the world.
 - **From the end-to-end scenario of the boundary review (7 Nov 2026), not decided — the baseline at installing** (D-23) keeps a new version from a flood of firings, but then invoices already overdue when a reminder reaction is installed are never reminded: right against a flood, wrong for billing. *Proposed by Claude:* perhaps a choice per reaction, such as "fire for what is already yes at installing", shown before installing.
@@ -534,6 +535,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 
 ### C6 Doors (API and MCP)
 
+- **From the closing of the read gate (D-186):** an identifier that does not exist is answered exactly as an entity not there for the reader, so that "not found" reveals nothing ([C12](3-components/c12-read-gate.md#what-is-released-and-how)).
 - **From the closing of identity (D-178):** every outside sender has an incoming address of its own, so its sender is known before its signature is checked; each kernel of an organisation has an address under the organisation's; failed attempts of passkeys and signatures — rate limits and technical logs, watching them with §4.
 - **From the closing of the module lifecycle (D-169):** the MCP tools for the draft operations and for offers; telling a person's own door from an agent's door — decided in [C7](3-components/c7-identity.md#a-persons-own-door) (D-173).
 

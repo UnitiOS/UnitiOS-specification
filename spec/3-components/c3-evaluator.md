@@ -120,7 +120,7 @@ Ordinary questions and free questions run on the same machinery; they differ onl
 
 ***R* is never later than the latest knowledge**: nothing can be known that is not yet recorded. *T* is free, past or future. *Sharpened by D-108:* an *R* given as a clock time is resolved to the position of the last action recorded at or before it, so an *R* after the last action but not after the present asks the latest knowledge, as the standard requires; **only an *R* after the present is refused**, as a malformed question. An example kernel has no present, so there no *R* is refused.
 
-4. **The module set for a question about the past.** Installing is a cut in the kernel's order (D-23), so **at every *R* there is exactly one module set**, the set installed as known at *R* (decides the proposal of D-63, decision 6):
+4. **The module set for a question about the past.** Installing is a cut in the kernel's order (D-23), so **at every *R* there is exactly one module set**, the set installed as known at *R* (decides the proposal of D-63, decision 6) — *D-186:* for its values; its rights are judged by the read rules installed now ([C12](c12-read-gate.md#closing)):
 
 | What is wanted | How it is asked |
 |---|---|
@@ -477,11 +477,11 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 
 | Layer | When | Who | What |
 |---|---|---|---|
-| 1 | Before computing | The compiler names what a formula **may** read (the graph's door 44); C12 judges | Refused at once if something it reads is wholly closed to the asker |
+| 1 | Before computing | The compiler names what a formula **may** read (the graph's door 44); C12 judges | Refused at once if something it reads is wholly closed to the asker — *D-186:* something it **uses** to compute, filter, or sort; a value only shown is "closed to you" per cell ([C12](c12-read-gate.md#closing)) |
 | 2 | After computing, **before anything is released** | The evaluator reports, **per cell**, the readable things it **really** read — from the tags of its trace (D-103, point 7); C12 judges | A cell that read something closed is "not answered" (D-102); the others are answered. *Sharpened by D-183:* a value closed on an entity that is there; an entity not there for the asker is left out of what a question ranges over, and every answer states its scope ([C12](c12-read-gate.md#what-is-released-and-how)) |
 
 - **What was read stops at a computed property of a module**, which counts as one value under its own read rule (D-101, point 5); otherwise the read gate would refuse a summary the module's owner opened on purpose, such as a student's rank (found in case 2).
-- **A free question identical to a computed property of a module**, by fingerprint (D-103, point 4), is judged by that property's read rule. Similar meaning is not enough (found in case 8).
+- **A free question identical to a computed property of a module**, by fingerprint (D-103, point 4), is judged by that property's read rule. Similar meaning is not enough (found in case 8). *D-186:* it is that property, computed over all, its scope stated as the whole organisation ([C12](c12-read-gate.md#closing)).
 - **Not the way of row-level security in databases**, which leaves closed rows out silently: an average over part of the rows, unmarked, would break honest answers (D-102).
 
 4. **Ten doors** (*D-109:* door 9 withdrawn, doors 11 and 12 added):
