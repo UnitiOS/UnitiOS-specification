@@ -4,7 +4,41 @@
 
 ## Specification
 
-Nothing is decided in this file yet. What is already decided of the read gate stays where it was decided — [§2 Read permissions](../2-architecture.md#read-permissions) (D-25), [§2 Main paths](../2-architecture.md#main-paths) (D-107, D-110), [the graph's read rules](c2-model-store/09-read-rules.md#read-rules) (D-82), and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts below take it up.
+What is already decided of the read gate and not yet taken up by a part below stays where it was decided — [§2 Read permissions](../2-architecture.md#read-permissions) (D-25), [§2 Main paths](../2-architecture.md#main-paths) (D-107, D-110), [the graph's read rules](c2-model-store/09-read-rules.md#read-rules) (D-82), and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere).
+
+### Concept and boundaries
+
+*(D-179)* Root question: **what may leave the system as meaning, and to whom?** Its role in one sentence: **the read gate decides every release of meaning out, for one reader at one time.**
+
+| The read gate does | It does not (whose it is) |
+|---|---|
+| Judges every release of meaning to a reader outside, by the read rules in the graph and the floor below | Compute: the evaluator computes everything and reads everything (D-25, D-100) |
+| Alone calls the evaluator for meaning out (D-107, D-110) | Recognise who comes: identity gives the reader (D-172) |
+| Fetches from the kernel what it releases whole — files, rejection records, an export (D-110) | Build the whole schema of the doors (C6), or deliver (C6, C11) (D-110) |
+| Keeps **the record of releases** of personal values (below) | Judge writing (C4, D-21); hold read rules — they are content in the graph (D-25, D-82) |
+| | Prevent inference from what is open — not promised (D-25) |
+
+**No judging of reading inside.** Components inside read everything they need — the write gate checking a constraint, the evaluator following the stream, reactions reading conditions. The read gate stands only at the boundary; what an inside component then sends out passes it (an answer to a writer, D-98; the impact report, D-107).
+
+**A closed list of what passes it** — gathered from the decisions so far: values and their traces; reasons of rejection and error messages; rejection records; files; the model itself, through the meta view; the schema of the doors per reader; the content of outgoing messages; an export; the confirmation page (D-178); the impact report shown before installing; "does the condition still hold" when a proposal is read; "valid until …"; examples run for the Studio and agents. **A new kind enters only as a widening, named openly.**
+
+**Seven disciplines**
+
+| # | Discipline |
+|---|---|
+| 1 | **One judge, every way out.** No meaning leaves to a reader outside except through it ([§2 main paths](../2-architecture.md#main-paths), rule 1) |
+| 2 | **It changes no result.** It releases or withholds; it never changes a value (D-82, fence 1) |
+| 3 | **Closed unless opened.** A rule that cannot tell means closed (D-25, D-104) |
+| 4 | **Never silent.** What is withheld is never shown as empty or 0 (D-25, D-102) |
+| 5 | **One reader, one judgement.** A result released to one reader is never reused for another (D-25) |
+| 6 | **It reads no clock.** It gives the time of reading to the rules (D-82, fence 3) |
+| 7 | **Meaning only.** A refusal for a mechanism — no login, a rate limit, a size — stays the doors' ([§2 main paths](../2-architecture.md#main-paths), rule 3) |
+
+**A floor that never depends on content** — code, true whatever modules are installed: **secrets never leave**; **a redacted value never leaves**; **an ended task reads nothing** (D-178); **read rules that cannot be loaded close everything.**
+
+**No hidden reader above the rules.** No role, the administrator included, reads all data by default. Against an organisation locking itself out of its own data: **an administrator can always read the read rules in force and change them through the module lifecycle** — a widening of access is then an installation, recorded as a fact and shown as a change of behaviour before installing (D-82, D-167) — **not the data itself**; and the organisation can always take **an export** of its whole kernel on an approval (D-41, D-110).
+
+**The record of releases.** Every release of a **personal value** (CONCEPT-20) is recorded: the reader, the readable thing, the entity it belongs to, and the time. **Not facts** — an answer to a request is not recorded as testimony ([§2 main paths](../2-architecture.md#main-paths), rule 4); kept by the read gate in the organisation's folder ([C1 physical form](c1-kernel/05-physical-form.md#physical-form)); **redacted with the person's erasure** (D-42, D-55); **read only through the read gate**, under read rules. Every release is not recorded: at the insurer's 3 – 10 million reads a day it would be too heavy (D-114). Its cost per reading is measured in [part G](#discussion-plan).
 
 ## Open
 
@@ -18,7 +52,7 @@ Part C was placed right after parts A and B at Fareza's agreement: the parts aft
 
 | Part | Main question |
 |---|---|
-| **A. Concept, role, and boundaries** | What the read gate judges and what it does not; how it wraps the evaluator; its place between the doors, identity, and the evaluator |
+| **A. Concept, role, and boundaries** | **Decided (D-179)**; see [Specification](#concept-and-boundaries) |
 | **B. Who reads** | Kinds of reader — a person, an agent with the narrowest rights, an outside system, the recipient of a message, the organisation itself for an export, a reader that is no entity (a public page); who is the reader when a message goes to a system such as a bank |
 | **C. The form of a read rule, made final** | The holes of the draft ([its holes](../../test/Q-15-module-format/format.md#holes-of-the-read-rule)), so that the form enters the specification with this design (D-152) |
 | **D. How it judges** | The two layers; the effective rules per readable thing; the time of reading; a rule that cannot tell; rules of several concepts together |

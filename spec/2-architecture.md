@@ -137,7 +137,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 | ~~C9~~ | ~~Change tracker~~ | Withdrawn by D-109: it owned nothing of its own; its duty joined C3. The ID is not reused | |
 | C10 | Module lifecycle | Draft → freezing → installation (D-23); owns the draft workspace and the freeze gate, the one judge (D-60) | The install plan for chained versions; the behaviour-change report and the list of outgoing effects shown before installing; writing the kernel's register of the number of values (D-46); judging packages from any source before they enter a local store, and planning the birth's installation (D-163) |
 | C11 | Doors out | Delivers outgoing effects: calls to outside systems, waking an agent, e-mail — **only delivers** content released by C12 (*narrowed by D-110*; before, it ran the mappings and asked C3 for their content) | Fills the fields of the mapping (D-27); retries; never sends twice; refuses every effect from a scenario; uses only secrets registered for its kernel's kind (D-57) |
-| C12 | Read gate | Enforces who may read what, at every door — **decides every release of meaning out, to any reader** (*widened by D-110*) | Filters traces; the narrowest rights for agents (D-25); alone calls the evaluator for meaning out (D-107); the content of outgoing messages, with the recipient as reader; which part of the schema each reader sees; files and rejection records; an export, with the organisation as reader (D-110) |
+| C12 | Read gate | Enforces who may read what, at every door — **decides every release of meaning out, to any reader** (*widened by D-110*) | Filters traces; the narrowest rights for agents (D-25); alone calls the evaluator for meaning out (D-107); the content of outgoing messages, with the recipient as reader; which part of the schema each reader sees; files and rejection records; an export, with the organisation as reader (D-110); the record of releases of personal values (D-179) |
 
 **Boundary review** (6 – 7 Nov 2026, agreed by Fareza after D-109; closed). Every component was checked with three tests: (1) does it own something no other component owns — data, knowledge, or a decision; (2) can its role be said in one sentence without "and"; (3) if it were removed, would another component be forced outside its role. **All ten pass; none is added or removed.**
 
@@ -353,6 +353,7 @@ Installation in three phases:
 |---|---|
 | A file uploaded before its action | A waiting room, not yet testimony; an orphan file is removed ([C1](3-components/c1-kernel/01-concept.md), D-34); limits of size and rate at the door |
 | Technical logs for operators | Not meaning; they hold no personal values |
+| The record of releases of personal values | Kept by the read gate, not testimony: who was given which personal value, and when; redacted with the person's erasure ([C12](3-components/c12-read-gate.md#concept-and-boundaries), D-179) |
 | Relocation and backups | Move records that exist; no new content |
 | Publishing a module to Community OS | *Placed by D-168:* **not a crossing of its own** — a person's decision on the sending side, and the model in at Community OS, judged by its C10 ([C10](3-components/c10-module-lifecycle.md#modules-in-and-out)) |
 
