@@ -525,6 +525,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 
 ### C11 Doors out
 
+- **From the read gate (D-184):** the address of a message is not judged as content; it is taken from the recipient's entity and given only to the channel the module names. A message with a member of a group closed is not sent; the notice to the responsible person names the closed fields and why, never their values ([C12](3-components/c12-read-gate.md#messages-out-and-exports)).
 - **From the closing of identity (D-178):** C11 receives the token of a woken agent's task from C7 through a declared door between components (§2 main paths, rule 7) — a credential, not meaning released by C12.
 - **Decided by D-110** ([main path 6](#main-paths)): C11 only delivers. The content of a message follows the read rules of its recipient (D-80, D-82) and is released by C12, computed at the position of the decision to send it (D-107); **a message holding a part closed to its recipient is not sent** — the result is recorded as a fact and the responsible person told. C11 never calls the evaluator and reads no read rules. Waking an agent carries only the task and the one-time permission. An answer to our call comes back through C6.
 - **A crack in D-22:** a message body is produced again from the facts, the module version, and the times. If the compiler or the evaluator changed meaning, a body produced again could differ from what was really sent. Closed for now by D-64 (meaning never changes silently); to be checked when C11 is discussed.

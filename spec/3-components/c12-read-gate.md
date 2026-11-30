@@ -38,7 +38,7 @@ What is already decided of the read gate and not yet taken up by a part below st
 
 **No hidden reader above the rules.** No role, the administrator included, reads all data by default. Against an organisation locking itself out of its own data: **an administrator can always read the read rules in force and change them through the module lifecycle** — a widening of access is then an installation, recorded as a fact and shown as a change of behaviour before installing (D-82, D-167) — **not the data itself**; and the organisation can always take **an export** of its whole kernel on an approval (D-41, D-110).
 
-**The record of releases.** Every release of a **personal value** (CONCEPT-20) is recorded: the reader, the readable thing, the entity it belongs to, and the time. **Not facts** — an answer to a request is not recorded as testimony ([§2 main paths](../2-architecture.md#main-paths), rule 4); kept by the read gate in the organisation's folder ([C1 physical form](c1-kernel/05-physical-form.md#physical-form)); **redacted with the person's erasure** (D-42, D-55); **read only through the read gate**, under read rules. Every release is not recorded: at the insurer's 3 – 10 million reads a day it would be too heavy (D-114). Its cost per reading is measured in [part G](#discussion-plan).
+**The record of releases.** Every release of a **personal value** (CONCEPT-20) is recorded: the reader, the readable thing, the entity it belongs to, and the time. **Not facts** — an answer to a request is not recorded as testimony ([§2 main paths](../2-architecture.md#main-paths), rule 4); kept by the read gate in the organisation's folder ([C1 physical form](c1-kernel/05-physical-form.md#physical-form)); **redacted with the person's erasure** (D-42, D-55); **read only through the read gate**, under read rules. Every release is not recorded: at the insurer's 3 – 10 million reads a day it would be too heavy (D-114). *D-184:* an export is one entry ([messages out and exports](#messages-out-and-exports)). Its cost per reading is measured in [part G](#discussion-plan).
 
 ### Who reads
 
@@ -76,7 +76,7 @@ What the address of a message shows to whoever carries it is [part F](#discussio
 | 9, 10, 11 — the organisation's own modules; the reader of an agent with no person; a reader that is no entity | Already answered: D-39 and [C10](c10-module-lifecycle.md#installing); [who reads](#who-reads) (D-180) |
 | 6, 14, 21 — a rule that cannot tell; rules of several concepts together | [Part D](#discussion-plan) |
 | 8 (traces), 12, 17 — how a trace shows closed parts; read rules on the model; an open reference to an entity not there | [Part E](#discussion-plan) — *decided by D-183* ([what is released](#what-is-released-and-how)); the vocabulary of the meta view with the graph's part D |
-| 22, 23 — a closed member of a group that repeats; the address of a message | [Part F](#discussion-plan) |
+| 22, 23 — a closed member of a group that repeats; the address of a message | [Part F](#discussion-plan) — *decided by D-184* ([messages out](#messages-out-and-exports)) |
 
 ### How it judges
 
@@ -115,6 +115,17 @@ What the address of a message shows to whoever carries it is [part F](#discussio
 
 **Inference by subtraction is not prevented** — a total open while nine of ten salaries are open reveals the tenth (D-103). Stated openly, as D-25 decided; module authors design what is readable by whom.
 
+### Messages out and exports
+
+*(D-184)* Root question: **when meaning leaves on the system's own initiative, who judges it, when, and what happens when a part is closed?**
+
+**Kept:** the recipient is a reader, a system such as Stripe or a bank read by its own entity ([who reads](#who-reads), D-180); the content and the recipient's rights are judged **at the position of the decision to send** ([how it judges](#how-it-judges), D-182; D-107); **a part closed to the recipient: nothing is released**, the result recorded as a fact, the responsible person told (D-110); waking an agent carries only the task and its permission — not meaning, not judged (D-110, D-178); between two Unitis the receiving organisation is read as an outside system; an export read by the organisation itself, released whole on the approval recorded, the floor holding ([concept](#concept-and-boundaries), D-179).
+
+1. **A group that repeats with a member closed: the whole message is not sent**, as for any closed part. A member is never left out silently — a supplier receiving four lines of five would take the order as whole. The author chooses the members in the formula of the content — only the items of that supplier — so that meaning stays in content, not in the gate.
+2. **The address of a message is not judged as content.** It belongs to delivering: taken from the recipient's entity, given only to the channel the module names (D-27), and stated openly. The recipient knows their own address; whoever carries a message is not a reader, since doors carry (D-110). *Answers hole 23 of [the draft](../../test/Q-15-module-format/format.md#holes-of-the-read-rule).*
+3. **The notice "not sent"** to the responsible person names **which fields were closed, by path, and why** — no opening, closed by a rule, or not there ([the format](c2-model-store/12-module-text-format.md#the-example-of-a-read-rule-sees)) — **never their values**. It is itself meaning out, judged with the responsible person as reader.
+4. **The record of releases** ([concept](#concept-and-boundaries)): a message carrying personal values is recorded with its recipient as reader; **an export is one entry** — who approved it, up to which position, when — not one per value.
+
 ## Open
 
 No open question is held here yet.
@@ -132,7 +143,7 @@ Part C was placed right after parts A and B at Fareza's agreement: the parts aft
 | **C. The form of a read rule, made final** | **Decided (D-181)**; see [Specification](#the-form-of-a-read-rule) |
 | **D. How it judges** | **Decided (D-182)**; see [Specification](#how-it-judges) |
 | **E. What is released, and how** | **Decided (D-183)**; see [Specification](#what-is-released-and-how) |
-| **F. Messages out and exports** | The recipient as reader; a message with a closed part not sent; calls to outside systems; an export with the organisation as reader |
+| **F. Messages out and exports** | **Decided (D-184)**; see [Specification](#messages-out-and-exports) |
 | **G. Speed** | The cost of the second layer on large reports; a result filtered for one reader never reused for another; what may be kept ready; the targets for reading, met only after this design (D-134) |
 | **Closing** | A blind paper test, a consistency check, and a comparison with this plan |
 
