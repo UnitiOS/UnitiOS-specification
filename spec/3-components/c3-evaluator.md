@@ -652,7 +652,7 @@ A payment changes the timeline. The passing of time changes nothing in it: the c
 
 | Source of a change | What it returns |
 |---|---|
-| An action at position *N* | Changes at a *T* up to the action's recorded time. A *T* before the tick C5 had reached is knowledge that arrived late (D-104, point 4) |
+| An action at position *N* | Changes at a *T* up to the action's recorded time. A *T* before the tick C5 had reached is knowledge that arrived late (D-104, point 4). *Changed by D-187:* knowledge arrived late when the change begins at a *T* before the action's recorded time, so that the answer never depends on when C5 looked ([C5](c5-reactions-and-clock.md#concept-and-boundaries)) |
 | A tick of the clock | Points of timelines reached since the last tick, as known from the actions recorded up to that tick |
 
 - Each entry names the reaction, the entity, the range of *T*, the value before and after, and **its cause**: an action, time reached, a new module set (the cut), or a redaction.

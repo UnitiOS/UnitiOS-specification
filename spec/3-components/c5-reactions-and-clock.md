@@ -4,7 +4,28 @@
 
 ## Specification
 
-Nothing is decided in this file yet. What is already decided of reactions and the clock stays where it was decided — [the graph's reactions](c2-model-store/07-reactions.md#reactions) (D-80), [the evaluator, knowing what changed](c3-evaluator.md#knowing-what-changed) (D-108, D-109), [§2 Main paths](../2-architecture.md#main-paths) (D-94, D-110), and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts below take it up.
+What is already decided of reactions and the clock and not yet taken up by a part below stays where it was decided — [the graph's reactions](c2-model-store/07-reactions.md#reactions) (D-80), [the evaluator, knowing what changed](c3-evaluator.md#knowing-what-changed) (D-108, D-109), [§2 Main paths](../2-architecture.md#main-paths) (D-94, D-110), and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts below take it up.
+
+### Concept and boundaries
+
+*(D-187)* Root question: **what makes the system act on its own initiative, and who answers for it?** Its role in one sentence: **C5 decides that something must happen; the write gate decides whether it may.**
+
+| # | Discipline |
+|---|---|
+| 1 | **Not a judge.** The system has three crossings, each with one judge (§2 rule 1); C5 is none of them. It stands as a door for the system's own initiative: every decision it takes enters as facts through the write gate — the reaction's own action (path 3), judged by constraints like a person's (D-80, fence 1) |
+| 2 | **It never runs a formula.** What it needs computed it asks of the evaluator through declared doors (§2 rule 7): the changes of conditions (door 12), the values that fill a consequence, the totals read before waking an agent (door 4). It judges no meaning, reads no read rule of a recipient (D-110), and delivers nothing (C11) |
+| 3 | **It decides from the times in the kernel, never from when it happened to look.** A condition yes since 1 Nov is decided as yes since 1 Nov, whether C5 sees it at 00:00 or at 00:07. **Knowledge arrived late** when a change begins at a *T* before the recorded time of the action that taught it — not before the tick C5 had reached. So a run that is slow, repeated, or resumed after a crash decides the same (determinism, [§2 Main paths](../2-architecture.md#main-paths)) |
+| 4 | **"How far it has run" moves forward only when everything before it is decided and recorded.** After a crash C5 resumes from it; a firing decided again gets the first result, by its request key (D-97, case 6). What C5 keeps may be lost: what matters is already facts |
+| 5 | **One per kernel, in every kind of kernel** — the main kernel by the real clock, scenarios and examples by a simulated one (D-28); whether reactions run in a scenario is [part B](#discussion-plan). **Not a workflow engine:** no steps and no order (D-80, fence 2); "escalate when not approved in three days" is a condition with time |
+
+**Tested on four cases** (1 Dec 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Finance | 100 invoices become overdue at 00:00; C5 crashes at 00:05 after 40 reminders | ✓ Resumed from how far it had run: 40 get the first result, 60 are sent; none lost, none twice (discipline 4) |
+| 2 | Clinic | A critical lab result recorded at 10:00; under load, C5 looks at 10:03 | ✓ The condition is yes from 10:00, decided as when not under load (discipline 3); why the doctor was told at 10:03 stays visible |
+| 3 | Inventory | A reaction proposes a purchase, its quantity a formula; a budget constraint refuses | ✓ The quantity computed by the evaluator; the write gate refuses; the rejection recorded, the responsible person told, no retry (disciplines 1, 2; path 3) |
+| 4 | HR | "A contract ends within 30 days → remind the manager"; no action, only time passing | ✓ A tick reaches a point of the timeline; no schedule kept (D-109) |
 
 ## Open
 
@@ -18,7 +39,7 @@ Agreed by Fareza on 1 Dec 2026. One part at a time, closed with clear decisions;
 
 | Part | Main question | Holes of the draft |
 |---|---|---|
-| **A. Concept, role, and boundaries** | What C5 holds and decides, and what it does not; its place between the evaluator, the write gate, the read gate, and the doors out | — |
+| **A. Concept, role, and boundaries** | **Decided (D-187)**; see [Specification](#concept-and-boundaries) | — |
 | **B. The clock and "now"** | One source of "now" per kernel; the size of the tick; the simulated clock of a scenario; the time of reading for the read gate; whether reactions run in a scenario kernel | — |
 | **C. Deciding what fires** | From no to yes, and from not computable to yes — a condition that flips; the treatment per cause: an action, time reached, a new module set, a redaction; the baseline at installing and "fire for what is already yes"; once per, its key, and a period; late, and "fire marked" when no longer yes; the conflict with the Studio's warning on `exists` | 1, 2, 7, 8, 11, 15 |
 | **D. A reaction's own action** | Its source, valid time, reason, and request key; what a formula of the consequence reads of the firing, and at which time; the action in an example; **who is told when it fails** or a message is not sent — a reaction has no responsible person of its own; a responsible person whose login has ended | 4, 5, 9, 10, 14 |
