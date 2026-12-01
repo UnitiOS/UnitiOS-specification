@@ -413,7 +413,7 @@ Every step names its component. *(D-157)* The paths are tested on paper across t
 A decision to send goes on as path 6 (*changed by D-110*; before, a step 4 here: "C11 sends").
 
 - **Reactions run after the action that set them off is stored, and the writer does not wait for them.** State (stock, balances, status) is a computed value and is right at once; reactions are only for what must happen.
-- **If a reaction's own action is rejected**, the rejection is recorded as usual and the responsible person is told (D-26). The reaction does not retry, because the result would be the same.
+- **If a reaction's own action is rejected**, the rejection is recorded as usual and the responsible person is told (D-26). The reaction does not retry, because the result would be the same. *D-190:* the responsible person is the module's for its reactions, or the workflow's; told on their list of things to handle; the action's valid time is when the condition became yes ([C5](3-components/c5-reactions-and-clock.md#a-reactions-own-action)).
 
 **4. An agent's request** — *not a path of its own since D-110:* an agent uses paths 1 and 2 with its own identity.
 

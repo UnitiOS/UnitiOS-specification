@@ -27,7 +27,7 @@
 | **At installing** *(D-189)* | What is already yes at the cut: *baseline* / *fire existing* | fire existing, for a reminder of invoices | Default: baseline |
 | **Gather** | A time window and a grouping key | 15 minutes, per supplier | No |
 
-The acts the mechanisms record for a reaction — starting a task, the decision to send, its result — use base kinds of action in System (D-89).
+The acts the mechanisms record for a reaction — starting a task, the decision to send, its result — use base kinds of action in System (D-89). *D-190:* the consequence is given the entity watched, or the key of once per, and three values of the firing — `since`, `learned`, `late` — and is read at *T* = `since`; every installed module has a responsible person for its reactions ([C5](../c5-reactions-and-clock.md#a-reactions-own-action)).
 
 Removed from the paper test's form:
 
