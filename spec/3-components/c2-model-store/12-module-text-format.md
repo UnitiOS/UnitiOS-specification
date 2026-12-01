@@ -316,7 +316,7 @@ The compiler checks what needs the property: `add` only for many values; `correc
 
 **Two results of the standard to know** — both run on the reference calculator:
 
-- **Two values of one property on one date, both by date, are rejected** (FACT-10): an order recorded and approved on the same day, each with the date as its valid time. With the second valid time to the second, accepted. So a caller that names no time should be given "now" to the second — a principle for the outside doors, not decided here.
+- **Two values of one property on one date, both by date, are rejected** (FACT-10): an order recorded and approved on the same day, each with the date as its valid time. With the second valid time to the second, accepted. So a caller that names no time should be given "now" to the second — a principle for the outside doors, not decided here. *D-196:* given by the write gate, equal to the recorded time ([C6](../c6-doors-in.md#writing-in)).
 - **The same value added twice to a property with many values is read as two members.** The kind of action judges nothing, so the guard is a constraint of the module.
 
 #### A kind whose facts are given as written

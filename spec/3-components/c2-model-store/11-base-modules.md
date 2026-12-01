@@ -46,6 +46,7 @@ Two modules of the standard sit in the configuration layer; safe, since the stan
 | **Kinds of action for acts the mechanisms record themselves** — starting a task, the decision to send, the result of sending (D-22, D-26, D-83) — added by D-89; *D-191:* a firing not carried out, with its reason ([C5](../c5-reactions-and-clock.md#gathering-and-waking-agents)) | System |
 | **Default read rules** for the model and for outside parties (D-82) | Permissions |
 | The rights **"may draft"** and **"may freeze"** the organisation's own modules (D-164), and **"may publish"** them (D-168) | Permissions |
+| *D-196:* The right **"may add facts directly"** — the general door, for people only ([C6](../c6-doors-in.md#writing-in)) | Permissions |
 | Proposals linked to their task, reaction, and subject; the advance approvals given by installers (D-80, D-81, D-83) | Approvals and proposals |
 | *D-178:* **Kinds of action for identity's acts** — invite, allow a client, mark a client's kind, end a login, issue or revoke a key, enter or remove a secret (its name only), grant an operator's login with an end, a relocation — and **"erase a person"**; who may perform each, and **"always at least one administrator who can log in"**, in Permissions ([C7](../c7-identity.md#closing)) | System, Permissions |
 | *D-178:* **"Take over"** — another person's advance approval of a module version, or their place as responsible person, with no new version | Approvals and proposals |

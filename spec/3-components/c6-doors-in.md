@@ -63,6 +63,38 @@ What is decided here is below. What was already decided of the doors in and of a
 | 4 | Agents | An agent uses MCP after a new module is installed | ✓ It asks for the list of tools again and sees the new tool |
 | 5 | Clinic | A door "today's appointments per doctor" is needed | ✓ With a named reading (point 5); ✗ without it |
 
+
+### Writing in
+
+*(D-196)* Root question: **in what shape does a writing come in, and what does the writer get back?** Everything written goes on to the write gate, the one judge (D-92, D-194).
+
+1. **One action at the door of a kind of action.** Its body is **exactly the call of the module text** ([the example of a kind of action: a call](c2-model-store/12-module-text-format.md#the-example-of-a-kind-of-action-a-call)) — the valid time, the entities with their parts given, a reason, and the request key. So an example in a module is a valid request, and there is one shape to learn. **Who acts, the task, and on whose behalf come from identity, never from the body** — as the door already fills the task from the one-time permission (D-95). The answer is one of the gate's five (D-98); "recorded" names the identifiers of new entities (D-159).
+2. **The valid time when the caller names none is given by the write gate**, at the action's place in the order, **equal to the recorded time** — one reading of the kernel's clock, in one place. The doors change no content (D-194, point 3). *Changes the wording of D-188*, which placed this default at the doors ([C5](c5-reactions-and-clock.md#the-clock-and-now)); its source, the kernel's clock as the instant, stays. Answers the hole "the valid time when the caller names none" of the draft.
+3. **Several actions in one request, and request keys.** A door of the system's own, **"submit several"**, in both protocols: a list of actions in order, of any kinds, **each with its own request key**; the writer chooses **stop** at the first rejection (the default) or **continue**; the answer is a list in the same order (D-93). The door of a kind takes one action. **A request key is required at every door that writes**, in the main and scenario kernels (none in an example kernel, D-99): without one, the envelope is not complete — refused at the door as not readable as a request (D-194, point 3). An agent must make unique keys; a key used again with other content is an error at the door, visible, so nothing is lost in silence (D-97, rule c).
+4. **A rejection is an answer, not a failure of the request:**
+
+| What happens | HTTP | MCP |
+|---|---|---|
+| An answer of the gate — recorded, rejected, the first result for this key, not tried | 200, the outcome named in the body | A tool result; **a rejection marked as an error of the tool**, with every reason, so the agent's model sees it |
+| A refusal at the door — not recognised, a rate limit, a size, not readable | 401, 429, 413, 400 | An error of the protocol |
+| A system error (D-102) | 503, safe to send again with the same key | An error of the protocol |
+
+   The field of the outcome is always present, and a client must read it: a careless client could take 200 for success.
+5. **The general door "add facts".** Its body: facts as written — entity, property, value, marks, each with its valid time — the source (FACT-19), a reason, and the request key. **A recorded time sent by the caller is not used** (FACT-15). **Who may: only a person holding the right "may add facts directly"**, content in the base module Permissions as "may freeze" (D-164), **checked by the write gate at stage 3** — *a widening of the gate, closed (D-99), named openly* ([C4](c4-write-gate.md#checking-one-action)). An agent never: an action with no kind is never in a workflow's "may do" (D-71, D-95). **Migration** comes through "submit several" with "continue", in valid-time order (D-29).
+6. **Files waiting for their action.** A door **"upload a file"** answers with its fingerprint — **the same answer whether the file was already in the store or not**, so it reveals nothing. **The uploader is recorded in the waiting room.** **A file is attached only by an actor who uploaded it within the waiting time** — proof of holding it — also when the store already holds it; otherwise anyone who saw a fingerprint could attach a file closed to them and read it through their own action (D-25). *A widening of the gate, named openly* ([C4](c4-write-gate.md#checking-one-action)). **The waiting time is 24 hours**; then an orphan file is removed; a file named by an action is never removed ([C1](c1-kernel/01-concept.md#files)).
+7. **Writing in a scenario.** **The same doors, at the address of the scenario's kernel** (D-178). **The door "move the clock forward"**: forward only, never back, for those who may write in the scenario; the move is a fact of the scenario (D-188, D-193). **Assumptions in bulk** — "every price +10%" — **need no new mechanism**: the client reads the prices and sends "submit several" with actions that change the price — an agent through kinds of action, a person holding the right also through the general door; counted in the rate limits (D-105). *Rejected for v1:* a door that computes a formula over a set and writes the results — a new mechanism of writing; noted for part G if agents struggle. **"Check only"** (D-98) is in both protocols, only for a client registered as a person's own application (D-173); an agent never sees it.
+
+**Tested on six cases** (1 Dec 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Restaurant | A waiter's application sends an order twice, on a weak signal | ✓ The same key: the first result |
+| 2 | Finance | Migrating 50,000 old invoices | ✓ Through the general door by a holder of the right, "continue", in valid-time order; the recorded times in the old file not used |
+| 3 | Logistics | A courier reports five deliveries, each with its own hour | ✓ One request of five actions |
+| 4 | Clinic | Budi attaches the fingerprint of someone else's prescription | ✓ Rejected: he did not upload it. ✗ Without point 6, he could read it |
+| 5 | Retail | An agent tries "prices +10%" in a scenario, then moves its clock to the end of the month | ✓ Actions that change the price sent together to the scenario's kernel, counted in the rate limits; the clock moves forward only |
+| 6 | Sales | An agent tries the general door | ✓ Rejected by the write gate, and the rejection recorded |
+
 ## Open
 
 *Moved here when this file was created (1 Dec 2026):* Q-06 and Q-13 from [§2 Open](../2-architecture.md#open); Q-03 and Q-26 from [the graph](c2-model-store/README.md#open), whose part D is part G of this plan. *Answered:* Q-06, by D-195 ([the shape of the doors](#the-shape-of-the-doors)).
@@ -93,7 +125,7 @@ Agreed by Fareza on 1 Dec 2026. One part at a time, closed with clear decisions;
 |---|---|---|
 | **A. Concept, role, and boundaries** | **Decided (D-194)**; see [Specification](#concept-and-boundaries) | — |
 | **B. The shape of the doors, and their stability** | **Decided (D-195)**; see [Specification](#the-shape-of-the-doors) | — |
-| **C. Writing in** | One tool per kind of action; several actions in one request; request keys; the general door "add facts" for imports and migration; the default valid time from the kernel's clock; files waiting before their action; "check only"; moving a scenario's clock; writing assumptions into a scenario in bulk | — |
+| **C. Writing in** | **Decided (D-196)**; see [Specification](#writing-in) | — |
 | **D. Messages from outside** | The incoming mapping; answers to our own calls — never recorded twice, an answer that is a failure, an answer or a new message; the incoming address per sender; messages that are not JSON; the raw message as evidence | Mappings 6, 7, 8, 12, 14, 16, 22 |
 | **E. Reading out** | *From part B (D-195):* the full form of the named reading, with the mark "searchable". Every reading through the read gate; the schema per reader; "not found" revealing nothing; the explanation in words; each person's list of things to handle; navigating documents by meaning; pinning kept values | — |
 | **F. Limits of mechanism** | Rate limits — attempts in scenarios and attempts rejected again and again counted; sizes; failed attempts of passkeys and signatures | — |
@@ -120,7 +152,7 @@ Gathered when this file was created, so that the discussion starts from them. No
 | The doors in never call the evaluator's answering doors; every reading goes through the read gate; only pinning kept values reaches the evaluator from the doors | [C3 doors](c3-evaluator.md#the-evaluators-doors) (D-107) |
 | OAuth as MCP requires, v1 its own authorisation server per organisation; a person's own door and the confirmation page; a chat task as one allowing; one agent entity per client per organisation | [C7](c7-identity.md#who-comes) (D-173 – D-175) |
 | A question ranges only over what is there for the asker, every answer stating its scope; an identifier that does not exist answered as an entity not there | [C12](c12-read-gate.md#what-is-released-and-how) (D-183, D-186) |
-| The default time of a reading and the default valid time read from the kernel's clock, as the instant | [C5](c5-reactions-and-clock.md#the-clock-and-now) (D-188) |
+| The default time of a reading and the default valid time read from the kernel's clock, as the instant — *D-196:* the valid time given by the write gate | [C5](c5-reactions-and-clock.md#the-clock-and-now) (D-188) |
 | Files: actions carry attachments, checked by the write gate; the archive takes the modules' structure of meaning | [C1](c1-kernel/01-concept.md#files) (D-34) |
 | Reading needs: work lists, reading one's own writes, a search index over values marked searchable | [C1 open](c1-kernel/README.md#reading-needs-added-after-s2) (D-119, D-155) |
 
@@ -128,15 +160,15 @@ Gathered when this file was created, so that the discussion starts from them. No
 
 Moved from §2 when this file was created (1 Dec 2026).
 
-- **From the closing of reactions and clock (D-193):** the door that moves a scenario's clock, for those who may write in it, the move a fact; serving each person's list of things to handle, grouped per reaction and cause with a count (D-190); a group's members with `since`, `learned`, `late` for a woken agent's tools ([C5](c5-reactions-and-clock.md#closing)).
-- **From reactions and clock (D-188):** the default *T* of a reading and the default valid time when a caller names none are read from the kernel's clock, as the instant ([C5](c5-reactions-and-clock.md#the-clock-and-now)).
+- **From the closing of reactions and clock (D-193):** serving each person's list of things to handle, grouped per reaction and cause with a count (D-190); a group's members with `since`, `learned`, `late` for a woken agent's tools ([C5](c5-reactions-and-clock.md#closing)). *The door that moves a scenario's clock: decided by D-196.*
+- **From reactions and clock (D-188):** the default *T* of a reading when a caller names none is read from the kernel's clock, as the instant ([C5](c5-reactions-and-clock.md#the-clock-and-now)). *The default valid time: decided by D-196.*
 - **From the closing of the read gate (D-186):** an identifier that does not exist is answered exactly as an entity not there for the reader, so that "not found" reveals nothing ([C12](c12-read-gate.md#what-is-released-and-how)).
 - **From the closing of identity (D-178):** every outside sender has an incoming address of its own, so its sender is known before its signature is checked; each kernel of an organisation has an address under the organisation's; failed attempts of passkeys and signatures — rate limits and technical logs, watching them with §4.
 - **From the closing of the module lifecycle (D-169):** the MCP tools for the draft operations and for offers; telling a person's own door from an agent's door — decided in [C7](c7-identity.md#a-persons-own-door) (D-173).
 
-- **From the write gate (D-93 – D-98):** the form of a request carrying several actions, with "stop" or "continue" and the answer "not tried"; the five answers and errors at the door; rate limits, also for attempts rejected again and again; a request key per action and its fingerprint; the door "check only", only through doors a person uses directly — *D-173:* the second level, a client registered as a person's own application, not an agent platform ([C7](c7-identity.md#a-persons-own-door)).
+- **From the write gate (D-93 – D-98):** rate limits, also for attempts rejected again and again (part F). *The request of several actions, the answers, request keys, and "check only": decided by D-196.*
 - **From the evaluator (D-105):** the rate limits of an agent's doors also count its attempts in scenarios, so a scenario is never a cheaper door than the real one.
-- **From the evaluator (D-108):** the mechanical explanation in words — a trace with the graph's labels (D-103, point 6) — is produced at the doors; how an outside AI or system writes into a scenario kernel, assumptions in bulk included ("every price +10%"), with the graph's part D.
+- **From the evaluator (D-108):** the mechanical explanation in words — a trace with the graph's labels (D-103, point 6) — is produced at the doors. *Writing into a scenario kernel, assumptions in bulk included: decided by D-196.*
 - **From the evaluator (D-107):** the doors in never call the evaluator's answering doors directly; every reading by people and agents goes through C12 (only pinning kept values reaches the evaluator from the doors in). Limits on the number of questions an agent asks are the doors' rate limits.
 - **From paper test B (F10):** agents need the rejection records through MCP, under the read gate, to find patterns (the learning loop, Q-26).
 - **From read rules (D-82):** the schema of the API and MCP per reader, so that an agent sees only the tools and fields it may read. *Changed by D-110:* C6 builds the whole schema per module set; which part each reader sees is decided by C12.
@@ -151,7 +183,7 @@ Moved from §2 when this file was created (1 Dec 2026).
 - The agent is an MCP client (D-08); the read and write tools it uses are exposed here (Q-13).
 - Writing through the API needs access rights (C7). Every write goes through the gate (C4).
 - *(D-152)* **The draft of the incoming mapping**, proved, with its holes: [the draft](../../test/Q-15-module-format/format.md#the-mappings), [its holes](../../test/Q-15-module-format/format.md#holes-of-the-mappings) — entering the specification with this design.
-- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: carry a call to the write gate, which turns it into facts (D-159), and return the identifiers of new entities; **the valid time when a caller names none** — "now" to the second avoids a rejection of two values on one date ([the draft, hole 2 of the system's forms](../../test/Q-15-module-format/format.md#holes-of-the-systems-forms)); hints for the doors (hole 8) — *answered by D-195*; at the general door, the source and the request key, a recorded time stated by the caller ignored (FACT-15), targets named by their real identifiers, and who may use it; what keeps an answer from outside from being recorded twice, since an answer has no number of its own; whether a bank's "paid" is an answer or a new message; an answer that is a failure.
+- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: what keeps an answer from outside from being recorded twice, since an answer has no number of its own; whether a bank's "paid" is an answer or a new message; an answer that is a failure (part D). *Carrying a call, the identifiers of new entities, the default valid time, and the general door: decided by D-196; hints by D-195.*
 
 ### Agents (from the architecture discussion)
 
