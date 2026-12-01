@@ -6,7 +6,7 @@
 
 ### Doors
 
-*(D-48)* What the kernel offers to other components. Only C4 and C3 call it for facts (C9 withdrawn by D-109), and C10 for installation facts when resolving a module set (D-65); C12 fetches the files and rejection records it releases (D-110), and the existence of entities (door 10); doors, identity, reactions, and the rest never touch it directly (D-30). Each door also states its **load**, as the first entry of the load map (D-49). The numbers are **assumptions** for Nusantara (about 6,000 actions and 150,000 facts a day).
+*(D-48)* What the kernel offers to other components. Only C4 and C3 call it for facts (C9 withdrawn by D-109), and C10 for installation facts when resolving a module set (D-65); C12 fetches the files and rejection records it releases (D-110), and the existence of entities (door 10); doors, identity, reactions, and the rest never touch it directly (D-30) — *except, named by D-194:* the doors in store a file uploaded before its action directly in the attachment store (door 7), a waiting room, not yet testimony ([C6](../c6-doors-in.md#concept-and-boundaries)). Each door also states its **load**, as the first entry of the load map (D-49). The numbers are **assumptions** for Nusantara (about 6,000 actions and 150,000 facts a day).
 
 | # | Door | Callers | In → out | Load (assumed) |
 |---|---|---|---|---|

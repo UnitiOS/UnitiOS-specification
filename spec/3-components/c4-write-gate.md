@@ -30,7 +30,7 @@
 | 5 | **Deterministic.** The same action, on the same state, with the same module set and the same recorded time, always gets the same outcome | Which of two actions comes first is a fact the gate gives, not a result; the outcome follows from it. Needed for scenarios, conformance, and sending rejected actions again in a scenario (Q-26) |
 | 6 | **One order per kernel; the recorded time never goes back** (D-43, D-48); *D-188:* read from the kernel's one clock, the instant ([C5](c5-reactions-and-clock.md#the-clock-and-now)) | The valid time may go back; only the recorded time may not |
 
-**Where an attempt starts.** A request with **a known actor that reads as an action** is an attempt (in an example kernel, the actor the example names, D-99): if refused, a rejection record is kept, also for a wrong form. A request with no login, or one that cannot be read as an action, is **an error at the door**, not recorded, so the kernel cannot be flooded.
+**Where an attempt starts.** A request with **a known actor that reads as an action** is an attempt (in an example kernel, the actor the example names, D-99): if refused, a rejection record is kept, also for a wrong form. A request with no login, or one that cannot be read as an action, is **an error at the door**, not recorded, so the kernel cannot be flooded. *Made precise by D-194:* the closed list of refusals at the door, and everything about content going on to the gate ([C6](c6-doors-in.md#concept-and-boundaries)).
 
 **Tested on six cases** (3 Nov 2026), chosen before the test:
 

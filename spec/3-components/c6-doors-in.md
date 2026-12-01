@@ -4,7 +4,36 @@
 
 ## Specification
 
-Nothing is decided in this file yet. What is already decided of the doors in and of agents stays where it was decided — [§1 In scope](../1-scope.md#in-scope) (D-07), [§2 Agents](../2-architecture.md#agents) (D-08, D-26), [§2 Main paths](../2-architecture.md#main-paths) (D-110), [the graph's doors](c2-model-store/03-doors.md#doors) (D-90), [agent workflows](c2-model-store/10-agent-workflows.md#agent-workflows) (D-83), and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts below take it up.
+What is decided here is below. What was already decided of the doors in and of agents stays where it was decided — [§1 In scope](../1-scope.md#in-scope) (D-07), [§2 Agents](../2-architecture.md#agents) (D-08, D-26), [§2 Main paths](../2-architecture.md#main-paths) (D-110), [the graph's doors](c2-model-store/03-doors.md#doors) (D-90), [agent workflows](c2-model-store/10-agent-workflows.md#agent-workflows) (D-83), and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts of the [discussion plan](#discussion-plan) take it up.
+
+### Concept and boundaries
+
+*(D-194)* Root question: **how does anything outside reach the system, and in what shape?** Its role in one sentence (D-110): **the doors in open the system to outside parties** — they carry and change shape, and never judge meaning.
+
+| The doors in do | They do not (whose it is) |
+|---|---|
+| Receive every request over the network — API, MCP, answers to our own calls, and identity's pages | Recognise who comes, check a passkey or a signature, own the pages' content (C7) |
+| Change the shape of a request into what a judge reads, and of an answer into the caller's protocol | Judge writing (C4), decide what is released or which part of the schema a reader sees (C12) |
+| Build the whole schema of the API and MCP per module set (D-110) | Compute (C3); the doors in never call the evaluator's answering doors (D-107) |
+| Refuse for a mechanism, from a closed list | Decide what fires (C5), deliver outside (C11), change the model (C10) |
+
+**Five points**
+
+1. **The one edge of the network.** Every request from outside passes the doors in — **identity's pages included**: login, "allow this client", and the confirmation page (D-173, D-174). The doors in only carry them; their content and checks stay identity's. So rate limits, sizes, and failed attempts are handled in one place, and every organisation has one address.
+2. **Generated, or fixed — never written by hand.** Every door is either **generated from the module set** in force — one per kind of action, per concept read, per point of entry of a mapping, per named reading or work list — or one of **a closed list of the system's own doors** (for example the general door "add facts", free questions, reading the model, draft operations, scenarios and their clock, "check only", uploading a file), its content decided in parts B – E. **No door is written by hand, by anyone**: such a door could pass around the write gate, and its shape could drift from the kinds of action after a change of version. A module's author adds only **hints** — names, grouping, descriptions; a need for a shape of its own is met by **a named reading in a module**, which is meaning, not code.
+3. **A closed list of refusals at the door.** The doors in refuse only when a request is (1) **not recognised** — identity's verdict; (2) **over a rate limit**; (3) **over a size**; or (4) **not readable as a request** — its envelope cannot be parsed, or it names a door that does not exist in this module set. **Everything about content goes on to its judge** — a missing property, a value of the wrong type, a kind of action not known at the general door — and the write gate records the rejection with its reasons. This makes precise "reads as an action" of [the write gate](c4-write-gate.md#concept-and-boundaries) (D-92). **The doors in do not check content, even where the schema knows the types**: one judge, one source of reasons, and agents learn from the rejection records; garbage from an agent becomes rejection records, held back by the rate limit on attempts rejected again and again (part F). **They change shape, never content**: no rounding, no conversion, no guessing — a value they cannot convert goes on as written, as the write gate accepts as written or rejects (C4, discipline 3). A refusal at the door is not testimony: it leaves only a technical log.
+4. **No meaning kept.** The doors in keep only the state of mechanisms — rate-limit counters and protocol sessions: no answers kept, no business data, no personal values; their technical logs hold no personal values ([§2 Main paths](../2-architecture.md#main-paths)). So they can be restarted or multiplied freely, and are not backed up.
+5. **One named touch of the kernel.** A file uploaded before its action is stored by the doors in **directly** in the kernel's attachment store (door 7) — a waiting room, not yet testimony (D-34, D-110); the write gate checks that it exists when the action comes. It is their only direct touch of the kernel. **Migration does not call the kernel's doors**: it comes in through the general door and goes on to the write gate (D-29).
+
+**Tested on five cases** (1 Dec 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Payments | A message from a payment provider with a false signature | ✓ Not recognised by identity: refused at the door, not recorded |
+| 2 | Inventory | An agent sends the quantity "abc" for a goods receipt | ✓ Carried as written; the write gate rejects it as a value that does not fit, and the rejection is visible to the agent's responsible person |
+| 3 | Organisation | Someone floods the login page | ✓ A rate limit at the one edge (point 1) |
+| 4 | Clinic | A photo of a prescription uploaded before its action | ✓ Into the waiting room (point 5); removed if its action never comes |
+| 5 | Sales | A cashier application calls a kind of action removed by a new module version | ⚠ An error at the door — the door does not exist — not recorded. *Found:* it touches the stability of the API across versions; **noted for part B** (Q-06), not decided here |
 
 ## Open
 
@@ -38,8 +67,8 @@ Agreed by Fareza on 1 Dec 2026. One part at a time, closed with clear decisions;
 
 | Part | Main question | Holes of the draft |
 |---|---|---|
-| **A. Concept, role, and boundaries** | What is generated from the graph and what is not — no door written by hand, since it could pass around the write gate; the boundary with the read gate (the whole schema here, the part per reader there), identity, and the doors out; which components call the kernel's doors ([C1 open](c1-kernel/README.md#open)) | — |
-| **B. The shape of the doors, and their stability** | The API and MCP per module set; hints of a module's author — names, grouping, descriptions for agents; named shapes of reading, work lists, searchable properties; **stability across versions (Q-06)**; the language and the MCP library of the doors (the risk accepted with D-151, [§5](../5-technology.md)) | — |
+| **A. Concept, role, and boundaries** | **Decided (D-194)**; see [Specification](#concept-and-boundaries) | — |
+| **B. The shape of the doors, and their stability** | *From part A (D-194, case 5):* a client calling a kind of action removed by a new version gets an error at the door. The API and MCP per module set; hints of a module's author — names, grouping, descriptions for agents; named shapes of reading, work lists, searchable properties; **stability across versions (Q-06)**; the language and the MCP library of the doors (the risk accepted with D-151, [§5](../5-technology.md)) | — |
 | **C. Writing in** | One tool per kind of action; several actions in one request; request keys; the general door "add facts" for imports and migration; the default valid time from the kernel's clock; files waiting before their action; "check only"; moving a scenario's clock; writing assumptions into a scenario in bulk | — |
 | **D. Messages from outside** | The incoming mapping; answers to our own calls — never recorded twice, an answer that is a failure, an answer or a new message; the incoming address per sender; messages that are not JSON; the raw message as evidence | Mappings 6, 7, 8, 12, 14, 16, 22 |
 | **E. Reading out** | Every reading through the read gate; the schema per reader; "not found" revealing nothing; the explanation in words; each person's list of things to handle; navigating documents by meaning; pinning kept values | — |
