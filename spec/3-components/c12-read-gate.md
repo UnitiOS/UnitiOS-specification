@@ -217,6 +217,6 @@ Gathered when this file was created, so that the discussion starts from them. No
 
 ### From the architecture discussion
 
-The notes moved from §2 when this file was created were all taken up by parts A – G and the closing (D-179 – D-186) and are removed. What the read gate's design leaves to others is in their notes: C5, C6, and C11 in [§2 Notes](../2-architecture.md#notes); the graph's part D in [C2 README](c2-model-store/README.md#open); §4 below.
+The notes moved from §2 when this file was created were all taken up by parts A – G and the closing (D-179 – D-186) and are removed. What the read gate's design leaves to others is in their notes: C5 in [its file](c5-reactions-and-clock.md#notes), C6 in [its file](c6-doors-in.md#notes), and C11 in [§2 Notes](../2-architecture.md#notes); the graph's part D in [C6's discussion plan](c6-doors-in.md#discussion-plan), as its part G; §4 below.
 
 - **For §4 (cross-cutting)**, until its file is created: protecting the record of releases in the organisation's folder falls under the encryption already handed to §4 ([C7 closing](c7-identity.md#closing)).

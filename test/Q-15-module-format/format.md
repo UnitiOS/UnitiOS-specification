@@ -1150,4 +1150,4 @@ Only ways of writing, never meaning: comments; line breaks and spacing; the thou
 |---|---|
 | 1 | **Units are spelled as the notation spells them** (`day`), not by their code in the list of units (`d`). The compiler of step 3 will show which serves better |
 | 2 | **Lists whose order means nothing** — the bridges of a card, the facts a call records — are kept as written, so two orders give two fingerprints. Small; a rule of one order would close it |
-| 3 | **The view for agents** is not part of this check: it belongs to the graph's part D ([Q-03](../../spec/3-components/c2-model-store/README.md#open)) |
+| 3 | **The view for agents** is not part of this check: it belongs to the graph's part D ([Q-03](../../spec/3-components/c6-doors-in.md#q-03--which-form-of-the-model-is-given-to-agents), in C6) |

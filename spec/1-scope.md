@@ -107,7 +107,7 @@ Nothing open. New out-of-scope items may still be added under Out of scope.
 - The new system is **not a revision of the PoC**. It is built from the Uniti Standard.
 - **Its intelligence is designed from the start**, following the AI-native principle. In the PoC, agents were like an added component, even though many foundation decisions were made with agents in mind; the final layer and its impact were never visible because the agents were never the focus.
 
-**The capability ladder** (deck *Anatomy of an Intelligent System*, p. 8): Remember → Understand → Answer & Explain → Notice → Anticipate → Act & Learn. What the standard gives agents at each step is in the [possibility map](2-architecture.md#agents-notes).
+**The capability ladder** (deck *Anatomy of an Intelligent System*, p. 8): Remember → Understand → Answer & Explain → Notice → Anticipate → Act & Learn. What the standard gives agents at each step is in the [possibility map](3-components/c6-doors-in.md#agents-from-the-architecture-discussion).
 
 **What levels 4–6 can look like** — a catalogue from the discussion of 26 Oct, not decided. Under D-05 these emerge from levels 1–3 and the foundation; they are content, not mechanisms.
 

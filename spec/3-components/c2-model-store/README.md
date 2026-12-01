@@ -24,16 +24,7 @@ The specification of the component, one file per part, in reading order. *Split 
 
 ## Open
 
-### Q-03 — Which form of the model is given to agents
-
-Moved from [§2](../../2-architecture.md#open) by D-90. Narrowed by D-61: no separate format; a view generated from the stored structure; which view suits a language model best is **tested** in part D, not assumed. Also concerns C6.
-
-### Q-26 — The learning loop of agents
-
-How does an agent understand the organisation's logic as a whole and propose improvements — capability level 6, "Act & Learn": X3 and L1 – L4 in the [catalogue of §1](../../1-scope.md#purpose), all as proposals a person approves? None of the main paths (D-30; restated by D-110) traces it, so it must be traced end to end, or it falls between components. Four steps, each in a different component: (1) **understand** — read the graph (C2 doors); (2) **see evidence** — facts, rejections, corrections, traces (C1, C3, C12); (3) **propose and test** — a draft tested in a scenario kernel over real data, with the behaviour-change report (C10, C2's compiler, D-40); (4) **a person decides** — approve, freeze, install (C10, C4). Three kinds of proposal take different paths: a **setting** is an ordinary fact with approval, not through C10; a rule or choice in **the organisation's own module** goes draft → scenario → frozen → installed; a fix to **another owner's module** can only be proposed to its owner or patched in one's own module (ADDRESS-6, D-24).
-
-Where: inputs to the shape now (B2 readable by a language model, B5 doors for agents); reading and building in part D, with C6 (D-91); the draft side in C10; then **one paper test of the whole loop** — *moved by D-170:* with part D (agents), where reading and building are discussed — to show it is assembled from the mechanisms with no special one (D-05).
-
+*Moved to [C6](../c6-doors-in.md#open) when its file was created (1 Dec 2026):* Q-03, which form of the model is given to agents, and Q-26, the learning loop of agents — the graph's part D is part G of [C6's discussion plan](../c6-doors-in.md#discussion-plan).
 
 *Moved by D-171:* Q-35, whether an ended task still reads, to [§2 Open](../../2-architecture.md#open), for the read gate (C12).
 
@@ -87,7 +78,7 @@ Precedents (checked 30 Oct 2026): Salesforce's metadata-driven kernel and its me
 
 **Part C closed (D-90)**, 2 Nov 2026: the concrete doors collected in [Doors](03-doors.md#doors), and a consistency check across part C made. **Paused after part C** (D-91, 3 Nov 2026): the order of work was reviewed for the whole system; parts D, E, and F move to the places below.
 
-**D. Agents** — *with C6 doors in, after C10, C7, C12, and C5 (D-91).* Reading (a compact slice; which form suits a language model, Q-03); building (closed steps, proposals, a person freezes); fences (workflow modules); the learning loop (Q-26); building through the Studio module (D-66). *From the closing of reactions and clock (D-193):* how a woken agent receives a group — its key and members with `since`, `learned`, `late` — beyond the task's subject (D-89); the list of firings set off by knowledge later corrected, for agents through the read gate ([C5](../c5-reactions-and-clock.md#closing)). *From the read gate (D-183):* the vocabulary of the meta view, so that read rules on the model itself can be written ([C12](../c12-read-gate.md#what-is-released-and-how)). *From the closing of the read gate (D-186):* the detail of "an agent's action only on entities there for it" — checked by the write gate with the read gate's verdict ([C12](../c12-read-gate.md#closing), gap 9).
+**D. Agents** — *with C6 doors in, after C10, C7, C12, and C5 (D-91);* **taken up as part G of [C6's discussion plan](../c6-doors-in.md#discussion-plan)** (agreed by Fareza, 1 Dec 2026), with Q-03 and Q-26 — the items below are its starting material. Reading (a compact slice; which form suits a language model, Q-03); building (closed steps, proposals, a person freezes); fences (workflow modules); the learning loop (Q-26); building through the Studio module (D-66). *From the closing of reactions and clock (D-193):* how a woken agent receives a group — its key and members with `since`, `learned`, `late` — beyond the task's subject (D-89); the list of firings set off by knowledge later corrected, for agents through the read gate ([C5](../c5-reactions-and-clock.md#closing)). *From the read gate (D-183):* the vocabulary of the meta view, so that read rules on the model itself can be written ([C12](../c12-read-gate.md#what-is-released-and-how)). *From the closing of the read gate (D-186):* the detail of "an agent's action only on entities there for it" — checked by the write gate with the read gate's verdict ([C12](../c12-read-gate.md#closing), gap 9).
 
 **E. Quality** — **done (D-166)**, as part D of [C10's discussion plan](../c10-module-lifecycle.md#discussion-plan): [Quality](../c10-module-lifecycle.md#quality). *Before: with C10 module lifecycle (D-91).* Examples as contracts (`form/08`); health of the graph (the PoC's six diagnoses, P2 §2.7, and what else is needed); where the one judge sits, and the boundary with C10.
 
@@ -101,7 +92,7 @@ Precedents (checked 30 Oct 2026): Salesforce's metadata-driven kernel and its me
 
 ### The module text — what is left (D-152)
 
-- **Open points of the format** (from the draft): the view for agents belongs to part D ([Q-03](#q-03--which-form-of-the-model-is-given-to-agents)). *The spelling of units and the order of lists whose order means nothing were decided by D-171* ([format](12-module-text-format.md)).
+- **Open points of the format** (from the draft): the view for agents belongs to part D ([Q-03](../c6-doors-in.md#q-03--which-form-of-the-model-is-given-to-agents), in C6). *The spelling of units and the order of lists whose order means nothing were decided by D-171* ([format](12-module-text-format.md)).
 - **The holes of the system's forms stay in the draft**, not copied (*changes D-135*, which moved them to the components that own them); each owner has one line pointing to its own. For the graph: [the mark for settings and the kind of action](../../../test/Q-15-module-format/format.md#holes-of-the-systems-forms) and [the extensions of the rule language](../../../test/Q-15-module-format/format.md#holes-of-the-extensions), taken up at the paper test across the main paths — decided by D-159 and D-160, or pointed to their owners, and the two forms entered the specification (D-161); [the agent workflow](../../../test/Q-15-module-format/format.md#holes-of-the-agent-workflow), with part D.
 
 ### Root questions — starting point for part B (30 Oct 2026)
