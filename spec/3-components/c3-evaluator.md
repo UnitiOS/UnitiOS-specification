@@ -660,7 +660,7 @@ A payment changes the timeline. The passing of time changes nothing in it: the c
 - A change at a future *T* is not returned until a tick reaches it, so **C5 keeps no schedule**.
 - **The evaluator only reports, honestly; what fires is C5's** — "from no to yes", once per, late, gather, the baseline at a cut (D-80, D-23). It still never knows "now": the tick is given by C5. A change of a timeline is not a fact (discipline 3).
 
-7. **The list of conditions that cannot be computed** (D-104) is a reading of these timelines, **kept by the evaluator** (changes D-107, point 6, which gave it to C5). Its conflict with the Studio's warning on `exists` stays with C5 and the Studio (D-108).
+7. **The list of conditions that cannot be computed** (D-104) is a reading of these timelines, **kept by the evaluator** (changes D-107, point 6, which gave it to C5). Its conflict with the Studio's warning on `exists` stays with C5 and the Studio (D-108) — *resolved by D-189.* *D-192:* **the list of firings set off by knowledge later corrected** is a reading of the same kind: the firings whose condition, as known now, was not yes at their *since* ([C5](c5-reactions-and-clock.md#reactions-across-time)).
 
 8. **Three parts inside, one component:**
 
