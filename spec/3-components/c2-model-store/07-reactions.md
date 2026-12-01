@@ -22,8 +22,9 @@
 | **Card** | Address, label, definition; the concept watched | "Propose a reorder", for every stock point | Yes |
 | **Condition** | A yes/no rule in the ordinary rule language | projected stock < reorder point | Yes |
 | **Consequence** | **One** thing to do, naming one of three: a **kind of action** (recording facts, a proposal included), an **outgoing mapping** (e-mail or an outside system), or an **agent workflow** (waking an agent); its parts filled by formulas | wake the workflow "purchasing agent" | Yes |
-| **Once per** | When it may fire again | once per stock point, armed again when the condition becomes no | Default: per entity, while true |
-| **Late** | When it is learned that the condition was true in the past: *current only* / *fire marked* / *skip* | fire marked | Default: current only |
+| **Once per** | When it may fire again | once per stock point, armed again when the condition becomes no | Default: per entity, while true. *D-189:* two forms — per entity, armed again only when no; or per key and period, a day, week, or month of the calendar, firing again while yes ([C5](../c5-reactions-and-clock.md#deciding-what-fires)) |
+| **Late** | When it is learned that the condition was true in the past: *current only* / *fire marked* / *skip* | fire marked | Default: current only. *D-189:* their meaning in [C5](../c5-reactions-and-clock.md#deciding-what-fires) |
+| **At installing** *(D-189)* | What is already yes at the cut: *baseline* / *fire existing* | fire existing, for a reminder of invoices | Default: baseline |
 | **Gather** | A time window and a grouping key | 15 minutes, per supplier | No |
 
 The acts the mechanisms record for a reaction — starting a task, the decision to send, its result — use base kinds of action in System (D-89).
@@ -38,7 +39,7 @@ Removed from the paper test's form:
 | `call` an outside system | An **outgoing mapping** | D-27 |
 | `notify role` | An **outgoing mapping** to e-mail or a notice channel | A notice inside an application stays a calculation rule (D-22) |
 
-- **Late and gather are fixed options** of the form, not freely written; more come only with a new form version (D-61). Answers Q-12.
+- **Late, gather, and at installing are fixed options** of the form (*at installing added by D-189*), not freely written; more come only with a new form version (D-61). Answers Q-12.
 - **Five fences:** (1) **judges nothing** — the action of a consequence is judged by constraints, like a person's; (2) **no steps and no order** — one consequence; reactions connect only through facts, and their cycles are checked before installing; (3) **does not read the clock** — C5 holds it (`form/06` §2.7); (4) **never taken back** — a firing stays recorded; one set off by knowledge later corrected goes on a list for agents (paper test F8); (5) **records facts only through a kind of action** — the Studio warns when what is recorded could be computed (paper test F1).
 - **Approving reactions that record facts automatically** (answers Q-11): at freezing, the module owner, as for all content; at installing, the person who installs sees the list of all effects, with **automatic records shown apart**, and gives the advance approval by installing (D-23); at run time, constraints judge every action, and a change of a setting needs its name in the approval (D-79). No new role or rule.
 

@@ -632,6 +632,8 @@ What the format needs and no decision gives; not decided here. Holes 1 – 7 wer
 | 14 | **What a mapping or a workflow is given**: the entity watched, in the draft. A reminder about an invoice sent to its customer reads the customer from the invoice | The entity watched. For a mapping, so drafted: it names the concept it is about ([hole 2 of the mappings](#holes-of-the-mappings)). For a workflow, so drafted: the entities watched as `subject`, and the key as `subject_key` where it gathers ([hole 21 of the agent workflow](#holes-of-the-agent-workflow)) | Reactions and clock |
 | 15 | **"Fire for what is already yes at installing"** — a choice for each reaction, proposed in the notes of the reactions and clock | Not in the draft | Reactions and clock |
 
+*Answered by D-189:* holes 1, 2, 7, 8, 11, and 15 ([C5, deciding what fires](../../spec/3-components/c5-reactions-and-clock.md#deciding-what-fires)).
+
 ### The mappings
 
 Two cards ([mappings](../../spec/3-components/c2-model-store/08-mappings.md#mappings), D-81, D-89, D-96, D-110): `outgoing_mapping` and `incoming_mapping`, one direction each. A mapping is a table — field ↔ part. It computes nothing, calls nothing, and judges nothing. Shown to Fareza as cards on 14 Nov 2026, with nine holes and an answer proposed for each; agreed the same day. The names of the parts and those nine answers are **new**, and stay in this draft. So do the points marked *while writing*: they were not on the cards, and were met when the documents were written.

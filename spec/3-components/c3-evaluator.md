@@ -504,7 +504,7 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 | 10 | **Manage kept values** | The organisation, pinning (through the doors in; a request to manage, which answers no question); operator procedures | Pin, discard, rebuild; **a bulk mode** (point 5) → a status | Very rare |
 | | ***Changes*** *(added by D-109)* | | | |
 | 11 | **Still valid?** | C4 only | A read set returned by door 3, a range of positions → still valid, or check again; reads the actions in the range from the kernel, never waits for kept values ([knowing what changed](#knowing-what-changed), point 4) | Only when other actions entered between the check and storing; light. **The writer waits** |
-| 12 | **Changes of conditions** | C5 only | How far C5 has run (a position and a tick), its present tick → the changes of the timelines of conditions, in order, one entry per action and per tick, each with its cause ([knowing what changed](#knowing-what-changed), point 6) | At every tick; light, from the timelines |
+| 12 | **Changes of conditions** | C5 only | How far C5 has run (a position and a tick), its present tick → the changes of the timelines of conditions, in order, one entry per action and per tick, each with its cause ([knowing what changed](#knowing-what-changed), point 6). *Added by D-189:* which entities are yes at the start of a period, for once per key and period ([C5](c5-reactions-and-clock.md#deciding-what-fires)) | At every tick; light, from the timelines |
 
 Not a door of the evaluator: an agent's attempts in a scenario go through C4 (D-105).
 
@@ -706,7 +706,7 @@ A division of the work inside one component, not new components. How it is built
 | 3 | Changes have different causes, which deserve different treatment | Every change names its cause; the treatment is C5's (point 6) |
 | 4 | Does "not computable → yes" fire? | Reported as it is; decided by C5 |
 
-**Handed to C5** ([§2 Notes](c5-reactions-and-clock.md#from-the-architecture-discussion)), as material, not decided: the treatment per cause — proposed that **a redaction does not fire**, since it changes neither the world nor what is known of it, only what can be read; and that **"not computable → yes" fires as "no → yes" does**, since the need is real (a reorder).
+**Handed to C5** ([§2 Notes](c5-reactions-and-clock.md#from-the-architecture-discussion)), as material, not decided: the treatment per cause — proposed that **a redaction does not fire**, since it changes neither the world nor what is known of it, only what can be read; and that **"not computable → yes" fires as "no → yes" does**, since the need is real (a reorder). *Decided by D-189:* both so; armed again only when no ([C5](c5-reactions-and-clock.md#deciding-what-fires)).
 
 **Outside the plan, named openly:** this part, opened after the closing; the withdrawal of C9 (changes D-20); and the narrowing of C5's duty in [§2 Components](../2-architecture.md#components) — both reach beyond the evaluator, and are decided at the level of principle and shape ([CLAUDE.md](../../CLAUDE.md) §8.12). The boundaries of all components are reviewed after this part (agreed by Fareza).
 

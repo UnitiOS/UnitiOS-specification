@@ -172,6 +172,7 @@
 |---|---|
 | **Settings with no value** | A new setting with no default and no fact may be filled in the installation action itself. Left empty, a rule reading it is honestly not computable (D-102) |
 | **The responsible person of a workflow** | By default the installer (D-26, D-89); another may be named in the installation action, kept as a setting of the workflow (D-83), changed under its rule like any setting (D-79; D-169) |
+| **What fires at once** *(D-189)* | For every reaction with `fire_existing`, how many entities already yes would fire at the cut ([C5](c5-reactions-and-clock.md#deciding-what-fires)) |
 | **What a workflow may see** *(D-180)* | For every workflow in the set: what its agent may see, **its personal properties shown apart** — a woken agent reads by its workflow alone ([C12](c12-read-gate.md#who-reads)) |
 | **Proposals still waiting** | Those the new version would affect — *D-169:* found in the preparation, C10 asking C4's door "check only" with the next set for each — are named in the report and **not cancelled**; an approver later sees "would be rejected now" (D-93, D-94), since an approved proposal is checked with the set in force at approval |
 
