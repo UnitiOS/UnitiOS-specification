@@ -364,7 +364,7 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 | The evaluator's own limit on cost applies | As for reports asked ad hoc (D-102) |
 | A draft that needs new facts (a new property) → a scenario | Facts with drafts only in scenario and example kernels (D-57) |
 
-3. **The impact of a change on real data.** The graph compares two sets statically — which rules changed (the graph's door d, D-65). The evaluator adds **the numbers**: the same questions at two sets, *R* now and *T* the valid time planned for the installation (*added by D-108*) — for the computed properties the change reaches (by the dependency index), how many entities differ and the largest differences; constraints that would **newly** fail; conditions of reactions that would change from no to yes, for information only, since installing fires none (D-23). It is heavy, so it runs **in the background, in the preparation phase of installing** (D-23), with the behaviour-change report of C10. Its result is **complete, or openly partial** ("covers 30,000 of 50,000 entities") — never partial silently.
+3. **The impact of a change on real data.** The graph compares two sets statically — which rules changed (the graph's door d, D-65). The evaluator adds **the numbers**: the same questions at two sets, *R* now and *T* the valid time planned for the installation (*added by D-108*) — for the computed properties the change reaches (by the dependency index), how many entities differ and the largest differences; constraints that would **newly** fail; conditions of reactions that would change from no to yes, for information only, since installing fires none (D-23) — *D-189, D-193:* except a reaction added or changed with `fire_existing`, whose count C10 shows. It is heavy, so it runs **in the background, in the preparation phase of installing** (D-23), with the behaviour-change report of C10. Its result is **complete, or openly partial** ("covers 30,000 of 50,000 entities") — never partial silently.
 
 4. **Running examples.** Each example runs in its own example kernel with exactly its module's set (D-40, D-88). The evaluator computes **and compares** with the expected result, by the standard's rules of equality (`form/08` §2.4: unordered collections, reason kinds) — it knows what equal means; the freeze gate (C10) decides. The same machinery runs an organisation's examples as acceptance tests before installing (D-77), and **the standard's conformance cases as the evaluator's own tests** (D-13). *Sharpened by D-108:* an example of the kinds accept and reject is an action: C10 submits it through C4 in the example kernel, and the evaluator compares the outcome with the expected one (PROOF-32). **The evaluator never calls C4.**
 
@@ -648,7 +648,7 @@ The layer of the data finds every kept value that used a redacted value, so that
 
 A payment changes the timeline. The passing of time changes nothing in it: the clock only reaches its points.
 
-6. **One door for C5: changes of conditions** (door 12). C5 gives how far it has run — a position and a tick of its clock (D-108) — and its present tick. The evaluator returns **the changes of the timelines of conditions, in order, one entry per action and per tick, never as a net difference**:
+6. **One door for C5: changes of conditions** (door 12). C5 gives how far it has run — a position and a tick of its clock (D-108) — and its present tick. The evaluator returns **the changes of the timelines of conditions, in order, one entry per action and per tick, never as a net difference** (*D-193:* one entry per point of a timeline a tick reaches, in order):
 
 | Source of a change | What it returns |
 |---|---|
@@ -658,7 +658,7 @@ A payment changes the timeline. The passing of time changes nothing in it: the c
 - Each entry names the reaction, the entity, the range of *T*, the value before and after, and **its cause**: an action, time reached, a new module set (the cut), or a redaction.
 - **In order, not net:** a condition that is yes after action 101 and no again after action 102 would otherwise fire or not depending on how often C5 asks — against "always the same" (discipline 4).
 - A change at a future *T* is not returned until a tick reaches it, so **C5 keeps no schedule**.
-- **The evaluator only reports, honestly; what fires is C5's** — "from no to yes", once per, late, gather, the baseline at a cut (D-80, D-23). It still never knows "now": the tick is given by C5. A change of a timeline is not a fact (discipline 3).
+- **The evaluator only reports, honestly; what fires is C5's** — "from no to yes" (*D-189:* from anything not yes), once per, late, gather, the baseline at a cut (D-80, D-23). It still never knows "now": the tick is given by C5. A change of a timeline is not a fact (discipline 3).
 
 7. **The list of conditions that cannot be computed** (D-104) is a reading of these timelines, **kept by the evaluator** (changes D-107, point 6, which gave it to C5). Its conflict with the Studio's warning on `exists` stays with C5 and the Studio (D-108) — *resolved by D-189.* *D-192:* **the list of firings set off by knowledge later corrected** is a reading of the same kind: the firings whose condition, as known now, was not yes at their *since* ([C5](c5-reactions-and-clock.md#reactions-across-time)).
 

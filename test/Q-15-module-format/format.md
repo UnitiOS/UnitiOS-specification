@@ -488,6 +488,8 @@ What the format needs and no decision gives; not decided here.
 
 ### The reaction
 
+*D-193 (1 Dec 2026): **the reaction entered the specification**, changed by D-189 – D-193 — [the module text format](../../spec/3-components/c2-model-store/12-module-text-format.md#the-reaction), which wins.*
+
 A card of the form `reaction` ([reactions](../../spec/3-components/c2-model-store/07-reactions.md#reactions), D-80). It states **what must be done** when its condition becomes yes, and judges nothing. Shown to Fareza as cards on 14 Nov 2026, with seven holes and an answer proposed for each; agreed the same day. The names of the parts and those seven answers are **new**, and stay in this draft.
 
 | Part | Content | Left out |

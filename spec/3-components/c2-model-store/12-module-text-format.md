@@ -9,7 +9,7 @@
 | Part | Where |
 |---|---|
 | **The base** — principles, the document, values, cards, formulas, examples, one writing and the fingerprint: everything the standard's forms need | **Here** |
-| **The seven forms of the system** — the mark for settings, the kind of action, the extensions of the rule language, the reaction, the mappings, the read rule, the agent workflow | **The first three: here**, [below](#three-of-the-systems-forms), since the paper test across the main paths (D-161); **the read rule: here**, [below](#the-read-rule), with the read gate (D-181). **The other three: still a draft**, proved, kept in [the draft](../../../test/Q-15-module-format/format.md#the-systems-forms) as the reference for the component that owns each, entering **with the design of that component**. Where the base below names a part of those four, it points to the draft |
+| **The seven forms of the system** — the mark for settings, the kind of action, the extensions of the rule language, the reaction, the mappings, the read rule, the agent workflow | **The first three: here**, [below](#three-of-the-systems-forms), since the paper test across the main paths (D-161); **the read rule: here**, [below](#the-read-rule), with the read gate (D-181); **the reaction: here**, [below](#the-reaction), with reactions and clock (D-193). **The other two: still a draft**, proved, kept in [the draft](../../../test/Q-15-module-format/format.md#the-systems-forms) as the reference for the component that owns each, entering **with the design of that component**. Where the base below names a part of those two, it points to the draft |
 | **Its conformance suite** | The standard's forms: the standard's conformance cases. The system's forms: the example documents of the check, entering with their forms (D-135) |
 
 Where this file and the draft differ, this file wins.
@@ -540,6 +540,106 @@ An example of the kind `sees` has no `action`, `call`, `steps`, `message`, or `s
 **Quality.** A read rule that no example sees — dropped from the set, no example fails — is a health measure, never a refusal ([C10 Quality](../c10-module-lifecycle.md#quality)). *D-182:* the Studio warns where a closing reads a value that may be empty, and advises where an example shows a value visible and the entity it refers to not there ([C12](../c12-read-gate.md#how-it-judges)).
 
 **Its conformance suite:** the six documents of [`samples/read/`](../../../test/Q-15-module-format/samples/read/demo.hr@v1.json), entering with the form (D-135), their closed answers to be given their reasons.
+
+### The reaction
+
+*(D-193)* **The reaction enters the specification** with the design of reactions and clock (D-152), from [the draft](../../../test/Q-15-module-format/format.md#the-reaction), where it was proved (D-131) and its conditions answered by the reference calculator (D-127, D-133). Its meaning is the graph's ([reactions](07-reactions.md#reactions), D-80) and C5's ([C5](../c5-reactions-and-clock.md)). **Changed against the draft:** `once_per` takes a key and a period of the calendar (D-189); `at_install` is new (D-189, D-193); a formula of the consequence reads three values of the firing (D-190); an example may state a firing that goes on the list of corrections (D-192).
+
+| Part | Content | Left out |
+|---|---|---|
+| `label`, `definition`, and the other parts of every card | As on every card | |
+| `concept` | The concept watched | |
+| `condition` | A yes/no formula in the ordinary rule language; `this` is the entity watched | |
+| `consequence` | **One** thing to do: see below | |
+| `once_per` | `{"period": "day"}` — `day`, `week`, or `month` of the calendar, in the organisation's time zone; and `key`, a formula on `this`, left out for the entity itself | Once for each entity, armed again only when the condition becomes no |
+| `late` | `fire_marked` or `skip` | Current only |
+| `at_install` | `fire_existing` | The baseline |
+| `gather` | `window`, an amount of time, and `key`, a formula on `this` | Nothing is gathered |
+
+**The consequence** names exactly one of three:
+
+| Written | Does |
+|---|---|
+| `{"action_kind": …, "entities": {…}, "given": {…}}` | Calls a kind of action. `entities` gives each entity of the action, and `given` each part, by a formula |
+| `{"mapping": …}` | Sends through an outgoing mapping |
+| `{"workflow": …}` | Wakes an agent through a workflow |
+
+**Three values are the firing's own**, read only in the formulas of the consequence: `{"op": "since"}`, when the condition became yes; `{"op": "learned"}`, when that was learned; `{"op": "late"}`, yes or no ([C5](../c5-reactions-and-clock.md#a-reactions-own-action)).
+
+1. **When the condition is evaluated is not written**: the compiler derives it (D-80).
+2. **An amount of time is written as a fixed value** — a number more than zero with its unit, `{"number": "15", "unit": {"minute": "1"}}` — never computed and never a setting.
+3. **`once_per` without `period` has no key**: a key with no period is refused (D-189).
+4. **Only a reaction that wakes a workflow gathers** (D-191).
+5. **A formula of the consequence is read at *T* = `since`**, at the position of the change for a kind of action (D-190, D-193); it reads `this` — or, for once per key, the key — and the three values. To read who holds a role now, a formula reads it at `learned`; the Studio advises it for a reaction marked `fire_marked` (D-193).
+6. **A reaction gives each entity of its kind of action once**: no entity that repeats (the kinds of action, [hole 6 of the draft](../../../test/Q-15-module-format/format.md#holes-of-the-reaction)).
+7. The name of a mapping or a workflow stays a name ([principle 6](#principles)). A mapping so named is about the concept the reaction watches.
+8. **For the condition of a reaction, the Studio does not advise guarding an optional value with `exists`** (D-189).
+
+```json
+"raise_price_on_low_margin": {
+  "form": "reaction",
+  "label": {"en": "Raise the price when the margin is low"},
+  "concept": "Item",
+  "condition": {"op": "less", "a": {"op": "get", "name": "margin", "from": {"op": "this"}},
+                              "b": {"op": "value", "value": {"percent": "8"}}},
+  "consequence": {"action_kind": "set_price",
+                  "entities": {"item": {"op": "this"}},
+                  "given": {"price": {"op": "multiply", "a": {"op": "get", "name": "list_price", "from": {"op": "this"}},
+                                                        "b": {"op": "value", "value": {"number": "1.03"}}}}},
+  "once_per": {"period": "day"}
+},
+"reorder": {
+  "form": "reaction",
+  "concept": "StockPoint",
+  "condition": {"op": "less", "a": {"op": "get", "name": "projected", "from": {"op": "this"}},
+                              "b": {"op": "get", "name": "reorder_point", "from": {"op": "this"}}},
+  "consequence": {"workflow": "purchasing_agent"},
+  "late": "fire_marked",
+  "at_install": "fire_existing",
+  "gather": {"window": {"number": "15", "unit": {"minute": "1"}},
+             "key": {"op": "get", "name": "preferred_supplier",
+                     "from": {"op": "get", "name": "item", "from": {"op": "this"}}}}
+}
+```
+
+#### The example of a reaction
+
+An example of the kind `react` (D-77, D-80): its starting `facts` and its `steps`; no `action`, `call`, or `questions`.
+
+| Part of a step | Content |
+|---|---|
+| `clock` | The clock is run to this time. Or: |
+| `action` | An action is recorded, as in the other kinds of example |
+| `fires` | **Exactly** the firings the step sets off. An empty list: nothing fires |
+| `corrected` | The earlier firings, by `reaction`, `entity`, and `at`, that go on the list of firings set off by knowledge later corrected at this step (D-192) |
+
+| Part of a firing | Content |
+|---|---|
+| `reaction`, `entity` | The reaction, and the entity it fires for |
+| `at` | ***since*** (D-190). In a step that is an action it may be left out: then it is when the action's change begins |
+| `late` | Written only as `true`, in a step that is an action (D-193: the change begins before the day of recording) |
+| `entities`, `given` | For a kind of action: the action expected, **compared with the action the example kernel computes** (D-190) |
+| `key`, `members` | For a reaction that gathers: the key of the group, and its members, each with `entity`, `at`, and `late` where it is |
+
+1. **The starting facts are the baseline** (D-189): the clock starts at the latest recorded time among them, and what is yes then does not fire.
+2. The steps are in the order of time; a firing set off by time alone is stated in a step of the clock.
+3. **An example records nothing by itself.** Where a later step needs the facts of a consequence, the example states that action as a step of its own.
+4. Nothing is ever sent, and no agent is woken (D-80). The system entity, the actor of a firing, is only a name, as every actor in an example (D-88).
+
+```json
+"reminder_on_the_first_day": {
+  "form": "example", "kind": "react", "zone": "+07:00",
+  "facts": {"recorded": "2026-10-20T09:00:00+07:00", "rows": [ … an invoice due on 31 October … ]},
+  "steps": [
+    {"clock": "2026-10-31T18:00:00+07:00", "fires": []},
+    {"clock": "2026-11-03T08:00:00+07:00",
+     "fires": [{"reaction": "first_reminder", "entity": "inv1", "at": "2026-11-01"}]},
+    {"clock": "2026-11-10T00:00:00+07:00", "fires": []}
+  ]
+}
+```
+
+**The variants the graph asks for** — fires and does not fire; does not fire twice; late knowledge; does not fire when a version is installed; fires at installing with `fire_existing`; a firing on the list of corrections — are written as in [the draft's table](../../../test/Q-15-module-format/format.md#the-example-of-a-reaction-steps), the last two with `at_install` and `corrected`. **Known debt:** the samples in [`samples/reactions/`](../../../test/Q-15-module-format/samples/reactions/demo.dunning@v1.json) write `once_per` as an amount of time; they are rewritten to a period of the calendar before they enter the conformance suite.
 
 ### One writing, and the fingerprint
 

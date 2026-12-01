@@ -407,7 +407,7 @@ Every step names its component. *(D-157)* The paths are tested on paper across t
 | # | Component | What happens |
 |---|---|---|
 | 1 | C3 | Keeps every condition as a timeline: an action changes it; time only reaches its points (*changed by D-109*) |
-| 2 | C5 | Asks C3 for the changes of conditions since the position and tick it reached — in order, with their cause — and decides what fires: from no to yes (*changed by D-109*) |
+| 2 | C5 | Asks C3 for the changes of conditions since the position and tick it reached — in order, with their cause — and decides what fires: from no to yes (*changed by D-109*; *D-189:* from anything not yes, armed again only when no; [C5](3-components/c5-reactions-and-clock.md)) |
 | 3 | C4 | The reaction records **its own action**: the decision to send, or facts recorded automatically. Actor: **the system**, one entity per kernel, with the reaction named as basis of authority (D-94); approver: the installer of the version (D-23) |
 
 A decision to send goes on as path 6 (*changed by D-110*; before, a step 4 here: "C11 sends").
@@ -495,6 +495,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 
 ### C11 Doors out
 
+- **From the closing of reactions and clock (D-193):** send once, keyed by the decision fact, also when C5 resumes after a crash; refuse an effect from a scenario, recording no result and telling no one; a module's message to the organisation's own person not sent when a part is closed ([C5](3-components/c5-reactions-and-clock.md#closing)).
 - **From the read gate (D-184):** the address of a message is not judged as content; it is taken from the recipient's entity and given only to the channel the module names. A message with a member of a group closed is not sent; the notice to the responsible person names the closed fields and why, never their values ([C12](3-components/c12-read-gate.md#messages-out-and-exports)).
 - **From the closing of identity (D-178):** C11 receives the token of a woken agent's task from C7 through a declared door between components (§2 main paths, rule 7) — a credential, not meaning released by C12.
 - **Decided by D-110** ([main path 6](#main-paths)): C11 only delivers. The content of a message follows the read rules of its recipient (D-80, D-82) and is released by C12, computed at the position of the decision to send it (D-107); **a message holding a part closed to its recipient is not sent** — the result is recorded as a fact and the responsible person told. C11 never calls the evaluator and reads no read rules. Waking an agent carries only the task and the one-time permission. An answer to our call comes back through C6.
@@ -504,6 +505,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 
 ### C6 Doors (API and MCP)
 
+- **From the closing of reactions and clock (D-193):** the door that moves a scenario's clock, for those who may write in it, the move a fact; serving each person's list of things to handle, grouped per reaction and cause with a count (D-190); a group's members with `since`, `learned`, `late` for a woken agent's tools ([C5](3-components/c5-reactions-and-clock.md#closing)).
 - **From reactions and clock (D-188):** the default *T* of a reading and the default valid time when a caller names none are read from the kernel's clock, as the instant ([C5](3-components/c5-reactions-and-clock.md#the-clock-and-now)).
 - **From the closing of the read gate (D-186):** an identifier that does not exist is answered exactly as an entity not there for the reader, so that "not found" reveals nothing ([C12](3-components/c12-read-gate.md#what-is-released-and-how)).
 - **From the closing of identity (D-178):** every outside sender has an incoming address of its own, so its sender is known before its signature is checked; each kernel of an organisation has an address under the organisation's; failed attempts of passkeys and signatures — rate limits and technical logs, watching them with §4.
