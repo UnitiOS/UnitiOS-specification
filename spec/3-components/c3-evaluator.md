@@ -706,7 +706,7 @@ A division of the work inside one component, not new components. How it is built
 | 3 | Changes have different causes, which deserve different treatment | Every change names its cause; the treatment is C5's (point 6) |
 | 4 | Does "not computable → yes" fire? | Reported as it is; decided by C5 |
 
-**Handed to C5** ([§2 Notes](../2-architecture.md#c5-reaction-engine-and-scheduler)), as material, not decided: the treatment per cause — proposed that **a redaction does not fire**, since it changes neither the world nor what is known of it, only what can be read; and that **"not computable → yes" fires as "no → yes" does**, since the need is real (a reorder).
+**Handed to C5** ([§2 Notes](c5-reactions-and-clock.md#from-the-architecture-discussion)), as material, not decided: the treatment per cause — proposed that **a redaction does not fire**, since it changes neither the world nor what is known of it, only what can be read; and that **"not computable → yes" fires as "no → yes" does**, since the need is real (a reorder).
 
 **Outside the plan, named openly:** this part, opened after the closing; the withdrawal of C9 (changes D-20); and the narrowing of C5's duty in [§2 Components](../2-architecture.md#components) — both reach beyond the evaluator, and are decided at the level of principle and shape ([CLAUDE.md](../../CLAUDE.md) §8.12). The boundaries of all components are reviewed after this part (agreed by Fareza).
 

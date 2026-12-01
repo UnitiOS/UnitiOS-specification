@@ -1,6 +1,6 @@
 # Paper Test: Reactions on Top of the Graph, an Enterprise Distributor
 
-*Written 25 Oct 2026 · Status: paper test, not decided · Cited by: [§2, C5 notes](../spec/2-architecture.md#c5-reaction-engine-and-scheduler) · The form proposed in §2 was revised on 1 Nov 2026 by [D-80](../spec/3-components/c2-model-store/07-reactions.md#reactions)*
+*Written 25 Oct 2026 · Status: paper test, not decided · Cited by: [§2, C5 notes](../spec/3-components/c5-reactions-and-clock.md#from-the-architecture-discussion) · The form proposed in §2 was revised on 1 Nov 2026 by [D-80](../spec/3-components/c2-model-store/07-reactions.md#reactions)*
 
 ## 0. What is tested
 

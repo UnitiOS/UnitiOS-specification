@@ -1,0 +1,80 @@
+# C5 — Reactions and clock
+
+*Component file, started 1 Dec 2026. Its place in the system: [§2 Components](../2-architecture.md#components) (D-20) — holds the clock and decides what fires, from the changes of conditions the evaluator reports (D-109). Its steps on the paths: [§2 Main paths](../2-architecture.md#main-paths), path 3, steps 1 – 2. Its place in the order of work, after the read gate: D-91, D-186.*
+
+## Specification
+
+Nothing is decided in this file yet. What is already decided of reactions and the clock stays where it was decided — [the graph's reactions](c2-model-store/07-reactions.md#reactions) (D-80), [the evaluator, knowing what changed](c3-evaluator.md#knowing-what-changed) (D-108, D-109), [§2 Main paths](../2-architecture.md#main-paths) (D-94, D-110), and the places listed under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts below take it up.
+
+## Open
+
+No open question is held here yet.
+
+### Discussion plan
+
+Agreed by Fareza on 1 Dec 2026. One part at a time, closed with clear decisions; from first principles, tested on cases from several domains, the standard's conformance cases first ([CLAUDE.md](../../CLAUDE.md) §8). The standard has no reactions and its rules do not read "now" (`form/06` §2.7), so the choices here are the system's; the form of a reaction is proposed to the standard once proven (CF-01 – CF-05). **Boundary:** C5 holds the clock and decides what fires; it does not compute conditions or know when they change (C3), judge or record actions (C4), release content (C12), deliver (C11), give a woken agent its permission (C7), or check reactions at freezing and installing (C10, the graph). **Touched only at its boundary:** the recorded time — the write gate's; the default time of a reading — the doors in (C6); an entity that repeats in a consequence — the kinds of action ([hole 6 of the reaction](../../test/Q-15-module-format/format.md#holes-of-the-reaction)).
+
+**The form of a reaction** enters the specification with this design (D-152): each part answers the holes of [the draft](../../test/Q-15-module-format/format.md#holes-of-the-reaction) that fall in it, and the closing brings the form in whole.
+
+| Part | Main question | Holes of the draft |
+|---|---|---|
+| **A. Concept, role, and boundaries** | What C5 holds and decides, and what it does not; its place between the evaluator, the write gate, the read gate, and the doors out | — |
+| **B. The clock and "now"** | One source of "now" per kernel; the size of the tick; the simulated clock of a scenario; the time of reading for the read gate; whether reactions run in a scenario kernel | — |
+| **C. Deciding what fires** | From no to yes, and from not computable to yes — a condition that flips; the treatment per cause: an action, time reached, a new module set, a redaction; the baseline at installing and "fire for what is already yes"; once per, its key, and a period; late, and "fire marked" when no longer yes; the conflict with the Studio's warning on `exists` | 1, 2, 7, 8, 11, 15 |
+| **D. A reaction's own action** | Its source, valid time, reason, and request key; what a formula of the consequence reads of the firing, and at which time; the action in an example; **who is told when it fails** or a message is not sent — a reaction has no responsible person of its own; a responsible person whose login has ended | 4, 5, 9, 10, 14 |
+| **E. Gathering and waking agents** | When a window opens and closes, and who stays in the group; gathering for a mapping or a kind of action; limits per period; not waking an agent at its limit, the responsible person told once | 3, 12 |
+| **F. Reactions across time** | Pausing the reactions of a module kept installed but no longer used; rebuilding timelines at the position C5 still needs; the firing log with both times — read from the facts or kept apart; the list of firings set off by knowledge later corrected; "current only" for a correction learned late | 13 |
+| **Closing** | A blind paper test, a consistency check, and a comparison with this plan; the form of a reaction brought into the specification | — |
+
+## Notes
+
+### Duties already decided elsewhere
+
+Gathered when this file was created, so that the discussion starts from them. Not new decisions.
+
+| Duty | Where decided |
+|---|---|
+| The form of a reaction: three triggers; card, condition, one consequence, once per, late, gather; five fences — judges nothing, no steps, does not read the clock, never taken back, records only through a kind of action; approving automatic records; the four boxes; the kind of example "react", run with a simulated clock | [C2 reactions](c2-model-store/07-reactions.md#reactions) (D-80) |
+| Conditions kept by the evaluator as timelines of their honest value; door 12 returns their changes in order, one entry per action and per tick, never net, each with its cause; C5 keeps no schedule; the evaluator never knows "now" | [C3 knowing what changed](c3-evaluator.md#knowing-what-changed) (D-109) |
+| The clock gives *T* only on its tick, so "when may this change" always has a bound | [C3](c3-evaluator.md#closing) (D-108) |
+| The list of conditions that cannot be computed: a reading of the timelines, kept by the evaluator | [C3 knowing what changed](c3-evaluator.md#knowing-what-changed), point 7 (D-109) |
+| The reaction path: it runs after the action that set it off is stored; its own action recorded through the write gate, the actor the system entity, the reaction its basis of authority, the installer's advance approval; a rejected action not retried | [§2 Main paths](../2-architecture.md#main-paths), path 3 (D-94, D-110) |
+| A reaction's own action carries a request key derived from its firing | [C4](c4-write-gate.md) (D-97, case 6) |
+| Agents' limits, also per period across all tasks of a workflow; tasks opened only by mechanisms | [C4 agents](c4-write-gate.md#agents-and-workflows-at-the-gate) (D-95) |
+| Outgoing effects as two facts, the body not stored; the content released by the read gate at the position of the decision, with the recipient as reader; a closed part — not sent, recorded, the responsible person told; C11 sends once | [§2 Main paths](../2-architecture.md#main-paths), path 6 (D-22, D-110); [C12](c12-read-gate.md#messages-out-and-exports) (D-184) |
+| Notices to the organisation's own persons released like answers, never stopped | [C12 closing](c12-read-gate.md#closing) (D-186) |
+| Installing: the list of effects, the installer's advance approval, the baseline at the cut | [C10](c10-module-lifecycle.md) (D-23) |
+| "Does the condition still hold", when a proposal is read: the read gate's, asking the evaluator | [§2 Main paths](../2-architecture.md#main-paths), path 4 (D-85, D-110) |
+
+### From the architecture discussion
+
+Moved from §2 when this file was created (1 Dec 2026).
+
+- **From the write gate (D-97, case 6):** a reaction's own action carries a request key derived from its firing — the reaction, the action that set it off, the time of the condition — so that a firing repeated after a restart gets the first result.
+- **From the write gate (D-95, case 2):** when a workflow's limit per period is reached, reactions should not wake its agent again in that period — the count is a computed value, readable before waking — and the responsible person is told once, not once per rejection.
+- **From the evaluator (D-104):** a condition not computable or empty does not fire, **and goes on a list of conditions that cannot be computed**, for the installer and agents; "does it still hold" not computable shows as "cannot tell"; C3 answers "when may this change" for every formula, so C5 schedules instead of checking periodically, and asks again when C9 names a new fact. *Changed by D-109:* C3 keeps conditions as timelines and C5 keeps no schedule.
+- **From the evaluator (D-107):** the list of conditions that cannot be computed is kept by C5; the evaluator only answers, with its reason. *Changed by D-109:* kept by C3, as a reading of the timelines of conditions.
+- **From the evaluator (D-108):** **the clock gives *T* only on its tick**, so that "when may this change" always has a bound — at worst the next tick; the size of the tick is decided here. A condition whose bound is only the next tick is checked at every tick, and is shown before installing. **The list of conditions that cannot be computed conflicts with the Studio's warning** to guard optional values with `exists` ([C2 rules](c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints)): a guarded condition turns a missing value into a silent "no" — to be resolved here, with the Studio's quality rules. Whether reactions run in a scenario kernel is decided here.
+- **From the evaluator (D-109):** C5 **holds the clock and decides what fires**; detecting when a condition changes is C3's ([knowing what changed](c3-evaluator.md#knowing-what-changed)). C5 asks C3's door 12 with the position and the tick it reached, and gets the changes of the timelines of conditions in order, one entry per action and per tick, each with its cause — an action, time reached, a new module set, or a redaction. C5 keeps no schedule. **Material, not decided** — the treatment per cause: proposed that a redaction does not fire, since it changes neither the world nor what is known of it, only what can be read; and that "not computable → yes" fires as "no → yes" does, since the need is real (a reorder).
+- **From the closing of the read gate (D-186):** who is told when a reaction's message is not sent, since a reaction has no responsible person of its own, and by which channel the notice goes.
+- **From the read gate (D-182):** the reader's rights are judged now, one time of reading for a whole request; for a message out, at the position of the decision to send ([C12](c12-read-gate.md#how-it-judges)). Which "now" a reader in a scenario with a simulated clock uses is still decided here.
+- **From the boundary review (7 Nov 2026), not decided — who owns "now":** it is taken in three places — the recorded time (C4), the default *T* of a reading (C6, main path 2), and the tick (C5). In the main kernel all three follow the wall clock; in a scenario with a simulated clock ("one month ahead", to train staff) it is not said which "now" a reader there uses. *Proposed by Claude, for the shape:* one source of "now" per kernel, the clock, used by readings and reactions; the recorded time stays the write gate's, since it is the order of knowledge, not the time of the world.
+- **From the end-to-end scenario of the boundary review (7 Nov 2026), not decided — the baseline at installing** (D-23) keeps a new version from a flood of firings, but then invoices already overdue when a reminder reaction is installed are never reminded: right against a flood, wrong for billing. *Proposed by Claude:* perhaps a choice per reaction, such as "fire for what is already yes at installing", shown before installing.
+- **From the crossings and triggers (D-110):** C5 decides what fires and has it recorded through C4; what is sent follows as main path 6. C5 needs **no read rules of recipients**, and **"does the condition still hold" is not C5's** — C12 asks C3 for it when a proposal is read (changes D-85).
+- **From the joint session, part S2 (D-117):** when derived storage is rebuilt, the evaluator rebuilds the timelines of conditions **at the position C5 still needs**, then follows forward, so that no change of a condition is skipped ([C3 notes](c3-evaluator.md#for-the-joint-session-on-storage-and-speed)).
+- **The form of a reaction is decided in [C2](c2-model-store/07-reactions.md#reactions)** (D-80); the form in the paper test below is an earlier proposal. Left to C5: **a firing log with both times** — the basis of once per, of auditing, and of the list of firings set off by knowledge later corrected. *From the end-to-end scenario of the boundary review (7 Nov 2026):* every firing is already recorded in the kernel as the reaction's own action (main path 3), so the log may be read from those facts rather than kept as a second store — to be decided here.
+- **The problem:** the graph can write the flows and logic for reactions, but events go into the kernel, and the kernel knows nothing about the graph. The PoC had no reactions; other systems usually hard-code them. See [log](../../log.md#settled--do-not-revisit) for what is and is not new.
+- **The bridge is half there:** the gate already reads the graph at every action. A constraint refuses when its condition changes from *yes* to *no*; a reaction carries something out when its condition changes from *no* to *yes*. The kernel does not need to learn the graph: the bridge is the **gate** (for actions) plus a **time scheduler** (for time). *Changed by D-109:* the bridge is the evaluator, which keeps conditions as timelines; C5 holds the clock.
+- **Paper test** ([appendix](../../appendix/reactions-paper-test.md)): an enterprise distributor, seven scenarios, all passed on paper. Main findings:
+  - F1 — most ERP automation is really computed values plus constraints (CALC-5); reactions are only for things that must *happen*: notifying, proposing, calling an outside system;
+  - F6–F7 — rules do not read "now" (`form/06` §2.7), so the reaction engine holds the clock; most time conditions can compute when they will change;
+  - F8–F9 — the two times make "learned late" explainable; reactions need a `late` policy; reactions set off by knowledge later corrected can be detected;
+  - F10 — cycles between reactions from different authors can be checked when the application is frozen;
+  - F11 — installing a new version gives a baseline and an impact report, not a flood of reactions;
+  - scale — the cost of one condition evaluation matters, not the number of reactions.
+- Candidate findings CF-01 – CF-05 in [`standard-findings.md`](../../standard-findings.md).
+- *(D-152)* **The draft of the reaction form**, proved, with its holes: [the draft](../../test/Q-15-module-format/format.md#the-reaction), [its holes](../../test/Q-15-module-format/format.md#holes-of-the-reaction) — entering the specification with this design.
+- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: what "current only" means for a correction learned late; what a period means, and whether a condition still yes fires again at its end; the source, valid time, reason, and request key of a reaction's own action, also of a firing set off by the clock alone; **who is responsible when a reaction's action or message fails** — a reaction has none of its own, only a workflow has; a late notice cannot say it is late, and the *T* its content is read at; when a window of gathering opens and closes, and who stays in the group; the list of firings set off by knowledge later corrected.
+
+- **From the closing of identity (D-178):** who is told when the responsible person's login has ended, until another person takes over their place ("take over", [C7](c7-identity.md#closing)).
+- **From the closing of the module lifecycle (D-169):** a way to pause the reactions and workflows of a module kept installed but no longer used — it cannot be uninstalled while facts use it (CHANGE-17).
