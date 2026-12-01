@@ -42,7 +42,7 @@ Two modules of the standard sit in the configuration layer; safe, since the stan
 | **Task** — its subject, workflow, origin, and life (D-26, D-83) | System |
 | The kinds of action **"change a setting"** (D-79) and **"restore the previous value"** (D-76) | System |
 | The kinds of action **"send an offer"**, **"accept an offer"**, and **"decline an offer"** of a draft (D-168, D-169) | System |
-| **Kinds of action for acts the mechanisms record themselves** — starting a task, the decision to send, the result of sending (D-22, D-26, D-83) — added by D-89 | System |
+| **Kinds of action for acts the mechanisms record themselves** — starting a task, the decision to send, the result of sending (D-22, D-26, D-83) — added by D-89; *D-191:* a firing not carried out, with its reason ([C5](../c5-reactions-and-clock.md#gathering-and-waking-agents)) | System |
 | **Default read rules** for the model and for outside parties (D-82) | Permissions |
 | The rights **"may draft"** and **"may freeze"** the organisation's own modules (D-164), and **"may publish"** them (D-168) | Permissions |
 | Proposals linked to their task, reaction, and subject; the advance approvals given by installers (D-80, D-81, D-83) | Approvals and proposals |

@@ -25,7 +25,7 @@
 | **Once per** | When it may fire again | once per stock point, armed again when the condition becomes no | Default: per entity, while true. *D-189:* two forms — per entity, armed again only when no; or per key and period, a day, week, or month of the calendar, firing again while yes ([C5](../c5-reactions-and-clock.md#deciding-what-fires)) |
 | **Late** | When it is learned that the condition was true in the past: *current only* / *fire marked* / *skip* | fire marked | Default: current only. *D-189:* their meaning in [C5](../c5-reactions-and-clock.md#deciding-what-fires) |
 | **At installing** *(D-189)* | What is already yes at the cut: *baseline* / *fire existing* | fire existing, for a reminder of invoices | Default: baseline |
-| **Gather** | A time window and a grouping key | 15 minutes, per supplier | No |
+| **Gather** | A time window and a grouping key | 15 minutes, per supplier | No. *D-191:* only for waking an agent; a fixed window from the first firing; at the close, the members still yes ([C5](../c5-reactions-and-clock.md#gathering-and-waking-agents)) |
 
 The acts the mechanisms record for a reaction — starting a task, the decision to send, its result — use base kinds of action in System (D-89). *D-190:* the consequence is given the entity watched, or the key of once per, and three values of the firing — `since`, `learned`, `late` — and is read at *T* = `since`; every installed module has a responsible person for its reactions ([C5](../c5-reactions-and-clock.md#a-reactions-own-action)).
 

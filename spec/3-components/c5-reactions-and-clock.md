@@ -111,6 +111,25 @@ A key with no period is refused: its meaning would be unclear. *Answers holes 1 
 | 5 | HR | Andi, responsible for a module's reactions, leaves; his login ended | ✓ The administrators see his list until Budi takes over (point 1) |
 | 6 | Example | "Record interest" states the action expected | ✓ Computed and compared; a wrong formula fails the example (point 6) |
 
+### Gathering and waking agents
+
+*(D-191)* Root question: **how does one agent handle many firings at once, and what happens when it may do no more?** **Kept:** gather is a time window and a grouping key (D-80); a woken agent gets one task and a one-time permission (D-26); limits per period across all tasks of a workflow (D-95, point 6).
+
+1. **A window opens at the first firing of its key and closes a fixed length later** — never sliding, or a steady stream of firings would never close it. Measured in the kernel's times (*learned*), by the clock's ticks ([the clock](#the-clock-and-now)).
+2. **At the close, the group holds the members whose condition is still yes**; members fired marked late stay. A group left empty wakes no one. C5 has seen those changes already; it asks nothing more.
+3. **One group is one firing:** its *since* is the close; its request key the reaction, the key of the group, and the opening of the window ([a reaction's own action](#a-reactions-own-action), point 4). The agent is given the key and the list of members, each with its `since`, `learned`, `late`. *Answers hole 12.*
+4. **Gathering is only for waking an agent.** A list sent each morning — the overdue invoices to their collector — is a reaction on the collector, **once per key and period** ([deciding what fires](#deciding-what-fires), point 4), the list in its content; facts are recorded per entity. *Answers hole 3: as the draft takes it.*
+5. **An agent at its limit for the period is not woken** — the count read from the evaluator before waking (D-95, case 2). The firing is recorded as **"not carried out", with its reason "limit reached"** — a base kind of action in System — and the responsible person sees one line with a count ([a reaction's own action](#a-reactions-own-action), point 2). **It is not held for later**: a reaction that should try again is written once per key and period. So no hidden queue must be kept right, and every decision is recorded ([concept](#concept-and-boundaries), discipline 4).
+
+**Tested on four cases** (1 Dec 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Purchasing | Six items of supplier A go low between 10:00 and 10:12; one is safe again at 10:08 | ✓ At 10:15, one task with five items (points 1 – 3) |
+| 2 | Purchasing | An item goes low every two minutes all morning | ✓ A task every 15 minutes; windows close on time (point 1) |
+| 3 | Billing | Overdue invoices listed to their collector each morning | ✓ A reaction on the collector, once per day, no gathering (point 4) |
+| 4 | Billing | 1,000 invoices overdue; the agent's limit 200 actions a day | ✓ Past the limit, "not carried out", one line with a count on Sari's list; tomorrow those still overdue fire again, once per day (point 5) |
+
 ## Open
 
 No open question is held here yet.
@@ -127,7 +146,7 @@ Agreed by Fareza on 1 Dec 2026. One part at a time, closed with clear decisions;
 | **B. The clock and "now"** | **Decided (D-188)**; see [Specification](#the-clock-and-now) | — |
 | **C. Deciding what fires** | **Decided (D-189)**; see [Specification](#deciding-what-fires) | 1, 2, 7, 8, 11, 15 |
 | **D. A reaction's own action** | **Decided (D-190)**; see [Specification](#a-reactions-own-action) | 4, 5, 9, 10, 14 |
-| **E. Gathering and waking agents** | When a window opens and closes, and who stays in the group; gathering for a mapping or a kind of action; limits per period; not waking an agent at its limit, the responsible person told once | 3, 12 |
+| **E. Gathering and waking agents** | **Decided (D-191)**; see [Specification](#gathering-and-waking-agents) | 3, 12 |
 | **F. Reactions across time** | Pausing the reactions of a module kept installed but no longer used; rebuilding timelines at the position C5 still needs; the firing log with both times — read from the facts or kept apart; the list of firings set off by knowledge later corrected; ~~"current only" for a correction learned late~~ — *answered by D-189* | 13 |
 | **Closing** | A blind paper test, a consistency check, and a comparison with this plan; the form of a reaction brought into the specification | — |
 
@@ -156,7 +175,7 @@ Gathered when this file was created, so that the discussion starts from them. No
 Moved from §2 when this file was created (1 Dec 2026).
 
 - **From the write gate (D-97, case 6):** a reaction's own action carries a request key derived from its firing — the reaction, the action that set it off, the time of the condition — so that a firing repeated after a restart gets the first result. *Sharpened by D-190:* the reaction, the entity or key, and *since* ([a reaction's own action](#a-reactions-own-action)).
-- **From the write gate (D-95, case 2):** when a workflow's limit per period is reached, reactions should not wake its agent again in that period — the count is a computed value, readable before waking — and the responsible person is told once, not once per rejection.
+- *Answered by D-191* ([gathering and waking agents](#gathering-and-waking-agents)). **From the write gate (D-95, case 2):** when a workflow's limit per period is reached, reactions should not wake its agent again in that period — the count is a computed value, readable before waking — and the responsible person is told once, not once per rejection.
 - **From the evaluator (D-104):** a condition not computable or empty does not fire, **and goes on a list of conditions that cannot be computed**, for the installer and agents; "does it still hold" not computable shows as "cannot tell"; C3 answers "when may this change" for every formula, so C5 schedules instead of checking periodically, and asks again when C9 names a new fact. *Changed by D-109:* C3 keeps conditions as timelines and C5 keeps no schedule.
 - **From the evaluator (D-107):** the list of conditions that cannot be computed is kept by C5; the evaluator only answers, with its reason. *Changed by D-109:* kept by C3, as a reading of the timelines of conditions.
 - **From the evaluator (D-108):** **the clock gives *T* only on its tick**, so that "when may this change" always has a bound — at worst the next tick; the size of the tick is decided here. A condition whose bound is only the next tick is checked at every tick, and is shown before installing. **The list of conditions that cannot be computed conflicts with the Studio's warning** to guard optional values with `exists` ([C2 rules](c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints)): a guarded condition turns a missing value into a silent "no" — to be resolved here, with the Studio's quality rules (*resolved by D-189:* not advised for the condition of a reaction). Whether reactions run in a scenario kernel is decided here — *answered by D-188:* they run, and nothing leaves; the tick one minute.
@@ -179,7 +198,7 @@ Moved from §2 when this file was created (1 Dec 2026).
   - scale — the cost of one condition evaluation matters, not the number of reactions.
 - Candidate findings CF-01 – CF-05 in [`standard-findings.md`](../../standard-findings.md).
 - *(D-152)* **The draft of the reaction form**, proved, with its holes: [the draft](../../test/Q-15-module-format/format.md#the-reaction), [its holes](../../test/Q-15-module-format/format.md#holes-of-the-reaction) — entering the specification with this design.
-- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: what "current only" means for a correction learned late; what a period means, and whether a condition still yes fires again at its end (*both answered by D-189*); the source, valid time, reason, and request key of a reaction's own action, also of a firing set off by the clock alone; **who is responsible when a reaction's action or message fails** — a reaction has none of its own, only a workflow has; a late notice cannot say it is late, and the *T* its content is read at (*all answered by D-190*); when a window of gathering opens and closes, and who stays in the group; the list of firings set off by knowledge later corrected.
+- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: what "current only" means for a correction learned late; what a period means, and whether a condition still yes fires again at its end (*both answered by D-189*); the source, valid time, reason, and request key of a reaction's own action, also of a firing set off by the clock alone; **who is responsible when a reaction's action or message fails** — a reaction has none of its own, only a workflow has; a late notice cannot say it is late, and the *T* its content is read at (*all answered by D-190*); when a window of gathering opens and closes, and who stays in the group (*answered by D-191*); the list of firings set off by knowledge later corrected.
 
 - *Answered by D-190:* the administrators. **From the closing of identity (D-178):** who is told when the responsible person's login has ended, until another person takes over their place ("take over", [C7](c7-identity.md#closing)).
 - **From the closing of the module lifecycle (D-169):** a way to pause the reactions and workflows of a module kept installed but no longer used — it cannot be uninstalled while facts use it (CHANGE-17).
