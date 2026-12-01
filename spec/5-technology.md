@@ -20,7 +20,7 @@
 |---|---|
 | 1. Language | **Rust**, confirmed: its gate passed (D-129), and the whole prototype — compiler, write gate, evaluator, kernel — ran in it, correct. The compiler in the same language (D-127) |
 | 2. Storage | **Stack B** ([C1, result of part S3](3-components/c1-kernel/README.md#result-of-part-s3--two-stacks-to-measure)): a journal file of our own; the per-entity index and the value store in SQLite; the two-range cards in DuckDB; all embedded in one program, one folder per organisation; RocksDB in reserve for the index. **Stack A**, PostgreSQL at the centre, **the written fallback**. The graph: structures in memory. The module text: JSON (D-127) |
-| 3. The API and MCP | **Feasible:** official MCP SDKs exist for Rust. How they are produced is decided with C6 |
+| 3. The API and MCP | **Feasible:** official MCP SDKs exist for Rust. How they are produced is decided with C6. *D-195:* HTTP with JSON and a generated OpenAPI document, and MCP, from one list of doors; the library `rmcp` if it supports the current revision, otherwise a thin layer of our own — no pressure on the choice of Rust ([C6](3-components/c6-doors-in.md#the-shape-of-the-doors)) |
 | 4. Language-model access | **None in v1:** agents run outside v1 as MCP clients (D-08) |
 | 5. Tooling | Rust's standard tools; the detail in implementation ([§6](6-implementation.md)) |
 

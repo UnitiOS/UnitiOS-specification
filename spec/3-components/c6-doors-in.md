@@ -33,15 +33,39 @@ What is decided here is below. What was already decided of the doors in and of a
 | 2 | Inventory | An agent sends the quantity "abc" for a goods receipt | ✓ Carried as written; the write gate rejects it as a value that does not fit, and the rejection is visible to the agent's responsible person |
 | 3 | Organisation | Someone floods the login page | ✓ A rate limit at the one edge (point 1) |
 | 4 | Clinic | A photo of a prescription uploaded before its action | ✓ Into the waiting room (point 5); removed if its action never comes |
-| 5 | Sales | A cashier application calls a kind of action removed by a new module version | ⚠ An error at the door — the door does not exist — not recorded. *Found:* it touches the stability of the API across versions; **noted for part B** (Q-06), not decided here |
+| 5 | Sales | A cashier application calls a kind of action removed by a new module version | ⚠ An error at the door — the door does not exist — not recorded. *Found:* it touches the stability of the API across versions; **noted for part B** (Q-06), not decided here. *Corrected by D-195:* a new version cannot remove an address (CHANGE-6; the freeze gate's stage 2), so the case does not arise from a new version; only removing the whole module removes its doors, refused while recorded facts use it (CHANGE-17) ([the shape of the doors](#the-shape-of-the-doors)) |
+
+### The shape of the doors
+
+*(D-195)* Root question: **in what shape does each door appear, and how does it stay stable when a module moves to a new version?**
+
+1. **One list of doors, two protocols.** The doors are built once, as one list per module set, and served through two protocols: **HTTP with JSON**, with an **OpenAPI document generated per module set**, and **MCP**. The shapes of data are written once in **JSON Schema** and used by both. **No capability is in one protocol only**; callers differ only by who comes (C7) and what each may see (C12). So there is one generator, and the two protocols never drift apart.
+2. **Named by address, never by label or version.** Every door is named by the address of what it serves; an address carries no version (ADDRESS-4). A label may change at any time, and the name of the door does not. **The name of an MCP tool is derived from the address, always the same way**, within MCP's rules for tool names — letters, digits, `_`, `-`, `.`, at most 128 characters ([SEP-986](https://modelcontextprotocol.io/seps/986-specify-format-for-tool-names)); the full address is carried in the tool's metadata.
+3. **Stability across versions rests on the standard's addresses** — *answers Q-06.* An address that exists in a version exists in every later version (CHANGE-6), and its meaning never changes (CHANGE-7); the freeze gate checks both at stage 2 ([C10](c10-module-lifecycle.md#freezing)). So **while a module is installed, a door never disappears and its meaning never changes**. What can still break an outside application:
+
+| What | Rule |
+|---|---|
+| **A door marked deprecated** | Still served, marked "deprecated, its replacement X" — the owner's recorded marker (CHANGE-8), naming its replacement (CHANGE-9) |
+| **Content becoming stricter** — a new required property, a new constraint | **Before installing**, the report shows every door becoming stricter **and the actors who wrote through it recently**, from the indexes by actor and kind (D-119) — so the installer knows which applications to fix before deciding. **A widening of the report before installing**, whose part is closed (D-167), named openly: [C10](c10-module-lifecycle.md#installing) |
+
+   *Rejected:* doors of an old version kept beside the new (`/v3` and `/v4`) — against one version per organisation (CHANGE-16), and translating an old shape into the new would put logic in code.
+4. **Hints of a module's author: no form of their own at first.** The name of a door comes from its address; its description from its card — label, definition, what it includes and excludes (CONCEPT-1) — in the reader's language; its grouping follows the module and the concept. A form for further hints is made **only if the tests with language models in part G show the need**.
+5. **The named reading — a new form of the system.** Lists named in a module (D-119) had no form to be written in: the standard holds values per entity, not tables. A **named reading** holds a card, a rule whose result is a table, parameters, columns, and a mark "work list"; it has a door of its own (D-194, point 2). **An extension of the system, named openly.** Its existence is decided here; **its full form, with the mark "searchable"** (D-119), in part E.
+6. **The MCP library.** The official Rust SDK (`rmcp`, version 3.x, its list of tools computed per request) **if it supports the current revision of MCP**; otherwise **a thin layer of our own** — small, since MCP is JSON over HTTP, and since the revision of 28 Jul 2026 without sessions. So MCP puts no pressure on the choice of Rust ([§5](../5-technology.md), the risk accepted with D-151). *Not verified:* `rmcp`'s licence — checked against the two filters (D-120) at implementation. *Found:* that revision also changed authorisation, while identity's design was checked against the revision of 25 Nov 2025 — checked at its boundary in part G.
+
+**Tested on five cases** (1 Dec 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Sales | Version 4 requires a tax number when a sale is recorded | ✓ The same door; the report before installing shows it becoming stricter, and which cashier applications wrote through it |
+| 2 | Inventory | The label "Goods receipt" becomes "Receipt" | ✓ The name of the door does not change |
+| 3 | Rental | The meaning of a property changes at its root | ✓ A new address and a new door; the old door marked deprecated and still served |
+| 4 | Agents | An agent uses MCP after a new module is installed | ✓ It asks for the list of tools again and sees the new tool |
+| 5 | Clinic | A door "today's appointments per doctor" is needed | ✓ With a named reading (point 5); ✗ without it |
 
 ## Open
 
-*Moved here when this file was created (1 Dec 2026):* Q-06 and Q-13 from [§2 Open](../2-architecture.md#open); Q-03 and Q-26 from [the graph](c2-model-store/README.md#open), whose part D is part G of this plan.
-
-### Q-06 — How the API stays stable when a module moves to a new version
-
-Basis: a frozen version never changes (CHANGE-1), and users are not affected until they choose to move (CHANGE-15). Part B.
+*Moved here when this file was created (1 Dec 2026):* Q-06 and Q-13 from [§2 Open](../2-architecture.md#open); Q-03 and Q-26 from [the graph](c2-model-store/README.md#open), whose part D is part G of this plan. *Answered:* Q-06, by D-195 ([the shape of the doors](#the-shape-of-the-doors)).
 
 ### Q-13 — The MCP tools, and how an agent's identity limits them
 
@@ -68,12 +92,12 @@ Agreed by Fareza on 1 Dec 2026. One part at a time, closed with clear decisions;
 | Part | Main question | Holes of the draft |
 |---|---|---|
 | **A. Concept, role, and boundaries** | **Decided (D-194)**; see [Specification](#concept-and-boundaries) | — |
-| **B. The shape of the doors, and their stability** | *From part A (D-194, case 5):* a client calling a kind of action removed by a new version gets an error at the door. The API and MCP per module set; hints of a module's author — names, grouping, descriptions for agents; named shapes of reading, work lists, searchable properties; **stability across versions (Q-06)**; the language and the MCP library of the doors (the risk accepted with D-151, [§5](../5-technology.md)) | — |
+| **B. The shape of the doors, and their stability** | **Decided (D-195)**; see [Specification](#the-shape-of-the-doors) | — |
 | **C. Writing in** | One tool per kind of action; several actions in one request; request keys; the general door "add facts" for imports and migration; the default valid time from the kernel's clock; files waiting before their action; "check only"; moving a scenario's clock; writing assumptions into a scenario in bulk | — |
 | **D. Messages from outside** | The incoming mapping; answers to our own calls — never recorded twice, an answer that is a failure, an answer or a new message; the incoming address per sender; messages that are not JSON; the raw message as evidence | Mappings 6, 7, 8, 12, 14, 16, 22 |
-| **E. Reading out** | Every reading through the read gate; the schema per reader; "not found" revealing nothing; the explanation in words; each person's list of things to handle; navigating documents by meaning; pinning kept values | — |
+| **E. Reading out** | *From part B (D-195):* the full form of the named reading, with the mark "searchable". Every reading through the read gate; the schema per reader; "not found" revealing nothing; the explanation in words; each person's list of things to handle; navigating documents by meaning; pinning kept values | — |
 | **F. Limits of mechanism** | Rate limits — attempts in scenarios and attempts rejected again and again counted; sizes; failed attempts of passkeys and signatures | — |
-| **G. Agents** — *the graph's part D (D-91)* | **The form of the model given to agents, tested with language models (Q-03)** — its budget decided in this part; the MCP tools per workflow and how an agent's identity limits them (Q-13); building through closed steps and the Studio (D-66); how a woken agent receives a group; rejection records for finding patterns; how an agent states uncertainty; the list of firings on knowledge later corrected; the vocabulary of the meta view; an agent's action only on entities there for it | Agent workflow 1 – 21 |
+| **G. Agents** — *the graph's part D (D-91)* | **The form of the model given to agents, tested with language models (Q-03)** — its budget decided in this part; the MCP tools per workflow and how an agent's identity limits them (Q-13); building through closed steps and the Studio (D-66); how a woken agent receives a group; rejection records for finding patterns; how an agent states uncertainty; the list of firings on knowledge later corrected; the vocabulary of the meta view; an agent's action only on entities there for it. *From part B (D-195):* whether hints need a form of their own, by the tests with language models; MCP's revision of 28 Jul 2026 changed authorisation — identity's design, checked against that of 25 Nov 2025, checked here at its boundary | Agent workflow 1 – 21 |
 | **Closing** | **The paper test of the whole learning loop of agents (Q-26)**; a blind paper test, a consistency check, and a comparison with this plan; the incoming mapping and the agent workflow brought into the specification | — |
 
 ## Notes
@@ -118,7 +142,6 @@ Moved from §2 when this file was created (1 Dec 2026).
 - **From read rules (D-82):** the schema of the API and MCP per reader, so that an agent sees only the tools and fields it may read. *Changed by D-110:* C6 builds the whole schema per module set; which part each reader sees is decided by C12.
 - **From the crossings and triggers (D-110):** C6 is **the one way in for every message from outside**, answers to our own calls included; it carries and changes shape, and refuses only for a mechanism (no login, a rate limit, a size), never for meaning. A file uploaded before its action waits as in a waiting room, not yet testimony, with limits of size and rate at the door.
 - **From agent workflows (D-83):** the list of MCP tools per workflow.
-- **Parked from the joint session (10 Nov 2026), not decided** — Fareza's idea, checked by Claude: the doors for reading and writing come **automatically from the modules** (as D-07 already holds), with no module written by hand to make an API — a hand-made door for writing could pass around the write gate, and its shape could drift from the kinds of action after a change of version. What a module's author may add are **hints**: names of doors, grouping, descriptions for agents. **Named shapes of reading** — for example "stock per warehouse: item, warehouse, stock, value" — are meaning, so they may live in ordinary modules, and give agents one clear door instead of several questions; whether the standard's forms already hold them is to be checked here. *Added by D-119:* the author also names **work lists** and marks properties **searchable** ([C1, reading needs added after S2](c1-kernel/README.md#reading-needs-added-after-s2)).
 - **Navigating documents by meaning** (parked from the kernel, D-34): the archive takes the structure of the modules' meaning; people and agents navigate it that way, while files stay flat in the kernel. Shared with C3 and C12.
 
 - The graph is the system's logic, but packaged for what people need: **an API or MCP generated from the graph**. Users can build their own interfaces or connect outside systems. The same doors serve **data input, migration, and projection**.
@@ -128,7 +151,7 @@ Moved from §2 when this file was created (1 Dec 2026).
 - The agent is an MCP client (D-08); the read and write tools it uses are exposed here (Q-13).
 - Writing through the API needs access rights (C7). Every write goes through the gate (C4).
 - *(D-152)* **The draft of the incoming mapping**, proved, with its holes: [the draft](../../test/Q-15-module-format/format.md#the-mappings), [its holes](../../test/Q-15-module-format/format.md#holes-of-the-mappings) — entering the specification with this design.
-- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: carry a call to the write gate, which turns it into facts (D-159), and return the identifiers of new entities; **the valid time when a caller names none** — "now" to the second avoids a rejection of two values on one date ([the draft, hole 2 of the system's forms](../../test/Q-15-module-format/format.md#holes-of-the-systems-forms)); hints for the doors (hole 8); at the general door, the source and the request key, a recorded time stated by the caller ignored (FACT-15), targets named by their real identifiers, and who may use it; what keeps an answer from outside from being recorded twice, since an answer has no number of its own; whether a bank's "paid" is an answer or a new message; an answer that is a failure.
+- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: carry a call to the write gate, which turns it into facts (D-159), and return the identifiers of new entities; **the valid time when a caller names none** — "now" to the second avoids a rejection of two values on one date ([the draft, hole 2 of the system's forms](../../test/Q-15-module-format/format.md#holes-of-the-systems-forms)); hints for the doors (hole 8) — *answered by D-195*; at the general door, the source and the request key, a recorded time stated by the caller ignored (FACT-15), targets named by their real identifiers, and who may use it; what keeps an answer from outside from being recorded twice, since an answer has no number of its own; whether a bank's "paid" is an answer or a new message; an answer that is a failure.
 
 ### Agents (from the architecture discussion)
 

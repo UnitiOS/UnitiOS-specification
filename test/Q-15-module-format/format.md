@@ -362,7 +362,7 @@ Details the format needs and no decision gives. Not decided here. *Worked throug
 | 5 | **Which generic kinds the base modules hold** beside the two decided — "correct a value" for any property would give agents one tool for typing mistakes | The base modules |
 | 6 | **Not written by any kind of action:** moving the valid time of a fact; several fixed values of one property with many values. The general door, or a kind as written, serves | Kinds of action |
 | 7 | **The same value twice in a property with many values** is two members by the standard. Whether the system should refuse it by itself | Kinds of action; a candidate finding on the standard |
-| 8 | **Hints for the doors** — names, grouping, descriptions for agents — are parked ([§2](../../spec/2-architecture.md), parked from the joint session), so the card holds none | The outside doors |
+| 8 | **Hints for the doors** — names, grouping, descriptions for agents — are parked ([§2](../../spec/2-architecture.md), parked from the joint session), so the card holds none. *Answered by D-195:* no form of their own at first ([C6](../../spec/3-components/c6-doors-in.md#the-shape-of-the-doors)) | The outside doors |
 | 9 | **A label must be unique along "facts as in"**, also across modules; the check here sees one example at a time | The compiler |
 
 ### The extensions of the rule language
