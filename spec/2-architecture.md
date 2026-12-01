@@ -287,7 +287,7 @@ Installation in three phases:
 - **Rejection records** are kept by every kernel apart from its facts (D-40), only ever added to, never read with the facts (CALC-43). Their personal data can be redacted in v1 (D-55, which answered Q-24); how long they are kept comes later as modules and procedures (see `form/06` §8, question 9).
 - **Projections** are owned by C3, which also knows what to refresh (*changed by D-109*; before, C9). Each projection names its *R* (CALC-45, CALC-47) and can be dropped at any time. Read permissions are applied when reading. *Since D-118:* C3 chooses between a projection and the facts; the reader never does, and nothing reads the kernel directly.
 - **Chained installs** are planned by C10 (D-23).
-- **Simulated clock:** C5 keeps a clock of its own for every scenario. The real clock applies only to real facts.
+- **Simulated clock:** C5 keeps a clock of its own for every scenario. ~~The real clock applies only to real facts.~~ *Changed by D-188:* every "now" in a kernel, the recorded time included, is read from its one clock; a scenario's clock is the real clock plus a shift that only grows ([C5](3-components/c5-reactions-and-clock.md#the-clock-and-now)).
 
 ### Migration
 
@@ -504,6 +504,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 
 ### C6 Doors (API and MCP)
 
+- **From reactions and clock (D-188):** the default *T* of a reading and the default valid time when a caller names none are read from the kernel's clock, as the instant ([C5](3-components/c5-reactions-and-clock.md#the-clock-and-now)).
 - **From the closing of the read gate (D-186):** an identifier that does not exist is answered exactly as an entity not there for the reader, so that "not found" reveals nothing ([C12](3-components/c12-read-gate.md#what-is-released-and-how)).
 - **From the closing of identity (D-178):** every outside sender has an incoming address of its own, so its sender is known before its signature is checked; each kernel of an organisation has an address under the organisation's; failed attempts of passkeys and signatures — rate limits and technical logs, watching them with §4.
 - **From the closing of the module lifecycle (D-169):** the MCP tools for the draft operations and for offers; telling a person's own door from an agent's door — decided in [C7](3-components/c7-identity.md#a-persons-own-door) (D-173).

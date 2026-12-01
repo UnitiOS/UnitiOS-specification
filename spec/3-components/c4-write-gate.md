@@ -28,7 +28,7 @@
 | 3 | **Accept as written, or reject.** The gate never changes what the writer claims: no rounding, no conversion of units, no repair. It fills in only the system's parts (D-43) | An approved proposal is recorded exactly as proposed (D-21); changes of shape happen in incoming mappings, before the gate (D-81) |
 | 4 | **Every action the gate takes up ends in exactly one outcome**: recorded, a rejection record, or the first result for a request sent again | **Per action**, not per request (case 5). An action not taken up — after a stop in a request of several — is not an attempt; the door answers "not tried" (sharpened by D-93) |
 | 5 | **Deterministic.** The same action, on the same state, with the same module set and the same recorded time, always gets the same outcome | Which of two actions comes first is a fact the gate gives, not a result; the outcome follows from it. Needed for scenarios, conformance, and sending rejected actions again in a scenario (Q-26) |
-| 6 | **One order per kernel; the recorded time never goes back** (D-43, D-48) | The valid time may go back; only the recorded time may not |
+| 6 | **One order per kernel; the recorded time never goes back** (D-43, D-48); *D-188:* read from the kernel's one clock, the instant ([C5](c5-reactions-and-clock.md#the-clock-and-now)) | The valid time may go back; only the recorded time may not |
 
 **Where an attempt starts.** A request with **a known actor that reads as an action** is an attempt (in an example kernel, the actor the example names, D-99): if refused, a rejection record is kept, also for a wrong form. A request with no login, or one that cannot be read as an action, is **an error at the door**, not recorded, so the kernel cannot be flooded.
 

@@ -25,7 +25,7 @@
 |---|---|---|---|---|
 | **Main** | Real testimony | — | Real | **Never** (see Life cycle for the end of a whole organisation) |
 | **Test** | Test data | Empty, or example data. No copy of real data in v1 | Only to test destinations | Yes |
-| **Scenario** | Assumptions | A **layer on the main kernel** at one *R*; the base stays at that *R* | None | Yes |
+| **Scenario** | Assumptions | A **layer on the main kernel** at one *R*; the base stays at that *R*; *D-188:* its clock the real clock plus a shift that only grows ([C5](../c5-reactions-and-clock.md#the-clock-and-now)) | None | Yes |
 | **Example** | A module's example data | Empty | None | Yes — rebuilt from the module, like a projection |
 
 - **The kind is mechanism:** set by the system when a kernel is born and **never changed**, because the difference between real and not real is a safety guarantee (PROOF-8). **Modules decide the use:** which application is installed in which kernel, how scenarios are made, what is computed from them.
