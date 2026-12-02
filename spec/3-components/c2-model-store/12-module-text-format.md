@@ -66,7 +66,7 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `form` | Its own parts |
 |---|---|
 | `concept` | `parent` |
-| `property` | `type` (a value type), `personal`; the system's: `named_only` ([below](#the-read-rule), D-181), `setting`, `default` ([below](../../../test/Q-15-module-format/format.md#the-mark-for-settings)) |
+| `property` | `type` (a value type), `personal`; the system's: `named_only` ([below](#the-read-rule), D-181), `setting`, `default` ([below](../../../test/Q-15-module-format/format.md#the-mark-for-settings)), *D-198:* `searchable`, on a text only ([C6](../c6-doors-in.md#reading-out)) |
 | `choice_list` | `kind` (`open`, `closed`, `code`), `choices` (a list, in order); the system's: `ordered` ([below](../../../test/Q-15-module-format/format.md#ordered-choices)) |
 | `choice` | `list` — the open list of another owner it is added to |
 | `computed` | `concept`, `parameters`, `result` (a value type), `open` (*D-166:* with an optional mark **at most one contribution**), `personal`, `formula`. *(D-160)* `personal` is stated as on a property; the compiler refuses "not personal" where the formula passes a personal value on unchanged — read directly, through a branch, or joined into a text; a value worked out of many, as a sum or a count, is not personal |
@@ -78,6 +78,7 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `reaction` | The system's. See [below](../../../test/Q-15-module-format/format.md#the-reaction) |
 | `outgoing_mapping`, `incoming_mapping` | The system's. See [below](../../../test/Q-15-module-format/format.md#the-mappings) |
 | `read_rule` | The system's. See [below](#the-read-rule) |
+| `reading` | *D-198:* the system's — **the named reading**: `parameters`, `formula` (a collection of rows), `columns`, `order`, `work_list`; no read rule of its own. See [C6](../c6-doors-in.md#reading-out) |
 | `agent_workflow` | The system's. See [below](../../../test/Q-15-module-format/format.md#the-agent-workflow) |
 
 **The letters of a name** are the standard's, by the kind of the card (`form/02` §2.4, ADDRESS-2): a concept and a choice list start with a capital, then letters and digits; a property, a choice, a calculation rule, and an example are written in small letters, digits, and underscores, starting with a letter; a choice of a code list is its code, letters and digits. A name that breaks them is refused. *(Added 18 Nov 2026, D-137: missing from the draft, found by the small compiler.)* The names of the system's cards are not the standard's to rule; the draft sets none.

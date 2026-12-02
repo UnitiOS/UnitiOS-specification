@@ -132,6 +132,58 @@ What is decided here is below. What was already decided of the doors in and of a
 | 7 | Migration | A CSV file of old customers | ✓ Each row one message |
 | 8 | Logistics | A courier sends only XML | ✗ Not in v1; changed outside first — a limit stated openly |
 
+
+### Reading out
+
+*(D-198)* Root question: **in what shape does meaning leave through the doors, and how does a reader — a person or an agent — find and follow it?** **Kept:** every reading goes through the read gate, the one judge (D-107, D-179); the evaluator knows one form of question — a formula, the points of asking, the asker (D-101); honest answers (D-102); traces and three layers of explanation (D-103).
+
+1. **The doors for reading, and their points of asking.**
+
+| Doors | Content |
+|---|---|
+| **Generated per concept** | **Read one entity** — its properties, the references it holds, and **"what refers to it"**, grouped per kind of reference and opened page by page, from the kernel's index of references (door 10, D-56), only entities there for the reader; **a list of the concept**, page by page |
+| **Generated per named reading** | Its parameters in, its table out (point 3) |
+| **The system's own** | Free questions; explain; search; the list of things to handle; fetching a file; pin and unpin (points 5 – 7) |
+
+   **Points of asking**, the same at every door for reading: the valid time — by default now, from the kernel's clock (D-188); as known at — by default the latest knowledge; **"at least as of position *N*"** — empty by default, for reading one's own writes (D-119); the kernel — the main one, or a scenario's address (D-178). **The schema per reader:** the list of MCP tools and the OpenAPI document are made per request, the read gate deciding which part a reader sees (D-110, D-183). So a reader — a person or an agent — follows the graph of the data **both ways** in simple steps.
+2. **One shape for every cell — never `null` or 0 in silence** (D-25, D-102): **a value**, with its unit; **not computable**, with its reason; **closed to you**; **not answered**, with its reason — too costly, or closed in the middle of computing. **The head of every answer** holds its points of asking, its scope **"as far as you may see"** (D-183), and the marks of freshness (D-102). **An entity that does not exist and one closed are answered exactly alike** (D-186): 404 with the same body over HTTP, the same result in MCP.
+3. **The named reading — its form.** A form of the system's own in the module text — *an extension, named openly* ([the module text, cards](c2-model-store/12-module-text-format.md#cards)), its existence decided by D-195. It has an address, so its door's name is stable (D-195, point 2).
+
+| Part | Content |
+|---|---|
+| Card | Label and definition by language, as every card |
+| `parameters` | As a calculation rule's. **It may read the reader** — `{"op": "reader"}`, as a read rule does: "the claims waiting for *my* approval" |
+| `formula` | In the standard's language; its result a collection of rows (D-101, point 3) |
+| `columns` | The fields of each row, each with a label by language |
+| `order` | What it is sorted by, for reading page by page |
+| `work_list` | The mark: **the evaluator keeps a ready list** for it (D-119), updated while following the stream |
+| Examples | **"Starting facts → the table expected"**, a kind of example, run at the freeze gate (stage 5) |
+
+   No new machinery of computing: **a named reading is a free question frozen in a module**, checked by the same compiler.
+4. **A named reading has no read rule of its own.** It is judged **as a free question**: every column and every filter must be readable by its reader, in the two layers (D-101, point 5; D-107). **The one way to open a summary stays the computed property**, under its own read rule (D-183) — no second way to open what is closed. *Rejected:* a read rule per named reading — a second way to open closed data, harder to check.
+5. **Search — a way in, not the power of asking.** **The mark "searchable"** is put on a property of type text — *an extension of the system, named openly*; the compiler refuses it on another type. **The door "search"**: a text and, if wanted, a concept → the entities that match, by exact match, the start of a word, or a part of a word (D-122); **matching only values the asker may read**, over the entities there for the asker (D-119, D-183). It finds where to start — "which Budi?"; asking is the free question, the named reading, and following references. **Search by meaning** — over free text, with vectors — **is not in v1**: it would add an engine and a reliance outside; taken up in part G, by its tests.
+6. **Explanation in words.** **The door "explain"**: an answer, one of the five kinds of explanation, and a depth (D-103) → **the mechanical explanation**, from the trace and the cards' labels, in the reader's language. **Its sentence shapes are a closed list of the system's own**, one per kind of step of a formula; a module writes nothing for it. **Every number names the address of its node in the trace**, so an agent can cite it without computing (D-103, point 6). Always available and always the same; an AI's narrative is only a view on top of it (D-108).
+7. **Three small doors.**
+
+| What | Rule |
+|---|---|
+| **The list of things to handle** | A door of the system's own, **"my list"**: groups per reaction and cause, with a count, each opened page by page (D-190) — rejections of the system's actions, "failed", "not sent", the firings set off by knowledge later corrected (D-193), and the messages coming in that were rejected (D-197); released like an answer (D-193) |
+| **Navigating documents by meaning** | **No new mechanism**: a document is reached through the entity that refers to it, or through a named reading over the base module Documents — "the invoices of supplier X in 2026" (D-34). A file is fetched by its fingerprint, released whole if a fact in force that refers to it is readable (D-183) |
+| **Pinning kept values** | The doors **"pin"** and **"unpin"**, for a computed property or a named reading, **for administrators only, from a person's own door** (D-173); they change no result (D-106). Discarding and rebuilding stay operator procedures (D-107, door 10) |
+
+**Tested on eight cases** (2 Dec 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Insurance | "Claims waiting for my approval, oldest first" | ✓ A named reading marked as a work list, the reader as its parameter |
+| 2 | Inventory | The head of a warehouse reads "stock per warehouse"; cost prices are closed to that person | ✓ The cells of stock value "closed to you"; a total the module opens as a computed property shown |
+| 3 | Clinic | A receptionist searches "Budi"; diagnoses are closed | ✓ The search matches names only |
+| 4 | Sales | A reader approves an order, then opens the list at once | ✓ With "at least as of position *N*", the order is gone from the list |
+| 5 | HR | A reader asks for an employee closed to them, then one that does not exist | ✓ The same answer exactly |
+| 6 | Finance | "Why did this number change since the October report?" | ✓ Explained in Indonesian, every number citing its node |
+| 7 | Documents | "The invoices of supplier X in 2026" | ✓ Through a named reading, with no new mechanism |
+| 8 | Agents | An agent asks for the list of MCP tools | ✓ Only the readings and concepts that may be open to it |
+
 ## Open
 
 *Moved here when this file was created (1 Dec 2026):* Q-06 and Q-13 from [§2 Open](../2-architecture.md#open); Q-03 and Q-26 from [the graph](c2-model-store/README.md#open), whose part D is part G of this plan. *Answered:* Q-06, by D-195 ([the shape of the doors](#the-shape-of-the-doors)).
@@ -164,9 +216,9 @@ Agreed by Fareza on 1 Dec 2026. One part at a time, closed with clear decisions;
 | **B. The shape of the doors, and their stability** | **Decided (D-195)**; see [Specification](#the-shape-of-the-doors) | — |
 | **C. Writing in** | **Decided (D-196)**; see [Specification](#writing-in) | — |
 | **D. Messages from outside** | **Decided (D-197)**; see [Specification](#messages-from-outside) | Mappings 6, 7, 8, 12, 14, 16, 22 — answered |
-| **E. Reading out** | *From part B (D-195):* the full form of the named reading, with the mark "searchable". Every reading through the read gate; the schema per reader; "not found" revealing nothing; the explanation in words; each person's list of things to handle; navigating documents by meaning; pinning kept values | — |
+| **E. Reading out** | **Decided (D-198)**; see [Specification](#reading-out) | — |
 | **F. Limits of mechanism** | Rate limits — attempts in scenarios and attempts rejected again and again counted; sizes; failed attempts of passkeys and signatures | — |
-| **G. Agents** — *the graph's part D (D-91)* | **The form of the model given to agents, tested with language models (Q-03)** — its budget decided in this part; the MCP tools per workflow and how an agent's identity limits them (Q-13); building through closed steps and the Studio (D-66); how a woken agent receives a group; rejection records for finding patterns; how an agent states uncertainty; the list of firings on knowledge later corrected; the vocabulary of the meta view; an agent's action only on entities there for it. *From part B (D-195):* whether hints need a form of their own, by the tests with language models; MCP's revision of 28 Jul 2026 changed authorisation — identity's design, checked against that of 25 Nov 2025, checked here at its boundary | Agent workflow 1 – 21 |
+| **G. Agents** — *the graph's part D (D-91)* | **The form of the model given to agents, tested with language models (Q-03)** — its budget decided in this part; the MCP tools per workflow and how an agent's identity limits them (Q-13); building through closed steps and the Studio (D-66); how a woken agent receives a group; rejection records for finding patterns; how an agent states uncertainty; the list of firings on knowledge later corrected; the vocabulary of the meta view; an agent's action only on entities there for it. *From part B (D-195):* whether hints need a form of their own, by the tests with language models; MCP's revision of 28 Jul 2026 changed authorisation — identity's design, checked against that of 25 Nov 2025, checked here at its boundary. *From part E (D-198), raised by Fareza:* **is the graph already a semantic layer?** — proved, not assumed, by the tests with language models. Two questions kept apart: (1) **finding meaning in the model** — "turnover this month" → which property or rule — which the cards should serve with no vectors, if the map fits an agent's context; (2) **finding meaning inside free text** — notes, complaints — which the graph does not model: modelled as structured values, or search by meaning (vectors, not in v1). Material for the test, not decided: questions of real users in several domains, in their own words, mixed languages included; the agent given only the graph's views; measured — the right concept found, the right formula, "not in the model" said honestly, and how often a question needs free text; pass criteria set before the test. Also tested: **whether a card needs other names** beside its one label per language ("omzet", "penjualan", "revenue"); **whether a language model writes the formulas of free questions correctly** — if not, named readings weigh more | Agent workflow 1 – 21 |
 | **Closing** | **The paper test of the whole learning loop of agents (Q-26)**; a blind paper test, a consistency check, and a comparison with this plan; the incoming mapping and the agent workflow brought into the specification | — |
 
 ## Notes
@@ -197,21 +249,17 @@ Gathered when this file was created, so that the discussion starts from them. No
 
 Moved from §2 when this file was created (1 Dec 2026).
 
-- **From the closing of reactions and clock (D-193):** serving each person's list of things to handle, grouped per reaction and cause with a count (D-190); a group's members with `since`, `learned`, `late` for a woken agent's tools ([C5](c5-reactions-and-clock.md#closing)). *The door that moves a scenario's clock: decided by D-196.*
-- **From reactions and clock (D-188):** the default *T* of a reading when a caller names none is read from the kernel's clock, as the instant ([C5](c5-reactions-and-clock.md#the-clock-and-now)). *The default valid time: decided by D-196.*
-- **From the closing of the read gate (D-186):** an identifier that does not exist is answered exactly as an entity not there for the reader, so that "not found" reveals nothing ([C12](c12-read-gate.md#what-is-released-and-how)).
+- **From the closing of reactions and clock (D-193):** a group's members with `since`, `learned`, `late` for a woken agent's tools — part G ([C5](c5-reactions-and-clock.md#closing)). *The door that moves a scenario's clock: decided by D-196; the list of things to handle: by D-198.*
 - **From the closing of identity (D-178):** failed attempts of passkeys and signatures — rate limits and technical logs, watching them with §4. *The incoming address per sender: used by D-197.*
 - **From the closing of the module lifecycle (D-169):** the MCP tools for the draft operations and for offers; telling a person's own door from an agent's door — decided in [C7](c7-identity.md#a-persons-own-door) (D-173).
 
 - **From the write gate (D-93 – D-98):** rate limits, also for attempts rejected again and again (part F). *The request of several actions, the answers, request keys, and "check only": decided by D-196.*
 - **From the evaluator (D-105):** the rate limits of an agent's doors also count its attempts in scenarios, so a scenario is never a cheaper door than the real one.
-- **From the evaluator (D-108):** the mechanical explanation in words — a trace with the graph's labels (D-103, point 6) — is produced at the doors. *Writing into a scenario kernel, assumptions in bulk included: decided by D-196.*
-- **From the evaluator (D-107):** the doors in never call the evaluator's answering doors directly; every reading by people and agents goes through C12 (only pinning kept values reaches the evaluator from the doors in). Limits on the number of questions an agent asks are the doors' rate limits.
+- **From the evaluator (D-108):** *the explanation in words decided by D-198; writing into a scenario kernel by D-196.*
+- **From the evaluator (D-107):** limits on the number of questions an agent asks are the doors' rate limits (part F). *Every reading through C12, and pinning: decided by D-198.*
 - **From paper test B (F10):** agents need the rejection records through MCP, under the read gate, to find patterns (the learning loop, Q-26).
-- **From read rules (D-82):** the schema of the API and MCP per reader, so that an agent sees only the tools and fields it may read. *Changed by D-110:* C6 builds the whole schema per module set; which part each reader sees is decided by C12.
 - **From the crossings and triggers (D-110):** C6 is **the one way in for every message from outside**, answers to our own calls included; it carries and changes shape, and refuses only for a mechanism (no login, a rate limit, a size), never for meaning. A file uploaded before its action waits as in a waiting room, not yet testimony, with limits of size and rate at the door.
 - **From agent workflows (D-83):** the list of MCP tools per workflow.
-- **Navigating documents by meaning** (parked from the kernel, D-34): the archive takes the structure of the modules' meaning; people and agents navigate it that way, while files stay flat in the kernel. Shared with C3 and C12.
 
 - The graph is the system's logic, but packaged for what people need: **an API or MCP generated from the graph**. Users can build their own interfaces or connect outside systems. The same doors serve **data input, migration, and projection**.
 - The standard does not govern display or how people interact (`00-principles.md` §2).

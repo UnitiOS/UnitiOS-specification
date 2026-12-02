@@ -109,6 +109,8 @@ What the address of a message shows to whoever carries it is [part F](#discussio
 | A file | Released whole if a fact in force that refers to it is readable by the reader (D-34, D-110) |
 | The schema of the doors | A field appears for a reader if some rule **may** open it to that reader — as layer 1 judges what a formula may read (D-107, D-110); *D-186:* never a personal field for an agent with no workflow ([who reads](#who-reads), point 1) |
 | Search | Matches only on values the reader may read (D-119) |
+| A named reading *(D-198)* | **Judged as a free question**: every column and filter readable by its reader; no read rule of its own ([C6](c6-doors-in.md#reading-out)) |
+| What refers to an entity *(D-198)* | Only the entities there for the reader ([C6](c6-doors-in.md#reading-out)) |
 | Rejection records and error messages | Filtered as decided: entities, times, and values marked "closed to you"; a constraint's address and message stay (D-98) |
 | The handover list (D-176) | A part closed to the administrator marked "closed to you" |
 | The model itself | By the defaults of D-82, point 7, through the meta view; the vocabulary of the meta view is written with the graph's part D ([C2 README](c2-model-store/README.md#open)) |

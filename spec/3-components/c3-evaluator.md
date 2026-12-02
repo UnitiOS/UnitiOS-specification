@@ -409,7 +409,8 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 | Values read by what judges or acts — constraints, reactions, read rules | **Always kept** |
 | A hint from the module's author ("often used") | Advice |
 | A log of use (the first design, `../../../archived/02-KERNEL-DAN-KOMPONEN.md` §5) | The system chooses |
-| The organisation | May pin |
+| *D-198:* A named reading marked "work list" | **A ready list, always kept** ([C6](c6-doors-in.md#reading-out)) |
+| The organisation | May pin — *D-198:* administrators, from a person's own door |
 
 2. **Updated per action.** The gate records an action at position *N*; the evaluator reads it from the kernel's stream (*changed by D-109*; before, C9 named what it touches); the dependencies find the kept values that read it; each is updated **by adding a difference** where its operation allows (sum, count), or **computed again from the facts** (a minimum after a fact is retracted). A backdated correction updates a timeline from its *T* on.
 
