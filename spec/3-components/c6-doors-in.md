@@ -242,7 +242,6 @@ What is decided here is below. What was already decided of the doors in and of a
 | 6 | Many organisations | Month-end in 1,000 organisations at once | ✓ The limit per organisation keeps the others' share; the numbers measured in the load test |
 | 7 | Scenarios | An agent tries thousands of times in a scenario | ✓ Counted with its real attempts |
 
-
 ### MCP tools
 
 *(D-200)* Root question: **which tools does an agent see, and how does its identity limit them — without the list becoming the guard?** *Answers Q-13.* **Kept:** one list of doors served through HTTP and MCP ([the shape of the doors](#the-shape-of-the-doors), D-195); the schema per reader made per request (D-198); an agent acts only through kinds of action (D-71); its authority the rights of the party represented ∩ its workflow (D-83), with no workflow never personal values (D-180); the token names the task, and the task its workflow (D-175).
