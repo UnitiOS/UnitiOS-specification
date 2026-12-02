@@ -203,7 +203,7 @@ Not in this part: the MCP tools per workflow — C6 (Q-13); the credentials to c
 
 **Q-35 answered: an ended task reads nothing.** The token lives as long as the task (D-175), so once a task has ended its agent cannot come in at all, to read or to act. The reading "closed", which the draft's two examples expected (D-137).
 
-**Handed to §4 (security)**, until its file is created: raw access to disks and backups; the encryption of backups at rest (D-153, row 8 names only connections); watching failed attempts of passkeys and signatures.
+**Handed to §4 (security)**, until its file is created: raw access to disks and backups; the encryption of backups at rest (D-153, row 8 names only connections); watching failed attempts of passkeys and signatures — *D-199:* a failed passkey slowed, never locked; a false signature counted per address of origin; a sender never switched off automatically; every failure in the technical log ([C6](c6-doors-in.md#limits-of-mechanism)).
 
 **Compared with the plan:** every decision falls within parts A – F. Named as widening when proposed: none. The kinds of action of gaps 1 and 2 are added to the configuration layer, which may only grow (D-84). **Identity is closed.**
 

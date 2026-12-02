@@ -184,6 +184,64 @@ What is decided here is below. What was already decided of the doors in and of a
 | 7 | Documents | "The invoices of supplier X in 2026" | ✓ Through a named reading, with no new mechanism |
 | 8 | Agents | An agent asks for the list of MCP tools | ✓ Only the readings and concepts that may be open to it |
 
+
+### Limits of mechanism
+
+*(D-199)* Root question: **how do the doors keep the machine safe from too much, without ever judging meaning?** **Kept:** the doors refuse only for a mechanism — not recognised, a rate limit, a size, not readable — and a refusal at the door is not testimony: it leaves only a technical log (D-110, D-194). The limits **protect the machine, not meaning**, so they are not content of modules. **Every number below is an assumption**, measured again in the load test of the whole system ([§6](../6-implementation.md#testing), stage 3).
+
+1. **What is counted, and per whom.**
+
+| Counted per | For |
+|---|---|
+| **The client and the login**, from identity | Every request once the caller is recognised |
+| **The network address of origin** | Requests before the caller is recognised: the login pages, and failed signatures |
+| **The organisation** | A ceiling for the whole organisation, so that on a shared infrastructure one organisation does not take the others' share — the pressure of "many organisations" (D-114) |
+
+   The counters live in the doors and hold no meaning (D-194, point 4); a restart sets them to zero — accepted, since a restart is rare.
+2. **Four counts.**
+
+| Count | Rule |
+|---|---|
+| **Requests** | Every request, reading and writing |
+| **Attempts to write** | Every action the write gate takes up, **attempts in a scenario included** (D-105), so a scenario is never a cheaper door |
+| **Attempts rejected again and again** | A count of its own, tighter: over it, **writing from that client is held back for a while** — against an agent sending a wrong action again and again (D-95, point 3), and against guessing a hidden value by trying |
+| **The load of questions** | **Counted in the evaluator's units of work, not in requests** — the work it already counts for its limit on cost (D-102): one heavy report weighs as much as many light reads |
+
+3. **Starting numbers — assumptions.**
+
+| Limit | Default |
+|---|---|
+| Requests per client | 20 a second, bursts to 100 |
+| Attempts to write per client | 10 a second |
+| Attempts rejected again and again | 100 in 10 minutes; then writing held back for 10 minutes |
+| The load of questions per client | At most a quarter of the evaluator's work in a minute |
+| The body of a request | 10 MB; "submit several" at most 1,000 actions |
+| Facts in one action | 10,000 |
+| One file | 25 MB |
+| The waiting room per client | 1 GB in 24 hours |
+| One page of a list | 50 rows by default, at most 500 |
+| A message from outside | 10 MB |
+
+   A migration of 350,000 actions is 350 requests of 1,000, far above 10 a second — so **the operator may raise a client's limits for a while**.
+4. **Who changes them: the operator.** The system gives the defaults; **the operator may change them per organisation and per client** — for a migration, say — since the limits protect the machine, which is the operator's. *Not now:* an organisation's administrator changing them under the operator's ceiling — may be added later.
+5. **Failed passkeys and signatures** (D-178).
+   - **A failed passkey is slowed, never locked**: the wait grows per login and per address of origin. A lock could be used by an attacker to lock someone else out.
+   - **A false signature is counted per address of origin, not per sender**: counted per sender, an attacker flooding Stripe's incoming address with false signatures would block Stripe's real messages too.
+   - **A sender is never switched off automatically.** Every failure goes to the technical log, watched with §4 (security) ([C7](c7-identity.md#closing)).
+6. **What the caller is told.** **429, with "try again after *N* seconds"**; the same in MCP, in words an agent reads. A refusal for a limit **is not a rejection of the write gate**: nothing recorded, no request key used, so the action may be sent again with the same key (D-97, rule f).
+
+**Tested on seven cases** (2 Dec 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Agents | An agent sends the same wrong action 500 times | ✓ After 100, its writing held back 10 minutes; the rejections seen by its responsible person |
+| 2 | Migration | An insurer's data of 350,000 actions | ✓ The operator raises the migration client's limits for a while |
+| 3 | Clinic | An agent asks a heavy report again and again | ✓ Counted in units of work: held back though its requests are few |
+| 4 | Payments | An attacker floods Stripe's address with false signatures | ✓ Held back per address of origin; Stripe's real messages still come in |
+| 5 | Identity | Someone tries to log in as Sari again and again | ✓ Slowed; Sari not locked out |
+| 6 | Many organisations | Month-end in 1,000 organisations at once | ✓ The limit per organisation keeps the others' share; the numbers measured in the load test |
+| 7 | Scenarios | An agent tries thousands of times in a scenario | ✓ Counted with its real attempts |
+
 ## Open
 
 *Moved here when this file was created (1 Dec 2026):* Q-06 and Q-13 from [§2 Open](../2-architecture.md#open); Q-03 and Q-26 from [the graph](c2-model-store/README.md#open), whose part D is part G of this plan. *Answered:* Q-06, by D-195 ([the shape of the doors](#the-shape-of-the-doors)).
@@ -217,7 +275,7 @@ Agreed by Fareza on 1 Dec 2026. One part at a time, closed with clear decisions;
 | **C. Writing in** | **Decided (D-196)**; see [Specification](#writing-in) | — |
 | **D. Messages from outside** | **Decided (D-197)**; see [Specification](#messages-from-outside) | Mappings 6, 7, 8, 12, 14, 16, 22 — answered |
 | **E. Reading out** | **Decided (D-198)**; see [Specification](#reading-out) | — |
-| **F. Limits of mechanism** | Rate limits — attempts in scenarios and attempts rejected again and again counted; sizes; failed attempts of passkeys and signatures | — |
+| **F. Limits of mechanism** | **Decided (D-199)**; see [Specification](#limits-of-mechanism) | — |
 | **G. Agents** — *the graph's part D (D-91)* | **The form of the model given to agents, tested with language models (Q-03)** — its budget decided in this part; the MCP tools per workflow and how an agent's identity limits them (Q-13); building through closed steps and the Studio (D-66); how a woken agent receives a group; rejection records for finding patterns; how an agent states uncertainty; the list of firings on knowledge later corrected; the vocabulary of the meta view; an agent's action only on entities there for it. *From part B (D-195):* whether hints need a form of their own, by the tests with language models; MCP's revision of 28 Jul 2026 changed authorisation — identity's design, checked against that of 25 Nov 2025, checked here at its boundary. *From part E (D-198), raised by Fareza:* **is the graph already a semantic layer?** — proved, not assumed, by the tests with language models. Two questions kept apart: (1) **finding meaning in the model** — "turnover this month" → which property or rule — which the cards should serve with no vectors, if the map fits an agent's context; (2) **finding meaning inside free text** — notes, complaints — which the graph does not model: modelled as structured values, or search by meaning (vectors, not in v1). Material for the test, not decided: questions of real users in several domains, in their own words, mixed languages included; the agent given only the graph's views; measured — the right concept found, the right formula, "not in the model" said honestly, and how often a question needs free text; pass criteria set before the test. Also tested: **whether a card needs other names** beside its one label per language ("omzet", "penjualan", "revenue"); **whether a language model writes the formulas of free questions correctly** — if not, named readings weigh more | Agent workflow 1 – 21 |
 | **Closing** | **The paper test of the whole learning loop of agents (Q-26)**; a blind paper test, a consistency check, and a comparison with this plan; the incoming mapping and the agent workflow brought into the specification | — |
 
@@ -250,15 +308,11 @@ Gathered when this file was created, so that the discussion starts from them. No
 Moved from §2 when this file was created (1 Dec 2026).
 
 - **From the closing of reactions and clock (D-193):** a group's members with `since`, `learned`, `late` for a woken agent's tools — part G ([C5](c5-reactions-and-clock.md#closing)). *The door that moves a scenario's clock: decided by D-196; the list of things to handle: by D-198.*
-- **From the closing of identity (D-178):** failed attempts of passkeys and signatures — rate limits and technical logs, watching them with §4. *The incoming address per sender: used by D-197.*
 - **From the closing of the module lifecycle (D-169):** the MCP tools for the draft operations and for offers; telling a person's own door from an agent's door — decided in [C7](c7-identity.md#a-persons-own-door) (D-173).
 
-- **From the write gate (D-93 – D-98):** rate limits, also for attempts rejected again and again (part F). *The request of several actions, the answers, request keys, and "check only": decided by D-196.*
-- **From the evaluator (D-105):** the rate limits of an agent's doors also count its attempts in scenarios, so a scenario is never a cheaper door than the real one.
 - **From the evaluator (D-108):** *the explanation in words decided by D-198; writing into a scenario kernel by D-196.*
-- **From the evaluator (D-107):** limits on the number of questions an agent asks are the doors' rate limits (part F). *Every reading through C12, and pinning: decided by D-198.*
 - **From paper test B (F10):** agents need the rejection records through MCP, under the read gate, to find patterns (the learning loop, Q-26).
-- **From the crossings and triggers (D-110):** C6 is **the one way in for every message from outside**, answers to our own calls included; it carries and changes shape, and refuses only for a mechanism (no login, a rate limit, a size), never for meaning. A file uploaded before its action waits as in a waiting room, not yet testimony, with limits of size and rate at the door.
+- **From the crossings and triggers (D-110):** C6 is **the one way in for every message from outside**, answers to our own calls included; it carries and changes shape, and refuses only for a mechanism (no login, a rate limit, a size), never for meaning. A file uploaded before its action waits as in a waiting room, not yet testimony, with limits of size and rate at the door. *Decided by D-194, D-196, and D-199.*
 - **From agent workflows (D-83):** the list of MCP tools per workflow.
 
 - The graph is the system's logic, but packaged for what people need: **an API or MCP generated from the graph**. Users can build their own interfaces or connect outside systems. The same doors serve **data input, migration, and projection**.
