@@ -95,6 +95,43 @@ What is decided here is below. What was already decided of the doors in and of a
 | 5 | Retail | An agent tries "prices +10%" in a scenario, then moves its clock to the end of the month | ✓ Actions that change the price sent together to the scenario's kernel, counted in the rate limits; the clock moves forward only |
 | 6 | Sales | An agent tries the general door | ✓ Rejected by the write gate, and the rejection recorded |
 
+
+### Messages from outside
+
+*(D-197)* Root question: **how does a message that comes by itself, or an answer to our own call, become an action — once, and with its sender known?** **Kept:** the incoming mapping — card, sender, match, one kind of action, fields to parts through changes from a fixed list (D-81); the sender recognised by identity before anything is read (D-175, D-178). **The doors in carry out the match and the changes** the mapping declares — meaning written by its author, not guessed; a value they cannot change goes on as written (D-194, point 3); **finding or creating an entity is the write gate's** (D-96, D-159).
+
+1. **Answers to our own calls.** **An answer is only the reply on the same call.** **Its request key is derived from the decision to send that it answers** (D-22), so an answer received twice — after a crash, say — gets the first result. **What comes later by itself is a new message**, even about something we sent — a bank's "paid" three days later: it comes through an ordinary incoming mapping with its own number, and finds its entity by the outside identifier recorded from the answer.
+2. **An answer that is a refusal** — the outside refuses our call, an address not valid — **is not mapped**: the doors out record it as the result of sending, **"refused by the recipient"**, with its code and text, and the responsible person is told (main path 6, step 4). A passing fault — the outside server down, no reply in time — is tried again by the doors out. So one mapping reads one kind of successful answer.
+3. **Senders, one or many.** Every sender has its own incoming address (D-178). **A mapping's sender is one outside system, or every outside system of a concept** — thirty suppliers on Uniti each keep their own address, secret, and entity, and each is the actor of its actions. **The request key is the sender with the message's number** — a key is unique per actor (D-97, rule d).
+4. **The match** stays as in the draft: a field equal to a fixed text, all holding. **Two mappings of one sender that can fit one message are refused at freezing** — with "equals" only, an overlap can be computed exactly — *a widening of the freeze gate, named openly* ([C10](c10-module-lifecycle.md#freezing)). **A message that no mapping fits is answered "received"**, records nothing, and leaves a technical log: a provider sends many kinds of events, and refusing those not mapped would make it send them again and again, or switch our address off.
+5. **What the sender is told.** A message recorded, or rejected by the write gate, is answered **200, "received"**: sending it again changes nothing, its key being the same (D-97, rule b). **A rejection is told to the module's responsible person**, as for its reactions (D-190) — *a widening, named openly* ([C5](c5-reactions-and-clock.md#a-reactions-own-action)). A refusal at the door — a false signature, a rate limit, not readable — is answered as an error (D-194, point 3).
+6. **Formats, and reading values.**
+
+| What | Rule |
+|---|---|
+| Formats | **JSON, a web form, and CSV** — each row one message, its fields named by the header. **XML is not in v1**: it has several readings, so it is changed outside first — *a limit stated openly* |
+| Numbers | Read from their digits, never through a machine fraction — as in the draft |
+| Times | The four formats of the draft |
+| A message in an example | Held as text — as in the draft |
+| Text | **Every text that comes in is put in the Unicode normal form NFC, at every door** — a change of shape, not of content, as the module text keeps text (D-160): otherwise "José" from one system does not find "José" with us, written in another order of characters. **The raw message, when kept, stays as received** |
+
+7. **The raw message as evidence: a mark on the mapping, not kept by default.** Marked, the raw message is attached to the action as a file — stored by the doors in, its uploader the sender (D-196, point 6) — and read under the read rules of the facts that refer to it (D-25), redacted with personal data (D-55). So personal data does not pile up without a reason. *Rejected:* always kept — personal data piling up; never kept — no evidence for an audit.
+
+**Holes of the draft answered:** [mappings](../../test/Q-15-module-format/format.md#holes-of-the-mappings) 6 (point 4), 7 (point 6), 8 (`when_new`, by D-159), 12 (point 3), 14 (point 6), 16 (point 7), 22 (point 6).
+
+**Tested on eight cases** (2 Dec 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Payments | Stripe sends the same event twice | ✓ The same sender and number: the first result |
+| 2 | Banking | "Paid" comes three days after our call | ✓ A new message; it finds its invoice by the outside identifier |
+| 3 | Between organisations | Thirty suppliers send order confirmations | ✓ One mapping for every supplier's system |
+| 4 | Payments | Stripe sends an event we did not map | ✓ Answered "received"; nothing recorded |
+| 5 | E-mail | The e-mail provider refuses an address not valid | ✓ "Refused by the recipient" recorded; the responsible person told |
+| 6 | Clinic | A patient's name comes in another Unicode form | ✓ Put in NFC; the patient found |
+| 7 | Migration | A CSV file of old customers | ✓ Each row one message |
+| 8 | Logistics | A courier sends only XML | ✗ Not in v1; changed outside first — a limit stated openly |
+
 ## Open
 
 *Moved here when this file was created (1 Dec 2026):* Q-06 and Q-13 from [§2 Open](../2-architecture.md#open); Q-03 and Q-26 from [the graph](c2-model-store/README.md#open), whose part D is part G of this plan. *Answered:* Q-06, by D-195 ([the shape of the doors](#the-shape-of-the-doors)).
@@ -126,7 +163,7 @@ Agreed by Fareza on 1 Dec 2026. One part at a time, closed with clear decisions;
 | **A. Concept, role, and boundaries** | **Decided (D-194)**; see [Specification](#concept-and-boundaries) | — |
 | **B. The shape of the doors, and their stability** | **Decided (D-195)**; see [Specification](#the-shape-of-the-doors) | — |
 | **C. Writing in** | **Decided (D-196)**; see [Specification](#writing-in) | — |
-| **D. Messages from outside** | The incoming mapping; answers to our own calls — never recorded twice, an answer that is a failure, an answer or a new message; the incoming address per sender; messages that are not JSON; the raw message as evidence | Mappings 6, 7, 8, 12, 14, 16, 22 |
+| **D. Messages from outside** | **Decided (D-197)**; see [Specification](#messages-from-outside) | Mappings 6, 7, 8, 12, 14, 16, 22 — answered |
 | **E. Reading out** | *From part B (D-195):* the full form of the named reading, with the mark "searchable". Every reading through the read gate; the schema per reader; "not found" revealing nothing; the explanation in words; each person's list of things to handle; navigating documents by meaning; pinning kept values | — |
 | **F. Limits of mechanism** | Rate limits — attempts in scenarios and attempts rejected again and again counted; sizes; failed attempts of passkeys and signatures | — |
 | **G. Agents** — *the graph's part D (D-91)* | **The form of the model given to agents, tested with language models (Q-03)** — its budget decided in this part; the MCP tools per workflow and how an agent's identity limits them (Q-13); building through closed steps and the Studio (D-66); how a woken agent receives a group; rejection records for finding patterns; how an agent states uncertainty; the list of firings on knowledge later corrected; the vocabulary of the meta view; an agent's action only on entities there for it. *From part B (D-195):* whether hints need a form of their own, by the tests with language models; MCP's revision of 28 Jul 2026 changed authorisation — identity's design, checked against that of 25 Nov 2025, checked here at its boundary | Agent workflow 1 – 21 |
@@ -163,7 +200,7 @@ Moved from §2 when this file was created (1 Dec 2026).
 - **From the closing of reactions and clock (D-193):** serving each person's list of things to handle, grouped per reaction and cause with a count (D-190); a group's members with `since`, `learned`, `late` for a woken agent's tools ([C5](c5-reactions-and-clock.md#closing)). *The door that moves a scenario's clock: decided by D-196.*
 - **From reactions and clock (D-188):** the default *T* of a reading when a caller names none is read from the kernel's clock, as the instant ([C5](c5-reactions-and-clock.md#the-clock-and-now)). *The default valid time: decided by D-196.*
 - **From the closing of the read gate (D-186):** an identifier that does not exist is answered exactly as an entity not there for the reader, so that "not found" reveals nothing ([C12](c12-read-gate.md#what-is-released-and-how)).
-- **From the closing of identity (D-178):** every outside sender has an incoming address of its own, so its sender is known before its signature is checked; each kernel of an organisation has an address under the organisation's; failed attempts of passkeys and signatures — rate limits and technical logs, watching them with §4.
+- **From the closing of identity (D-178):** failed attempts of passkeys and signatures — rate limits and technical logs, watching them with §4. *The incoming address per sender: used by D-197.*
 - **From the closing of the module lifecycle (D-169):** the MCP tools for the draft operations and for offers; telling a person's own door from an agent's door — decided in [C7](c7-identity.md#a-persons-own-door) (D-173).
 
 - **From the write gate (D-93 – D-98):** rate limits, also for attempts rejected again and again (part F). *The request of several actions, the answers, request keys, and "check only": decided by D-196.*
@@ -183,7 +220,7 @@ Moved from §2 when this file was created (1 Dec 2026).
 - The agent is an MCP client (D-08); the read and write tools it uses are exposed here (Q-13).
 - Writing through the API needs access rights (C7). Every write goes through the gate (C4).
 - *(D-152)* **The draft of the incoming mapping**, proved, with its holes: [the draft](../../test/Q-15-module-format/format.md#the-mappings), [its holes](../../test/Q-15-module-format/format.md#holes-of-the-mappings) — entering the specification with this design.
-- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — what this component must deliver for the paths to hold; not decided here: what keeps an answer from outside from being recorded twice, since an answer has no number of its own; whether a bank's "paid" is an answer or a new message; an answer that is a failure (part D). *Carrying a call, the identifiers of new entities, the default valid time, and the general door: decided by D-196; hints by D-195.*
+- *(D-161)* **From [the paper test across the main paths](../../appendix/main-paths-paper-test.md)** — *all decided:* carrying a call, the identifiers of new entities, the default valid time, and the general door by D-196; hints by D-195; an answer recorded once, a bank's "paid", and an answer that is a failure by D-197.
 
 ### Agents (from the architecture discussion)
 
