@@ -93,7 +93,7 @@ What is already decided of identity elsewhere stays where it was decided — [§
 |---|---|---|
 | A person's own application | The person | — |
 | An agent platform | The agent entity of that client — which entity, in part D | The person logged in |
-| An outside system | Its own entity, recognised by the setting that names it (D-81) | — |
+| An outside system | Its own entity, recognised by the setting that names it (D-81); *D-207:* it refers to the party it belongs to ([C6](c6-doors-in.md#closing)) | — |
 
 8. **No request without an identity**, except the pages themselves, the metadata OAuth requires, and incoming messages proved by a signature.
 

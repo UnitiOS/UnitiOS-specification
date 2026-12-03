@@ -112,6 +112,7 @@ What the address of a message shows to whoever carries it is [part F](#discussio
 | A named reading *(D-198)* | **Judged as a free question**: every column and filter readable by its reader; no read rule of its own ([C6](c6-doors-in.md#reading-out)) |
 | What refers to an entity *(D-198)* | Only the entities there for the reader ([C6](c6-doors-in.md#reading-out)) |
 | Rejection records and error messages | Filtered as decided: entities, times, and values marked "closed to you"; a constraint's address and message stay (D-98) |
+| The reason of an action *(D-207)* | Readable only where every fact of the action is: a reason is free text, and may hold a value. In the door "corrections", a correction of a value closed to the reader neither appears nor counts ([C6](c6-doors-in.md#closing)) |
 | The handover list (D-176) | A part closed to the administrator marked "closed to you" |
 | The model itself | By the defaults of D-82, point 7, through the meta view. *Its vocabulary decided by D-203* ([C2 rules](c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints)): a part follows its whole, and a computed property's formula may be closed apart from the property |
 
@@ -221,4 +222,4 @@ Gathered when this file was created, so that the discussion starts from them. No
 
 The notes moved from §2 when this file was created were all taken up by parts A – G and the closing (D-179 – D-186) and are removed. What the read gate's design leaves to others is in their notes: C5 in [its file](c5-reactions-and-clock.md#notes), C6 in [its file](c6-doors-in.md#notes), and C11 in [§2 Notes](../2-architecture.md#notes); the graph's part D in [C6's discussion plan](c6-doors-in.md#discussion-plan), as its part G; §4 below.
 
-- **For §4 (cross-cutting)**, until its file is created: protecting the record of releases in the organisation's folder falls under the encryption already handed to §4 ([C7 closing](c7-identity.md#closing)).
+- **For §4 (cross-cutting)**, until its file is created: protecting the record of releases in the organisation's folder falls under the encryption already handed to §4 ([C7 closing](c7-identity.md#closing)). *From the closing of the doors in (D-207):* **a person writing directly can tell "not there" from "closed"** by a rejection, since "only what it may see" binds agents only; held back by the limit on attempts rejected again and again (D-199) ([C6](c6-doors-in.md#closing)).
