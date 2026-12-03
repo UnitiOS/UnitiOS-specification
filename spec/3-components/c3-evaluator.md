@@ -145,7 +145,7 @@ These are the first design's two ways of computing again (`../../../archived/01-
 
 **The evaluator cannot tell the five kinds of question of D-100 apart:** it sees only formulas. Outside knowledge (kind 4) and estimates (kind 5) are recognised by the agent, at the level of language; the evaluator's one signal is "this formula names something not in the model". This keeps the evaluator small.
 
-7. **Two sources in one formula.** A formula may read facts in the kernel and facts about modules through the meta view (D-73) together; the meta view's entities are read like any entities, and its module set follows *R*. For example, the prototype's health report: "properties with facts in the kernel that no rule in the set reads" (`PoC/DESIGN_NOTES.md` §8.4).
+7. **Two sources in one formula.** A formula may read facts in the kernel and facts about modules through the meta view (D-73) together; the meta view's entities are read like any entities, and its module set follows *R*. For example, the prototype's health report: "properties with facts in the kernel that no rule in the set reads" (`PoC/DESIGN_NOTES.md` §8.4). *Made possible by D-203:* a formula cannot count the facts of a property known only as a meta entity, so the meta view of an installed set carries, per property, how many entities hold a value and when one was last recorded, at the question's *R*, as far as the asker may see ([C2 rules](c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints)).
 
 **Tested on eight cases** (4 Nov 2026), chosen before the test:
 

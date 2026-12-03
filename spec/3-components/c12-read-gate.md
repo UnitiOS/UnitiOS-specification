@@ -75,7 +75,7 @@ What the address of a message shows to whoever carries it is [part F](#discussio
 | 16 — a computed property passing a personal value | Already decided by D-160: the compiler refuses "not personal" there |
 | 9, 10, 11 — the organisation's own modules; the reader of an agent with no person; a reader that is no entity | Already answered: D-39 and [C10](c10-module-lifecycle.md#installing); [who reads](#who-reads) (D-180) |
 | 6, 14, 21 — a rule that cannot tell; rules of several concepts together | [Part D](#discussion-plan) |
-| 8 (traces), 12, 17 — how a trace shows closed parts; read rules on the model; an open reference to an entity not there | [Part E](#discussion-plan) — *decided by D-183* ([what is released](#what-is-released-and-how)); the vocabulary of the meta view with the graph's part D |
+| 8 (traces), 12, 17 — how a trace shows closed parts; read rules on the model; an open reference to an entity not there | [Part E](#discussion-plan) — *decided by D-183* ([what is released](#what-is-released-and-how)); the vocabulary of the meta view with the graph's part D — *decided by D-203* ([C2 rules](c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints)) |
 | 22, 23 — a closed member of a group that repeats; the address of a message | [Part F](#discussion-plan) — *decided by D-184* ([messages out](#messages-out-and-exports)) |
 
 ### How it judges
@@ -113,7 +113,7 @@ What the address of a message shows to whoever carries it is [part F](#discussio
 | What refers to an entity *(D-198)* | Only the entities there for the reader ([C6](c6-doors-in.md#reading-out)) |
 | Rejection records and error messages | Filtered as decided: entities, times, and values marked "closed to you"; a constraint's address and message stay (D-98) |
 | The handover list (D-176) | A part closed to the administrator marked "closed to you" |
-| The model itself | By the defaults of D-82, point 7, through the meta view; the vocabulary of the meta view is written with the graph's part D ([C2 README](c2-model-store/README.md#open)) |
+| The model itself | By the defaults of D-82, point 7, through the meta view. *Its vocabulary decided by D-203* ([C2 rules](c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints)): a part follows its whole, and a computed property's formula may be closed apart from the property |
 
 **Inference by subtraction is not prevented** — a total open while nine of ten salaries are open reveals the tenth (D-103). Stated openly, as D-25 decided; module authors design what is readable by whom.
 

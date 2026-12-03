@@ -121,7 +121,7 @@
 |---|---|---|
 | **Mandatory** — the mandatory quality rules, configuration layer (D-86) | Rules that must hold everywhere | **Yes**, at freezing (stage 4, D-165) |
 | **Advice** — the Studio (D-86) | Warnings to the author | No |
-| **Health** — the graph in use | Measures read **against one installed set and its facts**; content in the Studio, over the meta view and the kernel together (D-73; C3, two sources in one formula), never code | **Never** |
+| **Health** — the graph in use | Measures read **against one installed set and its facts**; content in the Studio, over the meta view and the kernel together (D-73; C3, two sources in one formula), never code; the kernel's numbers per property given in the meta view (D-203) | **Never** |
 
    **The correctness of numbers comes only from examples** — a module's examples, and the organisation's acceptance tests (D-77). Health shows only what is dead or lagging; it does not promise to find a wrong number.
 2. **The health measures of v1** — the PoC's six, adapted, and five of the system's own (added by D-181 and D-182). Content of the Studio, so the list grows without a new version of the system:
