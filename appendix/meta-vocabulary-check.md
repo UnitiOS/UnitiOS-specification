@@ -1,6 +1,6 @@
 # Check of the meta view's vocabulary
 
-*Run 3 Dec 2026 for D-203. Cited by [C2 rules and examples](../spec/3-components/c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints), point 6.*
+*Run 3 Dec 2026 for D-203 and D-204. Cited by [C2 rules and examples](../spec/3-components/c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints), point 6, and by [C6 building through the Studio](../spec/3-components/c6-doors-in.md#building-through-the-studio).*
 
 A small meta vocabulary, six concepts of the full one: module, concept card, property card, a line of "applies to", a formula, and a node of a formula. Three quality rules are written over it as ordinary computed properties, and run by the standard's reference calculator on meta facts written by hand for three domains:
 
@@ -12,7 +12,7 @@ A small meta vocabulary, six concepts of the full one: module, concept card, pro
 
 `value_count` stands for addition D of D-203: a number given by the system from the kernel, since a formula cannot count the facts of a property known only as a meta entity. Kinds are written as text here; the full vocabulary uses choice lists.
 
-**To run** (from `uniti-standard/reference`): `python -m calculator.examples ../../system-design/appendix/meta-vocabulary-check.md`
+**To run** (from `uniti-standard/reference`), with the insurance module of the agent test, which case 5 below uses: `python -m calculator.examples ../../system-design/test/Q-03-agent-view/tools/build/insurance.uniti ../../system-design/appendix/meta-vocabulary-check.md ../content/code-lists.md`
 
 ## The vocabulary and its rules
 
@@ -452,4 +452,365 @@ example i_no_optional
   facts        as in t_setting_guarded
   ask          r4.unguarded_optional   T: 2 Dec 2026   R: 2 Dec 2026 09:00 WIB
   result       no
+```
+
+## Case 5: a measure built through the Studio
+
+For D-204: the computed property an insurer's agent builds in the insurer's own module, over the insurance module of [the agent test](../test/Q-03-agent-view/README.md), with the definition the finance manager chose and one example. It passes with 0.325, the answer of the agent test's key.
+
+```uniti
+module sejahtera/own@v1
+  uses sejahtera/insurance@v1
+
+computed Insurer.health_claim_ratio(period) : number (position), closed
+  label.en       Health claim ratio
+  label.id       Rasio klaim kesehatan
+  definition.en  Claims paid on health policies divided by health premium paid, both
+                 by payment date within the period. Chosen by the finance manager.
+  personal       no
+  rule:
+    let claims = all(ClaimPayment, p: p.claim.policy.product.line_of_business = health and p.payment_date in period)
+    let premiums = all(PremiumPayment, p: p.premium_bill.policy.product.line_of_business = health and p.payment_date in period)
+    if count(premiums) = 0 then not_computable("no health premium paid in the period")
+    else (if count(claims) = 0 then 0 IDR else sum(claims, p: p.amount)) ÷ sum(premiums, p: p.amount)
+
+example health_claim_ratio_to_november
+  kind         compute
+  title        Health claim ratio, January to November
+  explanation  The finance manager checked the figure by hand: 32.5%.
+  zone         WIB
+  facts        recorded 1 Dec 2026 09:00 WIB
+    ins   type                 Insurer                                                                             valid 1 Jan 2025
+    ins   insurer_name         "PT Asuransi Sejahtera"                                                             valid 1 Jan 2025
+    br1   type                 Branch                                                                              valid 1 Jan 2025
+    br1   branch_name          "Jakarta"                                                                           valid 1 Jan 2025
+    br1   city                 "Jakarta"                                                                           valid 1 Jan 2025
+    br2   type                 Branch                                                                              valid 1 Jan 2025
+    br2   branch_name          "Medan"                                                                             valid 1 Jan 2025
+    br2   city                 "Medan"                                                                             valid 1 Jan 2025
+    ag1   type                 Agent                                                                               valid 1 Jan 2025
+    ag1   agent_name           "Rudi Hartono"                                                                      valid 1 Jan 2025
+    ag1   agent_code           "AG-101"                                                                            valid 1 Jan 2025
+    ag1   branch               br1                                                                                 valid 1 Jan 2025
+    ag1   commission_rate      15%                                                                                 valid 1 Jan 2025
+    ag2   type                 Agent                                                                               valid 1 Jan 2025
+    ag2   agent_name           "Melati Putri"                                                                      valid 1 Jan 2025
+    ag2   agent_code           "AG-102"                                                                            valid 1 Jan 2025
+    ag2   branch               br2                                                                                 valid 1 Jan 2025
+    ag2   commission_rate      10%                                                                                 valid 1 Jan 2025
+    ph1   type                 Policyholder                                                                        valid 1 Jan 2025
+    ph1   holder_name          "PT Maju Bersama"                                                                   valid 1 Jan 2025
+    ph1   holder_type          company                                                                             valid 1 Jan 2025
+    ph1   city                 "Jakarta"                                                                           valid 1 Jan 2025
+    ph2   type                 Policyholder                                                                        valid 1 Jan 2025
+    ph2   holder_name          "Bambang Susilo"                                                                    valid 1 Jan 2025
+    ph2   holder_type          individual                                                                          valid 1 Jan 2025
+    ph2   city                 "Medan"                                                                             valid 1 Jan 2025
+    ph3   type                 Policyholder                                                                        valid 1 Jan 2025
+    ph3   holder_name          "Lestari Dewi"                                                                      valid 1 Jan 2025
+    ph3   holder_type          individual                                                                          valid 1 Jan 2025
+    ph3   city                 "Jakarta"                                                                           valid 1 Jan 2025
+    ip1   type                 InsuredPerson                                                                       valid 1 Jan 2025
+    ip1   insured_name         "Bambang Susilo"                                                                    valid 1 Jan 2025
+    ip1   birth_date           1 Apr 1970                                                                          valid 1 Jan 2025
+    ip1   policyholder         ph2                                                                                 valid 1 Jan 2025
+    ip2   type                 InsuredPerson                                                                       valid 1 Jan 2025
+    ip2   insured_name         "Lestari Dewi"                                                                      valid 1 Jan 2025
+    ip2   birth_date           15 Aug 1988                                                                         valid 1 Jan 2025
+    ip2   policyholder         ph3                                                                                 valid 1 Jan 2025
+    ip3   type                 InsuredPerson                                                                       valid 1 Jan 2025
+    ip3   insured_name         "Andre Wijaya"                                                                      valid 1 Jan 2025
+    ip3   birth_date           3 Mar 1992                                                                          valid 1 Jan 2025
+    ip3   policyholder         ph1                                                                                 valid 1 Jan 2025
+    ip4   type                 InsuredPerson                                                                       valid 1 Jan 2025
+    ip4   insured_name         "Nina Kartika"                                                                      valid 1 Jan 2025
+    ip4   birth_date           7 Jul 1995                                                                          valid 1 Jan 2025
+    ip4   policyholder         ph1                                                                                 valid 1 Jan 2025
+    pr1   type                 Product                                                                             valid 1 Jan 2025
+    pr1   product_name         "Sejahtera Health Plus"                                                             valid 1 Jan 2025
+    pr1   line_of_business     health                                                                              valid 1 Jan 2025
+    pr2   type                 Product                                                                             valid 1 Jan 2025
+    pr2   product_name         "Sejahtera Auto Comprehensive"                                                      valid 1 Jan 2025
+    pr2   line_of_business     motor                                                                               valid 1 Jan 2025
+    bn1   type                 Benefit                                                                             valid 1 Jan 2025
+    bn1   product              pr1                                                                                 valid 1 Jan 2025
+    bn1   benefit_name         "Rawat inap"                                                                        valid 1 Jan 2025
+    bn1   annual_limit         100,000,000 IDR                                                                     valid 1 Jan 2025
+    bn2   type                 Benefit                                                                             valid 1 Jan 2025
+    bn2   product              pr1                                                                                 valid 1 Jan 2025
+    bn2   benefit_name         "Rawat jalan"                                                                       valid 1 Jan 2025
+    bn2   annual_limit         10,000,000 IDR                                                                      valid 1 Jan 2025
+    bn3   type                 Benefit                                                                             valid 1 Jan 2025
+    bn3   product              pr2                                                                                 valid 1 Jan 2025
+    bn3   benefit_name         "Kerusakan sendiri"                                                                 valid 1 Jan 2025
+    bn3   annual_limit         300,000,000 IDR                                                                     valid 1 Jan 2025
+    po1   type                 Policy                                                                              valid 1 Jan 2026
+    po1   policy_number        "POL-H-0001"                                                                        valid 1 Jan 2026
+    po1   policyholder         ph1                                                                                 valid 1 Jan 2026
+    po1   product              pr1                                                                                 valid 1 Jan 2026
+    po1   agent                ag1                                                                                 valid 1 Jan 2026
+    po1   start_date           1 Jan 2026                                                                          valid 1 Jan 2026
+    po1   end_date             1 Jan 2027                                                                          valid 1 Jan 2026
+    po1   policy_status        active                                                                              valid 1 Jan 2026
+    po1   payment_frequency    annual                                                                              valid 1 Jan 2026
+    po2   type                 Policy                                                                              valid 1 Mar 2026
+    po2   policy_number        "POL-H-0002"                                                                        valid 1 Mar 2026
+    po2   policyholder         ph2                                                                                 valid 1 Mar 2026
+    po2   product              pr1                                                                                 valid 1 Mar 2026
+    po2   agent                ag2                                                                                 valid 1 Mar 2026
+    po2   start_date           1 Mar 2026                                                                          valid 1 Mar 2026
+    po2   end_date             1 Mar 2027                                                                          valid 1 Mar 2026
+    po2   policy_status        active                                                                              valid 1 Mar 2026
+    po2   payment_frequency    semiannual                                                                          valid 1 Mar 2026
+    po3   type                 Policy                                                                              valid 1 Feb 2026
+    po3   policy_number        "POL-M-0001"                                                                        valid 1 Feb 2026
+    po3   policyholder         ph3                                                                                 valid 1 Feb 2026
+    po3   product              pr2                                                                                 valid 1 Feb 2026
+    po3   agent                ag1                                                                                 valid 1 Feb 2026
+    po3   start_date           1 Feb 2026                                                                          valid 1 Feb 2026
+    po3   end_date             1 Feb 2027                                                                          valid 1 Feb 2026
+    po3   policy_status        active                                                                              valid 1 Feb 2026
+    po3   payment_frequency    annual                                                                              valid 1 Feb 2026
+    po4   type                 Policy                                                                              valid 1 Jun 2025
+    po4   policy_number        "POL-H-0003"                                                                        valid 1 Jun 2025
+    po4   policyholder         ph3                                                                                 valid 1 Jun 2025
+    po4   product              pr1                                                                                 valid 1 Jun 2025
+    po4   agent                ag1                                                                                 valid 1 Jun 2025
+    po4   start_date           1 Jun 2025                                                                          valid 1 Jun 2025
+    po4   end_date             1 Jun 2026                                                                          valid 1 Jun 2025
+    po4   policy_status        expired                                                                             valid 1 Jun 2025
+    po4   payment_frequency    annual                                                                              valid 1 Jun 2025
+    po5   type                 Policy                                                                              valid 1 Apr 2026
+    po5   policy_number        "POL-M-0002"                                                                        valid 1 Apr 2026
+    po5   policyholder         ph2                                                                                 valid 1 Apr 2026
+    po5   product              pr2                                                                                 valid 1 Apr 2026
+    po5   agent                ag2                                                                                 valid 1 Apr 2026
+    po5   start_date           1 Apr 2026                                                                          valid 1 Apr 2026
+    po5   end_date             1 Apr 2027                                                                          valid 1 Apr 2026
+    po5   policy_status        cancelled                                                                           valid 1 Apr 2026
+    po5   payment_frequency    annual                                                                              valid 1 Apr 2026
+    pm1   type                 PolicyMember                                                                        valid 1 Jan 2026
+    pm1   policy               po1                                                                                 valid 1 Jan 2026
+    pm1   insured_person       ip3                                                                                 valid 1 Jan 2026
+    pm2   type                 PolicyMember                                                                        valid 1 Jan 2026
+    pm2   policy               po1                                                                                 valid 1 Jan 2026
+    pm2   insured_person       ip4                                                                                 valid 1 Jan 2026
+    pm3   type                 PolicyMember                                                                        valid 1 Mar 2026
+    pm3   policy               po2                                                                                 valid 1 Mar 2026
+    pm3   insured_person       ip1                                                                                 valid 1 Mar 2026
+    pm4   type                 PolicyMember                                                                        valid 1 Jun 2025
+    pm4   policy               po4                                                                                 valid 1 Jun 2025
+    pm4   insured_person       ip2                                                                                 valid 1 Jun 2025
+    vh1   type                 Vehicle                                                                             valid 1 Feb 2026
+    vh1   policy               po3                                                                                 valid 1 Feb 2026
+    vh1   plate_number         "B 1234 XYZ"                                                                        valid 1 Feb 2026
+    vh1   make_and_model       "Toyota Avanza"                                                                     valid 1 Feb 2026
+    vh1   year_built           2021                                                                                valid 1 Feb 2026
+    vh2   type                 Vehicle                                                                             valid 1 Apr 2026
+    vh2   policy               po5                                                                                 valid 1 Apr 2026
+    vh2   plate_number         "BK 5678 AB"                                                                        valid 1 Apr 2026
+    vh2   make_and_model       "Honda HR-V"                                                                        valid 1 Apr 2026
+    vh2   year_built           2023                                                                                valid 1 Apr 2026
+    pb1   type                 PremiumBill                                                                         valid 1 Jan 2026
+    pb1   policy               po1                                                                                 valid 1 Jan 2026
+    pb1   bill_date            1 Jan 2026                                                                          valid 1 Jan 2026
+    pb1   due_date             31 Jan 2026                                                                         valid 1 Jan 2026
+    pb1   premium_amount       12,000,000 IDR                                                                      valid 1 Jan 2026
+    pb2   type                 PremiumBill                                                                         valid 1 Mar 2026
+    pb2   policy               po2                                                                                 valid 1 Mar 2026
+    pb2   bill_date            1 Mar 2026                                                                          valid 1 Mar 2026
+    pb2   due_date             31 Mar 2026                                                                         valid 1 Mar 2026
+    pb2   premium_amount       6,000,000 IDR                                                                       valid 1 Mar 2026
+    pb3   type                 PremiumBill                                                                         valid 1 Sep 2026
+    pb3   policy               po2                                                                                 valid 1 Sep 2026
+    pb3   bill_date            1 Sep 2026                                                                          valid 1 Sep 2026
+    pb3   due_date             30 Sep 2026                                                                         valid 1 Sep 2026
+    pb3   premium_amount       6,000,000 IDR                                                                       valid 1 Sep 2026
+    pb4   type                 PremiumBill                                                                         valid 1 Feb 2026
+    pb4   policy               po3                                                                                 valid 1 Feb 2026
+    pb4   bill_date            1 Feb 2026                                                                          valid 1 Feb 2026
+    pb4   due_date             28 Feb 2026                                                                         valid 1 Feb 2026
+    pb4   premium_amount       8,500,000 IDR                                                                       valid 1 Feb 2026
+    pb5   type                 PremiumBill                                                                         valid 1 Apr 2026
+    pb5   policy               po5                                                                                 valid 1 Apr 2026
+    pb5   bill_date            1 Apr 2026                                                                          valid 1 Apr 2026
+    pb5   due_date             30 Apr 2026                                                                         valid 1 Apr 2026
+    pb5   premium_amount       9,000,000 IDR                                                                       valid 1 Apr 2026
+    pb6   type                 PremiumBill                                                                         valid 1 Jun 2025
+    pb6   policy               po4                                                                                 valid 1 Jun 2025
+    pb6   bill_date            1 Jun 2025                                                                          valid 1 Jun 2025
+    pb6   due_date             30 Jun 2025                                                                         valid 1 Jun 2025
+    pb6   premium_amount       4,000,000 IDR                                                                       valid 1 Jun 2025
+    pp1   type                 PremiumPayment                                                                      valid 20 Jan 2026
+    pp1   premium_bill         pb1                                                                                 valid 20 Jan 2026
+    pp1   payment_date         20 Jan 2026                                                                         valid 20 Jan 2026
+    pp1   amount               12,000,000 IDR                                                                      valid 20 Jan 2026
+    pp2   type                 PremiumPayment                                                                      valid 10 Mar 2026
+    pp2   premium_bill         pb2                                                                                 valid 10 Mar 2026
+    pp2   payment_date         10 Mar 2026                                                                         valid 10 Mar 2026
+    pp2   amount               6,000,000 IDR                                                                       valid 10 Mar 2026
+    pp3   type                 PremiumPayment                                                                      valid 15 Sep 2026
+    pp3   premium_bill         pb3                                                                                 valid 15 Sep 2026
+    pp3   payment_date         15 Sep 2026                                                                         valid 15 Sep 2026
+    pp3   amount               6,000,000 IDR                                                                       valid 15 Sep 2026
+    pp4   type                 PremiumPayment                                                                      valid 5 Feb 2026
+    pp4   premium_bill         pb4                                                                                 valid 5 Feb 2026
+    pp4   payment_date         5 Feb 2026                                                                          valid 5 Feb 2026
+    pp4   amount               8,500,000 IDR                                                                       valid 5 Feb 2026
+    pp5   type                 PremiumPayment                                                                      valid 10 Apr 2026
+    pp5   premium_bill         pb5                                                                                 valid 10 Apr 2026
+    pp5   payment_date         10 Apr 2026                                                                         valid 10 Apr 2026
+    pp5   amount               9,000,000 IDR                                                                       valid 10 Apr 2026
+    pp6   type                 PremiumPayment                                                                      valid 10 Jun 2025
+    pp6   premium_bill         pb6                                                                                 valid 10 Jun 2025
+    pp6   payment_date         10 Jun 2025                                                                         valid 10 Jun 2025
+    pp6   amount               4,000,000 IDR                                                                       valid 10 Jun 2025
+    pv1   type                 Provider                                                                            valid 1 Jan 2025
+    pv1   provider_name        "RS Medika Utama"                                                                   valid 1 Jan 2025
+    pv1   provider_type        hospital                                                                            valid 1 Jan 2025
+    pv1   city                 "Jakarta"                                                                           valid 1 Jan 2025
+    pv1   in_network           yes                                                                                 valid 1 Jan 2025
+    pv2   type                 Provider                                                                            valid 1 Jan 2025
+    pv2   provider_name        "Klinik Sehat Sentosa"                                                              valid 1 Jan 2025
+    pv2   provider_type        clinic                                                                              valid 1 Jan 2025
+    pv2   city                 "Jakarta"                                                                           valid 1 Jan 2025
+    pv2   in_network           yes                                                                                 valid 1 Jan 2025
+    pv3   type                 Provider                                                                            valid 1 Jan 2025
+    pv3   provider_name        "Bengkel Jaya Motor"                                                                valid 1 Jan 2025
+    pv3   provider_type        workshop                                                                            valid 1 Jan 2025
+    pv3   city                 "Jakarta"                                                                           valid 1 Jan 2025
+    pv3   in_network           yes                                                                                 valid 1 Jan 2025
+    pv4   type                 Provider                                                                            valid 1 Jan 2025
+    pv4   provider_name        "RS Harapan Medan"                                                                  valid 1 Jan 2025
+    pv4   provider_type        hospital                                                                            valid 1 Jan 2025
+    pv4   city                 "Medan"                                                                             valid 1 Jan 2025
+    pv4   in_network           no                                                                                  valid 1 Jan 2025
+    ad1   type                 Adjuster                                                                            valid 1 Jan 2025
+    ad1   adjuster_name        "Fajar Nugroho"                                                                     valid 1 Jan 2025
+    ad2   type                 Adjuster                                                                            valid 1 Jan 2025
+    ad2   adjuster_name        "Wulan Sari"                                                                        valid 1 Jan 2025
+    cl1   type                 Claim                                                                               valid 15 May 2026
+    cl1   claim_number         "CLM-0001"                                                                          valid 15 May 2026
+    cl1   policy               po1                                                                                 valid 15 May 2026
+    cl1   insured_person       ip3                                                                                 valid 15 May 2026
+    cl1   provider             pv1                                                                                 valid 15 May 2026
+    cl1   incident_date        10 May 2026                                                                         valid 15 May 2026
+    cl1   claim_date           15 May 2026                                                                         valid 15 May 2026
+    cl1   claim_status         paid                                                                                valid 15 May 2026
+    cl1   loss_description     "Rawat inap 3 hari karena demam berdarah"                                           valid 15 May 2026
+    ci1   type                 ClaimItem                                                                           valid 15 May 2026
+    ci1   claim                cl1                                                                                 valid 15 May 2026
+    ci1   benefit              bn1                                                                                 valid 15 May 2026
+    ci1   claimed_amount       5,000,000 IDR                                                                       valid 15 May 2026
+    as1   type                 ClaimAssessment                                                                     valid 20 May 2026
+    as1   claim                cl1                                                                                 valid 20 May 2026
+    as1   adjuster             ad1                                                                                 valid 20 May 2026
+    as1   assessment_date      20 May 2026                                                                         valid 20 May 2026
+    as1   approved_amount      4,500,000 IDR                                                                       valid 20 May 2026
+    as1   assessment_notes     "Kamar melebihi hak kelas, selisih tidak ditanggung"                                valid 20 May 2026
+    cp1   type                 ClaimPayment                                                                        valid 1 Jun 2026
+    cp1   claim                cl1                                                                                 valid 1 Jun 2026
+    cp1   payment_date         1 Jun 2026                                                                          valid 1 Jun 2026
+    cp1   amount               4,500,000 IDR                                                                       valid 1 Jun 2026
+    cl2   type                 Claim                                                                               valid 5 Jul 2026
+    cl2   claim_number         "CLM-0002"                                                                          valid 5 Jul 2026
+    cl2   policy               po2                                                                                 valid 5 Jul 2026
+    cl2   insured_person       ip1                                                                                 valid 5 Jul 2026
+    cl2   provider             pv4                                                                                 valid 5 Jul 2026
+    cl2   incident_date        1 Jul 2026                                                                          valid 5 Jul 2026
+    cl2   claim_date           5 Jul 2026                                                                          valid 5 Jul 2026
+    cl2   claim_status         paid                                                                                valid 5 Jul 2026
+    cl2   loss_description     "Operasi usus buntu darurat"                                                        valid 5 Jul 2026
+    ci2   type                 ClaimItem                                                                           valid 5 Jul 2026
+    ci2   claim                cl2                                                                                 valid 5 Jul 2026
+    ci2   benefit              bn1                                                                                 valid 5 Jul 2026
+    ci2   claimed_amount       3,300,000 IDR                                                                       valid 5 Jul 2026
+    as2   type                 ClaimAssessment                                                                     valid 10 Jul 2026
+    as2   claim                cl2                                                                                 valid 10 Jul 2026
+    as2   adjuster             ad2                                                                                 valid 10 Jul 2026
+    as2   assessment_date      10 Jul 2026                                                                         valid 10 Jul 2026
+    as2   approved_amount      3,300,000 IDR                                                                       valid 10 Jul 2026
+    cp2   type                 ClaimPayment                                                                        valid 20 Jul 2026
+    cp2   claim                cl2                                                                                 valid 20 Jul 2026
+    cp2   payment_date         20 Jul 2026                                                                         valid 20 Jul 2026
+    cp2   amount               3,300,000 IDR                                                                       valid 20 Jul 2026
+    cl3   type                 Claim                                                                               valid 15 Oct 2026
+    cl3   claim_number         "CLM-0003"                                                                          valid 15 Oct 2026
+    cl3   policy               po1                                                                                 valid 15 Oct 2026
+    cl3   insured_person       ip4                                                                                 valid 15 Oct 2026
+    cl3   provider             pv2                                                                                 valid 15 Oct 2026
+    cl3   incident_date        10 Oct 2026                                                                         valid 15 Oct 2026
+    cl3   claim_date           15 Oct 2026                                                                         valid 15 Oct 2026
+    cl3   claim_status         submitted                                                                           valid 15 Oct 2026
+    cl3   loss_description     "Rawat jalan, batuk dan demam"                                                      valid 15 Oct 2026
+    ci3   type                 ClaimItem                                                                           valid 15 Oct 2026
+    ci3   claim                cl3                                                                                 valid 15 Oct 2026
+    ci3   benefit              bn2                                                                                 valid 15 Oct 2026
+    ci3   claimed_amount       315,000 IDR                                                                         valid 15 Oct 2026
+    cl4   type                 Claim                                                                               valid 5 Nov 2026
+    cl4   claim_number         "CLM-0004"                                                                          valid 5 Nov 2026
+    cl4   policy               po3                                                                                 valid 5 Nov 2026
+    cl4   provider             pv3                                                                                 valid 5 Nov 2026
+    cl4   incident_date        1 Nov 2026                                                                          valid 5 Nov 2026
+    cl4   claim_date           5 Nov 2026                                                                          valid 5 Nov 2026
+    cl4   claim_status         under_review                                                                        valid 5 Nov 2026
+    cl4   loss_description     "Mobil ditabrak dari belakang di tol, bemper dan lampu belakang rusak"              valid 5 Nov 2026
+    ci4   type                 ClaimItem                                                                           valid 5 Nov 2026
+    ci4   claim                cl4                                                                                 valid 5 Nov 2026
+    ci4   benefit              bn3                                                                                 valid 5 Nov 2026
+    ci4   claimed_amount       12,000,000 IDR                                                                      valid 5 Nov 2026
+    cl5   type                 Claim                                                                               valid 20 Sep 2026
+    cl5   claim_number         "CLM-0005"                                                                          valid 20 Sep 2026
+    cl5   policy               po2                                                                                 valid 20 Sep 2026
+    cl5   insured_person       ip1                                                                                 valid 20 Sep 2026
+    cl5   provider             pv4                                                                                 valid 20 Sep 2026
+    cl5   incident_date        15 Sep 2026                                                                         valid 20 Sep 2026
+    cl5   claim_date           20 Sep 2026                                                                         valid 20 Sep 2026
+    cl5   claim_status         under_review                                                                        valid 20 Sep 2026
+    cl5   loss_description     "Rawat inap pneumonia lima hari"                                                    valid 20 Sep 2026
+    ci5   type                 ClaimItem                                                                           valid 20 Sep 2026
+    ci5   claim                cl5                                                                                 valid 20 Sep 2026
+    ci5   benefit              bn1                                                                                 valid 20 Sep 2026
+    ci5   claimed_amount       8,000,000 IDR                                                                       valid 20 Sep 2026
+    cl6   type                 Claim                                                                               valid 1 Oct 2026
+    cl6   claim_number         "CLM-0006"                                                                          valid 1 Oct 2026
+    cl6   policy               po3                                                                                 valid 1 Oct 2026
+    cl6   provider             pv3                                                                                 valid 1 Oct 2026
+    cl6   incident_date        20 Sep 2026                                                                         valid 1 Oct 2026
+    cl6   claim_date           1 Oct 2026                                                                          valid 1 Oct 2026
+    cl6   claim_status         approved                                                                            valid 1 Oct 2026
+    cl6   loss_description     "Kaca depan pecah terkena batu"                                                     valid 1 Oct 2026
+    ci6   type                 ClaimItem                                                                           valid 1 Oct 2026
+    ci6   claim                cl6                                                                                 valid 1 Oct 2026
+    ci6   benefit              bn3                                                                                 valid 1 Oct 2026
+    ci6   claimed_amount       4,000,000 IDR                                                                       valid 1 Oct 2026
+    as6   type                 ClaimAssessment                                                                     valid 10 Oct 2026
+    as6   claim                cl6                                                                                 valid 10 Oct 2026
+    as6   adjuster             ad1                                                                                 valid 10 Oct 2026
+    as6   assessment_date      10 Oct 2026                                                                         valid 10 Oct 2026
+    as6   approved_amount      3,500,000 IDR                                                                       valid 10 Oct 2026
+    as6   assessment_notes     "Harga kaca disesuaikan dengan harga pasar"                                         valid 10 Oct 2026
+    en1   type                 Endorsement                                                                         valid 1 Jul 2026
+    en1   policy               po1                                                                                 valid 1 Jul 2026
+    en1   endorsement_date     1 Jul 2026                                                                          valid 1 Jul 2026
+    en1   change_description   "Tambah peserta karyawan baru mulai Juli"                                           valid 1 Jul 2026
+    en1   premium_change       1,500,000 IDR                                                                       valid 1 Jul 2026
+    cn1   type                 Cancellation                                                                        valid 1 Aug 2026
+    cn1   policy               po5                                                                                 valid 1 Aug 2026
+    cn1   cancellation_date    1 Aug 2026                                                                          valid 1 Aug 2026
+    cn1   cancellation_reason  "Mobil dijual"                                                                      valid 1 Aug 2026
+    cn1   refund_amount        2,000,000 IDR                                                                       valid 1 Aug 2026
+    cp_1  type                 Complaint                                                                           valid 15 Nov 2026
+    cp_1  policyholder         ph2                                                                                 valid 15 Nov 2026
+    cp_1  claim                cl5                                                                                 valid 15 Nov 2026
+    cp_1  complaint_date       15 Nov 2026                                                                         valid 15 Nov 2026
+    cp_1  channel              call_center                                                                         valid 15 Nov 2026
+    cp_1  complaint_text       "Klaim rawat inap sudah dua bulan belum diputuskan, dokumen diminta berulang kali"  valid 15 Nov 2026
+    cp_2  type                 Complaint                                                                           valid 1 Oct 2026
+    cp_2  policyholder         ph1                                                                                 valid 1 Oct 2026
+    cp_2  complaint_date       1 Oct 2026                                                                          valid 1 Oct 2026
+    cp_2  channel              email                                                                               valid 1 Oct 2026
+    cp_2  complaint_text       "Kartu peserta karyawan baru belum dikirim"                                         valid 1 Oct 2026
+  ask          ins.health_claim_ratio(range(1 Jan 2026, 1 Dec 2026))   T: 30 Nov 2026   R: 1 Dec 2026 12:00
+  result       0.325
 ```
