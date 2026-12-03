@@ -20,7 +20,7 @@ What is already decided of the read gate and not yet taken up by a part below st
 
 **No judging of reading inside.** Components inside read everything they need — the write gate checking a constraint, the evaluator following the stream, reactions reading conditions. The read gate stands only at the boundary; what an inside component then sends out passes it (an answer to a writer, D-98; the impact report, D-107).
 
-**A closed list of what passes it** — gathered from the decisions so far: values and their traces; reasons of rejection and error messages; rejection records; files; the model itself, through the meta view; the schema of the doors per reader; the content of outgoing messages; an export; the confirmation page (D-178); the impact report shown before installing; "does the condition still hold" when a proposal is read; "valid until …"; examples run for the Studio and agents. **A new kind enters only as a widening, named openly.**
+**A closed list of what passes it** — gathered from the decisions so far: values and their traces; reasons of rejection and error messages; rejection records; files; the model itself, through the meta view; the schema of the doors per reader; the content of outgoing messages; an export; the confirmation page (D-178); the impact report shown before installing; "does the condition still hold" when a proposal is read; "valid until …"; examples run for the Studio and agents; *D-205, a widening named openly:* the counts of the shapes of free questions, released only to a reader who may read all a shape names ([C6](c6-doors-in.md#the-learning-loop)) — corrections are facts and pass as facts. **A new kind enters only as a widening, named openly.**
 
 **Seven disciplines**
 

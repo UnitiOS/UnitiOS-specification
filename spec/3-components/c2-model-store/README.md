@@ -24,7 +24,7 @@ The specification of the component, one file per part, in reading order. *Split 
 
 ## Open
 
-*Moved to [C6](../c6-doors-in.md#open) when its file was created (1 Dec 2026):* Q-03, which form of the model is given to agents (*answered by D-202*, [C6](../c6-doors-in.md#the-form-of-the-model-for-agents)), and Q-26, the learning loop of agents — the graph's part D is part G of [C6's discussion plan](../c6-doors-in.md#discussion-plan).
+*Moved to [C6](../c6-doors-in.md#open) when its file was created (1 Dec 2026):* Q-03, which form of the model is given to agents (*answered by D-202*, [C6](../c6-doors-in.md#the-form-of-the-model-for-agents)), and Q-26, the learning loop of agents (*answered by D-205*, [C6](../c6-doors-in.md#the-learning-loop)) — the graph's part D is part G of [C6's discussion plan](../c6-doors-in.md#discussion-plan).
 
 *Moved by D-171:* Q-35, whether an ended task still reads, to [§2 Open](../../2-architecture.md#open), for the read gate (C12).
 

@@ -493,6 +493,7 @@ From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUD
 
 ### C11 Doors out
 
+- **From the closing of the doors in (D-205):** learning from outcomes needs **a message sent to leave a fact a formula can read** — "the reminder of day 7 was sent" — under read rules as any fact, so that a free question can compare outcomes ([C6](3-components/c6-doors-in.md#the-learning-loop)).
 - **From the doors in (D-197):** an answer is only the reply on the same call, carried to the doors in, its request key derived from the decision to send; **a refusal by the recipient is not mapped** — recorded as the result of sending, "refused by the recipient", with its code and text, the responsible person told; a passing fault is tried again ([C6](3-components/c6-doors-in.md#messages-from-outside)).
 - **From the closing of reactions and clock (D-193):** send once, keyed by the decision fact, also when C5 resumes after a crash; refuse an effect from a scenario, recording no result and telling no one; a module's message to the organisation's own person not sent when a part is closed ([C5](3-components/c5-reactions-and-clock.md#closing)).
 - **From the read gate (D-184):** the address of a message is not judged as content; it is taken from the recipient's entity and given only to the channel the module names. A message with a member of a group closed is not sent; the notice to the responsible person names the closed fields and why, never their values ([C12](3-components/c12-read-gate.md#messages-out-and-exports)).
