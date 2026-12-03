@@ -9,7 +9,7 @@
 | Part | Where |
 |---|---|
 | **The base** — principles, the document, values, cards, formulas, examples, one writing and the fingerprint: everything the standard's forms need | **Here** |
-| **The seven forms of the system** — the mark for settings, the kind of action, the extensions of the rule language, the reaction, the mappings, the read rule, the agent workflow | **The first three: here**, [below](#three-of-the-systems-forms), since the paper test across the main paths (D-161); **the read rule: here**, [below](#the-read-rule), with the read gate (D-181); **the reaction: here**, [below](#the-reaction), with reactions and clock (D-193). **The other two: still a draft**, proved, kept in [the draft](../../../test/Q-15-module-format/format.md#the-systems-forms) as the reference for the component that owns each, entering **with the design of that component**. Where the base below names a part of those two, it points to the draft |
+| **The seven forms of the system** — the mark for settings, the kind of action, the extensions of the rule language, the reaction, the mappings, the read rule, the agent workflow | **The first three: here**, [below](#three-of-the-systems-forms), since the paper test across the main paths (D-161); **the read rule: here**, [below](#the-read-rule), with the read gate (D-181); **the reaction: here**, [below](#the-reaction), with reactions and clock (D-193); **the incoming mapping and the agent workflow: here**, [below](#the-incoming-mapping), with the doors in (D-206). **The outgoing mapping: still a draft**, proved, kept in [the draft](../../../test/Q-15-module-format/format.md#the-outgoing-mapping), entering **with C11**. Where the base below names a part of it, it points to the draft |
 | **Its conformance suite** | The standard's forms: the standard's conformance cases. The system's forms: the example documents of the check, entering with their forms (D-135) |
 
 Where this file and the draft differ, this file wins.
@@ -76,10 +76,10 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `example` | See [below](#examples) |
 | `action_kind` | The system's. See [below](../../../test/Q-15-module-format/format.md#the-kind-of-action) |
 | `reaction` | The system's. See [below](../../../test/Q-15-module-format/format.md#the-reaction) |
-| `outgoing_mapping`, `incoming_mapping` | The system's. See [below](../../../test/Q-15-module-format/format.md#the-mappings) |
+| `outgoing_mapping`, `incoming_mapping` | The system's. See [below](#the-incoming-mapping); the outgoing one in [the draft](../../../test/Q-15-module-format/format.md#the-outgoing-mapping) |
 | `read_rule` | The system's. See [below](#the-read-rule) |
 | `reading` | *D-198:* the system's — **the named reading**: `parameters`, `formula` (a collection of rows), `columns`, `order`, `work_list`; no read rule of its own. See [C6](../c6-doors-in.md#reading-out) |
-| `agent_workflow` | The system's. See [below](../../../test/Q-15-module-format/format.md#the-agent-workflow) |
+| `agent_workflow` | The system's. See [below](#the-agent-workflow) |
 
 **The letters of a name** are the standard's, by the kind of the card (`form/02` §2.4, ADDRESS-2): a concept and a choice list start with a capital, then letters and digits; a property, a choice, a calculation rule, and an example are written in small letters, digits, and underscores, starting with a letter; a choice of a code list is its code, letters and digits. A name that breaks them is refused. *(Added 18 Nov 2026, D-137: missing from the draft, found by the small compiler.)* The names of the system's cards are not the standard's to rule; the draft sets none.
 
@@ -94,8 +94,8 @@ Every node is an object with its `op`. A number written in a formula is never ne
 | `value` | `value` | `50,000 IDR/day`, `5%`, `"text"`, `yes`, `6 Oct 2026` |
 | `name` | `name` | A local name, a choice, or a unit — decided by the compiler |
 | `this`, `T`, `this_action`, `contributions` | — | The same words |
-| `reader`, `question_time` | — | The system's, in the condition of [a read rule](../../../test/Q-15-module-format/format.md#the-read-rule) only; `question_time` also in what [a workflow](../../../test/Q-15-module-format/format.md#the-agent-workflow) may see. No notation |
-| `subject`, `subject_key` | — | The system's, in what [a workflow](../../../test/Q-15-module-format/format.md#the-agent-workflow) may see only. No notation |
+| `reader`, `question_time` | — | The system's, in the condition of [a read rule](../../../test/Q-15-module-format/format.md#the-read-rule) only; `question_time` also in what [a workflow](#the-agent-workflow) may see. No notation |
+| `subject`, `subject_key` | — | The system's, in what [a workflow](#the-agent-workflow) may see only. No notation |
 | `get` | `from`, `name`, `args` (if called with arguments) | `x.s`, `x.s(…)` |
 | `call` | `name`, `args`, `named` | A core operation: `sum(k, x: x.amount)`, `split(r, step: 1 month)` |
 | `helper` | `name`, `args` | `scale(list, 2)` |
@@ -150,9 +150,9 @@ The measure is the standard's reader itself: every document of the corpus that t
 | `action` | `recorded`, `actor`, `approver`, `facts`, and its `result`; the system's: `action_kind`, the kind of action it names; a `reason`, on any action (*changed by D-159*; before, only beside a kind of action); `task` and `on_behalf_of`, two entities by name ([reading the action](../../../test/Q-15-module-format/format.md#reading-the-action)) |
 | `call` | The system's: a call of a kind of action, with its result ([below](../../../test/Q-15-module-format/format.md#the-example-of-a-kind-of-action-a-call)) |
 | `steps` | The system's: the steps of an example of a reaction, each with the firings it sets off ([below](../../../test/Q-15-module-format/format.md#the-example-of-a-reaction-steps)) |
-| `message`, `send`, `result` | The system's: a message received, a decision to send, and what the message becomes ([below](../../../test/Q-15-module-format/format.md#the-examples-of-a-mapping)) |
+| `message`, `send`, `result` | The system's: a message received, a decision to send, and what the message becomes ([below](#the-example-of-a-message-in); `send`, and the kinds `message_out` and `answer`, in [the draft](../../../test/Q-15-module-format/format.md#the-examples-of-a-mapping) until C11) |
 | `reader`, `read_at` | The system's: who reads, and when, in an example of the kind `sees` ([below](#the-example-of-a-read-rule-sees)) |
-| `tasks`, `attempts` | The system's: the tasks of agents, and what they try, in order, in an example of the kind `agent` ([below](../../../test/Q-15-module-format/format.md#the-example-of-a-workflow-agent)) |
+| `tasks`, `attempts` | The system's: the tasks of agents, and what they try, in order, in an example of the kind `agent` ([below](#the-example-of-a-workflow-agent)) |
 | `questions` | A list; each has `entity`, `property`, `args`, `T`, `R`, and its `result`. In an example of the kind `sees`: no `args`, `property` may be left out, and the result is visible, or closed with its reason ([below](#the-example-of-a-read-rule-sees)) |
 
 A **fact**: `label`, `entity`, `property`, `value`, `valid`, and where written `recorded`, `kind` (`replacement`, `ending`, `correction`, `retraction`, `redaction`) with its `target`. A time is a date or an instant; a date where an instant is expected means the start of that day in the example's zone, as the standard says (appendix A §2.9; VALUE-10).
@@ -504,7 +504,7 @@ In an example, the action states them as it states its actor: `"action_kind": "a
 | 8 | **Which rules apply** — whether the entity is of the concept a rule names — is read at the two times of the question, not at the time of reading |
 | 9 | **A rule for a concept holds for the concepts below it** |
 | 10 | **The condition is always written.** "Open to everyone" is a condition that is yes. A card with no condition is a half-done draft, and opens nothing |
-| 11 | **`reader` and `question_time` are written in the condition of a read rule, and nowhere else**; *in "may see" of an agent workflow too, with its own two values ([the draft](../../../test/Q-15-module-format/format.md#the-agent-workflow))*. A condition shared by several rules is a helper that takes the reader as a parameter |
+| 11 | **`reader` and `question_time` are written in the condition of a read rule, and nowhere else**; *in "may see" of an agent workflow too, with its own two values ([below](#the-agent-workflow))*. A condition shared by several rules is a helper that takes the reader as a parameter |
 | 12 | **The organisation's own modules** — where a closing may be written — are those whose owner is the organisation's account ([C10](../c10-module-lifecycle.md#installing), D-39); checked for a set of modules when it is installed |
 
 Refused by form: what a rule applies to written as one text with a dot; a list of properties with no member, or one that names a property twice; `closes` written as `false`; a condition written as text; a list of readers on the card; an unknown value in a formula; `named_only` written as `false`.
@@ -641,6 +641,235 @@ An example of the kind `react` (D-77, D-80): its starting `facts` and its `steps
 ```
 
 **The variants the graph asks for** — fires and does not fire; does not fire twice; late knowledge; does not fire when a version is installed; fires at installing with `fire_existing`; a firing on the list of corrections — are written as in [the draft's table](../../../test/Q-15-module-format/format.md#the-example-of-a-reaction-steps), the last two with `at_install` and `corrected`. **Known debt:** the samples in [`samples/reactions/`](../../../test/Q-15-module-format/samples/reactions/demo.dunning@v1.json) write `once_per` as an amount of time; they are rewritten to a period of the calendar before they enter the conformance suite.
+
+### The incoming mapping
+
+*(D-206)* **The incoming mapping enters the specification** with the design of the doors in (D-152), from [the draft](../../../test/Q-15-module-format/format.md#the-incoming-mapping), where it was proved (D-131); its proofs run again on 3 Dec 2026, with no difference. Its meaning is the graph's ([mappings](08-mappings.md#mappings), D-81) and the doors in's ([messages from outside](../c6-doors-in.md#messages-from-outside), D-197). **The outgoing mapping, and the examples `message_out` and `answer`, enter with C11**, the component that owns them: an answer needs the decision to send it answers.
+
+**Changed against the draft:**
+
+| What | Now | From |
+|---|---|---|
+| The sender | One outside system — a setting — **or every outside system of a concept** | D-197, point 3 |
+| Formats | **JSON, a web form, and CSV**, each row one message; XML not in v1 | D-197, point 6 |
+| Text | Put in the Unicode normal form NFC | D-197, point 6 |
+| The raw message | Kept as evidence only where the mapping is marked `keep_raw` | D-197, point 7 |
+| No mapping fits | **Answered "received"; nothing recorded** — no longer a rejection. Two mappings of one sender that can fit one message are refused at freezing | D-197, point 4 |
+| The draft's reasons of rejection | **The doors refuse only what is not readable.** A value they cannot change goes on **as written**; a field not there leaves its part not given; finding an entity is the write gate's. So a missing field, a value of the wrong shape, a code not in the table, and an entity not found **become rejections by the write gate**, with its reasons | D-194, point 3; D-96; D-197 |
+| A reason | `reason`, new | Point 11 below |
+
+| Part | Content | Left out |
+|---|---|---|
+| `label`, `definition`, and the other parts of every card | As on every card | |
+| `sender` | The setting that names the outside system — that entity is the actor of the action —, or `{"concept": …}`: **every outside system of that concept**, each the actor of its own messages | |
+| `match` | A list of `field` and `equals`, a fixed text. All must hold | Every message of the sender |
+| `number` | The field that holds the number of the message. **The request key is the sender with this number** (D-97, D-197) | |
+| `valid` | `field` and `time`: the valid time of the call | Given by the write gate, equal to the recorded time (D-196) |
+| `action_kind` | **One** kind of action | |
+| `entities` | What gives each entity of the kind of action, by its name | An entity that is always new, and does not repeat, is created once |
+| `given` | What fills each part of the kind of action, by its name | The part is not given |
+| `reason` | A fixed text, or `{"field": …}` | No reason. A kind that requires one then rejects the action |
+| `keep_raw` | Written only as `true`: the raw message is attached to the action as evidence | Not kept |
+
+**A field is named by its path**: the names from the top of the message, a list — `["data", "object", "id"]`. Inside a group that repeats, from the member. In a web form or a CSV row, a path of one name. Structure, not a small language of dots (principle 4).
+
+| An entity | Content |
+|---|---|
+| `{"field": …, "find": p}` | **Found**: the entity of its concept that holds the text of the field as its property `p` |
+| `{"field": …, "find_or_create": p}` | **Found, or created** in the same action when none holds it. Only for an entity the kind of action declares `existing_or_new` |
+| `{"about": true}` | **The entity the message sent was about.** Only in a mapping that reads an answer |
+| `{"each": …}` | For an entity that repeats: once for each member of the list at that path. With `find`, each member is found |
+
+| A part | Content |
+|---|---|
+| `{"field": …}`, and at most one change | A field of the message, through the change |
+| `{"value": …}` | A fixed value, or a choice |
+| `when_new` | Beside either: the part is given **only when its entity is created** by this message. Written only as `true` |
+
+| Change | Written | Example |
+|---|---|---|
+| Direct | Nothing | `{"field": ["qty"]}` |
+| Code table | `codes`, a list of `code` and `choice`; `otherwise`, a choice | `"codes": [{"code": "DLV", "choice": "delivered"}], "otherwise": "to_be_checked"` |
+| Scale and unit | `scale`, a number; `unit`. One of the two is enough | `"scale": "0.01", "unit": {"IDR": "1"}` |
+| Time format | `time`: `iso_date`, `iso_instant`, `unix_seconds`, `unix_milliseconds` | `"time": "unix_seconds"` |
+| Find the entity | `find`, a property | `{"field": ["sku"], "find": "sku"}` |
+| Find or create | On an entity only: `find_or_create` | above |
+
+1. **Exactly one mapping fits a message**, checked at freezing. A message that none fits is answered "received" and records nothing. A mapping that an outgoing mapping names as its `answer` reads answers only, and is never chosen for a message that arrives by itself.
+2. **A number is read from its digits**, never through a machine fraction: 1,500,005 cents are 15,000.05, and not 15000.050000000001.
+3. **"Direct" reads by the type of the property**: into a text, a text as it is or a number as its digits are written; into a number, a JSON number or a text written as one; into yes or no, `true` or `false`. An outside identifier is often a JSON number, and is a text with us (hole 11 of the draft, accepted).
+4. **An instant with no offset is no instant. A time finer than a second is cut to the second** (hole 19, accepted).
+5. **An entity is found if exactly one holds the identifier**, looked up **as known when the message arrives, not at the valid time of the call** — an identifier is a name, not a state; looked up at the valid time, an order that arrives late would create its customer a second time (hole 10, accepted). **The write gate does it**, inside the gate (D-96, D-159); not found, or found twice, rejects the action.
+6. **A mapping states no fact that its kind of action does not declare.** The identifier of an entity that is created is given as an ordinary part of the kind of action, marked `when_new`.
+7. **`null` is a field that is not there.** Not there for the number: no request key, so refused at the door as not readable (D-194, point 3). For another part: the part is not given, and the write gate judges what is required.
+8. **A value the doors cannot change goes on as written**, as the text received: a code not in the table with no row "otherwise", or a number or a time that does not read. The write gate rejects it, or accepts it as written (D-194, point 3).
+9. **A code table is a list of rows**, not an object of codes: an outside code need not be plain ASCII, and a key must be (principle 8).
+10. **The setting that names an outside system is filled at installing**, as other settings with no default; the entity belongs to the organisation, not to the module (hole 4, accepted).
+11. **A reason and an approval.** A kind of action that requires a reason takes it from `reason`. **An approval has no rule of its own here**: the write gate judges it as for any actor, and an outside system never approves — the approver is always a person (D-26). An action that needs one waits as a proposal, or is covered by an advance approval with its limits (D-21) (hole 15).
+
+**Not written by any change, a limit stated openly** (hole 20): a unit named by a field, as for several currencies; a code to yes or no; a member of a list by its place; a part of a line read from the top of the message; a list of plain values for a part with many.
+
+```json
+"shop_order_received": {
+  "form": "incoming_mapping",
+  "sender": "web_shop",
+  "match": [{"field": ["event"], "equals": "order.created"}],
+  "number": ["id"],
+  "valid": {"field": ["order", "placed_at"], "time": "iso_instant"},
+  "action_kind": "record_shop_order",
+  "entities": {
+    "customer": {"field": ["order", "customer", "id"], "find_or_create": "shop_customer_number"},
+    "line":     {"each": ["order", "lines"]}
+  },
+  "given": {
+    "order_number":    {"field": ["order", "number"]},
+    "customer_number": {"field": ["order", "customer", "id"], "when_new": true},
+    "customer_name":   {"field": ["order", "customer", "name"], "when_new": true},
+    "origin":          {"value": {"choice": "web_shop_customer"}, "when_new": true},
+    "item":            {"field": ["sku"], "find": "sku"},
+    "quantity":        {"field": ["qty"]},
+    "unit_price":      {"field": ["price"], "unit": {"IDR": "1"}}
+  }
+},
+"supplier_confirmation": {
+  "form": "incoming_mapping",
+  "sender": {"concept": "Supplier"},
+  "match": [{"field": ["type"], "equals": "order.confirmed"}],
+  "number": ["message_id"],
+  "action_kind": "record_supplier_confirmation",
+  "entities": {"order": {"field": ["our_order_number"], "find": "order_number"}},
+  "given": {"confirmed_date": {"field": ["delivery_date"], "time": "iso_date"}},
+  "keep_raw": true
+}
+```
+
+#### The example of a message in
+
+An example of the kind `message_in` — decided as "message in → action" (D-81, D-77): its starting `facts`, a `message`, and its `result`; no `action`, `call`, `steps`, or `questions`.
+
+| Part | Content |
+|---|---|
+| `message` | `sender`, the outside system; `received`, the time; `text`, **the message as it is received, kept as a text** — a document holds no JSON number, and a message does |
+| `result` | One of the four below |
+
+| `result` | Content |
+|---|---|
+| `{"call": {…}}` | The call the message becomes: `mapping`, `number`, `action_kind`, `actor`, `valid`, `reason`, and `entities` as in [the example of a call](#the-example-of-a-kind-of-action-a-call). An entity created is named as the example likes, and marked `new` where it could have been found; **two results are compared up to the names of the entities created** (D-137). A value that goes on as written is the text received |
+| `"rejected_by"`, with `entity` and `at`, beside the call | The write gate rejects the action — a constraint, a rule of the standard, or its own check: a part required not given, a value of the wrong type, an entity not found. **The mapping judges nothing: the message still becomes its call** |
+| `{"received": true}` | No mapping fits: nothing recorded |
+| `{"refused": "not_readable"}` | Refused at the door: not readable in its format, or no number |
+
+```json
+"a_payment_from_stripe": {
+  "form": "example", "kind": "message_in", "zone": "+07:00",
+  "facts": {"recorded": "2026-11-01T09:00:00+07:00", "rows": [ … an invoice that holds Stripe's number in_1Q … ]},
+  "message": {"sender": "payment_system", "received": "2026-11-02T10:00:07+07:00",
+              "text": "{\"id\":\"evt_1\",\"type\":\"invoice.paid\",\"created\":1793588405,\"data\":{\"object\":{\"id\":\"in_1Q\",\"amount_paid\":1500000,\"currency\":\"idr\"}}}"},
+  "result": {"call": {
+    "mapping": "stripe_payment_received", "number": "evt_1", "action_kind": "record_payment",
+    "actor": "stripe_system", "valid": "2026-11-02T10:00:05+07:00",
+    "entities": {"payment": [{"id": "the_payment", "given": {"amount": {"number": "15000", "unit": {"IDR": "1"}}}}],
+                 "invoice": [{"id": "inv7"}]}}}
+}
+```
+
+**Known debt:** the samples in [`samples/mappings/`](../../../test/Q-15-module-format/samples/mappings/demo.stripe@v1.json) and their proofs ([`tool/mappings.py`](../../../test/Q-15-module-format/tool/mappings.py)) still reject at the mapping with the draft's ten reasons, and know neither `received`, a sender of a concept, `reason`, nor `keep_raw`; they are brought in line when the doors in are built.
+
+### The agent workflow
+
+*(D-206)* **The agent workflow enters the specification** with the design of the doors in (D-152), from [the draft](../../../test/Q-15-module-format/format.md#the-agent-workflow), where it was proved; its proofs run again on 3 Dec 2026, with no difference. Its meaning is the graph's ([agent workflows](10-agent-workflows.md#agent-workflows), D-83) and the doors in's ([agents at work](../c6-doors-in.md#agents-at-work), D-200, D-201). Every hole of the draft is answered or accepted (D-201).
+
+**Changed against the draft:**
+
+| What | Now | From |
+|---|---|---|
+| `responsible` | May be left out: **the installer** | D-26, D-190 |
+| Only the subject of the task | On, for every kind of action, in a task woken by a reaction; **switched off per kind with `beyond_subject`** | D-159; point 5 below |
+| Draft operations | Names from C10's closed list, guarded by C10; **never on the card of the workflow the agent runs under** | D-169, D-205 |
+| Refusals | Two reasons added: `outside_subject`; `not_there`, for an entity the agent may not see, the same answer as for one that does not exist | D-159; D-186, D-201 point 4 |
+| The limit per period | Counted per workflow, and **per person in a chat**; no change of form | D-201, point 3 |
+| An entry reading `subject_key` where no reaction gathers | A warning before installing | D-201, point 8 |
+
+| Part | Content | Left out |
+|---|---|---|
+| `label`, `definition`, and the other parts of every card | As on every card. The definition is its purpose | |
+| `may_see` | By name, entries in the form of [read rules](#the-read-rule): `applies_to` and `condition`, with two values of its own, `subject` and `subject_key` | The agent sees nothing |
+| `may_do` | By the name of a kind of action: `direct`, where it is recorded directly; `settings`, the settings it may change, for a generic kind that changes a setting; **`beyond_subject`**, where it may touch an existing entity outside the subject of the task | Each kind a proposal, within the subject |
+| `draft_operations` | Names from the closed list of the module lifecycle (D-164) | |
+| `limits` | Each kind of the fixed list, naming **the setting that carries its value**: `value_per_action`, `total_per_task`, `actions_per_task`, `task_life`; `actions_per_period` with its `window` — `day`, `week`, `month` — and its `limit`; `only_for`, by kind of action and entity of the action, a setting with many references. `value_of` says, by kind of action, which entity and property the value is | No limit |
+| `used_by_people` | People may use it in a chat | Only a reaction wakes it |
+| `responsible` | The setting that names who answers for it | The installer |
+| `summary` | The name of an outgoing mapping, about the task ([the draft](../../../test/Q-15-module-format/format.md#the-outgoing-mapping), until C11) | |
+| `brief` | By language, a text | |
+
+```json
+"purchasing_agent": {
+  "form": "agent_workflow",
+  "label": {"en": "Purchasing agent"},
+  "may_see": {
+    "the_items_of_the_task": {"applies_to": {"concept": "Item"},
+      "condition": { … any_match(subject, s: s.item = this) … }},
+    "the_contact_of_the_supplier": {"applies_to": {"concept": "Supplier", "properties": ["contact_person"]},
+      "condition": {"op": "equal", "a": {"op": "this"}, "b": {"op": "subject_key"}}}},
+  "may_do": {"record_purchase_order": {}, "record_small_purchase": {"direct": true},
+             "record_task_note": {"direct": true}},
+  "limits": {
+    "value_of": {"record_small_purchase": {"entity": "order", "property": "total"}},
+    "value_per_action": "small_purchase_limit", "total_per_task": "purchases_per_task_limit",
+    "actions_per_task": "agent_actions_per_task", "task_life": "agent_task_life",
+    "actions_per_period": {"window": "day", "limit": "agent_actions_per_day"},
+    "only_for": {"record_small_purchase": {"supplier": "direct_suppliers"}}},
+  "responsible": "purchasing_responsible",
+  "brief": {"en": "Group what is low by supplier. Buy directly only what is small and urgent …"}
+}
+```
+
+1. **Authority = the party's rights ∩ the workflow.** Woken by a reaction, the party is the organisation; in a chat, the person of the task (D-83, D-200).
+2. **What it may see follows the rules of [the read rule](#the-read-rule), and only opens**: what no entry opens is outside the fence. **An entry that names properties also makes the entity there**, and opens only those; the fence only narrows what the party may already see, so this opens nothing new (chosen by Fareza, 16 Nov 2026).
+3. **`subject`** is always a collection — one member where nothing was gathered —, and **`subject_key`** the key of the group, empty where nothing was gathered. A chat task has no subject. `reader` is not written here; `question_time` may be.
+4. **A kind is a proposal unless it says `direct`.** A direct call of a kind that is not direct is refused, never turned into a proposal (D-93). A kind that is direct may still be proposed — **the way an agent says it is unsure**, with why in the reason (D-201, point 6).
+5. **Only the subject of the task** (D-159): in a task woken by a reaction, an existing entity whose facts the action changes must be in the subject, or be its key — unless the kind says `beyond_subject`, written only as `true`. A chat task has no subject, so the rule does not apply there. Every entity an action touches must still be there for the agent (D-201, point 4).
+6. **The settings it may change are named**, and never one of its own — those its limits point to, and the one that names who answers for it: the document is refused, and a call is refused as `own_setting`.
+7. **A limit names the setting that carries its value**, with the default on the card of that setting. One set of limits for each workflow in an organisation; a difference by person comes from the person's rights, by branch from a second workflow (D-201, point 2).
+8. **The value of a limit of value is a property of one entity of the action**, named by kind of action; a computed property may be named.
+9. **A limit per period counts actions only**, in a window of the calendar in the organisation's time zone; a week starts on Monday.
+10. **What counts.** Every action recorded in the task counts — direct, or a proposal as one action; an attempt refused never counts. A limit of value, and "only for", hold for a direct action only: a proposal is judged by the person who approves it. A value that cannot be set against its limit counts as reached (D-108).
+11. **A task is alive** from its start up to its end, not at it.
+12. **The summary** is an outgoing mapping about the task, computed from the actions really recorded (D-83).
+13. **`used_by_people`** says only yes. Who may use it is identity's: whoever may allow a client (D-175, D-201 point 3).
+14. **Draft operations** are guarded by the module lifecycle (D-169); never on the card of the workflow the agent runs under (D-205).
+15. **The brief** is read by nothing in the system (D-52).
+
+Refused by form: `may_see` or `may_do` written as a list; an entry that closes; `reader`, or a list of readers; `subject` or `subject_key` outside what a workflow may see; `direct` or `beyond_subject` written as `false`, or `proposal` written out; a limit of a kind not on the list, or written as a value; a window not on the list; a limit of value with no `value_of`, or `value_of` with no limit of value; `value_of` or `only_for` for a kind not in `may_do`; a workflow that may change its own setting; `used_by_people` written as `false`; a brief written as one text; steps.
+
+#### The example of a workflow: agent
+
+An example of the kind `agent` — decided as "starting facts, a workflow, a task with its subject, then an attempt to read or an action → direct, becomes a proposal, refused by a limit, or refused as outside the fence" (D-83).
+
+| Part | Content |
+|---|---|
+| `facts` | The starting facts, as in every example |
+| `tasks` | By name: `workflow`, `started`; `subject`, a list of entities, and `key` where they were gathered; `on_behalf_of`, the person, in a chat |
+| `attempts` | In order. Each names its `task`, and is **a question** — `read_at` and a `question` as in [an example of the kind `sees`](#the-example-of-a-read-rule-sees) — or **a call** — a `call` as in [an example of the kind `call`](#the-example-of-a-kind-of-action-a-call), and `propose` where the agent proposes it |
+| `result` of a call | `{"direct": true}`, `{"proposal": true}`, or `{"refused": [ … ]}` with every reason, **compared without their order** (D-137), from a closed list: outside the fence — `not_in_may_do`, `proposal_only`, `own_setting`, `setting_not_named`, **`outside_subject`**, **`not_there`**; a limit — `task_life`, `actions_per_task`, `actions_per_period`, `only_for`, `value_per_action`, `total_per_task` |
+
+**An example has state.** A call recorded directly is there for the attempts after it — it can be read, and it counts; a proposal counts, and records nothing else. Other than [an example of a reaction](#the-example-of-a-reaction), which records nothing by itself.
+
+```json
+"three_in_a_task_and_five_in_a_day": {
+  "form": "example", "kind": "agent", "zone": "+07:00",
+  "facts": { … the organisation set 3 actions a task and 5 a day … },
+  "tasks": {"t1": {"workflow": "purchasing_agent", "started": "2026-11-16T08:00:00+07:00",
+                   "subject": ["tents_jkt"], "key": {"entity": "nusa_supply"}}, … },
+  "attempts": [
+    {"task": "t1", "call": { … record_task_note … "result": {"direct": true}}},
+    {"task": "t1", "propose": true, "call": { … record_purchase_order … "result": {"proposal": true}}},
+    …
+    {"task": "t1", "call": { … "result": {"refused": ["actions_per_period", "actions_per_task"]}}}]
+}
+```
+
+**Known debt:** the samples in [`samples/workflows/`](../../../test/Q-15-module-format/samples/workflows/demo.purchasing@v1.json) and their proofs ([`tool/workflows.py`](../../../test/Q-15-module-format/tool/workflows.py)) know neither `beyond_subject`, `outside_subject`, nor `not_there`; they are brought in line when the gates are built.
 
 ### One writing, and the fingerprint
 

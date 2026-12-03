@@ -702,6 +702,8 @@ Two cards ([mappings](../../spec/3-components/c2-model-store/08-mappings.md#mapp
 
 #### The incoming mapping
 
+*Entered the specification by D-206* ([the format](../../spec/3-components/c2-model-store/12-module-text-format.md#the-incoming-mapping)), with changes; where the two differ, the specification wins. The outgoing mapping, and the examples `message_out` and `answer`, enter with C11.
+
 | Part | Content | Left out |
 |---|---|---|
 | `label`, `definition`, and the other parts of every card | As on every card | |
@@ -856,23 +858,23 @@ What the format needs and no decision gives; not decided here. Holes 1 – 9 wer
 | 1 | **One rule that gives the content, with parts** cannot be written: a computed property gives one value | One property for each field | Mappings |
 | 2 | **What an outgoing mapping is about, and who receives** — closes [hole 14 of the reaction](#holes-of-the-reaction) for mappings | `concept`; `recipient`, an entity; `address`, a property | Mappings |
 | 3 | **A list in an outgoing message** — an order with its lines; the decision gives lists on the way in only | A group with `each` | Mappings |
-| 4 | **How a module names an outside system**: the entity belongs to the organisation, not to the module | A setting whose value is the entity; who fills it at installing is not said | Module lifecycle; the keeper of identities |
+| 4 | **How a module names an outside system**: the entity belongs to the organisation, not to the module | A setting whose value is the entity; who fills it at installing is not said | Module lifecycle; the keeper of identities. *Answered by D-206* ([the format](../../spec/3-components/c2-model-store/12-module-text-format.md#the-incoming-mapping)): filled at installing, as a setting with no default |
 | 5 | **An answer does not say what was sent**: it holds the outside number, and nothing of ours | `about` | Mappings; the doors out |
 | 6 | **The form of "match"** | Field = a fixed text; all must hold; exactly one mapping fits | Mappings. *Answered by D-197,* point 4 ([C6](../../spec/3-components/c6-doors-in.md#messages-from-outside)) |
 | 7 | **Reading a value**: exact digits; which formats of time; how an example holds a message | Above; four formats; the message as a text | Mappings; the doors in. *Answered by D-197,* point 6 ([C6](../../spec/3-components/c6-doors-in.md#messages-from-outside)) |
 | 8 | **A part given only when an entity is created** — closes [hole 3 of the kind of action](#holes-of-the-systems-forms) for mappings | `when_new` | Mappings. *Answered by D-159 and D-197* ([C6](../../spec/3-components/c6-doors-in.md#messages-from-outside)) |
 | 9 | **Gathering for a mapping** ([hole 3 of the reaction](#holes-of-the-reaction)) | Refused. A summary is a reaction on the one who receives it, with the list in its content. Whether that serves "every morning" rests on the meaning of a period | Reactions and clock |
-| 10 | **The time an identifier is looked up at.** The decision says where in the order (D-96), not at which valid time | As known when the message arrives. A message that arrives late, valid before its customer was created, is then rejected by the standard's own rule (VALUE-16; run), and no second customer is created | The write gate |
-| 11 | **"Direct" must know the type of the property**: 4411 is a number in a message, and the text of an identifier with us | Read by the type | The compiler |
+| 10 | **The time an identifier is looked up at.** The decision says where in the order (D-96), not at which valid time | As known when the message arrives. A message that arrives late, valid before its customer was created, is then rejected by the standard's own rule (VALUE-16; run), and no second customer is created | The write gate. *Answered by D-206* ([the format](../../spec/3-components/c2-model-store/12-module-text-format.md#the-incoming-mapping)): accepted, carried out by the write gate |
+| 11 | **"Direct" must know the type of the property**: 4411 is a number in a message, and the text of an identifier with us | Read by the type | The compiler. *Answered by D-206* ([the format](../../spec/3-components/c2-model-store/12-module-text-format.md#the-incoming-mapping)): accepted |
 | 12 | **A sender that is one of many** — between organisations, every customer's own system. One setting names one system | One setting for each mapping; the pair is tried with one partner on each side | The doors in; the keeper of identities. *Answered by D-197,* point 3 ([C6](../../spec/3-components/c6-doors-in.md#messages-from-outside)) |
 | 13 | **How a channel writes the fields**: JSON or a form; a number as a number or a text; the writing of an instant; the method and the headers of a call | Not written. The pair is compared through a stand-in that writes JSON | The doors out |
 | 14 | **Messages that are not JSON**: a form, XML, a file of rows for importing old data (D-29) | Rejected as not readable | The doors in. *Answered by D-197,* point 6 ([C6](../../spec/3-components/c6-doors-in.md#messages-from-outside)) |
-| 15 | **"On behalf of"**, the approver, and the reason where the kind of action requires one | Not on the card — as [hole 5 of the reaction](#holes-of-the-reaction) | The write gate |
+| 15 | **"On behalf of"**, the approver, and the reason where the kind of action requires one | Not on the card — as [hole 5 of the reaction](#holes-of-the-reaction) | The write gate. *Answered by D-206* ([the format](../../spec/3-components/c2-model-store/12-module-text-format.md#the-incoming-mapping)): `reason` on the card; an approval judged as for any actor |
 | 16 | **Who says that the raw message is attached as evidence** (D-81: "may"); it may hold personal data | Not on the card | The doors in; read rules. *Answered by D-197,* point 7 ([C6](../../spec/3-components/c6-doors-in.md#messages-from-outside)) |
 | 17 | **An answer that is a failure** — the outside refuses the call; choosing among several mappings for an answer | Not written: one mapping reads the answer | The doors out |
 | 18 | **A field that is empty, or not computable** | Left out; nothing sent | The doors out; the read gate |
-| 19 | **A time finer than a second** | Cut | Values |
-| 20 | **Not written by any change**: a unit named by a field (several currencies); a code to yes or no; a member of a list by its place; a part of a line read from the top of the message; a list of plain values for a part with many | Refused, or not written | Mappings |
+| 19 | **A time finer than a second** | Cut | Values. *Answered by D-206* ([the format](../../spec/3-components/c2-model-store/12-module-text-format.md#the-incoming-mapping)): accepted |
+| 20 | **Not written by any change**: a unit named by a field (several currencies); a code to yes or no; a member of a list by its place; a part of a line read from the top of the message; a list of plain values for a part with many | Refused, or not written | Mappings. *Answered by D-206* ([the format](../../spec/3-components/c2-model-store/12-module-text-format.md#the-incoming-mapping)): a limit stated openly |
 | 21 | **A text has no order**: the standard orders numbers (CALC-24) and times, and the reference calculator refuses two texts. So a list in a message cannot be put in the order of a name. Met when a sample ordered invoices by their number, a text | The sample orders by a number | Rules; a candidate for the extensions |
 | 22 | **The text of a message that is not in the normal form NFC** | Kept as it is | The doors in. *Answered by D-197,* point 6 ([C6](../../spec/3-components/c6-doors-in.md#messages-from-outside)) |
 | 23 | **A pair of mappings generated** where both sides use one community module (D-81); bridges proposed by an agent (D-72) | Written by hand | The compiler; the Studio |
@@ -1014,6 +1016,8 @@ What the format needs and no decision gives; not decided here. Holes 1 – 9 wer
 | 23 | **Whether the address of a message is judged** — the one who receives reads nothing of it, the outside does | Not judged | The doors out; the read gate |
 
 ### The agent workflow
+
+*Entered the specification by D-206* ([the format](../../spec/3-components/c2-model-store/12-module-text-format.md#the-agent-workflow)), with changes; where the two differ, the specification wins.
 
 Decided as a fence plus a brief (D-83): what the agent may see, in the form of read rules, with the subject of its task; what it may do, kinds of action each direct or as a proposal, and draft operations; limits from a fixed list, their values settings; whether people use it; who answers for it; and the brief, read by the agent only. Sharpened later: a workflow names the settings it may change, and the subject may be a group (D-89); one fixed list of kinds of limit, widened by "only for these entities" (D-94); every action of an agent names its task, limits are counted from actions recorded and checked as fences, and a limit per period across all tasks (D-95); a limit whose total cannot be computed counts as reached (D-108). Shown to Fareza as two cards with fourteen holes on 16 Nov 2026, and agreed before anything was written.
 
