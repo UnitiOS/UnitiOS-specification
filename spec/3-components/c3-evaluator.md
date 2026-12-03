@@ -138,9 +138,9 @@ These are the first design's two ways of computing again (`../../../archived/01-
 | # | Condition | Detail |
 |---|---|---|
 | 1 | A formula tree in the standard's closed language — no SQL, no code, no text run as a formula ([discipline 3 of the graph](c2-model-store/01-concept.md#disciplines)) | May name intermediate results (`let`); **may not** use the operations of constraints (`before_action`, `this_action`; `form/06` §2.5) |
-| 2 | Reads only the content of the module set at its point of asking | A helper of a calculation library only if that library is in the set (as CALC-17) |
+| 2 | Reads only the content of the module set at its point of asking | A helper of a calculation library only if that library is in the set (as CALC-17). *Sharpened by D-202:* read as if it used every module of the set, since an agent cannot write `uses`; the calculation library is in every set from birth (D-86) |
 | 3 | *T* and *R* stated; "now" fixed at the moment of asking | |
-| 4 | Checked by the same compiler: value types, units, direction | A name not in the set → the answer **"not in the model"** |
+| 4 | Checked by the same compiler: value types, units, direction | A name not in the set → the answer **"not in the model"**. *Sharpened by D-202:* any other refusal names the rule and the name at fault, in words an agent can act on, so it corrects the formula and asks again ([C6](c6-doors-in.md#the-form-of-the-model-for-agents)) |
 | 5 | The answer names its formula and its points of asking | So that it can be asked again exactly |
 
 **The evaluator cannot tell the five kinds of question of D-100 apart:** it sees only formulas. Outside knowledge (kind 4) and estimates (kind 5) are recognised by the agent, at the level of language; the evaluator's one signal is "this formula names something not in the model". This keeps the evaluator small.

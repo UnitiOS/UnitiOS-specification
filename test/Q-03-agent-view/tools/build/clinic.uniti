@@ -1,0 +1,873 @@
+module sentosa/clinic@v1
+
+concept Clinic
+  label.en       Clinic
+  label.id       Klinik
+  definition.en  The organisation itself: Klinik Sehat Sentosa, an outpatient clinic
+                 with a laboratory and a pharmacy.
+
+concept Specialty
+  label.en       Specialty
+  label.id       Spesialisasi
+  definition.en  A field of medicine a doctor practises, such as general practice or
+                 paediatrics.
+
+concept Doctor
+  label.en       Doctor
+  label.id       Dokter
+  definition.en  A doctor who sees patients at the clinic.
+
+concept Staff
+  label.en       Staff member
+  label.id       Staf
+  definition.en  A person working at the clinic who is not a doctor: nurse, pharmacist,
+                 lab analyst, receptionist, cashier.
+
+concept Payer
+  label.en       Payer
+  label.id       Penjamin
+  definition.en  Who pays for a patient's care: the patient, the national health
+                 insurance (BPJS), a private insurer, or an employer.
+
+concept Patient
+  label.en       Patient
+  label.id       Pasien
+  definition.en  A person registered at the clinic, with a medical record number.
+
+concept Appointment
+  label.en       Appointment
+  label.id       Janji temu
+  definition.en  A booked time for a patient to see a doctor. A patient may come
+                 without one.
+
+concept Visit
+  label.en       Visit
+  label.id       Kunjungan
+  definition.en  A patient seen by a doctor on one day, with or without an appointment.
+                 Also called an encounter.
+
+concept Diagnosis
+  label.en       Diagnosis
+  label.id       Diagnosis
+  definition.en  A diagnosis made at a visit, coded in ICD-10.
+
+concept ProcedureType
+  label.en       Procedure type
+  label.id       Jenis tindakan
+  definition.en  A kind of medical procedure the clinic performs, with its price.
+
+concept Procedure
+  label.en       Procedure
+  label.id       Tindakan
+  definition.en  A procedure performed at a visit.
+
+concept Medicine
+  label.en       Medicine
+  label.id       Obat
+  definition.en  A medicine the pharmacy stocks and sells.
+
+concept Prescription
+  label.en       Prescription
+  label.id       Resep
+  definition.en  Medicines prescribed at a visit.
+
+concept PrescriptionLine
+  label.en       Prescription line
+  label.id       Baris resep
+  definition.en  One medicine in a prescription, with its quantity and instructions.
+
+concept MedicineMovement
+  label.en       Medicine movement
+  label.id       Mutasi obat
+  definition.en  Medicine going into or out of the pharmacy's stock.
+
+concept LabTestType
+  label.en       Lab test type
+  label.id       Jenis pemeriksaan lab
+  definition.en  A kind of laboratory test, with its price and normal range.
+
+concept LabOrder
+  label.en       Lab order
+  label.id       Permintaan lab
+  definition.en  A lab test ordered at a visit.
+
+concept LabResult
+  label.en       Lab result
+  label.id       Hasil lab
+  definition.en  The measured value of a lab order.
+
+concept Referral
+  label.en       Referral
+  label.id       Rujukan
+  definition.en  A patient sent from a visit to a hospital or specialist elsewhere.
+
+concept Bill
+  label.en       Bill
+  label.id       Tagihan
+  definition.en  What a visit costs, issued after the visit.
+
+concept BillLine
+  label.en       Bill line
+  label.id       Baris tagihan
+  definition.en  One charge on a bill, covered by the payer or paid by the patient.
+
+concept PatientPayment
+  label.en       Patient payment
+  label.id       Pembayaran pasien
+  definition.en  Money paid by a patient at the cashier for a bill.
+
+concept PayerClaim
+  label.en       Payer claim
+  label.id       Klaim penjamin
+  definition.en  The clinic's claim to a payer for the covered part of a bill.
+
+concept Feedback
+  label.en       Feedback
+  label.id       Umpan balik
+  definition.en  A patient's rating and comment after a visit.
+
+choice_list StaffRole, closed
+  label.en       Staff role
+  label.id       Peran staf
+  definition.en  The job of a staff member.
+  choices:
+    nurse
+    pharmacist
+    lab_analyst
+    receptionist
+    cashier
+
+choice_list PayerType, closed
+  label.en       Payer type
+  label.id       Jenis penjamin
+  definition.en  The kind of payer.
+  choices:
+    self_pay
+    bpjs
+    private_insurer
+    employer
+
+choice_list Sex, closed
+  label.en       Sex
+  label.id       Jenis kelamin
+  definition.en  A patient's sex as registered.
+  choices:
+    female
+    male
+
+choice_list AppointmentStatus, closed
+  label.en       Appointment status
+  label.id       Status janji temu
+  definition.en  What became of an appointment.
+  choices:
+    booked
+    arrived
+    no_show
+    cancelled
+
+choice_list VisitType, closed
+  label.en       Visit type
+  label.id       Jenis kunjungan
+  definition.en  The kind of visit.
+  choices:
+    general
+    follow_up
+    emergency
+
+choice_list ClaimStatus, closed
+  label.en       Claim status
+  label.id       Status klaim
+  definition.en  Where a claim to a payer stands.
+  choices:
+    submitted
+    approved
+    partly_approved
+    rejected
+    paid
+
+choice_list StockDirection, closed
+  label.en       Stock direction
+  label.id       Arah mutasi
+  definition.en  Whether medicine goes into or out of stock.
+  choices:
+    stock_in
+    stock_out
+
+choice_list PaymentMethod, closed
+  label.en       Payment method
+  label.id       Cara bayar
+  definition.en  How a patient paid.
+  choices:
+    cash
+    debit_card
+    qris
+
+property clinic_name : text
+  label.en       Clinic name
+  label.id       Nama klinik
+  definition.en  The registered name of the clinic.
+  personal       no
+
+property specialty_name : text
+  label.en       Specialty name
+  label.id       Nama spesialisasi
+  definition.en  The name of a specialty.
+  personal       no
+
+property doctor_name : text
+  label.en       Doctor name
+  label.id       Nama dokter
+  definition.en  The full name of a doctor, with title.
+  personal       no
+
+property specialty : reference Specialty
+  label.en       Specialty
+  label.id       Spesialisasi
+  definition.en  The specialty of a doctor.
+  personal       no
+
+property license_number : text
+  label.en       License number
+  label.id       Nomor STR
+  definition.en  The doctor's registration number.
+  personal       no
+
+property consultation_fee : number (money, position)
+  label.en       Consultation fee
+  label.id       Tarif konsultasi
+  definition.en  What one consultation with a doctor costs.
+  personal       no
+
+property staff_name : text
+  label.en       Staff name
+  label.id       Nama staf
+  definition.en  The full name of a staff member.
+  personal       yes
+
+property staff_role : choice StaffRole
+  label.en       Staff role
+  label.id       Peran staf
+  definition.en  The job of a staff member.
+  personal       no
+
+property payer_name : text
+  label.en       Payer name
+  label.id       Nama penjamin
+  definition.en  The name of a payer.
+  personal       no
+
+property payer_type : choice PayerType
+  label.en       Payer type
+  label.id       Jenis penjamin
+  definition.en  The kind of payer.
+  personal       no
+
+property patient_name : text
+  label.en       Patient name
+  label.id       Nama pasien
+  definition.en  The full name of a patient.
+  personal       yes
+
+property medical_record_number : text
+  label.en       Medical record number
+  label.id       Nomor rekam medis
+  definition.en  The clinic's number of a patient's record.
+  personal       no
+
+property birth_date : date
+  label.en       Birth date
+  label.id       Tanggal lahir
+  definition.en  A patient's date of birth.
+  personal       yes
+
+property sex : choice Sex
+  label.en       Sex
+  label.id       Jenis kelamin
+  definition.en  A patient's sex as registered.
+  personal       yes
+
+property phone : text
+  label.en       Phone
+  label.id       Nomor telepon
+  definition.en  A patient's phone number.
+  personal       yes
+
+property payer : reference Payer
+  label.en       Payer
+  label.id       Penjamin
+  definition.en  Who pays for a patient's care, or for one bill.
+  personal       no
+
+property membership_number : text
+  label.en       Membership number
+  label.id       Nomor peserta
+  definition.en  A patient's number with its payer, such as the BPJS card number.
+  personal       yes
+
+property patient : reference Patient
+  label.en       Patient
+  label.id       Pasien
+  definition.en  The patient concerned.
+  personal       no
+
+property doctor : reference Doctor
+  label.en       Doctor
+  label.id       Dokter
+  definition.en  The doctor concerned.
+  personal       no
+
+property appointment_date : date
+  label.en       Appointment date
+  label.id       Tanggal janji temu
+  definition.en  The day of an appointment.
+  personal       no
+
+property appointment_status : choice AppointmentStatus
+  label.en       Appointment status
+  label.id       Status janji temu
+  definition.en  What became of an appointment.
+  personal       no
+
+property visit_date : date
+  label.en       Visit date
+  label.id       Tanggal kunjungan
+  definition.en  The day a patient was seen.
+  personal       no
+
+property appointment : reference Appointment
+  label.en       Appointment
+  label.id       Janji temu
+  definition.en  The appointment a visit came from; none for a walk-in.
+  personal       no
+
+property visit_type : choice VisitType
+  label.en       Visit type
+  label.id       Jenis kunjungan
+  definition.en  The kind of visit.
+  personal       no
+
+property chief_complaint : text
+  label.en       Chief complaint
+  label.id       Keluhan utama
+  definition.en  Why the patient came, in the patient's words.
+  personal       yes
+
+property clinical_notes : text
+  label.en       Clinical notes
+  label.id       Catatan klinis
+  definition.en  The doctor's notes of the examination, in free text.
+  personal       yes
+
+property visit : reference Visit
+  label.en       Visit
+  label.id       Kunjungan
+  definition.en  The visit something belongs to.
+  personal       no
+
+property icd10_code : text
+  label.en       ICD-10 code
+  label.id       Kode ICD-10
+  definition.en  The ICD-10 code of a diagnosis, such as E11 for type 2 diabetes.
+  personal       no
+
+property diagnosis_name : text
+  label.en       Diagnosis name
+  label.id       Nama diagnosis
+  definition.en  The name of a diagnosis.
+  personal       no
+
+property primary : yes_no
+  label.en       Primary
+  label.id       Diagnosis utama
+  definition.en  Whether this is the main diagnosis of the visit.
+  personal       yes
+
+property procedure_name : text
+  label.en       Procedure name
+  label.id       Nama tindakan
+  definition.en  The name of a procedure type.
+  personal       no
+
+property procedure_price : number (money, position)
+  label.en       Procedure price
+  label.id       Tarif tindakan
+  definition.en  What one procedure of this type costs.
+  personal       no
+
+property procedure_type : reference ProcedureType
+  label.en       Procedure type
+  label.id       Jenis tindakan
+  definition.en  The type of a procedure.
+  personal       no
+
+property medicine_name : text
+  label.en       Medicine name
+  label.id       Nama obat
+  definition.en  The name and strength of a medicine.
+  personal       no
+
+property medicine_price : number (money, position)
+  label.en       Medicine price
+  label.id       Harga obat
+  definition.en  The selling price of one unit of a medicine.
+  personal       no
+
+property reorder_point : number (position)
+  label.en       Reorder point
+  label.id       Stok minimum
+  definition.en  When stock falls below this number, the medicine should be ordered
+                 again.
+  personal       no
+
+property prescription_date : date
+  label.en       Prescription date
+  label.id       Tanggal resep
+  definition.en  The day a prescription was written.
+  personal       no
+
+property prescription : reference Prescription
+  label.en       Prescription
+  label.id       Resep
+  definition.en  The prescription a line belongs to.
+  personal       no
+
+property medicine : reference Medicine
+  label.en       Medicine
+  label.id       Obat
+  definition.en  The medicine concerned.
+  personal       no
+
+property quantity : number (position)
+  label.en       Quantity
+  label.id       Jumlah
+  definition.en  The number of units.
+  personal       no
+
+property instructions : text
+  label.en       Instructions
+  label.id       Aturan pakai
+  definition.en  How to take a medicine, such as three times a day after meals.
+  personal       no
+
+property direction : choice StockDirection
+  label.en       Direction
+  label.id       Arah mutasi
+  definition.en  Whether medicine goes into or out of stock.
+  personal       no
+
+property moved_quantity : number (no_direction)
+  label.en       Moved quantity
+  label.id       Jumlah mutasi
+  definition.en  Units moved; never negative, its direction given by the direction.
+  personal       no
+
+property movement_date : date
+  label.en       Movement date
+  label.id       Tanggal mutasi
+  definition.en  The day medicine moved.
+  personal       no
+
+property test_name : text
+  label.en       Test name
+  label.id       Nama pemeriksaan
+  definition.en  The name of a lab test type, such as fasting blood glucose.
+  personal       no
+
+property test_price : number (money, position)
+  label.en       Test price
+  label.id       Tarif pemeriksaan
+  definition.en  What one lab test of this type costs.
+  personal       no
+
+property result_unit : text
+  label.en       Result unit
+  label.id       Satuan hasil
+  definition.en  The unit a result is reported in, such as mg/dL.
+  personal       no
+
+property normal_low : number (position)
+  label.en       Normal low
+  label.id       Batas bawah normal
+  definition.en  The lowest normal value of a test.
+  personal       no
+
+property normal_high : number (position)
+  label.en       Normal high
+  label.id       Batas atas normal
+  definition.en  The highest normal value of a test.
+  personal       no
+
+property lab_test_type : reference LabTestType
+  label.en       Lab test type
+  label.id       Jenis pemeriksaan lab
+  definition.en  The type of a lab order.
+  personal       no
+
+property order_date : date
+  label.en       Order date
+  label.id       Tanggal permintaan
+  definition.en  The day a lab test was ordered.
+  personal       no
+
+property lab_order : reference LabOrder
+  label.en       Lab order
+  label.id       Permintaan lab
+  definition.en  The lab order a result belongs to.
+  personal       no
+
+property result_value : number (position)
+  label.en       Result value
+  label.id       Nilai hasil
+  definition.en  The measured value, in the test's result unit.
+  personal       yes
+
+property result_date : date
+  label.en       Result date
+  label.id       Tanggal hasil
+  definition.en  The day a result was ready.
+  personal       no
+
+property referred_to : text
+  label.en       Referred to
+  label.id       Dirujuk ke
+  definition.en  The hospital or specialist a patient is sent to.
+  personal       no
+
+property referral_reason : text
+  label.en       Referral reason
+  label.id       Alasan rujukan
+  definition.en  Why the patient is referred, in free text.
+  personal       yes
+
+property referral_date : date
+  label.en       Referral date
+  label.id       Tanggal rujukan
+  definition.en  The day of a referral.
+  personal       no
+
+property bill_date : date
+  label.en       Bill date
+  label.id       Tanggal tagihan
+  definition.en  The day a bill was issued.
+  personal       no
+
+property bill : reference Bill
+  label.en       Bill
+  label.id       Tagihan
+  definition.en  The bill something belongs to.
+  personal       no
+
+property line_description : text
+  label.en       Line description
+  label.id       Uraian
+  definition.en  What a bill line charges for.
+  personal       no
+
+property line_amount : number (money, position)
+  label.en       Line amount
+  label.id       Nominal
+  definition.en  The amount of a bill line.
+  personal       no
+
+property covered : yes_no
+  label.en       Covered by payer
+  label.id       Ditanggung penjamin
+  definition.en  Yes when the payer pays this line; no when the patient pays it.
+  personal       no
+
+property payment_date : date
+  label.en       Payment date
+  label.id       Tanggal bayar
+  definition.en  The day money was paid.
+  personal       no
+
+property amount : number (money, position)
+  label.en       Amount
+  label.id       Nominal
+  definition.en  An amount of money paid.
+  personal       no
+
+property method : choice PaymentMethod
+  label.en       Payment method
+  label.id       Cara bayar
+  definition.en  How a patient paid.
+  personal       no
+
+property claim_date : date
+  label.en       Claim date
+  label.id       Tanggal klaim
+  definition.en  The day a claim was sent to the payer.
+  personal       no
+
+property claimed_amount : number (money, position)
+  label.en       Claimed amount
+  label.id       Nilai diklaim
+  definition.en  What the clinic asked the payer to pay.
+  personal       no
+
+property approved_amount : number (money, position)
+  label.en       Approved amount
+  label.id       Nilai disetujui
+  definition.en  What the payer agreed to pay.
+  personal       no
+
+property claim_status : choice ClaimStatus
+  label.en       Claim status
+  label.id       Status klaim
+  definition.en  Where a claim stands.
+  personal       no
+
+property feedback_date : date
+  label.en       Feedback date
+  label.id       Tanggal umpan balik
+  definition.en  The day feedback was given.
+  personal       no
+
+property rating : number (position)
+  label.en       Rating
+  label.id       Nilai kepuasan
+  definition.en  The patient's rating, from 1 (bad) to 5 (very good).
+  personal       no
+
+property comment : text
+  label.en       Comment
+  label.id       Komentar
+  definition.en  What the patient wrote, in free text.
+  personal       no
+
+applies to Clinic:
+  clinic_name   required
+
+applies to Specialty:
+  specialty_name   required
+
+applies to Doctor:
+  doctor_name        required
+  specialty          required
+  license_number     required
+  consultation_fee   required
+
+applies to Staff:
+  staff_name   required
+  staff_role   required
+
+applies to Payer:
+  payer_name   required
+  payer_type   required
+
+applies to Patient:
+  patient_name            required
+  medical_record_number   required
+  birth_date              required
+  sex                     required
+  phone
+  payer                   required
+  membership_number
+
+applies to Appointment:
+  patient              required
+  doctor               required
+  appointment_date     required
+  appointment_status   required
+
+applies to Visit:
+  patient           required
+  doctor            required
+  visit_date        required
+  appointment
+  visit_type        required
+  chief_complaint
+  clinical_notes
+
+applies to Diagnosis:
+  visit            required
+  icd10_code       required
+  diagnosis_name   required
+  primary
+
+applies to ProcedureType:
+  procedure_name    required
+  procedure_price   required
+
+applies to Procedure:
+  visit            required
+  procedure_type   required
+  quantity         required
+
+applies to Medicine:
+  medicine_name    required
+  medicine_price   required
+  reorder_point
+
+applies to Prescription:
+  visit               required
+  prescription_date   required
+
+applies to PrescriptionLine:
+  prescription   required
+  medicine       required
+  quantity       required
+  instructions
+
+applies to MedicineMovement:
+  medicine         required
+  direction        required
+  moved_quantity   required
+  movement_date    required
+
+applies to LabTestType:
+  test_name     required
+  test_price    required
+  result_unit   required
+  normal_low
+  normal_high
+
+applies to LabOrder:
+  visit           required
+  lab_test_type   required
+  order_date      required
+
+applies to LabResult:
+  lab_order      required
+  result_value   required
+  result_date    required
+
+applies to Referral:
+  visit             required
+  referred_to       required
+  referral_reason
+  referral_date     required
+
+applies to Bill:
+  visit       required
+  bill_date   required
+  payer       required
+
+applies to BillLine:
+  bill               required
+  line_description   required
+  line_amount        required
+  covered
+
+applies to PatientPayment:
+  bill           required
+  payment_date   required
+  amount         required
+  method         required
+
+applies to PayerClaim:
+  bill              required
+  claim_date        required
+  claimed_amount    required
+  approved_amount
+  claim_status      required
+
+applies to Feedback:
+  patient         required
+  visit
+  feedback_date   required
+  rating          required
+  comment
+
+computed Patient.age : number (duration, position), closed
+  label.en       Age
+  label.id       Usia
+  definition.en  A patient's age in whole years.
+  personal       no
+  rule:
+    difference(this.birth_date, T, year)
+
+computed Visit.first_visit : yes_no, closed
+  label.en       First visit
+  label.id       Kunjungan pertama
+  definition.en  Yes when the patient had no earlier visit at the clinic.
+  personal       no
+  rule:
+    count(all(Visit, v: v.patient = this.patient and v.visit_date < this.visit_date)) = 0
+
+computed Bill.bill_total : number (money, increase), closed
+  label.en       Bill total
+  label.id       Total tagihan
+  definition.en  The sum of all lines of a bill.
+  personal       no
+  rule:
+    let k = all(BillLine, l: l.bill = this)
+    if count(k) = 0 then 0 IDR else sum(k, l: l.line_amount)
+
+computed Bill.payer_share : number (money, increase), closed
+  label.en       Payer share
+  label.id       Ditanggung penjamin
+  definition.en  The sum of the lines of a bill covered by its payer.
+  personal       no
+  rule:
+    let k = all(BillLine, l: l.bill = this and l.covered = yes)
+    if count(k) = 0 then 0 IDR else sum(k, l: l.line_amount)
+
+computed Bill.patient_share : number (money, increase), closed
+  label.en       Patient share
+  label.id       Dibayar pasien
+  definition.en  The part of a bill the patient pays: the total less the payer's share.
+  personal       no
+  rule:
+    this.bill_total − this.payer_share
+
+computed Bill.patient_paid : number (money, increase), closed
+  label.en       Paid by patient
+  label.id       Sudah dibayar pasien
+  definition.en  The sum of the patient's payments for a bill.
+  personal       no
+  rule:
+    let k = all(PatientPayment, p: p.bill = this)
+    if count(k) = 0 then 0 IDR else sum(k, p: p.amount)
+
+computed Bill.patient_outstanding : number (money, position), closed
+  label.en       Patient outstanding
+  label.id       Sisa bayar pasien
+  definition.en  What the patient still owes on a bill.
+  personal       no
+  rule:
+    this.patient_share − this.patient_paid
+
+computed PayerClaim.shortfall : number (money, position), closed
+  label.en       Shortfall
+  label.id       Selisih klaim
+  definition.en  What the payer did not approve: the claimed amount less the approved
+                 amount.
+  personal       no
+  rule:
+    if exists(this.approved_amount) then this.claimed_amount − this.approved_amount else 0 IDR
+
+computed LabResult.abnormal : yes_no, closed
+  label.en       Abnormal
+  label.id       Di luar normal
+  definition.en  Yes when the result is below the normal low or above the normal high
+                 of its test.
+  personal       no
+  rule:
+    let t = this.lab_order.lab_test_type
+    (exists(t.normal_low) and this.result_value < t.normal_low) or (exists(t.normal_high) and this.result_value > t.normal_high)
+
+computed Medicine.stock : number (position), closed
+  label.en       Stock
+  label.id       Stok obat
+  definition.en  Units in the pharmacy: movements in less movements out.
+  personal       no
+  rule:
+    sum(all(MedicineMovement, m: m.medicine = this and m.direction = stock_in), m: m.moved_quantity)
+    − sum(all(MedicineMovement, m: m.medicine = this and m.direction = stock_out), m: m.moved_quantity)
+
+computed Medicine.below_minimum : yes_no, closed
+  label.en       Below minimum
+  label.id       Di bawah stok minimum
+  definition.en  Yes when the stock is below the reorder point.
+  personal       no
+  rule:
+    exists(this.reorder_point) and this.stock < this.reorder_point
+
+computed Doctor.visits_in(period) : number (position), closed
+  label.en       Visits in a period
+  label.id       Jumlah kunjungan dalam periode
+  definition.en  The number of visits a doctor saw, dated in the period.
+  personal       no
+  rule:
+    count(all(Visit, v: v.doctor = this and v.visit_date in period))

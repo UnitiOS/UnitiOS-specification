@@ -18,7 +18,7 @@
 | The load map | **Decided here:** [below](#load-map) |
 | Minimal mechanical tests | Those of [§6](../../6-implementation.md#testing): the standard's conformance cases, the system's conformance suite with its reference judge (D-132, D-135), the compiler's three tiers (D-127, D-133), and the fingerprint test — every set ever used compiled again, identical (D-63, point 7). **Nothing is added** |
 
-**Two open points of the format, decided** ([the module text format](12-module-text-format.md)): units are spelled as the notation spells them, confirmed; two lists whose order means nothing — the bridges of a card, the facts a call records — are kept as written, an exception to principle 5 named openly. The third point, the view for agents, stays with part D (Q-03).
+**Two open points of the format, decided** ([the module text format](12-module-text-format.md)): units are spelled as the notation spells them, confirmed; two lists whose order means nothing — the bridges of a card, the facts a call records — are kept as written, an exception to principle 5 named openly. The third point, the view for agents, stays with part D (Q-03). *Decided by D-202:* a map and cards ([C6](../c6-doors-in.md#the-form-of-the-model-for-agents)).
 
 **A gap decided:** a proposal keeps its proposed facts as facts of their properties, never as one block of text, so that the personal mark and redaction reach them ([base modules](11-base-modules.md#base-modules-the-application-and-the-birth-package); found by D-98, case 6).
 

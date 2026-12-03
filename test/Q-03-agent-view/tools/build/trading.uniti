@@ -1,0 +1,925 @@
+module nusantara/trading@v1
+
+concept Company
+  label.en       Company
+  label.id       Perusahaan
+  definition.en  The organisation itself: Nusantara Outdoor, a distributor of camping
+                 and outdoor gear to shops, resellers, and companies.
+
+concept Branch
+  label.en       Branch
+  label.id       Cabang
+  definition.en  An office of the company in one city, with its own sales team.
+
+concept Warehouse
+  label.en       Warehouse
+  label.id       Gudang
+  definition.en  A place where goods are stored, belonging to one branch.
+
+concept Employee
+  label.en       Employee
+  label.id       Karyawan
+  definition.en  A person employed by the company.
+
+concept Customer
+  label.en       Customer
+  label.id       Pelanggan
+  definition.en  A business or person that buys from the company.
+
+concept Supplier
+  label.en       Supplier
+  label.id       Pemasok
+  definition.en  A business the company buys goods from.
+
+concept ItemCategory
+  label.en       Item category
+  label.id       Kategori barang
+  definition.en  A group of similar items, such as tents or backpacks.
+
+concept Item
+  label.en       Item
+  label.id       Barang
+  definition.en  A product the company buys and sells, identified by its SKU.
+
+concept SalesOrder
+  label.en       Sales order
+  label.id       Pesanan penjualan
+  definition.en  A customer's request to buy items, before delivery and invoicing.
+
+concept SalesOrderLine
+  label.en       Sales order line
+  label.id       Baris pesanan penjualan
+  definition.en  One item ordered in a sales order, with its quantity and price.
+
+concept Delivery
+  label.en       Delivery
+  label.id       Pengiriman
+  definition.en  Goods of a sales order shipped from a warehouse to the customer.
+
+concept SalesInvoice
+  label.en       Sales invoice
+  label.id       Faktur penjualan
+  definition.en  A bill sent to a customer for goods sold. Sales are counted when
+                 invoiced.
+
+concept SalesInvoiceLine
+  label.en       Sales invoice line
+  label.id       Baris faktur penjualan
+  definition.en  One item billed in a sales invoice.
+
+concept CustomerPayment
+  label.en       Customer payment
+  label.id       Pembayaran pelanggan
+  definition.en  Money received from a customer for one sales invoice.
+
+concept SalesReturn
+  label.en       Sales return
+  label.id       Retur penjualan
+  definition.en  Goods sent back by a customer after invoicing, with the money refunded
+                 or credited.
+
+concept PurchaseOrder
+  label.en       Purchase order
+  label.id       Pesanan pembelian
+  definition.en  An order the company sends to a supplier.
+
+concept PurchaseOrderLine
+  label.en       Purchase order line
+  label.id       Baris pesanan pembelian
+  definition.en  One item ordered from a supplier, with its quantity and cost.
+
+concept GoodsReceipt
+  label.en       Goods receipt
+  label.id       Penerimaan barang
+  definition.en  Goods of a purchase order received into a warehouse.
+
+concept GoodsReceiptLine
+  label.en       Goods receipt line
+  label.id       Baris penerimaan barang
+  definition.en  One item received in a goods receipt.
+
+concept SupplierInvoice
+  label.en       Supplier invoice
+  label.id       Faktur pemasok
+  definition.en  A bill from a supplier for a purchase order.
+
+concept SupplierPayment
+  label.en       Supplier payment
+  label.id       Pembayaran ke pemasok
+  definition.en  Money paid to a supplier for one supplier invoice.
+
+concept StockMovement
+  label.en       Stock movement
+  label.id       Mutasi stok
+  definition.en  Goods going into or out of a warehouse: receipts, deliveries, returns,
+                 transfers, and corrections.
+
+concept StockCount
+  label.en       Stock count
+  label.id       Stok opname
+  definition.en  A physical count of one item in one warehouse on one day.
+
+concept Complaint
+  label.en       Complaint
+  label.id       Keluhan
+  definition.en  A complaint from a customer, written down by staff in the customer's
+                 words.
+
+choice_list Position, closed
+  label.en       Position
+  label.id       Jabatan
+  definition.en  The job of an employee.
+  choices:
+    sales_staff
+    warehouse_staff
+    finance_staff
+    branch_manager
+    director
+
+choice_list CustomerType, closed
+  label.en       Customer type
+  label.id       Jenis pelanggan
+  definition.en  The kind of customer.
+  choices:
+    retail_shop
+    reseller
+    corporate
+    government
+
+choice_list OrderStatus, closed
+  label.en       Order status
+  label.id       Status pesanan
+  definition.en  Where a sales order or purchase order stands.
+  choices:
+    draft
+    approved
+    delivered
+    cancelled
+
+choice_list PaymentMethod, closed
+  label.en       Payment method
+  label.id       Cara bayar
+  definition.en  How money was paid.
+  choices:
+    bank_transfer
+    cash
+    giro
+
+choice_list MovementKind, closed
+  label.en       Movement kind
+  label.id       Jenis mutasi
+  definition.en  Whether goods go into or out of a warehouse.
+  choices:
+    inbound
+    outbound
+
+choice_list ComplaintCategory, closed
+  label.en       Complaint category
+  label.id       Kategori keluhan
+  definition.en  The main subject of a complaint, chosen by staff.
+  choices:
+    product_quality
+    late_delivery
+    wrong_item
+    price
+    service
+
+property company_name : text
+  label.en       Company name
+  label.id       Nama perusahaan
+  definition.en  The registered name of the company.
+  personal       no
+
+property vat_rate : number (position)
+  label.en       VAT rate
+  label.id       Tarif PPN
+  definition.en  The rate of value-added tax charged on sales, as a fraction: 11% is
+                 0.11.
+  personal       no
+
+property branch_name : text
+  label.en       Branch name
+  label.id       Nama cabang
+  definition.en  The name of a branch.
+  personal       no
+
+property city : text
+  label.en       City
+  label.id       Kota
+  definition.en  The city where a branch, customer, or supplier is.
+  personal       no
+
+property warehouse_name : text
+  label.en       Warehouse name
+  label.id       Nama gudang
+  definition.en  The name of a warehouse.
+  personal       no
+
+property branch : reference Branch
+  label.en       Branch
+  label.id       Cabang
+  definition.en  The branch something belongs to.
+  personal       no
+
+property employee_name : text
+  label.en       Employee name
+  label.id       Nama karyawan
+  definition.en  The full name of an employee.
+  personal       yes
+
+property position : choice Position
+  label.en       Position
+  label.id       Jabatan
+  definition.en  The job of an employee.
+  personal       no
+
+property monthly_sales_target : number (money, position)
+  label.en       Monthly sales target
+  label.id       Target penjualan bulanan
+  definition.en  The net sales a salesperson is expected to invoice in one calendar
+                 month.
+  personal       no
+
+property customer_name : text
+  label.en       Customer name
+  label.id       Nama pelanggan
+  definition.en  The name of a customer.
+  personal       no
+
+property customer_type : choice CustomerType
+  label.en       Customer type
+  label.id       Jenis pelanggan
+  definition.en  The kind of customer.
+  personal       no
+
+property salesperson : reference Employee
+  label.en       Salesperson
+  label.id       Sales
+  definition.en  The employee who looks after a customer and is credited with its
+                 sales.
+  personal       no
+
+property credit_limit : number (money, position)
+  label.en       Credit limit
+  label.id       Batas kredit
+  definition.en  The most a customer may owe the company at one time.
+  personal       no
+
+property payment_terms : number (duration, position)
+  label.en       Payment terms
+  label.id       Termin pembayaran
+  definition.en  How long after the invoice date payment is due, for example 30 days.
+  personal       no
+
+property supplier_name : text
+  label.en       Supplier name
+  label.id       Nama pemasok
+  definition.en  The name of a supplier.
+  personal       no
+
+property category_name : text
+  label.en       Category name
+  label.id       Nama kategori
+  definition.en  The name of an item category.
+  personal       no
+
+property sku : text
+  label.en       SKU
+  label.id       Kode barang
+  definition.en  The company's own code of an item.
+  personal       no
+
+property item_name : text
+  label.en       Item name
+  label.id       Nama barang
+  definition.en  The name of an item.
+  personal       no
+
+property category : reference ItemCategory
+  label.en       Category
+  label.id       Kategori
+  definition.en  The category of an item.
+  personal       no
+
+property list_price : number (money, position)
+  label.en       List price
+  label.id       Harga jual
+  definition.en  The usual selling price of one unit, before discount and VAT.
+  personal       no
+
+property purchase_price : number (money, position)
+  label.en       Purchase price
+  label.id       Harga beli
+  definition.en  The usual cost of one unit from the supplier, before VAT.
+  personal       no
+
+property reorder_point : number (position)
+  label.en       Reorder point
+  label.id       Titik pesan ulang
+  definition.en  When stock on hand falls below this number, the item should be ordered
+                 again.
+  personal       no
+
+property preferred_supplier : reference Supplier
+  label.en       Preferred supplier
+  label.id       Pemasok utama
+  definition.en  The supplier an item is usually bought from.
+  personal       no
+
+property order_number : text
+  label.en       Order number
+  label.id       Nomor pesanan
+  definition.en  The number of a sales order.
+  personal       no
+
+property customer : reference Customer
+  label.en       Customer
+  label.id       Pelanggan
+  definition.en  The customer something belongs to.
+  personal       no
+
+property order_date : date
+  label.en       Order date
+  label.id       Tanggal pesanan
+  definition.en  The day a sales order or purchase order was made.
+  personal       no
+
+property status : choice OrderStatus
+  label.en       Status
+  label.id       Status
+  definition.en  Where an order stands.
+  personal       no
+
+property order : reference SalesOrder
+  label.en       Sales order
+  label.id       Pesanan penjualan
+  definition.en  The sales order something belongs to.
+  personal       no
+
+property item : reference Item
+  label.en       Item
+  label.id       Barang
+  definition.en  The item concerned.
+  personal       no
+
+property quantity : number (position)
+  label.en       Quantity
+  label.id       Jumlah
+  definition.en  The number of units.
+  personal       no
+
+property unit_price : number (money, position)
+  label.en       Unit price
+  label.id       Harga satuan
+  definition.en  The selling price of one unit on this line, before discount and VAT.
+  personal       no
+
+property discount_rate : number (position)
+  label.en       Discount rate
+  label.id       Persentase diskon
+  definition.en  The discount on a line, as a fraction: 5% is 0.05. No value means no
+                 discount.
+  personal       no
+
+property delivery_number : text
+  label.en       Delivery number
+  label.id       Nomor surat jalan
+  definition.en  The number of the delivery note.
+  personal       no
+
+property delivery_date : date
+  label.en       Delivery date
+  label.id       Tanggal kirim
+  definition.en  The day goods left the warehouse.
+  personal       no
+
+property warehouse : reference Warehouse
+  label.en       Warehouse
+  label.id       Gudang
+  definition.en  The warehouse concerned.
+  personal       no
+
+property courier_name : text
+  label.en       Courier
+  label.id       Ekspedisi
+  definition.en  The name of the courier or driver.
+  personal       no
+
+property invoice_number : text
+  label.en       Invoice number
+  label.id       Nomor faktur
+  definition.en  The number of a sales invoice.
+  personal       no
+
+property invoice_date : date
+  label.en       Invoice date
+  label.id       Tanggal faktur
+  definition.en  The day an invoice was issued. Sales count in the month of this date.
+  personal       no
+
+property due_date : date
+  label.en       Due date
+  label.id       Jatuh tempo
+  definition.en  The last day for paying an invoice.
+  personal       no
+
+property invoice : reference SalesInvoice
+  label.en       Sales invoice
+  label.id       Faktur penjualan
+  definition.en  The sales invoice something belongs to.
+  personal       no
+
+property payment_date : date
+  label.en       Payment date
+  label.id       Tanggal bayar
+  definition.en  The day money was received or paid.
+  personal       no
+
+property amount : number (money, position)
+  label.en       Amount
+  label.id       Nominal
+  definition.en  An amount of money paid or billed.
+  personal       no
+
+property method : choice PaymentMethod
+  label.en       Payment method
+  label.id       Cara bayar
+  definition.en  How money was paid.
+  personal       no
+
+property return_date : date
+  label.en       Return date
+  label.id       Tanggal retur
+  definition.en  The day returned goods arrived.
+  personal       no
+
+property return_reason : text
+  label.en       Return reason
+  label.id       Alasan retur
+  definition.en  Why the customer returned the goods, in free text.
+  personal       no
+
+property refund_amount : number (money, position)
+  label.en       Refund amount
+  label.id       Nilai retur
+  definition.en  The money refunded or credited to the customer for a return, VAT
+                 included.
+  personal       no
+
+property po_number : text
+  label.en       PO number
+  label.id       Nomor PO
+  definition.en  The number of a purchase order.
+  personal       no
+
+property supplier : reference Supplier
+  label.en       Supplier
+  label.id       Pemasok
+  definition.en  The supplier concerned.
+  personal       no
+
+property purchase_order : reference PurchaseOrder
+  label.en       Purchase order
+  label.id       Pesanan pembelian
+  definition.en  The purchase order something belongs to.
+  personal       no
+
+property unit_cost : number (money, position)
+  label.en       Unit cost
+  label.id       Harga beli satuan
+  definition.en  The cost of one unit on a purchase order line, before VAT.
+  personal       no
+
+property receipt_number : text
+  label.en       Receipt number
+  label.id       Nomor penerimaan
+  definition.en  The number of a goods receipt.
+  personal       no
+
+property receipt_date : date
+  label.en       Receipt date
+  label.id       Tanggal terima
+  definition.en  The day goods were received.
+  personal       no
+
+property goods_receipt : reference GoodsReceipt
+  label.en       Goods receipt
+  label.id       Penerimaan barang
+  definition.en  The goods receipt a line belongs to.
+  personal       no
+
+property supplier_invoice_number : text
+  label.en       Supplier invoice number
+  label.id       Nomor faktur pemasok
+  definition.en  The supplier's own number of its invoice.
+  personal       no
+
+property supplier_invoice : reference SupplierInvoice
+  label.en       Supplier invoice
+  label.id       Faktur pemasok
+  definition.en  The supplier invoice a payment is for.
+  personal       no
+
+property movement_kind : choice MovementKind
+  label.en       Movement kind
+  label.id       Jenis mutasi
+  definition.en  Whether goods go into or out of the warehouse.
+  personal       no
+
+property movement_quantity : number (no_direction)
+  label.en       Movement quantity
+  label.id       Jumlah mutasi
+  definition.en  The number of units moved; never negative, its direction given by the
+                 movement kind.
+  personal       no
+
+property movement_date : date
+  label.en       Movement date
+  label.id       Tanggal mutasi
+  definition.en  The day goods moved.
+  personal       no
+
+property movement_note : text
+  label.en       Movement note
+  label.id       Keterangan mutasi
+  definition.en  Why goods moved, in free text: a delivery, a receipt, a transfer,
+                 damage, a correction.
+  personal       no
+
+property count_date : date
+  label.en       Count date
+  label.id       Tanggal opname
+  definition.en  The day of a stock count.
+  personal       no
+
+property counted_quantity : number (position)
+  label.en       Counted quantity
+  label.id       Jumlah hasil opname
+  definition.en  The number of units found by counting.
+  personal       no
+
+property complaint_date : date
+  label.en       Complaint date
+  label.id       Tanggal keluhan
+  definition.en  The day a complaint was received.
+  personal       no
+
+property complaint_category : choice ComplaintCategory
+  label.en       Complaint category
+  label.id       Kategori keluhan
+  definition.en  The main subject of a complaint.
+  personal       no
+
+property description : text
+  label.en       Description
+  label.id       Uraian
+  definition.en  What the customer said, written down in free text.
+  personal       no
+
+property resolved : yes_no
+  label.en       Resolved
+  label.id       Selesai
+  definition.en  Whether a complaint has been resolved.
+  personal       no
+
+applies to Company:
+  company_name   required
+  vat_rate       required
+
+applies to Branch:
+  branch_name   required
+  city          required
+
+applies to Warehouse:
+  warehouse_name   required
+  branch           required
+
+applies to Employee:
+  employee_name          required
+  position               required
+  branch                 required
+  monthly_sales_target
+
+applies to Customer:
+  customer_name   required
+  customer_type   required
+  city
+  salesperson     required
+  credit_limit
+  payment_terms   required
+
+applies to Supplier:
+  supplier_name   required
+  city
+  payment_terms   required
+
+applies to ItemCategory:
+  category_name   required
+
+applies to Item:
+  sku                  required
+  item_name            required
+  category             required
+  list_price           required
+  purchase_price
+  reorder_point
+  preferred_supplier
+
+applies to SalesOrder:
+  order_number   required
+  customer       required
+  order_date     required
+  status         required
+
+applies to SalesOrderLine:
+  order           required
+  item            required
+  quantity        required
+  unit_price      required
+  discount_rate
+
+applies to Delivery:
+  delivery_number   required
+  order             required
+  delivery_date     required
+  warehouse         required
+  courier_name
+
+applies to SalesInvoice:
+  invoice_number   required
+  customer         required
+  order
+  invoice_date     required
+  due_date         required
+
+applies to SalesInvoiceLine:
+  invoice         required
+  item            required
+  quantity        required
+  unit_price      required
+  discount_rate
+
+applies to CustomerPayment:
+  invoice        required
+  payment_date   required
+  amount         required
+  method         required
+
+applies to SalesReturn:
+  invoice         required
+  item            required
+  quantity        required
+  return_date     required
+  return_reason
+  refund_amount   required
+
+applies to PurchaseOrder:
+  po_number    required
+  supplier     required
+  order_date   required
+  status       required
+
+applies to PurchaseOrderLine:
+  purchase_order   required
+  item             required
+  quantity         required
+  unit_cost        required
+
+applies to GoodsReceipt:
+  receipt_number   required
+  purchase_order   required
+  receipt_date     required
+  warehouse        required
+
+applies to GoodsReceiptLine:
+  goods_receipt   required
+  item            required
+  quantity        required
+
+applies to SupplierInvoice:
+  supplier_invoice_number   required
+  supplier                  required
+  purchase_order
+  invoice_date              required
+  due_date                  required
+  amount                    required
+
+applies to SupplierPayment:
+  supplier_invoice   required
+  payment_date       required
+  amount             required
+  method             required
+
+applies to StockMovement:
+  item                required
+  warehouse           required
+  movement_kind       required
+  movement_quantity   required
+  movement_date       required
+  movement_note
+
+applies to StockCount:
+  item               required
+  warehouse          required
+  count_date         required
+  counted_quantity   required
+
+applies to Complaint:
+  customer             required
+  item
+  complaint_date       required
+  complaint_category   required
+  description          required
+  resolved
+
+computed SalesOrderLine.line_amount : number (money, increase), closed
+  label.en       Line amount
+  label.id       Nilai baris
+  definition.en  Quantity times unit price, less the discount, before VAT.
+  personal       no
+  rule:
+    this.quantity × this.unit_price × (1 − (if exists(this.discount_rate) then this.discount_rate else 0))
+
+computed SalesOrder.order_total : number (money, increase), closed
+  label.en       Order total
+  label.id       Total pesanan
+  definition.en  The sum of the line amounts of a sales order, before VAT.
+  personal       no
+  rule:
+    let k = all(SalesOrderLine, l: l.order = this)
+    if count(k) = 0 then 0 IDR else sum(k, l: l.line_amount)
+
+computed SalesInvoiceLine.gross_amount : number (money, increase), closed
+  label.en       Gross amount
+  label.id       Nilai kotor
+  definition.en  Quantity times unit price, before discount and VAT.
+  personal       no
+  rule:
+    this.quantity × this.unit_price
+
+computed SalesInvoiceLine.discount_amount : number (money, increase), closed
+  label.en       Discount amount
+  label.id       Nilai diskon
+  definition.en  The gross amount times the discount rate.
+  personal       no
+  rule:
+    if exists(this.discount_rate) then this.gross_amount × this.discount_rate else 0 IDR
+
+computed SalesInvoiceLine.net_amount : number (money, increase), closed
+  label.en       Net amount
+  label.id       Nilai bersih
+  definition.en  The gross amount less the discount, before VAT.
+  personal       no
+  rule:
+    this.gross_amount − this.discount_amount
+
+computed SalesInvoice.gross_sales : number (money, increase), closed
+  label.en       Gross sales
+  label.id       Penjualan kotor
+  definition.en  The sum of the gross amounts of an invoice's lines: before discount
+                 and VAT.
+  personal       no
+  rule:
+    let k = all(SalesInvoiceLine, l: l.invoice = this)
+    if count(k) = 0 then 0 IDR else sum(k, l: l.gross_amount)
+
+computed SalesInvoice.discount_total : number (money, increase), closed
+  label.en       Discount total
+  label.id       Total diskon
+  definition.en  The sum of the discounts of an invoice's lines.
+  personal       no
+  rule:
+    let k = all(SalesInvoiceLine, l: l.invoice = this)
+    if count(k) = 0 then 0 IDR else sum(k, l: l.discount_amount)
+
+computed SalesInvoice.net_sales : number (money, increase), closed
+  label.en       Net sales
+  label.id       Penjualan bersih
+  definition.en  Gross sales less discounts, before VAT. The company's sales figures
+                 are net sales.
+  personal       no
+  rule:
+    this.gross_sales − this.discount_total
+
+computed SalesInvoice.vat_amount : number (money, increase), closed
+  label.en       VAT amount
+  label.id       Nilai PPN
+  definition.en  Net sales times the company's VAT rate.
+  personal       no
+  rule:
+    this.net_sales × single(all(Company)).vat_rate
+
+computed SalesInvoice.total_due : number (money, increase), closed
+  label.en       Total due
+  label.id       Total tagihan
+  definition.en  What the customer must pay: net sales plus VAT.
+  personal       no
+  rule:
+    this.net_sales + this.vat_amount
+
+computed SalesInvoice.amount_paid : number (money, increase), closed
+  label.en       Amount paid
+  label.id       Sudah dibayar
+  definition.en  The sum of the customer's payments for an invoice.
+  personal       no
+  rule:
+    let k = all(CustomerPayment, p: p.invoice = this)
+    if count(k) = 0 then 0 IDR else sum(k, p: p.amount)
+
+computed SalesInvoice.amount_returned : number (money, increase), closed
+  label.en       Amount returned
+  label.id       Nilai retur
+  definition.en  The sum of the refunds of returns against an invoice.
+  personal       no
+  rule:
+    let k = all(SalesReturn, r: r.invoice = this)
+    if count(k) = 0 then 0 IDR else sum(k, r: r.refund_amount)
+
+computed SalesInvoice.outstanding : number (money, position), closed
+  label.en       Outstanding
+  label.id       Sisa tagihan
+  definition.en  What the customer still owes on an invoice: total due less payments
+                 and returns.
+  personal       no
+  rule:
+    this.total_due − this.amount_paid − this.amount_returned
+
+computed SalesInvoice.overdue : yes_no, closed
+  label.en       Overdue
+  label.id       Lewat jatuh tempo
+  definition.en  Yes when the due date has passed and something is still owed.
+  personal       no
+  rule:
+    T > this.due_date and this.outstanding > 0 IDR
+
+computed Customer.receivable : number (money, position), closed
+  label.en       Receivable
+  label.id       Piutang
+  definition.en  The sum of what a customer still owes on all its invoices.
+  personal       no
+  rule:
+    let k = all(SalesInvoice, i: i.customer = this)
+    if count(k) = 0 then 0 IDR else sum(k, i: i.outstanding)
+
+computed Customer.over_credit_limit : yes_no, closed
+  label.en       Over credit limit
+  label.id       Melebihi batas kredit
+  definition.en  Yes when the receivable is above the credit limit.
+  personal       no
+  rule:
+    exists(this.credit_limit) and this.receivable > this.credit_limit
+
+computed Employee.net_sales_in(period) : number (money, increase), closed
+  label.en       Net sales in a period
+  label.id       Penjualan bersih dalam periode
+  definition.en  The net sales of the invoices, dated in the period, of the customers a
+                 salesperson looks after.
+  personal       no
+  rule:
+    let k = all(SalesInvoice, i: i.customer.salesperson = this and i.invoice_date in period)
+    if count(k) = 0 then 0 IDR else sum(k, i: i.net_sales)
+
+computed Item.on_hand : number (position), closed
+  label.en       On hand
+  label.id       Stok tersedia
+  definition.en  Units in all warehouses: inbound movements less outbound movements.
+  personal       no
+  rule:
+    sum(all(StockMovement, m: m.item = this and m.movement_kind = inbound), m: m.movement_quantity)
+    − sum(all(StockMovement, m: m.item = this and m.movement_kind = outbound), m: m.movement_quantity)
+
+computed Item.on_hand_in(place) : number (position), closed
+  label.en       On hand in a warehouse
+  label.id       Stok di gudang
+  definition.en  Units in one warehouse: inbound less outbound movements there.
+  personal       no
+  rule:
+    sum(all(StockMovement, m: m.item = this and m.warehouse = place and m.movement_kind = inbound), m: m.movement_quantity)
+    − sum(all(StockMovement, m: m.item = this and m.warehouse = place and m.movement_kind = outbound), m: m.movement_quantity)
+
+computed Item.below_reorder_point : yes_no, closed
+  label.en       Below reorder point
+  label.id       Di bawah titik pesan ulang
+  definition.en  Yes when units on hand are fewer than the reorder point.
+  personal       no
+  rule:
+    exists(this.reorder_point) and this.on_hand < this.reorder_point
+
+computed PurchaseOrder.po_total : number (money, increase), closed
+  label.en       PO total
+  label.id       Total PO
+  definition.en  The sum of quantity times unit cost over the lines of a purchase
+                 order, before VAT.
+  personal       no
+  rule:
+    let k = all(PurchaseOrderLine, l: l.purchase_order = this)
+    if count(k) = 0 then 0 IDR else sum(k, l: l.quantity × l.unit_cost)
+
+computed SupplierInvoice.payable : number (money, position), closed
+  label.en       Payable
+  label.id       Utang
+  definition.en  What the company still owes a supplier on an invoice.
+  personal       no
+  rule:
+    let k = all(SupplierPayment, p: p.supplier_invoice = this)
+    this.amount − (if count(k) = 0 then 0 IDR else sum(k, p: p.amount))

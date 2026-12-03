@@ -1,0 +1,2745 @@
+{
+  "applies_to": {
+    "Adjuster": {
+      "adjuster_name": {
+        "required": true
+      }
+    },
+    "Agent": {
+      "agent_code": {
+        "required": true
+      },
+      "agent_name": {
+        "required": true
+      },
+      "branch": {
+        "required": true
+      },
+      "commission_rate": {
+        "required": true
+      }
+    },
+    "Benefit": {
+      "annual_limit": {
+        "required": true
+      },
+      "benefit_name": {
+        "required": true
+      },
+      "product": {
+        "required": true
+      }
+    },
+    "Branch": {
+      "branch_name": {
+        "required": true
+      },
+      "city": {
+        "required": true
+      }
+    },
+    "Cancellation": {
+      "cancellation_date": {
+        "required": true
+      },
+      "cancellation_reason": {},
+      "policy": {
+        "required": true
+      },
+      "refund_amount": {}
+    },
+    "Claim": {
+      "claim_date": {
+        "required": true
+      },
+      "claim_number": {
+        "required": true
+      },
+      "claim_status": {
+        "required": true
+      },
+      "incident_date": {
+        "required": true
+      },
+      "insured_person": {},
+      "loss_description": {},
+      "policy": {
+        "required": true
+      },
+      "provider": {}
+    },
+    "ClaimAssessment": {
+      "adjuster": {
+        "required": true
+      },
+      "approved_amount": {
+        "required": true
+      },
+      "assessment_date": {
+        "required": true
+      },
+      "assessment_notes": {},
+      "claim": {
+        "required": true
+      }
+    },
+    "ClaimItem": {
+      "benefit": {
+        "required": true
+      },
+      "claim": {
+        "required": true
+      },
+      "claimed_amount": {
+        "required": true
+      }
+    },
+    "ClaimPayment": {
+      "amount": {
+        "required": true
+      },
+      "claim": {
+        "required": true
+      },
+      "payment_date": {
+        "required": true
+      }
+    },
+    "Complaint": {
+      "channel": {
+        "required": true
+      },
+      "claim": {},
+      "complaint_date": {
+        "required": true
+      },
+      "complaint_text": {
+        "required": true
+      },
+      "policyholder": {
+        "required": true
+      }
+    },
+    "Endorsement": {
+      "change_description": {
+        "required": true
+      },
+      "endorsement_date": {
+        "required": true
+      },
+      "policy": {
+        "required": true
+      },
+      "premium_change": {}
+    },
+    "InsuredPerson": {
+      "birth_date": {
+        "required": true
+      },
+      "insured_name": {
+        "required": true
+      },
+      "policyholder": {
+        "required": true
+      }
+    },
+    "Insurer": {
+      "insurer_name": {
+        "required": true
+      }
+    },
+    "Policy": {
+      "agent": {
+        "required": true
+      },
+      "end_date": {
+        "required": true
+      },
+      "payment_frequency": {
+        "required": true
+      },
+      "policy_number": {
+        "required": true
+      },
+      "policy_status": {
+        "required": true
+      },
+      "policyholder": {
+        "required": true
+      },
+      "product": {
+        "required": true
+      },
+      "start_date": {
+        "required": true
+      }
+    },
+    "PolicyMember": {
+      "insured_person": {
+        "required": true
+      },
+      "policy": {
+        "required": true
+      }
+    },
+    "Policyholder": {
+      "city": {},
+      "holder_name": {
+        "required": true
+      },
+      "holder_type": {
+        "required": true
+      }
+    },
+    "PremiumBill": {
+      "bill_date": {
+        "required": true
+      },
+      "due_date": {
+        "required": true
+      },
+      "policy": {
+        "required": true
+      },
+      "premium_amount": {
+        "required": true
+      }
+    },
+    "PremiumPayment": {
+      "amount": {
+        "required": true
+      },
+      "payment_date": {
+        "required": true
+      },
+      "premium_bill": {
+        "required": true
+      }
+    },
+    "Product": {
+      "line_of_business": {
+        "required": true
+      },
+      "product_name": {
+        "required": true
+      }
+    },
+    "Provider": {
+      "city": {},
+      "in_network": {
+        "required": true
+      },
+      "provider_name": {
+        "required": true
+      },
+      "provider_type": {
+        "required": true
+      }
+    },
+    "Vehicle": {
+      "make_and_model": {
+        "required": true
+      },
+      "plate_number": {
+        "required": true
+      },
+      "policy": {
+        "required": true
+      },
+      "year_built": {}
+    }
+  },
+  "content": {
+    "Adjuster": {
+      "definition": {
+        "en": "An employee who assesses claims."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Adjuster",
+        "id": "Penilai klaim"
+      }
+    },
+    "Agent": {
+      "definition": {
+        "en": "A person who sells the insurer's policies and earns commission on premiums paid."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Agent",
+        "id": "Agen"
+      }
+    },
+    "Benefit": {
+      "definition": {
+        "en": "What a product pays for, with its yearly limit, such as inpatient care or own damage."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Benefit",
+        "id": "Manfaat"
+      }
+    },
+    "Branch": {
+      "definition": {
+        "en": "An office of the insurer in one city."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Branch",
+        "id": "Cabang"
+      }
+    },
+    "Cancellation": {
+      "definition": {
+        "en": "A policy ended before its end date, with any premium refunded."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Cancellation",
+        "id": "Pembatalan polis"
+      }
+    },
+    "Channel": {
+      "choices": [
+        "call_center",
+        "email",
+        "branch_office"
+      ],
+      "definition": {
+        "en": "How a complaint came in."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Channel",
+        "id": "Saluran"
+      }
+    },
+    "Claim": {
+      "definition": {
+        "en": "A request to be paid under a policy for one loss."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Claim",
+        "id": "Klaim"
+      }
+    },
+    "ClaimAssessment": {
+      "definition": {
+        "en": "An adjuster's decision on how much of a claim is approved."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Claim assessment",
+        "id": "Penilaian klaim"
+      }
+    },
+    "ClaimItem": {
+      "definition": {
+        "en": "One benefit claimed in a claim, with the amount asked."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Claim item",
+        "id": "Rincian klaim"
+      }
+    },
+    "ClaimPayment": {
+      "definition": {
+        "en": "Money paid out for an approved claim."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Claim payment",
+        "id": "Pembayaran klaim"
+      }
+    },
+    "ClaimStatus": {
+      "choices": [
+        "submitted",
+        "under_review",
+        "approved",
+        "rejected",
+        "paid"
+      ],
+      "definition": {
+        "en": "Where a claim stands."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Claim status",
+        "id": "Status klaim"
+      }
+    },
+    "Complaint": {
+      "definition": {
+        "en": "A complaint from a policyholder, written down in their words."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Complaint",
+        "id": "Pengaduan"
+      }
+    },
+    "Endorsement": {
+      "definition": {
+        "en": "A change to a policy during its period, such as adding members."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Endorsement",
+        "id": "Endorsemen"
+      }
+    },
+    "HolderType": {
+      "choices": [
+        "individual",
+        "company"
+      ],
+      "definition": {
+        "en": "Whether a policyholder is a person or a company."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Holder type",
+        "id": "Jenis pemegang polis"
+      }
+    },
+    "InsuredPerson": {
+      "definition": {
+        "en": "A person whose health is covered by a health policy."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Insured person",
+        "id": "Tertanggung"
+      }
+    },
+    "Insurer": {
+      "definition": {
+        "en": "The organisation itself: PT Asuransi Sejahtera, a general insurer selling health and motor insurance."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Insurer",
+        "id": "Perusahaan asuransi"
+      }
+    },
+    "LineOfBusiness": {
+      "choices": [
+        "health",
+        "motor"
+      ],
+      "definition": {
+        "en": "The kind of insurance a product belongs to."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Line of business",
+        "id": "Lini usaha"
+      }
+    },
+    "PaymentFrequency": {
+      "choices": [
+        "annual",
+        "semiannual",
+        "monthly"
+      ],
+      "definition": {
+        "en": "How often premium is billed."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Payment frequency",
+        "id": "Cara bayar premi"
+      }
+    },
+    "Policy": {
+      "definition": {
+        "en": "A contract of insurance for one product, between the insurer and a policyholder, for a period."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Policy",
+        "id": "Polis"
+      }
+    },
+    "PolicyMember": {
+      "definition": {
+        "en": "An insured person covered by a health policy."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Policy member",
+        "id": "Peserta polis"
+      }
+    },
+    "PolicyStatus": {
+      "choices": [
+        "active",
+        "expired",
+        "cancelled"
+      ],
+      "definition": {
+        "en": "Where a policy stands."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Policy status",
+        "id": "Status polis"
+      }
+    },
+    "Policyholder": {
+      "definition": {
+        "en": "The person or company that owns a policy and pays its premium."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Policyholder",
+        "id": "Pemegang polis"
+      }
+    },
+    "PremiumBill": {
+      "definition": {
+        "en": "A bill to the policyholder for the premium of a period."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Premium bill",
+        "id": "Tagihan premi"
+      }
+    },
+    "PremiumPayment": {
+      "definition": {
+        "en": "Money received for a premium bill."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Premium payment",
+        "id": "Pembayaran premi"
+      }
+    },
+    "Product": {
+      "definition": {
+        "en": "An insurance product the insurer sells, in one line of business."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Product",
+        "id": "Produk"
+      }
+    },
+    "Provider": {
+      "definition": {
+        "en": "A hospital, clinic, or workshop that treats insured persons or repairs insured vehicles."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Provider",
+        "id": "Provider"
+      }
+    },
+    "ProviderType": {
+      "choices": [
+        "hospital",
+        "clinic",
+        "workshop"
+      ],
+      "definition": {
+        "en": "The kind of provider."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Provider type",
+        "id": "Jenis provider"
+      }
+    },
+    "Vehicle": {
+      "definition": {
+        "en": "A vehicle covered by a motor policy."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Vehicle",
+        "id": "Kendaraan"
+      }
+    },
+    "adjuster": {
+      "definition": {
+        "en": "The adjuster who assessed a claim."
+      },
+      "form": "property",
+      "label": {
+        "en": "Adjuster",
+        "id": "Penilai klaim"
+      },
+      "personal": false,
+      "type": {
+        "to": "Adjuster",
+        "type": "reference"
+      }
+    },
+    "adjuster_name": {
+      "definition": {
+        "en": "The full name of an adjuster."
+      },
+      "form": "property",
+      "label": {
+        "en": "Adjuster name",
+        "id": "Nama penilai"
+      },
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "age": {
+      "concept": "InsuredPerson",
+      "definition": {
+        "en": "An insured person's age in whole years."
+      },
+      "form": "computed",
+      "formula": {
+        "args": [
+          {
+            "from": {
+              "op": "this"
+            },
+            "name": "birth_date",
+            "op": "get"
+          },
+          {
+            "op": "T"
+          },
+          {
+            "unit": {
+              "year": "1"
+            }
+          }
+        ],
+        "name": "difference",
+        "op": "call"
+      },
+      "label": {
+        "en": "Age",
+        "id": "Usia"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "position",
+        "quantity": {
+          "duration": "1"
+        },
+        "type": "number"
+      }
+    },
+    "agent": {
+      "definition": {
+        "en": "The agent who sold a policy."
+      },
+      "form": "property",
+      "label": {
+        "en": "Agent",
+        "id": "Agen"
+      },
+      "personal": false,
+      "type": {
+        "to": "Agent",
+        "type": "reference"
+      }
+    },
+    "agent_code": {
+      "definition": {
+        "en": "The insurer's code of an agent."
+      },
+      "form": "property",
+      "label": {
+        "en": "Agent code",
+        "id": "Kode agen"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "agent_name": {
+      "definition": {
+        "en": "The full name of an agent."
+      },
+      "form": "property",
+      "label": {
+        "en": "Agent name",
+        "id": "Nama agen"
+      },
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "amount": {
+      "definition": {
+        "en": "An amount of money received or paid out."
+      },
+      "form": "property",
+      "label": {
+        "en": "Amount",
+        "id": "Nominal"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "annual_limit": {
+      "definition": {
+        "en": "The most a benefit pays in one policy year."
+      },
+      "form": "property",
+      "label": {
+        "en": "Annual limit",
+        "id": "Limit tahunan"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "approve_claim": {
+      "definition": {
+        "en": "An adjuster's assessment approving an amount."
+      },
+      "entities": {
+        "assessment": {
+          "concept": "ClaimAssessment",
+          "is": "new"
+        },
+        "claim": {
+          "concept": "Claim",
+          "is": "existing"
+        }
+      },
+      "fixed": {
+        "assessment": {
+          "claim": {
+            "value": {
+              "entity": "claim"
+            }
+          }
+        },
+        "claim": {
+          "claim_status": {
+            "value": {
+              "choice": "approved"
+            }
+          }
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "adjuster": {
+          "entity": "assessment",
+          "property": "adjuster",
+          "required": true
+        },
+        "approved_amount": {
+          "entity": "assessment",
+          "property": "approved_amount",
+          "required": true
+        },
+        "assessment_date": {
+          "entity": "assessment",
+          "property": "assessment_date",
+          "required": true
+        },
+        "assessment_notes": {
+          "entity": "assessment",
+          "property": "assessment_notes"
+        }
+      },
+      "label": {
+        "en": "Approve a claim",
+        "id": "Setujui klaim"
+      }
+    },
+    "approved_amount": {
+      "definition": {
+        "en": "The amount the adjuster approved; zero when rejected."
+      },
+      "form": "property",
+      "label": {
+        "en": "Approved amount",
+        "id": "Nilai disetujui"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "approved_total": {
+      "concept": "Claim",
+      "definition": {
+        "en": "The sum of the amounts approved in a claim's assessments."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "a"
+                ],
+                "body": {
+                  "from": {
+                    "name": "a",
+                    "op": "name"
+                  },
+                  "name": "approved_amount",
+                  "op": "get"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "ClaimAssessment",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "a"
+              ],
+              "body": {
+                "a": {
+                  "from": {
+                    "name": "a",
+                    "op": "name"
+                  },
+                  "name": "claim",
+                  "op": "get"
+                },
+                "b": {
+                  "op": "this"
+                },
+                "op": "equal"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Approved total",
+        "id": "Total disetujui"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "assessment_date": {
+      "definition": {
+        "en": "The day of an assessment."
+      },
+      "form": "property",
+      "label": {
+        "en": "Assessment date",
+        "id": "Tanggal penilaian"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "assessment_notes": {
+      "definition": {
+        "en": "The adjuster's reasons, in free text."
+      },
+      "form": "property",
+      "label": {
+        "en": "Assessment notes",
+        "id": "Catatan penilaian"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "benefit": {
+      "definition": {
+        "en": "The benefit claimed."
+      },
+      "form": "property",
+      "label": {
+        "en": "Benefit",
+        "id": "Manfaat"
+      },
+      "personal": false,
+      "type": {
+        "to": "Benefit",
+        "type": "reference"
+      }
+    },
+    "benefit_name": {
+      "definition": {
+        "en": "The name of a benefit."
+      },
+      "form": "property",
+      "label": {
+        "en": "Benefit name",
+        "id": "Nama manfaat"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "bill_date": {
+      "definition": {
+        "en": "The day a premium bill was issued."
+      },
+      "form": "property",
+      "label": {
+        "en": "Bill date",
+        "id": "Tanggal tagihan"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "birth_date": {
+      "definition": {
+        "en": "An insured person's date of birth."
+      },
+      "form": "property",
+      "label": {
+        "en": "Birth date",
+        "id": "Tanggal lahir"
+      },
+      "personal": true,
+      "type": {
+        "type": "date"
+      }
+    },
+    "branch": {
+      "definition": {
+        "en": "The branch an agent belongs to."
+      },
+      "form": "property",
+      "label": {
+        "en": "Branch",
+        "id": "Cabang"
+      },
+      "personal": false,
+      "type": {
+        "to": "Branch",
+        "type": "reference"
+      }
+    },
+    "branch_name": {
+      "definition": {
+        "en": "The name of a branch."
+      },
+      "form": "property",
+      "label": {
+        "en": "Branch name",
+        "id": "Nama cabang"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "cancel_policy": {
+      "definition": {
+        "en": "A policy ended before its end date."
+      },
+      "entities": {
+        "cancellation": {
+          "concept": "Cancellation",
+          "is": "new"
+        },
+        "policy": {
+          "concept": "Policy",
+          "is": "existing"
+        }
+      },
+      "fixed": {
+        "cancellation": {
+          "policy": {
+            "value": {
+              "entity": "policy"
+            }
+          }
+        },
+        "policy": {
+          "policy_status": {
+            "value": {
+              "choice": "cancelled"
+            }
+          }
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "cancellation_date": {
+          "entity": "cancellation",
+          "property": "cancellation_date",
+          "required": true
+        },
+        "cancellation_reason": {
+          "entity": "cancellation",
+          "property": "cancellation_reason"
+        },
+        "refund_amount": {
+          "entity": "cancellation",
+          "property": "refund_amount"
+        }
+      },
+      "label": {
+        "en": "Cancel a policy",
+        "id": "Batalkan polis"
+      }
+    },
+    "cancellation_date": {
+      "definition": {
+        "en": "The day a policy was cancelled."
+      },
+      "form": "property",
+      "label": {
+        "en": "Cancellation date",
+        "id": "Tanggal batal"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "cancellation_reason": {
+      "definition": {
+        "en": "Why a policy was cancelled, in free text."
+      },
+      "form": "property",
+      "label": {
+        "en": "Cancellation reason",
+        "id": "Alasan batal"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "change_description": {
+      "definition": {
+        "en": "What changed, in free text."
+      },
+      "form": "property",
+      "label": {
+        "en": "Change description",
+        "id": "Uraian perubahan"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "channel": {
+      "definition": {
+        "en": "How a complaint came in."
+      },
+      "form": "property",
+      "label": {
+        "en": "Channel",
+        "id": "Saluran"
+      },
+      "personal": false,
+      "type": {
+        "to": "Channel",
+        "type": "choice"
+      }
+    },
+    "city": {
+      "definition": {
+        "en": "The city of a branch, policyholder, or provider."
+      },
+      "form": "property",
+      "label": {
+        "en": "City",
+        "id": "Kota"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "claim": {
+      "definition": {
+        "en": "The claim concerned."
+      },
+      "form": "property",
+      "label": {
+        "en": "Claim",
+        "id": "Klaim"
+      },
+      "personal": false,
+      "type": {
+        "to": "Claim",
+        "type": "reference"
+      }
+    },
+    "claim_date": {
+      "definition": {
+        "en": "The day the claim was submitted."
+      },
+      "form": "property",
+      "label": {
+        "en": "Claim date",
+        "id": "Tanggal pengajuan klaim"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "claim_number": {
+      "definition": {
+        "en": "The number of a claim."
+      },
+      "form": "property",
+      "label": {
+        "en": "Claim number",
+        "id": "Nomor klaim"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "claim_status": {
+      "definition": {
+        "en": "Where a claim stands."
+      },
+      "form": "property",
+      "label": {
+        "en": "Claim status",
+        "id": "Status klaim"
+      },
+      "personal": false,
+      "type": {
+        "to": "ClaimStatus",
+        "type": "choice"
+      }
+    },
+    "claimed_amount": {
+      "definition": {
+        "en": "The amount asked for a benefit."
+      },
+      "form": "property",
+      "label": {
+        "en": "Claimed amount",
+        "id": "Nilai diajukan"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "claimed_total": {
+      "concept": "Claim",
+      "definition": {
+        "en": "The sum of the amounts asked in a claim's items."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "i"
+                ],
+                "body": {
+                  "from": {
+                    "name": "i",
+                    "op": "name"
+                  },
+                  "name": "claimed_amount",
+                  "op": "get"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "ClaimItem",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "i"
+              ],
+              "body": {
+                "a": {
+                  "from": {
+                    "name": "i",
+                    "op": "name"
+                  },
+                  "name": "claim",
+                  "op": "get"
+                },
+                "b": {
+                  "op": "this"
+                },
+                "op": "equal"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Claimed total",
+        "id": "Total diajukan"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "commission_in": {
+      "concept": "Agent",
+      "definition": {
+        "en": "The agent's commission rate times the premium paid, in the period, on the policies the agent sold."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "p"
+                ],
+                "body": {
+                  "a": {
+                    "from": {
+                      "name": "p",
+                      "op": "name"
+                    },
+                    "name": "amount",
+                    "op": "get"
+                  },
+                  "b": {
+                    "from": {
+                      "op": "this"
+                    },
+                    "name": "commission_rate",
+                    "op": "get"
+                  },
+                  "op": "multiply"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "PremiumPayment",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "p"
+              ],
+              "body": {
+                "a": {
+                  "a": {
+                    "from": {
+                      "from": {
+                        "from": {
+                          "name": "p",
+                          "op": "name"
+                        },
+                        "name": "premium_bill",
+                        "op": "get"
+                      },
+                      "name": "policy",
+                      "op": "get"
+                    },
+                    "name": "agent",
+                    "op": "get"
+                  },
+                  "b": {
+                    "op": "this"
+                  },
+                  "op": "equal"
+                },
+                "b": {
+                  "a": {
+                    "from": {
+                      "name": "p",
+                      "op": "name"
+                    },
+                    "name": "payment_date",
+                    "op": "get"
+                  },
+                  "b": {
+                    "name": "period",
+                    "op": "name"
+                  },
+                  "op": "in"
+                },
+                "op": "and"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Commission in a period",
+        "id": "Komisi dalam periode"
+      },
+      "open": false,
+      "parameters": [
+        "period"
+      ],
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "commission_rate": {
+      "definition": {
+        "en": "The share of premium paid that an agent earns, as a fraction: 15% is 0.15."
+      },
+      "form": "property",
+      "label": {
+        "en": "Commission rate",
+        "id": "Tarif komisi"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "type": "number"
+      }
+    },
+    "complaint_date": {
+      "definition": {
+        "en": "The day a complaint came in."
+      },
+      "form": "property",
+      "label": {
+        "en": "Complaint date",
+        "id": "Tanggal pengaduan"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "complaint_text": {
+      "definition": {
+        "en": "What the policyholder said, in free text."
+      },
+      "form": "property",
+      "label": {
+        "en": "Complaint text",
+        "id": "Isi pengaduan"
+      },
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "due_date": {
+      "definition": {
+        "en": "The last day for paying a premium bill."
+      },
+      "form": "property",
+      "label": {
+        "en": "Due date",
+        "id": "Jatuh tempo"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "end_date": {
+      "definition": {
+        "en": "The day a policy stops covering; this day is not covered."
+      },
+      "form": "property",
+      "label": {
+        "en": "End date",
+        "id": "Tanggal akhir"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "endorsement_date": {
+      "definition": {
+        "en": "The day a change takes effect."
+      },
+      "form": "property",
+      "label": {
+        "en": "Endorsement date",
+        "id": "Tanggal endorsemen"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "holder_name": {
+      "definition": {
+        "en": "The name of a policyholder."
+      },
+      "form": "property",
+      "label": {
+        "en": "Holder name",
+        "id": "Nama pemegang polis"
+      },
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "holder_type": {
+      "definition": {
+        "en": "Whether a policyholder is a person or a company."
+      },
+      "form": "property",
+      "label": {
+        "en": "Holder type",
+        "id": "Jenis pemegang polis"
+      },
+      "personal": false,
+      "type": {
+        "to": "HolderType",
+        "type": "choice"
+      }
+    },
+    "in_force": {
+      "concept": "Policy",
+      "definition": {
+        "en": "Yes when the policy is active and the time asked is within its period."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "a": {
+            "from": {
+              "op": "this"
+            },
+            "name": "policy_status",
+            "op": "get"
+          },
+          "b": {
+            "name": "active",
+            "op": "name"
+          },
+          "op": "equal"
+        },
+        "b": {
+          "a": {
+            "op": "T"
+          },
+          "b": {
+            "args": [
+              {
+                "from": {
+                  "op": "this"
+                },
+                "name": "start_date",
+                "op": "get"
+              },
+              {
+                "from": {
+                  "op": "this"
+                },
+                "name": "end_date",
+                "op": "get"
+              }
+            ],
+            "name": "range",
+            "op": "call"
+          },
+          "op": "in"
+        },
+        "op": "and"
+      },
+      "label": {
+        "en": "In force",
+        "id": "Polis aktif"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "type": "yes_no"
+      }
+    },
+    "in_network": {
+      "definition": {
+        "en": "Yes when the provider has a contract with the insurer."
+      },
+      "form": "property",
+      "label": {
+        "en": "In network",
+        "id": "Rekanan"
+      },
+      "personal": false,
+      "type": {
+        "type": "yes_no"
+      }
+    },
+    "incident_date": {
+      "definition": {
+        "en": "The day the loss happened."
+      },
+      "form": "property",
+      "label": {
+        "en": "Incident date",
+        "id": "Tanggal kejadian"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "insured_name": {
+      "definition": {
+        "en": "The full name of an insured person."
+      },
+      "form": "property",
+      "label": {
+        "en": "Insured name",
+        "id": "Nama tertanggung"
+      },
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "insured_person": {
+      "definition": {
+        "en": "The insured person concerned."
+      },
+      "form": "property",
+      "label": {
+        "en": "Insured person",
+        "id": "Tertanggung"
+      },
+      "personal": false,
+      "type": {
+        "to": "InsuredPerson",
+        "type": "reference"
+      }
+    },
+    "insurer_name": {
+      "definition": {
+        "en": "The registered name of the insurer."
+      },
+      "form": "property",
+      "label": {
+        "en": "Insurer name",
+        "id": "Nama perusahaan"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "line_of_business": {
+      "definition": {
+        "en": "The kind of insurance a product belongs to."
+      },
+      "form": "property",
+      "label": {
+        "en": "Line of business",
+        "id": "Lini usaha"
+      },
+      "personal": false,
+      "type": {
+        "to": "LineOfBusiness",
+        "type": "choice"
+      }
+    },
+    "loss_description": {
+      "definition": {
+        "en": "What happened, in the claimant's words."
+      },
+      "form": "property",
+      "label": {
+        "en": "Loss description",
+        "id": "Kronologi"
+      },
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "make_and_model": {
+      "definition": {
+        "en": "The make and model of a vehicle."
+      },
+      "form": "property",
+      "label": {
+        "en": "Make and model",
+        "id": "Merek dan tipe"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "open": {
+      "concept": "Claim",
+      "definition": {
+        "en": "Yes while a claim is waiting for a decision: submitted or under review."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "a": {
+            "from": {
+              "op": "this"
+            },
+            "name": "claim_status",
+            "op": "get"
+          },
+          "b": {
+            "name": "submitted",
+            "op": "name"
+          },
+          "op": "equal"
+        },
+        "b": {
+          "a": {
+            "from": {
+              "op": "this"
+            },
+            "name": "claim_status",
+            "op": "get"
+          },
+          "b": {
+            "name": "under_review",
+            "op": "name"
+          },
+          "op": "equal"
+        },
+        "op": "or"
+      },
+      "label": {
+        "en": "Open",
+        "id": "Klaim terbuka"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "type": "yes_no"
+      }
+    },
+    "paid_total": {
+      "concept": "Claim",
+      "definition": {
+        "en": "The sum of the payments made for a claim."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "p"
+                ],
+                "body": {
+                  "from": {
+                    "name": "p",
+                    "op": "name"
+                  },
+                  "name": "amount",
+                  "op": "get"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "ClaimPayment",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "p"
+              ],
+              "body": {
+                "a": {
+                  "from": {
+                    "name": "p",
+                    "op": "name"
+                  },
+                  "name": "claim",
+                  "op": "get"
+                },
+                "b": {
+                  "op": "this"
+                },
+                "op": "equal"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Paid total",
+        "id": "Total dibayar"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "pay_claim": {
+      "definition": {
+        "en": "Money paid out for an approved claim."
+      },
+      "entities": {
+        "claim": {
+          "concept": "Claim",
+          "is": "existing"
+        },
+        "payment": {
+          "concept": "ClaimPayment",
+          "is": "new"
+        }
+      },
+      "fixed": {
+        "claim": {
+          "claim_status": {
+            "value": {
+              "choice": "paid"
+            }
+          }
+        },
+        "payment": {
+          "claim": {
+            "value": {
+              "entity": "claim"
+            }
+          }
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "amount": {
+          "entity": "payment",
+          "property": "amount",
+          "required": true
+        },
+        "payment_date": {
+          "entity": "payment",
+          "property": "payment_date",
+          "required": true
+        }
+      },
+      "label": {
+        "en": "Pay a claim",
+        "id": "Bayar klaim"
+      }
+    },
+    "payment_date": {
+      "definition": {
+        "en": "The day money was received or paid out."
+      },
+      "form": "property",
+      "label": {
+        "en": "Payment date",
+        "id": "Tanggal bayar"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "payment_frequency": {
+      "definition": {
+        "en": "How often premium is billed."
+      },
+      "form": "property",
+      "label": {
+        "en": "Payment frequency",
+        "id": "Cara bayar premi"
+      },
+      "personal": false,
+      "type": {
+        "to": "PaymentFrequency",
+        "type": "choice"
+      }
+    },
+    "plate_number": {
+      "definition": {
+        "en": "The registration plate of a vehicle."
+      },
+      "form": "property",
+      "label": {
+        "en": "Plate number",
+        "id": "Nomor polisi"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "policy": {
+      "definition": {
+        "en": "The policy concerned."
+      },
+      "form": "property",
+      "label": {
+        "en": "Policy",
+        "id": "Polis"
+      },
+      "personal": false,
+      "type": {
+        "to": "Policy",
+        "type": "reference"
+      }
+    },
+    "policy_number": {
+      "definition": {
+        "en": "The number of a policy."
+      },
+      "form": "property",
+      "label": {
+        "en": "Policy number",
+        "id": "Nomor polis"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "policy_status": {
+      "definition": {
+        "en": "Where a policy stands."
+      },
+      "form": "property",
+      "label": {
+        "en": "Policy status",
+        "id": "Status polis"
+      },
+      "personal": false,
+      "type": {
+        "to": "PolicyStatus",
+        "type": "choice"
+      }
+    },
+    "policyholder": {
+      "definition": {
+        "en": "The policyholder concerned."
+      },
+      "form": "property",
+      "label": {
+        "en": "Policyholder",
+        "id": "Pemegang polis"
+      },
+      "personal": false,
+      "type": {
+        "to": "Policyholder",
+        "type": "reference"
+      }
+    },
+    "premium_amount": {
+      "definition": {
+        "en": "The premium billed."
+      },
+      "form": "property",
+      "label": {
+        "en": "Premium amount",
+        "id": "Nilai premi"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "premium_bill": {
+      "definition": {
+        "en": "The premium bill a payment is for."
+      },
+      "form": "property",
+      "label": {
+        "en": "Premium bill",
+        "id": "Tagihan premi"
+      },
+      "personal": false,
+      "type": {
+        "to": "PremiumBill",
+        "type": "reference"
+      }
+    },
+    "premium_billed": {
+      "concept": "Policy",
+      "definition": {
+        "en": "The sum of the premium bills of a policy."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "b"
+                ],
+                "body": {
+                  "from": {
+                    "name": "b",
+                    "op": "name"
+                  },
+                  "name": "premium_amount",
+                  "op": "get"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "PremiumBill",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "b"
+              ],
+              "body": {
+                "a": {
+                  "from": {
+                    "name": "b",
+                    "op": "name"
+                  },
+                  "name": "policy",
+                  "op": "get"
+                },
+                "b": {
+                  "op": "this"
+                },
+                "op": "equal"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Premium billed",
+        "id": "Premi ditagih"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "premium_change": {
+      "definition": {
+        "en": "The extra premium of a change; negative when premium is returned."
+      },
+      "form": "property",
+      "label": {
+        "en": "Premium change",
+        "id": "Perubahan premi"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "premium_outstanding": {
+      "concept": "Policy",
+      "definition": {
+        "en": "Premium billed less premium paid."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "from": {
+            "op": "this"
+          },
+          "name": "premium_billed",
+          "op": "get"
+        },
+        "b": {
+          "from": {
+            "op": "this"
+          },
+          "name": "premium_paid",
+          "op": "get"
+        },
+        "op": "subtract"
+      },
+      "label": {
+        "en": "Premium outstanding",
+        "id": "Premi belum dibayar"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "premium_paid": {
+      "concept": "Policy",
+      "definition": {
+        "en": "The sum of the payments of the premium bills of a policy."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "p"
+                ],
+                "body": {
+                  "from": {
+                    "name": "p",
+                    "op": "name"
+                  },
+                  "name": "amount",
+                  "op": "get"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "PremiumPayment",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "p"
+              ],
+              "body": {
+                "a": {
+                  "from": {
+                    "from": {
+                      "name": "p",
+                      "op": "name"
+                    },
+                    "name": "premium_bill",
+                    "op": "get"
+                  },
+                  "name": "policy",
+                  "op": "get"
+                },
+                "b": {
+                  "op": "this"
+                },
+                "op": "equal"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Premium paid",
+        "id": "Premi dibayar"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "product": {
+      "definition": {
+        "en": "The product concerned."
+      },
+      "form": "property",
+      "label": {
+        "en": "Product",
+        "id": "Produk"
+      },
+      "personal": false,
+      "type": {
+        "to": "Product",
+        "type": "reference"
+      }
+    },
+    "product_name": {
+      "definition": {
+        "en": "The name of a product."
+      },
+      "form": "property",
+      "label": {
+        "en": "Product name",
+        "id": "Nama produk"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "provider": {
+      "definition": {
+        "en": "The provider that treated or repaired."
+      },
+      "form": "property",
+      "label": {
+        "en": "Provider",
+        "id": "Provider"
+      },
+      "personal": false,
+      "type": {
+        "to": "Provider",
+        "type": "reference"
+      }
+    },
+    "provider_name": {
+      "definition": {
+        "en": "The name of a provider."
+      },
+      "form": "property",
+      "label": {
+        "en": "Provider name",
+        "id": "Nama provider"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "provider_type": {
+      "definition": {
+        "en": "The kind of provider."
+      },
+      "form": "property",
+      "label": {
+        "en": "Provider type",
+        "id": "Jenis provider"
+      },
+      "personal": false,
+      "type": {
+        "to": "ProviderType",
+        "type": "choice"
+      }
+    },
+    "record_complaint": {
+      "definition": {
+        "en": "A policyholder's complaint, in their words."
+      },
+      "entities": {
+        "complaint": {
+          "concept": "Complaint",
+          "is": "new"
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "channel": {
+          "entity": "complaint",
+          "property": "channel",
+          "required": true
+        },
+        "claim": {
+          "entity": "complaint",
+          "property": "claim"
+        },
+        "complaint_date": {
+          "entity": "complaint",
+          "property": "complaint_date",
+          "required": true
+        },
+        "complaint_text": {
+          "entity": "complaint",
+          "property": "complaint_text",
+          "required": true
+        },
+        "policyholder": {
+          "entity": "complaint",
+          "property": "policyholder",
+          "required": true
+        }
+      },
+      "label": {
+        "en": "Record a complaint",
+        "id": "Catat pengaduan"
+      }
+    },
+    "record_premium_payment": {
+      "definition": {
+        "en": "Money received for a premium bill."
+      },
+      "entities": {
+        "payment": {
+          "concept": "PremiumPayment",
+          "is": "new"
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "amount": {
+          "entity": "payment",
+          "property": "amount",
+          "required": true
+        },
+        "payment_date": {
+          "entity": "payment",
+          "property": "payment_date",
+          "required": true
+        },
+        "premium_bill": {
+          "entity": "payment",
+          "property": "premium_bill",
+          "required": true
+        }
+      },
+      "label": {
+        "en": "Record a premium payment",
+        "id": "Catat pembayaran premi"
+      }
+    },
+    "refund_amount": {
+      "definition": {
+        "en": "Premium returned on cancellation."
+      },
+      "form": "property",
+      "label": {
+        "en": "Refund amount",
+        "id": "Pengembalian premi"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "register_claim": {
+      "definition": {
+        "en": "A claim with the benefits asked, submitted under a policy."
+      },
+      "entities": {
+        "claim": {
+          "concept": "Claim",
+          "is": "new"
+        },
+        "item": {
+          "concept": "ClaimItem",
+          "is": "new",
+          "repeats": true,
+          "within": "claim"
+        }
+      },
+      "fixed": {
+        "claim": {
+          "claim_status": {
+            "value": {
+              "choice": "submitted"
+            }
+          }
+        },
+        "item": {
+          "claim": {
+            "value": {
+              "entity": "claim"
+            }
+          }
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "benefit": {
+          "entity": "item",
+          "property": "benefit",
+          "required": true
+        },
+        "claim_date": {
+          "entity": "claim",
+          "property": "claim_date",
+          "required": true
+        },
+        "claim_number": {
+          "entity": "claim",
+          "property": "claim_number",
+          "required": true
+        },
+        "claimed_amount": {
+          "entity": "item",
+          "property": "claimed_amount",
+          "required": true
+        },
+        "incident_date": {
+          "entity": "claim",
+          "property": "incident_date",
+          "required": true
+        },
+        "insured_person": {
+          "entity": "claim",
+          "property": "insured_person"
+        },
+        "loss_description": {
+          "entity": "claim",
+          "property": "loss_description"
+        },
+        "policy": {
+          "entity": "claim",
+          "property": "policy",
+          "required": true
+        },
+        "provider": {
+          "entity": "claim",
+          "property": "provider"
+        }
+      },
+      "label": {
+        "en": "Register a claim",
+        "id": "Daftarkan klaim"
+      }
+    },
+    "reject_claim": {
+      "definition": {
+        "en": "An adjuster's assessment rejecting a claim, with the reasons."
+      },
+      "entities": {
+        "assessment": {
+          "concept": "ClaimAssessment",
+          "is": "new"
+        },
+        "claim": {
+          "concept": "Claim",
+          "is": "existing"
+        }
+      },
+      "fixed": {
+        "assessment": {
+          "approved_amount": {
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          "claim": {
+            "value": {
+              "entity": "claim"
+            }
+          }
+        },
+        "claim": {
+          "claim_status": {
+            "value": {
+              "choice": "rejected"
+            }
+          }
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "adjuster": {
+          "entity": "assessment",
+          "property": "adjuster",
+          "required": true
+        },
+        "assessment_date": {
+          "entity": "assessment",
+          "property": "assessment_date",
+          "required": true
+        },
+        "assessment_notes": {
+          "entity": "assessment",
+          "property": "assessment_notes",
+          "required": true
+        }
+      },
+      "label": {
+        "en": "Reject a claim",
+        "id": "Tolak klaim"
+      }
+    },
+    "start_date": {
+      "definition": {
+        "en": "The first day a policy covers."
+      },
+      "form": "property",
+      "label": {
+        "en": "Start date",
+        "id": "Tanggal mulai"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "start_review": {
+      "definition": {
+        "en": "A submitted claim taken up by the claims team."
+      },
+      "entities": {
+        "claim": {
+          "concept": "Claim",
+          "is": "existing"
+        }
+      },
+      "fixed": {
+        "claim": {
+          "claim_status": {
+            "value": {
+              "choice": "under_review"
+            }
+          }
+        }
+      },
+      "form": "action_kind",
+      "given": {},
+      "label": {
+        "en": "Start reviewing a claim",
+        "id": "Mulai tinjau klaim"
+      }
+    },
+    "year_built": {
+      "definition": {
+        "en": "The year a vehicle was made."
+      },
+      "form": "property",
+      "label": {
+        "en": "Year built",
+        "id": "Tahun pembuatan"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "type": "number"
+      }
+    }
+  },
+  "forms": {
+    "action_kind": "1",
+    "applies_to": "1",
+    "choice_list": "1",
+    "computed": "1",
+    "concept": "1",
+    "formula": "1",
+    "module": "1",
+    "property": "1"
+  },
+  "module": "sejahtera/insurance",
+  "version": "v1"
+}

@@ -1,0 +1,741 @@
+module sejahtera/insurance@v1
+
+concept Insurer
+  label.en       Insurer
+  label.id       Perusahaan asuransi
+  definition.en  The organisation itself: PT Asuransi Sejahtera, a general insurer
+                 selling health and motor insurance.
+
+concept Branch
+  label.en       Branch
+  label.id       Cabang
+  definition.en  An office of the insurer in one city.
+
+concept Agent
+  label.en       Agent
+  label.id       Agen
+  definition.en  A person who sells the insurer's policies and earns commission on
+                 premiums paid.
+
+concept Policyholder
+  label.en       Policyholder
+  label.id       Pemegang polis
+  definition.en  The person or company that owns a policy and pays its premium.
+
+concept InsuredPerson
+  label.en       Insured person
+  label.id       Tertanggung
+  definition.en  A person whose health is covered by a health policy.
+
+concept Product
+  label.en       Product
+  label.id       Produk
+  definition.en  An insurance product the insurer sells, in one line of business.
+
+concept Benefit
+  label.en       Benefit
+  label.id       Manfaat
+  definition.en  What a product pays for, with its yearly limit, such as inpatient care
+                 or own damage.
+
+concept Policy
+  label.en       Policy
+  label.id       Polis
+  definition.en  A contract of insurance for one product, between the insurer and a
+                 policyholder, for a period.
+
+concept PolicyMember
+  label.en       Policy member
+  label.id       Peserta polis
+  definition.en  An insured person covered by a health policy.
+
+concept Vehicle
+  label.en       Vehicle
+  label.id       Kendaraan
+  definition.en  A vehicle covered by a motor policy.
+
+concept PremiumBill
+  label.en       Premium bill
+  label.id       Tagihan premi
+  definition.en  A bill to the policyholder for the premium of a period.
+
+concept PremiumPayment
+  label.en       Premium payment
+  label.id       Pembayaran premi
+  definition.en  Money received for a premium bill.
+
+concept Provider
+  label.en       Provider
+  label.id       Provider
+  definition.en  A hospital, clinic, or workshop that treats insured persons or repairs
+                 insured vehicles.
+
+concept Claim
+  label.en       Claim
+  label.id       Klaim
+  definition.en  A request to be paid under a policy for one loss.
+
+concept ClaimItem
+  label.en       Claim item
+  label.id       Rincian klaim
+  definition.en  One benefit claimed in a claim, with the amount asked.
+
+concept Adjuster
+  label.en       Adjuster
+  label.id       Penilai klaim
+  definition.en  An employee who assesses claims.
+
+concept ClaimAssessment
+  label.en       Claim assessment
+  label.id       Penilaian klaim
+  definition.en  An adjuster's decision on how much of a claim is approved.
+
+concept ClaimPayment
+  label.en       Claim payment
+  label.id       Pembayaran klaim
+  definition.en  Money paid out for an approved claim.
+
+concept Endorsement
+  label.en       Endorsement
+  label.id       Endorsemen
+  definition.en  A change to a policy during its period, such as adding members.
+
+concept Cancellation
+  label.en       Cancellation
+  label.id       Pembatalan polis
+  definition.en  A policy ended before its end date, with any premium refunded.
+
+concept Complaint
+  label.en       Complaint
+  label.id       Pengaduan
+  definition.en  A complaint from a policyholder, written down in their words.
+
+choice_list HolderType, closed
+  label.en       Holder type
+  label.id       Jenis pemegang polis
+  definition.en  Whether a policyholder is a person or a company.
+  choices:
+    individual
+    company
+
+choice_list LineOfBusiness, closed
+  label.en       Line of business
+  label.id       Lini usaha
+  definition.en  The kind of insurance a product belongs to.
+  choices:
+    health
+    motor
+
+choice_list PolicyStatus, closed
+  label.en       Policy status
+  label.id       Status polis
+  definition.en  Where a policy stands.
+  choices:
+    active
+    expired
+    cancelled
+
+choice_list PaymentFrequency, closed
+  label.en       Payment frequency
+  label.id       Cara bayar premi
+  definition.en  How often premium is billed.
+  choices:
+    annual
+    semiannual
+    monthly
+
+choice_list ProviderType, closed
+  label.en       Provider type
+  label.id       Jenis provider
+  definition.en  The kind of provider.
+  choices:
+    hospital
+    clinic
+    workshop
+
+choice_list ClaimStatus, closed
+  label.en       Claim status
+  label.id       Status klaim
+  definition.en  Where a claim stands.
+  choices:
+    submitted
+    under_review
+    approved
+    rejected
+    paid
+
+choice_list Channel, closed
+  label.en       Channel
+  label.id       Saluran
+  definition.en  How a complaint came in.
+  choices:
+    call_center
+    email
+    branch_office
+
+property insurer_name : text
+  label.en       Insurer name
+  label.id       Nama perusahaan
+  definition.en  The registered name of the insurer.
+  personal       no
+
+property branch_name : text
+  label.en       Branch name
+  label.id       Nama cabang
+  definition.en  The name of a branch.
+  personal       no
+
+property city : text
+  label.en       City
+  label.id       Kota
+  definition.en  The city of a branch, policyholder, or provider.
+  personal       no
+
+property agent_name : text
+  label.en       Agent name
+  label.id       Nama agen
+  definition.en  The full name of an agent.
+  personal       yes
+
+property agent_code : text
+  label.en       Agent code
+  label.id       Kode agen
+  definition.en  The insurer's code of an agent.
+  personal       no
+
+property branch : reference Branch
+  label.en       Branch
+  label.id       Cabang
+  definition.en  The branch an agent belongs to.
+  personal       no
+
+property commission_rate : number (position)
+  label.en       Commission rate
+  label.id       Tarif komisi
+  definition.en  The share of premium paid that an agent earns, as a fraction: 15% is
+                 0.15.
+  personal       no
+
+property holder_name : text
+  label.en       Holder name
+  label.id       Nama pemegang polis
+  definition.en  The name of a policyholder.
+  personal       yes
+
+property holder_type : choice HolderType
+  label.en       Holder type
+  label.id       Jenis pemegang polis
+  definition.en  Whether a policyholder is a person or a company.
+  personal       no
+
+property insured_name : text
+  label.en       Insured name
+  label.id       Nama tertanggung
+  definition.en  The full name of an insured person.
+  personal       yes
+
+property birth_date : date
+  label.en       Birth date
+  label.id       Tanggal lahir
+  definition.en  An insured person's date of birth.
+  personal       yes
+
+property policyholder : reference Policyholder
+  label.en       Policyholder
+  label.id       Pemegang polis
+  definition.en  The policyholder concerned.
+  personal       no
+
+property product_name : text
+  label.en       Product name
+  label.id       Nama produk
+  definition.en  The name of a product.
+  personal       no
+
+property line_of_business : choice LineOfBusiness
+  label.en       Line of business
+  label.id       Lini usaha
+  definition.en  The kind of insurance a product belongs to.
+  personal       no
+
+property product : reference Product
+  label.en       Product
+  label.id       Produk
+  definition.en  The product concerned.
+  personal       no
+
+property benefit_name : text
+  label.en       Benefit name
+  label.id       Nama manfaat
+  definition.en  The name of a benefit.
+  personal       no
+
+property annual_limit : number (money, position)
+  label.en       Annual limit
+  label.id       Limit tahunan
+  definition.en  The most a benefit pays in one policy year.
+  personal       no
+
+property policy_number : text
+  label.en       Policy number
+  label.id       Nomor polis
+  definition.en  The number of a policy.
+  personal       no
+
+property agent : reference Agent
+  label.en       Agent
+  label.id       Agen
+  definition.en  The agent who sold a policy.
+  personal       no
+
+property start_date : date
+  label.en       Start date
+  label.id       Tanggal mulai
+  definition.en  The first day a policy covers.
+  personal       no
+
+property end_date : date
+  label.en       End date
+  label.id       Tanggal akhir
+  definition.en  The day a policy stops covering; this day is not covered.
+  personal       no
+
+property policy_status : choice PolicyStatus
+  label.en       Policy status
+  label.id       Status polis
+  definition.en  Where a policy stands.
+  personal       no
+
+property payment_frequency : choice PaymentFrequency
+  label.en       Payment frequency
+  label.id       Cara bayar premi
+  definition.en  How often premium is billed.
+  personal       no
+
+property policy : reference Policy
+  label.en       Policy
+  label.id       Polis
+  definition.en  The policy concerned.
+  personal       no
+
+property insured_person : reference InsuredPerson
+  label.en       Insured person
+  label.id       Tertanggung
+  definition.en  The insured person concerned.
+  personal       no
+
+property plate_number : text
+  label.en       Plate number
+  label.id       Nomor polisi
+  definition.en  The registration plate of a vehicle.
+  personal       no
+
+property make_and_model : text
+  label.en       Make and model
+  label.id       Merek dan tipe
+  definition.en  The make and model of a vehicle.
+  personal       no
+
+property year_built : number (position)
+  label.en       Year built
+  label.id       Tahun pembuatan
+  definition.en  The year a vehicle was made.
+  personal       no
+
+property bill_date : date
+  label.en       Bill date
+  label.id       Tanggal tagihan
+  definition.en  The day a premium bill was issued.
+  personal       no
+
+property due_date : date
+  label.en       Due date
+  label.id       Jatuh tempo
+  definition.en  The last day for paying a premium bill.
+  personal       no
+
+property premium_amount : number (money, position)
+  label.en       Premium amount
+  label.id       Nilai premi
+  definition.en  The premium billed.
+  personal       no
+
+property premium_bill : reference PremiumBill
+  label.en       Premium bill
+  label.id       Tagihan premi
+  definition.en  The premium bill a payment is for.
+  personal       no
+
+property payment_date : date
+  label.en       Payment date
+  label.id       Tanggal bayar
+  definition.en  The day money was received or paid out.
+  personal       no
+
+property amount : number (money, position)
+  label.en       Amount
+  label.id       Nominal
+  definition.en  An amount of money received or paid out.
+  personal       no
+
+property provider_name : text
+  label.en       Provider name
+  label.id       Nama provider
+  definition.en  The name of a provider.
+  personal       no
+
+property provider_type : choice ProviderType
+  label.en       Provider type
+  label.id       Jenis provider
+  definition.en  The kind of provider.
+  personal       no
+
+property in_network : yes_no
+  label.en       In network
+  label.id       Rekanan
+  definition.en  Yes when the provider has a contract with the insurer.
+  personal       no
+
+property claim_number : text
+  label.en       Claim number
+  label.id       Nomor klaim
+  definition.en  The number of a claim.
+  personal       no
+
+property provider : reference Provider
+  label.en       Provider
+  label.id       Provider
+  definition.en  The provider that treated or repaired.
+  personal       no
+
+property incident_date : date
+  label.en       Incident date
+  label.id       Tanggal kejadian
+  definition.en  The day the loss happened.
+  personal       no
+
+property claim_date : date
+  label.en       Claim date
+  label.id       Tanggal pengajuan klaim
+  definition.en  The day the claim was submitted.
+  personal       no
+
+property claim_status : choice ClaimStatus
+  label.en       Claim status
+  label.id       Status klaim
+  definition.en  Where a claim stands.
+  personal       no
+
+property loss_description : text
+  label.en       Loss description
+  label.id       Kronologi
+  definition.en  What happened, in the claimant's words.
+  personal       yes
+
+property claim : reference Claim
+  label.en       Claim
+  label.id       Klaim
+  definition.en  The claim concerned.
+  personal       no
+
+property benefit : reference Benefit
+  label.en       Benefit
+  label.id       Manfaat
+  definition.en  The benefit claimed.
+  personal       no
+
+property claimed_amount : number (money, position)
+  label.en       Claimed amount
+  label.id       Nilai diajukan
+  definition.en  The amount asked for a benefit.
+  personal       no
+
+property adjuster_name : text
+  label.en       Adjuster name
+  label.id       Nama penilai
+  definition.en  The full name of an adjuster.
+  personal       yes
+
+property adjuster : reference Adjuster
+  label.en       Adjuster
+  label.id       Penilai klaim
+  definition.en  The adjuster who assessed a claim.
+  personal       no
+
+property assessment_date : date
+  label.en       Assessment date
+  label.id       Tanggal penilaian
+  definition.en  The day of an assessment.
+  personal       no
+
+property approved_amount : number (money, position)
+  label.en       Approved amount
+  label.id       Nilai disetujui
+  definition.en  The amount the adjuster approved; zero when rejected.
+  personal       no
+
+property assessment_notes : text
+  label.en       Assessment notes
+  label.id       Catatan penilaian
+  definition.en  The adjuster's reasons, in free text.
+  personal       no
+
+property endorsement_date : date
+  label.en       Endorsement date
+  label.id       Tanggal endorsemen
+  definition.en  The day a change takes effect.
+  personal       no
+
+property change_description : text
+  label.en       Change description
+  label.id       Uraian perubahan
+  definition.en  What changed, in free text.
+  personal       no
+
+property premium_change : number (money, position)
+  label.en       Premium change
+  label.id       Perubahan premi
+  definition.en  The extra premium of a change; negative when premium is returned.
+  personal       no
+
+property cancellation_date : date
+  label.en       Cancellation date
+  label.id       Tanggal batal
+  definition.en  The day a policy was cancelled.
+  personal       no
+
+property cancellation_reason : text
+  label.en       Cancellation reason
+  label.id       Alasan batal
+  definition.en  Why a policy was cancelled, in free text.
+  personal       no
+
+property refund_amount : number (money, position)
+  label.en       Refund amount
+  label.id       Pengembalian premi
+  definition.en  Premium returned on cancellation.
+  personal       no
+
+property complaint_date : date
+  label.en       Complaint date
+  label.id       Tanggal pengaduan
+  definition.en  The day a complaint came in.
+  personal       no
+
+property channel : choice Channel
+  label.en       Channel
+  label.id       Saluran
+  definition.en  How a complaint came in.
+  personal       no
+
+property complaint_text : text
+  label.en       Complaint text
+  label.id       Isi pengaduan
+  definition.en  What the policyholder said, in free text.
+  personal       yes
+
+applies to Insurer:
+  insurer_name   required
+
+applies to Branch:
+  branch_name   required
+  city          required
+
+applies to Agent:
+  agent_name        required
+  agent_code        required
+  branch            required
+  commission_rate   required
+
+applies to Policyholder:
+  holder_name   required
+  holder_type   required
+  city
+
+applies to InsuredPerson:
+  insured_name   required
+  birth_date     required
+  policyholder   required
+
+applies to Product:
+  product_name       required
+  line_of_business   required
+
+applies to Benefit:
+  product        required
+  benefit_name   required
+  annual_limit   required
+
+applies to Policy:
+  policy_number       required
+  policyholder        required
+  product             required
+  agent               required
+  start_date          required
+  end_date            required
+  policy_status       required
+  payment_frequency   required
+
+applies to PolicyMember:
+  policy           required
+  insured_person   required
+
+applies to Vehicle:
+  policy           required
+  plate_number     required
+  make_and_model   required
+  year_built
+
+applies to PremiumBill:
+  policy           required
+  bill_date        required
+  due_date         required
+  premium_amount   required
+
+applies to PremiumPayment:
+  premium_bill   required
+  payment_date   required
+  amount         required
+
+applies to Provider:
+  provider_name   required
+  provider_type   required
+  city
+  in_network      required
+
+applies to Claim:
+  claim_number       required
+  policy             required
+  insured_person
+  provider
+  incident_date      required
+  claim_date         required
+  claim_status       required
+  loss_description
+
+applies to ClaimItem:
+  claim            required
+  benefit          required
+  claimed_amount   required
+
+applies to Adjuster:
+  adjuster_name   required
+
+applies to ClaimAssessment:
+  claim              required
+  adjuster           required
+  assessment_date    required
+  approved_amount    required
+  assessment_notes
+
+applies to ClaimPayment:
+  claim          required
+  payment_date   required
+  amount         required
+
+applies to Endorsement:
+  policy               required
+  endorsement_date     required
+  change_description   required
+  premium_change
+
+applies to Cancellation:
+  policy                required
+  cancellation_date     required
+  cancellation_reason
+  refund_amount
+
+applies to Complaint:
+  policyholder     required
+  claim
+  complaint_date   required
+  channel          required
+  complaint_text   required
+
+computed InsuredPerson.age : number (duration, position), closed
+  label.en       Age
+  label.id       Usia
+  definition.en  An insured person's age in whole years.
+  personal       no
+  rule:
+    difference(this.birth_date, T, year)
+
+computed Policy.in_force : yes_no, closed
+  label.en       In force
+  label.id       Polis aktif
+  definition.en  Yes when the policy is active and the time asked is within its period.
+  personal       no
+  rule:
+    this.policy_status = active and T in range(this.start_date, this.end_date)
+
+computed Policy.premium_billed : number (money, increase), closed
+  label.en       Premium billed
+  label.id       Premi ditagih
+  definition.en  The sum of the premium bills of a policy.
+  personal       no
+  rule:
+    let k = all(PremiumBill, b: b.policy = this)
+    if count(k) = 0 then 0 IDR else sum(k, b: b.premium_amount)
+
+computed Policy.premium_paid : number (money, increase), closed
+  label.en       Premium paid
+  label.id       Premi dibayar
+  definition.en  The sum of the payments of the premium bills of a policy.
+  personal       no
+  rule:
+    let k = all(PremiumPayment, p: p.premium_bill.policy = this)
+    if count(k) = 0 then 0 IDR else sum(k, p: p.amount)
+
+computed Policy.premium_outstanding : number (money, position), closed
+  label.en       Premium outstanding
+  label.id       Premi belum dibayar
+  definition.en  Premium billed less premium paid.
+  personal       no
+  rule:
+    this.premium_billed − this.premium_paid
+
+computed Claim.claimed_total : number (money, increase), closed
+  label.en       Claimed total
+  label.id       Total diajukan
+  definition.en  The sum of the amounts asked in a claim's items.
+  personal       no
+  rule:
+    let k = all(ClaimItem, i: i.claim = this)
+    if count(k) = 0 then 0 IDR else sum(k, i: i.claimed_amount)
+
+computed Claim.approved_total : number (money, increase), closed
+  label.en       Approved total
+  label.id       Total disetujui
+  definition.en  The sum of the amounts approved in a claim's assessments.
+  personal       no
+  rule:
+    let k = all(ClaimAssessment, a: a.claim = this)
+    if count(k) = 0 then 0 IDR else sum(k, a: a.approved_amount)
+
+computed Claim.paid_total : number (money, increase), closed
+  label.en       Paid total
+  label.id       Total dibayar
+  definition.en  The sum of the payments made for a claim.
+  personal       no
+  rule:
+    let k = all(ClaimPayment, p: p.claim = this)
+    if count(k) = 0 then 0 IDR else sum(k, p: p.amount)
+
+computed Claim.open : yes_no, closed
+  label.en       Open
+  label.id       Klaim terbuka
+  definition.en  Yes while a claim is waiting for a decision: submitted or under
+                 review.
+  personal       no
+  rule:
+    this.claim_status = submitted or this.claim_status = under_review
+
+computed Agent.commission_in(period) : number (money, increase), closed
+  label.en       Commission in a period
+  label.id       Komisi dalam periode
+  definition.en  The agent's commission rate times the premium paid, in the period, on
+                 the policies the agent sold.
+  personal       no
+  rule:
+    let k = all(PremiumPayment, p: p.premium_bill.policy.agent = this and p.payment_date in period)
+    if count(k) = 0 then 0 IDR else sum(k, p: p.amount × this.commission_rate)

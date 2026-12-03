@@ -1,0 +1,3942 @@
+{
+  "applies_to": {
+    "Branch": {
+      "branch_name": {
+        "required": true
+      },
+      "city": {
+        "required": true
+      }
+    },
+    "Company": {
+      "company_name": {
+        "required": true
+      },
+      "vat_rate": {
+        "required": true
+      }
+    },
+    "Complaint": {
+      "complaint_category": {
+        "required": true
+      },
+      "complaint_date": {
+        "required": true
+      },
+      "customer": {
+        "required": true
+      },
+      "description": {
+        "required": true
+      },
+      "item": {},
+      "resolved": {}
+    },
+    "Customer": {
+      "city": {},
+      "credit_limit": {},
+      "customer_name": {
+        "required": true
+      },
+      "customer_type": {
+        "required": true
+      },
+      "payment_terms": {
+        "required": true
+      },
+      "salesperson": {
+        "required": true
+      }
+    },
+    "CustomerPayment": {
+      "amount": {
+        "required": true
+      },
+      "invoice": {
+        "required": true
+      },
+      "method": {
+        "required": true
+      },
+      "payment_date": {
+        "required": true
+      }
+    },
+    "Delivery": {
+      "courier_name": {},
+      "delivery_date": {
+        "required": true
+      },
+      "delivery_number": {
+        "required": true
+      },
+      "order": {
+        "required": true
+      },
+      "warehouse": {
+        "required": true
+      }
+    },
+    "Employee": {
+      "branch": {
+        "required": true
+      },
+      "employee_name": {
+        "required": true
+      },
+      "monthly_sales_target": {},
+      "position": {
+        "required": true
+      }
+    },
+    "GoodsReceipt": {
+      "purchase_order": {
+        "required": true
+      },
+      "receipt_date": {
+        "required": true
+      },
+      "receipt_number": {
+        "required": true
+      },
+      "warehouse": {
+        "required": true
+      }
+    },
+    "GoodsReceiptLine": {
+      "goods_receipt": {
+        "required": true
+      },
+      "item": {
+        "required": true
+      },
+      "quantity": {
+        "required": true
+      }
+    },
+    "Item": {
+      "category": {
+        "required": true
+      },
+      "item_name": {
+        "required": true
+      },
+      "list_price": {
+        "required": true
+      },
+      "preferred_supplier": {},
+      "purchase_price": {},
+      "reorder_point": {},
+      "sku": {
+        "required": true
+      }
+    },
+    "ItemCategory": {
+      "category_name": {
+        "required": true
+      }
+    },
+    "PurchaseOrder": {
+      "order_date": {
+        "required": true
+      },
+      "po_number": {
+        "required": true
+      },
+      "status": {
+        "required": true
+      },
+      "supplier": {
+        "required": true
+      }
+    },
+    "PurchaseOrderLine": {
+      "item": {
+        "required": true
+      },
+      "purchase_order": {
+        "required": true
+      },
+      "quantity": {
+        "required": true
+      },
+      "unit_cost": {
+        "required": true
+      }
+    },
+    "SalesInvoice": {
+      "customer": {
+        "required": true
+      },
+      "due_date": {
+        "required": true
+      },
+      "invoice_date": {
+        "required": true
+      },
+      "invoice_number": {
+        "required": true
+      },
+      "order": {}
+    },
+    "SalesInvoiceLine": {
+      "discount_rate": {},
+      "invoice": {
+        "required": true
+      },
+      "item": {
+        "required": true
+      },
+      "quantity": {
+        "required": true
+      },
+      "unit_price": {
+        "required": true
+      }
+    },
+    "SalesOrder": {
+      "customer": {
+        "required": true
+      },
+      "order_date": {
+        "required": true
+      },
+      "order_number": {
+        "required": true
+      },
+      "status": {
+        "required": true
+      }
+    },
+    "SalesOrderLine": {
+      "discount_rate": {},
+      "item": {
+        "required": true
+      },
+      "order": {
+        "required": true
+      },
+      "quantity": {
+        "required": true
+      },
+      "unit_price": {
+        "required": true
+      }
+    },
+    "SalesReturn": {
+      "invoice": {
+        "required": true
+      },
+      "item": {
+        "required": true
+      },
+      "quantity": {
+        "required": true
+      },
+      "refund_amount": {
+        "required": true
+      },
+      "return_date": {
+        "required": true
+      },
+      "return_reason": {}
+    },
+    "StockCount": {
+      "count_date": {
+        "required": true
+      },
+      "counted_quantity": {
+        "required": true
+      },
+      "item": {
+        "required": true
+      },
+      "warehouse": {
+        "required": true
+      }
+    },
+    "StockMovement": {
+      "item": {
+        "required": true
+      },
+      "movement_date": {
+        "required": true
+      },
+      "movement_kind": {
+        "required": true
+      },
+      "movement_note": {},
+      "movement_quantity": {
+        "required": true
+      },
+      "warehouse": {
+        "required": true
+      }
+    },
+    "Supplier": {
+      "city": {},
+      "payment_terms": {
+        "required": true
+      },
+      "supplier_name": {
+        "required": true
+      }
+    },
+    "SupplierInvoice": {
+      "amount": {
+        "required": true
+      },
+      "due_date": {
+        "required": true
+      },
+      "invoice_date": {
+        "required": true
+      },
+      "purchase_order": {},
+      "supplier": {
+        "required": true
+      },
+      "supplier_invoice_number": {
+        "required": true
+      }
+    },
+    "SupplierPayment": {
+      "amount": {
+        "required": true
+      },
+      "method": {
+        "required": true
+      },
+      "payment_date": {
+        "required": true
+      },
+      "supplier_invoice": {
+        "required": true
+      }
+    },
+    "Warehouse": {
+      "branch": {
+        "required": true
+      },
+      "warehouse_name": {
+        "required": true
+      }
+    }
+  },
+  "content": {
+    "Branch": {
+      "definition": {
+        "en": "An office of the company in one city, with its own sales team."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Branch",
+        "id": "Cabang"
+      }
+    },
+    "Company": {
+      "definition": {
+        "en": "The organisation itself: Nusantara Outdoor, a distributor of camping and outdoor gear to shops, resellers, and companies."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Company",
+        "id": "Perusahaan"
+      }
+    },
+    "Complaint": {
+      "definition": {
+        "en": "A complaint from a customer, written down by staff in the customer's words."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Complaint",
+        "id": "Keluhan"
+      }
+    },
+    "ComplaintCategory": {
+      "choices": [
+        "product_quality",
+        "late_delivery",
+        "wrong_item",
+        "price",
+        "service"
+      ],
+      "definition": {
+        "en": "The main subject of a complaint, chosen by staff."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Complaint category",
+        "id": "Kategori keluhan"
+      }
+    },
+    "Customer": {
+      "definition": {
+        "en": "A business or person that buys from the company."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Customer",
+        "id": "Pelanggan"
+      }
+    },
+    "CustomerPayment": {
+      "definition": {
+        "en": "Money received from a customer for one sales invoice."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Customer payment",
+        "id": "Pembayaran pelanggan"
+      }
+    },
+    "CustomerType": {
+      "choices": [
+        "retail_shop",
+        "reseller",
+        "corporate",
+        "government"
+      ],
+      "definition": {
+        "en": "The kind of customer."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Customer type",
+        "id": "Jenis pelanggan"
+      }
+    },
+    "Delivery": {
+      "definition": {
+        "en": "Goods of a sales order shipped from a warehouse to the customer."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Delivery",
+        "id": "Pengiriman"
+      }
+    },
+    "Employee": {
+      "definition": {
+        "en": "A person employed by the company."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Employee",
+        "id": "Karyawan"
+      }
+    },
+    "GoodsReceipt": {
+      "definition": {
+        "en": "Goods of a purchase order received into a warehouse."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Goods receipt",
+        "id": "Penerimaan barang"
+      }
+    },
+    "GoodsReceiptLine": {
+      "definition": {
+        "en": "One item received in a goods receipt."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Goods receipt line",
+        "id": "Baris penerimaan barang"
+      }
+    },
+    "Item": {
+      "definition": {
+        "en": "A product the company buys and sells, identified by its SKU."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Item",
+        "id": "Barang"
+      }
+    },
+    "ItemCategory": {
+      "definition": {
+        "en": "A group of similar items, such as tents or backpacks."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Item category",
+        "id": "Kategori barang"
+      }
+    },
+    "MovementKind": {
+      "choices": [
+        "inbound",
+        "outbound"
+      ],
+      "definition": {
+        "en": "Whether goods go into or out of a warehouse."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Movement kind",
+        "id": "Jenis mutasi"
+      }
+    },
+    "OrderStatus": {
+      "choices": [
+        "draft",
+        "approved",
+        "delivered",
+        "cancelled"
+      ],
+      "definition": {
+        "en": "Where a sales order or purchase order stands."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Order status",
+        "id": "Status pesanan"
+      }
+    },
+    "PaymentMethod": {
+      "choices": [
+        "bank_transfer",
+        "cash",
+        "giro"
+      ],
+      "definition": {
+        "en": "How money was paid."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Payment method",
+        "id": "Cara bayar"
+      }
+    },
+    "Position": {
+      "choices": [
+        "sales_staff",
+        "warehouse_staff",
+        "finance_staff",
+        "branch_manager",
+        "director"
+      ],
+      "definition": {
+        "en": "The job of an employee."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Position",
+        "id": "Jabatan"
+      }
+    },
+    "PurchaseOrder": {
+      "definition": {
+        "en": "An order the company sends to a supplier."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Purchase order",
+        "id": "Pesanan pembelian"
+      }
+    },
+    "PurchaseOrderLine": {
+      "definition": {
+        "en": "One item ordered from a supplier, with its quantity and cost."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Purchase order line",
+        "id": "Baris pesanan pembelian"
+      }
+    },
+    "SalesInvoice": {
+      "definition": {
+        "en": "A bill sent to a customer for goods sold. Sales are counted when invoiced."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Sales invoice",
+        "id": "Faktur penjualan"
+      }
+    },
+    "SalesInvoiceLine": {
+      "definition": {
+        "en": "One item billed in a sales invoice."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Sales invoice line",
+        "id": "Baris faktur penjualan"
+      }
+    },
+    "SalesOrder": {
+      "definition": {
+        "en": "A customer's request to buy items, before delivery and invoicing."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Sales order",
+        "id": "Pesanan penjualan"
+      }
+    },
+    "SalesOrderLine": {
+      "definition": {
+        "en": "One item ordered in a sales order, with its quantity and price."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Sales order line",
+        "id": "Baris pesanan penjualan"
+      }
+    },
+    "SalesReturn": {
+      "definition": {
+        "en": "Goods sent back by a customer after invoicing, with the money refunded or credited."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Sales return",
+        "id": "Retur penjualan"
+      }
+    },
+    "StockCount": {
+      "definition": {
+        "en": "A physical count of one item in one warehouse on one day."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Stock count",
+        "id": "Stok opname"
+      }
+    },
+    "StockMovement": {
+      "definition": {
+        "en": "Goods going into or out of a warehouse: receipts, deliveries, returns, transfers, and corrections."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Stock movement",
+        "id": "Mutasi stok"
+      }
+    },
+    "Supplier": {
+      "definition": {
+        "en": "A business the company buys goods from."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Supplier",
+        "id": "Pemasok"
+      }
+    },
+    "SupplierInvoice": {
+      "definition": {
+        "en": "A bill from a supplier for a purchase order."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Supplier invoice",
+        "id": "Faktur pemasok"
+      }
+    },
+    "SupplierPayment": {
+      "definition": {
+        "en": "Money paid to a supplier for one supplier invoice."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Supplier payment",
+        "id": "Pembayaran ke pemasok"
+      }
+    },
+    "Warehouse": {
+      "definition": {
+        "en": "A place where goods are stored, belonging to one branch."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Warehouse",
+        "id": "Gudang"
+      }
+    },
+    "amount": {
+      "definition": {
+        "en": "An amount of money paid or billed."
+      },
+      "form": "property",
+      "label": {
+        "en": "Amount",
+        "id": "Nominal"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "amount_paid": {
+      "concept": "SalesInvoice",
+      "definition": {
+        "en": "The sum of the customer's payments for an invoice."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "p"
+                ],
+                "body": {
+                  "from": {
+                    "name": "p",
+                    "op": "name"
+                  },
+                  "name": "amount",
+                  "op": "get"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "CustomerPayment",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "p"
+              ],
+              "body": {
+                "a": {
+                  "from": {
+                    "name": "p",
+                    "op": "name"
+                  },
+                  "name": "invoice",
+                  "op": "get"
+                },
+                "b": {
+                  "op": "this"
+                },
+                "op": "equal"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Amount paid",
+        "id": "Sudah dibayar"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "amount_returned": {
+      "concept": "SalesInvoice",
+      "definition": {
+        "en": "The sum of the refunds of returns against an invoice."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "r"
+                ],
+                "body": {
+                  "from": {
+                    "name": "r",
+                    "op": "name"
+                  },
+                  "name": "refund_amount",
+                  "op": "get"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "SalesReturn",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "r"
+              ],
+              "body": {
+                "a": {
+                  "from": {
+                    "name": "r",
+                    "op": "name"
+                  },
+                  "name": "invoice",
+                  "op": "get"
+                },
+                "b": {
+                  "op": "this"
+                },
+                "op": "equal"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Amount returned",
+        "id": "Nilai retur"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "approve_sales_order": {
+      "definition": {
+        "en": "A draft sales order approved for delivery."
+      },
+      "entities": {
+        "order": {
+          "concept": "SalesOrder",
+          "is": "existing"
+        }
+      },
+      "fixed": {
+        "order": {
+          "status": {
+            "value": {
+              "choice": "approved"
+            }
+          }
+        }
+      },
+      "form": "action_kind",
+      "given": {},
+      "label": {
+        "en": "Approve a sales order",
+        "id": "Setujui pesanan penjualan"
+      }
+    },
+    "below_reorder_point": {
+      "concept": "Item",
+      "definition": {
+        "en": "Yes when units on hand are fewer than the reorder point."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "args": [
+            {
+              "from": {
+                "op": "this"
+              },
+              "name": "reorder_point",
+              "op": "get"
+            }
+          ],
+          "name": "exists",
+          "op": "call"
+        },
+        "b": {
+          "a": {
+            "from": {
+              "op": "this"
+            },
+            "name": "on_hand",
+            "op": "get"
+          },
+          "b": {
+            "from": {
+              "op": "this"
+            },
+            "name": "reorder_point",
+            "op": "get"
+          },
+          "op": "less"
+        },
+        "op": "and"
+      },
+      "label": {
+        "en": "Below reorder point",
+        "id": "Di bawah titik pesan ulang"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "type": "yes_no"
+      }
+    },
+    "branch": {
+      "definition": {
+        "en": "The branch something belongs to."
+      },
+      "form": "property",
+      "label": {
+        "en": "Branch",
+        "id": "Cabang"
+      },
+      "personal": false,
+      "type": {
+        "to": "Branch",
+        "type": "reference"
+      }
+    },
+    "branch_name": {
+      "definition": {
+        "en": "The name of a branch."
+      },
+      "form": "property",
+      "label": {
+        "en": "Branch name",
+        "id": "Nama cabang"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "category": {
+      "definition": {
+        "en": "The category of an item."
+      },
+      "form": "property",
+      "label": {
+        "en": "Category",
+        "id": "Kategori"
+      },
+      "personal": false,
+      "type": {
+        "to": "ItemCategory",
+        "type": "reference"
+      }
+    },
+    "category_name": {
+      "definition": {
+        "en": "The name of an item category."
+      },
+      "form": "property",
+      "label": {
+        "en": "Category name",
+        "id": "Nama kategori"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "city": {
+      "definition": {
+        "en": "The city where a branch, customer, or supplier is."
+      },
+      "form": "property",
+      "label": {
+        "en": "City",
+        "id": "Kota"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "company_name": {
+      "definition": {
+        "en": "The registered name of the company."
+      },
+      "form": "property",
+      "label": {
+        "en": "Company name",
+        "id": "Nama perusahaan"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "complaint_category": {
+      "definition": {
+        "en": "The main subject of a complaint."
+      },
+      "form": "property",
+      "label": {
+        "en": "Complaint category",
+        "id": "Kategori keluhan"
+      },
+      "personal": false,
+      "type": {
+        "to": "ComplaintCategory",
+        "type": "choice"
+      }
+    },
+    "complaint_date": {
+      "definition": {
+        "en": "The day a complaint was received."
+      },
+      "form": "property",
+      "label": {
+        "en": "Complaint date",
+        "id": "Tanggal keluhan"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "count_date": {
+      "definition": {
+        "en": "The day of a stock count."
+      },
+      "form": "property",
+      "label": {
+        "en": "Count date",
+        "id": "Tanggal opname"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "counted_quantity": {
+      "definition": {
+        "en": "The number of units found by counting."
+      },
+      "form": "property",
+      "label": {
+        "en": "Counted quantity",
+        "id": "Jumlah hasil opname"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "type": "number"
+      }
+    },
+    "courier_name": {
+      "definition": {
+        "en": "The name of the courier or driver."
+      },
+      "form": "property",
+      "label": {
+        "en": "Courier",
+        "id": "Ekspedisi"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "credit_limit": {
+      "definition": {
+        "en": "The most a customer may owe the company at one time."
+      },
+      "form": "property",
+      "label": {
+        "en": "Credit limit",
+        "id": "Batas kredit"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "customer": {
+      "definition": {
+        "en": "The customer something belongs to."
+      },
+      "form": "property",
+      "label": {
+        "en": "Customer",
+        "id": "Pelanggan"
+      },
+      "personal": false,
+      "type": {
+        "to": "Customer",
+        "type": "reference"
+      }
+    },
+    "customer_name": {
+      "definition": {
+        "en": "The name of a customer."
+      },
+      "form": "property",
+      "label": {
+        "en": "Customer name",
+        "id": "Nama pelanggan"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "customer_type": {
+      "definition": {
+        "en": "The kind of customer."
+      },
+      "form": "property",
+      "label": {
+        "en": "Customer type",
+        "id": "Jenis pelanggan"
+      },
+      "personal": false,
+      "type": {
+        "to": "CustomerType",
+        "type": "choice"
+      }
+    },
+    "delivery_date": {
+      "definition": {
+        "en": "The day goods left the warehouse."
+      },
+      "form": "property",
+      "label": {
+        "en": "Delivery date",
+        "id": "Tanggal kirim"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "delivery_number": {
+      "definition": {
+        "en": "The number of the delivery note."
+      },
+      "form": "property",
+      "label": {
+        "en": "Delivery number",
+        "id": "Nomor surat jalan"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "description": {
+      "definition": {
+        "en": "What the customer said, written down in free text."
+      },
+      "form": "property",
+      "label": {
+        "en": "Description",
+        "id": "Uraian"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "discount_amount": {
+      "concept": "SalesInvoiceLine",
+      "definition": {
+        "en": "The gross amount times the discount rate."
+      },
+      "form": "computed",
+      "formula": {
+        "condition": {
+          "args": [
+            {
+              "from": {
+                "op": "this"
+              },
+              "name": "discount_rate",
+              "op": "get"
+            }
+          ],
+          "name": "exists",
+          "op": "call"
+        },
+        "else": {
+          "op": "value",
+          "value": {
+            "number": "0",
+            "unit": {
+              "IDR": "1"
+            }
+          }
+        },
+        "op": "if",
+        "then": {
+          "a": {
+            "from": {
+              "op": "this"
+            },
+            "name": "gross_amount",
+            "op": "get"
+          },
+          "b": {
+            "from": {
+              "op": "this"
+            },
+            "name": "discount_rate",
+            "op": "get"
+          },
+          "op": "multiply"
+        }
+      },
+      "label": {
+        "en": "Discount amount",
+        "id": "Nilai diskon"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "discount_rate": {
+      "definition": {
+        "en": "The discount on a line, as a fraction: 5% is 0.05. No value means no discount."
+      },
+      "form": "property",
+      "label": {
+        "en": "Discount rate",
+        "id": "Persentase diskon"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "type": "number"
+      }
+    },
+    "discount_total": {
+      "concept": "SalesInvoice",
+      "definition": {
+        "en": "The sum of the discounts of an invoice's lines."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "l"
+                ],
+                "body": {
+                  "from": {
+                    "name": "l",
+                    "op": "name"
+                  },
+                  "name": "discount_amount",
+                  "op": "get"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "SalesInvoiceLine",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "l"
+              ],
+              "body": {
+                "a": {
+                  "from": {
+                    "name": "l",
+                    "op": "name"
+                  },
+                  "name": "invoice",
+                  "op": "get"
+                },
+                "b": {
+                  "op": "this"
+                },
+                "op": "equal"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Discount total",
+        "id": "Total diskon"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "due_date": {
+      "definition": {
+        "en": "The last day for paying an invoice."
+      },
+      "form": "property",
+      "label": {
+        "en": "Due date",
+        "id": "Jatuh tempo"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "employee_name": {
+      "definition": {
+        "en": "The full name of an employee."
+      },
+      "form": "property",
+      "label": {
+        "en": "Employee name",
+        "id": "Nama karyawan"
+      },
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "goods_receipt": {
+      "definition": {
+        "en": "The goods receipt a line belongs to."
+      },
+      "form": "property",
+      "label": {
+        "en": "Goods receipt",
+        "id": "Penerimaan barang"
+      },
+      "personal": false,
+      "type": {
+        "to": "GoodsReceipt",
+        "type": "reference"
+      }
+    },
+    "gross_amount": {
+      "concept": "SalesInvoiceLine",
+      "definition": {
+        "en": "Quantity times unit price, before discount and VAT."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "from": {
+            "op": "this"
+          },
+          "name": "quantity",
+          "op": "get"
+        },
+        "b": {
+          "from": {
+            "op": "this"
+          },
+          "name": "unit_price",
+          "op": "get"
+        },
+        "op": "multiply"
+      },
+      "label": {
+        "en": "Gross amount",
+        "id": "Nilai kotor"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "gross_sales": {
+      "concept": "SalesInvoice",
+      "definition": {
+        "en": "The sum of the gross amounts of an invoice's lines: before discount and VAT."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "l"
+                ],
+                "body": {
+                  "from": {
+                    "name": "l",
+                    "op": "name"
+                  },
+                  "name": "gross_amount",
+                  "op": "get"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "SalesInvoiceLine",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "l"
+              ],
+              "body": {
+                "a": {
+                  "from": {
+                    "name": "l",
+                    "op": "name"
+                  },
+                  "name": "invoice",
+                  "op": "get"
+                },
+                "b": {
+                  "op": "this"
+                },
+                "op": "equal"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Gross sales",
+        "id": "Penjualan kotor"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "invoice": {
+      "definition": {
+        "en": "The sales invoice something belongs to."
+      },
+      "form": "property",
+      "label": {
+        "en": "Sales invoice",
+        "id": "Faktur penjualan"
+      },
+      "personal": false,
+      "type": {
+        "to": "SalesInvoice",
+        "type": "reference"
+      }
+    },
+    "invoice_date": {
+      "definition": {
+        "en": "The day an invoice was issued. Sales count in the month of this date."
+      },
+      "form": "property",
+      "label": {
+        "en": "Invoice date",
+        "id": "Tanggal faktur"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "invoice_number": {
+      "definition": {
+        "en": "The number of a sales invoice."
+      },
+      "form": "property",
+      "label": {
+        "en": "Invoice number",
+        "id": "Nomor faktur"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "issue_sales_invoice": {
+      "definition": {
+        "en": "An invoice with its lines, sent to a customer."
+      },
+      "entities": {
+        "invoice": {
+          "concept": "SalesInvoice",
+          "is": "new"
+        },
+        "line": {
+          "concept": "SalesInvoiceLine",
+          "is": "new",
+          "repeats": true,
+          "within": "invoice"
+        }
+      },
+      "fixed": {
+        "line": {
+          "invoice": {
+            "value": {
+              "entity": "invoice"
+            }
+          }
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "customer": {
+          "entity": "invoice",
+          "property": "customer",
+          "required": true
+        },
+        "discount_rate": {
+          "entity": "line",
+          "property": "discount_rate"
+        },
+        "due_date": {
+          "entity": "invoice",
+          "property": "due_date",
+          "required": true
+        },
+        "invoice_date": {
+          "entity": "invoice",
+          "property": "invoice_date",
+          "required": true
+        },
+        "invoice_number": {
+          "entity": "invoice",
+          "property": "invoice_number",
+          "required": true
+        },
+        "item": {
+          "entity": "line",
+          "property": "item",
+          "required": true
+        },
+        "order": {
+          "entity": "invoice",
+          "property": "order"
+        },
+        "quantity": {
+          "entity": "line",
+          "property": "quantity",
+          "required": true
+        },
+        "unit_price": {
+          "entity": "line",
+          "property": "unit_price",
+          "required": true
+        }
+      },
+      "label": {
+        "en": "Issue a sales invoice",
+        "id": "Terbitkan faktur penjualan"
+      }
+    },
+    "item": {
+      "definition": {
+        "en": "The item concerned."
+      },
+      "form": "property",
+      "label": {
+        "en": "Item",
+        "id": "Barang"
+      },
+      "personal": false,
+      "type": {
+        "to": "Item",
+        "type": "reference"
+      }
+    },
+    "item_name": {
+      "definition": {
+        "en": "The name of an item."
+      },
+      "form": "property",
+      "label": {
+        "en": "Item name",
+        "id": "Nama barang"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "line_amount": {
+      "concept": "SalesOrderLine",
+      "definition": {
+        "en": "Quantity times unit price, less the discount, before VAT."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "a": {
+            "from": {
+              "op": "this"
+            },
+            "name": "quantity",
+            "op": "get"
+          },
+          "b": {
+            "from": {
+              "op": "this"
+            },
+            "name": "unit_price",
+            "op": "get"
+          },
+          "op": "multiply"
+        },
+        "b": {
+          "a": {
+            "op": "value",
+            "value": {
+              "number": "1"
+            }
+          },
+          "b": {
+            "condition": {
+              "args": [
+                {
+                  "from": {
+                    "op": "this"
+                  },
+                  "name": "discount_rate",
+                  "op": "get"
+                }
+              ],
+              "name": "exists",
+              "op": "call"
+            },
+            "else": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "if",
+            "then": {
+              "from": {
+                "op": "this"
+              },
+              "name": "discount_rate",
+              "op": "get"
+            }
+          },
+          "op": "subtract"
+        },
+        "op": "multiply"
+      },
+      "label": {
+        "en": "Line amount",
+        "id": "Nilai baris"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "list_price": {
+      "definition": {
+        "en": "The usual selling price of one unit, before discount and VAT."
+      },
+      "form": "property",
+      "label": {
+        "en": "List price",
+        "id": "Harga jual"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "method": {
+      "definition": {
+        "en": "How money was paid."
+      },
+      "form": "property",
+      "label": {
+        "en": "Payment method",
+        "id": "Cara bayar"
+      },
+      "personal": false,
+      "type": {
+        "to": "PaymentMethod",
+        "type": "choice"
+      }
+    },
+    "monthly_sales_target": {
+      "definition": {
+        "en": "The net sales a salesperson is expected to invoice in one calendar month."
+      },
+      "form": "property",
+      "label": {
+        "en": "Monthly sales target",
+        "id": "Target penjualan bulanan"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "movement_date": {
+      "definition": {
+        "en": "The day goods moved."
+      },
+      "form": "property",
+      "label": {
+        "en": "Movement date",
+        "id": "Tanggal mutasi"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "movement_kind": {
+      "definition": {
+        "en": "Whether goods go into or out of the warehouse."
+      },
+      "form": "property",
+      "label": {
+        "en": "Movement kind",
+        "id": "Jenis mutasi"
+      },
+      "personal": false,
+      "type": {
+        "to": "MovementKind",
+        "type": "choice"
+      }
+    },
+    "movement_note": {
+      "definition": {
+        "en": "Why goods moved, in free text: a delivery, a receipt, a transfer, damage, a correction."
+      },
+      "form": "property",
+      "label": {
+        "en": "Movement note",
+        "id": "Keterangan mutasi"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "movement_quantity": {
+      "definition": {
+        "en": "The number of units moved; never negative, its direction given by the movement kind."
+      },
+      "form": "property",
+      "label": {
+        "en": "Movement quantity",
+        "id": "Jumlah mutasi"
+      },
+      "personal": false,
+      "type": {
+        "direction": "no_direction",
+        "type": "number"
+      }
+    },
+    "net_amount": {
+      "concept": "SalesInvoiceLine",
+      "definition": {
+        "en": "The gross amount less the discount, before VAT."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "from": {
+            "op": "this"
+          },
+          "name": "gross_amount",
+          "op": "get"
+        },
+        "b": {
+          "from": {
+            "op": "this"
+          },
+          "name": "discount_amount",
+          "op": "get"
+        },
+        "op": "subtract"
+      },
+      "label": {
+        "en": "Net amount",
+        "id": "Nilai bersih"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "net_sales": {
+      "concept": "SalesInvoice",
+      "definition": {
+        "en": "Gross sales less discounts, before VAT. The company's sales figures are net sales."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "from": {
+            "op": "this"
+          },
+          "name": "gross_sales",
+          "op": "get"
+        },
+        "b": {
+          "from": {
+            "op": "this"
+          },
+          "name": "discount_total",
+          "op": "get"
+        },
+        "op": "subtract"
+      },
+      "label": {
+        "en": "Net sales",
+        "id": "Penjualan bersih"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "net_sales_in": {
+      "concept": "Employee",
+      "definition": {
+        "en": "The net sales of the invoices, dated in the period, of the customers a salesperson looks after."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "i"
+                ],
+                "body": {
+                  "from": {
+                    "name": "i",
+                    "op": "name"
+                  },
+                  "name": "net_sales",
+                  "op": "get"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "SalesInvoice",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "i"
+              ],
+              "body": {
+                "a": {
+                  "a": {
+                    "from": {
+                      "from": {
+                        "name": "i",
+                        "op": "name"
+                      },
+                      "name": "customer",
+                      "op": "get"
+                    },
+                    "name": "salesperson",
+                    "op": "get"
+                  },
+                  "b": {
+                    "op": "this"
+                  },
+                  "op": "equal"
+                },
+                "b": {
+                  "a": {
+                    "from": {
+                      "name": "i",
+                      "op": "name"
+                    },
+                    "name": "invoice_date",
+                    "op": "get"
+                  },
+                  "b": {
+                    "name": "period",
+                    "op": "name"
+                  },
+                  "op": "in"
+                },
+                "op": "and"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Net sales in a period",
+        "id": "Penjualan bersih dalam periode"
+      },
+      "open": false,
+      "parameters": [
+        "period"
+      ],
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "on_hand": {
+      "concept": "Item",
+      "definition": {
+        "en": "Units in all warehouses: inbound movements less outbound movements."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "args": [
+            {
+              "args": [
+                {
+                  "name": "StockMovement",
+                  "op": "name"
+                },
+                {
+                  "bind": [
+                    "m"
+                  ],
+                  "body": {
+                    "a": {
+                      "a": {
+                        "from": {
+                          "name": "m",
+                          "op": "name"
+                        },
+                        "name": "item",
+                        "op": "get"
+                      },
+                      "b": {
+                        "op": "this"
+                      },
+                      "op": "equal"
+                    },
+                    "b": {
+                      "a": {
+                        "from": {
+                          "name": "m",
+                          "op": "name"
+                        },
+                        "name": "movement_kind",
+                        "op": "get"
+                      },
+                      "b": {
+                        "name": "inbound",
+                        "op": "name"
+                      },
+                      "op": "equal"
+                    },
+                    "op": "and"
+                  }
+                }
+              ],
+              "name": "all",
+              "op": "call"
+            },
+            {
+              "bind": [
+                "m"
+              ],
+              "body": {
+                "from": {
+                  "name": "m",
+                  "op": "name"
+                },
+                "name": "movement_quantity",
+                "op": "get"
+              }
+            }
+          ],
+          "name": "sum",
+          "op": "call"
+        },
+        "b": {
+          "args": [
+            {
+              "args": [
+                {
+                  "name": "StockMovement",
+                  "op": "name"
+                },
+                {
+                  "bind": [
+                    "m"
+                  ],
+                  "body": {
+                    "a": {
+                      "a": {
+                        "from": {
+                          "name": "m",
+                          "op": "name"
+                        },
+                        "name": "item",
+                        "op": "get"
+                      },
+                      "b": {
+                        "op": "this"
+                      },
+                      "op": "equal"
+                    },
+                    "b": {
+                      "a": {
+                        "from": {
+                          "name": "m",
+                          "op": "name"
+                        },
+                        "name": "movement_kind",
+                        "op": "get"
+                      },
+                      "b": {
+                        "name": "outbound",
+                        "op": "name"
+                      },
+                      "op": "equal"
+                    },
+                    "op": "and"
+                  }
+                }
+              ],
+              "name": "all",
+              "op": "call"
+            },
+            {
+              "bind": [
+                "m"
+              ],
+              "body": {
+                "from": {
+                  "name": "m",
+                  "op": "name"
+                },
+                "name": "movement_quantity",
+                "op": "get"
+              }
+            }
+          ],
+          "name": "sum",
+          "op": "call"
+        },
+        "op": "subtract"
+      },
+      "label": {
+        "en": "On hand",
+        "id": "Stok tersedia"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "position",
+        "type": "number"
+      }
+    },
+    "on_hand_in": {
+      "concept": "Item",
+      "definition": {
+        "en": "Units in one warehouse: inbound less outbound movements there."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "args": [
+            {
+              "args": [
+                {
+                  "name": "StockMovement",
+                  "op": "name"
+                },
+                {
+                  "bind": [
+                    "m"
+                  ],
+                  "body": {
+                    "a": {
+                      "a": {
+                        "a": {
+                          "from": {
+                            "name": "m",
+                            "op": "name"
+                          },
+                          "name": "item",
+                          "op": "get"
+                        },
+                        "b": {
+                          "op": "this"
+                        },
+                        "op": "equal"
+                      },
+                      "b": {
+                        "a": {
+                          "from": {
+                            "name": "m",
+                            "op": "name"
+                          },
+                          "name": "warehouse",
+                          "op": "get"
+                        },
+                        "b": {
+                          "name": "place",
+                          "op": "name"
+                        },
+                        "op": "equal"
+                      },
+                      "op": "and"
+                    },
+                    "b": {
+                      "a": {
+                        "from": {
+                          "name": "m",
+                          "op": "name"
+                        },
+                        "name": "movement_kind",
+                        "op": "get"
+                      },
+                      "b": {
+                        "name": "inbound",
+                        "op": "name"
+                      },
+                      "op": "equal"
+                    },
+                    "op": "and"
+                  }
+                }
+              ],
+              "name": "all",
+              "op": "call"
+            },
+            {
+              "bind": [
+                "m"
+              ],
+              "body": {
+                "from": {
+                  "name": "m",
+                  "op": "name"
+                },
+                "name": "movement_quantity",
+                "op": "get"
+              }
+            }
+          ],
+          "name": "sum",
+          "op": "call"
+        },
+        "b": {
+          "args": [
+            {
+              "args": [
+                {
+                  "name": "StockMovement",
+                  "op": "name"
+                },
+                {
+                  "bind": [
+                    "m"
+                  ],
+                  "body": {
+                    "a": {
+                      "a": {
+                        "a": {
+                          "from": {
+                            "name": "m",
+                            "op": "name"
+                          },
+                          "name": "item",
+                          "op": "get"
+                        },
+                        "b": {
+                          "op": "this"
+                        },
+                        "op": "equal"
+                      },
+                      "b": {
+                        "a": {
+                          "from": {
+                            "name": "m",
+                            "op": "name"
+                          },
+                          "name": "warehouse",
+                          "op": "get"
+                        },
+                        "b": {
+                          "name": "place",
+                          "op": "name"
+                        },
+                        "op": "equal"
+                      },
+                      "op": "and"
+                    },
+                    "b": {
+                      "a": {
+                        "from": {
+                          "name": "m",
+                          "op": "name"
+                        },
+                        "name": "movement_kind",
+                        "op": "get"
+                      },
+                      "b": {
+                        "name": "outbound",
+                        "op": "name"
+                      },
+                      "op": "equal"
+                    },
+                    "op": "and"
+                  }
+                }
+              ],
+              "name": "all",
+              "op": "call"
+            },
+            {
+              "bind": [
+                "m"
+              ],
+              "body": {
+                "from": {
+                  "name": "m",
+                  "op": "name"
+                },
+                "name": "movement_quantity",
+                "op": "get"
+              }
+            }
+          ],
+          "name": "sum",
+          "op": "call"
+        },
+        "op": "subtract"
+      },
+      "label": {
+        "en": "On hand in a warehouse",
+        "id": "Stok di gudang"
+      },
+      "open": false,
+      "parameters": [
+        "place"
+      ],
+      "personal": false,
+      "result": {
+        "direction": "position",
+        "type": "number"
+      }
+    },
+    "order": {
+      "definition": {
+        "en": "The sales order something belongs to."
+      },
+      "form": "property",
+      "label": {
+        "en": "Sales order",
+        "id": "Pesanan penjualan"
+      },
+      "personal": false,
+      "type": {
+        "to": "SalesOrder",
+        "type": "reference"
+      }
+    },
+    "order_date": {
+      "definition": {
+        "en": "The day a sales order or purchase order was made."
+      },
+      "form": "property",
+      "label": {
+        "en": "Order date",
+        "id": "Tanggal pesanan"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "order_number": {
+      "definition": {
+        "en": "The number of a sales order."
+      },
+      "form": "property",
+      "label": {
+        "en": "Order number",
+        "id": "Nomor pesanan"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "order_total": {
+      "concept": "SalesOrder",
+      "definition": {
+        "en": "The sum of the line amounts of a sales order, before VAT."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "l"
+                ],
+                "body": {
+                  "from": {
+                    "name": "l",
+                    "op": "name"
+                  },
+                  "name": "line_amount",
+                  "op": "get"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "SalesOrderLine",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "l"
+              ],
+              "body": {
+                "a": {
+                  "from": {
+                    "name": "l",
+                    "op": "name"
+                  },
+                  "name": "order",
+                  "op": "get"
+                },
+                "b": {
+                  "op": "this"
+                },
+                "op": "equal"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Order total",
+        "id": "Total pesanan"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "outstanding": {
+      "concept": "SalesInvoice",
+      "definition": {
+        "en": "What the customer still owes on an invoice: total due less payments and returns."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "a": {
+            "from": {
+              "op": "this"
+            },
+            "name": "total_due",
+            "op": "get"
+          },
+          "b": {
+            "from": {
+              "op": "this"
+            },
+            "name": "amount_paid",
+            "op": "get"
+          },
+          "op": "subtract"
+        },
+        "b": {
+          "from": {
+            "op": "this"
+          },
+          "name": "amount_returned",
+          "op": "get"
+        },
+        "op": "subtract"
+      },
+      "label": {
+        "en": "Outstanding",
+        "id": "Sisa tagihan"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "over_credit_limit": {
+      "concept": "Customer",
+      "definition": {
+        "en": "Yes when the receivable is above the credit limit."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "args": [
+            {
+              "from": {
+                "op": "this"
+              },
+              "name": "credit_limit",
+              "op": "get"
+            }
+          ],
+          "name": "exists",
+          "op": "call"
+        },
+        "b": {
+          "a": {
+            "from": {
+              "op": "this"
+            },
+            "name": "receivable",
+            "op": "get"
+          },
+          "b": {
+            "from": {
+              "op": "this"
+            },
+            "name": "credit_limit",
+            "op": "get"
+          },
+          "op": "greater"
+        },
+        "op": "and"
+      },
+      "label": {
+        "en": "Over credit limit",
+        "id": "Melebihi batas kredit"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "type": "yes_no"
+      }
+    },
+    "overdue": {
+      "concept": "SalesInvoice",
+      "definition": {
+        "en": "Yes when the due date has passed and something is still owed."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "a": {
+            "op": "T"
+          },
+          "b": {
+            "from": {
+              "op": "this"
+            },
+            "name": "due_date",
+            "op": "get"
+          },
+          "op": "greater"
+        },
+        "b": {
+          "a": {
+            "from": {
+              "op": "this"
+            },
+            "name": "outstanding",
+            "op": "get"
+          },
+          "b": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          "op": "greater"
+        },
+        "op": "and"
+      },
+      "label": {
+        "en": "Overdue",
+        "id": "Lewat jatuh tempo"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "type": "yes_no"
+      }
+    },
+    "payable": {
+      "concept": "SupplierInvoice",
+      "definition": {
+        "en": "What the company still owes a supplier on an invoice."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "a": {
+            "from": {
+              "op": "this"
+            },
+            "name": "amount",
+            "op": "get"
+          },
+          "b": {
+            "condition": {
+              "a": {
+                "args": [
+                  {
+                    "name": "k",
+                    "op": "name"
+                  }
+                ],
+                "name": "count",
+                "op": "call"
+              },
+              "b": {
+                "op": "value",
+                "value": {
+                  "number": "0"
+                }
+              },
+              "op": "equal"
+            },
+            "else": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                },
+                {
+                  "bind": [
+                    "p"
+                  ],
+                  "body": {
+                    "from": {
+                      "name": "p",
+                      "op": "name"
+                    },
+                    "name": "amount",
+                    "op": "get"
+                  }
+                }
+              ],
+              "name": "sum",
+              "op": "call"
+            },
+            "op": "if",
+            "then": {
+              "op": "value",
+              "value": {
+                "number": "0",
+                "unit": {
+                  "IDR": "1"
+                }
+              }
+            }
+          },
+          "op": "subtract"
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "SupplierPayment",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "p"
+              ],
+              "body": {
+                "a": {
+                  "from": {
+                    "name": "p",
+                    "op": "name"
+                  },
+                  "name": "supplier_invoice",
+                  "op": "get"
+                },
+                "b": {
+                  "op": "this"
+                },
+                "op": "equal"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Payable",
+        "id": "Utang"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "payment_date": {
+      "definition": {
+        "en": "The day money was received or paid."
+      },
+      "form": "property",
+      "label": {
+        "en": "Payment date",
+        "id": "Tanggal bayar"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "payment_terms": {
+      "definition": {
+        "en": "How long after the invoice date payment is due, for example 30 days."
+      },
+      "form": "property",
+      "label": {
+        "en": "Payment terms",
+        "id": "Termin pembayaran"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "duration": "1"
+        },
+        "type": "number"
+      }
+    },
+    "po_number": {
+      "definition": {
+        "en": "The number of a purchase order."
+      },
+      "form": "property",
+      "label": {
+        "en": "PO number",
+        "id": "Nomor PO"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "po_total": {
+      "concept": "PurchaseOrder",
+      "definition": {
+        "en": "The sum of quantity times unit cost over the lines of a purchase order, before VAT."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "l"
+                ],
+                "body": {
+                  "a": {
+                    "from": {
+                      "name": "l",
+                      "op": "name"
+                    },
+                    "name": "quantity",
+                    "op": "get"
+                  },
+                  "b": {
+                    "from": {
+                      "name": "l",
+                      "op": "name"
+                    },
+                    "name": "unit_cost",
+                    "op": "get"
+                  },
+                  "op": "multiply"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "PurchaseOrderLine",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "l"
+              ],
+              "body": {
+                "a": {
+                  "from": {
+                    "name": "l",
+                    "op": "name"
+                  },
+                  "name": "purchase_order",
+                  "op": "get"
+                },
+                "b": {
+                  "op": "this"
+                },
+                "op": "equal"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "PO total",
+        "id": "Total PO"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "position": {
+      "definition": {
+        "en": "The job of an employee."
+      },
+      "form": "property",
+      "label": {
+        "en": "Position",
+        "id": "Jabatan"
+      },
+      "personal": false,
+      "type": {
+        "to": "Position",
+        "type": "choice"
+      }
+    },
+    "preferred_supplier": {
+      "definition": {
+        "en": "The supplier an item is usually bought from."
+      },
+      "form": "property",
+      "label": {
+        "en": "Preferred supplier",
+        "id": "Pemasok utama"
+      },
+      "personal": false,
+      "type": {
+        "to": "Supplier",
+        "type": "reference"
+      }
+    },
+    "purchase_order": {
+      "definition": {
+        "en": "The purchase order something belongs to."
+      },
+      "form": "property",
+      "label": {
+        "en": "Purchase order",
+        "id": "Pesanan pembelian"
+      },
+      "personal": false,
+      "type": {
+        "to": "PurchaseOrder",
+        "type": "reference"
+      }
+    },
+    "purchase_price": {
+      "definition": {
+        "en": "The usual cost of one unit from the supplier, before VAT."
+      },
+      "form": "property",
+      "label": {
+        "en": "Purchase price",
+        "id": "Harga beli"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "quantity": {
+      "definition": {
+        "en": "The number of units."
+      },
+      "form": "property",
+      "label": {
+        "en": "Quantity",
+        "id": "Jumlah"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "type": "number"
+      }
+    },
+    "receipt_date": {
+      "definition": {
+        "en": "The day goods were received."
+      },
+      "form": "property",
+      "label": {
+        "en": "Receipt date",
+        "id": "Tanggal terima"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "receipt_number": {
+      "definition": {
+        "en": "The number of a goods receipt."
+      },
+      "form": "property",
+      "label": {
+        "en": "Receipt number",
+        "id": "Nomor penerimaan"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "receivable": {
+      "concept": "Customer",
+      "definition": {
+        "en": "The sum of what a customer still owes on all its invoices."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "i"
+                ],
+                "body": {
+                  "from": {
+                    "name": "i",
+                    "op": "name"
+                  },
+                  "name": "outstanding",
+                  "op": "get"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "SalesInvoice",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "i"
+              ],
+              "body": {
+                "a": {
+                  "from": {
+                    "name": "i",
+                    "op": "name"
+                  },
+                  "name": "customer",
+                  "op": "get"
+                },
+                "b": {
+                  "op": "this"
+                },
+                "op": "equal"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Receivable",
+        "id": "Piutang"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "record_complaint": {
+      "definition": {
+        "en": "A customer's complaint, in the customer's words."
+      },
+      "entities": {
+        "complaint": {
+          "concept": "Complaint",
+          "is": "new"
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "complaint_category": {
+          "entity": "complaint",
+          "property": "complaint_category",
+          "required": true
+        },
+        "complaint_date": {
+          "entity": "complaint",
+          "property": "complaint_date",
+          "required": true
+        },
+        "customer": {
+          "entity": "complaint",
+          "property": "customer",
+          "required": true
+        },
+        "description": {
+          "entity": "complaint",
+          "property": "description",
+          "required": true
+        },
+        "item": {
+          "entity": "complaint",
+          "property": "item"
+        }
+      },
+      "label": {
+        "en": "Record a complaint",
+        "id": "Catat keluhan"
+      }
+    },
+    "record_customer_payment": {
+      "definition": {
+        "en": "Money received from a customer for one invoice."
+      },
+      "entities": {
+        "payment": {
+          "concept": "CustomerPayment",
+          "is": "new"
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "amount": {
+          "entity": "payment",
+          "property": "amount",
+          "required": true
+        },
+        "invoice": {
+          "entity": "payment",
+          "property": "invoice",
+          "required": true
+        },
+        "method": {
+          "entity": "payment",
+          "property": "method",
+          "required": true
+        },
+        "payment_date": {
+          "entity": "payment",
+          "property": "payment_date",
+          "required": true
+        }
+      },
+      "label": {
+        "en": "Record a customer payment",
+        "id": "Catat pembayaran pelanggan"
+      }
+    },
+    "record_goods_receipt": {
+      "definition": {
+        "en": "Goods of a purchase order received into a warehouse."
+      },
+      "entities": {
+        "line": {
+          "concept": "GoodsReceiptLine",
+          "is": "new",
+          "repeats": true,
+          "within": "receipt"
+        },
+        "receipt": {
+          "concept": "GoodsReceipt",
+          "is": "new"
+        }
+      },
+      "fixed": {
+        "line": {
+          "goods_receipt": {
+            "value": {
+              "entity": "receipt"
+            }
+          }
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "item": {
+          "entity": "line",
+          "property": "item",
+          "required": true
+        },
+        "purchase_order": {
+          "entity": "receipt",
+          "property": "purchase_order",
+          "required": true
+        },
+        "quantity": {
+          "entity": "line",
+          "property": "quantity",
+          "required": true
+        },
+        "receipt_date": {
+          "entity": "receipt",
+          "property": "receipt_date",
+          "required": true
+        },
+        "receipt_number": {
+          "entity": "receipt",
+          "property": "receipt_number",
+          "required": true
+        },
+        "warehouse": {
+          "entity": "receipt",
+          "property": "warehouse",
+          "required": true
+        }
+      },
+      "label": {
+        "en": "Record a goods receipt",
+        "id": "Catat penerimaan barang"
+      }
+    },
+    "record_sales_order": {
+      "definition": {
+        "en": "A customer's order with its lines, recorded as a draft."
+      },
+      "entities": {
+        "line": {
+          "concept": "SalesOrderLine",
+          "is": "new",
+          "repeats": true,
+          "within": "order"
+        },
+        "order": {
+          "concept": "SalesOrder",
+          "is": "new"
+        }
+      },
+      "fixed": {
+        "line": {
+          "order": {
+            "value": {
+              "entity": "order"
+            }
+          }
+        },
+        "order": {
+          "status": {
+            "value": {
+              "choice": "draft"
+            }
+          }
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "customer": {
+          "entity": "order",
+          "property": "customer",
+          "required": true
+        },
+        "discount_rate": {
+          "entity": "line",
+          "property": "discount_rate"
+        },
+        "item": {
+          "entity": "line",
+          "property": "item",
+          "required": true
+        },
+        "order_date": {
+          "entity": "order",
+          "property": "order_date",
+          "required": true
+        },
+        "order_number": {
+          "entity": "order",
+          "property": "order_number",
+          "required": true
+        },
+        "quantity": {
+          "entity": "line",
+          "property": "quantity",
+          "required": true
+        },
+        "unit_price": {
+          "entity": "line",
+          "property": "unit_price",
+          "required": true
+        }
+      },
+      "label": {
+        "en": "Record a sales order",
+        "id": "Catat pesanan penjualan"
+      }
+    },
+    "record_sales_return": {
+      "definition": {
+        "en": "Goods a customer sent back after invoicing."
+      },
+      "entities": {
+        "return": {
+          "concept": "SalesReturn",
+          "is": "new"
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "invoice": {
+          "entity": "return",
+          "property": "invoice",
+          "required": true
+        },
+        "item": {
+          "entity": "return",
+          "property": "item",
+          "required": true
+        },
+        "quantity": {
+          "entity": "return",
+          "property": "quantity",
+          "required": true
+        },
+        "refund_amount": {
+          "entity": "return",
+          "property": "refund_amount",
+          "required": true
+        },
+        "return_date": {
+          "entity": "return",
+          "property": "return_date",
+          "required": true
+        },
+        "return_reason": {
+          "entity": "return",
+          "property": "return_reason"
+        }
+      },
+      "label": {
+        "en": "Record a sales return",
+        "id": "Catat retur penjualan"
+      }
+    },
+    "record_stock_count": {
+      "definition": {
+        "en": "The units of one item counted in one warehouse."
+      },
+      "entities": {
+        "count": {
+          "concept": "StockCount",
+          "is": "new"
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "count_date": {
+          "entity": "count",
+          "property": "count_date",
+          "required": true
+        },
+        "counted_quantity": {
+          "entity": "count",
+          "property": "counted_quantity",
+          "required": true
+        },
+        "item": {
+          "entity": "count",
+          "property": "item",
+          "required": true
+        },
+        "warehouse": {
+          "entity": "count",
+          "property": "warehouse",
+          "required": true
+        }
+      },
+      "label": {
+        "en": "Record a stock count",
+        "id": "Catat stok opname"
+      }
+    },
+    "refund_amount": {
+      "definition": {
+        "en": "The money refunded or credited to the customer for a return, VAT included."
+      },
+      "form": "property",
+      "label": {
+        "en": "Refund amount",
+        "id": "Nilai retur"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "reorder_point": {
+      "definition": {
+        "en": "When stock on hand falls below this number, the item should be ordered again."
+      },
+      "form": "property",
+      "label": {
+        "en": "Reorder point",
+        "id": "Titik pesan ulang"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "type": "number"
+      }
+    },
+    "resolved": {
+      "definition": {
+        "en": "Whether a complaint has been resolved."
+      },
+      "form": "property",
+      "label": {
+        "en": "Resolved",
+        "id": "Selesai"
+      },
+      "personal": false,
+      "type": {
+        "type": "yes_no"
+      }
+    },
+    "return_date": {
+      "definition": {
+        "en": "The day returned goods arrived."
+      },
+      "form": "property",
+      "label": {
+        "en": "Return date",
+        "id": "Tanggal retur"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "return_reason": {
+      "definition": {
+        "en": "Why the customer returned the goods, in free text."
+      },
+      "form": "property",
+      "label": {
+        "en": "Return reason",
+        "id": "Alasan retur"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "salesperson": {
+      "definition": {
+        "en": "The employee who looks after a customer and is credited with its sales."
+      },
+      "form": "property",
+      "label": {
+        "en": "Salesperson",
+        "id": "Sales"
+      },
+      "personal": false,
+      "type": {
+        "to": "Employee",
+        "type": "reference"
+      }
+    },
+    "sku": {
+      "definition": {
+        "en": "The company's own code of an item."
+      },
+      "form": "property",
+      "label": {
+        "en": "SKU",
+        "id": "Kode barang"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "status": {
+      "definition": {
+        "en": "Where an order stands."
+      },
+      "form": "property",
+      "label": {
+        "en": "Status",
+        "id": "Status"
+      },
+      "personal": false,
+      "type": {
+        "to": "OrderStatus",
+        "type": "choice"
+      }
+    },
+    "supplier": {
+      "definition": {
+        "en": "The supplier concerned."
+      },
+      "form": "property",
+      "label": {
+        "en": "Supplier",
+        "id": "Pemasok"
+      },
+      "personal": false,
+      "type": {
+        "to": "Supplier",
+        "type": "reference"
+      }
+    },
+    "supplier_invoice": {
+      "definition": {
+        "en": "The supplier invoice a payment is for."
+      },
+      "form": "property",
+      "label": {
+        "en": "Supplier invoice",
+        "id": "Faktur pemasok"
+      },
+      "personal": false,
+      "type": {
+        "to": "SupplierInvoice",
+        "type": "reference"
+      }
+    },
+    "supplier_invoice_number": {
+      "definition": {
+        "en": "The supplier's own number of its invoice."
+      },
+      "form": "property",
+      "label": {
+        "en": "Supplier invoice number",
+        "id": "Nomor faktur pemasok"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "supplier_name": {
+      "definition": {
+        "en": "The name of a supplier."
+      },
+      "form": "property",
+      "label": {
+        "en": "Supplier name",
+        "id": "Nama pemasok"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "total_due": {
+      "concept": "SalesInvoice",
+      "definition": {
+        "en": "What the customer must pay: net sales plus VAT."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "from": {
+            "op": "this"
+          },
+          "name": "net_sales",
+          "op": "get"
+        },
+        "b": {
+          "from": {
+            "op": "this"
+          },
+          "name": "vat_amount",
+          "op": "get"
+        },
+        "op": "add"
+      },
+      "label": {
+        "en": "Total due",
+        "id": "Total tagihan"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "unit_cost": {
+      "definition": {
+        "en": "The cost of one unit on a purchase order line, before VAT."
+      },
+      "form": "property",
+      "label": {
+        "en": "Unit cost",
+        "id": "Harga beli satuan"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "unit_price": {
+      "definition": {
+        "en": "The selling price of one unit on this line, before discount and VAT."
+      },
+      "form": "property",
+      "label": {
+        "en": "Unit price",
+        "id": "Harga satuan"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "vat_amount": {
+      "concept": "SalesInvoice",
+      "definition": {
+        "en": "Net sales times the company's VAT rate."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "from": {
+            "op": "this"
+          },
+          "name": "net_sales",
+          "op": "get"
+        },
+        "b": {
+          "from": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "name": "Company",
+                    "op": "name"
+                  }
+                ],
+                "name": "all",
+                "op": "call"
+              }
+            ],
+            "name": "single",
+            "op": "call"
+          },
+          "name": "vat_rate",
+          "op": "get"
+        },
+        "op": "multiply"
+      },
+      "label": {
+        "en": "VAT amount",
+        "id": "Nilai PPN"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "vat_rate": {
+      "definition": {
+        "en": "The rate of value-added tax charged on sales, as a fraction: 11% is 0.11."
+      },
+      "form": "property",
+      "label": {
+        "en": "VAT rate",
+        "id": "Tarif PPN"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "type": "number"
+      }
+    },
+    "warehouse": {
+      "definition": {
+        "en": "The warehouse concerned."
+      },
+      "form": "property",
+      "label": {
+        "en": "Warehouse",
+        "id": "Gudang"
+      },
+      "personal": false,
+      "type": {
+        "to": "Warehouse",
+        "type": "reference"
+      }
+    },
+    "warehouse_name": {
+      "definition": {
+        "en": "The name of a warehouse."
+      },
+      "form": "property",
+      "label": {
+        "en": "Warehouse name",
+        "id": "Nama gudang"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    }
+  },
+  "forms": {
+    "action_kind": "1",
+    "applies_to": "1",
+    "choice_list": "1",
+    "computed": "1",
+    "concept": "1",
+    "formula": "1",
+    "module": "1",
+    "property": "1"
+  },
+  "module": "nusantara/trading",
+  "version": "v1"
+}

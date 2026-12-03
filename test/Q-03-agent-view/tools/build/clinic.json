@@ -1,0 +1,3012 @@
+{
+  "applies_to": {
+    "Appointment": {
+      "appointment_date": {
+        "required": true
+      },
+      "appointment_status": {
+        "required": true
+      },
+      "doctor": {
+        "required": true
+      },
+      "patient": {
+        "required": true
+      }
+    },
+    "Bill": {
+      "bill_date": {
+        "required": true
+      },
+      "payer": {
+        "required": true
+      },
+      "visit": {
+        "required": true
+      }
+    },
+    "BillLine": {
+      "bill": {
+        "required": true
+      },
+      "covered": {},
+      "line_amount": {
+        "required": true
+      },
+      "line_description": {
+        "required": true
+      }
+    },
+    "Clinic": {
+      "clinic_name": {
+        "required": true
+      }
+    },
+    "Diagnosis": {
+      "diagnosis_name": {
+        "required": true
+      },
+      "icd10_code": {
+        "required": true
+      },
+      "primary": {},
+      "visit": {
+        "required": true
+      }
+    },
+    "Doctor": {
+      "consultation_fee": {
+        "required": true
+      },
+      "doctor_name": {
+        "required": true
+      },
+      "license_number": {
+        "required": true
+      },
+      "specialty": {
+        "required": true
+      }
+    },
+    "Feedback": {
+      "comment": {},
+      "feedback_date": {
+        "required": true
+      },
+      "patient": {
+        "required": true
+      },
+      "rating": {
+        "required": true
+      },
+      "visit": {}
+    },
+    "LabOrder": {
+      "lab_test_type": {
+        "required": true
+      },
+      "order_date": {
+        "required": true
+      },
+      "visit": {
+        "required": true
+      }
+    },
+    "LabResult": {
+      "lab_order": {
+        "required": true
+      },
+      "result_date": {
+        "required": true
+      },
+      "result_value": {
+        "required": true
+      }
+    },
+    "LabTestType": {
+      "normal_high": {},
+      "normal_low": {},
+      "result_unit": {
+        "required": true
+      },
+      "test_name": {
+        "required": true
+      },
+      "test_price": {
+        "required": true
+      }
+    },
+    "Medicine": {
+      "medicine_name": {
+        "required": true
+      },
+      "medicine_price": {
+        "required": true
+      },
+      "reorder_point": {}
+    },
+    "MedicineMovement": {
+      "direction": {
+        "required": true
+      },
+      "medicine": {
+        "required": true
+      },
+      "moved_quantity": {
+        "required": true
+      },
+      "movement_date": {
+        "required": true
+      }
+    },
+    "Patient": {
+      "birth_date": {
+        "required": true
+      },
+      "medical_record_number": {
+        "required": true
+      },
+      "membership_number": {},
+      "patient_name": {
+        "required": true
+      },
+      "payer": {
+        "required": true
+      },
+      "phone": {},
+      "sex": {
+        "required": true
+      }
+    },
+    "PatientPayment": {
+      "amount": {
+        "required": true
+      },
+      "bill": {
+        "required": true
+      },
+      "method": {
+        "required": true
+      },
+      "payment_date": {
+        "required": true
+      }
+    },
+    "Payer": {
+      "payer_name": {
+        "required": true
+      },
+      "payer_type": {
+        "required": true
+      }
+    },
+    "PayerClaim": {
+      "approved_amount": {},
+      "bill": {
+        "required": true
+      },
+      "claim_date": {
+        "required": true
+      },
+      "claim_status": {
+        "required": true
+      },
+      "claimed_amount": {
+        "required": true
+      }
+    },
+    "Prescription": {
+      "prescription_date": {
+        "required": true
+      },
+      "visit": {
+        "required": true
+      }
+    },
+    "PrescriptionLine": {
+      "instructions": {},
+      "medicine": {
+        "required": true
+      },
+      "prescription": {
+        "required": true
+      },
+      "quantity": {
+        "required": true
+      }
+    },
+    "Procedure": {
+      "procedure_type": {
+        "required": true
+      },
+      "quantity": {
+        "required": true
+      },
+      "visit": {
+        "required": true
+      }
+    },
+    "ProcedureType": {
+      "procedure_name": {
+        "required": true
+      },
+      "procedure_price": {
+        "required": true
+      }
+    },
+    "Referral": {
+      "referral_date": {
+        "required": true
+      },
+      "referral_reason": {},
+      "referred_to": {
+        "required": true
+      },
+      "visit": {
+        "required": true
+      }
+    },
+    "Specialty": {
+      "specialty_name": {
+        "required": true
+      }
+    },
+    "Staff": {
+      "staff_name": {
+        "required": true
+      },
+      "staff_role": {
+        "required": true
+      }
+    },
+    "Visit": {
+      "appointment": {},
+      "chief_complaint": {},
+      "clinical_notes": {},
+      "doctor": {
+        "required": true
+      },
+      "patient": {
+        "required": true
+      },
+      "visit_date": {
+        "required": true
+      },
+      "visit_type": {
+        "required": true
+      }
+    }
+  },
+  "content": {
+    "Appointment": {
+      "definition": {
+        "en": "A booked time for a patient to see a doctor. A patient may come without one."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Appointment",
+        "id": "Janji temu"
+      }
+    },
+    "AppointmentStatus": {
+      "choices": [
+        "booked",
+        "arrived",
+        "no_show",
+        "cancelled"
+      ],
+      "definition": {
+        "en": "What became of an appointment."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Appointment status",
+        "id": "Status janji temu"
+      }
+    },
+    "Bill": {
+      "definition": {
+        "en": "What a visit costs, issued after the visit."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Bill",
+        "id": "Tagihan"
+      }
+    },
+    "BillLine": {
+      "definition": {
+        "en": "One charge on a bill, covered by the payer or paid by the patient."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Bill line",
+        "id": "Baris tagihan"
+      }
+    },
+    "ClaimStatus": {
+      "choices": [
+        "submitted",
+        "approved",
+        "partly_approved",
+        "rejected",
+        "paid"
+      ],
+      "definition": {
+        "en": "Where a claim to a payer stands."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Claim status",
+        "id": "Status klaim"
+      }
+    },
+    "Clinic": {
+      "definition": {
+        "en": "The organisation itself: Klinik Sehat Sentosa, an outpatient clinic with a laboratory and a pharmacy."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Clinic",
+        "id": "Klinik"
+      }
+    },
+    "Diagnosis": {
+      "definition": {
+        "en": "A diagnosis made at a visit, coded in ICD-10."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Diagnosis",
+        "id": "Diagnosis"
+      }
+    },
+    "Doctor": {
+      "definition": {
+        "en": "A doctor who sees patients at the clinic."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Doctor",
+        "id": "Dokter"
+      }
+    },
+    "Feedback": {
+      "definition": {
+        "en": "A patient's rating and comment after a visit."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Feedback",
+        "id": "Umpan balik"
+      }
+    },
+    "LabOrder": {
+      "definition": {
+        "en": "A lab test ordered at a visit."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Lab order",
+        "id": "Permintaan lab"
+      }
+    },
+    "LabResult": {
+      "definition": {
+        "en": "The measured value of a lab order."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Lab result",
+        "id": "Hasil lab"
+      }
+    },
+    "LabTestType": {
+      "definition": {
+        "en": "A kind of laboratory test, with its price and normal range."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Lab test type",
+        "id": "Jenis pemeriksaan lab"
+      }
+    },
+    "Medicine": {
+      "definition": {
+        "en": "A medicine the pharmacy stocks and sells."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Medicine",
+        "id": "Obat"
+      }
+    },
+    "MedicineMovement": {
+      "definition": {
+        "en": "Medicine going into or out of the pharmacy's stock."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Medicine movement",
+        "id": "Mutasi obat"
+      }
+    },
+    "Patient": {
+      "definition": {
+        "en": "A person registered at the clinic, with a medical record number."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Patient",
+        "id": "Pasien"
+      }
+    },
+    "PatientPayment": {
+      "definition": {
+        "en": "Money paid by a patient at the cashier for a bill."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Patient payment",
+        "id": "Pembayaran pasien"
+      }
+    },
+    "Payer": {
+      "definition": {
+        "en": "Who pays for a patient's care: the patient, the national health insurance (BPJS), a private insurer, or an employer."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Payer",
+        "id": "Penjamin"
+      }
+    },
+    "PayerClaim": {
+      "definition": {
+        "en": "The clinic's claim to a payer for the covered part of a bill."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Payer claim",
+        "id": "Klaim penjamin"
+      }
+    },
+    "PayerType": {
+      "choices": [
+        "self_pay",
+        "bpjs",
+        "private_insurer",
+        "employer"
+      ],
+      "definition": {
+        "en": "The kind of payer."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Payer type",
+        "id": "Jenis penjamin"
+      }
+    },
+    "PaymentMethod": {
+      "choices": [
+        "cash",
+        "debit_card",
+        "qris"
+      ],
+      "definition": {
+        "en": "How a patient paid."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Payment method",
+        "id": "Cara bayar"
+      }
+    },
+    "Prescription": {
+      "definition": {
+        "en": "Medicines prescribed at a visit."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Prescription",
+        "id": "Resep"
+      }
+    },
+    "PrescriptionLine": {
+      "definition": {
+        "en": "One medicine in a prescription, with its quantity and instructions."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Prescription line",
+        "id": "Baris resep"
+      }
+    },
+    "Procedure": {
+      "definition": {
+        "en": "A procedure performed at a visit."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Procedure",
+        "id": "Tindakan"
+      }
+    },
+    "ProcedureType": {
+      "definition": {
+        "en": "A kind of medical procedure the clinic performs, with its price."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Procedure type",
+        "id": "Jenis tindakan"
+      }
+    },
+    "Referral": {
+      "definition": {
+        "en": "A patient sent from a visit to a hospital or specialist elsewhere."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Referral",
+        "id": "Rujukan"
+      }
+    },
+    "Sex": {
+      "choices": [
+        "female",
+        "male"
+      ],
+      "definition": {
+        "en": "A patient's sex as registered."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Sex",
+        "id": "Jenis kelamin"
+      }
+    },
+    "Specialty": {
+      "definition": {
+        "en": "A field of medicine a doctor practises, such as general practice or paediatrics."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Specialty",
+        "id": "Spesialisasi"
+      }
+    },
+    "Staff": {
+      "definition": {
+        "en": "A person working at the clinic who is not a doctor: nurse, pharmacist, lab analyst, receptionist, cashier."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Staff member",
+        "id": "Staf"
+      }
+    },
+    "StaffRole": {
+      "choices": [
+        "nurse",
+        "pharmacist",
+        "lab_analyst",
+        "receptionist",
+        "cashier"
+      ],
+      "definition": {
+        "en": "The job of a staff member."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Staff role",
+        "id": "Peran staf"
+      }
+    },
+    "StockDirection": {
+      "choices": [
+        "stock_in",
+        "stock_out"
+      ],
+      "definition": {
+        "en": "Whether medicine goes into or out of stock."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Stock direction",
+        "id": "Arah mutasi"
+      }
+    },
+    "Visit": {
+      "definition": {
+        "en": "A patient seen by a doctor on one day, with or without an appointment. Also called an encounter."
+      },
+      "form": "concept",
+      "label": {
+        "en": "Visit",
+        "id": "Kunjungan"
+      }
+    },
+    "VisitType": {
+      "choices": [
+        "general",
+        "follow_up",
+        "emergency"
+      ],
+      "definition": {
+        "en": "The kind of visit."
+      },
+      "form": "choice_list",
+      "kind": "closed",
+      "label": {
+        "en": "Visit type",
+        "id": "Jenis kunjungan"
+      }
+    },
+    "abnormal": {
+      "concept": "LabResult",
+      "definition": {
+        "en": "Yes when the result is below the normal low or above the normal high of its test."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "a": {
+            "a": {
+              "args": [
+                {
+                  "from": {
+                    "name": "t",
+                    "op": "name"
+                  },
+                  "name": "normal_low",
+                  "op": "get"
+                }
+              ],
+              "name": "exists",
+              "op": "call"
+            },
+            "b": {
+              "a": {
+                "from": {
+                  "op": "this"
+                },
+                "name": "result_value",
+                "op": "get"
+              },
+              "b": {
+                "from": {
+                  "name": "t",
+                  "op": "name"
+                },
+                "name": "normal_low",
+                "op": "get"
+              },
+              "op": "less"
+            },
+            "op": "and"
+          },
+          "b": {
+            "a": {
+              "args": [
+                {
+                  "from": {
+                    "name": "t",
+                    "op": "name"
+                  },
+                  "name": "normal_high",
+                  "op": "get"
+                }
+              ],
+              "name": "exists",
+              "op": "call"
+            },
+            "b": {
+              "a": {
+                "from": {
+                  "op": "this"
+                },
+                "name": "result_value",
+                "op": "get"
+              },
+              "b": {
+                "from": {
+                  "name": "t",
+                  "op": "name"
+                },
+                "name": "normal_high",
+                "op": "get"
+              },
+              "op": "greater"
+            },
+            "op": "and"
+          },
+          "op": "or"
+        },
+        "name": "t",
+        "op": "let",
+        "value": {
+          "from": {
+            "from": {
+              "op": "this"
+            },
+            "name": "lab_order",
+            "op": "get"
+          },
+          "name": "lab_test_type",
+          "op": "get"
+        }
+      },
+      "label": {
+        "en": "Abnormal",
+        "id": "Di luar normal"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "type": "yes_no"
+      }
+    },
+    "age": {
+      "concept": "Patient",
+      "definition": {
+        "en": "A patient's age in whole years."
+      },
+      "form": "computed",
+      "formula": {
+        "args": [
+          {
+            "from": {
+              "op": "this"
+            },
+            "name": "birth_date",
+            "op": "get"
+          },
+          {
+            "op": "T"
+          },
+          {
+            "unit": {
+              "year": "1"
+            }
+          }
+        ],
+        "name": "difference",
+        "op": "call"
+      },
+      "label": {
+        "en": "Age",
+        "id": "Usia"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "position",
+        "quantity": {
+          "duration": "1"
+        },
+        "type": "number"
+      }
+    },
+    "amount": {
+      "definition": {
+        "en": "An amount of money paid."
+      },
+      "form": "property",
+      "label": {
+        "en": "Amount",
+        "id": "Nominal"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "appointment": {
+      "definition": {
+        "en": "The appointment a visit came from; none for a walk-in."
+      },
+      "form": "property",
+      "label": {
+        "en": "Appointment",
+        "id": "Janji temu"
+      },
+      "personal": false,
+      "type": {
+        "to": "Appointment",
+        "type": "reference"
+      }
+    },
+    "appointment_date": {
+      "definition": {
+        "en": "The day of an appointment."
+      },
+      "form": "property",
+      "label": {
+        "en": "Appointment date",
+        "id": "Tanggal janji temu"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "appointment_status": {
+      "definition": {
+        "en": "What became of an appointment."
+      },
+      "form": "property",
+      "label": {
+        "en": "Appointment status",
+        "id": "Status janji temu"
+      },
+      "personal": false,
+      "type": {
+        "to": "AppointmentStatus",
+        "type": "choice"
+      }
+    },
+    "approved_amount": {
+      "definition": {
+        "en": "What the payer agreed to pay."
+      },
+      "form": "property",
+      "label": {
+        "en": "Approved amount",
+        "id": "Nilai disetujui"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "below_minimum": {
+      "concept": "Medicine",
+      "definition": {
+        "en": "Yes when the stock is below the reorder point."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "args": [
+            {
+              "from": {
+                "op": "this"
+              },
+              "name": "reorder_point",
+              "op": "get"
+            }
+          ],
+          "name": "exists",
+          "op": "call"
+        },
+        "b": {
+          "a": {
+            "from": {
+              "op": "this"
+            },
+            "name": "stock",
+            "op": "get"
+          },
+          "b": {
+            "from": {
+              "op": "this"
+            },
+            "name": "reorder_point",
+            "op": "get"
+          },
+          "op": "less"
+        },
+        "op": "and"
+      },
+      "label": {
+        "en": "Below minimum",
+        "id": "Di bawah stok minimum"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "type": "yes_no"
+      }
+    },
+    "bill": {
+      "definition": {
+        "en": "The bill something belongs to."
+      },
+      "form": "property",
+      "label": {
+        "en": "Bill",
+        "id": "Tagihan"
+      },
+      "personal": false,
+      "type": {
+        "to": "Bill",
+        "type": "reference"
+      }
+    },
+    "bill_date": {
+      "definition": {
+        "en": "The day a bill was issued."
+      },
+      "form": "property",
+      "label": {
+        "en": "Bill date",
+        "id": "Tanggal tagihan"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "bill_total": {
+      "concept": "Bill",
+      "definition": {
+        "en": "The sum of all lines of a bill."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "l"
+                ],
+                "body": {
+                  "from": {
+                    "name": "l",
+                    "op": "name"
+                  },
+                  "name": "line_amount",
+                  "op": "get"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "BillLine",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "l"
+              ],
+              "body": {
+                "a": {
+                  "from": {
+                    "name": "l",
+                    "op": "name"
+                  },
+                  "name": "bill",
+                  "op": "get"
+                },
+                "b": {
+                  "op": "this"
+                },
+                "op": "equal"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Bill total",
+        "id": "Total tagihan"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "birth_date": {
+      "definition": {
+        "en": "A patient's date of birth."
+      },
+      "form": "property",
+      "label": {
+        "en": "Birth date",
+        "id": "Tanggal lahir"
+      },
+      "personal": true,
+      "type": {
+        "type": "date"
+      }
+    },
+    "book_appointment": {
+      "definition": {
+        "en": "A patient booked to see a doctor on a day."
+      },
+      "entities": {
+        "appointment": {
+          "concept": "Appointment",
+          "is": "new"
+        }
+      },
+      "fixed": {
+        "appointment": {
+          "appointment_status": {
+            "value": {
+              "choice": "booked"
+            }
+          }
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "appointment_date": {
+          "entity": "appointment",
+          "property": "appointment_date",
+          "required": true
+        },
+        "doctor": {
+          "entity": "appointment",
+          "property": "doctor",
+          "required": true
+        },
+        "patient": {
+          "entity": "appointment",
+          "property": "patient",
+          "required": true
+        }
+      },
+      "label": {
+        "en": "Book an appointment",
+        "id": "Buat janji temu"
+      }
+    },
+    "cancel_appointment": {
+      "definition": {
+        "en": "An appointment cancelled before its day."
+      },
+      "entities": {
+        "appointment": {
+          "concept": "Appointment",
+          "is": "existing"
+        }
+      },
+      "fixed": {
+        "appointment": {
+          "appointment_status": {
+            "value": {
+              "choice": "cancelled"
+            }
+          }
+        }
+      },
+      "form": "action_kind",
+      "given": {},
+      "label": {
+        "en": "Cancel an appointment",
+        "id": "Batalkan janji temu"
+      }
+    },
+    "chief_complaint": {
+      "definition": {
+        "en": "Why the patient came, in the patient's words."
+      },
+      "form": "property",
+      "label": {
+        "en": "Chief complaint",
+        "id": "Keluhan utama"
+      },
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "claim_date": {
+      "definition": {
+        "en": "The day a claim was sent to the payer."
+      },
+      "form": "property",
+      "label": {
+        "en": "Claim date",
+        "id": "Tanggal klaim"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "claim_status": {
+      "definition": {
+        "en": "Where a claim stands."
+      },
+      "form": "property",
+      "label": {
+        "en": "Claim status",
+        "id": "Status klaim"
+      },
+      "personal": false,
+      "type": {
+        "to": "ClaimStatus",
+        "type": "choice"
+      }
+    },
+    "claimed_amount": {
+      "definition": {
+        "en": "What the clinic asked the payer to pay."
+      },
+      "form": "property",
+      "label": {
+        "en": "Claimed amount",
+        "id": "Nilai diklaim"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "clinic_name": {
+      "definition": {
+        "en": "The registered name of the clinic."
+      },
+      "form": "property",
+      "label": {
+        "en": "Clinic name",
+        "id": "Nama klinik"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "clinical_notes": {
+      "definition": {
+        "en": "The doctor's notes of the examination, in free text."
+      },
+      "form": "property",
+      "label": {
+        "en": "Clinical notes",
+        "id": "Catatan klinis"
+      },
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "comment": {
+      "definition": {
+        "en": "What the patient wrote, in free text."
+      },
+      "form": "property",
+      "label": {
+        "en": "Comment",
+        "id": "Komentar"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "consultation_fee": {
+      "definition": {
+        "en": "What one consultation with a doctor costs."
+      },
+      "form": "property",
+      "label": {
+        "en": "Consultation fee",
+        "id": "Tarif konsultasi"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "covered": {
+      "definition": {
+        "en": "Yes when the payer pays this line; no when the patient pays it."
+      },
+      "form": "property",
+      "label": {
+        "en": "Covered by payer",
+        "id": "Ditanggung penjamin"
+      },
+      "personal": false,
+      "type": {
+        "type": "yes_no"
+      }
+    },
+    "diagnosis_name": {
+      "definition": {
+        "en": "The name of a diagnosis."
+      },
+      "form": "property",
+      "label": {
+        "en": "Diagnosis name",
+        "id": "Nama diagnosis"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "direction": {
+      "definition": {
+        "en": "Whether medicine goes into or out of stock."
+      },
+      "form": "property",
+      "label": {
+        "en": "Direction",
+        "id": "Arah mutasi"
+      },
+      "personal": false,
+      "type": {
+        "to": "StockDirection",
+        "type": "choice"
+      }
+    },
+    "doctor": {
+      "definition": {
+        "en": "The doctor concerned."
+      },
+      "form": "property",
+      "label": {
+        "en": "Doctor",
+        "id": "Dokter"
+      },
+      "personal": false,
+      "type": {
+        "to": "Doctor",
+        "type": "reference"
+      }
+    },
+    "doctor_name": {
+      "definition": {
+        "en": "The full name of a doctor, with title."
+      },
+      "form": "property",
+      "label": {
+        "en": "Doctor name",
+        "id": "Nama dokter"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "feedback_date": {
+      "definition": {
+        "en": "The day feedback was given."
+      },
+      "form": "property",
+      "label": {
+        "en": "Feedback date",
+        "id": "Tanggal umpan balik"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "first_visit": {
+      "concept": "Visit",
+      "definition": {
+        "en": "Yes when the patient had no earlier visit at the clinic."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "args": [
+            {
+              "args": [
+                {
+                  "name": "Visit",
+                  "op": "name"
+                },
+                {
+                  "bind": [
+                    "v"
+                  ],
+                  "body": {
+                    "a": {
+                      "a": {
+                        "from": {
+                          "name": "v",
+                          "op": "name"
+                        },
+                        "name": "patient",
+                        "op": "get"
+                      },
+                      "b": {
+                        "from": {
+                          "op": "this"
+                        },
+                        "name": "patient",
+                        "op": "get"
+                      },
+                      "op": "equal"
+                    },
+                    "b": {
+                      "a": {
+                        "from": {
+                          "name": "v",
+                          "op": "name"
+                        },
+                        "name": "visit_date",
+                        "op": "get"
+                      },
+                      "b": {
+                        "from": {
+                          "op": "this"
+                        },
+                        "name": "visit_date",
+                        "op": "get"
+                      },
+                      "op": "less"
+                    },
+                    "op": "and"
+                  }
+                }
+              ],
+              "name": "all",
+              "op": "call"
+            }
+          ],
+          "name": "count",
+          "op": "call"
+        },
+        "b": {
+          "op": "value",
+          "value": {
+            "number": "0"
+          }
+        },
+        "op": "equal"
+      },
+      "label": {
+        "en": "First visit",
+        "id": "Kunjungan pertama"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "type": "yes_no"
+      }
+    },
+    "icd10_code": {
+      "definition": {
+        "en": "The ICD-10 code of a diagnosis, such as E11 for type 2 diabetes."
+      },
+      "form": "property",
+      "label": {
+        "en": "ICD-10 code",
+        "id": "Kode ICD-10"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "instructions": {
+      "definition": {
+        "en": "How to take a medicine, such as three times a day after meals."
+      },
+      "form": "property",
+      "label": {
+        "en": "Instructions",
+        "id": "Aturan pakai"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "lab_order": {
+      "definition": {
+        "en": "The lab order a result belongs to."
+      },
+      "form": "property",
+      "label": {
+        "en": "Lab order",
+        "id": "Permintaan lab"
+      },
+      "personal": false,
+      "type": {
+        "to": "LabOrder",
+        "type": "reference"
+      }
+    },
+    "lab_test_type": {
+      "definition": {
+        "en": "The type of a lab order."
+      },
+      "form": "property",
+      "label": {
+        "en": "Lab test type",
+        "id": "Jenis pemeriksaan lab"
+      },
+      "personal": false,
+      "type": {
+        "to": "LabTestType",
+        "type": "reference"
+      }
+    },
+    "license_number": {
+      "definition": {
+        "en": "The doctor's registration number."
+      },
+      "form": "property",
+      "label": {
+        "en": "License number",
+        "id": "Nomor STR"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "line_amount": {
+      "definition": {
+        "en": "The amount of a bill line."
+      },
+      "form": "property",
+      "label": {
+        "en": "Line amount",
+        "id": "Nominal"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "line_description": {
+      "definition": {
+        "en": "What a bill line charges for."
+      },
+      "form": "property",
+      "label": {
+        "en": "Line description",
+        "id": "Uraian"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "mark_no_show": {
+      "definition": {
+        "en": "A patient did not come to an appointment."
+      },
+      "entities": {
+        "appointment": {
+          "concept": "Appointment",
+          "is": "existing"
+        }
+      },
+      "fixed": {
+        "appointment": {
+          "appointment_status": {
+            "value": {
+              "choice": "no_show"
+            }
+          }
+        }
+      },
+      "form": "action_kind",
+      "given": {},
+      "label": {
+        "en": "Mark a no-show",
+        "id": "Tandai tidak datang"
+      }
+    },
+    "medical_record_number": {
+      "definition": {
+        "en": "The clinic's number of a patient's record."
+      },
+      "form": "property",
+      "label": {
+        "en": "Medical record number",
+        "id": "Nomor rekam medis"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "medicine": {
+      "definition": {
+        "en": "The medicine concerned."
+      },
+      "form": "property",
+      "label": {
+        "en": "Medicine",
+        "id": "Obat"
+      },
+      "personal": false,
+      "type": {
+        "to": "Medicine",
+        "type": "reference"
+      }
+    },
+    "medicine_name": {
+      "definition": {
+        "en": "The name and strength of a medicine."
+      },
+      "form": "property",
+      "label": {
+        "en": "Medicine name",
+        "id": "Nama obat"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "medicine_price": {
+      "definition": {
+        "en": "The selling price of one unit of a medicine."
+      },
+      "form": "property",
+      "label": {
+        "en": "Medicine price",
+        "id": "Harga obat"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "membership_number": {
+      "definition": {
+        "en": "A patient's number with its payer, such as the BPJS card number."
+      },
+      "form": "property",
+      "label": {
+        "en": "Membership number",
+        "id": "Nomor peserta"
+      },
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "method": {
+      "definition": {
+        "en": "How a patient paid."
+      },
+      "form": "property",
+      "label": {
+        "en": "Payment method",
+        "id": "Cara bayar"
+      },
+      "personal": false,
+      "type": {
+        "to": "PaymentMethod",
+        "type": "choice"
+      }
+    },
+    "moved_quantity": {
+      "definition": {
+        "en": "Units moved; never negative, its direction given by the direction."
+      },
+      "form": "property",
+      "label": {
+        "en": "Moved quantity",
+        "id": "Jumlah mutasi"
+      },
+      "personal": false,
+      "type": {
+        "direction": "no_direction",
+        "type": "number"
+      }
+    },
+    "movement_date": {
+      "definition": {
+        "en": "The day medicine moved."
+      },
+      "form": "property",
+      "label": {
+        "en": "Movement date",
+        "id": "Tanggal mutasi"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "normal_high": {
+      "definition": {
+        "en": "The highest normal value of a test."
+      },
+      "form": "property",
+      "label": {
+        "en": "Normal high",
+        "id": "Batas atas normal"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "type": "number"
+      }
+    },
+    "normal_low": {
+      "definition": {
+        "en": "The lowest normal value of a test."
+      },
+      "form": "property",
+      "label": {
+        "en": "Normal low",
+        "id": "Batas bawah normal"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "type": "number"
+      }
+    },
+    "order_date": {
+      "definition": {
+        "en": "The day a lab test was ordered."
+      },
+      "form": "property",
+      "label": {
+        "en": "Order date",
+        "id": "Tanggal permintaan"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "patient": {
+      "definition": {
+        "en": "The patient concerned."
+      },
+      "form": "property",
+      "label": {
+        "en": "Patient",
+        "id": "Pasien"
+      },
+      "personal": false,
+      "type": {
+        "to": "Patient",
+        "type": "reference"
+      }
+    },
+    "patient_name": {
+      "definition": {
+        "en": "The full name of a patient."
+      },
+      "form": "property",
+      "label": {
+        "en": "Patient name",
+        "id": "Nama pasien"
+      },
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "patient_outstanding": {
+      "concept": "Bill",
+      "definition": {
+        "en": "What the patient still owes on a bill."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "from": {
+            "op": "this"
+          },
+          "name": "patient_share",
+          "op": "get"
+        },
+        "b": {
+          "from": {
+            "op": "this"
+          },
+          "name": "patient_paid",
+          "op": "get"
+        },
+        "op": "subtract"
+      },
+      "label": {
+        "en": "Patient outstanding",
+        "id": "Sisa bayar pasien"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "patient_paid": {
+      "concept": "Bill",
+      "definition": {
+        "en": "The sum of the patient's payments for a bill."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "p"
+                ],
+                "body": {
+                  "from": {
+                    "name": "p",
+                    "op": "name"
+                  },
+                  "name": "amount",
+                  "op": "get"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "PatientPayment",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "p"
+              ],
+              "body": {
+                "a": {
+                  "from": {
+                    "name": "p",
+                    "op": "name"
+                  },
+                  "name": "bill",
+                  "op": "get"
+                },
+                "b": {
+                  "op": "this"
+                },
+                "op": "equal"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Paid by patient",
+        "id": "Sudah dibayar pasien"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "patient_share": {
+      "concept": "Bill",
+      "definition": {
+        "en": "The part of a bill the patient pays: the total less the payer's share."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "from": {
+            "op": "this"
+          },
+          "name": "bill_total",
+          "op": "get"
+        },
+        "b": {
+          "from": {
+            "op": "this"
+          },
+          "name": "payer_share",
+          "op": "get"
+        },
+        "op": "subtract"
+      },
+      "label": {
+        "en": "Patient share",
+        "id": "Dibayar pasien"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "payer": {
+      "definition": {
+        "en": "Who pays for a patient's care, or for one bill."
+      },
+      "form": "property",
+      "label": {
+        "en": "Payer",
+        "id": "Penjamin"
+      },
+      "personal": false,
+      "type": {
+        "to": "Payer",
+        "type": "reference"
+      }
+    },
+    "payer_name": {
+      "definition": {
+        "en": "The name of a payer."
+      },
+      "form": "property",
+      "label": {
+        "en": "Payer name",
+        "id": "Nama penjamin"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "payer_share": {
+      "concept": "Bill",
+      "definition": {
+        "en": "The sum of the lines of a bill covered by its payer."
+      },
+      "form": "computed",
+      "formula": {
+        "body": {
+          "condition": {
+            "a": {
+              "args": [
+                {
+                  "name": "k",
+                  "op": "name"
+                }
+              ],
+              "name": "count",
+              "op": "call"
+            },
+            "b": {
+              "op": "value",
+              "value": {
+                "number": "0"
+              }
+            },
+            "op": "equal"
+          },
+          "else": {
+            "args": [
+              {
+                "name": "k",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "l"
+                ],
+                "body": {
+                  "from": {
+                    "name": "l",
+                    "op": "name"
+                  },
+                  "name": "line_amount",
+                  "op": "get"
+                }
+              }
+            ],
+            "name": "sum",
+            "op": "call"
+          },
+          "op": "if",
+          "then": {
+            "op": "value",
+            "value": {
+              "number": "0",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        },
+        "name": "k",
+        "op": "let",
+        "value": {
+          "args": [
+            {
+              "name": "BillLine",
+              "op": "name"
+            },
+            {
+              "bind": [
+                "l"
+              ],
+              "body": {
+                "a": {
+                  "a": {
+                    "from": {
+                      "name": "l",
+                      "op": "name"
+                    },
+                    "name": "bill",
+                    "op": "get"
+                  },
+                  "b": {
+                    "op": "this"
+                  },
+                  "op": "equal"
+                },
+                "b": {
+                  "a": {
+                    "from": {
+                      "name": "l",
+                      "op": "name"
+                    },
+                    "name": "covered",
+                    "op": "get"
+                  },
+                  "b": {
+                    "op": "value",
+                    "value": {
+                      "yes_no": true
+                    }
+                  },
+                  "op": "equal"
+                },
+                "op": "and"
+              }
+            }
+          ],
+          "name": "all",
+          "op": "call"
+        }
+      },
+      "label": {
+        "en": "Payer share",
+        "id": "Ditanggung penjamin"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "increase",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "payer_type": {
+      "definition": {
+        "en": "The kind of payer."
+      },
+      "form": "property",
+      "label": {
+        "en": "Payer type",
+        "id": "Jenis penjamin"
+      },
+      "personal": false,
+      "type": {
+        "to": "PayerType",
+        "type": "choice"
+      }
+    },
+    "payment_date": {
+      "definition": {
+        "en": "The day money was paid."
+      },
+      "form": "property",
+      "label": {
+        "en": "Payment date",
+        "id": "Tanggal bayar"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "phone": {
+      "definition": {
+        "en": "A patient's phone number."
+      },
+      "form": "property",
+      "label": {
+        "en": "Phone",
+        "id": "Nomor telepon"
+      },
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "prescription": {
+      "definition": {
+        "en": "The prescription a line belongs to."
+      },
+      "form": "property",
+      "label": {
+        "en": "Prescription",
+        "id": "Resep"
+      },
+      "personal": false,
+      "type": {
+        "to": "Prescription",
+        "type": "reference"
+      }
+    },
+    "prescription_date": {
+      "definition": {
+        "en": "The day a prescription was written."
+      },
+      "form": "property",
+      "label": {
+        "en": "Prescription date",
+        "id": "Tanggal resep"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "primary": {
+      "definition": {
+        "en": "Whether this is the main diagnosis of the visit."
+      },
+      "form": "property",
+      "label": {
+        "en": "Primary",
+        "id": "Diagnosis utama"
+      },
+      "personal": true,
+      "type": {
+        "type": "yes_no"
+      }
+    },
+    "procedure_name": {
+      "definition": {
+        "en": "The name of a procedure type."
+      },
+      "form": "property",
+      "label": {
+        "en": "Procedure name",
+        "id": "Nama tindakan"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "procedure_price": {
+      "definition": {
+        "en": "What one procedure of this type costs."
+      },
+      "form": "property",
+      "label": {
+        "en": "Procedure price",
+        "id": "Tarif tindakan"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "procedure_type": {
+      "definition": {
+        "en": "The type of a procedure."
+      },
+      "form": "property",
+      "label": {
+        "en": "Procedure type",
+        "id": "Jenis tindakan"
+      },
+      "personal": false,
+      "type": {
+        "to": "ProcedureType",
+        "type": "reference"
+      }
+    },
+    "quantity": {
+      "definition": {
+        "en": "The number of units."
+      },
+      "form": "property",
+      "label": {
+        "en": "Quantity",
+        "id": "Jumlah"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "type": "number"
+      }
+    },
+    "rating": {
+      "definition": {
+        "en": "The patient's rating, from 1 (bad) to 5 (very good)."
+      },
+      "form": "property",
+      "label": {
+        "en": "Rating",
+        "id": "Nilai kepuasan"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "type": "number"
+      }
+    },
+    "record_feedback": {
+      "definition": {
+        "en": "A patient's rating and comment."
+      },
+      "entities": {
+        "feedback": {
+          "concept": "Feedback",
+          "is": "new"
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "comment": {
+          "entity": "feedback",
+          "property": "comment"
+        },
+        "feedback_date": {
+          "entity": "feedback",
+          "property": "feedback_date",
+          "required": true
+        },
+        "patient": {
+          "entity": "feedback",
+          "property": "patient",
+          "required": true
+        },
+        "rating": {
+          "entity": "feedback",
+          "property": "rating",
+          "required": true
+        },
+        "visit": {
+          "entity": "feedback",
+          "property": "visit"
+        }
+      },
+      "label": {
+        "en": "Record feedback",
+        "id": "Catat umpan balik"
+      }
+    },
+    "record_lab_result": {
+      "definition": {
+        "en": "The measured value of a lab order."
+      },
+      "entities": {
+        "result": {
+          "concept": "LabResult",
+          "is": "new"
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "lab_order": {
+          "entity": "result",
+          "property": "lab_order",
+          "required": true
+        },
+        "result_date": {
+          "entity": "result",
+          "property": "result_date",
+          "required": true
+        },
+        "result_value": {
+          "entity": "result",
+          "property": "result_value",
+          "required": true
+        }
+      },
+      "label": {
+        "en": "Record a lab result",
+        "id": "Catat hasil lab"
+      }
+    },
+    "record_patient_payment": {
+      "definition": {
+        "en": "Money paid by a patient at the cashier."
+      },
+      "entities": {
+        "payment": {
+          "concept": "PatientPayment",
+          "is": "new"
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "amount": {
+          "entity": "payment",
+          "property": "amount",
+          "required": true
+        },
+        "bill": {
+          "entity": "payment",
+          "property": "bill",
+          "required": true
+        },
+        "method": {
+          "entity": "payment",
+          "property": "method",
+          "required": true
+        },
+        "payment_date": {
+          "entity": "payment",
+          "property": "payment_date",
+          "required": true
+        }
+      },
+      "label": {
+        "en": "Record a patient payment",
+        "id": "Catat pembayaran pasien"
+      }
+    },
+    "record_visit": {
+      "definition": {
+        "en": "A patient seen by a doctor."
+      },
+      "entities": {
+        "visit": {
+          "concept": "Visit",
+          "is": "new"
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "appointment": {
+          "entity": "visit",
+          "property": "appointment"
+        },
+        "chief_complaint": {
+          "entity": "visit",
+          "property": "chief_complaint"
+        },
+        "clinical_notes": {
+          "entity": "visit",
+          "property": "clinical_notes"
+        },
+        "doctor": {
+          "entity": "visit",
+          "property": "doctor",
+          "required": true
+        },
+        "patient": {
+          "entity": "visit",
+          "property": "patient",
+          "required": true
+        },
+        "visit_date": {
+          "entity": "visit",
+          "property": "visit_date",
+          "required": true
+        },
+        "visit_type": {
+          "entity": "visit",
+          "property": "visit_type",
+          "required": true
+        }
+      },
+      "label": {
+        "en": "Record a visit",
+        "id": "Catat kunjungan"
+      }
+    },
+    "referral_date": {
+      "definition": {
+        "en": "The day of a referral."
+      },
+      "form": "property",
+      "label": {
+        "en": "Referral date",
+        "id": "Tanggal rujukan"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "referral_reason": {
+      "definition": {
+        "en": "Why the patient is referred, in free text."
+      },
+      "form": "property",
+      "label": {
+        "en": "Referral reason",
+        "id": "Alasan rujukan"
+      },
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "referred_to": {
+      "definition": {
+        "en": "The hospital or specialist a patient is sent to."
+      },
+      "form": "property",
+      "label": {
+        "en": "Referred to",
+        "id": "Dirujuk ke"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "reorder_point": {
+      "definition": {
+        "en": "When stock falls below this number, the medicine should be ordered again."
+      },
+      "form": "property",
+      "label": {
+        "en": "Reorder point",
+        "id": "Stok minimum"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "type": "number"
+      }
+    },
+    "result_date": {
+      "definition": {
+        "en": "The day a result was ready."
+      },
+      "form": "property",
+      "label": {
+        "en": "Result date",
+        "id": "Tanggal hasil"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "result_unit": {
+      "definition": {
+        "en": "The unit a result is reported in, such as mg/dL."
+      },
+      "form": "property",
+      "label": {
+        "en": "Result unit",
+        "id": "Satuan hasil"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "result_value": {
+      "definition": {
+        "en": "The measured value, in the test's result unit."
+      },
+      "form": "property",
+      "label": {
+        "en": "Result value",
+        "id": "Nilai hasil"
+      },
+      "personal": true,
+      "type": {
+        "direction": "position",
+        "type": "number"
+      }
+    },
+    "sex": {
+      "definition": {
+        "en": "A patient's sex as registered."
+      },
+      "form": "property",
+      "label": {
+        "en": "Sex",
+        "id": "Jenis kelamin"
+      },
+      "personal": true,
+      "type": {
+        "to": "Sex",
+        "type": "choice"
+      }
+    },
+    "shortfall": {
+      "concept": "PayerClaim",
+      "definition": {
+        "en": "What the payer did not approve: the claimed amount less the approved amount."
+      },
+      "form": "computed",
+      "formula": {
+        "condition": {
+          "args": [
+            {
+              "from": {
+                "op": "this"
+              },
+              "name": "approved_amount",
+              "op": "get"
+            }
+          ],
+          "name": "exists",
+          "op": "call"
+        },
+        "else": {
+          "op": "value",
+          "value": {
+            "number": "0",
+            "unit": {
+              "IDR": "1"
+            }
+          }
+        },
+        "op": "if",
+        "then": {
+          "a": {
+            "from": {
+              "op": "this"
+            },
+            "name": "claimed_amount",
+            "op": "get"
+          },
+          "b": {
+            "from": {
+              "op": "this"
+            },
+            "name": "approved_amount",
+            "op": "get"
+          },
+          "op": "subtract"
+        }
+      },
+      "label": {
+        "en": "Shortfall",
+        "id": "Selisih klaim"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "specialty": {
+      "definition": {
+        "en": "The specialty of a doctor."
+      },
+      "form": "property",
+      "label": {
+        "en": "Specialty",
+        "id": "Spesialisasi"
+      },
+      "personal": false,
+      "type": {
+        "to": "Specialty",
+        "type": "reference"
+      }
+    },
+    "specialty_name": {
+      "definition": {
+        "en": "The name of a specialty."
+      },
+      "form": "property",
+      "label": {
+        "en": "Specialty name",
+        "id": "Nama spesialisasi"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "staff_name": {
+      "definition": {
+        "en": "The full name of a staff member."
+      },
+      "form": "property",
+      "label": {
+        "en": "Staff name",
+        "id": "Nama staf"
+      },
+      "personal": true,
+      "type": {
+        "type": "text"
+      }
+    },
+    "staff_role": {
+      "definition": {
+        "en": "The job of a staff member."
+      },
+      "form": "property",
+      "label": {
+        "en": "Staff role",
+        "id": "Peran staf"
+      },
+      "personal": false,
+      "type": {
+        "to": "StaffRole",
+        "type": "choice"
+      }
+    },
+    "stock": {
+      "concept": "Medicine",
+      "definition": {
+        "en": "Units in the pharmacy: movements in less movements out."
+      },
+      "form": "computed",
+      "formula": {
+        "a": {
+          "args": [
+            {
+              "args": [
+                {
+                  "name": "MedicineMovement",
+                  "op": "name"
+                },
+                {
+                  "bind": [
+                    "m"
+                  ],
+                  "body": {
+                    "a": {
+                      "a": {
+                        "from": {
+                          "name": "m",
+                          "op": "name"
+                        },
+                        "name": "medicine",
+                        "op": "get"
+                      },
+                      "b": {
+                        "op": "this"
+                      },
+                      "op": "equal"
+                    },
+                    "b": {
+                      "a": {
+                        "from": {
+                          "name": "m",
+                          "op": "name"
+                        },
+                        "name": "direction",
+                        "op": "get"
+                      },
+                      "b": {
+                        "name": "stock_in",
+                        "op": "name"
+                      },
+                      "op": "equal"
+                    },
+                    "op": "and"
+                  }
+                }
+              ],
+              "name": "all",
+              "op": "call"
+            },
+            {
+              "bind": [
+                "m"
+              ],
+              "body": {
+                "from": {
+                  "name": "m",
+                  "op": "name"
+                },
+                "name": "moved_quantity",
+                "op": "get"
+              }
+            }
+          ],
+          "name": "sum",
+          "op": "call"
+        },
+        "b": {
+          "args": [
+            {
+              "args": [
+                {
+                  "name": "MedicineMovement",
+                  "op": "name"
+                },
+                {
+                  "bind": [
+                    "m"
+                  ],
+                  "body": {
+                    "a": {
+                      "a": {
+                        "from": {
+                          "name": "m",
+                          "op": "name"
+                        },
+                        "name": "medicine",
+                        "op": "get"
+                      },
+                      "b": {
+                        "op": "this"
+                      },
+                      "op": "equal"
+                    },
+                    "b": {
+                      "a": {
+                        "from": {
+                          "name": "m",
+                          "op": "name"
+                        },
+                        "name": "direction",
+                        "op": "get"
+                      },
+                      "b": {
+                        "name": "stock_out",
+                        "op": "name"
+                      },
+                      "op": "equal"
+                    },
+                    "op": "and"
+                  }
+                }
+              ],
+              "name": "all",
+              "op": "call"
+            },
+            {
+              "bind": [
+                "m"
+              ],
+              "body": {
+                "from": {
+                  "name": "m",
+                  "op": "name"
+                },
+                "name": "moved_quantity",
+                "op": "get"
+              }
+            }
+          ],
+          "name": "sum",
+          "op": "call"
+        },
+        "op": "subtract"
+      },
+      "label": {
+        "en": "Stock",
+        "id": "Stok obat"
+      },
+      "open": false,
+      "personal": false,
+      "result": {
+        "direction": "position",
+        "type": "number"
+      }
+    },
+    "submit_payer_claim": {
+      "definition": {
+        "en": "The covered part of a bill claimed from its payer."
+      },
+      "entities": {
+        "claim": {
+          "concept": "PayerClaim",
+          "is": "new"
+        }
+      },
+      "fixed": {
+        "claim": {
+          "claim_status": {
+            "value": {
+              "choice": "submitted"
+            }
+          }
+        }
+      },
+      "form": "action_kind",
+      "given": {
+        "bill": {
+          "entity": "claim",
+          "property": "bill",
+          "required": true
+        },
+        "claim_date": {
+          "entity": "claim",
+          "property": "claim_date",
+          "required": true
+        },
+        "claimed_amount": {
+          "entity": "claim",
+          "property": "claimed_amount",
+          "required": true
+        }
+      },
+      "label": {
+        "en": "Submit a payer claim",
+        "id": "Ajukan klaim ke penjamin"
+      }
+    },
+    "test_name": {
+      "definition": {
+        "en": "The name of a lab test type, such as fasting blood glucose."
+      },
+      "form": "property",
+      "label": {
+        "en": "Test name",
+        "id": "Nama pemeriksaan"
+      },
+      "personal": false,
+      "type": {
+        "type": "text"
+      }
+    },
+    "test_price": {
+      "definition": {
+        "en": "What one lab test of this type costs."
+      },
+      "form": "property",
+      "label": {
+        "en": "Test price",
+        "id": "Tarif pemeriksaan"
+      },
+      "personal": false,
+      "type": {
+        "direction": "position",
+        "quantity": {
+          "money": "1"
+        },
+        "type": "number"
+      }
+    },
+    "visit": {
+      "definition": {
+        "en": "The visit something belongs to."
+      },
+      "form": "property",
+      "label": {
+        "en": "Visit",
+        "id": "Kunjungan"
+      },
+      "personal": false,
+      "type": {
+        "to": "Visit",
+        "type": "reference"
+      }
+    },
+    "visit_date": {
+      "definition": {
+        "en": "The day a patient was seen."
+      },
+      "form": "property",
+      "label": {
+        "en": "Visit date",
+        "id": "Tanggal kunjungan"
+      },
+      "personal": false,
+      "type": {
+        "type": "date"
+      }
+    },
+    "visit_type": {
+      "definition": {
+        "en": "The kind of visit."
+      },
+      "form": "property",
+      "label": {
+        "en": "Visit type",
+        "id": "Jenis kunjungan"
+      },
+      "personal": false,
+      "type": {
+        "to": "VisitType",
+        "type": "choice"
+      }
+    },
+    "visits_in": {
+      "concept": "Doctor",
+      "definition": {
+        "en": "The number of visits a doctor saw, dated in the period."
+      },
+      "form": "computed",
+      "formula": {
+        "args": [
+          {
+            "args": [
+              {
+                "name": "Visit",
+                "op": "name"
+              },
+              {
+                "bind": [
+                  "v"
+                ],
+                "body": {
+                  "a": {
+                    "a": {
+                      "from": {
+                        "name": "v",
+                        "op": "name"
+                      },
+                      "name": "doctor",
+                      "op": "get"
+                    },
+                    "b": {
+                      "op": "this"
+                    },
+                    "op": "equal"
+                  },
+                  "b": {
+                    "a": {
+                      "from": {
+                        "name": "v",
+                        "op": "name"
+                      },
+                      "name": "visit_date",
+                      "op": "get"
+                    },
+                    "b": {
+                      "name": "period",
+                      "op": "name"
+                    },
+                    "op": "in"
+                  },
+                  "op": "and"
+                }
+              }
+            ],
+            "name": "all",
+            "op": "call"
+          }
+        ],
+        "name": "count",
+        "op": "call"
+      },
+      "label": {
+        "en": "Visits in a period",
+        "id": "Jumlah kunjungan dalam periode"
+      },
+      "open": false,
+      "parameters": [
+        "period"
+      ],
+      "personal": false,
+      "result": {
+        "direction": "position",
+        "type": "number"
+      }
+    }
+  },
+  "forms": {
+    "action_kind": "1",
+    "applies_to": "1",
+    "choice_list": "1",
+    "computed": "1",
+    "concept": "1",
+    "formula": "1",
+    "module": "1",
+    "property": "1"
+  },
+  "module": "sentosa/clinic",
+  "version": "v1"
+}

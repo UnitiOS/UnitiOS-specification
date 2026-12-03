@@ -24,7 +24,7 @@ The specification of the component, one file per part, in reading order. *Split 
 
 ## Open
 
-*Moved to [C6](../c6-doors-in.md#open) when its file was created (1 Dec 2026):* Q-03, which form of the model is given to agents, and Q-26, the learning loop of agents — the graph's part D is part G of [C6's discussion plan](../c6-doors-in.md#discussion-plan).
+*Moved to [C6](../c6-doors-in.md#open) when its file was created (1 Dec 2026):* Q-03, which form of the model is given to agents (*answered by D-202*, [C6](../c6-doors-in.md#the-form-of-the-model-for-agents)), and Q-26, the learning loop of agents — the graph's part D is part G of [C6's discussion plan](../c6-doors-in.md#discussion-plan).
 
 *Moved by D-171:* Q-35, whether an ended task still reads, to [§2 Open](../../2-architecture.md#open), for the read gate (C12).
 
@@ -92,7 +92,7 @@ Precedents (checked 30 Oct 2026): Salesforce's metadata-driven kernel and its me
 
 ### The module text — what is left (D-152)
 
-- **Open points of the format** (from the draft): the view for agents belongs to part D ([Q-03](../c6-doors-in.md#q-03--which-form-of-the-model-is-given-to-agents), in C6). *The spelling of units and the order of lists whose order means nothing were decided by D-171* ([format](12-module-text-format.md)).
+- **Open points of the format** (from the draft): the view for agents belongs to part D (Q-03, in C6); *decided by D-202:* a map and cards ([C6](../c6-doors-in.md#the-form-of-the-model-for-agents)). *The spelling of units and the order of lists whose order means nothing were decided by D-171* ([format](12-module-text-format.md)).
 - **The holes of the system's forms stay in the draft**, not copied (*changes D-135*, which moved them to the components that own them); each owner has one line pointing to its own. For the graph: [the mark for settings and the kind of action](../../../test/Q-15-module-format/format.md#holes-of-the-systems-forms) and [the extensions of the rule language](../../../test/Q-15-module-format/format.md#holes-of-the-extensions), taken up at the paper test across the main paths — decided by D-159 and D-160, or pointed to their owners, and the two forms entered the specification (D-161); [the agent workflow](../../../test/Q-15-module-format/format.md#holes-of-the-agent-workflow), with part D.
 
 ### Root questions — starting point for part B (30 Oct 2026)
@@ -137,7 +137,7 @@ Proposed by Claude and agreed by Fareza as the starting point, not as a decision
 
 - **Why the graph exists:** the first principle of the first design — *the ontology is the source, the schema is derived*: meaning is defined first, and storage is produced from it, so it cannot drift. Paired with the kernel's *mechanism, not policy*. Without the graph, business rules return into code, as in an ordinary ERP: they cannot be shared, read by AI, proved by examples, or changed without programmers. The graph gives: facts readable forever (addresses never change meaning); logic as content; assembly by many authors; one source for everything generated (API, MCP, checks, computations, reactions, read rules); a map of the organisation for agents.
 - **Four consequences of its place in the system:** (1) **the quality of the graph is the quality of the system** — in the PoC's words, a flawed graph cannot be saved by the compiler; (2) it is read constantly (by the write gate on every action), so it must be ready in memory per module set; (3) **many versions live at once** (main kernel, test kernel, a scenario's draft, old facts read with their versions); (4) its size is the opposite of the kernel's — small per organisation, very large across Community OS, so the challenge is **choosing the right slice**, not volume.
-- **Three relations with agents:** a **map for reasoning** (the agent reads the graph and asks the system to compute from facts, with their trace; the open question is which form suits a language model, Q-03); **material it builds** (Studio, workflows — through closed steps, since agents writing raw files failed in the PoC; a person freezes); **a fence** (workflow modules set what an agent may read, write, and spend). Concept definitions, with what they include and exclude, are what lets an agent tell a goods receipt from a customer return.
+- **Three relations with agents:** a **map for reasoning** (the agent reads the graph and asks the system to compute from facts, with their trace; which form suits a language model was Q-03, *answered by D-202:* a map and cards); **material it builds** (Studio, workflows — through closed steps, since agents writing raw files failed in the PoC; a person freezes); **a fence** (workflow modules set what an agent may read, write, and spend). Concept definitions, with what they include and exclude, are what lets an agent tell a goods receipt from a customer return.
 
 | What happened in the PoC | Lesson |
 |---|---|

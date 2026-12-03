@@ -72,7 +72,7 @@
 | 42 | C10 | The freeze gate: running examples, the map of coverage | c | D-77 |
 | 43 | C10, agents | **Comparing two sets** — the behaviour-change report: reactions, mappings, openings, workflows widened, defaults | d | D-65, D-79 – D-83 |
 | 44 | C10, Studio, agents; C12 | **Compiling on demand** — a draft or a set → the model and all its holes, mandatory quality rules and the Studio's warnings included; for a free question, **what its formula may read** (D-107, layer 1). *Sharpened by D-107:* quality rules are formulas over the meta view, computed by C3 at the call of C10 — the compiler never calls the evaluator | e | D-65, D-73, D-86, D-107 |
-| 45 | Agents (through C6 and C12) | The whole map and a compact slice; cards; examples as teaching material; a workflow's letter of assignment — the form tested in part D (Q-03) | f | D-65, D-77, D-83 |
+| 45 | Agents (through C6 and C12) | The whole map and a compact slice; cards; examples as teaching material; a workflow's letter of assignment — the form tested in part D (Q-03); *decided by D-202:* a map and cards ([C6](../c6-doors-in.md#the-form-of-the-model-for-agents)) | f | D-65, D-77, D-83 |
 | 46 | Agents and people (through C6 and C12) | "What happens automatically?", "Which outside systems do we talk to?", "Who may see this?", "What may this agent do?" | c, f | D-80 – D-83 |
 
 *Load:* called very often (C4 on every action), but answered from memory over a small model; *D-171:* in [the graph's load map](13-closing.md#load-map).
