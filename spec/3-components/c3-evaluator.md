@@ -485,7 +485,7 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 - **A free question identical to a computed property of a module**, by fingerprint (D-103, point 4), is judged by that property's read rule. Similar meaning is not enough (found in case 8). *D-186:* it is that property, computed over all, its scope stated as the whole organisation ([C12](c12-read-gate.md#closing)).
 - **Not the way of row-level security in databases**, which leaves closed rows out silently: an average over part of the rows, unmarked, would break honest answers (D-102).
 
-4. **Ten doors** (*D-109:* door 9 withdrawn, doors 11 and 12 added):
+4. **Ten doors at first** (*D-109:* door 9 withdrawn, doors 11 and 12 added; *D-208:* door 13 added — twelve in use):
 
 | # | Door | Callers | In → out | Load (assumed, Nusantara) |
 |---|---|---|---|---|
@@ -506,6 +506,7 @@ So **every formula has a bound that can be computed** — at worst "tomorrow" fo
 | | ***Changes*** *(added by D-109)* | | | |
 | 11 | **Still valid?** | C4 only | A read set returned by door 3, a range of positions → still valid, or check again; reads the actions in the range from the kernel, never waits for kept values ([knowing what changed](#knowing-what-changed), point 4) | Only when other actions entered between the check and storing; light. **The writer waits** |
 | 12 | **Changes of conditions** | C5 only | How far C5 has run (a position and a tick), its present tick → the changes of the timelines of conditions, in order, one entry per action and per tick, each with its cause ([knowing what changed](#knowing-what-changed), point 6). *Added by D-189:* which entities are yes at the start of a period, for once per key and period ([C5](c5-reactions-and-clock.md#deciding-what-fires)) | At every tick; light, from the timelines |
+| 13 | **Decisions to send** *(added by D-208)* | C11 only | How far the doors out have run (a position) → the decisions to send recorded since, and those before still with no result — each with its mapping or workflow, the entity it is about, and its position; never their content, which C12 asks for (D-110) ([C11](c11-doors-out.md#concept-and-boundaries), point 2) | As often as decisions to send are recorded; light, a ready list of decisions minus results. Must keep the doors out within 5 seconds behind (D-115) |
 
 Not a door of the evaluator: an agent's attempts in a scenario go through C4 (D-105).
 

@@ -136,7 +136,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 | ~~C8~~ | ~~Agent runtime~~ | Withdrawn by D-08. The ID is not reused | |
 | ~~C9~~ | ~~Change tracker~~ | Withdrawn by D-109: it owned nothing of its own; its duty joined C3. The ID is not reused | |
 | C10 | Module lifecycle | Draft → freezing → installation (D-23); owns the draft workspace and the freeze gate, the one judge (D-60) | The install plan for chained versions; the behaviour-change report and the list of outgoing effects shown before installing; writing the kernel's register of the number of values (D-46); judging packages from any source before they enter a local store, and planning the birth's installation (D-163) |
-| C11 | Doors out | Delivers outgoing effects: calls to outside systems, waking an agent, e-mail — **only delivers** content released by C12 (*narrowed by D-110*; before, it ran the mappings and asked C3 for their content) | Fills the fields of the mapping (D-27); retries; never sends twice; refuses every effect from a scenario; uses only secrets registered for its kernel's kind (D-57) |
+| C11 | Doors out | Delivers outgoing effects: calls to outside systems, waking an agent, e-mail — **only delivers** content released by C12 (*narrowed by D-110*; before, it ran the mappings and asked C3 for their content) | Fills the fields of the mapping (D-27); retries; never sends twice — *made precise by D-208:* the same decision is never delivered twice where its recipient cannot tell, an outcome not known recorded as "outcome unknown" unless the mapping is marked safe to send again; **every call the system makes to the outside** (D-208); refuses every effect from a scenario; uses only secrets registered for its kernel's kind (D-57) |
 | C12 | Read gate | Enforces who may read what, at every door — **decides every release of meaning out, to any reader** (*widened by D-110*) | Filters traces; the narrowest rights for agents (D-25); alone calls the evaluator for meaning out (D-107); the content of outgoing messages, with the recipient as reader; which part of the schema each reader sees; files and rejection records; an export, with the organisation as reader (D-110); the record of releases of personal values (D-179) |
 
 **Boundary review** (6 – 7 Nov 2026, agreed by Fareza after D-109; closed). Every component was checked with three tests: (1) does it own something no other component owns — data, knowledge, or a decision; (2) can its role be said in one sentence without "and"; (3) if it were removed, would another component be forced outside its role. **All ten pass; none is added or removed.**
@@ -150,7 +150,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 | | C12 Read gate | The one way out for meaning |
 | One thinker | C3 Evaluator | The one place where meaning is computed from facts |
 | Time and action | C5 Reactions and clock | Decides what happens, and when |
-| | C11 Doors out | Delivers decisions outside, exactly once |
+| | C11 Doors out | Delivers decisions outside, exactly once — *made precise by D-208:* never twice where the recipient cannot tell |
 | The edge | C6 Doors in | Opens the system to outside parties |
 | | C7 Identity | Recognises who comes — *sharpened by D-172:* keeps the credentials between the organisation and every party outside it |
 
@@ -180,9 +180,9 @@ Plus one **build tool**, not part of the running system: a checker that compares
 
 *(D-22)* **Every outgoing effect is recorded as facts:**
 
-- Two facts per effect: (1) the decision to send, recorded together with the reaction that fired; (2) the final result — sent, failed after giving up, or the answer from outside. Retries are not facts; they stay in a technical log.
+- Two facts per effect: (1) the decision to send, recorded together with the reaction that fired; (2) the final result — sent, failed after giving up, or the answer from outside; *D-208:* or **outcome unknown**, when a call may or may not have arrived and the mapping is not marked safe to send again ([C11](3-components/c11-doors-out.md#concept-and-boundaries)). Retries are not facts; they stay in a technical log.
 - Only effects that really leave the system. A notice inside an application is a computed value, not an effect.
-- **The identity of the decision fact is the unique key for sending**, so an effect is never sent twice.
+- **The identity of the decision fact is the unique key for sending**, so an effect is never sent twice — *made precise by D-208:* never twice where its recipient cannot tell.
 - **The message body is not stored.** It can be produced again from the facts, the module version, and the times. Therefore templates must be content in modules.
 - Answers from outside become ordinary facts.
 
@@ -327,7 +327,7 @@ Installation in three phases:
 |---|---|
 | 1 | **Nothing crosses without its judge** |
 | 2 | **Every activity is one trigger plus one or more crossings.** A path is only a derivation of them |
-| 3 | **Doors carry; they never judge meaning.** C6 and C11 carry and change shape — protocols, mappings, delivery exactly once. A door may refuse for a **mechanism** — no login, a rate limit, a size, an effect from a scenario — **never for meaning** |
+| 3 | **Doors carry; they never judge meaning.** C6 and C11 carry and change shape — protocols, mappings, delivery exactly once (*made precise by D-208:* never twice where the recipient cannot tell). A door may refuse for a **mechanism** — no login, a rate limit, a size, an effect from a scenario — **never for meaning** |
 | 4 | **The system's own initiative is recorded first.** Whatever leaves on the system's initiative is preceded by a fact of decision through the write gate (D-22). An answer to a request is not recorded |
 | 5 | **Modules only fill.** The forms of content state *what*; triggers and crossings state *how*. A new path comes only with a new form of the system, and is named openly as widening |
 | 6 | **Only the judge makes a crossing.** Stated in the components' manifests and checked by the checker in CI ([Component declarations](#component-declarations)), as "only C12 calls the evaluator for outside askers" already is (D-107) |
@@ -432,8 +432,8 @@ Preparation (C10, C3, C6) → the cut, one fact in the order of C4 → clean-up 
 |---|---|---|
 | 1 | C4 | A decision to send is recorded — by a reaction (path 3), or as an approved proposal for a message that needs judgement (D-27) |
 | 2 | C11, C12 | For the decision, C11 asks C12 for the content. C12 asks C3 for the content and the recipient, **computed at the position of the decision** as a frozen rule — never cut (D-102, D-107) — and judges it **with the recipient as reader** ([C2 read rules](3-components/c2-model-store/09-read-rules.md#read-rules), point 5). A part closed to the recipient: **nothing is released** |
-| 3 | C11 | Fills the fields of the mapping; sends exactly once, the identity of the decision fact as key (D-22); retries; refuses an effect from a scenario; uses only secrets registered for its kernel's kind (D-57) |
-| 4 | C4 | The result is recorded: sent, failed after giving up, or **not sent, since a part is closed to its recipient** — and then the responsible person is told (D-26) |
+| 3 | C11 | Fills the fields of the mapping; sends exactly once (*made precise by D-208:* never twice where the recipient cannot tell), the identity of the decision fact as key (D-22); retries; refuses an effect from a scenario; uses only secrets registered for its kernel's kind (D-57) |
+| 4 | C4 | The result is recorded: sent, failed after giving up, *D-208:* outcome unknown, or **not sent, since a part is closed to its recipient** — and then the responsible person is told (D-26) |
 | 5 | C6 | An answer from outside comes in as every message from outside does, through an incoming mapping, and goes to C4 as facts in (D-27, D-81) |
 
 - **The content of a message has two natures:** it is computed as a frozen rule that acts — never cut, at the position of the decision, so that it can be produced again exactly (D-107) — and released by the read gate like any meaning out. C12 calls the evaluator for it; C11 never does.
