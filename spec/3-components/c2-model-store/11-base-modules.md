@@ -43,7 +43,7 @@ Two modules of the standard sit in the configuration layer; safe, since the stan
 | **Task** — its subject, workflow, origin, and life (D-26, D-83) | System |
 | The kinds of action **"change a setting"** (D-79) and **"restore the previous value"** (D-76) | System |
 | The kinds of action **"send an offer"**, **"accept an offer"**, and **"decline an offer"** of a draft (D-168, D-169) | System |
-| **Kinds of action for acts the mechanisms record themselves** — starting a task, the decision to send, the result of sending (D-22, D-26, D-83) — added by D-89; *D-191:* a firing not carried out, with its reason ([C5](../c5-reactions-and-clock.md#gathering-and-waking-agents)) | System |
+| **Kinds of action for acts the mechanisms record themselves** — starting a task, the decision to send, the result of sending (D-22, D-26, D-83) — added by D-89; *D-211:* the result carries its outcome, the code and text from outside, the fingerprint of what was sent, and the decision it repeats ([C11](../c11-doors-out.md#delivering-once)); *D-191:* a firing not carried out, with its reason ([C5](../c5-reactions-and-clock.md#gathering-and-waking-agents)) | System |
 | **Default read rules** for the model and for outside parties (D-82) | Permissions |
 | The rights **"may draft"** and **"may freeze"** the organisation's own modules (D-164), and **"may publish"** them (D-168) | Permissions |
 | *D-196:* The right **"may add facts directly"** — the general door, for people only ([C6](../c6-doors-in.md#writing-in)) | Permissions |

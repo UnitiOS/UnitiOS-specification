@@ -183,7 +183,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 - Two facts per effect: (1) the decision to send, recorded together with the reaction that fired; (2) the final result — sent, failed after giving up, or the answer from outside; *D-208:* or **outcome unknown**, when a call may or may not have arrived and the mapping is not marked safe to send again ([C11](3-components/c11-doors-out.md#concept-and-boundaries)). Retries are not facts; they stay in a technical log.
 - Only effects that really leave the system. A notice inside an application is a computed value, not an effect.
 - **The identity of the decision fact is the unique key for sending**, so an effect is never sent twice — *made precise by D-208:* never twice where its recipient cannot tell.
-- **The message body is not stored.** It can be produced again from the facts, the module version, and the times. Therefore templates must be content in modules.
+- **The message body is not stored.** It can be produced again from the facts, the module version, and the times. Therefore templates must be content in modules. *D-211:* the result carries **a fingerprint of the message as it left**, made with a key of the kernel's own, so that a body produced again can be proved the same ([C11](3-components/c11-doors-out.md#delivering-once)).
 - Answers from outside become ordinary facts.
 
 *(D-27)* **Channels and mappings:**
