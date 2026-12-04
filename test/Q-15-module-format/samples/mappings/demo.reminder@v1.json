@@ -1687,29 +1687,6 @@
         "type": "reference"
       }
     },
-    "contact_email": {
-      "concept": "Invoice",
-      "form": "computed",
-      "formula": {
-        "from": {
-          "from": {
-            "from": {
-              "op": "this"
-            },
-            "name": "customer",
-            "op": "get"
-          },
-          "name": "billing_contact",
-          "op": "get"
-        },
-        "name": "email",
-        "op": "get"
-      },
-      "open": false,
-      "result": {
-        "type": "text"
-      }
-    },
     "customer": {
       "form": "property",
       "type": {
@@ -2065,7 +2042,7 @@
       "channel": "email",
       "concept": "Customer",
       "destination": {
-        "address": "statement_email",
+        "address": "email",
         "recipient": "billing_contact"
       },
       "fields": {
@@ -2194,7 +2171,7 @@
       "channel": "email",
       "concept": "Invoice",
       "destination": {
-        "address": "contact_email",
+        "address": "email",
         "recipient": "contact"
       },
       "fields": {
@@ -2309,25 +2286,6 @@
       "type": {
         "direction": "no_direction",
         "type": "number"
-      }
-    },
-    "statement_email": {
-      "concept": "Customer",
-      "form": "computed",
-      "formula": {
-        "from": {
-          "from": {
-            "op": "this"
-          },
-          "name": "billing_contact",
-          "op": "get"
-        },
-        "name": "email",
-        "op": "get"
-      },
-      "open": false,
-      "result": {
-        "type": "text"
       }
     },
     "tell_of_overdue_invoices": {

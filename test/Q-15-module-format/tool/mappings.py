@@ -237,6 +237,16 @@ def setting_entity(state: SF.State, setting: str, T: str) -> str:
     return values.pop()
 
 
+def setting_text(state: SF.State, setting: str, T: str):
+    """The text an organisation's setting holds: the address of an outside
+    system (D-209); empty where none is set."""
+    values = {r["value"]["text"] for e in entities_of(state) for r in state.in_force(e, setting, T)
+              if "text" in r.get("value", {})}
+    if len(values) > 1:
+        raise Problem(f"the setting {setting!r} holds {len(values)} texts, not one")
+    return {"text": values.pop()} if values else V.EMPTY
+
+
 # --- A message -> the call of a kind of action -----------------------------
 
 def matches(mapping: dict, root: dict) -> bool:
@@ -294,7 +304,11 @@ def apply(doc: dict, name: str, options: Options = Options()) -> dict:
     call = {"mapping": chosen, "action_kind": mapping["action_kind"],
             "actor": setting_entity(state, sender, received)}
     if "number" in mapping:
-        v = at(root, mapping["number"])
+        if isinstance(mapping["number"], dict):      # D-215: the number in a header of the call
+            wanted = mapping["number"]["header"].lower()
+            v = next((h["value"] for h in c["message"].get("headers", []) if h["name"].lower() == wanted), MISSING)
+        else:
+            v = at(root, mapping["number"])
         if v is MISSING:
             raise Rejected("field_missing", "the number of the message")
         call["number"] = as_text(v)
@@ -669,18 +683,28 @@ class Calculator:
 
         result = {}
         d = mapping.get("destination", {})
+        receiver = None
         if "recipient" in d:
-            v = read(entity, d["recipient"])
-            if not isinstance(v, V.Entity):
+            receiver = read(entity, d["recipient"])
+            if not isinstance(receiver, V.Entity):
                 raise Problem("the recipient is not an entity")
-            result["recipient"] = v.identifier
+            result["recipient"] = receiver.identifier
         if "system" in d:
             result["system"] = setting_entity(state, d["system"], send["at"])
         if "address" in d:
-            v = read(entity, d["address"], ["address"])
-            if v is V.EMPTY:                  # D-210: no address - the message is not sent
+            if receiver is not None:          # D-184, D-210: a property of the recipient's entity
+                v = read(receiver, d["address"], ["address"])
+                address = V.EMPTY if v is V.EMPTY else out(v, "the address")
+            else:                             # D-209, D-215: for an outside system, a setting
+                if self.doc["content"].get(d["address"], {}).get("setting") is not True:
+                    raise Problem(f"the address of an outside system is a setting: {d['address']!r} is not")
+                address = setting_text(state, d["address"], send["at"])
+            if address is V.EMPTY:            # D-210: no address - the message is not sent
                 raise NotSent({"reason": "no_address"})
-            result["address"] = out(v, "the address")
+            if "text" not in address:
+                raise Problem("the address is a text")
+            path = mapping.get("http", {}).get("path", "")
+            result["address"] = {"text": address["text"] + path}
         result["fields"] = fields(mapping.get("fields", {}), entity)
         return result
 
@@ -891,8 +915,8 @@ FAULTS = [
      _set(["create_stripe_invoice", "fields", "currency", "value"], {"text": "usd"})),
     (S, "a field in a group of the invoice sent dropped",
      _drop(["create_stripe_invoice", "fields", "metadata", "fields", "invoice_number"])),
-    (S, "the invoice sent to another address",
-     _set(["create_stripe_invoice", "destination", "address"], "stripe_customers_address")),
+    (S, "the invoice sent to another path",
+     _set(["create_stripe_invoice", "http", "path"], "/v1/customers")),
     (S, "a rule of the content: cents worked out by 0.1, not 0.01", _formula_number("total_in_cents", "0.01", "0.1")),
     (S, "the answer read by no mapping", _drop(["create_stripe_invoice", "answer"])),
     (S, "the answer no longer about the invoice sent: found by a field",
@@ -932,7 +956,8 @@ FAULTS = [
      _set(["purchase_order_out", "fields", "lines", "fields", "code", "property"], "own_item_code")),
     (T, "the lines sent as one group, not one for each line",
      _drop(["purchase_order_out", "fields", "lines", "each"])),
-    (T, "the order sent to another address", _set(["purchase_order_out", "destination", "address"], "account")),
+    (T, "the order sent to another address of the supplier",
+     _set(["purchase_order_out", "destination", "address"], "account_number")),
     (T, "the date read as an instant", _set(["sales_order_in", "given", "ordered", "time"], "iso_instant")),
     (T, "the item found by another property", _set(["sales_order_in", "given", "item", "find"], "supplier_code")),
     (T, "the customer found by another field", _set(["sales_order_in", "entities", "customer", "field"], ["number"])),
@@ -940,7 +965,8 @@ FAULTS = [
      _set(["a_purchase_order_goes_out", "result", "fields", "lines", 0, "quantity", "number"], "999")),
     (R, "the subject from the rule of the body", _set(["reminder_email", "fields", "subject", "property"], "reminder_body")),
     (R, "the recipient is the customer, not its contact", _set(["reminder_email", "destination", "recipient"], "customer")),
-    (R, "the address from another rule", _set(["reminder_email", "destination", "address"], "document_number")),
+    (R, "the address from another property of the contact",
+     _set(["reminder_email", "destination", "address"], "display_name")),
     (R, "a rule of the content: another word in the subject", _formula_text("reminder_subject", "Reminder: invoice ", "Invoice ")),
     (R, "the mapping is about another concept than its reaction watches", _set(["reminder_email", "concept"], "Customer")),
     (R, "an example states another address",
@@ -1010,7 +1036,7 @@ def spoiled_messages(doc: dict, name: str):
     for m in mapping.get("match", []):
         yield f"the field {m['field']} of the match left out", changed(m["field"]), "no_mapping"
         yield f"the field {m['field']} of the match with another value", changed(m["field"], "something.else"), "no_mapping"
-    if "number" in mapping and tuple(mapping["number"]) not in matched:
+    if isinstance(mapping.get("number"), list) and tuple(mapping["number"]) not in matched:
         yield "the number of the message left out", changed(mapping["number"]), "field_missing"
         yield "the number of the message an object", changed(mapping["number"], {}), "not_a_value"
     if "valid" in mapping:
@@ -1132,6 +1158,13 @@ NOT_WELL_FORMED = [
     ("'each' on a field that is no group", _out('"fields":{"a":{"each":"lines","property":"p"}}')),
     ("a path written as text with dots", _in('"number":"data.id"')),
     ("a path with no part", _in('"number":[]')),
+    # D-215: the number of a message in a header of the call
+    ("a number in a header with no name", _in('"number":{"header":""}')),
+    ("a number in a header and a field at once", _in('"number":{"header":"Idempotency-Key","field":["id"]}')),
+    ("a header of a message written as an object",
+     _example("message_in", '"message":{"text":"{}","headers":{"Idempotency-Key":"d1"}}')),
+    ("a header of a message with no value",
+     _example("message_in", '"message":{"text":"{}","headers":[{"name":"Idempotency-Key"}]}')),
     ("a match that is a formula", _in('"match":[{"op":"equal"}]')),
     ("a match with no value", _in('"match":[{"field":["type"]}]')),
     ("a time format that is not on the list", _in('"valid":{"field":["at"],"time":"dd/mm/yyyy"}')),

@@ -1038,7 +1038,7 @@
     },
     "an_invoice_sent_to_stripe": {
       "domain": "finance",
-      "explanation": "Each field is one property of the invoice, or a fixed value. The amount goes out in cents, worked out by a rule. The address is put together from a setting.",
+      "explanation": "Each field is one property of the invoice, or a fixed value. The amount goes out in cents, worked out by a rule. The address is a setting, with the path of the call after it.",
       "facts": {
         "recorded": "2026-11-01T09:00:00+07:00",
         "rows": [
@@ -1245,7 +1245,7 @@
       "channel": "http",
       "concept": "Invoice",
       "destination": {
-        "address": "stripe_invoices_address",
+        "address": "stripe_address",
         "proof": {
           "header": "Authorization",
           "way": "header_key"
@@ -1282,7 +1282,8 @@
       "http": {
         "body": "form",
         "key_header": "Idempotency-Key",
-        "method": "POST"
+        "method": "POST",
+        "path": "/v1/invoices"
       },
       "label": {
         "en": "Create a Stripe invoice"
@@ -1636,50 +1637,6 @@
         "type": "text"
       }
     },
-    "stripe_customers_address": {
-      "concept": "Invoice",
-      "form": "computed",
-      "formula": {
-        "args": [
-          {
-            "members": [
-              {
-                "from": {
-                  "from": {
-                    "op": "this"
-                  },
-                  "name": "seller",
-                  "op": "get"
-                },
-                "name": "stripe_address",
-                "op": "get"
-              },
-              {
-                "op": "value",
-                "value": {
-                  "text": "/v1/customers"
-                }
-              }
-            ],
-            "op": "list"
-          }
-        ],
-        "name": "join",
-        "named": {
-          "with": {
-            "op": "value",
-            "value": {
-              "text": ""
-            }
-          }
-        },
-        "op": "call"
-      },
-      "open": false,
-      "result": {
-        "type": "text"
-      }
-    },
     "stripe_invoice_created": {
       "action_kind": "record_stripe_invoice_number",
       "definition": {
@@ -1706,50 +1663,6 @@
     "stripe_invoice_number": {
       "form": "property",
       "type": {
-        "type": "text"
-      }
-    },
-    "stripe_invoices_address": {
-      "concept": "Invoice",
-      "form": "computed",
-      "formula": {
-        "args": [
-          {
-            "members": [
-              {
-                "from": {
-                  "from": {
-                    "op": "this"
-                  },
-                  "name": "seller",
-                  "op": "get"
-                },
-                "name": "stripe_address",
-                "op": "get"
-              },
-              {
-                "op": "value",
-                "value": {
-                  "text": "/v1/invoices"
-                }
-              }
-            ],
-            "op": "list"
-          }
-        ],
-        "name": "join",
-        "named": {
-          "with": {
-            "op": "value",
-            "value": {
-              "text": ""
-            }
-          }
-        },
-        "op": "call"
-      },
-      "open": false,
-      "result": {
         "type": "text"
       }
     },

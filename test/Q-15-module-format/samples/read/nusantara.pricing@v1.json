@@ -1,10 +1,10 @@
 {
   "applies_to": {
     "Customer": {
-      "contact_email": {
+      "customer_name": {
         "required": true
       },
-      "customer_name": {
+      "quotes_address": {
         "required": true
       }
     },
@@ -269,10 +269,10 @@
           {
             "entity": "toko",
             "label": "b9",
-            "property": "contact_email",
+            "property": "quotes_address",
             "valid": "2026-11-01",
             "value": {
-              "text": "beli@tokomaju.example"
+              "text": "https://tokomaju.example/quotes"
             }
           },
           {
@@ -296,10 +296,10 @@
           {
             "entity": "warung",
             "label": "b12",
-            "property": "contact_email",
+            "property": "quotes_address",
             "valid": "2026-11-01",
             "value": {
-              "text": "halo@warung.example"
+              "text": "https://warung.example/quotes"
             }
           },
           {
@@ -401,7 +401,7 @@
       "kind": "message_out",
       "result": {
         "address": {
-          "text": "beli@tokomaju.example"
+          "text": "https://tokomaju.example/quotes"
         },
         "fields": {
           "amount": {
@@ -456,13 +456,6 @@
         "type": "number"
       }
     },
-    "contact_email": {
-      "form": "property",
-      "personal": false,
-      "type": {
-        "type": "text"
-      }
-    },
     "cost": {
       "form": "property",
       "personal": false,
@@ -508,25 +501,6 @@
       "type": {
         "to": "Customer",
         "type": "reference"
-      }
-    },
-    "customer_email": {
-      "concept": "Quote",
-      "form": "computed",
-      "formula": {
-        "from": {
-          "from": {
-            "op": "this"
-          },
-          "name": "customer",
-          "op": "get"
-        },
-        "name": "contact_email",
-        "op": "get"
-      },
-      "open": false,
-      "result": {
-        "type": "text"
       }
     },
     "customer_name": {
@@ -656,7 +630,7 @@
         "en": "Sent to the customer's own system, which takes the quote in parts. Not an e-mail (D-210)."
       },
       "destination": {
-        "address": "customer_email",
+        "address": "quotes_address",
         "proof": {
           "header": "Authorization",
           "way": "header_key"
@@ -685,6 +659,13 @@
       },
       "label": {
         "en": "A quote, to its customer"
+      }
+    },
+    "quotes_address": {
+      "form": "property",
+      "personal": false,
+      "type": {
+        "type": "text"
       }
     },
     "role": {
@@ -776,10 +757,10 @@
           {
             "entity": "toko",
             "label": "a9",
-            "property": "contact_email",
+            "property": "quotes_address",
             "valid": "2026-11-01",
             "value": {
-              "text": "beli@tokomaju.example"
+              "text": "https://tokomaju.example/quotes"
             }
           },
           {
@@ -803,10 +784,10 @@
           {
             "entity": "warung",
             "label": "a12",
-            "property": "contact_email",
+            "property": "quotes_address",
             "valid": "2026-11-01",
             "value": {
-              "text": "halo@warung.example"
+              "text": "https://warung.example/quotes"
             }
           },
           {

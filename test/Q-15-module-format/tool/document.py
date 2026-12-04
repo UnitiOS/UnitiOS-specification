@@ -501,6 +501,16 @@ class _Check:
 
     # Mappings
 
+    def number_of_message(self, path, x):
+        """Where the number of a message is: a field, by its path, or a
+        header of the call, `{"header": name}` (D-215)."""
+        if isinstance(x, dict):
+            self.obj(path, x, {"header": self.text}, ("header",))
+            if x.get("header") == "":
+                self.bad(path, "a header with no name")
+        else:
+            self.path_of_field(path, x)
+
     def path_of_field(self, path, x):
         """Where a field is in a message: the names from the top, a list.
         Structure, not a small language of dots."""
@@ -667,7 +677,7 @@ class _Check:
             "sender": t,
             "match": lambda p, v: self.many(p, v, lambda q, w: self.obj(
                 q, w, {"field": self.path_of_field, "equals": t}, ("field", "equals"))),
-            "number": self.path_of_field,
+            "number": self.number_of_message,                        # D-215: a field, or a header
             "valid": lambda p, v: self.obj(p, v, {
                 "field": self.path_of_field, "time": lambda q, w: self.one_of(q, w, TIME_FORMATS)},
                 ("field", "time")),
@@ -828,7 +838,10 @@ class _Check:
                            "T": self.time, "R": self.time, "result": result})
 
     def message(self, path, x):
-        self.obj(path, x, {"sender": self.text, "received": self.time, "text": self.text})
+        def header(p, v):
+            self.obj(p, v, {"name": self.text, "value": self.text}, ("name", "value"))
+        self.obj(path, x, {"sender": self.text, "received": self.time, "text": self.text,
+                           "headers": lambda p, v: self.many(p, v, header)})   # D-215
 
     def send(self, path, x):
         self.obj(path, x, {"mapping": self.text, "about": self.text, "at": self.time})

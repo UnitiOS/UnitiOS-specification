@@ -657,13 +657,14 @@ An example of the kind `react` (D-77, D-80): its starting `facts` and its `steps
 | No mapping fits | **Answered "received"; nothing recorded** — no longer a rejection. Two mappings of one sender that can fit one message are refused at freezing | D-197, point 4 |
 | The draft's reasons of rejection | **The doors refuse only what is not readable.** A value they cannot change goes on **as written**; a field not there leaves its part not given; finding an entity is the write gate's. So a missing field, a value of the wrong shape, a code not in the table, and an entity not found **become rejections by the write gate**, with its reasons | D-194, point 3; D-96; D-197 |
 | A reason | `reason`, new | Point 11 below |
+| The number in a header | `number` may name **a header of the call**, `{"header": …}`; a message in an example states its `headers` — *a widening, named openly* | D-215, point 7 ([C11](../c11-doors-out.md#closing)) |
 
 | Part | Content | Left out |
 |---|---|---|
 | `label`, `definition`, and the other parts of every card | As on every card | |
 | `sender` | The setting that names the outside system — that entity is the actor of the action —, or `{"concept": …}`: **every outside system of that concept**, each the actor of its own messages | |
 | `match` | A list of `field` and `equals`, a fixed text. All must hold | Every message of the sender |
-| `number` | The field that holds the number of the message. **The request key is the sender with this number** (D-97, D-197) | |
+| `number` | The field that holds the number of the message — *D-215:* or `{"header": …}`, a header of the call that holds it, its name compared without case. **The request key is the sender with this number** (D-97, D-197) | |
 | `valid` | `field` and `time`: the valid time of the call | Given by the write gate, equal to the recorded time (D-196) |
 | `action_kind` | **One** kind of action | |
 | `entities` | What gives each entity of the kind of action, by its name | An entity that is always new, and does not repeat, is created once |
@@ -749,7 +750,7 @@ An example of the kind `message_in` — decided as "message in → action" (D-81
 
 | Part | Content |
 |---|---|
-| `message` | `sender`, the outside system; `received`, the time; `text`, **the message as it is received, kept as a text** — a document holds no JSON number, and a message does |
+| `message` | `sender`, the outside system; `received`, the time; `text`, **the message as it is received, kept as a text** — a document holds no JSON number, and a message does; *D-215:* `headers`, a list of `name` and `value`, where the mapping reads its number from one |
 | `result` | One of the four below |
 
 | `result` | Content |
@@ -790,6 +791,7 @@ An example of the kind `message_in` — decided as "message in → action" (D-81
 | A field | Also **a list of fixed length**, `list`, and **the task's token**, `task_token` | D-212 |
 | The ceiling per day | `ceiling`, new: the default; the organisation's value is a setting | D-213 |
 | A message not sent | `not_sent` in the result of an example, with its reason | D-210 |
+| The address | **A property of the recipient's entity**; for an outside system, **a setting**, the path of the call after it | D-184, D-210, D-215 |
 
 | Part | Content | Left out |
 |---|---|---|
@@ -807,7 +809,7 @@ An example of the kind `message_in` — decided as "message in → action" (D-81
 |---|---|
 | `recipient` | A property of the concept that gives **the entity who receives**. The content is released with that entity as reader (D-110) |
 | `system` | Instead of `recipient`: an outside system, by the setting that names it ([the incoming mapping](#the-incoming-mapping), rule 10) |
-| `address` | **A property of the concept** that gives the address, a text: an e-mail address, or the address of a call put together by a rule from a setting (D-210) |
+| `address` | The address, a text. **With `recipient`: a property of the recipient's entity**, read at the position of the decision — an e-mail address, or the address of a call (D-184, D-210). **With `system`: a setting**, the base address of the outside system; `http.path` goes after it (D-209). Not judged as content (D-184). *Made precise by D-215* |
 | `secret` | The name of a secret, kept per kind of kernel in the vault (D-57); never the secret |
 | `proof` | For a call: `way` — `header_key`, `name_and_password`, `body_signature`, `secret_address`, or `google_service_account` (D-209); `header`, the header of a key, only for `header_key`. Not written for an e-mail: its account is a setting |
 
@@ -816,7 +818,7 @@ An example of the kind `message_in` — decided as "message in → action" (D-81
 | `method` | `GET`, `POST`, `PUT`, `PATCH`, or `DELETE` |
 | `body` | `json` or `form`. Not written for `GET`; required otherwise |
 | `headers` | Fixed headers: a list of `name` and `value`, both texts — a header's name is not a key of JSON (principle 8) |
-| `key_header` | **The header that carries the key of the sending** — the identity of the decision to send (D-211) |
+| `key_header` | **The header that carries the key of the sending** — the identity of the decision to send (D-211). Left out where the recipient recognises no key (D-215) |
 | `path` | A path put after the address |
 
 | A field | Content |
@@ -830,9 +832,9 @@ An example of the kind `message_in` — decided as "message in → action" (D-81
 
 1. **One property for each field** (D-210). A property of another concept named as a field is **refused at freezing**; the content is always computed, and the card holds no formula.
 2. **A field takes a text, a number without a unit, yes or no, a date, or an instant.** A number with a unit is divided by its unit in the rule. A choice and an entity are not sent: the rule gives the outside code, or the outside identifier.
-3. **An empty value: the field is left out — in a list, the member. A field not computable, or an address that is empty: the message is not sent**, the result naming its reason (D-210).
+3. **An empty value: the field is left out — in a list of fixed length, the member** (*made precise by D-215*). **A field not computable, or an address that is empty: the message is not sent**, the result naming its reason (D-210).
 4. **A group from a collection with no order has no order**; an example compares it without its order. *A limit stated openly:* a text has no order, so a list cannot be put in the order of a name (D-210).
-5. **An e-mail has exactly the fields `subject` and `text`**, both plain text, one recipient (D-209, D-210). **Its text is one value**, judged under its own read rule with the one who receives as reader (D-107): a module that puts a value into a text closes the text where that value would be closed. A message whose parts must be closed one by one goes by a call.
+5. **An e-mail has exactly the fields `subject` and `text`**, both plain text, one recipient (D-209, D-210). **Its text is one value**, judged under its own read rule with the one who receives as reader (D-107): a module that puts a value into a text closes the text where that value would be closed. A message whose parts must be closed one by one goes by a call. *D-215:* **the Studio warns** where a field is computed from a property closed to some readers while its own property is not closed as tightly ([C10](../c10-module-lifecycle.md#quality)).
 6. **A mapping that wakes an agent** is about the concept of tasks: **its fields hold only the identity of the task, its token, and fixed values or settings**; any other property is refused at freezing (D-212).
 7. **A pair of mappings between two Unitis is written once** by the module's author and proved by a pair example (D-210).
 8. **How the content of a call is written** — JSON or a web form; a number as its digits; an instant in the formats of the way in — is mechanism (D-209), not on the card.
@@ -842,8 +844,8 @@ An example of the kind `message_in` — decided as "message in → action" (D-81
   "form": "outgoing_mapping",
   "concept": "Invoice",
   "channel": "http",
-  "http": {"method": "POST", "body": "form", "key_header": "Idempotency-Key"},
-  "destination": {"system": "payment_system", "address": "stripe_invoices_address", "secret": "stripe-key",
+  "http": {"method": "POST", "body": "form", "key_header": "Idempotency-Key", "path": "/v1/invoices"},
+  "destination": {"system": "payment_system", "address": "stripe_address", "secret": "stripe-key",
                   "proof": {"way": "header_key", "header": "Authorization"}},
   "safe_to_send_again": true,
   "fields": {
@@ -858,8 +860,8 @@ An example of the kind `message_in` — decided as "message in → action" (D-81
   "form": "outgoing_mapping",
   "concept": "Task",
   "channel": "http",
-  "http": {"method": "POST", "body": "json", "key_header": "Idempotency-Key"},
-  "destination": {"system": "agent_platform", "address": "sessions_address", "secret": "agent-platform-key",
+  "http": {"method": "POST", "body": "json", "key_header": "Idempotency-Key", "path": "/v1/sessions"},
+  "destination": {"system": "agent_platform", "address": "agent_platform_address", "secret": "agent-platform-key",
                   "proof": {"way": "header_key", "header": "x-api-key"}},
   "safe_to_send_again": true,
   "fields": {
@@ -885,7 +887,7 @@ An example of the kind `message_out` — decided as "facts → message out" (D-8
 | `address` | The address, a value |
 | `fields` | By field: a value; `{"fields": {…}}` for a group; a list of members for a group that repeats; `{"list": […]}` for a list; `{"task_token": true}` where the token goes — its value is identity's, never in an example |
 | `closed` | Instead of `address` and `fields`: **the fields closed to the one who receives**, each by its path; the message is not sent ([the read rule](#the-read-rule), D-184) |
-| `not_sent` | Instead of `address` and `fields`: `reason` — `not_computable`, with `fields`, the paths of the fields not computable; or `no_address` (D-210). *The two other reasons — cancelled at the ceiling, a test kernel — cannot happen in an example kernel, which sends nothing (D-213)* |
+| `not_sent` | Instead of `address` and `fields`: `reason` — `not_computable`, with `fields`, the paths of the fields not computable; or `no_address` (D-210). *The two other reasons — cancelled at the ceiling, a test kernel — cannot happen in an example kernel, which sends nothing (D-213).* A part closed is written `closed`, above, not as a reason of `not_sent` (D-215) |
 
 ```json
 "a_reminder_in_english": {
@@ -919,7 +921,7 @@ An example of the kind `answer` — decided as "answer → facts" (D-81, D-77): 
 }
 ```
 
-**Its conformance suite:** the six documents of [`samples/mappings/`](../../../test/Q-15-module-format/samples/mappings/demo.wake@v1.json), entering with the form (D-135). **Changed with it:** the e-mails of the samples write `text`, not `body`; three messages of [`samples/read/`](../../../test/Q-15-module-format/samples/read/demo.clinic@v1.json) whose parts are closed one by one go by a call, as rule 5 says. **Run by the stand-in:** the recipient, the address, every field, a list, the token's place, and "not sent" for no address. **Not run, and waiting for implementation:** sending, the key of the sending, giving up, the ceiling, a test kernel's list, and a field not computable on a sample.
+**Its conformance suite:** the six documents of [`samples/mappings/`](../../../test/Q-15-module-format/samples/mappings/demo.wake@v1.json), entering with the form (D-135). **Changed with it:** the e-mails of the samples write `text`, not `body`; three messages of [`samples/read/`](../../../test/Q-15-module-format/samples/read/demo.clinic@v1.json) whose parts are closed one by one go by a call, as rule 5 says. **Run by the stand-in:** the recipient, the address — *D-215:* from the recipient's entity, or a setting with the path —, every field, a list, the token's place, "not sent" for no address, and the number of a message read from a header. **Not run, and waiting for implementation:** sending, the key of the sending, giving up, the ceiling, a test kernel's list, and a field not computable on a sample.
 
 ### The agent workflow
 

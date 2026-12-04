@@ -474,28 +474,135 @@
         "type": "text"
       }
     },
-    "address": {
-      "concept": "PurchaseOrder",
-      "form": "computed",
-      "formula": {
-        "from": {
-          "from": {
-            "op": "this"
-          },
-          "name": "supplier",
-          "op": "get"
-        },
-        "name": "orders_address",
-        "op": "get"
-      },
-      "open": false,
-      "result": {
-        "type": "text"
-      }
-    },
     "an_order_from_an_unknown_account": {
       "domain": "between organisations",
       "explanation": "Rejected by the mapping.",
+      "facts": {
+        "recorded": "2026-11-02T08:00:00+07:00",
+        "rows": [
+          {
+            "entity": "sinar_itself",
+            "label": "c1",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Organisation"
+            }
+          },
+          {
+            "entity": "system_of_nusantara",
+            "label": "c2",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "OutsideSystem"
+            }
+          },
+          {
+            "entity": "sinar_itself",
+            "label": "c3",
+            "property": "trade_partner_system",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "system_of_nusantara"
+            }
+          },
+          {
+            "entity": "nusantara",
+            "label": "c4",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Partner"
+            }
+          },
+          {
+            "entity": "nusantara",
+            "label": "c5",
+            "property": "account_number",
+            "valid": "2026-10-01",
+            "value": {
+              "text": "ACC-204"
+            }
+          },
+          {
+            "entity": "s_100",
+            "label": "c6",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Item"
+            }
+          },
+          {
+            "entity": "s_100",
+            "label": "c7",
+            "property": "code",
+            "valid": "2026-10-01",
+            "value": {
+              "text": "S-100"
+            }
+          },
+          {
+            "entity": "s_230",
+            "label": "c8",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Item"
+            }
+          },
+          {
+            "entity": "s_230",
+            "label": "c9",
+            "property": "code",
+            "valid": "2026-10-01",
+            "value": {
+              "text": "S-230"
+            }
+          },
+          {
+            "entity": "s_310",
+            "label": "c10",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Item"
+            }
+          },
+          {
+            "entity": "s_310",
+            "label": "c11",
+            "property": "code",
+            "valid": "2026-10-01",
+            "value": {
+              "text": "S-310"
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "message_in",
+      "message": {
+        "headers": [
+          {
+            "name": "Idempotency-Key",
+            "value": "d-913"
+          }
+        ],
+        "received": "2026-11-02T09:00:03+07:00",
+        "sender": "trade_partner_system",
+        "text": "{\"number\":\"PO-77\",\"account\":\"ACC-999\",\"ordered\":\"2026-11-02\",\"lines\":[{\"code\":\"S-100\",\"quantity\":10,\"price\":450000},{\"code\":\"S-230\",\"quantity\":4,\"price\":275000.5},{\"code\":\"S-310\",\"quantity\":25,\"price\":60000}]}"
+      },
+      "result": {
+        "rejected": "entity_not_found"
+      },
+      "title": "No partner holds the account",
+      "zone": "+07:00"
+    },
+    "an_order_with_no_key_of_the_sending": {
+      "domain": "between organisations",
+      "explanation": "Another Uniti puts the key of the sending in a header (D-215). A message without it has no number, and is refused at the door.",
       "facts": {
         "recorded": "2026-11-02T08:00:00+07:00",
         "rows": [
@@ -608,9 +715,9 @@
         "text": "{\"number\":\"PO-77\",\"account\":\"ACC-999\",\"ordered\":\"2026-11-02\",\"lines\":[{\"code\":\"S-100\",\"quantity\":10,\"price\":450000},{\"code\":\"S-230\",\"quantity\":4,\"price\":275000.5},{\"code\":\"S-310\",\"quantity\":25,\"price\":60000}]}"
       },
       "result": {
-        "rejected": "entity_not_found"
+        "rejected": "field_missing"
       },
-      "title": "No partner holds the account",
+      "title": "No key of the sending: refused",
       "zone": "+07:00"
     },
     "code": {
@@ -767,7 +874,7 @@
         "en": "One half of a pair: what the buyer sends is what \"sales order in\" reads."
       },
       "destination": {
-        "address": "address",
+        "address": "orders_address",
         "proof": {
           "way": "body_signature"
         },
@@ -943,9 +1050,9 @@
       "label": {
         "en": "Sales order from a customer"
       },
-      "number": [
-        "number"
-      ],
+      "number": {
+        "header": "Idempotency-Key"
+      },
       "sender": "trade_partner_system"
     },
     "supplier": {
@@ -982,7 +1089,7 @@
     },
     "the_supplier_reads_it": {
       "domain": "between organisations",
-      "explanation": "A purchase on one side is a sale on the other. The customer is found by the number of the account, the items by the supplier's own codes. No valid time is in the message: the order is valid from the time it is received.",
+      "explanation": "A purchase on one side is a sale on the other. The customer is found by the number of the account, the items by the supplier's own codes. No valid time is in the message: the order is valid from the time it is received. The number of the message is the key of the sending, in its header (D-215); the buyer's order number is a part of the order.",
       "facts": {
         "recorded": "2026-11-02T08:00:00+07:00",
         "rows": [
@@ -1090,6 +1197,12 @@
       "form": "example",
       "kind": "message_in",
       "message": {
+        "headers": [
+          {
+            "name": "Idempotency-Key",
+            "value": "d-912"
+          }
+        ],
         "received": "2026-11-02T09:00:03+07:00",
         "sender": "trade_partner_system",
         "text": "{\"number\":\"PO-77\",\"account\":\"ACC-204\",\"ordered\":\"2026-11-02\",\"lines\":[{\"code\":\"S-100\",\"quantity\":10,\"price\":450000},{\"code\":\"S-230\",\"quantity\":4,\"price\":275000.5},{\"code\":\"S-310\",\"quantity\":25,\"price\":60000}]}"
@@ -1172,7 +1285,7 @@
             ]
           },
           "mapping": "sales_order_in",
-          "number": "PO-77",
+          "number": "d-912",
           "valid": "2026-11-02T09:00:03+07:00"
         }
       },

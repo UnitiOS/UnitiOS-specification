@@ -1,7 +1,8 @@
 {
   "applies_to": {
     "Organisation": {
-      "agent_platform": {}
+      "agent_platform": {},
+      "agent_platform_address": {}
     },
     "Task": {
       "task_number": {
@@ -53,6 +54,15 @@
             "valid": "2026-12-01",
             "value": {
               "entity": "platform"
+            }
+          },
+          {
+            "entity": "nusantara",
+            "label": "w6",
+            "property": "agent_platform_address",
+            "valid": "2026-12-01",
+            "value": {
+              "text": "https://agents.example"
             }
           },
           {
@@ -133,6 +143,15 @@
             }
           },
           {
+            "entity": "nusantara",
+            "label": "w6",
+            "property": "agent_platform_address",
+            "valid": "2026-12-01",
+            "value": {
+              "text": "https://agents.example"
+            }
+          },
+          {
             "entity": "t41",
             "label": "w4",
             "property": "type",
@@ -202,17 +221,10 @@
         "type": "reference"
       }
     },
-    "sessions_address": {
-      "concept": "Task",
-      "form": "computed",
-      "formula": {
-        "op": "value",
-        "value": {
-          "text": "https://agents.example/v1/sessions"
-        }
-      },
-      "open": false,
-      "result": {
+    "agent_platform_address": {
+      "form": "property",
+      "setting": true,
+      "type": {
         "type": "text"
       }
     },
@@ -270,7 +282,7 @@
         "en": "Way a of D-212: the platform takes the task's token within the call."
       },
       "destination": {
-        "address": "sessions_address",
+        "address": "agent_platform_address",
         "proof": {
           "header": "Authorization",
           "way": "header_key"
@@ -290,7 +302,8 @@
       "http": {
         "body": "json",
         "key_header": "Idempotency-Key",
-        "method": "POST"
+        "method": "POST",
+        "path": "/v1/sessions"
       },
       "label": {
         "en": "Wake the purchasing agent (a token per task)"
@@ -303,7 +316,7 @@
         "en": "Way b of D-212: the platform holds the workflow's key in its own vault; the call carries only the task."
       },
       "destination": {
-        "address": "sessions_address",
+        "address": "agent_platform_address",
         "proof": {
           "header": "x-api-key",
           "way": "header_key"
@@ -347,7 +360,8 @@
       "http": {
         "body": "json",
         "key_header": "Idempotency-Key",
-        "method": "POST"
+        "method": "POST",
+        "path": "/v1/sessions"
       },
       "label": {
         "en": "Wake the purchasing agent (a key per workflow)"

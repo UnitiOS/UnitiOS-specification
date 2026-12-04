@@ -4,7 +4,7 @@
       "doctor_name": {
         "required": true
       },
-      "email": {
+      "messages_address": {
         "required": true
       }
     },
@@ -82,10 +82,10 @@
           {
             "entity": "dr_adi",
             "label": "a3",
-            "property": "email",
+            "property": "messages_address",
             "valid": "2026-11-01",
             "value": {
-              "text": "adi@klinik.example"
+              "text": "https://pager.klinik.example/adi"
             }
           },
           {
@@ -109,10 +109,10 @@
           {
             "entity": "dr_bela",
             "label": "a6",
-            "property": "email",
+            "property": "messages_address",
             "valid": "2026-11-01",
             "value": {
-              "text": "bela@klinik.example"
+              "text": "https://pager.klinik.example/bela"
             }
           },
           {
@@ -463,7 +463,7 @@
       "kind": "message_out",
       "result": {
         "address": {
-          "text": "adi@klinik.example"
+          "text": "https://pager.klinik.example/adi"
         },
         "fields": {
           "patient": {
@@ -519,7 +519,7 @@
         "concept": "Doctor",
         "properties": [
           "doctor_name",
-          "email"
+          "messages_address"
         ]
       },
       "condition": {
@@ -603,10 +603,10 @@
           {
             "entity": "dr_adi",
             "label": "b3",
-            "property": "email",
+            "property": "messages_address",
             "valid": "2026-11-01",
             "value": {
-              "text": "adi@klinik.example"
+              "text": "https://pager.klinik.example/adi"
             }
           },
           {
@@ -630,10 +630,10 @@
           {
             "entity": "dr_bela",
             "label": "b6",
-            "property": "email",
+            "property": "messages_address",
             "valid": "2026-11-01",
             "value": {
-              "text": "bela@klinik.example"
+              "text": "https://pager.klinik.example/bela"
             }
           },
           {
@@ -1025,10 +1025,10 @@
           {
             "entity": "dr_adi",
             "label": "d3",
-            "property": "email",
+            "property": "messages_address",
             "valid": "2026-11-01",
             "value": {
-              "text": "adi@klinik.example"
+              "text": "https://pager.klinik.example/adi"
             }
           },
           {
@@ -1052,10 +1052,10 @@
           {
             "entity": "dr_bela",
             "label": "d6",
-            "property": "email",
+            "property": "messages_address",
             "valid": "2026-11-01",
             "value": {
-              "text": "bela@klinik.example"
+              "text": "https://pager.klinik.example/bela"
             }
           },
           {
@@ -1406,7 +1406,7 @@
       "kind": "message_out",
       "result": {
         "address": {
-          "text": "bela@klinik.example"
+          "text": "https://pager.klinik.example/bela"
         },
         "fields": {
           "results": [
@@ -1535,7 +1535,7 @@
           "R": "2026-11-16",
           "T": "2026-11-16",
           "entity": "dr_bela",
-          "property": "email",
+          "property": "messages_address",
           "result": {
             "visible": true
           }
@@ -1568,7 +1568,7 @@
         "en": "Sent to the clinic's messaging system, which addresses its users by their e-mail. Not an e-mail: an e-mail has only a subject and a text (D-210), and this sample shows parts closed one by one."
       },
       "destination": {
-        "address": "duty_email",
+        "address": "messages_address",
         "proof": {
           "header": "Authorization",
           "way": "header_key"
@@ -1693,34 +1693,7 @@
         "type": "reference"
       }
     },
-    "duty_email": {
-      "concept": "LabResult",
-      "form": "computed",
-      "formula": {
-        "from": {
-          "from": {
-            "from": {
-              "from": {
-                "op": "this"
-              },
-              "name": "patient",
-              "op": "get"
-            },
-            "name": "ward",
-            "op": "get"
-          },
-          "name": "doctor_on_duty",
-          "op": "get"
-        },
-        "name": "email",
-        "op": "get"
-      },
-      "open": false,
-      "result": {
-        "type": "text"
-      }
-    },
-    "email": {
+    "messages_address": {
       "form": "property",
       "personal": true,
       "type": {
@@ -1754,10 +1727,10 @@
           {
             "entity": "dr_adi",
             "label": "c3",
-            "property": "email",
+            "property": "messages_address",
             "valid": "2026-11-01",
             "value": {
-              "text": "adi@klinik.example"
+              "text": "https://pager.klinik.example/adi"
             }
           },
           {
@@ -1781,10 +1754,10 @@
           {
             "entity": "dr_bela",
             "label": "c6",
-            "property": "email",
+            "property": "messages_address",
             "valid": "2026-11-01",
             "value": {
-              "text": "bela@klinik.example"
+              "text": "https://pager.klinik.example/bela"
             }
           },
           {
@@ -2312,10 +2285,10 @@
           {
             "entity": "dr_adi",
             "label": "e3",
-            "property": "email",
+            "property": "messages_address",
             "valid": "2026-11-01",
             "value": {
-              "text": "adi@klinik.example"
+              "text": "https://pager.klinik.example/adi"
             }
           },
           {
@@ -2339,10 +2312,10 @@
           {
             "entity": "dr_bela",
             "label": "e6",
-            "property": "email",
+            "property": "messages_address",
             "valid": "2026-11-01",
             "value": {
-              "text": "bela@klinik.example"
+              "text": "https://pager.klinik.example/bela"
             }
           },
           {
@@ -2748,7 +2721,7 @@
           "R": "2026-11-16",
           "T": "2026-11-16",
           "entity": "dr_adi",
-          "property": "email",
+          "property": "messages_address",
           "result": {
             "visible": true
           }
@@ -2767,25 +2740,6 @@
         "type": "reference"
       }
     },
-    "ward_duty_email": {
-      "concept": "Ward",
-      "form": "computed",
-      "formula": {
-        "from": {
-          "from": {
-            "op": "this"
-          },
-          "name": "doctor_on_duty",
-          "op": "get"
-        },
-        "name": "email",
-        "op": "get"
-      },
-      "open": false,
-      "result": {
-        "type": "text"
-      }
-    },
     "ward_name": {
       "form": "property",
       "personal": false,
@@ -2800,7 +2754,7 @@
         "en": "Sent to the clinic's messaging system, as the notice above."
       },
       "destination": {
-        "address": "ward_duty_email",
+        "address": "messages_address",
         "proof": {
           "header": "Authorization",
           "way": "header_key"
