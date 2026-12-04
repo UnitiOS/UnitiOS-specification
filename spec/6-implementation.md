@@ -179,6 +179,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 
 | ID | Question |
 |---|---|
+| Q-19 | What counts as one component, what technical form the manifest takes, and what is the best way to declare and check it? To be discussed in technical detail. *Moved here from [§2](2-architecture.md#component-declarations) on 4 Dec 2026* |
 | Q-23 | How is the outside agent's capability tested, and what counts as passing? |
 
 Still to answer in this section:
@@ -197,3 +198,4 @@ Proposed during the discussion, not decided:
 - The first stage cuts through every layer, agents included, instead of building the foundation first and agents last.
 - Every piece of work names the part of the specification it implements; work that names none is parked. A similar rule worked in P2.
 - The specification is written at the level of behaviour, not implementation detail, and within a time limit.
+- **A clean edition for implementers** (Claude, 4 Dec 2026; Fareza agreed that it is decided here, with the stages): the specification carries its own history — "changed by …, before …" — a trail of the decisions, but heavy for coding agents. Whether an edition without that history is made before implementation, and how it is kept true to the specification, is decided with the stages.
