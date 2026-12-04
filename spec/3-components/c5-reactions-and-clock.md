@@ -159,7 +159,7 @@ A key with no period is refused: its meaning would be unclear. *Answers holes 1 
 |---|---|---|
 | **Texts unclear or left behind** | 4 | Fixed in their places, marked D-193: "from no to yes" read as "from anything not yes" (D-189); door 12 gives one entry per point of a timeline reached, in order, never net; a window closes at its opening plus its length, decided at the first tick at or after; an example kernel's system entity is only a name (D-88) |
 | **Gaps and contradictions decided** | 19, in 9 groups | Below |
-| **Promises** of components not designed | 4 | In their notes: C6 — the default times from the kernel's clock, the door that moves a scenario's clock, serving the list of things to handle, members of a group with their three values; C11 — send once keyed by the decision, refuse effects from a scenario; the graph's part D — how a woken agent receives a group, the list of corrections for agents; the outside agent platform carrying the one-time permission stays an assumption (D-26) |
+| **Promises** of components not designed | 4 | In their notes: C6 — the default times from the kernel's clock, the door that moves a scenario's clock, serving the list of things to handle, members of a group with their three values; C11 — send once keyed by the decision, refuse effects from a scenario; the graph's part D — how a woken agent receives a group, the list of corrections for agents; the outside agent platform carrying the one-time permission stays an assumption (D-26) — *checked by D-212:* not in one call on Claude Managed Agents; a key per workflow for such platforms ([C11](c11-doors-out.md#waking-agents)) |
 
 **The gaps decided:**
 

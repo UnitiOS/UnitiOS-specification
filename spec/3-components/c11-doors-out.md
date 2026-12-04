@@ -179,6 +179,44 @@ What is decided here is below. What was already decided of the doors out stays w
 | 7 | Audit | "What exactly did the e-mail to this customer on the 3rd say?" | ✓ Produced again, and checked against the fingerprint |
 | 8 | Learning | An agent compares reminders on day 7 and day 14 | ✓ The results read as facts, through a free question |
 
+### Waking agents
+
+*(D-212)* Root question: **how does a reaction wake an agent on an outside platform, carrying only the task and its permission?** **Kept:** one task per wake-up, its token issued by identity, kept only as a fingerprint, ending with the task (D-175, D-178); the call carries no business data, and is not meaning the read gate judges (D-110, D-184); MCP cannot wake an agent, so v1 calls out (§2 Agents); an agent at its limit is not woken, and nothing is woken from a scenario (D-191, D-193).
+
+**A short check of a real platform** (4 Dec 2026), from the official documentation of **Claude Managed Agents** (beta, as of November 2026) — *one family of platforms only; others are checked when they are chosen:*
+
+| Found | For v1 |
+|---|---|
+| A session is started from outside **by one HTTP call** — the agent, its environment, its vaults, and a first message | **Waking is an ordinary outgoing mapping**, with no code for one provider |
+| A credential for an MCP server is given **only through the platform's vault**, attached **when the session is created**, one per address of a server per vault | **A token per task cannot travel in one call**: a vault, its credential, and then the session — three calls |
+| A credential in the vault **never enters the agent's workspace**: the platform's proxy adds it to the outgoing call | A prompt injection cannot read the token |
+
+So **the assumption of D-26** — that a platform can carry a permission per task into the agent's session — **does not hold for this platform in one call**; the fallback it named, a wider permission per workflow, is needed, and is made precise here.
+
+1. **Waking is an outgoing mapping about the task** (the concept of tasks in System, D-85), to the agent platform's entity (D-178). **Its fields may hold only the identity of the task, its token, and fixed values or settings** — the agent, the environment. **A wake mapping naming any other property is refused at freezing**, so "no business data" is enforced by the compiler, not only meant.
+2. **Two ways of carrying the permission**, named by the workflow:
+
+| Way | When | What |
+|---|---|---|
+| **a. A token per task in the call** | The platform places it as authentication within the one call | The narrowest: the token holds for that task and ends with it (D-175) |
+| **b. A key per workflow** | The platform cannot — Claude Managed Agents among them | **Issued by an administrator from a person's own door, for one workflow**, as a key for an outside system is (D-175, point 4b); a person enters it in the platform's vault; **kept only as a fingerprint, revocable**. **It holds only for the open tasks of that workflow**: every action names its task (D-95), checked open and of that workflow, the task's fences and limits as usual. The call carries only the identity of the task |
+
+   **A risk of way b, stated openly:** an agent holding the key may act under **another open task of the same workflow** — within that task's fences and limits. It still never opens a task (D-95), so connecting again never resets a limit (D-175). *Not chosen:* code adapting each provider — against "no code for one provider" (D-175); a mapping chaining several calls — a mapping calls nothing itself (D-81); way a only — a woken agent on Claude Managed Agents would not be possible in v1.
+3. **A platform that cannot be reached** is handled as any delivery (D-211), **giving up when the task ends** — its permission is useless after; the result "failed after giving up", the responsible person told.
+4. **A fixed list in a field** — *found in the test:* the platform asks for lists, such as its vaults and the first message inside a list; **a field may be written as a list of fields of fixed length**. *A widening of the outgoing mapping (D-210), named openly*; its name written when the form enters the format.
+
+**Tested on seven cases** (4 Dec 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Inventory | The low-stock reaction wakes the purchasing agent on Claude Managed Agents | ✓ One call; the workflow's key in the platform's vault; the first message names the task. ✗ Without way b, not possible |
+| 2 | Inventory | The same, on a platform that takes the token in the call | ✓ A token per task |
+| 3 | Reliability | The platform is down for 2 hours; another time, past the task's life | ✓ Tried again, woken late; then given up, "failed", the responsible person told |
+| 4 | Security | A wake mapping names a customer's phone number | ✓ Refused at freezing |
+| 5 | Security | A workflow's key leaks | ✓ An administrator revokes it from their own door; facts recorded before keep the agent as actor |
+| 6 | Purchasing | Two tasks open; the agent woken for A acts under B | ⚠ Accepted within B's fences and limits — the risk stated openly |
+| 7 | Training | A reaction in a scenario kernel | ✓ No agent woken (D-193) |
+
 ## Open
 
 No open question with an ID waits for this component.
@@ -197,7 +235,7 @@ Agreed by Fareza on 4 Dec 2026. One part at a time, closed with clear decisions;
 | **B. Channels and the shape of a call** | **Decided (D-209)**; see [Specification](#channels-and-the-shape-of-a-call) | Mappings 13 — answered |
 | **C. The outgoing mapping and its content** | **Decided (D-210)**; see [Specification](#the-outgoing-mapping-and-its-content) | Mappings 1, 2, 3, 18, 21, 23, 26 — answered; 9, 24, 25 — answered elsewhere |
 | **D. Delivering once** | **Decided (D-211)**; see [Specification](#delivering-once) | Mappings 5, 17 — answered |
-| **E. Waking agents** | The shape of the call to an agent platform; handing over the task and its token; a platform that cannot be reached; **a short check of real agent platforms** against the assumption that a platform can carry the token into the agent's session (D-26, D-175) | — |
+| **E. Waking agents** | **Decided (D-212)**; see [Specification](#waking-agents) | — |
 | **F. Limits of mechanism, and kinds of kernel** | Limits of volume per organisation; respecting the limits of the outside — "too many requests"; **what may leave a test kernel** — secrets per kind protect API keys, not an e-mail to a real customer's address; example kernels; the load map, and the target of at most 5 seconds behind (D-115) | — |
 | **Closing** | A blind paper test, a consistency check, and a comparison with this plan; the outgoing mapping brought into the specification | — |
 
