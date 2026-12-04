@@ -419,7 +419,7 @@
       "send": {
         "about": "q1",
         "at": "2026-11-16T08:00:00+07:00",
-        "mapping": "quote_email"
+        "mapping": "quote_message"
       },
       "title": "A message to a customer is released with the customer as the reader",
       "zone": "+07:00"
@@ -649,12 +649,20 @@
       "title": "The closing does not hold for purchasing",
       "zone": "+07:00"
     },
-    "quote_email": {
-      "channel": "email",
+    "quote_message": {
+      "channel": "http",
       "concept": "Quote",
+      "definition": {
+        "en": "Sent to the customer's own system, which takes the quote in parts. Not an e-mail (D-210)."
+      },
       "destination": {
         "address": "customer_email",
-        "recipient": "customer"
+        "proof": {
+          "header": "Authorization",
+          "way": "header_key"
+        },
+        "recipient": "customer",
+        "secret": "messaging-key"
       },
       "fields": {
         "amount": {
@@ -670,6 +678,11 @@
         }
       },
       "form": "outgoing_mapping",
+      "http": {
+        "body": "json",
+        "key_header": "Idempotency-Key",
+        "method": "POST"
+      },
       "label": {
         "en": "A quote, to its customer"
       }

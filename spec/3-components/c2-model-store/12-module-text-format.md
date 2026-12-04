@@ -9,7 +9,7 @@
 | Part | Where |
 |---|---|
 | **The base** — principles, the document, values, cards, formulas, examples, one writing and the fingerprint: everything the standard's forms need | **Here** |
-| **The seven forms of the system** — the mark for settings, the kind of action, the extensions of the rule language, the reaction, the mappings, the read rule, the agent workflow | **The first three: here**, [below](#three-of-the-systems-forms), since the paper test across the main paths (D-161); **the read rule: here**, [below](#the-read-rule), with the read gate (D-181); **the reaction: here**, [below](#the-reaction), with reactions and clock (D-193); **the incoming mapping and the agent workflow: here**, [below](#the-incoming-mapping), with the doors in (D-206). **The outgoing mapping: still a draft**, proved, kept in [the draft](../../../test/Q-15-module-format/format.md#the-outgoing-mapping), entering **with C11**. Where the base below names a part of it, it points to the draft |
+| **The seven forms of the system** — the mark for settings, the kind of action, the extensions of the rule language, the reaction, the mappings, the read rule, the agent workflow | **The first three: here**, [below](#three-of-the-systems-forms), since the paper test across the main paths (D-161); **the read rule: here**, [below](#the-read-rule), with the read gate (D-181); **the reaction: here**, [below](#the-reaction), with reactions and clock (D-193); **the incoming mapping and the agent workflow: here**, [below](#the-incoming-mapping), with the doors in (D-206). **the outgoing mapping: here**, [below](#the-outgoing-mapping), with the doors out (D-214) |
 | **Its conformance suite** | The standard's forms: the standard's conformance cases. The system's forms: the example documents of the check, entering with their forms (D-135) |
 
 Where this file and the draft differ, this file wins.
@@ -76,7 +76,7 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `example` | See [below](#examples) |
 | `action_kind` | The system's. See [below](../../../test/Q-15-module-format/format.md#the-kind-of-action) |
 | `reaction` | The system's. See [below](../../../test/Q-15-module-format/format.md#the-reaction) |
-| `outgoing_mapping`, `incoming_mapping` | The system's. See [below](#the-incoming-mapping); the outgoing one in [the draft](../../../test/Q-15-module-format/format.md#the-outgoing-mapping) |
+| `outgoing_mapping`, `incoming_mapping` | The system's. See [below](#the-incoming-mapping) and [below](#the-outgoing-mapping) (D-214) |
 | `read_rule` | The system's. See [below](#the-read-rule) |
 | `reading` | *D-198:* the system's — **the named reading**: `parameters`, `formula` (a collection of rows), `columns`, `order`, `work_list`; no read rule of its own. See [C6](../c6-doors-in.md#reading-out) |
 | `agent_workflow` | The system's. See [below](#the-agent-workflow) |
@@ -150,7 +150,7 @@ The measure is the standard's reader itself: every document of the corpus that t
 | `action` | `recorded`, `actor`, `approver`, `facts`, and its `result`; the system's: `action_kind`, the kind of action it names; a `reason`, on any action (*changed by D-159*; before, only beside a kind of action); `task` and `on_behalf_of`, two entities by name ([reading the action](../../../test/Q-15-module-format/format.md#reading-the-action)) |
 | `call` | The system's: a call of a kind of action, with its result ([below](../../../test/Q-15-module-format/format.md#the-example-of-a-kind-of-action-a-call)) |
 | `steps` | The system's: the steps of an example of a reaction, each with the firings it sets off ([below](../../../test/Q-15-module-format/format.md#the-example-of-a-reaction-steps)) |
-| `message`, `send`, `result` | The system's: a message received, a decision to send, and what the message becomes ([below](#the-example-of-a-message-in); `send`, and the kinds `message_out` and `answer`, in [the draft](../../../test/Q-15-module-format/format.md#the-examples-of-a-mapping) until C11) |
+| `message`, `send`, `result` | The system's: a message received, a decision to send, and what the message becomes ([below](#the-example-of-a-message-in); `send`, and the kinds `message_out` and `answer`, [below](#the-example-of-a-message-out), D-214) |
 | `reader`, `read_at` | The system's: who reads, and when, in an example of the kind `sees` ([below](#the-example-of-a-read-rule-sees)) |
 | `tasks`, `attempts` | The system's: the tasks of agents, and what they try, in order, in an example of the kind `agent` ([below](#the-example-of-a-workflow-agent)) |
 | `questions` | A list; each has `entity`, `property`, `args`, `T`, `R`, and its `result`. In an example of the kind `sees`: no `args`, `property` may be left out, and the result is visible, or closed with its reason ([below](#the-example-of-a-read-rule-sees)) |
@@ -644,7 +644,7 @@ An example of the kind `react` (D-77, D-80): its starting `facts` and its `steps
 
 ### The incoming mapping
 
-*(D-206)* **The incoming mapping enters the specification** with the design of the doors in (D-152), from [the draft](../../../test/Q-15-module-format/format.md#the-incoming-mapping), where it was proved (D-131); its proofs run again on 3 Dec 2026, with no difference. Its meaning is the graph's ([mappings](08-mappings.md#mappings), D-81) and the doors in's ([messages from outside](../c6-doors-in.md#messages-from-outside), D-197). **The outgoing mapping, and the examples `message_out` and `answer`, enter with C11**, the component that owns them: an answer needs the decision to send it answers.
+*(D-206)* **The incoming mapping enters the specification** with the design of the doors in (D-152), from [the draft](../../../test/Q-15-module-format/format.md#the-incoming-mapping), where it was proved (D-131); its proofs run again on 3 Dec 2026, with no difference. Its meaning is the graph's ([mappings](08-mappings.md#mappings), D-81) and the doors in's ([messages from outside](../c6-doors-in.md#messages-from-outside), D-197). **The outgoing mapping, and the examples `message_out` and `answer`, enter with C11**, the component that owns them: an answer needs the decision to send it answers. *Entered by D-214:* [below](#the-outgoing-mapping).
 
 **Changed against the draft:**
 
@@ -775,6 +775,152 @@ An example of the kind `message_in` — decided as "message in → action" (D-81
 
 **Known debt:** the samples in [`samples/mappings/`](../../../test/Q-15-module-format/samples/mappings/demo.stripe@v1.json) and their proofs ([`tool/mappings.py`](../../../test/Q-15-module-format/tool/mappings.py)) still reject at the mapping with the draft's ten reasons, and know neither `received`, a sender of a concept, `reason`, nor `keep_raw`; they are brought in line when the doors in are built.
 
+### The outgoing mapping
+
+*(D-214)* **The outgoing mapping enters the specification** with the design of the doors out (D-152), from [the draft](../../../test/Q-15-module-format/format.md#the-outgoing-mapping), where it was proved (D-131), **with the parts the doors out added**; its proofs run again on 4 Dec 2026, with no difference. Its meaning is the graph's ([mappings](08-mappings.md#mappings), D-81) and the doors out's ([C11](../c11-doors-out.md#specification)); the release of its content, the read gate's ([messages out](../c12-read-gate.md#messages-out-and-exports), D-184).
+
+**Changed against the draft:**
+
+| What | Now | From |
+|---|---|---|
+| The mark "safe to send again" | `safe_to_send_again`, new | D-208 |
+| The shape of a call | `http`, new: method, body, fixed headers, the header of the key, a path | D-209 |
+| Proving who calls | `proof` in `destination`, new, from a closed list | D-209 |
+| An e-mail | **Exactly the fields `subject` and `text`**, plain text | D-210 |
+| A field | Also **a list of fixed length**, `list`, and **the task's token**, `task_token` | D-212 |
+| The ceiling per day | `ceiling`, new: the default; the organisation's value is a setting | D-213 |
+| A message not sent | `not_sent` in the result of an example, with its reason | D-210 |
+
+| Part | Content | Left out |
+|---|---|---|
+| `label`, `definition`, and the other parts of every card | As on every card | |
+| `concept` | **The concept the message is about.** A reaction that names the mapping hands it the entity it watches (D-193) | |
+| `channel` | `http` or `email` | |
+| `destination` | Where it goes, and to whom: below | |
+| `fields` | The fields of the message, by the name the outside uses: below | |
+| `http` | The shape of a call: below. **Required for `http`; not written for `email`** | |
+| `safe_to_send_again` | Written only as `true`: **the recipient recognises the key of the sending, or a message received twice does no harm** (D-208) | Not safe: a message whose outcome is not known is not sent again |
+| `ceiling` | **The default ceiling of messages a day**, a whole number above 0; the organisation changes it as a setting of the base module System (D-213) | The system's default, 1,000 a day *(an assumption)* |
+| `answer` | The incoming mapping that reads the answer ([the incoming mapping](#the-incoming-mapping), rule 1) | No answer read |
+
+| Part of `destination` | Content |
+|---|---|
+| `recipient` | A property of the concept that gives **the entity who receives**. The content is released with that entity as reader (D-110) |
+| `system` | Instead of `recipient`: an outside system, by the setting that names it ([the incoming mapping](#the-incoming-mapping), rule 10) |
+| `address` | **A property of the concept** that gives the address, a text: an e-mail address, or the address of a call put together by a rule from a setting (D-210) |
+| `secret` | The name of a secret, kept per kind of kernel in the vault (D-57); never the secret |
+| `proof` | For a call: `way` — `header_key`, `name_and_password`, `body_signature`, `secret_address`, or `google_service_account` (D-209); `header`, the header of a key, only for `header_key`. Not written for an e-mail: its account is a setting |
+
+| `http` | Content |
+|---|---|
+| `method` | `GET`, `POST`, `PUT`, `PATCH`, or `DELETE` |
+| `body` | `json` or `form`. Not written for `GET`; required otherwise |
+| `headers` | Fixed headers: a list of `name` and `value`, both texts — a header's name is not a key of JSON (principle 8) |
+| `key_header` | **The header that carries the key of the sending** — the identity of the decision to send (D-211) |
+| `path` | A path put after the address |
+
+| A field | Content |
+|---|---|
+| `{"property": …}` | One property of the concept, recorded or computed |
+| `{"value": …}` | A fixed value |
+| `{"fields": {…}}` | A group of fields |
+| `{"each": …, "fields": {…}}` | **A group that repeats**: once for each entity the property `each` gives — the lines of an order. Its fields are properties of that entity |
+| `{"list": […]}` | **A list of fixed length**: its members are fields (D-212) |
+| `{"task_token": true}` | **The token of the woken task**, issued by identity; only in a mapping about tasks (D-212) |
+
+1. **One property for each field** (D-210). A property of another concept named as a field is **refused at freezing**; the content is always computed, and the card holds no formula.
+2. **A field takes a text, a number without a unit, yes or no, a date, or an instant.** A number with a unit is divided by its unit in the rule. A choice and an entity are not sent: the rule gives the outside code, or the outside identifier.
+3. **An empty value: the field is left out — in a list, the member. A field not computable, or an address that is empty: the message is not sent**, the result naming its reason (D-210).
+4. **A group from a collection with no order has no order**; an example compares it without its order. *A limit stated openly:* a text has no order, so a list cannot be put in the order of a name (D-210).
+5. **An e-mail has exactly the fields `subject` and `text`**, both plain text, one recipient (D-209, D-210). **Its text is one value**, judged under its own read rule with the one who receives as reader (D-107): a module that puts a value into a text closes the text where that value would be closed. A message whose parts must be closed one by one goes by a call.
+6. **A mapping that wakes an agent** is about the concept of tasks: **its fields hold only the identity of the task, its token, and fixed values or settings**; any other property is refused at freezing (D-212).
+7. **A pair of mappings between two Unitis is written once** by the module's author and proved by a pair example (D-210).
+8. **How the content of a call is written** — JSON or a web form; a number as its digits; an instant in the formats of the way in — is mechanism (D-209), not on the card.
+
+```json
+"create_stripe_invoice": {
+  "form": "outgoing_mapping",
+  "concept": "Invoice",
+  "channel": "http",
+  "http": {"method": "POST", "body": "form", "key_header": "Idempotency-Key"},
+  "destination": {"system": "payment_system", "address": "stripe_invoices_address", "secret": "stripe-key",
+                  "proof": {"way": "header_key", "header": "Authorization"}},
+  "safe_to_send_again": true,
+  "fields": {
+    "customer": {"property": "stripe_customer"},
+    "amount":   {"property": "total_in_cents"},
+    "currency": {"value": {"text": "idr"}},
+    "metadata": {"fields": {"invoice_number": {"property": "document_number"}}}
+  },
+  "answer": "stripe_invoice_created"
+},
+"wake_with_a_workflow_key": {
+  "form": "outgoing_mapping",
+  "concept": "Task",
+  "channel": "http",
+  "http": {"method": "POST", "body": "json", "key_header": "Idempotency-Key"},
+  "destination": {"system": "agent_platform", "address": "sessions_address", "secret": "agent-platform-key",
+                  "proof": {"way": "header_key", "header": "x-api-key"}},
+  "safe_to_send_again": true,
+  "fields": {
+    "agent":     {"value": {"text": "agent_01"}},
+    "vault_ids": {"list": [{"value": {"text": "vlt_purchasing"}}]},
+    "events":    {"list": [{"fields": {"type": {"value": {"text": "user.message"}}, "text": {"property": "wake_text"}}}]}
+  }
+}
+```
+
+#### The example of a message out
+
+An example of the kind `message_out` — decided as "facts → message out" (D-81, D-77): its starting `facts`, the decision to send, and its `result`; no `action`, `call`, `steps`, or `questions`. **It runs without sending** (D-81).
+
+| Part | Content |
+|---|---|
+| `send` | The decision to send: `mapping`, `about` (the entity), `at` (the time of the decision). **The content is computed at that time, as known then** (D-107) |
+| `result` | What is sent, or why not: below |
+
+| `result` | Content |
+|---|---|
+| `recipient` or `system` | The entity that receives |
+| `address` | The address, a value |
+| `fields` | By field: a value; `{"fields": {…}}` for a group; a list of members for a group that repeats; `{"list": […]}` for a list; `{"task_token": true}` where the token goes — its value is identity's, never in an example |
+| `closed` | Instead of `address` and `fields`: **the fields closed to the one who receives**, each by its path; the message is not sent ([the read rule](#the-read-rule), D-184) |
+| `not_sent` | Instead of `address` and `fields`: `reason` — `not_computable`, with `fields`, the paths of the fields not computable; or `no_address` (D-210). *The two other reasons — cancelled at the ceiling, a test kernel — cannot happen in an example kernel, which sends nothing (D-213)* |
+
+```json
+"a_reminder_in_english": {
+  "form": "example", "kind": "message_out", "zone": "+07:00",
+  "facts": { … },
+  "send": {"mapping": "reminder_email", "about": "inv7", "at": "2026-11-01T00:00:00+07:00"},
+  "result": {"recipient": "ana", "address": {"text": "ana@toko.example"},
+             "fields": {"subject": {"text": "Reminder: invoice INV-7"},
+                        "text": {"text": "Invoice INV-7 of 1000000 IDR was due on 2026-10-31."}}}
+},
+"a_reminder_with_no_address": {
+  "form": "example", "kind": "message_out", "zone": "+07:00",
+  "facts": { … Ana has no e-mail address … },
+  "send": {"mapping": "reminder_email", "about": "inv7", "at": "2026-11-01T00:00:00+07:00"},
+  "result": {"not_sent": {"reason": "no_address"}}
+}
+```
+
+#### The example of an answer
+
+An example of the kind `answer` — decided as "answer → facts" (D-81, D-77): its starting `facts`, the decision to send that the answer answers, the `message` that comes back, and its `result`, as in [the example of a message in](#the-example-of-a-message-in). The message has no `sender`: **the answer comes on the same call**, from the system called (D-197). The mapping that reads it may name the entity the message was about with `{"about": true}`. **A refusal by the recipient is no answer**: it is a result of sending, recorded by the doors out (D-197, D-211), so an example of an answer reads only a reply that was accepted.
+
+```json
+"stripe_answers_with_its_number": {
+  "form": "example", "kind": "answer", "zone": "+07:00",
+  "facts": { … },
+  "send": {"mapping": "create_stripe_invoice", "about": "inv8", "at": "2026-11-03T09:00:00+07:00"},
+  "message": {"received": "2026-11-03T09:00:02+07:00", "text": "{\"id\":\"in_9Z\",\"object\":\"invoice\",\"status\":\"draft\"}"},
+  "result": {"call": {"mapping": "stripe_invoice_created", "action_kind": "record_stripe_invoice_number", "actor": "stripe_system",
+                      "entities": {"invoice": [{"id": "inv8", "given": {"number": {"text": "in_9Z"}}}]}}}
+}
+```
+
+**Its conformance suite:** the six documents of [`samples/mappings/`](../../../test/Q-15-module-format/samples/mappings/demo.wake@v1.json), entering with the form (D-135). **Changed with it:** the e-mails of the samples write `text`, not `body`; three messages of [`samples/read/`](../../../test/Q-15-module-format/samples/read/demo.clinic@v1.json) whose parts are closed one by one go by a call, as rule 5 says. **Run by the stand-in:** the recipient, the address, every field, a list, the token's place, and "not sent" for no address. **Not run, and waiting for implementation:** sending, the key of the sending, giving up, the ceiling, a test kernel's list, and a field not computable on a sample.
+
 ### The agent workflow
 
 *(D-206)* **The agent workflow enters the specification** with the design of the doors in (D-152), from [the draft](../../../test/Q-15-module-format/format.md#the-agent-workflow), where it was proved; its proofs run again on 3 Dec 2026, with no difference. Its meaning is the graph's ([agent workflows](10-agent-workflows.md#agent-workflows), D-83) and the doors in's ([agents at work](../c6-doors-in.md#agents-at-work), D-200, D-201). Every hole of the draft is answered or accepted (D-201).
@@ -799,7 +945,7 @@ An example of the kind `message_in` — decided as "message in → action" (D-81
 | `limits` | Each kind of the fixed list, naming **the setting that carries its value**: `value_per_action`, `total_per_task`, `actions_per_task`, `task_life`; `actions_per_period` with its `window` — `day`, `week`, `month` — and its `limit`; `only_for`, by kind of action and entity of the action, a setting with many references. `value_of` says, by kind of action, which entity and property the value is | No limit |
 | `used_by_people` | People may use it in a chat | Only a reaction wakes it |
 | `responsible` | The setting that names who answers for it | The installer |
-| `summary` | The name of an outgoing mapping, about the task ([the draft](../../../test/Q-15-module-format/format.md#the-outgoing-mapping), until C11) | |
+| `summary` | The name of an outgoing mapping, about the task ([the outgoing mapping](#the-outgoing-mapping), D-214) | |
 | `brief` | By language, a text | |
 
 ```json

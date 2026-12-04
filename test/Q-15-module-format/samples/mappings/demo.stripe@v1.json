@@ -1246,6 +1246,10 @@
       "concept": "Invoice",
       "destination": {
         "address": "stripe_invoices_address",
+        "proof": {
+          "header": "Authorization",
+          "way": "header_key"
+        },
         "secret": "stripe-key",
         "system": "payment_system"
       },
@@ -1275,9 +1279,15 @@
         }
       },
       "form": "outgoing_mapping",
+      "http": {
+        "body": "form",
+        "key_header": "Idempotency-Key",
+        "method": "POST"
+      },
       "label": {
         "en": "Create a Stripe invoice"
-      }
+      },
+      "safe_to_send_again": true
     },
     "customer": {
       "form": "property",

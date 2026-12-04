@@ -359,11 +359,11 @@
           "text": "ana@toko.example"
         },
         "fields": {
-          "body": {
-            "text": "Invoice INV-9 of 300000 IDR was due on 2026-10-25."
-          },
           "subject": {
             "text": "Reminder: invoice INV-9"
+          },
+          "text": {
+            "text": "Invoice INV-9 of 300000 IDR was due on 2026-10-25."
           }
         },
         "recipient": "ana"
@@ -682,11 +682,11 @@
           "text": "ana@toko.example"
         },
         "fields": {
-          "body": {
-            "text": "Invoice INV-7 of 1000000 IDR was due on 2026-10-31."
-          },
           "subject": {
             "text": "Reminder: invoice INV-7"
+          },
+          "text": {
+            "text": "Invoice INV-7 of 1000000 IDR was due on 2026-10-31."
           }
         },
         "recipient": "ana"
@@ -1005,11 +1005,11 @@
           "text": "budi@warung.example"
         },
         "fields": {
-          "body": {
-            "text": "Invoice INV-8 of 250000 IDR was due on 2026-10-31."
-          },
           "subject": {
             "text": "Pengingat: faktur INV-8"
+          },
+          "text": {
+            "text": "Invoice INV-8 of 250000 IDR was due on 2026-10-31."
           }
         },
         "recipient": "budi"
@@ -1020,6 +1020,311 @@
         "mapping": "reminder_email"
       },
       "title": "The language is chosen by a rule",
+      "zone": "+07:00"
+    },
+    "a_reminder_with_no_address": {
+      "domain": "finance",
+      "explanation": "Ana has no e-mail address. The message is not sent, and the result names the reason (D-210).",
+      "facts": {
+        "recorded": "2026-10-29T09:00:00+07:00",
+        "rows": [
+          {
+            "entity": "ana",
+            "label": "a1",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Person"
+            }
+          },
+          {
+            "entity": "ana",
+            "label": "a2",
+            "property": "display_name",
+            "valid": "2026-10-01",
+            "value": {
+              "text": "Ana"
+            }
+          },
+          {
+            "entity": "budi",
+            "label": "a4",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Person"
+            }
+          },
+          {
+            "entity": "budi",
+            "label": "a5",
+            "property": "display_name",
+            "valid": "2026-10-01",
+            "value": {
+              "text": "Budi"
+            }
+          },
+          {
+            "entity": "budi",
+            "label": "a6",
+            "property": "email",
+            "valid": "2026-10-01",
+            "value": {
+              "text": "budi@warung.example"
+            }
+          },
+          {
+            "entity": "toko",
+            "label": "a7",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Customer"
+            }
+          },
+          {
+            "entity": "toko",
+            "label": "a8",
+            "property": "billing_contact",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "ana"
+            }
+          },
+          {
+            "entity": "toko",
+            "label": "a9",
+            "property": "language",
+            "valid": "2026-10-01",
+            "value": {
+              "choice": "english"
+            }
+          },
+          {
+            "entity": "warung",
+            "label": "a10",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Customer"
+            }
+          },
+          {
+            "entity": "warung",
+            "label": "a11",
+            "property": "billing_contact",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "budi"
+            }
+          },
+          {
+            "entity": "warung",
+            "label": "a12",
+            "property": "language",
+            "valid": "2026-10-01",
+            "value": {
+              "choice": "indonesian"
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "a13",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Invoice"
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "a14",
+            "property": "document_number",
+            "valid": "2026-10-01",
+            "value": {
+              "text": "INV-7"
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "a15",
+            "property": "sequence",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "7"
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "a16",
+            "property": "customer",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "toko"
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "a17",
+            "property": "due",
+            "valid": "2026-10-01",
+            "value": {
+              "date": "2026-10-31"
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "a18",
+            "property": "amount",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "1000000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "inv8",
+            "label": "a19",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Invoice"
+            }
+          },
+          {
+            "entity": "inv8",
+            "label": "a20",
+            "property": "document_number",
+            "valid": "2026-10-01",
+            "value": {
+              "text": "INV-8"
+            }
+          },
+          {
+            "entity": "inv8",
+            "label": "a21",
+            "property": "sequence",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "8"
+            }
+          },
+          {
+            "entity": "inv8",
+            "label": "a22",
+            "property": "customer",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "warung"
+            }
+          },
+          {
+            "entity": "inv8",
+            "label": "a23",
+            "property": "due",
+            "valid": "2026-10-01",
+            "value": {
+              "date": "2026-10-31"
+            }
+          },
+          {
+            "entity": "inv8",
+            "label": "a24",
+            "property": "amount",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "250000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "inv9",
+            "label": "a25",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Invoice"
+            }
+          },
+          {
+            "entity": "inv9",
+            "label": "a26",
+            "property": "document_number",
+            "valid": "2026-10-01",
+            "value": {
+              "text": "INV-9"
+            }
+          },
+          {
+            "entity": "inv9",
+            "label": "a27",
+            "property": "sequence",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "9"
+            }
+          },
+          {
+            "entity": "inv9",
+            "label": "a28",
+            "property": "customer",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "toko"
+            }
+          },
+          {
+            "entity": "inv9",
+            "label": "a29",
+            "property": "due",
+            "valid": "2026-10-01",
+            "value": {
+              "date": "2026-10-25"
+            }
+          },
+          {
+            "entity": "inv9",
+            "label": "a30",
+            "property": "amount",
+            "valid": "2026-10-01",
+            "value": {
+              "number": "400000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "inv9",
+            "label": "a31",
+            "property": "paid",
+            "valid": "2026-10-28",
+            "value": {
+              "number": "100000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "message_out",
+      "result": {
+        "not_sent": {
+          "reason": "no_address"
+        }
+      },
+      "send": {
+        "about": "inv7",
+        "at": "2026-11-01T00:00:00+07:00",
+        "mapping": "reminder_email"
+      },
+      "title": "No address: the message is not sent",
       "zone": "+07:00"
     },
     "a_statement_lists_the_overdue_invoices": {
@@ -1328,11 +1633,11 @@
           "text": "ana@toko.example"
         },
         "fields": {
-          "body": {
-            "text": "INV-7, INV-9"
-          },
           "subject": {
             "text": "Overdue invoices"
+          },
+          "text": {
+            "text": "INV-7, INV-9"
           }
         },
         "recipient": "ana"
@@ -1764,19 +2069,20 @@
         "recipient": "billing_contact"
       },
       "fields": {
-        "body": {
-          "property": "overdue_numbers"
-        },
         "subject": {
           "value": {
             "text": "Overdue invoices"
           }
+        },
+        "text": {
+          "property": "overdue_numbers"
         }
       },
       "form": "outgoing_mapping",
       "label": {
         "en": "Statement of overdue invoices"
-      }
+      },
+      "safe_to_send_again": true
     },
     "paid": {
       "form": "property",
@@ -1892,17 +2198,18 @@
         "recipient": "contact"
       },
       "fields": {
-        "body": {
-          "property": "reminder_body"
-        },
         "subject": {
           "property": "reminder_subject"
+        },
+        "text": {
+          "property": "reminder_body"
         }
       },
       "form": "outgoing_mapping",
       "label": {
         "en": "Invoice reminder e-mail"
-      }
+      },
+      "safe_to_send_again": true
     },
     "reminder_subject": {
       "concept": "Invoice",

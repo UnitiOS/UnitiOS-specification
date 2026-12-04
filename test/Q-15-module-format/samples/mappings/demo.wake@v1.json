@@ -1,0 +1,372 @@
+{
+  "applies_to": {
+    "Organisation": {
+      "agent_platform": {}
+    },
+    "Task": {
+      "task_number": {
+        "required": true
+      }
+    }
+  },
+  "content": {
+    "Organisation": {
+      "form": "concept"
+    },
+    "OutsideSystem": {
+      "form": "concept"
+    },
+    "Task": {
+      "definition": {
+        "en": "A stand-in for the task of the base module System (D-85)."
+      },
+      "form": "concept"
+    },
+    "a_wake_up_with_the_task_token": {
+      "domain": "inventory",
+      "explanation": "The example states where the token goes; its value is identity's, issued when the task is opened.",
+      "facts": {
+        "recorded": "2026-12-04T08:00:00+07:00",
+        "rows": [
+          {
+            "entity": "nusantara",
+            "label": "w1",
+            "property": "type",
+            "valid": "2026-12-01",
+            "value": {
+              "concept": "Organisation"
+            }
+          },
+          {
+            "entity": "platform",
+            "label": "w2",
+            "property": "type",
+            "valid": "2026-12-01",
+            "value": {
+              "concept": "OutsideSystem"
+            }
+          },
+          {
+            "entity": "nusantara",
+            "label": "w3",
+            "property": "agent_platform",
+            "valid": "2026-12-01",
+            "value": {
+              "entity": "platform"
+            }
+          },
+          {
+            "entity": "t41",
+            "label": "w4",
+            "property": "type",
+            "valid": "2026-12-04",
+            "value": {
+              "concept": "Task"
+            }
+          },
+          {
+            "entity": "t41",
+            "label": "w5",
+            "property": "task_number",
+            "valid": "2026-12-04",
+            "value": {
+              "text": "T-41"
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "message_out",
+      "result": {
+        "address": {
+          "text": "https://agents.example/v1/sessions"
+        },
+        "fields": {
+          "task": {
+            "text": "T-41"
+          },
+          "token": {
+            "task_token": true
+          }
+        },
+        "system": "platform"
+      },
+      "send": {
+        "about": "t41",
+        "at": "2026-12-04T09:00:00+07:00",
+        "mapping": "wake_with_a_task_token"
+      },
+      "title": "The task's token is mechanism",
+      "zone": "+07:00"
+    },
+    "a_wake_up_with_the_workflow_key": {
+      "domain": "inventory",
+      "explanation": "The platform asks for its vaults and the first message inside lists. Only the task, and fixed values, leave.",
+      "facts": {
+        "recorded": "2026-12-04T08:00:00+07:00",
+        "rows": [
+          {
+            "entity": "nusantara",
+            "label": "w1",
+            "property": "type",
+            "valid": "2026-12-01",
+            "value": {
+              "concept": "Organisation"
+            }
+          },
+          {
+            "entity": "platform",
+            "label": "w2",
+            "property": "type",
+            "valid": "2026-12-01",
+            "value": {
+              "concept": "OutsideSystem"
+            }
+          },
+          {
+            "entity": "nusantara",
+            "label": "w3",
+            "property": "agent_platform",
+            "valid": "2026-12-01",
+            "value": {
+              "entity": "platform"
+            }
+          },
+          {
+            "entity": "t41",
+            "label": "w4",
+            "property": "type",
+            "valid": "2026-12-04",
+            "value": {
+              "concept": "Task"
+            }
+          },
+          {
+            "entity": "t41",
+            "label": "w5",
+            "property": "task_number",
+            "valid": "2026-12-04",
+            "value": {
+              "text": "T-41"
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "message_out",
+      "result": {
+        "address": {
+          "text": "https://agents.example/v1/sessions"
+        },
+        "fields": {
+          "agent": {
+            "text": "agent_01"
+          },
+          "events": {
+            "list": [
+              {
+                "fields": {
+                  "text": {
+                    "text": "Work on task T-41"
+                  },
+                  "type": {
+                    "text": "user.message"
+                  }
+                }
+              }
+            ]
+          },
+          "vault_ids": {
+            "list": [
+              {
+                "text": "vlt_purchasing"
+              }
+            ]
+          }
+        },
+        "system": "platform"
+      },
+      "send": {
+        "about": "t41",
+        "at": "2026-12-04T09:00:00+07:00",
+        "mapping": "wake_with_a_workflow_key"
+      },
+      "title": "A list of fixed length, and a list holding a group",
+      "zone": "+07:00"
+    },
+    "agent_platform": {
+      "form": "property",
+      "setting": true,
+      "type": {
+        "to": "OutsideSystem",
+        "type": "reference"
+      }
+    },
+    "sessions_address": {
+      "concept": "Task",
+      "form": "computed",
+      "formula": {
+        "op": "value",
+        "value": {
+          "text": "https://agents.example/v1/sessions"
+        }
+      },
+      "open": false,
+      "result": {
+        "type": "text"
+      }
+    },
+    "task_number": {
+      "form": "property",
+      "type": {
+        "type": "text"
+      }
+    },
+    "wake_text": {
+      "concept": "Task",
+      "form": "computed",
+      "formula": {
+        "args": [
+          {
+            "members": [
+              {
+                "op": "value",
+                "value": {
+                  "text": "Work on task "
+                }
+              },
+              {
+                "from": {
+                  "op": "this"
+                },
+                "name": "task_number",
+                "op": "get"
+              }
+            ],
+            "op": "list"
+          }
+        ],
+        "name": "join",
+        "named": {
+          "with": {
+            "op": "value",
+            "value": {
+              "text": ""
+            }
+          }
+        },
+        "op": "call"
+      },
+      "open": false,
+      "result": {
+        "type": "text"
+      }
+    },
+    "wake_with_a_task_token": {
+      "ceiling": "200",
+      "channel": "http",
+      "concept": "Task",
+      "definition": {
+        "en": "Way a of D-212: the platform takes the task's token within the call."
+      },
+      "destination": {
+        "address": "sessions_address",
+        "proof": {
+          "header": "Authorization",
+          "way": "header_key"
+        },
+        "secret": "agent-platform-key",
+        "system": "agent_platform"
+      },
+      "fields": {
+        "task": {
+          "property": "task_number"
+        },
+        "token": {
+          "task_token": true
+        }
+      },
+      "form": "outgoing_mapping",
+      "http": {
+        "body": "json",
+        "key_header": "Idempotency-Key",
+        "method": "POST"
+      },
+      "label": {
+        "en": "Wake the purchasing agent (a token per task)"
+      }
+    },
+    "wake_with_a_workflow_key": {
+      "channel": "http",
+      "concept": "Task",
+      "definition": {
+        "en": "Way b of D-212: the platform holds the workflow's key in its own vault; the call carries only the task."
+      },
+      "destination": {
+        "address": "sessions_address",
+        "proof": {
+          "header": "x-api-key",
+          "way": "header_key"
+        },
+        "secret": "agent-platform-key",
+        "system": "agent_platform"
+      },
+      "fields": {
+        "agent": {
+          "value": {
+            "text": "agent_01"
+          }
+        },
+        "events": {
+          "list": [
+            {
+              "fields": {
+                "text": {
+                  "property": "wake_text"
+                },
+                "type": {
+                  "value": {
+                    "text": "user.message"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "vault_ids": {
+          "list": [
+            {
+              "value": {
+                "text": "vlt_purchasing"
+              }
+            }
+          ]
+        }
+      },
+      "form": "outgoing_mapping",
+      "http": {
+        "body": "json",
+        "key_header": "Idempotency-Key",
+        "method": "POST"
+      },
+      "label": {
+        "en": "Wake the purchasing agent (a key per workflow)"
+      },
+      "safe_to_send_again": true
+    }
+  },
+  "forms": {
+    "applies_to": "1",
+    "computed": "1",
+    "concept": "1",
+    "example": "1",
+    "formula": "1",
+    "module": "1",
+    "outgoing_mapping": "1",
+    "property": "1",
+    "setting": "1",
+    "text_operations": "1"
+  },
+  "module": "demo/wake",
+  "version": "v1"
+}

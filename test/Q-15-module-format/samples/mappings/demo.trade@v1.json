@@ -768,6 +768,9 @@
       },
       "destination": {
         "address": "address",
+        "proof": {
+          "way": "body_signature"
+        },
         "recipient": "supplier",
         "secret": "partner-key"
       },
@@ -797,9 +800,15 @@
         }
       },
       "form": "outgoing_mapping",
+      "http": {
+        "body": "json",
+        "key_header": "Idempotency-Key",
+        "method": "POST"
+      },
       "label": {
         "en": "Purchase order to a supplier"
-      }
+      },
+      "safe_to_send_again": true
     },
     "quantity": {
       "form": "property",

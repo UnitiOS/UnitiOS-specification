@@ -584,6 +584,13 @@ class Calculator:
         return [] if status == "passed" else [f"the reference calculator: {status} {detail}"]
 
     def sent(self, name: str) -> dict:
+        """See _sent; a message not sent (D-210) is its result, not a problem."""
+        try:
+            return self._sent(name)
+        except NotSent as n:
+            return {"not_sent": n.result}
+
+    def _sent(self, name: str) -> dict:
         """The recipient, the address, and the content of a message, computed
         at the time of the decision to send."""
         c = self.doc["content"][name]
@@ -603,11 +610,14 @@ class Calculator:
         T = SF.instant(send["at"], zone)
         evaluator = Evaluator(self.set, run.installed, store, T)
 
-        def read(e, property_name):
+        def read(e, property_name, path=None):
             try:
                 return evaluator.read_property(e, property_name, None, T, run.module, query=True)
             except V.NotComputable as n:
-                raise Problem(f"{property_name} is not computable: {n}") from None
+                if path is None:
+                    raise Problem(f"{property_name} is not computable: {n}") from None
+                # D-210: a field not computable - the message is not sent
+                raise NotSent({"reason": "not_computable", "fields": [path]}) from None
 
         def out(v, what):
             if isinstance(v, V.Text):
@@ -626,25 +636,35 @@ class Calculator:
                 return {"date": v.isoformat()}
             raise Problem(f"{what}: a {type(v).__name__} cannot be a field of a message")
 
-        def fields(declared: dict, e) -> dict:
+        def one(f, e, key, path):
+            """One field, or MISSING where an empty value leaves it out."""
+            if "value" in f:
+                return f["value"]
+            if "task_token" in f:             # D-212: the token is mechanism, not content
+                return {"task_token": True}
+            if "property" in f:
+                v = read(e, f["property"], path)
+                return MISSING if v is V.EMPTY else out(v, key)
+            if "list" in f:                   # D-212: a list of fixed length; an empty member left out
+                got = [one(m, e, key, path + [str(i)]) for i, m in enumerate(f["list"])]
+                return {"list": [g for g in got if g is not MISSING]}
+            return {"fields": fields(f.get("fields", {}), e, path)}
+
+        def fields(declared: dict, e, at=()) -> dict:
             result = {}
             for key, f in declared.items():
-                if "value" in f:
-                    result[key] = f["value"]
-                elif "property" in f:
-                    v = read(e, f["property"])
-                    if v is not V.EMPTY:          # an empty value: the field is left out
-                        result[key] = out(v, key)
-                elif "each" in f:
-                    v = read(e, f["each"])
+                if "each" not in f:
+                    v = one(f, e, key, list(at) + [key])
+                    if v is not MISSING:
+                        result[key] = v
+                else:
+                    v = read(e, f["each"], list(at) + [key])
                     ones = [] if v is V.EMPTY else list(v.members) if isinstance(v, V.Collection) else [v]
                     if not all(isinstance(m, V.Entity) for m in ones):
                         raise Problem(f"{key}: 'each' names a property that gives entities")
-                    listed = [fields(f.get("fields", {}), m) for m in ones]
+                    listed = [fields(f.get("fields", {}), m, list(at) + [key]) for m in ones]
                     ordered = isinstance(v, V.Collection) and v.ordered
                     result[key] = listed if ordered or len(listed) < 2 else ("bag", listed)
-                else:
-                    result[key] = {"fields": fields(f.get("fields", {}), e)}
             return result
 
         result = {}
@@ -657,7 +677,10 @@ class Calculator:
         if "system" in d:
             result["system"] = setting_entity(state, d["system"], send["at"])
         if "address" in d:
-            result["address"] = out(read(entity, d["address"]), "the address")
+            v = read(entity, d["address"], ["address"])
+            if v is V.EMPTY:                  # D-210: no address - the message is not sent
+                raise NotSent({"reason": "no_address"})
+            result["address"] = out(v, "the address")
         result["fields"] = fields(mapping.get("fields", {}), entity)
         return result
 
@@ -676,6 +699,10 @@ class Calculator:
             return [f"cannot be computed: {type(e).__name__}: {e}"]
         if stated is None:
             return []
+        if "not_sent" in got or "not_sent" in stated:
+            if got.get("not_sent") != stated.get("not_sent"):
+                return [f"not as stated: {show(got.get('not_sent', 'sent'))}"]
+            return []
         found = []
         for part in ("recipient", "system", "address", "fields"):
             if part in got and not bag_equal(got[part], stated.get(part, MISSING)):
@@ -683,6 +710,13 @@ class Calculator:
             elif part not in got and part in stated:
                 found.append(f"{part} is stated, and the mapping has none")
         return found
+
+
+class NotSent(Exception):
+    """A message that is not sent, with its reason (D-210)."""
+    def __init__(self, result: dict):
+        super().__init__(result["reason"])
+        self.result = result
 
 
 def show(x) -> str:
@@ -1062,6 +1096,32 @@ def _example(kind: str, parts: str, forms: str = '"incoming_mapping":"1","outgoi
 
 NOT_WELL_FORMED = [
     ("a channel that is not on the list", _out('"channel":"fax"')),
+    # D-208 - D-213, the parts added by the doors out
+    ("a call with no shape", _out('"channel":"http"')),
+    ("a method not on the list", _out('"channel":"http","http":{"method":"HEAD"}')),
+    ("a GET with a body", _out('"channel":"http","http":{"method":"GET","body":"json"}')),
+    ("a POST with no body", _out('"channel":"http","http":{"method":"POST"}')),
+    ("a body in XML", _out('"channel":"http","http":{"method":"POST","body":"xml"}')),
+    ("a header written as an object", _out('"channel":"http","http":{"method":"GET","headers":{"X-A":"1"}}')),
+    ("a way of proving not on the list", _out('"destination":{"proof":{"way":"oauth_client"}}')),
+    ("a header named for a signature", _out('"destination":{"proof":{"way":"body_signature","header":"X-Sig"}}')),
+    ("an e-mail with a call's shape", _out('"channel":"email","http":{"method":"GET"}')),
+    ("an e-mail with a body, not a text", _out('"channel":"email","fields":{"subject":{"property":"s"},"body":{"property":"b"}}')),
+    ("an e-mail with a proof", _out('"channel":"email","destination":{"proof":{"way":"name_and_password"}}')),
+    ("\"safe to send again\" written as false", _out('"safe_to_send_again":false')),
+    ("a ceiling of 0", _out('"ceiling":"0"')),
+    ("a ceiling that is not whole", _out('"ceiling":"2.5"')),
+    ("a list of no fields", _out('"fields":{"a":{"list":[]}}')),
+    ("a list and a property in one field", _out('"fields":{"a":{"list":[{"property":"p"}],"property":"p"}}')),
+    ("a task token written as false", _out('"fields":{"a":{"task_token":false}}')),
+    ("\"not sent\" with a reason not on the list",
+     _example("message_out", '"result":{"not_sent":{"reason":"closed"}}')),
+    ("\"no address\" naming fields",
+     _example("message_out", '"result":{"not_sent":{"reason":"no_address","fields":[["a"]]}}')),
+    ("\"not computable\" naming no field",
+     _example("message_out", '"result":{"not_sent":{"reason":"not_computable"}}')),
+    ("\"not sent\" with fields sent",
+     _example("message_out", '"result":{"not_sent":{"reason":"no_address"},"fields":{"a":{"text":"x"}}}')),
     ("a recipient and an outside system", _out('"destination":{"recipient":"contact","system":"stripe"}')),
     ("a secret held, not named: an unknown part", _out('"destination":{"key":"sk_live_1"}')),
     ("a field that is a property and a fixed value", _out('"fields":{"a":{"property":"p","value":{"text":"x"}}}')),

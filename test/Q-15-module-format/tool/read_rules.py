@@ -690,9 +690,9 @@ FAULTS = [
      _set("demo/clinic", ["content", "one_closed_part_in_a_list_stops_the_message", "result", "closed"],
           [["results"]])),
     ("clinic", "a field of the message reads another property",
-     _set("demo/clinic", ["content", "critical_result_email", "fields", "patient", "property"], "test")),
+     _set("demo/clinic", ["content", "critical_result_notice", "fields", "patient", "property"], "test")),
     ("pricing", "a field of the quote reads another property",
-     _set("nusantara/pricing", ["content", "quote_email", "fields", "amount", "property"], "item_label")),
+     _set("nusantara/pricing", ["content", "quote_message", "fields", "amount", "property"], "item_label")),
 ]
 
 STAND_IN = [

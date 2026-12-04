@@ -642,6 +642,8 @@ Two cards ([mappings](../../spec/3-components/c2-model-store/08-mappings.md#mapp
 
 #### The outgoing mapping
 
+*Entered the specification with the design of the doors out (D-214): [the format](../../spec/3-components/c2-model-store/12-module-text-format.md#the-outgoing-mapping), with the parts the doors out added. Where the two differ, the specification wins.*
+
 | Part | Content |
 |---|---|
 | `label`, `definition`, and the other parts of every card | As on every card |
@@ -833,7 +835,7 @@ Three kinds — decided as "message in → action", "facts → message out", "an
   "send": {"mapping": "reminder_email", "about": "inv7", "at": "2026-11-01T00:00:00+07:00"},
   "result": {"recipient": "ana", "address": {"text": "ana@toko.example"},
              "fields": {"subject": {"text": "Reminder: invoice INV-7"},
-                        "body": {"text": "Invoice INV-7 of 1000000 IDR was due on 2026-10-31."}}}
+                        "text": {"text": "Invoice INV-7 of 1000000 IDR was due on 2026-10-31."}}}
 }
 ```
 
@@ -974,7 +976,7 @@ An example of the kind `sees` has no `action`, `call`, `steps`, `message`, or `s
 "a_message_with_a_closed_part_is_not_sent": {
   "form": "example", "kind": "message_out", "zone": "+07:00",
   "facts": { … the doctor on duty is not the attending doctor of this patient … },
-  "send": {"mapping": "critical_result_email", "about": "r2", "at": "2026-11-16T08:00:00+07:00"},
+  "send": {"mapping": "critical_result_notice", "about": "r2", "at": "2026-11-16T08:00:00+07:00"},
   "result": {"recipient": "dr_adi", "closed": [["patient"]]}
 }
 ```

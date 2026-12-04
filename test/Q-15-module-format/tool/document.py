@@ -89,6 +89,13 @@ REFUSALS = ("not_in_may_do", "proposal_only", "own_setting", "setting_not_named"
             "task_life", "actions_per_task", "actions_per_period", "only_for",
             "value_per_action", "total_per_task")
 CHANNELS = ("http", "email")
+# D-209: the shape of a call, and the closed list of ways to prove who calls.
+HTTP_METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE")
+HTTP_BODIES = ("json", "form")
+PROOF_WAYS = ("header_key", "name_and_password", "body_signature", "secret_address",
+              "google_service_account")
+EMAIL_FIELDS = ("subject", "text")        # D-210: the fields of an e-mail
+NOT_SENT = ("not_computable", "no_address")  # D-210; "closed" has its own part (D-184)
 TIME_FORMATS = ("iso_date", "iso_instant", "unix_seconds", "unix_milliseconds")
 # Why a mapping rejects a message, before any action exists.
 REJECTIONS = ("not_readable", "no_mapping", "several_mappings", "field_missing", "not_a_value",
@@ -514,11 +521,16 @@ class _Check:
         a group of fields - once, or once for each entity a property gives."""
         self.obj(path, x, {
             "property": self.text, "value": self.sendable, "each": self.text,
-            "fields": lambda p, v: self.map(p, v, self.field_out)})
+            "fields": lambda p, v: self.map(p, v, self.field_out),
+            "list": lambda p, v: self.many(p, v, self.field_out),   # D-212: a list of fixed length
+            "task_token": self.flag})                                # D-212: the token of a woken task
         if not isinstance(x, dict):
             return
-        if len([k for k in ("property", "value", "fields") if k in x]) > 1:
-            self.bad(path, "a field is a property, a fixed value, or a group of fields: one of the three")
+        if len([k for k in ("property", "value", "fields", "list", "task_token") if k in x]) != 1:
+            self.bad(path, "a field is a property, a fixed value, a group of fields, a list, "
+                           "or the task's token: exactly one")
+        if "list" in x and isinstance(x["list"], list) and not x["list"]:
+            self.bad(path, "a list of no fields")
         if "each" in x and "fields" not in x:
             self.bad(path, "'each' is for a group of fields")
 
@@ -531,15 +543,55 @@ class _Check:
             "concept": t,
             "channel": lambda p, v: self.one_of(p, v, CHANNELS),
             "destination": lambda p, v: self.obj(p, v, {
-                "recipient": t, "system": t, "address": t, "secret": t}),
+                "recipient": t, "system": t, "address": t, "secret": t, "proof": self.proof}),
             "fields": lambda p, v: self.map(p, v, self.field_out),
             "answer": t,
+            "safe_to_send_again": self.flag,                         # D-208
+            "http": self.http,                                       # D-209
+            "ceiling": self.ceiling,                                 # D-213
         })
         if not self.obj(path, x, parts):
             return
         d = x.get("destination")
         if isinstance(d, dict) and "recipient" in d and "system" in d:
             self.bad(f"{path}.destination", "a recipient, or an outside system: not both")
+        if x.get("channel") == "http" and "http" not in x:
+            self.bad(path, "a call states its shape: 'http'")
+        if x.get("channel") == "email":
+            if "http" in x:
+                self.bad(path, "an e-mail has no 'http'")
+            if isinstance(x.get("fields"), dict) and sorted(x["fields"]) != sorted(EMAIL_FIELDS):
+                self.bad(f"{path}.fields", "an e-mail has exactly the fields subject and text")
+            if isinstance(d, dict) and "proof" in d:
+                self.bad(f"{path}.destination", "an e-mail proves nothing per mapping: its account is a setting")
+
+    def http(self, path, x):
+        """The shape of a call (D-209): its method, its body, fixed headers,
+        the header of the key of the sending, and a path after the address."""
+        def header(p, v):
+            self.obj(p, v, {"name": self.text, "value": self.text}, ("name", "value"))
+        self.obj(path, x, {
+            "method": lambda p, v: self.one_of(p, v, HTTP_METHODS),
+            "body": lambda p, v: self.one_of(p, v, HTTP_BODIES),
+            "headers": lambda p, v: self.many(p, v, header),
+            "key_header": self.text, "path": self.text}, ("method",))
+        if isinstance(x, dict) and x.get("method") == "GET" and "body" in x:
+            self.bad(path, "a GET carries no body")
+        if isinstance(x, dict) and x.get("method") not in (None, "GET") and "body" not in x:
+            self.bad(path, "a call that is not a GET states its body")
+
+    def proof(self, path, x):
+        """How the call proves who calls (D-209), from a closed list; the
+        secret is named by 'secret', never held."""
+        self.obj(path, x, {"way": lambda p, v: self.one_of(p, v, PROOF_WAYS), "header": self.text}, ("way",))
+        if isinstance(x, dict) and "header" in x and x.get("way") != "header_key":
+            self.bad(path, "a header is named only for a key in a header")
+
+    def ceiling(self, path, x):
+        """The default ceiling per day (D-213): a whole number above 0."""
+        self.number(path, x)
+        if isinstance(x, str) and not (x.isdigit() and int(x) > 0):
+            self.bad(path, "a whole number above 0")
 
     def change(self, path, x, parts):
         """The one change a field goes through, from the fixed list. The
@@ -788,6 +840,10 @@ class _Check:
             return self.many(path, x, lambda p, v: self.map(p, v, self.content_out))
         if isinstance(x, dict) and "fields" in x:
             return self.obj(path, x, {"fields": lambda p, v: self.map(p, v, self.content_out)})
+        if isinstance(x, dict) and "list" in x:
+            return self.obj(path, x, {"list": lambda p, v: self.many(p, v, self.content_out)})
+        if isinstance(x, dict) and "task_token" in x:
+            return self.obj(path, x, {"task_token": self.flag})
         self.sendable(path, x)
 
     def message_result(self, path, x, kind):
@@ -806,13 +862,23 @@ class _Check:
             self.obj(path, x, {
                 "recipient": t, "system": t, "address": self.sendable,
                 "fields": lambda p, v: self.map(p, v, self.content_out),
-                "closed": closed})
+                "closed": closed,
+                "not_sent": lambda p, v: self.obj(p, v, {
+                    "reason": lambda q, w: self.one_of(q, w, NOT_SENT),
+                    "fields": lambda q, w: self.many(q, w, self.path_of_field)}, ("reason",))})
             if isinstance(x, dict) and "recipient" in x and "system" in x:
                 self.bad(path, "a recipient, or an outside system: not both")
             if isinstance(x, dict) and "closed" in x:
                 for part in ("fields", "address"):
                     if part in x:
                         self.bad(path, f"a message that holds a closed part is not sent: it states no {part!r}")
+            if isinstance(x, dict) and "not_sent" in x:
+                for part in ("fields", "address", "closed"):
+                    if part in x:
+                        self.bad(path, f"a message not sent states no {part!r}")
+                n = x["not_sent"]
+                if isinstance(n, dict) and (n.get("reason") == "not_computable") != ("fields" in n):
+                    self.bad(path, "the fields are named for a field not computable, and only then")
             return
 
         def given_value(p, v):

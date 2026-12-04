@@ -484,7 +484,7 @@
       "send": {
         "about": "r1",
         "at": "2026-11-16T08:00:00+07:00",
-        "mapping": "critical_result_email"
+        "mapping": "critical_result_notice"
       },
       "title": "Every part is open to the one who receives it",
       "zone": "+07:00"
@@ -993,7 +993,7 @@
       "send": {
         "about": "r2",
         "at": "2026-11-16T08:00:00+07:00",
-        "mapping": "critical_result_email"
+        "mapping": "critical_result_notice"
       },
       "title": "A message that holds a part closed to its recipient is not sent",
       "zone": "+07:00"
@@ -1434,7 +1434,7 @@
       "send": {
         "about": "w2",
         "at": "2026-11-16T08:00:00+07:00",
-        "mapping": "ward_summary_email"
+        "mapping": "ward_summary_notice"
       },
       "title": "A summary, released",
       "zone": "+07:00"
@@ -1561,12 +1561,20 @@
         "type": "yes_no"
       }
     },
-    "critical_result_email": {
-      "channel": "email",
+    "critical_result_notice": {
+      "channel": "http",
       "concept": "LabResult",
+      "definition": {
+        "en": "Sent to the clinic's messaging system, which addresses its users by their e-mail. Not an e-mail: an e-mail has only a subject and a text (D-210), and this sample shows parts closed one by one."
+      },
       "destination": {
         "address": "duty_email",
-        "recipient": "duty_doctor"
+        "proof": {
+          "header": "Authorization",
+          "way": "header_key"
+        },
+        "recipient": "duty_doctor",
+        "secret": "messaging-key"
       },
       "fields": {
         "patient": {
@@ -1583,6 +1591,11 @@
         }
       },
       "form": "outgoing_mapping",
+      "http": {
+        "body": "json",
+        "key_header": "Idempotency-Key",
+        "method": "POST"
+      },
       "label": {
         "en": "A critical result, to the doctor on duty"
       }
@@ -2132,7 +2145,7 @@
       "send": {
         "about": "w1",
         "at": "2026-11-16T08:00:00+07:00",
-        "mapping": "ward_summary_email"
+        "mapping": "ward_summary_notice"
       },
       "title": "One closed part in a group that repeats stops the whole message",
       "zone": "+07:00"
@@ -2780,12 +2793,20 @@
         "type": "text"
       }
     },
-    "ward_summary_email": {
-      "channel": "email",
+    "ward_summary_notice": {
+      "channel": "http",
       "concept": "Ward",
+      "definition": {
+        "en": "Sent to the clinic's messaging system, as the notice above."
+      },
       "destination": {
         "address": "ward_duty_email",
-        "recipient": "doctor_on_duty"
+        "proof": {
+          "header": "Authorization",
+          "way": "header_key"
+        },
+        "recipient": "doctor_on_duty",
+        "secret": "messaging-key"
       },
       "fields": {
         "results": {
@@ -2812,6 +2833,11 @@
         }
       },
       "form": "outgoing_mapping",
+      "http": {
+        "body": "json",
+        "key_header": "Idempotency-Key",
+        "method": "POST"
+      },
       "label": {
         "en": "The critical results of a ward, to its doctor on duty"
       }
