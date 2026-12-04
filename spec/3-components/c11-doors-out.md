@@ -103,6 +103,48 @@ What is decided here is below. What was already decided of the doors out stays w
 | 8 | Between organisations | A purchase order to a supplier on Uniti | ✓ A signature over the body, checked by the supplier's doors in |
 | 9 | Billing | An invoice with its PDF | ✗ Not in v1 — a limit stated openly (point 5) |
 
+### The outgoing mapping and its content
+
+*(D-210)* Root question: **how is an outgoing mapping written so that the content is always computed by rules, judged field by field by the read gate, and nothing is lost in silence?** **Kept:** the form of [the draft](../../test/Q-15-module-format/format.md#the-outgoing-mapping) — card, the concept the message is about, channel, destination, fields, answer (D-81); the five fences (D-81); a reaction's mapping about the concept it watches (D-193). **The text of the form enters [the format](c2-model-store/12-module-text-format.md) at the closing**, its proofs run again, as the incoming mapping did (D-206).
+
+**The holes of the draft** ([holes of the mappings](../../test/Q-15-module-format/format.md#holes-of-the-mappings)):
+
+| # | Hole | Decided |
+|---|---|---|
+| 1 | One rule that gives the content, with parts | **One property for each field**, recorded or computed, as in the draft: the content is still always computed by the module's rules, and the read gate judges each field as one value (D-186) |
+| 2 | What a mapping is about, and who receives | As in the draft — `concept`; `recipient`, a property giving the entity who receives, or `system`, the setting naming an outside system — **made precise:** **the address is a property of the recipient's entity**, as the read gate decided (D-184), not of the concept the message is about; for a `system`, a base address from a setting with the path (D-209) |
+| 3 | A list in an outgoing message | **A group that repeats**, `each`, as in the draft; a member closed to the recipient — the whole message is not sent (D-184) |
+| 18 | A field empty, or not computable | **An empty field is left out** of the message. **A field not computable, or an address that is empty, means the message is not sent**: the result **"not sent"** names one of **three reasons** — a part closed to the recipient (D-110), a field not computable, no address — and the responsible person is told which field, never its value (D-184) |
+| 21 | A text has no order | **A limit stated openly:** a list in a message is ordered by a number or a time, or not at all |
+| 23 | A pair of mappings between two Unitis | **Written once by the module's author, and proved by a pair example** — the message one side's example sends is the message the other side's example reads, as the draft already runs. **No generator**: it would be code writing meaning. An agent may still propose the pairs of fields through the Studio, as an ordinary draft (D-72, D-204). *Changes the word "generated" of D-81* ([mappings](c2-model-store/08-mappings.md#mappings)) |
+| 26 | A property of another concept named as a field, read as empty and left out in silence | **Refused at freezing**: every field names a property of the mapping's concept, or, inside `each`, of the member's. A value from elsewhere — the account number of a policy's holder — is a computed property on the concept the message is about |
+| 9 | Gathering for a mapping | *Answered by D-191:* only a reaction that wakes a workflow gathers |
+| 24 | A message of a constraint that holds values | **Not of the outgoing mapping**: kept with the evaluator and the write gate, as their notes already state |
+| 25 | `text` of an instant | *Answered by D-160:* written in the organisation's time zone ([text](c2-model-store/12-module-text-format.md#the-extensions-of-the-rule-language)) |
+
+**The parts added by parts A and B:** the mark **"safe to send again"** (D-208); the method, the body, fixed headers, **the header of the key**, the way of proving who calls and the name of its secret (D-209). **For e-mail**, the fields are fixed — `subject` and `text` — and the mapping names the sending service through a setting (D-209). Their names are written when the form enters the format.
+
+**Examples and the summary:**
+
+| What | Decided |
+|---|---|
+| **`message_out`** | As in the draft: starting facts and a decision to send → the recipient, the address, and every field; **or "not sent" with its reason** and the fields it names |
+| **`answer`** | As in the draft: a decision to send and the answer received → the call it becomes through the incoming mapping the outgoing one names |
+| **The `summary` of a workflow** | An outgoing mapping about the task, to its responsible person (D-83, D-190). **A notice of the system's own mechanism: a field closed to that person is marked "closed to you", never stopping it** (D-186) |
+
+**Tested on eight cases** (4 Dec 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Billing | A reminder e-mail with the due date in its text | ✓ The recipient the customer's billing contact, the address from that entity; the date written by `text` (D-160) |
+| 2 | Purchasing | A purchase order of five lines to a supplier, one price closed to it | ✓ The whole message not sent; the responsible person told which field |
+| 3 | Payments | An invoice created in Stripe | ✓ A `system` destination; the amount computed in cents; the key in its header |
+| 4 | Insurance | A premium notice needs the holder's account number | ✓ Refused at freezing; written as a computed property of the policy. ✗ Without it, the field left out in silence |
+| 5 | Clinic | A lab result for the doctor on duty, who has no e-mail address | ✓ Not sent, "no address"; the responsible person told |
+| 6 | Finance | No exchange rate yet, so a field is not computable | ✓ Not sent, "a field not computable" |
+| 7 | Between organisations | Buyer and seller use the same purchasing module | ✓ The pair carried by the module, proved by a pair example |
+| 8 | Agents | The purchasing agent's summary, one field closed to its responsible person | ✓ Sent, that field marked "closed to you" |
+
 ## Open
 
 No open question with an ID waits for this component.
@@ -119,7 +161,7 @@ Agreed by Fareza on 4 Dec 2026. One part at a time, closed with clear decisions;
 |---|---|---|
 | **A. Concept, role, and boundaries** | **Decided (D-208)**; see [Specification](#concept-and-boundaries) | — |
 | **B. Channels and the shape of a call** | **Decided (D-209)**; see [Specification](#channels-and-the-shape-of-a-call) | Mappings 13 — answered |
-| **C. The outgoing mapping and its content** | The form enters the specification; one property per field; who receives; a group that repeats; an empty or not computable field; the order of texts; the text of an instant; a property of another concept named as a field; a pair of mappings between two Unitis; the examples `message_out` and `answer`; the summary of a workflow | Mappings 1, 2, 3, 18, 21, 23, 24, 25, 26; 9 (gathering — *answered by D-191*) |
+| **C. The outgoing mapping and its content** | **Decided (D-210)**; see [Specification](#the-outgoing-mapping-and-its-content) | Mappings 1, 2, 3, 18, 21, 23, 26 — answered; 9, 24, 25 — answered elsewhere |
 | **D. Delivering once** | Keys per channel; trying again, and when to give up; a passing fault against a refusal; the order of messages to one recipient; linking an answer to the decision it answers; **the result as a fact a formula can read** (D-205); sending again by a person; going on after a crash; **the crack in D-22** — a body produced again could differ from what was sent | Mappings 5, 17 |
 | **E. Waking agents** | The shape of the call to an agent platform; handing over the task and its token; a platform that cannot be reached; **a short check of real agent platforms** against the assumption that a platform can carry the token into the agent's session (D-26, D-175) | — |
 | **F. Limits of mechanism, and kinds of kernel** | Limits of volume per organisation; respecting the limits of the outside — "too many requests"; **what may leave a test kernel** — secrets per kind protect API keys, not an e-mail to a real customer's address; example kernels; the load map, and the target of at most 5 seconds behind (D-115) | — |
