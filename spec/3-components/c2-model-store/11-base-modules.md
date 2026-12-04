@@ -41,6 +41,7 @@ Two modules of the standard sit in the configuration layer; safe, since the stan
 | *D-190, D-192:* per installed module, **the responsible person of its reactions** and **whether its reactions and workflows are paused** — settings ([C5](../c5-reactions-and-clock.md#reactions-across-time)) | System |
 | The helper **"the responsible party"** — the approver if there is one, otherwise the actor (D-94) | Permissions |
 | **Task** — its subject, workflow, origin, and life (D-26, D-83) | System |
+| *D-213:* **the ceiling per outgoing mapping per day** and **a test kernel's list of addresses that may receive** — settings; the kinds of action **"release held messages"** and **"cancel held messages"** ([C11](../c11-doors-out.md#limits-and-kinds-of-kernel)) | System |
 | The kinds of action **"change a setting"** (D-79) and **"restore the previous value"** (D-76) | System |
 | The kinds of action **"send an offer"**, **"accept an offer"**, and **"decline an offer"** of a draft (D-168, D-169) | System |
 | **Kinds of action for acts the mechanisms record themselves** — starting a task, the decision to send, the result of sending (D-22, D-26, D-83) — added by D-89; *D-211:* the result carries its outcome, the code and text from outside, the fingerprint of what was sent, and the decision it repeats ([C11](../c11-doors-out.md#delivering-once)); *D-191:* a firing not carried out, with its reason ([C5](../c5-reactions-and-clock.md#gathering-and-waking-agents)) | System |

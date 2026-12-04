@@ -114,7 +114,7 @@ What is decided here is below. What was already decided of the doors out stays w
 | 1 | One rule that gives the content, with parts | **One property for each field**, recorded or computed, as in the draft: the content is still always computed by the module's rules, and the read gate judges each field as one value (D-186) |
 | 2 | What a mapping is about, and who receives | As in the draft — `concept`; `recipient`, a property giving the entity who receives, or `system`, the setting naming an outside system — **made precise:** **the address is a property of the recipient's entity**, as the read gate decided (D-184), not of the concept the message is about; for a `system`, a base address from a setting with the path (D-209) |
 | 3 | A list in an outgoing message | **A group that repeats**, `each`, as in the draft; a member closed to the recipient — the whole message is not sent (D-184) |
-| 18 | A field empty, or not computable | **An empty field is left out** of the message. **A field not computable, or an address that is empty, means the message is not sent**: the result **"not sent"** names one of **three reasons** — a part closed to the recipient (D-110), a field not computable, no address — and the responsible person is told which field, never its value (D-184) |
+| 18 | A field empty, or not computable | **An empty field is left out** of the message. **A field not computable, or an address that is empty, means the message is not sent**: the result **"not sent"** names one of **three reasons** — a part closed to the recipient (D-110), a field not computable, no address; *D-213 adds two:* cancelled at the ceiling, and test kernel ([limits](#limits-and-kinds-of-kernel)) — and the responsible person is told which field, never its value (D-184) |
 | 21 | A text has no order | **A limit stated openly:** a list in a message is ordered by a number or a time, or not at all |
 | 23 | A pair of mappings between two Unitis | **Written once by the module's author, and proved by a pair example** — the message one side's example sends is the message the other side's example reads, as the draft already runs. **No generator**: it would be code writing meaning. An agent may still propose the pairs of fields through the Studio, as an ordinary draft (D-72, D-204). *Changes the word "generated" of D-81* ([mappings](c2-model-store/08-mappings.md#mappings)) |
 | 26 | A property of another concept named as a field, read as empty and left out in silence | **Refused at freezing**: every field names a property of the mapping's concept, or, inside `each`, of the member's. A value from elsewhere — the account number of a policy's holder — is a computed property on the concept the message is about |
@@ -217,6 +217,49 @@ So **the assumption of D-26** — that a platform can carry a permission per tas
 | 6 | Purchasing | Two tasks open; the agent woken for A acts under B | ⚠ Accepted within B's fences and limits — the risk stated openly |
 | 7 | Training | A reaction in a scenario kernel | ✓ No agent woken (D-193) |
 
+### Limits, and kinds of kernel
+
+*(D-213)* Root question: **how much may leave, and from which kernel, without harming the shared machine, the outside, or real people?** **Kept:** nothing leaves a scenario or an example kernel, and the examples of a mapping run without sending (D-40, D-57, D-193); secrets per kind of kernel (D-57); every HTTP call proves who calls with a secret, from a closed list — there is no call without one (D-209); the outside's "too many requests" tried again, giving up after 24 hours (D-211); the target of at most 5 seconds behind (D-115).
+
+1. **Three limits, for three harms:**
+
+| Limit | Protects | Rule | Starting number *(assumption)* |
+|---|---|---|---|
+| **Per organisation** | The shared machine | One organisation does not take the others' share (D-114) | At most 50 calls in flight |
+| **Per destination** | The outside | Calls to one address limited; **an answer "too many requests" with "try again after *N* seconds" pauses the whole destination** for *N* seconds, not only that message; giving up after 24 hours still holds (D-211) | At most 10 calls in flight to one destination |
+| **Per mapping per day** | Real people | The ceiling of point 2 | — |
+
+   Over the first two, **a message waits; it is never refused**, since its decision is already recorded. **The operator may change both per organisation**, as at the doors in ([C6](c6-doors-in.md#limits-of-mechanism)). **Each destination has its own queue**, so a slow one never holds the others; order per recipient and entity is kept (D-211).
+2. **A ceiling per mapping per day — the brake against a reaction gone wrong.** The ceiling is **a setting of the mapping** (D-79), so an organisation raises it for a large sending that is meant. **Messages over it are held**; the responsible person is told (D-190); **an administrator releases them or cancels them**, each an action recorded through the write gate. A cancelled message's result is **"not sent", its reason "cancelled at the ceiling"**. Held messages do not count toward giving up after 24 hours. **Waking an agent is not under the ceiling** — an agent has its own limit (D-95, D-191). Starting ceiling: 1,000 a day *(assumption)*. *A widening, named openly:* a new pair of actions and a fourth reason of "not sent" (D-210). **Stated openly:** the messages under the ceiling are already gone — the brake bounds the harm, it does not prevent it. *Not chosen:* no brake — the limits of point 1 only slow a wrong sending, never stop it.
+3. **What may leave a test kernel.**
+   - **HTTP is safe by structure:** every call needs a secret, and a test kernel holds only the secrets of its kind — Stripe's test key reaches only Stripe's test mode. **Stated openly:** a real key entered as the test key lets a real call out — a deliberate act, beyond what structure can stop.
+   - **E-mail was the hole:** the test account of a sending service may be a real one, so a real customer's address typed into test data would receive. So **a test kernel has a list of the addresses that may receive from it** — domains or addresses, **empty by default**, a setting of the test kernel kept by its administrator. **An e-mail to any other address is "not sent", its reason "test kernel"** — a fifth reason, *a widening too*. *Not chosen:* relying on a sending service that catches every message — nothing makes a test kernel use one.
+4. **The load map** — stage 1 of measuring ([§6](../6-implementation.md#testing), D-49):
+
+| Work | How often | Expensive? |
+|---|---|---|
+| Reading the work, door 13 of the evaluator | Following the stream of changes | No |
+| **Computing the content** at the position of the decision — C12 releasing, the evaluator computing | One per message, a medium read | **Watched:** a burst of 100,000 messages is 100,000 medium reads, in the evaluator's units of work |
+| The call outside | One per attempt | Not for the machine; its time is the outside's |
+| **The note "attempt started"** | Before every attempt not safe to send again (D-211) | **Watched:** written together for calls started at once |
+| The result as a fact, through the write gate | One per message | As any action |
+
+5. **What "at most 5 seconds behind" means for the doors out** *(found in the count:* the insurer's monthly bills are about 100,000 e-mails at once; a sending service taking 100 a second needs about **17 minutes**, past "caught up within 10 minutes"*)*: **the target is measured on our side only** — from the decision to the call being ready when its destination allows it. **A wait the outside imposes, our own limits, or the ceiling is counted apart**, and stated openly.
+
+**Tested on nine cases** (4 Dec 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Many organisations | One organisation sends 50,000 messages at once | ✓ The others' messages stay within the target (point 1) |
+| 2 | Payments | Stripe answers "too many requests, try again in 30 seconds" | ✓ Stripe paused 30 seconds; other destinations go on; order kept |
+| 3 | Billing | A wrong reaction e-mails 20,000 customers | ✓ 1,000 sent, the rest held; Sari told, cancels; 19,000 "not sent, cancelled at the ceiling" — the 1,000 stated openly |
+| 4 | Insurance | 100,000 monthly bills, the ceiling raised by the organisation | ✓ Not held; about 17 minutes at the outside's pace, stated openly (point 5) |
+| 5 | Testing | A real customer's address typed into a test kernel | ✓ "Not sent, test kernel" |
+| 6 | Testing | Stripe with the test key | ✓ A call to Stripe's test mode |
+| 7 | Testing | The real key entered as the test key | ⚠ The call leaves — beyond structure, stated openly |
+| 8 | Scenarios and examples | A reaction runs | ✓ Nothing leaves, as before |
+| 9 | Agents | 300 agents' tasks in a day | ✓ Not under the ceiling; the agents' limits hold |
+
 ## Open
 
 No open question with an ID waits for this component.
@@ -236,7 +279,7 @@ Agreed by Fareza on 4 Dec 2026. One part at a time, closed with clear decisions;
 | **C. The outgoing mapping and its content** | **Decided (D-210)**; see [Specification](#the-outgoing-mapping-and-its-content) | Mappings 1, 2, 3, 18, 21, 23, 26 — answered; 9, 24, 25 — answered elsewhere |
 | **D. Delivering once** | **Decided (D-211)**; see [Specification](#delivering-once) | Mappings 5, 17 — answered |
 | **E. Waking agents** | **Decided (D-212)**; see [Specification](#waking-agents) | — |
-| **F. Limits of mechanism, and kinds of kernel** | Limits of volume per organisation; respecting the limits of the outside — "too many requests"; **what may leave a test kernel** — secrets per kind protect API keys, not an e-mail to a real customer's address; example kernels; the load map, and the target of at most 5 seconds behind (D-115) | — |
+| **F. Limits of mechanism, and kinds of kernel** | **Decided (D-213)**; see [Specification](#limits-and-kinds-of-kernel) | — |
 | **Closing** | A blind paper test, a consistency check, and a comparison with this plan; the outgoing mapping brought into the specification | — |
 
 ## Notes

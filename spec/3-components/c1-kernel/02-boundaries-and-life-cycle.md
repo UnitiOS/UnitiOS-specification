@@ -24,7 +24,7 @@
 | Kind | Content | Based on | Outgoing effects | May be discarded |
 |---|---|---|---|---|
 | **Main** | Real testimony | — | Real | **Never** (see Life cycle for the end of a whole organisation) |
-| **Test** | Test data | Empty, or example data. No copy of real data in v1; *D-193:* reactions run as in the main kernel ([C5](../c5-reactions-and-clock.md#closing)) | Only to test destinations | Yes |
+| **Test** | Test data | Empty, or example data. No copy of real data in v1; *D-193:* reactions run as in the main kernel ([C5](../c5-reactions-and-clock.md#closing)) | Only to test destinations — *D-213:* HTTP only with the secrets of its kind; e-mail only to the addresses on its list, empty by default ([C11](../c11-doors-out.md#limits-and-kinds-of-kernel)) | Yes |
 | **Scenario** | Assumptions | A **layer on the main kernel** at one *R*; the base stays at that *R*; *D-188:* its clock the real clock plus a shift that only grows ([C5](../c5-reactions-and-clock.md#the-clock-and-now)) | None | Yes |
 | **Example** | A module's example data | Empty | None | Yes — rebuilt from the module, like a projection |
 

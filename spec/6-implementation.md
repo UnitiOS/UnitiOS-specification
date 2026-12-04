@@ -122,7 +122,7 @@ Anchors (sources): Nielsen's limits — 0.1 second feels instant, 1 second keeps
 | One set of month-end or regulator reports | ≤ **4 hours**, within one night |
 | A free question from an agent | Answered, or "not answered" (D-102), within ≤ **30 seconds** |
 | Kept values read by the write gate | **Never behind** (D-106); their cost is part of writing |
-| Other kept values, the analytical copy, the doors out | p99 ≤ **5 seconds** behind in normal work, ≤ 1 minute during a batch; caught up ≤ 10 minutes after a burst |
+| Other kept values, the analytical copy, the doors out | p99 ≤ **5 seconds** behind in normal work, ≤ 1 minute during a batch; caught up ≤ 10 minutes after a burst. *D-213:* for the doors out, measured on our side only — a wait the outside imposes, their own limits, or the ceiling counted apart ([C11](3-components/c11-doors-out.md#limits-and-kinds-of-kernel)) |
 | Migration, Nusantara | Three years in one weekend, about 40 actions a second ([Q-25](3-components/c4-write-gate.md#open)) |
 | Migration, the insurer | A wave of 300,000–400,000 policies per weekend; with about 500 actions per policy (an assumption), **≥ 1,000 actions a second** in the bulk mode |
 | An idle organisation | No memory; disk only |

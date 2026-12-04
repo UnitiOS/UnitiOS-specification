@@ -882,6 +882,7 @@ What the format needs and no decision gives; not decided here. Holes 1 – 9 wer
 | 25 | **`text` of an instant** ([hole 3 of the extensions](#holes-of-the-extensions)): a field takes an instant as it is, so a call needs none; the body of an e-mail still does | Open | Rules. *Answered by D-160* ([text](../../spec/3-components/c2-model-store/12-module-text-format.md#the-extensions-of-the-rule-language)) |
 | 26 | **A property of another concept named as a field** is read as empty, and the field silently left out. Seen in a planted fault | The compiler's to refuse | The compiler. *Answered by D-210* ([C11](../../spec/3-components/c11-doors-out.md#the-outgoing-mapping-and-its-content)): refused at freezing |
 | 27 | **A field that is a fixed list** — an agent platform asks for its vaults, and the first message inside a list | Not written | The doors out. *Answered by D-212* ([C11](../../spec/3-components/c11-doors-out.md#waking-agents)): a field may be a list of fields of fixed length; its name written when the form enters the format |
+| 28 | **A ceiling per mapping per day** — the brake against a reaction gone wrong | Not written | The doors out. *Answered by D-213* ([C11](../../spec/3-components/c11-doors-out.md#limits-and-kinds-of-kernel)): a setting of the mapping, 1,000 a day by default; its writing decided when the form enters the format |
 
 ### The read rule
 
