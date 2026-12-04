@@ -46,6 +46,63 @@ What is decided here is below. What was already decided of the doors out stays w
 | 6 | Reliability | The machine fails with 40 messages being sent; the standby takes over | ✓ What waits is read again from the facts; those safe to send again are sent, the others "outcome unknown" |
 | 7 | Modules | Nusantara publishes its module to Community OS | ✓ Through the doors out (point 1), under the same rules of destinations and limits |
 
+### Channels and the shape of a call
+
+*(D-209)* Root question: **through which channels does a message leave, in what shape, how does the system prove who calls, and to which destinations may it never go?** **Kept:** channels are mechanism, HTTP and e-mail, the mapping content (D-27); a secret named, never held (D-81); the address of a message not judged as content (D-184); only secrets that are entered in v1, OAuth outward with the showcase modules (D-177). What the doors out need of a call is **written on the outgoing mapping**; the names of its parts are decided with the form, in part C. *Answers hole 13 of [the draft](../../test/Q-15-module-format/format.md#holes-of-the-mappings)*, which left the shape of a call to mechanism.
+
+1. **The shape of an HTTP call.**
+
+| What | Rule |
+|---|---|
+| Method | `GET`, `POST`, `PUT`, `PATCH`, `DELETE`. With `GET` the fields become parameters of the address, and the answer is read by an incoming mapping as usual — a daily exchange rate becomes facts (D-197) |
+| Body | **JSON**, the default, or **a web form** — Stripe takes a form |
+| Writing values | Text in NFC, as on the way in (D-197); a number from its exact digits, never through a machine fraction; yes or no as `true` or `false`; **a date or an instant in one of the four formats of the way in** — `iso_date`, `iso_instant`, `unix_seconds`, `unix_milliseconds` ([the incoming mapping](c2-model-store/12-module-text-format.md#the-incoming-mapping)) — named per field |
+| Headers | **Fixed headers** written on the mapping — a version of an API — never a secret. **The key of the sending travels in a header the mapping names**, such as `Idempotency-Key` for Stripe, where the recipient recognises one (D-208, point 3) |
+| Address | A base address from a setting (D-81), with the path from the mapping or a property |
+| A redirect | **Not followed**: recorded as "refused by the recipient", with its code (D-197) |
+
+2. **Proving who calls: a closed list of ways**, as mechanism — the mirror of the closed list of the way in ([C7](c7-identity.md#agents-and-outside-systems), D-175). The way a mapping uses is named on it; the secret comes from the vault per kind of kernel (D-57), used for one call and not kept (D-208, point 4).
+
+| Way | For example |
+|---|---|
+| A key in a header — as a bearer or under a header named | Most APIs, Stripe among them |
+| A name and a password | Older APIs |
+| A signature over the body | Another Uniti, whose doors in check it (D-175); systems that receive webhooks |
+| **The address itself is the secret** | Slack's incoming webhooks, whose address holds the token. *Found in the test of this part* |
+| A Google service account | Its key exchanged for a short-lived token, kept in memory only |
+
+   OAuth on a person's behalf stays out of v1 (D-177).
+
+3. **E-mail through SMTP, to a sending service the organisation chooses** — its host and account a setting, its password a secret. A common standard: it runs in the cloud and on an organisation's own servers, and binds no one vendor (D-120). **v1 runs no mail server of its own**: the reputation of a sender cannot be built by it. *Not chosen:* e-mail only through a provider's API as an ordinary HTTP mapping — the base mapping "e-mail a person" (D-86) would then rest on one vendor; such a mapping stays possible for any module.
+
+| What | Rule |
+|---|---|
+| Recipients | **One recipient per message**, since the recipient is the reader the read gate judges (D-184, D-186); a message to many is many decisions |
+| Content | A subject and **plain text**; the sender's address from a setting |
+| Message-ID | **Derived from the decision to send**, so that a recipient's mail system can recognise a message received twice (D-208, point 3) |
+| "Sent" | The sending service accepted it. **An address refused by it at once** is "refused by the recipient" (D-197); a refusal that comes later reaches v1 only if the service sends it to an incoming mapping |
+
+4. **Destinations refused, as a mechanism.**
+   - **Only connections encrypted with a valid certificate.**
+   - **An address inside the server's own network is refused** — the machine itself, private networks, and the address of a cloud's metadata, which could leak the server's keys — checked after the name is resolved, **at every connection**, so that a name cannot be pointed elsewhere between the check and the call.
+   - **Only the operator of the installation may open such an address, one by one**, for an organisation's own systems on its own servers — an insurer's old claims system. *Not chosen:* a setting of the organisation — content is written by anyone who may draft, while the risk lies with the machine, and on shared infrastructure with the other organisations on it. In the same way, **the operator may add certificates of an internal authority**.
+
+5. **Limits stated openly** — not in v1, each able to be added later without changing what is decided here: e-mail in HTML; **a file sent with a message** — the PDF of an invoice; XML (as on the way in, D-197); copies of an e-mail to others; following a redirect.
+
+**Tested on nine cases** (4 Dec 2026), chosen before the test:
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Payments | Creating an invoice in Stripe | ✓ A form; a key in a header; the key of the sending in `Idempotency-Key`; the amount in cents; the due date in `unix_seconds` |
+| 2 | Chat | A notice to Slack | ✓ The address itself the secret (point 2). ✗ Without it, the address holding the token would be kept as a setting, readable |
+| 3 | Spreadsheets | A row added to Google Sheets | ✓ A service account, its key exchanged for a short-lived token |
+| 4 | Finance | The daily exchange rate | ✓ `GET`; the answer recorded as facts through an incoming mapping |
+| 5 | E-mail | Reminders through the organisation's SMTP, one address refused | ✓ Sent; the address refused recorded "refused by the recipient" |
+| 6 | Security | A module's author points an address at the cloud's metadata | ✓ Refused (point 4) |
+| 7 | Own servers | An insurer calls its internal claims system | ✓ Only once the operator has opened that address |
+| 8 | Between organisations | A purchase order to a supplier on Uniti | ✓ A signature over the body, checked by the supplier's doors in |
+| 9 | Billing | An invoice with its PDF | ✗ Not in v1 — a limit stated openly (point 5) |
+
 ## Open
 
 No open question with an ID waits for this component.
@@ -61,7 +118,7 @@ Agreed by Fareza on 4 Dec 2026. One part at a time, closed with clear decisions;
 | Part | Main question | Holes of the draft |
 |---|---|---|
 | **A. Concept, role, and boundaries** | **Decided (D-208)**; see [Specification](#concept-and-boundaries) | — |
-| **B. Channels and the shape of a call** | HTTP — the method, the format of the body, headers, the ways of proving who calls, from a closed list, with secrets from the vault; e-mail — through an outside service that sends it, and what "sent" then means; **destinations refused as a mechanism** — an address computed from content that points into the server's own network | Mappings 13 |
+| **B. Channels and the shape of a call** | **Decided (D-209)**; see [Specification](#channels-and-the-shape-of-a-call) | Mappings 13 — answered |
 | **C. The outgoing mapping and its content** | The form enters the specification; one property per field; who receives; a group that repeats; an empty or not computable field; the order of texts; the text of an instant; a property of another concept named as a field; a pair of mappings between two Unitis; the examples `message_out` and `answer`; the summary of a workflow | Mappings 1, 2, 3, 18, 21, 23, 24, 25, 26; 9 (gathering — *answered by D-191*) |
 | **D. Delivering once** | Keys per channel; trying again, and when to give up; a passing fault against a refusal; the order of messages to one recipient; linking an answer to the decision it answers; **the result as a fact a formula can read** (D-205); sending again by a person; going on after a crash; **the crack in D-22** — a body produced again could differ from what was sent | Mappings 5, 17 |
 | **E. Waking agents** | The shape of the call to an agent platform; handing over the task and its token; a platform that cannot be reached; **a short check of real agent platforms** against the assumption that a platform can carry the token into the agent's session (D-26, D-175) | — |
