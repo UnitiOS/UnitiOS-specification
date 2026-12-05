@@ -147,7 +147,7 @@
 |---|---|---|
 | Correction and retraction | The standard's rules of fact form (FACT-9 – FACT-14, FACT-21) | Nothing, beside the warning on retracting a correction (D-76). **Retracting a type** is accepted only if no reference to the entity and no other fact of it stays in force (point 2) |
 | Restore the previous value | A generic kind of action in the configuration layer (D-76, D-85) | The value stated must equal **the value read just before the correction being undone was recorded**; otherwise rejected — a plain correction is the way |
-| Redaction | The standard's rules of redaction (FACT-23 – FACT-25) | A person present only — no agent, no advance approval; the same value in rejection records made unreadable too (D-55). The mark "personal data" is read from **the version used by the target fact** |
+| Redaction | The standard's rules of redaction (FACT-23 – FACT-25) | A person present only — no agent, no advance approval; the same value in rejection records made unreadable too (D-55). The mark "personal data" is read from **the version used by the target fact**. *D-228:* refused while **a hold for a duty of law** is in force (`held_by_law`, [§4](../4-cross-cutting.md#the-rights-of-the-person-the-data-is-about)) |
 | Birth action | The kernel's life cycle | Its two exceptions (D-41); once only, into an empty kernel |
 | Cut of an installation | The module lifecycle (D-23) | The cut names **the state of installations its preparation was built on**; rejected if another cut has entered since. New constraints do not judge the old state: an old violation does not block and is reported apart (`form/06` §2.12 step 4; `form/04` §2.7) |
 | Import and migration | — | **None.** Ordinary actions with the source "import" (D-29) |

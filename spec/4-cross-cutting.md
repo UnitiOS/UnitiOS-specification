@@ -247,6 +247,7 @@ Root question: **when something does not succeed, what does whoever caused it le
 | `type_still_used` | special | Retracting a type while a reference or another fact of the entity stays (D-96) | `after_change` |
 | `not_previous_value` | special | "Restore the previous value" with a value other than the one before (D-76) | `after_change` |
 | `redaction_not_present` | special | A redaction not by a person present (D-55) | `person_needed` |
+| `held_by_law` | special | *D-228:* a redaction of a value whose hold for a duty of law is still in force | `person_needed` |
 | `cut_overtaken` | special | Another cut has entered since this cut was prepared (D-96) | `after_change` |
 
 **Identity, readings, the clock, sending, reactions** (families 1, 2, 5 – 7)
@@ -299,7 +300,7 @@ Root question: **when something does not succeed, what does whoever caused it le
 
 #### Closing of part B
 
-*(D-226)* **The catalogue** above, written from the inventory and reviewed by Fareza: a first draft of 44 codes was checked again across every component, and corrected — the names in use in the format's closed list of fence reasons kept, the two of them missing added, `failed` kept as a result with its reasons, five codes missing added, and **a fourth source of findings at freezing**: the lifecycle's own checks. **58 codes and 4 warnings.** The HTTP code of `key_reused`: **409**. Warnings given codes of their own, with no mark of trying again.
+*(D-226)* **The catalogue** above, written from the inventory and reviewed by Fareza: a first draft of 44 codes was checked again across every component, and corrected — the names in use in the format's closed list of fence reasons kept, the two of them missing added, `failed` kept as a result with its reasons, five codes missing added, and **a fourth source of findings at freezing**: the lifecycle's own checks. **58 codes and 4 warnings** — *D-228:* 59, with `held_by_law`. The HTTP code of `key_reused`: **409**. Warnings given codes of their own, with no mark of trying again.
 
 **Tested on nine cases** (5 Dec 2026):
 
@@ -332,7 +333,7 @@ Root question: **when something does not succeed, what does whoever caused it le
 | A minimal redaction action, following the standard's provisional rules (FACT-21, FACT-23 – FACT-25, `form/01` §2.6): by a person present only, with a reason; also the same values in rejection records, and file contents | D-55 | [C1](3-components/c1-kernel/02-boundaries-and-life-cycle.md#personal-data-and-redaction), [C4](3-components/c4-write-gate.md) |
 | A redaction reaches derived storage (indexes, search, cards, snapshots), the evaluator's kept values, and proposed facts; it never fires a reaction | D-55, D-109, D-171 | [C1 physical form](3-components/c1-kernel/05-physical-form.md#physical-form), [C3](3-components/c3-evaluator.md), [C5](3-components/c5-reactions-and-clock.md) |
 | Personal properties closed unless named; an agent with no workflow never reads their values | D-25, D-180 | [C12](3-components/c12-read-gate.md#who-reads) |
-| The record of releases: who was given which personal value, and when, messages out included; its entries about a person removed with that person's erasure | D-179, D-186 | [C12](3-components/c12-read-gate.md#concept-and-boundaries) |
+| The record of releases: who was given which personal value, and when, messages out included; its entries about a person removed with that person's erasure — *changed by D-228:* kept | D-179, D-186 | [C12](3-components/c12-read-gate.md#concept-and-boundaries) |
 | "Erase a person" also ends their login | D-172, D-178 | [C7](3-components/c7-identity.md#closing) |
 | No personal value in technical logs or in fingerprints | D-42 | [C1](3-components/c1-kernel/02-boundaries-and-life-cycle.md#personal-data-and-redaction), seam 2 |
 | A test kernel never copies real data | D-40 | [C1 kinds of kernel](3-components/c1-kernel/02-boundaries-and-life-cycle.md#kinds-of-kernel) |
@@ -353,6 +354,26 @@ Root question: **when something does not succeed, what does whoever caused it le
 
 **Kept outside part C:** consent and rules per country — content and procedures later, as D-42 decided.
 
+#### The rights of the person the data is about
+
+*(D-228)* Root question: **what may a person ask of the data about them, and how far does it reach?** Takes holes 1 – 4 and 8 of [the inventory](#the-inventory).
+
+1. **The reach of "erase a person": grouped by role.** The mark says that a value is personal, not **whose** it is — an order refers to its customer and its salesperson, and the customer's phone on it is not the salesperson's. The confirmation page shows: (a) the personal properties of the person's own entity, chosen; (b) the personal properties of the entities that refer to the person, **in groups by the property through which they refer** — "Claim, as insured: diagnosis, 12 claims"; "Order, as salesperson: customer's phone, 40 orders" — the confirming person choosing per group, not per fact. Found through the kernel's door "who refers to this entity". **Free text** that names the person: **a limit stated openly**; where the property is searchable, the search's results are shown on the page as a hint. *Not chosen:* the person's own entity alone — values about the person stay on others; a mark of the module author saying whose a value is — a wider format and a heavier burden, kept as a candidate for the standard (CF-50).
+2. **A hold for a duty of law — content.** A module may state, for a personal property, **"held until a date, for a duty of law"**, the date computed by a formula over the entity — a customer's name on a tax invoice held for a period after the invoice's date. **The write gate refuses a redaction while the hold is in force** (`held_by_law`); the page shows what is held, until when, and why, and erases the rest. **Not overridden in v1**: a hold that is wrong is changed in its module. What happens when a hold ends: step 3. Its written form in the module text format: at the closing of part C. A candidate for the standard (CF-51).
+3. **"Give a person their data"** — one kind of action, in the base module System: **the same reach as erasure** (point 1), and **the list of who received the person's values**, from the record of releases. The result a file in an open form read by machines, so that it serves moving the data too; **handed to the person who approved it**, as an export is (D-186), and **one entry in the record of releases**; its delivery to the person the data is about a procedure of the organisation. Who may ask and approve: content (Permissions). A person's own application that reads as that person needs no new action.
+4. **The record of releases kept at erasure** — *changes D-186, point 8, named openly:* its entries about an erased person are **kept**, since they hold no value — who received, which property, which entity, when — as the frame of a fact stays after a redaction. **The page of "erase a person" shows the recipients**, and the result of the erasure names them, so that the organisation can tell them; telling them is a procedure or content.
+5. **Sensitive data in tiers: not in v1.** Read rules and the mark "opened only when named" already let a module close a property more narrowly, and every release of a personal value is recorded. Left to the standard's open question (`form/04` §8 question 2). *Consequence:* a clinic or an insurer relies on its modules' read rules.
+
+**Tested on five cases** (5 Dec 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Clinic | A patient asks for erasure; a diagnosis on 12 visits | ✓ The group "Visit, as patient" chosen; the diagnoses redacted |
+| 2 | Retail | A salesperson who left asks for erasure | ✓ The group "Order, as salesperson" not chosen; the customers' phones untouched |
+| 3 | HR | A former employee asks for erasure; payslips held by law | ✓ The payslips held until their date, shown on the page; the rest erased |
+| 4 | School | A parent asks for a copy of their child's data | ✓ "Give a person their data" for the child's entity; who may ask is content |
+| 5 | Insurance | An insured person asks for erasure; their data was sent to a partner hospital | ✓ The hospital shown among the recipients, named in the result of the erasure |
+
 ## Open
 
 No open question with an ID waits here.
@@ -367,7 +388,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 |---|---|---|
 | **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers — **decided (D-219)**; 4. watching attacks — failed passkeys and signatures, the technical log — **decided (D-220)**; 5. telling "not there" from "closed" — **decided (D-221)**; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)* — **decided (D-222)**. **Closed (D-222)**; see [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
 | **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told. *Its steps (D-223):* 1. the inventory and one catalogue of codes — **decided (D-223)**; 2. the shape of the catalogue and trying again — **decided (D-224)**; 3. the language of messages — **decided (D-225)**; 4. the closing — the full list of codes, cases, and a consistency check — **closed (D-226)**. See [Specification](#refusals-and-errors) | — |
-| **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default; 4. the address of origin in the technical log; 5. the closing — cases from several domains and a consistency check | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
+| **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure — **decided (D-228)**; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default; 4. the address of origin in the technical log; 5. the closing — cases from several domains and a consistency check | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis; *D-226:* **numbering the checks of the format**, which findings at freezing name | — |
 | **E. Observability** | The technical log, health measures, and who sees what | — |
 | **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps | — |
@@ -392,6 +413,10 @@ Gathered for part A when this file was created, so that its discussion starts fr
 | A package from any source enters a local store after three checks; its fingerprint proves it whole — *D-218:* four, with the signature | D-24, D-62, D-163 | [C10](3-components/c10-module-lifecycle.md), [the graph's shape](3-components/c2-model-store/02-shape.md) |
 | A failed passkey slowed, never locked; a false signature counted per address of origin; a sender never switched off automatically; every failure in the technical log | D-199 | [C6 limits](3-components/c6-doors-in.md#limits-of-mechanism) |
 | Only encrypted connections out, with a valid certificate; addresses inside the server's own network refused, opened only by the operator | D-209 | [C11 channels](3-components/c11-doors-out.md#channels-and-the-shape-of-a-call) |
+
+### For the closing of part C
+
+- *From D-228:* the written form of **the hold for a duty of law** in the [module text format](3-components/c2-model-store/12-module-text-format.md) — a mark on a personal property, with a formula giving the date.
 
 ### Handed over by the components
 
