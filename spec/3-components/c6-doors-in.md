@@ -227,7 +227,7 @@ What is decided here is below. What was already decided of the doors in and of a
 5. **Failed passkeys and signatures** (D-178).
    - **A failed passkey is slowed, never locked**: the wait grows per login and per address of origin. A lock could be used by an attacker to lock someone else out.
    - **A false signature is counted per address of origin, not per sender**: counted per sender, an attacker flooding Stripe's incoming address with false signatures would block Stripe's real messages too.
-   - **A sender is never switched off automatically.** Every failure goes to the technical log, watched with §4 (security) ([C7](c7-identity.md#closing)).
+   - **A sender is never switched off automatically.** Every failure goes to the technical log, watched with [§4](../4-cross-cutting.md#discussion-plan) (security, part A).
 6. **What the caller is told.** **429, with "try again after *N* seconds"**; the same in MCP, in words an agent reads. A refusal for a limit **is not a rejection of the write gate**: nothing recorded, no request key used, so the action may be sent again with the same key (D-97, rule f).
 
 **Tested on seven cases** (2 Dec 2026), chosen before the test:
@@ -416,7 +416,7 @@ The rest of G3 decided since: the vocabulary of the meta view (D-183), by D-203 
    - **A CSV file is answered as "submit several"**: a list in the order of its rows, each "received" or refused at the door, always going on. Its size is the limit of a message from outside (D-199): a larger file is split by its sender; for a migration, the operator may raise it.
    - **A message number used again with other content** is an error at the door to the sender, **and put on the responsible person's "my list"**, so that nothing is lost in silence (D-97, rule c). *D-215:* the content is the body; a header — a signature with its time — is not content ([C11 closing](c11-doors-out.md#closing)).
    - **A free question refused at layer 1** is answered "closed to you", **naming the property that closes it where its card is open to the asker**; it is not counted in "repeated questions" ([the learning loop](#the-learning-loop), point 2).
-7. **Stated openly: a person writing directly can tell "not there" from "closed"** by the rejection, since "only what it may see" binds agents only. Widening it to every actor would break incoming mappings — an outside system sees nothing. Held back by the limit on attempts rejected again and again (D-199); **noted for §4 (security)** ([C12 notes](c12-read-gate.md#from-the-architecture-discussion)).
+7. **Stated openly: a person writing directly can tell "not there" from "closed"** by the rejection, since "only what it may see" binds agents only. Widening it to every actor would break incoming mappings — an outside system sees nothing. Held back by the limit on attempts rejected again and again (D-199); **noted for [§4](../4-cross-cutting.md#handed-over-by-the-components) (security, part A)**.
 
 **The consistency check.** The texts fixed: §2 on incoming messages; [mappings](c2-model-store/08-mappings.md#mappings), the key between organisations — the sending side derives the number from its decision fact, the receiving side keys it as the sender with that number; [the format](c2-model-store/12-module-text-format.md#the-incoming-mapping), rules 3, 5 (workflow), and 8; [C4](c4-write-gate.md#agents-and-workflows-at-the-gate), a call naming no entity; [concept and boundaries](#concept-and-boundaries), point 5, migration. Every question left open has the section that will answer it.
 
