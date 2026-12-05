@@ -39,7 +39,7 @@ Where this file and the draft differ, this file wins.
 | `content` | The cards, by name. Every card names its `form` | `{"Rental": {"form": "concept"}}` |
 | `applies_to` | By concept, then by property; `required` where it is | `{"Rental": {"item": {"required": true}}}` |
 
-Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`, `reaction`, `outgoing_mapping`, `incoming_mapping`, `read_rule`, `agent_workflow`, *D-231:* `hold`; the extensions of the rule language, each a form of its own: `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices`.
+Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`, `reaction`, `outgoing_mapping`, `incoming_mapping`, `read_rule`, `agent_workflow`, *D-231:* `hold`, *D-236:* `reading` (D-198); the extensions of the rule language, each a form of its own: `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices`.
 
 **A form used is a form stated.** A document that holds a card of a form, "applies to", the mark for settings, an example that names a kind of action, an example of the kind `react`, an example of a message, an example of the kind `sees`, a message with closed parts, or an example of the kind `agent`, without stating that form, is refused. So is a form or a version the reader does not know: it is never guessed.
 
@@ -1045,6 +1045,101 @@ An example of the kind `agent` — decided as "starting facts, a workflow, a tas
 | `reason` | Why, by language — shown on the confirmation page of an erasure |
 
 **Checks at freezing** (compiling): the concept exists; every property named applies to it and is marked personal; the formula gives a date. **When the formula is not computable, the values are held**, its reason shown on the page: holding can be undone later, erasing cannot. **A hold may name another owner's property**: a duty of law is the organisation's. Several holds on one value: the latest date holds.
+
+### The sources of the form versions
+
+*(D-236)* For every version of every form: where it comes from, and the first release of the system that reads it (D-233, D-235). A form taken into the standard is added here as the next version of its name.
+
+| Form | Version | Source | First release |
+|---|---|---|---|
+| `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula` | 1 | The standard, v0.1 | 1.0.0 |
+| `setting`, `action_kind`, `reaction`, `outgoing_mapping`, `incoming_mapping`, `read_rule`, `agent_workflow`, `reading`, `hold` | 1 | The system | 1.0.0 |
+| `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices` | 1 | The system | 1.0.0 |
+
+### The checks of the format
+
+*(D-236)* **Every check of the format the system adds, named by form and number** (D-233): never reused, never renumbered; a check removed keeps its number, marked retired. A finding at freezing names one of these, **or the standard's rule ID** where the standard states the check — those are not numbered here (CONCEPT-1 – CONCEPT-22, VALUE-12 – VALUE-19, CALC-4, CALC-17, NOTATION-15, NOTATION-16, ADDRESS-2, ADDRESS-3, RELATION-8, PROOF-9, CHANGE-4, CHANGE-11, among them) —, or the address of a mandatory quality rule, or a check of the lifecycle's own (D-226). Studio warnings and behaviour-change reports are not checks: they refuse nothing. A check that holds for a whole set is named "per set".
+
+| Number | Check | Where stated |
+|---|---|---|
+| `module.1` | Keys are plain ASCII, text is in NFC; a key written twice is refused | [Principles](#principles), 8 |
+| `module.2` | No JSON number and no `null`, anywhere | [Principles](#principles), 2 |
+| `module.3` | `forms` is present, and every form the document uses is stated in it | [The document](#the-document) |
+| `module.4` | A form, or a version of a form, the reader does not know is refused, never guessed | [The document](#the-document) |
+| `module.5` | A mark that is "no", or a usual case, is not written — `false` written for a mark of principle 9 is refused | [Principles](#principles), 9 |
+| `module.6` | The module's own chain of dependencies holds no two versions of one module | [Module header](05-rules-and-examples.md) |
+| `formula.1` | A name in a formula, after a dot, of a record part, and in "applies to" is written as the notation writes a name; a local name in small letters, digits, and underscores; neither a word of the notation nor the name of an operation | [Formulas](#formulas); appendix A §2.5, §2.7 |
+| `formula.2` | The parts of a record have different names | [Formulas](#formulas); CF-40 |
+| `formula.3` | A unit has a code above the line | [Formulas](#formulas); appendix A §2.4 |
+| `formula.4` | A number written in a formula is never negative: a negative is `negate` | [Formulas](#formulas) |
+| `formula.5` | `reader` and `question_time` only in the condition of a read rule, and in what a workflow may see; `subject` and `subject_key` only in what a workflow may see | [Formulas](#formulas); [the read rule](#the-read-rule), rule 11 |
+| `formula.6` | An argument is a node, a binding, or a unit; a named argument is one of the list | [Formulas](#formulas) |
+| `property.1` | `searchable` only on a property of type text | [Cards](#cards) (D-198) |
+| `computed.1` | A computed property that passes a personal value on unchanged is not marked "not personal" | [Cards](#cards) (D-160) |
+| `computed.2` | A computed property that passes on unchanged a value opened only when named carries `named_only` | [The read rule](#the-read-rule) (D-186) |
+| `setting.1` | The default fits its property — value type, unit and quantity, choice list, direction | [The mark for settings](#the-mark-for-settings); [settings](06-settings.md) |
+| `setting.2` | A computed property is no setting | [The mark for settings](#the-mark-for-settings) |
+| `example.1` | A label is written twice in no example, nor along a chain of `as_in`, across modules | [Examples](#examples) (D-160) |
+| `example.2` | An example holds only the parts of its kind — `sees` no action, call, steps, message, or send; `react` no action, call, or questions; `message_in`, `message_out`, and `answer` no action, call, steps, or questions | [Examples](#examples) and the examples of each form |
+| `action_kind.1` | Its concepts and properties exist in the module set and apply | [Kinds of action](04-vocabulary.md#kinds-of-action) |
+| `action_kind.2` | Its fixed facts fit their properties | [Kinds of action](04-vocabulary.md#kinds-of-action) |
+| `action_kind.3` | The parts the caller gives are properties that apply | [Kinds of action](04-vocabulary.md#kinds-of-action) |
+| `action_kind.4` | `which_concept` and `which_property` — a generic kind — only in the configuration layer | [The kind of action](#the-kind-of-action) (D-85) |
+| `action_kind.5` | `as_written` only in the configuration layer, and with no `entities`, `given`, or `fixed` | [A kind whose facts are given as written](#a-kind-whose-facts-are-given-as-written) |
+| `action_kind.6` | `add` only on a property with many values; `correct` only on one with one value; set on many values only with `many` | [From a call to facts](#from-a-call-to-facts) |
+| `iterate.1` | `limit` is a whole number above zero, written as a fixed value | [Repeat until](#repeat-until) |
+| `functions.1` | The precision `to` is a number above zero, written as a fixed value | [Functions with a written precision](#functions-with-a-written-precision) |
+| `action_parts.1` | A kind named in `this_action.kind` can be told apart among the modules used | [Reading the action](#reading-the-action) (D-160) |
+| `ordered_choices.1` | `ordered` only on a closed list | [Ordered choices](#ordered-choices) |
+| `extension.1` | An operation of an extension is used only where its form is stated | [The extensions of the rule language](#the-extensions-of-the-rule-language) |
+| `read_rule.1` | `applies_to` names a concept, never one text with a dot; a list of properties has members, none twice | [The read rule](#the-read-rule) |
+| `read_rule.2` | The condition is a formula, never a text, and gives yes or no | [The read rule](#the-read-rule); [read rules](09-read-rules.md) |
+| `read_rule.3` | No list of readers on the card | [The read rule](#the-read-rule) |
+| `read_rule.4` | What the rule names exists | [Read rules](09-read-rules.md) |
+| `read_rule.5` | A closing only in the organisation's own modules — checked for the set at installing | [The read rule](#the-read-rule), rule 12 |
+| `reaction.1` | The condition gives yes or no | [Reactions](07-reactions.md) |
+| `reaction.2` | The consequence names exactly one of a kind of action, a mapping, or a workflow; it exists in the set, and its parts fit | [The reaction](#the-reaction); [reactions](07-reactions.md) |
+| `reaction.3` | An amount of time is a fixed value above zero with its unit | [The reaction](#the-reaction), rule 2 |
+| `reaction.4` | `once_per` with a key has a period | [The reaction](#the-reaction), rule 3 (D-189) |
+| `reaction.5` | Only a reaction that wakes a workflow gathers | [The reaction](#the-reaction), rule 4 (D-191) |
+| `reaction.6` | `late` and `at_install` are of their fixed options | [The reaction](#the-reaction) |
+| `reaction.7` | Its kind of action gives each entity once: no entity that repeats | [The reaction](#the-reaction), rule 6 |
+| `reaction.8` | The firing's three values only in the formulas of the consequence | [The reaction](#the-reaction) |
+| `reaction.9` | Examples of the kind `react` exist | [Reactions](07-reactions.md) |
+| `reaction.10` | Per set: reactions that record automatically do not set each other off without end, unless a person is in the loop or a limit per period is stated | [Reactions](07-reactions.md) (CF-04) |
+| `incoming_mapping.1` | Two mappings of one sender that can fit one message are refused | [The incoming mapping](#the-incoming-mapping), rule 1 |
+| `incoming_mapping.2` | The kind of action exists, and every required part is filled, by the mapping or by the kind's fixed facts | [Mappings](08-mappings.md) |
+| `incoming_mapping.3` | Every change fits: the choices of a code table in the effective list; a scale giving a fitting unit; the property to find by exists | [Mappings](08-mappings.md) |
+| `incoming_mapping.4` | At most one change for a part | [The incoming mapping](#the-incoming-mapping) |
+| `incoming_mapping.5` | `find_or_create` only for an entity the kind declares `existing_or_new` | [The incoming mapping](#the-incoming-mapping) |
+| `incoming_mapping.6` | `{"about": true}` only in a mapping that reads an answer | [The incoming mapping](#the-incoming-mapping) |
+| `incoming_mapping.7` | No fact the kind of action does not declare | [The incoming mapping](#the-incoming-mapping), rule 6 |
+| `incoming_mapping.8` | A setting it names carries the mark for settings | [Mappings](08-mappings.md) |
+| `outgoing_mapping.1` | One property for each field; a property of another concept is refused | [The outgoing mapping](#the-outgoing-mapping), rule 1 |
+| `outgoing_mapping.2` | A field takes a text, a number without a unit, yes or no, a date, or an instant — no choice, no entity | [The outgoing mapping](#the-outgoing-mapping), rule 2 |
+| `outgoing_mapping.3` | The channel is `http` or `email`; `http` required for a call, not written for an e-mail | [The outgoing mapping](#the-outgoing-mapping) |
+| `outgoing_mapping.4` | An e-mail has exactly the fields `subject` and `text` | [The outgoing mapping](#the-outgoing-mapping), rule 5 |
+| `outgoing_mapping.5` | `body` not written for `GET`, required otherwise | [The outgoing mapping](#the-outgoing-mapping) |
+| `outgoing_mapping.6` | `proof` only for a call, its way from the closed list; `header` only with `header_key` | [The outgoing mapping](#the-outgoing-mapping) |
+| `outgoing_mapping.7` | A mapping that wakes an agent holds only the identity of the task, its token, and fixed values or settings | [The outgoing mapping](#the-outgoing-mapping), rule 6 |
+| `outgoing_mapping.8` | `task_token` only in a mapping about tasks | [The outgoing mapping](#the-outgoing-mapping) |
+| `outgoing_mapping.9` | A path written as a list holds at least one property | [The outgoing mapping](#the-outgoing-mapping) |
+| `outgoing_mapping.10` | `ceiling` is a whole number above zero | [The outgoing mapping](#the-outgoing-mapping) |
+| `outgoing_mapping.11` | `answer` names an incoming mapping | [The outgoing mapping](#the-outgoing-mapping) |
+| `agent_workflow.1` | `may_see` and `may_do` are written by name, not as lists | [The agent workflow](#the-agent-workflow) |
+| `agent_workflow.2` | An entry of `may_see` never closes, and is a valid condition | [The agent workflow](#the-agent-workflow); [agent workflows](10-agent-workflows.md) |
+| `agent_workflow.3` | The kinds of action named exist | [Agent workflows](10-agent-workflows.md) |
+| `agent_workflow.4` | `proposal` is never written out | [The agent workflow](#the-agent-workflow) |
+| `agent_workflow.5` | A limit is of a kind on the fixed list, and names a setting that carries the mark and a default — never a value | [The agent workflow](#the-agent-workflow) |
+| `agent_workflow.6` | A window is `day`, `week`, or `month` | [The agent workflow](#the-agent-workflow) |
+| `agent_workflow.7` | A limit of value has `value_of`, and `value_of` has a limit of value | [The agent workflow](#the-agent-workflow) |
+| `agent_workflow.8` | `value_of` and `only_for` only for a kind in `may_do` | [The agent workflow](#the-agent-workflow) |
+| `agent_workflow.9` | No setting of its own may be changed — those its limits point to, and its responsible —, and no kind that freezes or installs modules | [The agent workflow](#the-agent-workflow), rule 6 |
+| `agent_workflow.10` | Draft operations are names from the module lifecycle's closed list | [The agent workflow](#the-agent-workflow) |
+| `agent_workflow.11` | The brief is written by language, never as one text; no steps | [The agent workflow](#the-agent-workflow) |
+| `hold.1` | The concept exists | [The hold for a duty of law](#the-hold-for-a-duty-of-law) |
+| `hold.2` | Every property named applies to the concept and is marked personal | [The hold for a duty of law](#the-hold-for-a-duty-of-law) |
+| `hold.3` | `until` gives a date | [The hold for a duty of law](#the-hold-for-a-duty-of-law) |
 
 ### One writing, and the fingerprint
 
