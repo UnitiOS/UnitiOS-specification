@@ -20,8 +20,8 @@ Root question: **who may attack what, and what does the system promise against e
 | 2 | A member of the organisation beyond their rights | Reading or writing what is not theirs | The write gate and the read gate | A rejection telling "not there" from "closed" (D-207) — step 5 |
 | 3 | An agent tricked into acting (prompt injection) | Using a person's rights | Workflows; a token per task; "may see" (D-175, D-200, D-212) | Nothing new; the risk of a key per workflow already stated openly (D-212) |
 | 4 | A malicious module author, or a forged package | Smuggling rules in; sending data out | The fingerprint; the checks of a package (D-62, D-163); the address from a setting (D-81, D-210) | **The authenticity of a package** — step 2, [decided](#the-authenticity-of-module-packages) (D-218) |
-| 5 | Those who run the servers | Reading raw data | No login in any organisation (D-176) | Raw access to disks and backups — step 3 |
-| 6 | A thief of a copy of a disk or a backup | Reading everything | The disk encrypted by the operating system (D-153); the vault encrypted by a key kept apart (D-178) | **The encryption of backups at rest**; the record of releases in the folder — step 3 |
+| 5 | Those who run the servers | Reading raw data | No login in any organisation (D-176) | Raw access on a running machine — step 3, [decided](#backups-at-rest-and-raw-access) (D-219): stated openly, with two promises |
+| 6 | A thief of a copy of a disk or a backup | Reading everything | The disk encrypted by the operating system (D-153); the vault encrypted by a key kept apart (D-178) | The encryption of backups at rest; the record of releases in the folder — step 3, [decided](#backups-at-rest-and-raw-access) (D-219) |
 | 7 | Code of others inside the system itself — libraries | Getting in through a dependency | Nothing yet | All of it — step 6 |
 
 **A limit stated openly:** a person with a right to read who carries out what they may see cannot be stopped. For personal values the system only records it, in the record of releases (D-179).
@@ -49,6 +49,28 @@ Root question: **who may attack what, and what does the system promise against e
 | 5 | A key leaked | The key of Community OS leaks | ✓ Replaced and revoked; versions under the old key checked again. The weakest point (point 4) |
 | 6 | Blocking | A forged "withdrawn" is spread | ✓ The signature is wrong: ignored |
 
+#### Backups at rest, and raw access
+
+*(D-219)* Root question: **who can read an organisation's data outside the running system — in a backup, or on the machine itself?** **Kept:** the disk encrypted by the operating system, connections encrypted, backups copied continuously and kept at most 30 days (D-153, rows 4, 5, 8); the vault encrypted by a key of the installation kept apart (D-178); operators with no login in any organisation (D-176). **The hole:** the disk's encryption guards only a disk switched off or taken out; a backup that has reached its second place was promised no encryption.
+
+1. **Backups encrypted by the system itself, before they leave the machine, with a key per organisation**, wrapped by the installation's key, as the vault is (D-178); in a relocation it is opened with the old installation's key and closed with the new. So the provider of the storage cannot read them, and the record of releases (D-179), in the organisation's folder, is guarded with them. The standby machine is not a backup: it is reached by encrypted connections and its disk encrypted, as the first (D-154).
+2. **The installation's key is kept in two places apart**, an operator's procedure. **A key lost means backups lost**, stated openly; the folder and the standby still hold the truth.
+3. **When an organisation is destroyed, its key is destroyed**: its backups are unreadable at once, before they expire. *Changes "after a set time its backups" of D-58's destruction, named openly.*
+4. **Raw access on a running machine cannot be prevented**, stated openly: the system must hold the keys to compute, so whoever has root on it can read. Two promises: (a) **every procedure of an operator on an organisation's folder** — a recovery from a backup, for example — **is told to its administrators**; (b) the real protection is the organisation's right to **take its whole kernel to its own servers at any time** (D-41, D-58).
+
+*Not chosen:* the encryption of the storage provider — reliance on an outside system, and the provider can still read; one key for the whole installation — no destruction per organisation; keys held by the organisation — they must still be in the server's memory to compute, so the protection would be false; heavy, not for v1.
+
+**Tested on six cases** (5 Dec 2026):
+
+| # | Case | Result |
+|---|---|---|
+| 1 | A copy of the backups is taken from the storage provider | ✓ Unreadable without the installation's key, kept apart |
+| 2 | An organisation is destroyed | ✓ Its key destroyed; its backups unreadable at once |
+| 3 | One copy of the installation's key is lost | ✓ The second copy. Both lost: backups lost, the truth still in the folder and the standby — stated openly |
+| 4 | An operator recovers an organisation's folder from a backup after a failed disk | ✓ Its administrators are told |
+| 5 | An organisation moves to its own servers | ✓ Its key opened with the old installation's key and closed with the new |
+| 6 | A personal value is redacted | ✓ As before: backups keep the old value for at most 30 days (D-55); a key per organisation, not per person (D-42) |
+
 ## Open
 
 No open question with an ID waits here.
@@ -61,7 +83,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 
 | Part | Main question | Taken from |
 |---|---|---|
-| **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers; 4. watching attacks — failed passkeys and signatures, the technical log; 5. telling "not there" from "closed"; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)*. See [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
+| **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers — **decided (D-219)**; 4. watching attacks — failed passkeys and signatures, the technical log; 5. telling "not there" from "closed"; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)*. See [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
 | **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told | — |
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55) | CONCEPT-20 |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis | — |
