@@ -17,7 +17,7 @@ Root question: **who may attack what, and what does the system promise against e
 | # | Attacker | After | Already guarded by | Still open, and its step |
 |---|---|---|---|---|
 | 1 | Someone outside, over the network, with no login | Getting in; flooding the system | Passkeys (D-174); limits on attempts (D-199); encrypted connections (D-153, D-209) | Who is told of an attack — step 4, [decided](#watching-attacks) (D-220) |
-| 2 | A member of the organisation beyond their rights | Reading or writing what is not theirs | The write gate and the read gate | A rejection telling "not there" from "closed" (D-207) — step 5 |
+| 2 | A member of the organisation beyond their rights | Reading or writing what is not theirs | The write gate and the read gate | A rejection telling "not there" from "closed" (D-207) — step 5, [decided](#not-there-and-closed) (D-221): stated openly, with a Studio warning |
 | 3 | An agent tricked into acting (prompt injection) | Using a person's rights | Workflows; a token per task; "may see" (D-175, D-200, D-212) | Nothing new; the risk of a key per workflow already stated openly (D-212) |
 | 4 | A malicious module author, or a forged package | Smuggling rules in; sending data out | The fingerprint; the checks of a package (D-62, D-163); the address from a setting (D-81, D-210) | **The authenticity of a package** — step 2, [decided](#the-authenticity-of-module-packages) (D-218) |
 | 5 | Those who run the servers | Reading raw data | No login in any organisation (D-176) | Raw access on a running machine — step 3, [decided](#backups-at-rest-and-raw-access) (D-219): stated openly, with two promises |
@@ -101,6 +101,28 @@ Root question: **who may attack what, and what does the system promise against e
 | 5 | Operator | An operator recovers the folder from a backup | ✓ A summary recorded; the administrators told |
 | 6 | Volume | An attack goes on for a week | ✓ At most one summary per kind, per target, per hour; the kernel not flooded |
 
+#### "Not there" and "closed"
+
+*(D-221)* Root question: **can a person learn that an entity exists when it is closed to them?** **Kept:** for an agent, an entity closed and one that does not exist are both "not there" (D-201, D-207); "only what it may see" binds agents only, since an outside system sees nothing (D-207).
+
+1. **Three findings.**
+   - **Guessing by identifier is all but impossible**: an entity's identifier is meaningless and unique in the whole world (FACT-5), random in the system ([C1 content](3-components/c1-kernel/03-content.md)).
+   - **The real way to learn is "find or create" by a value** (D-96): a kind of action that finds an entity by a value — a national identity number, an e-mail — answers whether it was found or made. A clinic's receptionist finding "the patient with this number" learns that the person is a patient, which is health data in itself.
+   - **That way cannot be closed cleanly**: counting a closed entity as not there would make a duplicate; refusing would itself tell that it exists. **Whoever may perform such a kind of action can learn whether the entity exists.**
+2. **Stated openly**, with four guards: (1) random identifiers; (2) the limit on attempts rejected again and again (D-199); (3) the summaries of attacks to the administrators ([watching attacks](#watching-attacks), D-220); (4) **a Studio warning: a kind of action that finds by a property marked personal** (CONCEPT-20) — "this tells whoever may perform it whether the entity exists". *A widening of the Studio's warnings, named openly* ([base modules](3-components/c2-model-store/11-base-modules.md#base-modules-the-application-and-the-birth-package)). Who may perform it is the module author's choice, made knowingly.
+
+*Not chosen:* "only what it may see" for persons too — it closes only the way by identifier, already safe, leaves "find or create" open or makes duplicates, changes a closed write gate, and binds read rules to open to every writer; stated openly with no warning — a clinic's author may not see the leak.
+
+**Tested on five cases** (5 Dec 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Clinic | A receptionist's kind of action finds a patient by national identity number | ✓ The Studio warns the author, who decides who may perform it |
+| 2 | Sales | A kind of action finds a customer by e-mail | ✓ The same warning; the author keeps it for sales staff, knowingly |
+| 3 | Any | A member tries identifiers at random | ✓ Never found; held back by the limit; a summary to the administrators |
+| 4 | Payments | Stripe's incoming mapping finds a payment by Stripe's number | ✓ No personal property: no warning; an outside system, as before |
+| 5 | Agents | An agent's action names an entity closed to it | ✓ "Not there", as before (D-207) |
+
 ## Open
 
 No open question with an ID waits here.
@@ -113,7 +135,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 
 | Part | Main question | Taken from |
 |---|---|---|
-| **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers — **decided (D-219)**; 4. watching attacks — failed passkeys and signatures, the technical log — **decided (D-220)**; 5. telling "not there" from "closed"; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)*. See [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
+| **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers — **decided (D-219)**; 4. watching attacks — failed passkeys and signatures, the technical log — **decided (D-220)**; 5. telling "not there" from "closed" — **decided (D-221)**; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)*. See [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
 | **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told | — |
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55) | CONCEPT-20 |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis | — |
@@ -147,6 +169,4 @@ Gathered for part A when this file was created, so that its discussion starts fr
 
 ### Handed over by the components
 
-- **From identity** ([C7 closing](3-components/c7-identity.md#closing)): raw access to disks and backups; the encryption of backups at rest (D-153, row 8 names only connections); watching failed attempts of passkeys and signatures — *D-199:* a failed passkey slowed, never locked; a false signature counted per address of origin; a sender never switched off automatically; every failure in the technical log ([C6](3-components/c6-doors-in.md#limits-of-mechanism)).
-- **From the read gate** ([C12 notes](3-components/c12-read-gate.md#from-the-architecture-discussion)): protecting the record of releases in the organisation's folder falls under the encryption handed over by identity.
-- **From the doors in** (D-207, [C6 closing](3-components/c6-doors-in.md#closing)): **a person writing directly can tell "not there" from "closed"** by a rejection, since "only what it may see" binds agents only; held back by the limit on attempts rejected again and again (D-199).
+All taken up by part A and removed: identity's — raw access, the encryption of backups, watching failed attempts — by [D-219](#backups-at-rest-and-raw-access) and [D-220](#watching-attacks); the read gate's — the record of releases — by D-219, and "not there" and "closed" by [D-221](#not-there-and-closed), also the doors in's.
