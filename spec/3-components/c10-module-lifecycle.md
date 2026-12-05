@@ -13,7 +13,7 @@
 | Keeps drafts in its workspace, changed only through closed steps (D-60) | Compile (C2; it asks) |
 | Judges freezing — the one judge (D-52, D-60) | Run examples or compute the impact (C3; it asks, doors 6 – 8) |
 | Hands a frozen version to C2's store, which re-checks integrity only (D-60) | Store versions (C2) |
-| **Judges a package from any source before it enters a local store** — the three checks of D-62: the fingerprint matches, the freeze record is complete, every module used is present or fetched with it | Record facts: the cut and the installation are recorded by C4 (D-23) |
+| **Judges a package from any source before it enters a local store** — the three checks of D-62: the fingerprint matches, the freeze record is complete, every module used is present or fetched with it — *D-218:* and a fourth, **the home's signature** ([§4](../4-cross-cutting.md#the-authenticity-of-module-packages)) | Record facts: the cut and the installation are recorded by C4 (D-23) |
 | Plans chained installs; runs the three phases of installing; shows the behaviour-change report and the outgoing effects before installing (D-23) | Decide who may read the model, a draft, or a report (C12) |
 | **Plans the installation of the birth action**, as of every installation; C4 records it, with the two exceptions of birth (D-41) | Hosting, review, and distribution in the community (Community OS, D-09); governance (D-24) |
 | Answers which module set a kernel uses at *R* or at order number *N* — the set resolver (D-65) | |
@@ -95,7 +95,7 @@
 | Case | Rule |
 |---|---|
 | **A version frozen in the system** | Always required, by the mandatory quality rules (D-23, D-42) |
-| **A package frozen at another home** | Not judged again by our quality rules; only the three checks of integrity (D-163) |
+| **A package frozen at another home** | Not judged again by our quality rules; only the three checks of integrity (D-163) — *D-218:* and the home's signature |
 | **A property with no mark in such a package** — the standard's conformance modules among them | **Treated as personal**: closed unless opened (D-25), and open to redaction (D-169). Conformance results do not change, since examples run without the read gate |
 
 **Tested on six cases** (26 Nov 2026), chosen before the test:
@@ -201,16 +201,16 @@
 
 *(D-168)* Root question: **how does a module move between places — from GitHub into an organisation, from a laptop to its home, from an organisation to the community — without losing its trace, and without anything else leaving with it?**
 
-**Kept:** every module has **one home**, which gives its numbers — Community OS for a community module, the organisation's store for a private one; freezing needs the home, reading and installing do not (D-62); a package from any source enters a local store after three checks, judged here (D-62, D-163); downloading is not installing (D-39); the authenticity of a package — signatures — with security in §4 (Q-27); an export carries every module version used (D-41).
+**Kept:** every module has **one home**, which gives its numbers — Community OS for a community module, the organisation's store for a private one; freezing needs the home, reading and installing do not (D-62); a package from any source enters a local store after three checks, judged here (D-62, D-163); downloading is not installing (D-39); the authenticity of a package — *D-218:* signed by its home ([§4](../4-cross-cutting.md#the-authenticity-of-module-packages)); an export carries every module version used (D-41).
 
 1. **The module package and its door** (D-13, criterion 6):
 
 | Matter | Rule |
 |---|---|
-| **What a package holds** | One or more frozen versions, each **the module document and its freeze record**; the modules they use, or fetched later; the markers "deprecated" and "withdrawn" known when it was made, copied as at the home (D-62) |
+| **What a package holds** | One or more frozen versions, each **the module document and its freeze record** — *D-218:* with **its home's signature**; the modules they use, or fetched later; the markers "deprecated" and "withdrawn" known when it was made, copied as at the home (D-62) |
 | **What it never holds** | **Drafts and facts** |
 | **One form for every way** | A download from Community OS, GitHub, a file carried by hand, and the export of a kernel |
-| **The door "bring in a package"** | From a file or an address: the three checks, then into the local store. *(D-169)* It needs "who may install"; versions missing are fetched when connected. **Installing stays a step of its own**, through "add a module" (D-167). A package holding a draft is refused at the door |
+| **The door "bring in a package"** | From a file or an address: the three checks — *D-218:* four, with the signature; one not yet checkable only by a recorded decision —, then into the local store. *(D-169)* It needs "who may install"; versions missing are fetched when connected. **Installing stays a step of its own**, through "add a module" (D-167). A package holding a draft is refused at the door |
 
 2. **A draft goes home.** A draft may be **sent to its module's home**, naming its base and its authors (D-164):
 
@@ -226,7 +226,7 @@
 
 | # | Domain | Case | Result |
 |---|---|---|---|
-| 1 | Any | A package from GitHub brought into an organisation with no connection | ✓ The three checks pass; into the local store; installed later through "add a module" |
+| 1 | Any | A package from GitHub brought into an organisation with no connection | ✓ The three checks pass; into the local store; installed later through "add a module" — *D-218:* with no connection, the home's key may be unknown: then in only by a recorded decision, the signature checked when connected |
 | 2 | Tax | Andi drafts his own tax module with no connection | ✓ Sent when connected; frozen at Community OS |
 | 3 | Finance | Budi fixes Andi's finance module | ✓ An offer; Andi accepts it, Budi named among the authors — or declines it with a reason |
 | 4 | Retail | Nusantara publishes its retail module | ✓ A package sent; the home stays Nusantara's; version 2 frozen there and sent again |
@@ -243,7 +243,7 @@
 |---|---|---|
 | **Texts unclear or left behind**, the answer following the decisions | 14 | Fixed in their places, marked D-169 — among them: the application's draft prepared, judged, and frozen at the one confirmation; a removal of a module checked against facts at freezing and again at the cut; a draft of the application overtaken brought up to date by replaying its closed steps; freezing a matter of the owner, not the author (§2); facts of "a module uninstalled" no longer possible (C4) |
 | **Gaps decided** | 4 groups | Below |
-| **Promises** of components not designed | 5 | In their notes: C5, C6, C7; C11 and C12 already noted; authenticity in §4 (Q-27) |
+| **Promises** of components not designed | 5 | In their notes: C5, C6, C7; C11 and C12 already noted; authenticity in §4 — *decided by D-218* |
 | **As designed** | 1 | A slot on an existing open property: a new property carrying the mark |
 
 **The gaps decided:**

@@ -4,15 +4,56 @@
 
 ## Specification
 
-Nothing decided here yet. What is already decided of these topics stays where it was decided — gathered under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts of the [discussion plan](#discussion-plan) take it up.
+What is decided here is below. What is already decided of these topics stays where it was decided — gathered under [Duties already decided elsewhere](#duties-already-decided-elsewhere) — until the parts of the [discussion plan](#discussion-plan) take it up.
+
+### Security
+
+Root question: **who may attack what, and what does the system promise against each?** The standard leaves security out of its scope (`00-principles.md` §2); the choices are the system's.
+
+#### The map of attackers
+
+*(D-217)* Drawn first, so that the questions handed over by the components are checked against the whole, and a gap no component handed over is found.
+
+| # | Attacker | After | Already guarded by | Still open, and its step |
+|---|---|---|---|---|
+| 1 | Someone outside, over the network, with no login | Getting in; flooding the system | Passkeys (D-174); limits on attempts (D-199); encrypted connections (D-153, D-209) | Who is told of an attack — step 4 |
+| 2 | A member of the organisation beyond their rights | Reading or writing what is not theirs | The write gate and the read gate | A rejection telling "not there" from "closed" (D-207) — step 5 |
+| 3 | An agent tricked into acting (prompt injection) | Using a person's rights | Workflows; a token per task; "may see" (D-175, D-200, D-212) | Nothing new; the risk of a key per workflow already stated openly (D-212) |
+| 4 | A malicious module author, or a forged package | Smuggling rules in; sending data out | The fingerprint; the checks of a package (D-62, D-163); the address from a setting (D-81, D-210) | **The authenticity of a package** — step 2, [decided](#the-authenticity-of-module-packages) (D-218) |
+| 5 | Those who run the servers | Reading raw data | No login in any organisation (D-176) | Raw access to disks and backups — step 3 |
+| 6 | A thief of a copy of a disk or a backup | Reading everything | The disk encrypted by the operating system (D-153); the vault encrypted by a key kept apart (D-178) | **The encryption of backups at rest**; the record of releases in the folder — step 3 |
+| 7 | Code of others inside the system itself — libraries | Getting in through a dependency | Nothing yet | All of it — step 6 |
+
+**A limit stated openly:** a person with a right to read who carries out what they may see cannot be stopped. For personal values the system only records it, in the record of releases (D-179).
+
+#### The authenticity of module packages
+
+*(D-218)* Root question: **how does a local store know that a version was frozen by its home, and not forged?** A fingerprint proves a package is whole, not who froze it (D-62). *Answers Q-27.*
+
+1. **Signed by the home.** Every home has a signing key: Community OS signs the community modules; every organisation signs its private modules. **What is signed:** every frozen version with its freeze record, and the owner's statements "deprecated" and "withdrawn" — otherwise a forged "withdrawn" could block a module in use. **The signer is the home, not a person**: the freeze record already names who froze; the signature adds "this home froze it". *Not chosen:* asking the home online for each version — installing must not need the home (D-38, D-62); a warning only — warnings are ignored.
+2. **The keys.** **The public key of Community OS comes with every installation. An organisation's public key is registered in Community OS with its account** (D-39), every organisation having one from its founding (D-176). **An organisation's private signing key lives in the vault** (D-177, D-178), and so moves with a relocation. **Replacing and revoking a key are announced by Community OS**; versions signed by a revoked key are checked again.
+3. **The fourth check.** A package enters a local store after **four checks** — the three of D-62 and **the signature** — judged by the module lifecycle (D-163). *Changes "three checks" of D-62 and D-163, named openly.*
+   - **A signature checked and wrong: always refused.** No way round it.
+   - **A signature that cannot be checked yet** — the home's key not known, for an organisation with no connection: **brought in only by an explicit decision of a person who may install**, recorded, and **checked again when connected**; found false, the administrators are told, as for a version withdrawn (D-62, point 5). *Not chosen:* always refused until checked — an organisation without a connection could install nothing from outside.
+   - **Two different versions with the same number, both signed validly by one home: both refused, the administrators told** — the home's key may have leaked.
+4. **The weakest point, stated openly:** one key guards every community module. How it is kept is §5's.
+
+**Tested on six cases** (5 Dec 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Sales | A community module from a mirror on GitHub, its read rules changed | ✓ The signature is wrong: refused |
+| 2 | Between organisations | A package carried by hand to an organisation with no connection | ✓ In only by a recorded decision; checked again when connected |
+| 3 | Own servers | An organisation on its own servers freezes its application | ✓ Signed by the organisation's own key |
+| 4 | Relocation | An organisation moves from the cloud to its own servers | ✓ The key moves in the vault |
+| 5 | A key leaked | The key of Community OS leaks | ✓ Replaced and revoked; versions under the old key checked again. The weakest point (point 4) |
+| 6 | Blocking | A forged "withdrawn" is spread | ✓ The signature is wrong: ignored |
 
 ## Open
 
-| ID | Question | Part |
-|---|---|---|
-| Q-27 | **Authenticity of module packages:** a fingerprint proves a package is whole, not that its owner froze it. Are versions signed by their home store, and how is a signature checked when a package comes from any source (D-24, D-62)? | A |
+No open question with an ID waits here.
 
-*Moved here* from [§2](2-architecture.md#open) when this file was created (5 Dec 2026).
+*Answered:* Q-27, the authenticity of module packages — moved here from [§2](2-architecture.md#open) when this file was created (5 Dec 2026) — by D-218 ([Specification](#the-authenticity-of-module-packages)).
 
 ### Discussion plan
 
@@ -20,7 +61,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 
 | Part | Main question | Taken from |
 |---|---|---|
-| **A. Security** | Who may attack what, and what does the system promise against each? The authenticity of module packages; encryption at rest and of backups; raw access to disks and backups by those who run the servers; watching attacks — failed passkeys and signatures, the technical log; telling "not there" from "closed" | Q-27; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
+| **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers; 4. watching attacks — failed passkeys and signatures, the technical log; 5. telling "not there" from "closed"; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)*. See [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
 | **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told | — |
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55) | CONCEPT-20 |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis | — |
@@ -44,7 +85,7 @@ Gathered for part A when this file was created, so that its discussion starts fr
 | No personal value in technical logs; no fingerprint over a plain personal value | D-42 | [C1 personal data](3-components/c1-kernel/02-boundaries-and-life-cycle.md#personal-data-and-redaction), seam 2 |
 | Operators have no login in any organisation; to read meaning, a login the organisation grants, short-lived, recorded as facts | D-176, D-178 | [C7](3-components/c7-identity.md#the-life-of-an-identity), point 7 |
 | The vault backed up with the organisation's folder, encrypted by a key of the installation kept apart; tokens kept only as fingerprints; the signing keys of the authorisation server in the vault | D-178 | [C7 closing](3-components/c7-identity.md#closing) |
-| A package from any source enters a local store after three checks; its fingerprint proves it whole | D-24, D-62, D-163 | [C10](3-components/c10-module-lifecycle.md), [the graph's shape](3-components/c2-model-store/02-shape.md) |
+| A package from any source enters a local store after three checks; its fingerprint proves it whole — *D-218:* four, with the signature | D-24, D-62, D-163 | [C10](3-components/c10-module-lifecycle.md), [the graph's shape](3-components/c2-model-store/02-shape.md) |
 | A failed passkey slowed, never locked; a false signature counted per address of origin; a sender never switched off automatically; every failure in the technical log | D-199 | [C6 limits](3-components/c6-doors-in.md#limits-of-mechanism) |
 | Only encrypted connections out, with a valid certificate; addresses inside the server's own network refused, opened only by the operator | D-209 | [C11 channels](3-components/c11-doors-out.md#channels-and-the-shape-of-a-call) |
 

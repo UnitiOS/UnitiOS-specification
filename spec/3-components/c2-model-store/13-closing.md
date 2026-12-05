@@ -14,7 +14,7 @@
 |---|---|
 | Technology | **Done** in the joint session on storage and speed: structures in memory, no graph database (D-121); the module text in JSON, the compiler in the language of the core (D-127); Rust (D-151) |
 | Where the store lives | **Decided here:** the local store in the organisation's folder, as truth, backed up and copied to the standby ([02 shape](02-shape.md#module-store), point 7) |
-| What the PoC leaves | **Done** by D-156 — no code; its lessons taken up: the file store became the module store (D-62); the seal, the fingerprint and the freeze record, with signatures in §4 (Q-27); the transcript, evidence that may be attached (D-62); the computed catalog, the compiled model (D-63); the health report, the health measures (D-166) |
+| What the PoC leaves | **Done** by D-156 — no code; its lessons taken up: the file store became the module store (D-62); the seal, the fingerprint and the freeze record, with signatures by the home — *decided by D-218* ([§4](../../4-cross-cutting.md#the-authenticity-of-module-packages)); the transcript, evidence that may be attached (D-62); the computed catalog, the compiled model (D-63); the health report, the health measures (D-166) |
 | The load map | **Decided here:** [below](#load-map) |
 | Minimal mechanical tests | Those of [§6](../../6-implementation.md#testing): the standard's conformance cases, the system's conformance suite with its reference judge (D-132, D-135), the compiler's three tiers (D-127, D-133), and the fingerprint test — every set ever used compiled again, identical (D-63, point 7). **Nothing is added** |
 
