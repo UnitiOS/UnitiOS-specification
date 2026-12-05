@@ -16,7 +16,7 @@ Root question: **who may attack what, and what does the system promise against e
 
 | # | Attacker | After | Already guarded by | Still open, and its step |
 |---|---|---|---|---|
-| 1 | Someone outside, over the network, with no login | Getting in; flooding the system | Passkeys (D-174); limits on attempts (D-199); encrypted connections (D-153, D-209) | Who is told of an attack — step 4 |
+| 1 | Someone outside, over the network, with no login | Getting in; flooding the system | Passkeys (D-174); limits on attempts (D-199); encrypted connections (D-153, D-209) | Who is told of an attack — step 4, [decided](#watching-attacks) (D-220) |
 | 2 | A member of the organisation beyond their rights | Reading or writing what is not theirs | The write gate and the read gate | A rejection telling "not there" from "closed" (D-207) — step 5 |
 | 3 | An agent tricked into acting (prompt injection) | Using a person's rights | Workflows; a token per task; "may see" (D-175, D-200, D-212) | Nothing new; the risk of a key per workflow already stated openly (D-212) |
 | 4 | A malicious module author, or a forged package | Smuggling rules in; sending data out | The fingerprint; the checks of a package (D-62, D-163); the address from a setting (D-81, D-210) | **The authenticity of a package** — step 2, [decided](#the-authenticity-of-module-packages) (D-218) |
@@ -71,6 +71,36 @@ Root question: **who may attack what, and what does the system promise against e
 | 5 | An organisation moves to its own servers | ✓ Its key opened with the old installation's key and closed with the new |
 | 6 | A personal value is redacted | ✓ As before: backups keep the old value for at most 30 days (D-55); a key per organisation, not per person (D-42) |
 
+#### Watching attacks
+
+*(D-220)* Root question: **when the system is attacked, who learns of it, and who acts?** **Kept:** a failed passkey slowed, never locked; a false signature counted per address of origin; a sender never switched off automatically; a client rejected again and again held back for a while; every failure in the technical log, which holds no personal values (D-42, D-199); a refusal at the door is not testimony (D-194). **The holes:** no one was named to read the technical log or to be told; and no way existed to tell administrators — needed also by the promise of [raw access](#backups-at-rest-and-raw-access) (D-219, point 4a).
+
+1. **Who is told of what — by who can act.**
+
+| Sign | Told | Why |
+|---|---|---|
+| A flood of requests; a limit reached per address of origin | **The operator** | What is at risk is the machine, the operator's |
+| A login's passkey failing again and again | **The organisation's administrators** | Someone may be trying to get in |
+| False signatures at a sender's incoming address — Stripe's, say | **The administrators** | The secret may be wrong, or someone forging |
+| A client rejected again and again — an agent, say | **The administrators** | An agent misbehaving, or someone guessing a hidden value |
+| A module package with a wrong signature (D-218) | **The administrators** | Someone trying to bring in a forged module |
+| An operator's procedure on the organisation's folder (D-219) | **The administrators** | The promise of raw access |
+
+2. **Nothing is switched off automatically**: a person decides — revoking a key, replacing a secret (D-199).
+3. **A summary recorded as a fact by the system.** When a threshold is reached, **the system records one summary**: what was attacked — a login, a sender, a client, a package — and how many times, in what span. **At most one summary per kind, per target, per hour**, so an attack that goes on cannot flood the kernel. **The address of origin is not in the summary**; it stays in the technical log, for the operator. **The thresholds are assumptions**, set with the starting numbers of the limits (D-199) and measured again in the load test; the operator changes them. *A widening of D-194, named openly:* a single refusal at the door stays no testimony; only the summary — the system's testimony of what it saw, as the clock's — is recorded.
+4. **Who is told is content.** A kind of action "security summary" and **a default reaction telling the administrators through "e-mail a person"** (D-86) are in the base module System ([base modules](3-components/c2-model-store/11-base-modules.md#base-modules-the-application-and-the-birth-package)); an organisation may change who is told. *Not chosen:* a notice outside the facts, shown and e-mailed by the mechanism — its recipients decided in code, and nothing left to trace.
+
+**Tested on six cases** (5 Dec 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Payments | Someone forges Stripe's webhooks | ✓ Counted per address of origin; Stripe's real messages still come in; one summary an hour to the administrators; nothing switched off |
+| 2 | Agents | An agent guesses a hidden value by trying | ✓ Held back by the doors; a summary names the client; an administrator revokes it |
+| 3 | Network | A flood from one address | ✓ The operator told; no summary in the organisation's kernel |
+| 4 | Identity | Someone tries to log in as an administrator | ✓ Slowed; a summary names the login; its owner and the other administrators told |
+| 5 | Operator | An operator recovers the folder from a backup | ✓ A summary recorded; the administrators told |
+| 6 | Volume | An attack goes on for a week | ✓ At most one summary per kind, per target, per hour; the kernel not flooded |
+
 ## Open
 
 No open question with an ID waits here.
@@ -83,7 +113,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 
 | Part | Main question | Taken from |
 |---|---|---|
-| **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers — **decided (D-219)**; 4. watching attacks — failed passkeys and signatures, the technical log; 5. telling "not there" from "closed"; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)*. See [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
+| **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers — **decided (D-219)**; 4. watching attacks — failed passkeys and signatures, the technical log — **decided (D-220)**; 5. telling "not there" from "closed"; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)*. See [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
 | **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told | — |
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55) | CONCEPT-20 |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis | — |
@@ -110,6 +140,10 @@ Gathered for part A when this file was created, so that its discussion starts fr
 | A package from any source enters a local store after three checks; its fingerprint proves it whole — *D-218:* four, with the signature | D-24, D-62, D-163 | [C10](3-components/c10-module-lifecycle.md), [the graph's shape](3-components/c2-model-store/02-shape.md) |
 | A failed passkey slowed, never locked; a false signature counted per address of origin; a sender never switched off automatically; every failure in the technical log | D-199 | [C6 limits](3-components/c6-doors-in.md#limits-of-mechanism) |
 | Only encrypted connections out, with a valid certificate; addresses inside the server's own network refused, opened only by the operator | D-209 | [C11 channels](3-components/c11-doors-out.md#channels-and-the-shape-of-a-call) |
+
+### For part C — personal data
+
+- *From D-220:* whether **the address of origin** (an IP address) kept in the technical log is personal data — under some laws, GDPR among them, it may be — while the technical log must hold no personal values (D-42).
 
 ### Handed over by the components
 

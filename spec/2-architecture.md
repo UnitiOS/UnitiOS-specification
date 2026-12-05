@@ -352,7 +352,7 @@ Installation in three phases:
 | What | Why |
 |---|---|
 | A file uploaded before its action | A waiting room, not yet testimony; an orphan file is removed ([C1](3-components/c1-kernel/01-concept.md), D-34) — *D-196:* after 24 hours, attached only by its uploader ([C6](3-components/c6-doors-in.md#writing-in)); limits of size and rate at the door |
-| Technical logs for operators | Not meaning; they hold no personal values |
+| Technical logs for operators | Not meaning; they hold no personal values. *D-220:* administrators see their summaries, recorded as facts over a threshold — not the logs ([§4](4-cross-cutting.md#watching-attacks)) |
 | The record of releases of personal values | Kept by the read gate, not testimony: who was given which personal value, and when; redacted with the person's erasure ([C12](3-components/c12-read-gate.md#concept-and-boundaries), D-179) |
 | Relocation and backups | Move records that exist; no new content |
 | Publishing a module to Community OS | *Placed by D-168:* **not a crossing of its own** — a person's decision on the sending side, and the model in at Community OS, judged by its C10 ([C10](3-components/c10-module-lifecycle.md#modules-in-and-out)) |
