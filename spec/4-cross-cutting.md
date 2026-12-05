@@ -151,6 +151,48 @@ Root question: **who may attack what, and what does the system promise against e
 
 **Compared with the plan:** all six steps within the plan (D-217 – D-222). **Widenings and changes, named openly when decided:** libraries added to part A (D-217); "three checks" of a package become four (D-218, changes D-62, D-163); a destruction makes backups unreadable at once (D-219, changes D-58); a summary of attacks recorded as a fact (D-220, widens D-194); a new Studio warning (D-221). Nothing decided outside the plan. **The consistency check** found no text contradicting part A's decisions; what other components hand to §4 beyond security waits for its part — the receiver of a fault of the system, observability ([C3](3-components/c3-evaluator.md)). **Part A closed.**
 
+### Refusals and errors
+
+Root question: **when something does not succeed, what does whoever caused it learn, what is kept, and who else is told — the same way everywhere?**
+
+#### The inventory, and one catalogue of codes
+
+*(D-223)* **Ten families of outcomes that do not succeed**, gathered from the ten components:
+
+| # | Family | For example | Kept in | Told |
+|---|---|---|---|---|
+| 1 | A refusal at the door — mechanism ([C6](3-components/c6-doors-in.md#concept-and-boundaries), [C7](3-components/c7-identity.md)) | Not recognised, a rate limit, a size, not readable; a request key used again with other content | The technical log only | The caller — HTTP 401, 429, 413, 400 |
+| 2 | A rejection by the write gate ([C4](3-components/c4-write-gate.md#rejections-answers-and-doors)) | A constraint failed; a fact's form wrong; a fence | A rejection record | The writer, with every reason, filtered by the read gate |
+| 3 | The gate's other answers ([C4](3-components/c4-write-gate.md#rejections-answers-and-doors)) | The first result for this key; not tried | Nothing new | The writer |
+| 4 | A fault of the system ([C3](3-components/c3-evaluator.md), [C4](3-components/c4-write-gate.md#rejections-answers-and-doors)) | A frozen rule not finished; a kept value differing from computing again | Nothing | The writer: "a system error, send again"; **who else is told — part E, observability** |
+| 5 | A reading that is not a value ([C3](3-components/c3-evaluator.md), [C12](3-components/c12-read-gate.md), [C6](3-components/c6-doors-in.md#reading-out)) | Not computable; closed to you; not answered; redacted | Nothing | The reader, per cell |
+| 6 | A result of sending out ([C11](3-components/c11-doors-out.md#delivering-once)) | Failed; refused by the recipient; outcome unknown; not sent, with its reason; closed | A fact | The responsible person |
+| 7 | A firing not carried out ([C5](3-components/c5-reactions-and-clock.md#gathering-and-waking-agents)) | Limit reached; paused | A fact | The responsible person, one line on their list |
+| 8 | The module lifecycle ([C10](3-components/c10-module-lifecycle.md)) | Refused at freezing; a package refused at the door | The draft's findings; the technical log | The author or the installer |
+| 9 | A warning — not a refusal | The Studio's warnings; the report before installing | Never recorded | The author or the installer |
+| 10 | A summary of attacks ([watching attacks](#watching-attacks)) | Over a threshold | A fact | The administrators |
+
+**Four findings:** (A) **codes scattered** — only the write gate had a closed list, published and versioned, and even that was never written out; the reasons of "not sent", "not carried out", freezing, and packages each named their own; (B) **"may I try again?" not the same everywhere** — clear only for a system error and a rate limit, an agent left to guess; (C) **the language of messages** not decided; (D) **who receives a fault of the system** — part E, as planned.
+
+**One catalogue of codes for the whole system** — closed, published, and versioned with the system. Every outcome of every component that does not succeed names a code from it. **A reason from a module's constraint keeps its address, and one from the standard its rule ID** (D-98), each also carrying the mark of [trying again](#the-shape-of-the-catalogue-and-trying-again). *Changes D-98, named openly:* the gate's closed list becomes part of the system's catalogue. *Not chosen:* a catalogue per component — free, but a code could mean two things, with no one place to read.
+
+#### The shape of the catalogue, and trying again
+
+*(D-224)*
+
+1. **Five columns:** the **code** — a fixed name; the names already in use kept, such as `not_there`, `closed`, `not_computable`, `no_address`; its **family** (above); its **component**; its **meaning**, in one sentence; and **may it be tried again**.
+2. **Trying again — four values:**
+
+| Value | Meaning | For example |
+|---|---|---|
+| `as_is` | Send again exactly as it was, with the same request key | A system error; an action not tried |
+| `after_wait` | Send again after *N* seconds | A rate limit |
+| `after_change` | The sender must change something first | A constraint failed; a wrong form; too large; a question too heavy |
+| `person_needed` | Nothing the sender changes will help; a person must act | An approval missing; an agent's workflow limit; closed to you; outcome unknown |
+
+3. **Every reason carries its own mark; an answer as a whole carries the heaviest**, in the order `as_is`, `after_wait`, `after_change`, `person_needed` — so an agent knows at once whether to try again alone or stop and hand it to a person.
+4. **The full list of codes is written at the closing of part B**, from the inventory, reviewed by Fareza in the file, and tested in the blind paper test.
+
 ## Open
 
 No open question with an ID waits here.
@@ -164,7 +206,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 | Part | Main question | Taken from |
 |---|---|---|
 | **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers — **decided (D-219)**; 4. watching attacks — failed passkeys and signatures, the technical log — **decided (D-220)**; 5. telling "not there" from "closed" — **decided (D-221)**; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)* — **decided (D-222)**. **Closed (D-222)**; see [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
-| **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told | — |
+| **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told. *Its steps (D-223):* 1. the inventory and one catalogue of codes — **decided (D-223)**; 2. the shape of the catalogue and trying again — **decided (D-224)**; 3. the language of messages; 4. the closing — the full list of codes, cases, and a consistency check. See [Specification](#refusals-and-errors) | — |
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55) | CONCEPT-20 |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis | — |
 | **E. Observability** | The technical log, health measures, and who sees what | — |
