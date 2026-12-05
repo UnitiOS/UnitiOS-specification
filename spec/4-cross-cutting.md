@@ -374,6 +374,47 @@ Root question: **when something does not succeed, what does whoever caused it le
 | 4 | School | A parent asks for a copy of their child's data | ✓ "Give a person their data" for the child's entity; who may ask is content |
 | 5 | Insurance | An insured person asks for erasure; their data was sent to a partner hospital | ✓ The hospital shown among the recipients, named in the result of the erasure |
 
+#### How long things are kept
+
+*(D-229)* Root question: **what is kept for how long, and who sets it?** Takes holes 5 and 6 of [the inventory](#the-inventory), and what happens when a hold for a duty of law ends ([D-228](#the-rights-of-the-person-the-data-is-about), point 2).
+
+**Two kinds of record:**
+
+| Kind | Examples | Rule |
+|---|---|---|
+| **Testimony and its evidence** | Facts, attached files, rejection records | **Never removed whole**; only **their personal values** are destroyed; the frame stays — the journal, its chain, and "facts are only added" untouched |
+| **Records of a mechanism** | The technical log | **Removed whole by age**, under a setting |
+
+**Per record:**
+
+| Record | Rule | Who sets it |
+|---|---|---|
+| **Facts** | Personal values erased by time through a reaction and a person's confirmation (below) | Content — the organisation's modules |
+| **Files**, raw messages kept as evidence among them | **No period of their own**: they follow the facts that refer to them, destroyed with their redaction (D-55); a raw message is kept only where a mapping marks it (D-196) | Following the facts |
+| **Rejection records** | After a period, **their personal values destroyed by the system itself**, the frame kept, so that rejections still count. Not a redaction of a fact: no person present needed | A setting of the organisation, **default 1 year** |
+| **The record of releases** | **Kept**, since it holds no value and is the proof of "who received my data" (D-228); an organisation may set a period. Its volume measured in the load test ([§6](6-implementation.md)) | A setting of the organisation, **default kept** |
+| **The technical log** | Removed whole after a period | A setting of the installation, by the operator, **default 90 days** |
+| **Summaries of attacks** | Facts, so as facts; they never hold the address of origin (D-220) | As facts |
+| Backups | At most 30 days (D-55, D-153), already decided | — |
+
+The defaults of 1 year and 90 days are Claude's proposals, agreed by Fareza, not taken from a source.
+
+**Erasure by time** — the person present kept (D-55):
+
+1. **A reaction proposes, a person confirms in groups.** A module's reaction — "the relationship ended more than five years ago" — proposes "erase a person" for every person it finds; **one confirmation page** shows them together — "340 former customers", the groups by role, what is held — and one confirmation erases them. Redaction cannot be undone (FACT-24), so a person's will at that moment is kept. **No new form**: reactions and "erase a person" already exist.
+2. **When a hold ends.** The result of an erasure names the values held and until when; **a default reaction in the base module System** proposes the rest of the erasure when that date comes, with the same confirmation.
+3. **Stated openly:** if no one confirms, the data stays past its period — a risk of the organisation's procedure; the proposal stays and reminds. *Not chosen:* erasing automatically on the installer's advance approval — one wrong rule could erase thousands of values, never to be restored, unseen, and D-55 would change.
+
+**Tested on five cases** (5 Dec 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Retail | 340 former customers past five years | ✓ One proposal, one confirmation in groups |
+| 2 | HR | A former employee's payslips, their hold ended | ✓ The default reaction proposes the rest of the erasure |
+| 3 | Payments | A webhook's raw message kept as evidence | ✓ It follows the payment's facts; with no personal value, kept |
+| 4 | Migration | 30,000 rejections from dirty data, with names and phones | ✓ After 1 year their personal values destroyed; the count of rejections kept |
+| 5 | Insurance | No one confirms a proposal of erasure for three months | ⚠ The data stays past its period — stated openly; the proposal keeps reminding |
+
 ## Open
 
 No open question with an ID waits here.
@@ -388,7 +429,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 |---|---|---|
 | **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers — **decided (D-219)**; 4. watching attacks — failed passkeys and signatures, the technical log — **decided (D-220)**; 5. telling "not there" from "closed" — **decided (D-221)**; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)* — **decided (D-222)**. **Closed (D-222)**; see [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
 | **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told. *Its steps (D-223):* 1. the inventory and one catalogue of codes — **decided (D-223)**; 2. the shape of the catalogue and trying again — **decided (D-224)**; 3. the language of messages — **decided (D-225)**; 4. the closing — the full list of codes, cases, and a consistency check — **closed (D-226)**. See [Specification](#refusals-and-errors) | — |
-| **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure — **decided (D-228)**; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default; 4. the address of origin in the technical log; 5. the closing — cases from several domains and a consistency check | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
+| **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure — **decided (D-228)**; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default — **decided (D-229)**; 4. the address of origin in the technical log; 5. the closing — cases from several domains and a consistency check | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis; *D-226:* **numbering the checks of the format**, which findings at freezing name | — |
 | **E. Observability** | The technical log, health measures, and who sees what | — |
 | **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps | — |
