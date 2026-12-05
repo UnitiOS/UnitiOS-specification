@@ -35,6 +35,7 @@ Two modules of the standard sit in the configuration layer; safe, since the stan
 
 | Item gathered in part C | Home |
 |---|---|
+| *D-225:* **the organisation's language**, a setting; **a person's own language**, a property of their entity marked personal; **the translations of the system's own texts** — the meanings of the catalogue's codes, the sentence shapes of explanations, the confirmation page — as labels per language, Indonesian and English in v1 ([§4](../../4-cross-cutting.md#the-language-of-messages)) | System |
 | A concept for **the organisation itself**, apart from the *Organization* of `uniti/party` used for customers and suppliers, and the helper "this organisation" (D-79) | System |
 | **Agent** and **outside system** as kinds of actor (D-26, D-81), never a *Person*, so always with an approver; **the system**, one entity per kernel recorded by the birth action, the actor of reactions' own actions (D-94) | System |
 | *D-186:* **The record of releases** as a concept, so that read rules apply to it — by default open to administrators only; and **a default read rule opening the organisation's own entity to its members** ([C12](../c12-read-gate.md#closing)) | System |

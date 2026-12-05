@@ -193,6 +193,15 @@ Root question: **when something does not succeed, what does whoever caused it le
 3. **Every reason carries its own mark; an answer as a whole carries the heaviest**, in the order `as_is`, `after_wait`, `after_change`, `person_needed` — so an agent knows at once whether to try again alone or stop and hand it to a person.
 4. **The full list of codes is written at the closing of part B**, from the inventory, reviewed by Fareza in the file, and tested in the blind paper test.
 
+#### The language of messages
+
+*(D-225)* Root question: **in which language does a reader learn why something did not succeed?** **Kept:** every label carries a language code, with at most one main label per language (CONCEPT-16, CONCEPT-17); a door's description and the mechanical explanation are in the reader's language (D-195, D-103) — where that language comes from was never decided. Three sources of text: the meaning of a code in the catalogue — the system's; the message of a module's constraint — its author's; a rule of the standard — named by its ID, the standard's text in English.
+
+1. **The reader's language, in order:** **the person's own choice**, then **the organisation's language**, then **English**. The person's choice is a property of their entity, **marked personal** (CONCEPT-20), read by the system only to choose the language of what that person is shown; the organisation's language is a setting. Both in the base module System.
+2. **A module's message not in that language:** a language it has is shown, **its language always marked** — never an empty message in silence.
+3. **For an agent, the code is what counts**; the text follows the language of the person it acts for.
+4. **The system's own texts** — the meanings of codes, the sentence shapes of explanations, the confirmation page: **the codes and their meanings stay the system's; their translations are content**, labels per language in the base module System. **v1 brings Indonesian and English**; a new language is added with no code. **A check at every build: every code of the catalogue has its text in Indonesian and English.** *Not chosen:* translations inside the program — a new language would wait for a release of the system.
+
 ## Open
 
 No open question with an ID waits here.
@@ -206,7 +215,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 | Part | Main question | Taken from |
 |---|---|---|
 | **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers — **decided (D-219)**; 4. watching attacks — failed passkeys and signatures, the technical log — **decided (D-220)**; 5. telling "not there" from "closed" — **decided (D-221)**; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)* — **decided (D-222)**. **Closed (D-222)**; see [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
-| **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told. *Its steps (D-223):* 1. the inventory and one catalogue of codes — **decided (D-223)**; 2. the shape of the catalogue and trying again — **decided (D-224)**; 3. the language of messages; 4. the closing — the full list of codes, cases, and a consistency check. See [Specification](#refusals-and-errors) | — |
+| **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told. *Its steps (D-223):* 1. the inventory and one catalogue of codes — **decided (D-223)**; 2. the shape of the catalogue and trying again — **decided (D-224)**; 3. the language of messages — **decided (D-225)**; 4. the closing — the full list of codes, cases, and a consistency check. See [Specification](#refusals-and-errors) | — |
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55) | CONCEPT-20 |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis | — |
 | **E. Observability** | The technical log, health measures, and who sees what | — |
