@@ -87,7 +87,7 @@ Root question: **who may attack what, and what does the system promise against e
 | An operator's procedure on the organisation's folder (D-219) | **The administrators** | The promise of raw access |
 
 2. **Nothing is switched off automatically**: a person decides — revoking a key, replacing a secret (D-199).
-3. **A summary recorded as a fact by the system.** When a threshold is reached, **the system records one summary**: what was attacked — a login, a sender, a client, a package — and how many times, in what span. **At most one summary per kind, per target, per hour**, so an attack that goes on cannot flood the kernel. **The address of origin is not in the summary**; it stays in the technical log, for the operator. **The thresholds are assumptions**, set with the starting numbers of the limits (D-199) and measured again in the load test; the operator changes them. *A widening of D-194, named openly:* a single refusal at the door stays no testimony; only the summary — the system's testimony of what it saw, as the clock's — is recorded.
+3. **A summary recorded as a fact by the system.** When a threshold is reached, **the system records one summary**: what was attacked — a login, a sender, a client, a package — and how many times, in what span. **At most one summary per kind, per target, per hour**, so an attack that goes on cannot flood the kernel. **The address of origin is not in the summary**; it stays in the technical log, for the operator — *D-230:* for 30 days ([the address of origin](#the-address-of-origin)). **The thresholds are assumptions**, set with the starting numbers of the limits (D-199) and measured again in the load test; the operator changes them. *A widening of D-194, named openly:* a single refusal at the door stays no testimony; only the summary — the system's testimony of what it saw, as the clock's — is recorded.
 4. **Who is told is content.** A kind of action "security summary" and **a default reaction telling the administrators through "e-mail a person"** (D-86) are in the base module System ([base modules](3-components/c2-model-store/11-base-modules.md#base-modules-the-application-and-the-birth-package)); an organisation may change who is told. *Not chosen:* a notice outside the facts, shown and e-mailed by the mechanism — its recipients decided in code, and nothing left to trace.
 
 **Tested on six cases** (5 Dec 2026):
@@ -335,7 +335,7 @@ Root question: **when something does not succeed, what does whoever caused it le
 | Personal properties closed unless named; an agent with no workflow never reads their values | D-25, D-180 | [C12](3-components/c12-read-gate.md#who-reads) |
 | The record of releases: who was given which personal value, and when, messages out included; its entries about a person removed with that person's erasure — *changed by D-228:* kept | D-179, D-186 | [C12](3-components/c12-read-gate.md#concept-and-boundaries) |
 | "Erase a person" also ends their login | D-172, D-178 | [C7](3-components/c7-identity.md#closing) |
-| No personal value in technical logs or in fingerprints | D-42 | [C1](3-components/c1-kernel/02-boundaries-and-life-cycle.md#personal-data-and-redaction), seam 2 |
+| No personal value in technical logs or in fingerprints — *D-230:* the address of origin the one exception, 30 days | D-42 | [C1](3-components/c1-kernel/02-boundaries-and-life-cycle.md#personal-data-and-redaction), seam 2 |
 | A test kernel never copies real data | D-40 | [C1 kinds of kernel](3-components/c1-kernel/02-boundaries-and-life-cycle.md#kinds-of-kernel) |
 | Stated openly: backups keep old values at most 30 days; data that has left the system cannot be called back | D-55, D-153, D-219 | [C1](3-components/c1-kernel/02-boundaries-and-life-cycle.md#personal-data-and-redaction), [§4 backups](#backups-at-rest-and-raw-access) |
 
@@ -393,7 +393,7 @@ Root question: **when something does not succeed, what does whoever caused it le
 | **Files**, raw messages kept as evidence among them | **No period of their own**: they follow the facts that refer to them, destroyed with their redaction (D-55); a raw message is kept only where a mapping marks it (D-196) | Following the facts |
 | **Rejection records** | After a period, **their personal values destroyed by the system itself**, the frame kept, so that rejections still count. Not a redaction of a fact: no person present needed | A setting of the organisation, **default 1 year** |
 | **The record of releases** | **Kept**, since it holds no value and is the proof of "who received my data" (D-228); an organisation may set a period. Its volume measured in the load test ([§6](6-implementation.md)) | A setting of the organisation, **default kept** |
-| **The technical log** | Removed whole after a period | A setting of the installation, by the operator, **default 90 days** |
+| **The technical log** | Removed whole after a period; *D-230:* its addresses of origin after 30 days ([below](#the-address-of-origin)) | A setting of the installation, by the operator, **default 90 days** |
 | **Summaries of attacks** | Facts, so as facts; they never hold the address of origin (D-220) | As facts |
 | Backups | At most 30 days (D-55, D-153), already decided | — |
 
@@ -415,6 +415,24 @@ The defaults of 1 year and 90 days are Claude's proposals, agreed by Fareza, not
 | 4 | Migration | 30,000 rejections from dirty data, with names and phones | ✓ After 1 year their personal values destroyed; the count of rejections kept |
 | 5 | Insurance | No one confirms a proposal of erasure for three months | ⚠ The data stays past its period — stated openly; the proposal keeps reminding |
 
+#### The address of origin
+
+*(D-230)* Root question: **may the technical log keep the address of origin, which may be personal data, while it holds no personal values (D-42)?** Takes hole 7 of [the inventory](#the-inventory). The address (an IP address) may be personal data under GDPR, and is treated as such; the counters of the limits in memory live only while they count (D-199), and summaries of attacks never hold it (D-220) — neither changes.
+
+1. **The address kept whole, for a short time.** The address of origin is kept in **a part of the technical log of its own**, read by the operator only, and **removed after 30 days**. **The one exception** to "no personal value in technical logs" — *changes D-42, seam 2, named openly.* The rest of the technical log as [decided](#how-long-things-are-kept): 90 days.
+2. **One promise across the system:** **a personal value that erasure cannot reach lives at most 30 days** — in backups (D-153) and in the addresses of origin.
+3. *Not chosen:* a keyed fingerprint of the address — the operator could not see an attacker's address to block or report it; a shortened address — one address could not be blocked, and a shortened one may still be personal.
+
+**Tested on five cases** (5 Dec 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Payments | Stripe's webhooks forged from one address | ✓ Counted per address; the operator sees it |
+| 2 | Network | A flood; the operator blocks the address at the firewall | ✓ The whole address there |
+| 3 | Law | The police ask for an attacker's address of two months ago | ⚠ Already removed — stated openly: an operator who must keep evidence secures it within 30 days |
+| 4 | Identity | Failed passkeys keep a login with an address; the person asks for erasure | ✓ Not reached by erasure; gone within 30 days — stated openly, as backups |
+| 5 | Access | A person asks for "all data about me" | ✓ The technical log not included — stated openly: the operator's record, short-lived |
+
 ## Open
 
 No open question with an ID waits here.
@@ -429,7 +447,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 |---|---|---|
 | **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers — **decided (D-219)**; 4. watching attacks — failed passkeys and signatures, the technical log — **decided (D-220)**; 5. telling "not there" from "closed" — **decided (D-221)**; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)* — **decided (D-222)**. **Closed (D-222)**; see [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
 | **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told. *Its steps (D-223):* 1. the inventory and one catalogue of codes — **decided (D-223)**; 2. the shape of the catalogue and trying again — **decided (D-224)**; 3. the language of messages — **decided (D-225)**; 4. the closing — the full list of codes, cases, and a consistency check — **closed (D-226)**. See [Specification](#refusals-and-errors) | — |
-| **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure — **decided (D-228)**; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default — **decided (D-229)**; 4. the address of origin in the technical log; 5. the closing — cases from several domains and a consistency check | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
+| **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure — **decided (D-228)**; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default — **decided (D-229)**; 4. the address of origin in the technical log — **decided (D-230)**; 5. the closing — cases from several domains and a consistency check | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis; *D-226:* **numbering the checks of the format**, which findings at freezing name | — |
 | **E. Observability** | The technical log, health measures, and who sees what | — |
 | **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps | — |
@@ -448,7 +466,7 @@ Gathered for part A when this file was created, so that its discussion starts fr
 | Encryption at rest: the disk encrypted by the operating system, no product added; in transit: encrypted connections between machines and to backups; no encryption per person in v1 | D-42, D-153 | [C1 physical form](3-components/c1-kernel/05-physical-form.md#physical-form), row 8 |
 | Backups copied continuously to a second place, kept at most 30 days | D-153, D-55 | [C1 physical form](3-components/c1-kernel/05-physical-form.md#physical-form), rows 4 – 5 |
 | Every action carries the fingerprint of the one before — a chain, checked on start and on export | D-153 | [C1 physical form](3-components/c1-kernel/05-physical-form.md#physical-form), row 2 |
-| No personal value in technical logs; no fingerprint over a plain personal value | D-42 | [C1 personal data](3-components/c1-kernel/02-boundaries-and-life-cycle.md#personal-data-and-redaction), seam 2 |
+| No personal value in technical logs; no fingerprint over a plain personal value — *D-230:* the address of origin the one exception, 30 days | D-42 | [C1 personal data](3-components/c1-kernel/02-boundaries-and-life-cycle.md#personal-data-and-redaction), seam 2 |
 | Operators have no login in any organisation; to read meaning, a login the organisation grants, short-lived, recorded as facts | D-176, D-178 | [C7](3-components/c7-identity.md#the-life-of-an-identity), point 7 |
 | The vault backed up with the organisation's folder, encrypted by a key of the installation kept apart; tokens kept only as fingerprints; the signing keys of the authorisation server in the vault | D-178 | [C7 closing](3-components/c7-identity.md#closing) |
 | A package from any source enters a local store after three checks; its fingerprint proves it whole — *D-218:* four, with the signature | D-24, D-62, D-163 | [C10](3-components/c10-module-lifecycle.md), [the graph's shape](3-components/c2-model-store/02-shape.md) |

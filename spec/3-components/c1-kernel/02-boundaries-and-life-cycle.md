@@ -57,7 +57,7 @@
 | Seam | Rule |
 |---|---|
 | **1. Values apart from the frame of a fact** | The frame of a fact (entity, property, times, action, order number) and its **value** are kept so that one value can later be made unreadable without touching the frame, the order, or any other fact. Touching a value is allowed only for redaction, never to change what a fact says |
-| **2. No leaks into places that cannot be cleaned** | No value of personal data in technical logs. Any fingerprint that proves the log was not altered is never computed over a plain personal value. Already safe by earlier decisions: projections are rebuilt (D-28), message bodies are not stored (D-22), file contents can be removed from the attachment store (D-34) |
+| **2. No leaks into places that cannot be cleaned** | No value of personal data in technical logs — *D-230:* **the address of origin the one exception**, kept apart, removed after 30 days ([§4](../../4-cross-cutting.md#the-address-of-origin)). Any fingerprint that proves the log was not altered is never computed over a plain personal value. Already safe by earlier decisions: projections are rebuilt (D-28), message bodies are not stored (D-22), file contents can be removed from the attachment store (D-34) |
 | **3. The personal data mark enforced** | Freezing refuses a module whose properties do not each state whether their value is personal data (CONCEPT-20; C10); in a package frozen at another home, a property with no mark is treated as personal (D-165) |
 
 - **Minimal for v1:** no encryption per person. Redaction stays possible by working on the value store alone. *Cost:* when moving to encryption per person later, old backups keep plain values until they expire.
