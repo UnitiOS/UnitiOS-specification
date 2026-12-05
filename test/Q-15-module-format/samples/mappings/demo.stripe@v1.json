@@ -1036,6 +1036,194 @@
         "type": "number"
       }
     },
+    "an_invoice_finalized_by_its_stripe_number": {
+      "domain": "finance",
+      "explanation": "The path is a list of parts: fixed texts, and one property of the invoice, its value put in as one segment.",
+      "facts": {
+        "recorded": "2026-11-01T09:00:00+07:00",
+        "rows": [
+          {
+            "entity": "nusantara",
+            "label": "f1",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Organisation"
+            }
+          },
+          {
+            "entity": "stripe_system",
+            "label": "f2",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "OutsideSystem"
+            }
+          },
+          {
+            "entity": "nusantara",
+            "label": "f3",
+            "property": "payment_system",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "stripe_system"
+            }
+          },
+          {
+            "entity": "nusantara",
+            "label": "f4",
+            "property": "stripe_address",
+            "valid": "2026-10-01",
+            "value": {
+              "text": "https://api.stripe.example"
+            }
+          },
+          {
+            "entity": "budi",
+            "label": "f5",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Customer"
+            }
+          },
+          {
+            "entity": "budi",
+            "label": "f6",
+            "property": "stripe_customer_number",
+            "valid": "2026-10-01",
+            "value": {
+              "text": "cus_77"
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "f7",
+            "property": "type",
+            "valid": "2026-10-20",
+            "value": {
+              "concept": "Invoice"
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "f8",
+            "property": "document_number",
+            "valid": "2026-10-20",
+            "value": {
+              "text": "INV-7"
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "f9",
+            "property": "customer",
+            "valid": "2026-10-20",
+            "value": {
+              "entity": "budi"
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "f10",
+            "property": "seller",
+            "valid": "2026-10-20",
+            "value": {
+              "entity": "nusantara"
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "f11",
+            "property": "total",
+            "valid": "2026-10-20",
+            "value": {
+              "number": "20000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "f12",
+            "property": "stripe_invoice_number",
+            "valid": "2026-10-20",
+            "value": {
+              "text": "in_1Q"
+            }
+          },
+          {
+            "entity": "inv8",
+            "label": "f13",
+            "property": "type",
+            "valid": "2026-10-25",
+            "value": {
+              "concept": "Invoice"
+            }
+          },
+          {
+            "entity": "inv8",
+            "label": "f14",
+            "property": "document_number",
+            "valid": "2026-10-25",
+            "value": {
+              "text": "INV-8"
+            }
+          },
+          {
+            "entity": "inv8",
+            "label": "f15",
+            "property": "customer",
+            "valid": "2026-10-25",
+            "value": {
+              "entity": "budi"
+            }
+          },
+          {
+            "entity": "inv8",
+            "label": "f16",
+            "property": "seller",
+            "valid": "2026-10-25",
+            "value": {
+              "entity": "nusantara"
+            }
+          },
+          {
+            "entity": "inv8",
+            "label": "f17",
+            "property": "total",
+            "valid": "2026-10-25",
+            "value": {
+              "number": "25000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "message_out",
+      "result": {
+        "address": {
+          "text": "https://api.stripe.example/v1/invoices/in_1Q/finalize"
+        },
+        "fields": {
+          "auto_advance": {
+            "yes_no": true
+          }
+        },
+        "system": "stripe_system"
+      },
+      "send": {
+        "about": "inv7",
+        "at": "2026-11-03T09:00:00+07:00",
+        "mapping": "finalize_stripe_invoice"
+      },
+      "title": "The path of the call holds Stripe's number of the invoice",
+      "zone": "+07:00"
+    },
     "an_invoice_sent_to_stripe": {
       "domain": "finance",
       "explanation": "Each field is one property of the invoice, or a fixed value. The amount goes out in cents, worked out by a rule. The address is a setting, with the path of the call after it.",
@@ -1240,6 +1428,188 @@
       "title": "An invoice goes to Stripe",
       "zone": "+07:00"
     },
+    "an_invoice_with_no_stripe_number_is_not_finalized": {
+      "domain": "finance",
+      "explanation": "The property in the path is empty: the call has no address, and the message is not sent.",
+      "facts": {
+        "recorded": "2026-11-01T09:00:00+07:00",
+        "rows": [
+          {
+            "entity": "nusantara",
+            "label": "f1",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Organisation"
+            }
+          },
+          {
+            "entity": "stripe_system",
+            "label": "f2",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "OutsideSystem"
+            }
+          },
+          {
+            "entity": "nusantara",
+            "label": "f3",
+            "property": "payment_system",
+            "valid": "2026-10-01",
+            "value": {
+              "entity": "stripe_system"
+            }
+          },
+          {
+            "entity": "nusantara",
+            "label": "f4",
+            "property": "stripe_address",
+            "valid": "2026-10-01",
+            "value": {
+              "text": "https://api.stripe.example"
+            }
+          },
+          {
+            "entity": "budi",
+            "label": "f5",
+            "property": "type",
+            "valid": "2026-10-01",
+            "value": {
+              "concept": "Customer"
+            }
+          },
+          {
+            "entity": "budi",
+            "label": "f6",
+            "property": "stripe_customer_number",
+            "valid": "2026-10-01",
+            "value": {
+              "text": "cus_77"
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "f7",
+            "property": "type",
+            "valid": "2026-10-20",
+            "value": {
+              "concept": "Invoice"
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "f8",
+            "property": "document_number",
+            "valid": "2026-10-20",
+            "value": {
+              "text": "INV-7"
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "f9",
+            "property": "customer",
+            "valid": "2026-10-20",
+            "value": {
+              "entity": "budi"
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "f10",
+            "property": "seller",
+            "valid": "2026-10-20",
+            "value": {
+              "entity": "nusantara"
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "f11",
+            "property": "total",
+            "valid": "2026-10-20",
+            "value": {
+              "number": "20000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          },
+          {
+            "entity": "inv7",
+            "label": "f12",
+            "property": "stripe_invoice_number",
+            "valid": "2026-10-20",
+            "value": {
+              "text": "in_1Q"
+            }
+          },
+          {
+            "entity": "inv8",
+            "label": "f13",
+            "property": "type",
+            "valid": "2026-10-25",
+            "value": {
+              "concept": "Invoice"
+            }
+          },
+          {
+            "entity": "inv8",
+            "label": "f14",
+            "property": "document_number",
+            "valid": "2026-10-25",
+            "value": {
+              "text": "INV-8"
+            }
+          },
+          {
+            "entity": "inv8",
+            "label": "f15",
+            "property": "customer",
+            "valid": "2026-10-25",
+            "value": {
+              "entity": "budi"
+            }
+          },
+          {
+            "entity": "inv8",
+            "label": "f16",
+            "property": "seller",
+            "valid": "2026-10-25",
+            "value": {
+              "entity": "nusantara"
+            }
+          },
+          {
+            "entity": "inv8",
+            "label": "f17",
+            "property": "total",
+            "valid": "2026-10-25",
+            "value": {
+              "number": "25000",
+              "unit": {
+                "IDR": "1"
+              }
+            }
+          }
+        ]
+      },
+      "form": "example",
+      "kind": "message_out",
+      "result": {
+        "not_sent": {
+          "reason": "no_address"
+        }
+      },
+      "send": {
+        "about": "inv8",
+        "at": "2026-11-03T09:00:00+07:00",
+        "mapping": "finalize_stripe_invoice"
+      },
+      "title": "An invoice Stripe has not numbered is not finalized",
+      "zone": "+07:00"
+    },
     "create_stripe_invoice": {
       "answer": "stripe_invoice_created",
       "channel": "http",
@@ -1302,6 +1672,46 @@
       "type": {
         "type": "text"
       }
+    },
+    "finalize_stripe_invoice": {
+      "channel": "http",
+      "concept": "Invoice",
+      "definition": {
+        "en": "Stripe names the invoice to finalize in the path of the call, by its own number, recorded on our invoice when Stripe answered."
+      },
+      "destination": {
+        "address": "stripe_address",
+        "proof": {
+          "header": "Authorization",
+          "way": "header_key"
+        },
+        "secret": "stripe-key",
+        "system": "payment_system"
+      },
+      "fields": {
+        "auto_advance": {
+          "value": {
+            "yes_no": true
+          }
+        }
+      },
+      "form": "outgoing_mapping",
+      "http": {
+        "body": "form",
+        "key_header": "Idempotency-Key",
+        "method": "POST",
+        "path": [
+          "/v1/invoices/",
+          {
+            "property": "stripe_invoice_number"
+          },
+          "/finalize"
+        ]
+      },
+      "label": {
+        "en": "Finalize a Stripe invoice"
+      },
+      "safe_to_send_again": true
     },
     "invoice": {
       "form": "property",

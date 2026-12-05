@@ -584,11 +584,27 @@ class _Check:
             "method": lambda p, v: self.one_of(p, v, HTTP_METHODS),
             "body": lambda p, v: self.one_of(p, v, HTTP_BODIES),
             "headers": lambda p, v: self.many(p, v, header),
-            "key_header": self.text, "path": self.text}, ("method",))
+            "key_header": self.text, "path": self.call_path}, ("method",))
         if isinstance(x, dict) and x.get("method") == "GET" and "body" in x:
             self.bad(path, "a GET carries no body")
         if isinstance(x, dict) and x.get("method") not in (None, "GET") and "body" not in x:
             self.bad(path, "a call that is not a GET states its body")
+
+    def call_path(self, path, x):
+        """The path of a call (D-209, D-216): a fixed text, or a list of parts,
+        each a fixed text or one property of the concept, its value put in as
+        one segment."""
+        if isinstance(x, str):
+            return self.text(path, x)
+        if not isinstance(x, list) or not x:
+            return self.bad(path, "a path is a text, or a list of parts")
+        for i, part in enumerate(x):
+            if isinstance(part, str):
+                self.text(f"{path}[{i}]", part)
+            else:
+                self.obj(f"{path}[{i}]", part, {"property": self.text}, ("property",))
+        if all(isinstance(part, str) for part in x):
+            self.bad(path, "a path of fixed parts only is written as one text")
 
     def proof(self, path, x):
         """How the call proves who calls (D-209), from a closed list; the

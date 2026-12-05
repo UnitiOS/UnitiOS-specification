@@ -52,6 +52,7 @@ import json
 import random
 import re
 import sys
+import urllib.parse
 from fractions import Fraction
 from pathlib import Path
 
@@ -681,6 +682,28 @@ class Calculator:
                     result[key] = listed if ordered or len(listed) < 2 else ("bag", listed)
             return result
 
+        def call_path(p) -> str:
+            """D-216: a fixed text, or parts - a property's value put in as one
+            segment; an empty one leaves the call with no address."""
+            if isinstance(p, str):
+                return p
+            got = ""
+            for i, part in enumerate(p):
+                if isinstance(part, str):
+                    got += part
+                    continue
+                v = read(entity, part["property"], ["http", "path", str(i)])
+                if v is V.EMPTY:
+                    raise NotSent({"reason": "no_address"})
+                v = out(v, "a part of the path")
+                if "text" in v:
+                    got += urllib.parse.quote(v["text"], safe="")
+                elif "number" in v and re.fullmatch(r"-?[0-9]+", v["number"]):
+                    got += v["number"]
+                else:
+                    raise Problem("a part of the path is a text or a whole number")
+            return got
+
         result = {}
         d = mapping.get("destination", {})
         receiver = None
@@ -703,8 +726,7 @@ class Calculator:
                 raise NotSent({"reason": "no_address"})
             if "text" not in address:
                 raise Problem("the address is a text")
-            path = mapping.get("http", {}).get("path", "")
-            result["address"] = {"text": address["text"] + path}
+            result["address"] = {"text": address["text"] + call_path(mapping.get("http", {}).get("path", ""))}
         result["fields"] = fields(mapping.get("fields", {}), entity)
         return result
 
@@ -917,6 +939,10 @@ FAULTS = [
      _drop(["create_stripe_invoice", "fields", "metadata", "fields", "invoice_number"])),
     (S, "the invoice sent to another path",
      _set(["create_stripe_invoice", "http", "path"], "/v1/customers")),
+    (S, "the path of the call reads our number of the invoice, not Stripe's",
+     _set(["finalize_stripe_invoice", "http", "path", 1, "property"], "document_number")),
+    (S, "the part of the path read from the property left out",
+     _set(["finalize_stripe_invoice", "http", "path"], "/v1/invoices/finalize")),
     (S, "a rule of the content: cents worked out by 0.1, not 0.01", _formula_number("total_in_cents", "0.01", "0.1")),
     (S, "the answer read by no mapping", _drop(["create_stripe_invoice", "answer"])),
     (S, "the answer no longer about the invoice sent: found by a field",
@@ -1148,6 +1174,12 @@ NOT_WELL_FORMED = [
      _example("message_out", '"result":{"not_sent":{"reason":"not_computable"}}')),
     ("\"not sent\" with fields sent",
      _example("message_out", '"result":{"not_sent":{"reason":"no_address"},"fields":{"a":{"text":"x"}}}')),
+    # D-216: the path of a call from a property
+    ("a path of no parts", _out('"channel":"http","http":{"method":"GET","path":[]}')),
+    ("a path of fixed parts only, as a list", _out('"channel":"http","http":{"method":"GET","path":["/a","/b"]}')),
+    ("a part of the path that is a fixed value",
+     _out('"channel":"http","http":{"method":"GET","path":["/a/",{"value":{"text":"b"}}]}')),
+    ("a part of the path that is a number", _out('"channel":"http","http":{"method":"GET","path":["/a/",7]}')),
     ("a recipient and an outside system", _out('"destination":{"recipient":"contact","system":"stripe"}')),
     ("a secret held, not named: an unknown part", _out('"destination":{"key":"sk_live_1"}')),
     ("a field that is a property and a fixed value", _out('"fields":{"a":{"property":"p","value":{"text":"x"}}}')),

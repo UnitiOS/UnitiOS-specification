@@ -394,6 +394,12 @@ class Reading:
                     walk(f["fields"], e, here)
 
         walk(mapping.get("fields", {}), about, [])
+        path = mapping.get("http", {}).get("path", "")
+        for i, part in enumerate(path if isinstance(path, list) else []):
+            if isinstance(part, dict):           # D-216: a property in the path is content
+                self.asked["fields judged"] += 1
+                if not self.judge(reader, now, about, self.property(part["property"]), now, now)[0]:
+                    note(["http", "path", str(i)])
         return closed
 
     def message(self) -> list[str]:
@@ -689,6 +695,11 @@ FAULTS = [
     ("clinic", "the list stated as closed as a whole",
      _set("demo/clinic", ["content", "one_closed_part_in_a_list_stops_the_message", "result", "closed"],
           [["results"]])),
+    # D-216: a property in the path of a call is judged, as a field
+    ("clinic", "the path of the call holds the name on the result",
+     _set("demo/clinic", ["content", "critical_result_notice", "http", "path"], ["/results/", {"property": "patient_label"}])),
+    ("clinic", "the path of the call holds the test",
+     _set("demo/clinic", ["content", "critical_result_notice", "http", "path"], ["/results/", {"property": "test"}])),
     ("clinic", "a field of the message reads another property",
      _set("demo/clinic", ["content", "critical_result_notice", "fields", "patient", "property"], "test")),
     ("pricing", "a field of the quote reads another property",

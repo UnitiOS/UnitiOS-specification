@@ -58,7 +58,7 @@ What is decided here is below. What was already decided of the doors out stays w
 | Body | **JSON**, the default, or **a web form** — Stripe takes a form |
 | Writing values | Text in NFC, as on the way in (D-197); a number from its exact digits, never through a machine fraction; yes or no as `true` or `false`; **a date or an instant in one of the four formats of the way in** — `iso_date`, `iso_instant`, `unix_seconds`, `unix_milliseconds` ([the incoming mapping](c2-model-store/12-module-text-format.md#the-incoming-mapping)) — named per field |
 | Headers | **Fixed headers** written on the mapping — a version of an API — never a secret. **The key of the sending travels in a header the mapping names**, such as `Idempotency-Key` for Stripe, where the recipient recognises one (D-208, point 3) |
-| Address | A base address from a setting (D-81), with the path from the mapping or a property |
+| Address | A base address from a setting (D-81), with the path from the mapping or a property — *written by D-216:* a list of fixed texts and properties of the concept |
 | A redirect | **Not followed**: recorded as "refused by the recipient", with its code (D-197) |
 
 2. **Proving who calls: a closed list of ways**, as mechanism — the mirror of the closed list of the way in ([C7](c7-identity.md#agents-and-outside-systems), D-175). The way a mapping uses is named on it; the secret comes from the vault per kind of kernel (D-57), used for one call and not kept (D-208, point 4).
@@ -312,6 +312,8 @@ So **the assumption of D-26** — that a platform can carry a permission per tas
 Every question left open has the section that will answer it.
 
 **Compared with the plan:** every part A – F and the closing is done. **Decided outside the plan, each named when proposed:** a fixed list in a field (D-212); the pair of actions "release" and "cancel" at the ceiling, and two reasons of "not sent" (D-213); a test kernel's list of addresses (D-213); three read samples moved from e-mail to a call (D-214); the reason "destination refused" (point 1), the reads under a key per workflow (point 3), and the number of a message in a header (point 7). **The doors out are closed** — the last of the ten components.
+
+*(D-216)* **After the closing: the path of a call from a property.** Part B allowed the path of a call to come from a property (D-209), but [the format](c2-model-store/12-module-text-format.md#the-outgoing-mapping) wrote it only as a fixed text — a call naming an object of the outside, such as `/v1/invoices/in_1Q/finalize`, could not be written. Found while recording the closing. **`http.path` is a text, or a list of parts: fixed texts and properties of the concept**, each value put in as one segment. Following what was decided, not a widening: **a property in the path is content**, judged as a field (D-110) — the address itself still not judged (D-184); **empty, the call has no address**, and the message is not sent (D-210). Proved by a mapping and two examples added to the Stripe sample, and by faults planted in the mappings and the read rules; all seven proofs pass. *Not chosen:* the path a fixed text in v1, stated as a limit — almost every outside system names its objects in the path.
 
 ## Open
 

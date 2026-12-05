@@ -792,6 +792,7 @@ An example of the kind `message_in` — decided as "message in → action" (D-81
 | The ceiling per day | `ceiling`, new: the default; the organisation's value is a setting | D-213 |
 | A message not sent | `not_sent` in the result of an example, with its reason | D-210 |
 | The address | **A property of the recipient's entity**; for an outside system, **a setting**, the path of the call after it | D-184, D-210, D-215 |
+| The path of a call | A text, or **a list of parts**: fixed texts and properties of the concept | D-209, D-216 |
 
 | Part | Content | Left out |
 |---|---|---|
@@ -819,7 +820,7 @@ An example of the kind `message_in` — decided as "message in → action" (D-81
 | `body` | `json` or `form`. Not written for `GET`; required otherwise |
 | `headers` | Fixed headers: a list of `name` and `value`, both texts — a header's name is not a key of JSON (principle 8) |
 | `key_header` | **The header that carries the key of the sending** — the identity of the decision to send (D-211). Left out where the recipient recognises no key (D-215) |
-| `path` | A path put after the address |
+| `path` | A path put after the address: **a text**, or, where a part of it is a value, **a list of parts** — each a fixed text, or `{"property": …}`, one property of the concept, recorded or computed (*D-216*). A list holds at least one property; a path of fixed parts only is one text. The value is a text or a whole number, **put in as one segment** — a `/` in it does not make two |
 
 | A field | Content |
 |---|---|
@@ -837,7 +838,8 @@ An example of the kind `message_in` — decided as "message in → action" (D-81
 5. **An e-mail has exactly the fields `subject` and `text`**, both plain text, one recipient (D-209, D-210). **Its text is one value**, judged under its own read rule with the one who receives as reader (D-107): a module that puts a value into a text closes the text where that value would be closed. A message whose parts must be closed one by one goes by a call. *D-215:* **the Studio warns** where a field is computed from a property closed to some readers while its own property is not closed as tightly ([C10](../c10-module-lifecycle.md#quality)).
 6. **A mapping that wakes an agent** is about the concept of tasks: **its fields hold only the identity of the task, its token, and fixed values or settings**; any other property is refused at freezing (D-212).
 7. **A pair of mappings between two Unitis is written once** by the module's author and proved by a pair example (D-210).
-8. **How the content of a call is written** — JSON or a web form; a number as its digits; an instant in the formats of the way in — is mechanism (D-209), not on the card.
+8. **A property in the path of a call is content** (*D-216*): judged as a field, under its own read rule with the one who receives as reader (D-110); closed, the message is not sent, the part named `["http", "path", i]` by its place in the list. **Empty: the call has no address** — the message is not sent, reason `no_address`. Not computable: reason `not_computable`, with the same name. *The address itself is still not judged* (D-184).
+9. **How the content of a call is written** — JSON or a web form; a number as its digits; an instant in the formats of the way in — is mechanism (D-209), not on the card.
 
 ```json
 "create_stripe_invoice": {
@@ -921,7 +923,7 @@ An example of the kind `answer` — decided as "answer → facts" (D-81, D-77): 
 }
 ```
 
-**Its conformance suite:** the six documents of [`samples/mappings/`](../../../test/Q-15-module-format/samples/mappings/demo.wake@v1.json), entering with the form (D-135). **Changed with it:** the e-mails of the samples write `text`, not `body`; three messages of [`samples/read/`](../../../test/Q-15-module-format/samples/read/demo.clinic@v1.json) whose parts are closed one by one go by a call, as rule 5 says. **Run by the stand-in:** the recipient, the address — *D-215:* from the recipient's entity, or a setting with the path —, every field, a list, the token's place, "not sent" for no address, and the number of a message read from a header. **Not run, and waiting for implementation:** sending, the key of the sending, giving up, the ceiling, a test kernel's list, and a field not computable on a sample.
+**Its conformance suite:** the six documents of [`samples/mappings/`](../../../test/Q-15-module-format/samples/mappings/demo.wake@v1.json), entering with the form (D-135). **Changed with it:** the e-mails of the samples write `text`, not `body`; three messages of [`samples/read/`](../../../test/Q-15-module-format/samples/read/demo.clinic@v1.json) whose parts are closed one by one go by a call, as rule 5 says. **Run by the stand-in:** the recipient, the address — *D-215:* from the recipient's entity, or a setting with the path —, *D-216:* a path with a property, judged as a field and empty leaving no address, every field, a list, the token's place, "not sent" for no address, and the number of a message read from a header. **Not run, and waiting for implementation:** sending, the key of the sending, giving up, the ceiling, a test kernel's list, and a field not computable on a sample.
 
 ### The agent workflow
 
