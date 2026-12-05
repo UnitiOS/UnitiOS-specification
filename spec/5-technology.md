@@ -49,6 +49,8 @@
 
 *(D-234)* **Releases** numbered in three parts — fixes, additions, and a first part kept for a removal the system never makes; signed (D-222); what a release may change: [§4](4-cross-cutting.md#the-versions-of-the-system).
 
+*(D-238)* **Watching the installation needs no outside system**: alarms by e-mail from the system itself, a status page or command; **an endpoint of metrics in an open standard format is a choice** for operators with their own tools, never a dependence ([§4](4-cross-cutting.md#what-the-operator-sees)).
+
 ## Open
 
 The five items of the section are decided (D-151); the detail of the API and MCP stays with C6, of tooling with implementation.

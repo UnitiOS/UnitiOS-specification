@@ -607,6 +607,40 @@ The defaults of 1 year and 90 days are Claude's proposals, agreed by Fareza, not
 | 5 | **The organisation does not know the state of the installation** — a copy lagging, an upgrade planned — though it is about their data | 4 |
 | 6 | **Agents as observers** — may an agent read a list of things to handle, to sum it up or help handle it? | 3 |
 
+#### What the operator sees
+
+*(D-238)* Root question: **how does the operator learn that the installation is unwell, without an outside system?** Takes holes 1 (the operator's side), 2, and 3 of [what signals exist](#what-signals-exist). A small installation on its own server must be watched with no monitoring tool installed (D-120, filter 2).
+
+1. **The health of the installation — one fixed list in v1**, each measure with a threshold; **the thresholds are assumptions**, changed by the operator and measured again in the load test:
+
+| Measure | Starting threshold |
+|---|---|
+| The main machine and the standby alive and in step | The alarm already decided (D-154) |
+| **Time since the last backup copied** | 1 hour |
+| **Disk space left** | 15% |
+| **The check of the journal's chain on start**, per organisation | A failure is an alarm |
+| **The queue of the doors out**: the age of the oldest message waiting | 1 hour |
+| **Faults of the system**, per component | Over a threshold, an alarm |
+| **Speed against the targets** ([§6](6-implementation.md#reference-loads)) | Watched |
+| The limit of kept values in memory reached (D-150) | Watched |
+| **A certificate of encrypted connections near its end** | 14 days |
+
+2. **How the operator learns it.** **Two levels**: an **alarm** — act now —, and **watch** — a trend. **Alarms sent by the system itself**, by e-mail to the operator's addresses in the installation's settings; a webhook may be added as a second way. **A status page, or command, on the server** shows every measure. **An endpoint of metrics in an open standard format** for operators with their own tools — **a choice, never a dependence**.
+3. **A chain that fails its check: closed for writing.** It means data damaged or changed outside the system. **That organisation's kernel is closed for writing** until a person decides; reading goes on, marked; the other organisations run on. **Failing closed**: writing on a broken chain would make it worse. How the organisation is told: [step 4](#discussion-plan).
+4. **What the technical log holds.** **One structured line per event**: the time, the component, the kind of event, the code from [the catalogue](#the-catalogue-of-codes) where there is one, the organisation's number, the request's number, the duration, and a level — error, warning, info. **Never a value or meaning**: an organisation is named by its random number, not its name; the address of origin kept apart (D-230). **Every fault of the system is written there**, with its component and request; over a threshold, an alarm.
+
+**Tested on seven cases** (5 Dec 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Backups | The backups' place unreachable for three hours | ✓ An alarm by e-mail — silent before |
+| 2 | Integrity | One organisation's chain fails its check, a disk damaged | ✓ That kernel closed for writing, an alarm; the others run on |
+| 3 | Evaluator | Faults (503) rise for one organisation | ✓ The log names the organisation's number and the code; an alarm; no meaning seen |
+| 4 | A small business | Its own server, no monitoring tool | ✓ The e-mail alarm and the status command are enough |
+| 5 | A large cloud | The operator has its own tools | ✓ The endpoint of metrics |
+| 6 | Certificates | A certificate ends in ten days | ✓ An alarm |
+| 7 | The alarm's way | The operator's mail server is down | ⚠ The status command still shows it; a webhook a second way — stated openly: the way of an alarm can itself fail |
+
 ## Open
 
 No open question with an ID waits here.
@@ -623,7 +657,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 | **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told. *Its steps (D-223):* 1. the inventory and one catalogue of codes — **decided (D-223)**; 2. the shape of the catalogue and trying again — **decided (D-224)**; 3. the language of messages — **decided (D-225)**; 4. the closing — the full list of codes, cases, and a consistency check — **closed (D-226)**. See [Specification](#refusals-and-errors) | — |
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure — **decided (D-228)**; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default — **decided (D-229)**; 4. the address of origin in the technical log — **decided (D-230)**; 5. the closing — cases from several domains and a consistency check — **closed (D-231)**. See [Specification](#personal-data) | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis; *D-226:* **numbering the checks of the format**, which findings at freezing name. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — everything that has a version, and the holes — **decided (D-232)**; 2. the versions of the module text format — how a new version of a form is born, old documents, a system's form taken into the standard, and **numbering the checks** — **decided (D-233)**; 3. the versions of the system — releases and upgrading an installation, the formats of storage and export, the doors for clients, the catalogue of codes — **decided (D-234)**; 4. between Unitis — packages and messages when two Unitis differ in version — **decided (D-235)**; 5. the closing — cases from several domains and a consistency check — **closed (D-236)**; see [Specification](#versions). The compatibility promise of the standard ([decision 0059](../../uniti-standard/decisions/0059-compatibility-promise.md)) the starting point | — |
-| **E. Observability** | The technical log, health measures, and who sees what. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every signal that exists, who receives what, and the holes — **decided (D-237)**; 2. what the operator sees — the health of the installation, alarms, the technical log, and **the faults of the system** (from D-223); 3. what the organisation sees — whether the lists spread across components need one place, and who is told; 4. the boundary between the two — signals that cross it without opening meaning to the operator; 5. the closing — cases from several domains and a consistency check | D-223: who receives a fault of the system |
+| **E. Observability** | The technical log, health measures, and who sees what. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every signal that exists, who receives what, and the holes — **decided (D-237)**; 2. what the operator sees — the health of the installation, alarms, the technical log, and **the faults of the system** (from D-223) — **decided (D-238)**; 3. what the organisation sees — whether the lists spread across components need one place, and who is told; 4. the boundary between the two — signals that cross it without opening meaning to the operator; 5. the closing — cases from several domains and a consistency check | D-223: who receives a fault of the system |
 | **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps | — |
 | **Closing** | A blind paper test and a consistency check | — |
 
