@@ -91,7 +91,7 @@ Tested on five cases (1 Nov 2026): Nusantara's first application (the birth pack
 
 1. **Content:** the configuration layer — System, Permissions, Approvals and proposals, Documents, mandatory quality rules, meta vocabulary, units, parties (D-85) — and the capability layer — Studio, calculation library, items and payments, the mapping "e-mail a person" (D-86).
 2. **The birth action of a main kernel** installs the birth package as the first application, planned by C10 as every installation (D-163); records the organisation itself and its time zone; records the founder as a *Person* and administrator, whose login C7 maps to that entity; and records the defaults of the settings of the modules installed (D-79). Quality rules and default read rules come as module content; nothing is recorded for them. The two exceptions of the birth action stay (D-41).
-3. **Versions:** new organisations are born with the latest version; an existing organisation never changes because of a new version (I-A11) and moves when it chooses. *Assumption (a procedure, I-S4):* a release of the mechanisms runs with every version of the configuration modules still installed; a feature needing a newer version stays off in a kernel until it installs that version.
+3. **Versions:** new organisations are born with the latest version; an existing organisation never changes because of a new version (I-A11) and moves when it chooses. *D-234: no longer an assumption — a rule* ([§4](../../4-cross-cutting.md#the-versions-of-the-system)): a release of the mechanisms runs with every version of the configuration modules still installed; a feature needing a newer version stays off in a kernel until it installs that version.
 4. **Per kind of kernel** (D-40):
 
 | Kind | Birth |
