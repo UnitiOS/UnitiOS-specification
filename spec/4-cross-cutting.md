@@ -721,6 +721,36 @@ The defaults of 1 year and 90 days are Claude's proposals, agreed by Fareza, not
 
 **Compared with the plan:** the four steps within it (D-237 – D-240). **Changes named openly:** writing opens again only when the chain passes, not when a person decides (D-240, changing D-238). **Widenings named openly:** the code `writing_closed` and the door "the state of the installation" (D-240); the kind of action "operator's notice" (D-241). **Part E closed.**
 
+### Performance targets
+
+#### What targets exist
+
+*(D-242)* Root question: **which paths have a target, which do not, and what is still at risk?** Gathered from [§6](6-implementation.md#targets-and-failure-criteria) and the components. Not new rules; every target is written in §6 ([plan](#discussion-plan)), the holes handed to step 2.
+
+**Decided and in step:**
+
+| What | Where |
+|---|---|
+| The reference loads — a small organisation, Nusantara, the insurer, 1,000 organisations on one infrastructure | [§6](6-implementation.md#reference-loads) (D-114) |
+| The targets per path **of the core** — the kernel, the write gate, the evaluator —, three outcomes, growth, ten failure criteria | [§6](6-implementation.md#targets-and-failure-criteria) (D-115) |
+| The read gate: within the targets for reading, met only once measured in the load test | [C12](3-components/c12-read-gate.md#speed) (D-134, D-185) |
+| The doors out: at most 5 seconds behind, measured on our side only | [C11](3-components/c11-doors-out.md#limits-and-kinds-of-kernel) (D-213) |
+| The thresholds of the operator's health — a backup 1 hour, the queue 1 hour, speed watched | [What the operator sees](#what-the-operator-sees) (D-238): an alarm far past a target, so in step |
+
+**Risks still open, each with its trigger** ([C1 closing](3-components/c1-kernel/06-closing.md)): Nusantara's heavy report, 66 – 74 s against 10 s (D-148); writing one after another in little memory, 42 actions a second (D-150); the insurer's valuation, about 1.4 – 5.8 hours against 1 hour (D-147); the reliability of stack B, designed on paper (D-153, D-154). **Numbers left to implementation**, as decided: the limit "too costly", when hot items are queued, what counts as cheap. Not reopened.
+
+**Holes found** — paths of the components designed since D-115 with no target:
+
+| # | Path | Why it matters |
+|---|---|---|
+| 1 | **One whole request at the doors in**, with identity's check and the read gate | A person's limit is 1 second, the core given about 200 ms (§6); the rest is unguarded |
+| 2 | **A reaction** — from its condition becoming yes, or a tick of the clock, to its action recorded | No promise how soon a reminder fires |
+| 3 | **Waking an agent** — from the firing to the agent called, on our side only | No promise |
+| 4 | **A message from outside** — the time until its sender is answered | A sender sends again when the answer is slow |
+| 5 | **Installing a module version in a large organisation** — the behaviour-change report over 3 million policies, the cut | Possibly heavy, with no bound |
+| 6 | **Erasing a person's data, exporting, relocating, restoring from a backup** | No bound |
+| 7 | **The chain checked on start, on a very large journal** (D-153) | **May collide** with "recovery after a machine fails ≤ 15 minutes" (D-115): a full check of years of the insurer's journal may take longer. Taken first in step 2 |
+
 ## Open
 
 No open question with an ID waits here.
@@ -738,7 +768,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure — **decided (D-228)**; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default — **decided (D-229)**; 4. the address of origin in the technical log — **decided (D-230)**; 5. the closing — cases from several domains and a consistency check — **closed (D-231)**. See [Specification](#personal-data) | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis; *D-226:* **numbering the checks of the format**, which findings at freezing name. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — everything that has a version, and the holes — **decided (D-232)**; 2. the versions of the module text format — how a new version of a form is born, old documents, a system's form taken into the standard, and **numbering the checks** — **decided (D-233)**; 3. the versions of the system — releases and upgrading an installation, the formats of storage and export, the doors for clients, the catalogue of codes — **decided (D-234)**; 4. between Unitis — packages and messages when two Unitis differ in version — **decided (D-235)**; 5. the closing — cases from several domains and a consistency check — **closed (D-236)**; see [Specification](#versions). The compatibility promise of the standard ([decision 0059](../../uniti-standard/decisions/0059-compatibility-promise.md)) the starting point | — |
 | **E. Observability** | The technical log, health measures, and who sees what. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every signal that exists, who receives what, and the holes — **decided (D-237)**; 2. what the operator sees — the health of the installation, alarms, the technical log, and **the faults of the system** (from D-223) — **decided (D-238)**; 3. what the organisation sees — whether the lists spread across components need one place, and who is told — **decided (D-239)**; 4. the boundary between the two — signals that cross it without opening meaning to the operator — **decided (D-240)**; 5. the closing — cases from several domains and a consistency check — **closed (D-241)**; see [Specification](#observability) | D-223: who receives a fault of the system |
-| **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every target decided, in §6 and in the components, the paths of the components designed since with no target, and the risks still open; 2. targets for the paths with none — only where needed, every number an assumption measured in the load test; 3. the closing — cases from several domains and a consistency check. **Every target is written in [§6](6-implementation.md#targets-and-failure-criteria)**, in its tables — one fact, one place; this part holds the inventory and the closing, and points there | — |
+| **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every target decided, in §6 and in the components, the paths of the components designed since with no target, and the risks still open — **decided (D-242)**; 2. targets for the paths with none — only where needed, every number an assumption measured in the load test; 3. the closing — cases from several domains and a consistency check. **Every target is written in [§6](6-implementation.md#targets-and-failure-criteria)**, in its tables — one fact, one place; this part holds the inventory and the closing, and points there | — |
 | **Closing** | A blind paper test and a consistency check | — |
 
 **Boundary:** this section decides what crosses components; it does not reopen a component's decision unless a part names it openly as a change.
