@@ -433,6 +433,27 @@ The defaults of 1 year and 90 days are Claude's proposals, agreed by Fareza, not
 | 4 | Identity | Failed passkeys keep a login with an address; the person asks for erasure | ✓ Not reached by erasure; gone within 30 days — stated openly, as backups |
 | 5 | Access | A person asks for "all data about me" | ✓ The technical log not included — stated openly: the operator's record, short-lived |
 
+#### Closing of part C
+
+*(D-231)*
+
+1. **The written form of the hold:** a form of the system's own, `hold` — its concept, the properties held, a formula giving the date, and a reason; checked at freezing; **not computable means held**; see [the format](3-components/c2-model-store/12-module-text-format.md#the-hold-for-a-duty-of-law).
+2. **A redacted value is read as "redacted" at every *R***, also at one before the redaction. The standard reads at *R* only the facts recorded by *R* (`form/01` §2.5), so its reference calculator returns the value when asked before the redaction, while FACT-25 says it must not be readable by anyone. **FACT-25 first**: the system destroys the value, and a trace rebuilt shows "redacted" ([C3](3-components/c3-evaluator.md)). No conformance case holds a redaction, so none fails. A hole of the standard (CF-53).
+3. **The consistency check:** one stale text fixed — the write gate's limit on the keys of rejected attempts, no longer a limit (D-229); the other texts on personal data aligned at each step.
+
+**Tested on six cases** (5 Dec 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | **Conformance** (clinic, 07) | A module of the standard with no personal mark enters as a package; a patient erased | ✓ Its properties treated as personal (D-165), so erasure reaches them; conformance results unchanged |
+| 2 | Insurance | An insured person erased: claims held by law, data sent to a hospital | ✓ One page: the groups, what is held, the recipients; when the hold ends, the default reaction proposes the rest |
+| 3 | Finance | A report of last year computed again after an erasure | ⚠ Found: the reading at an earlier *R* — point 2 |
+| 4 | Agents | An agent asked to erase a customer | ✓ Refused (`redaction_not_present`); it may propose, a person present confirms |
+| 5 | Tax | A hold's formula not computable — the invoice's date empty | ✓ Held, its reason on the page |
+| 6 | Scenario | A scenario read after a value of the main kernel is redacted | ✓ "Redacted": a scenario is a layer over the main kernel (D-88) |
+
+**Compared with the plan:** the four steps within it (D-227 – D-230). **Changes named openly:** the record of releases kept at erasure (D-228, changes D-186); the address of origin in the technical log (D-230, changes D-42). **Widenings named openly:** the kind of action "give a person their data", the code `held_by_law`, and the form `hold`. **Part C closed.**
+
 ## Open
 
 No open question with an ID waits here.
@@ -447,7 +468,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 |---|---|---|
 | **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers — **decided (D-219)**; 4. watching attacks — failed passkeys and signatures, the technical log — **decided (D-220)**; 5. telling "not there" from "closed" — **decided (D-221)**; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)* — **decided (D-222)**. **Closed (D-222)**; see [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
 | **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told. *Its steps (D-223):* 1. the inventory and one catalogue of codes — **decided (D-223)**; 2. the shape of the catalogue and trying again — **decided (D-224)**; 3. the language of messages — **decided (D-225)**; 4. the closing — the full list of codes, cases, and a consistency check — **closed (D-226)**. See [Specification](#refusals-and-errors) | — |
-| **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure — **decided (D-228)**; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default — **decided (D-229)**; 4. the address of origin in the technical log — **decided (D-230)**; 5. the closing — cases from several domains and a consistency check | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
+| **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure — **decided (D-228)**; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default — **decided (D-229)**; 4. the address of origin in the technical log — **decided (D-230)**; 5. the closing — cases from several domains and a consistency check — **closed (D-231)**. See [Specification](#personal-data) | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis; *D-226:* **numbering the checks of the format**, which findings at freezing name | — |
 | **E. Observability** | The technical log, health measures, and who sees what | — |
 | **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps | — |
@@ -472,10 +493,6 @@ Gathered for part A when this file was created, so that its discussion starts fr
 | A package from any source enters a local store after three checks; its fingerprint proves it whole — *D-218:* four, with the signature | D-24, D-62, D-163 | [C10](3-components/c10-module-lifecycle.md), [the graph's shape](3-components/c2-model-store/02-shape.md) |
 | A failed passkey slowed, never locked; a false signature counted per address of origin; a sender never switched off automatically; every failure in the technical log | D-199 | [C6 limits](3-components/c6-doors-in.md#limits-of-mechanism) |
 | Only encrypted connections out, with a valid certificate; addresses inside the server's own network refused, opened only by the operator | D-209 | [C11 channels](3-components/c11-doors-out.md#channels-and-the-shape-of-a-call) |
-
-### For the closing of part C
-
-- *From D-228:* the written form of **the hold for a duty of law** in the [module text format](3-components/c2-model-store/12-module-text-format.md) — a mark on a personal property, with a formula giving the date.
 
 ### Handed over by the components
 

@@ -197,7 +197,7 @@
 | f | An action "not tried" uses no key; it may be sent again with the same key (D-93) | It is no attempt |
 | g | Keys are kept with the action **and with the rejection record**, and looked up in both | A crash after storing still gives the first result |
 
-**Limit stated openly:** if rejection records later get a retention period (D-28), the keys of rejected attempts go with them.
+~~**Limit stated openly:** if rejection records later get a retention period (D-28), the keys of rejected attempts go with them.~~ *D-231:* no longer a limit — a rejection record is never removed whole, only its personal values (D-229), so its key stays.
 
 **Tested on six cases** (3 Nov 2026), chosen before the test:
 

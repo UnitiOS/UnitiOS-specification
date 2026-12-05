@@ -9,7 +9,7 @@
 | Part | Where |
 |---|---|
 | **The base** — principles, the document, values, cards, formulas, examples, one writing and the fingerprint: everything the standard's forms need | **Here** |
-| **The seven forms of the system** — the mark for settings, the kind of action, the extensions of the rule language, the reaction, the mappings, the read rule, the agent workflow | **The first three: here**, [below](#three-of-the-systems-forms), since the paper test across the main paths (D-161); **the read rule: here**, [below](#the-read-rule), with the read gate (D-181); **the reaction: here**, [below](#the-reaction), with reactions and clock (D-193); **the incoming mapping and the agent workflow: here**, [below](#the-incoming-mapping), with the doors in (D-206). **the outgoing mapping: here**, [below](#the-outgoing-mapping), with the doors out (D-214) |
+| **The seven forms of the system** — the mark for settings, the kind of action, the extensions of the rule language, the reaction, the mappings, the read rule, the agent workflow | **The first three: here**, [below](#three-of-the-systems-forms), since the paper test across the main paths (D-161); **the read rule: here**, [below](#the-read-rule), with the read gate (D-181); **the reaction: here**, [below](#the-reaction), with reactions and clock (D-193); **the incoming mapping and the agent workflow: here**, [below](#the-incoming-mapping), with the doors in (D-206). **the outgoing mapping: here**, [below](#the-outgoing-mapping), with the doors out (D-214); *D-231:* **an eighth, the hold for a duty of law: here**, [below](#the-hold-for-a-duty-of-law), with personal data ([§4](../../4-cross-cutting.md#closing-of-part-c)) |
 | **Its conformance suite** | The standard's forms: the standard's conformance cases. The system's forms: the example documents of the check, entering with their forms (D-135) |
 
 Where this file and the draft differ, this file wins.
@@ -80,6 +80,7 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `read_rule` | The system's. See [below](#the-read-rule) |
 | `reading` | *D-198:* the system's — **the named reading**: `parameters`, `formula` (a collection of rows), `columns`, `order`, `work_list`; no read rule of its own. See [C6](../c6-doors-in.md#reading-out) |
 | `agent_workflow` | The system's. See [below](#the-agent-workflow) |
+| `hold` | *D-231:* the system's — `concept`, `properties`, `until` (a formula giving a date), `reason` (by language). See [below](#the-hold-for-a-duty-of-law) |
 
 **The letters of a name** are the standard's, by the kind of the card (`form/02` §2.4, ADDRESS-2): a concept and a choice list start with a capital, then letters and digits; a property, a choice, a calculation rule, and an example are written in small letters, digits, and underscores, starting with a letter; a choice of a code list is its code, letters and digits. A name that breaks them is refused. *(Added 18 Nov 2026, D-137: missing from the draft, found by the small compiler.)* The names of the system's cards are not the standard's to rule; the draft sets none.
 
@@ -1020,6 +1021,28 @@ An example of the kind `agent` — decided as "starting facts, a workflow, a tas
 ```
 
 **Known debt:** the samples in [`samples/workflows/`](../../../test/Q-15-module-format/samples/workflows/demo.purchasing@v1.json) and their proofs ([`tool/workflows.py`](../../../test/Q-15-module-format/tool/workflows.py)) know neither `beyond_subject`, `outside_subject`, nor `not_there`; they are brought in line when the gates are built.
+
+### The hold for a duty of law
+
+*(D-231)* The written form of the hold decided by D-228 ([§4](../../4-cross-cutting.md#the-rights-of-the-person-the-data-is-about), point 2). **A form of its own**, as a constraint is — not a mark on a property card, since a property card is not tied to one concept, and the date needs an entity.
+
+```json
+{"form": "hold",
+ "concept": "Customer",
+ "properties": ["name", "tax_number"],
+ "until": "<a formula over the entity giving a date: the date of its last invoice + 10 years>",
+ "reason": {"id": "UU Perpajakan: faktur disimpan 10 tahun",
+            "en": "Tax law: invoices kept 10 years"}}
+```
+
+| Part | Meaning |
+|---|---|
+| `concept` | The concept whose entities the hold reads |
+| `properties` | The properties held — **each marked personal**, since a redaction reaches only those (FACT-23) |
+| `until` | A formula over the entity, giving a date; **while the date has not come, the write gate refuses a redaction** of those values (`held_by_law`) |
+| `reason` | Why, by language — shown on the confirmation page of an erasure |
+
+**Checks at freezing** (compiling): the concept exists; every property named applies to it and is marked personal; the formula gives a date. **When the formula is not computable, the values are held**, its reason shown on the page: holding can be undone later, erasing cannot. **A hold may name another owner's property**: a duty of law is the organisation's. Several holds on one value: the latest date holds.
 
 ### One writing, and the fingerprint
 
