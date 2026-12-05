@@ -568,6 +568,45 @@ The defaults of 1 year and 90 days are Claude's proposals, agreed by Fareza, not
 
 **Compared with the plan:** the four steps within it (D-232 – D-235), and the numbering D-226 handed here. **Changes named openly:** the assumption of D-88 made a rule (D-234). **Widenings named openly:** the code `form_version_unknown` (D-235). **Part D closed.**
 
+### Observability
+
+#### What signals exist
+
+*(D-237)* Root question: **what happens inside the system, who needs to know, and through what?** Gathered from every component. Not new rules; the holes are handed to steps 2 – 4 of [part E](#discussion-plan).
+
+**The operator's side:**
+
+| Signal | Decided |
+|---|---|
+| The technical log: no personal value but the address of origin (30 days); removed after 90 days | D-42, D-229, D-230 |
+| The operator told of floods and of limits reached per address | D-220 |
+| **An alarm when the main machine fails**; a person switches to the standby with one command | D-154 |
+| The operator sets the thresholds of summaries, the limits of the doors out, and opens a destination refused | D-209, D-213, D-220 |
+
+**The organisation's side:**
+
+| Signal | Who | Decided |
+|---|---|---|
+| **A person's list of things to handle**: "told" means on it, grouped per reaction and cause with a count — failures of reactions and of sending among them | The responsible person of a module; the administrators when that login has ended | D-190, D-211 |
+| Summaries of attacks, as facts, e-mailed by a default reaction | The administrators | D-220 |
+| The health measures of modules (eleven) | Those using the Studio | D-166 |
+| The list of conditions that cannot be computed | Through the evaluator | D-104, D-109 |
+| The list of firings set off by knowledge later corrected | The responsible person | D-192 |
+| The behaviour-change report before installing | The installer | D-23 |
+| The record of releases of personal values | The administrators | D-186 |
+| An operator's raw access to the organisation's folder | The administrators, as a summary | D-219 |
+
+**Holes found**, and the step that takes each:
+
+| # | Hole | Step |
+|---|---|---|
+| 1 | **A fault of the system has no receiver** — a 503, the evaluator unable to finish, **the journal's chain failing its check on start** (D-153) | 2 (the operator's side), 4 (the organisation's) |
+| 2 | **The health of the installation has one alarm only** — none for the copy lagging, backups failing to be copied, a disk nearly full, the queue of the doors out growing, or speed against its targets | 2 |
+| 3 | **What the technical log holds is not decided** — only what it must not | 2 |
+| 4 | **The organisation's signals are spread** — the list of things to handle, summaries by e-mail, health in the Studio, conditions not computable elsewhere: must all end on one list? | 3 |
+| 5 | **The organisation does not know the state of the installation** — a copy lagging, an upgrade planned — though it is about their data | 4 |
+| 6 | **Agents as observers** — may an agent read a list of things to handle, to sum it up or help handle it? | 3 |
+
 ## Open
 
 No open question with an ID waits here.
@@ -584,7 +623,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 | **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told. *Its steps (D-223):* 1. the inventory and one catalogue of codes — **decided (D-223)**; 2. the shape of the catalogue and trying again — **decided (D-224)**; 3. the language of messages — **decided (D-225)**; 4. the closing — the full list of codes, cases, and a consistency check — **closed (D-226)**. See [Specification](#refusals-and-errors) | — |
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure — **decided (D-228)**; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default — **decided (D-229)**; 4. the address of origin in the technical log — **decided (D-230)**; 5. the closing — cases from several domains and a consistency check — **closed (D-231)**. See [Specification](#personal-data) | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis; *D-226:* **numbering the checks of the format**, which findings at freezing name. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — everything that has a version, and the holes — **decided (D-232)**; 2. the versions of the module text format — how a new version of a form is born, old documents, a system's form taken into the standard, and **numbering the checks** — **decided (D-233)**; 3. the versions of the system — releases and upgrading an installation, the formats of storage and export, the doors for clients, the catalogue of codes — **decided (D-234)**; 4. between Unitis — packages and messages when two Unitis differ in version — **decided (D-235)**; 5. the closing — cases from several domains and a consistency check — **closed (D-236)**; see [Specification](#versions). The compatibility promise of the standard ([decision 0059](../../uniti-standard/decisions/0059-compatibility-promise.md)) the starting point | — |
-| **E. Observability** | The technical log, health measures, and who sees what. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every signal that exists, who receives what, and the holes; 2. what the operator sees — the health of the installation, alarms, the technical log, and **the faults of the system** (from D-223); 3. what the organisation sees — whether the lists spread across components need one place, and who is told; 4. the boundary between the two — signals that cross it without opening meaning to the operator; 5. the closing — cases from several domains and a consistency check | D-223: who receives a fault of the system |
+| **E. Observability** | The technical log, health measures, and who sees what. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every signal that exists, who receives what, and the holes — **decided (D-237)**; 2. what the operator sees — the health of the installation, alarms, the technical log, and **the faults of the system** (from D-223); 3. what the organisation sees — whether the lists spread across components need one place, and who is told; 4. the boundary between the two — signals that cross it without opening meaning to the operator; 5. the closing — cases from several domains and a consistency check | D-223: who receives a fault of the system |
 | **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps | — |
 | **Closing** | A blind paper test and a consistency check | — |
 
