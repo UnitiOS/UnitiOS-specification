@@ -43,6 +43,8 @@ Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_
 
 **A form used is a form stated.** A document that holds a card of a form, "applies to", the mark for settings, an example that names a kind of action, an example of the kind `react`, an example of a message, an example of the kind `sees`, a message with closed parts, or an example of the kind `agent`, without stating that form, is refused. So is a form or a version the reader does not know: it is never guessed.
 
+*(D-233)* **Versions of forms** ([§4](../../4-cross-cutting.md#the-versions-of-the-module-text-format)): every change of what is written in a form is a new version number; old documents read for ever by their own readers; the Studio and agents write the newest; **a form taken into the standard enters as the next version of the same name**, a table of sources naming where each version comes from; **the rules of a module mean what the version of the standard its form versions name means**. **The checks of the format are named by form and number** — `reaction.3` — never reused, never renumbered.
+
 ### Values
 
 A value is an object with exactly one kind.
