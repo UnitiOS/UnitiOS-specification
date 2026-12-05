@@ -190,7 +190,7 @@ Root question: **when something does not succeed, what does whoever caused it le
 | `after_change` | The sender must change something first | A constraint failed; a wrong form; too large; a question too heavy |
 | `person_needed` | Nothing the sender changes will help; a person must act | An approval missing; an agent's workflow limit; closed to you; outcome unknown |
 
-3. **Every reason carries its own mark; an answer as a whole carries the heaviest**, in the order `as_is`, `after_wait`, `after_change`, `person_needed` — so an agent knows at once whether to try again alone or stop and hand it to a person.
+3. **Every reason carries its own mark; an answer as a whole carries the heaviest**, in the order `as_is`, `after_wait`, `after_change`, `person_needed` — so an agent knows at once whether to try again alone or stop and hand it to a person. *Made precise by D-226:* **the heaviest holds within one answer that does not succeed** — one action rejected with several reasons, one freezing with several findings; **a reading carries its marks per cell**, with no mark for the whole, since it succeeded; **a request of several actions carries them per action**.
 4. **The full list of codes is written at the closing of part B**, from the inventory, reviewed by Fareza in the file, and tested in the blind paper test.
 
 #### The language of messages
@@ -201,6 +201,121 @@ Root question: **when something does not succeed, what does whoever caused it le
 2. **A module's message not in that language:** a language it has is shown, **its language always marked** — never an empty message in silence.
 3. **For an agent, the code is what counts**; the text follows the language of the person it acts for.
 4. **The system's own texts** — the meanings of codes, the sentence shapes of explanations, the confirmation page: **the codes and their meanings stay the system's; their translations are content**, labels per language in the base module System. **v1 brings Indonesian and English**; a new language is added with no code. **A check at every build: every code of the catalogue has its text in Indonesian and English.** *Not chosen:* translations inside the program — a new language would wait for a release of the system.
+
+#### The catalogue of codes
+
+*(D-226)* Written from [the inventory](#the-inventory-and-one-catalogue-of-codes), in [its shape](#the-shape-of-the-catalogue-and-trying-again). **One code, one meaning**: a code with the same meaning in two families is one code. **The names already in use are kept** — among them the closed list of fence reasons in [the format's agent examples](3-components/c2-model-store/12-module-text-format.md) (D-137, D-201, D-207). Trying again: `as_is`, `after_wait`, `after_change`, `person_needed`. **Only answers to a caller and recorded results are in it**; an error between two components — the kernel refusing an order number the write gate expected, a machine coming back with a lower term number (D-154) — is not.
+
+**At the door, and the system** (families 1, 3, 4)
+
+| Code | Family | Component | Meaning | Try again |
+|---|---|---|---|---|
+| `not_recognised` | 1 | C7, C6 | No valid login, token, key, signature, or invitation; a token of another organisation; a task's token ended. HTTP 401 | `person_needed` |
+| `person_door_only` | 1 | C7, C6 | A door for persons only — "check only" — called by a client that is not a person's own application (D-173) | `person_needed` |
+| `slowed` | 1 | C7, C6 | A passkey failed; the wait grows per login and per address of origin (D-199) | `after_wait` |
+| `rate_limit` | 1 | C6 | A count over its limit — requests, attempts to write, the load of questions, the waiting room. HTTP 429, with *N* seconds | `after_wait` |
+| `held_back` | 1 | C6 | Writing held back after attempts rejected again and again (D-199) | `after_wait` |
+| `too_large` | 1 | C6 | A body, a file, the facts of one action, or a message from outside over its size. HTTP 413 | `after_change` |
+| `not_readable` | 1 | C6 | The envelope cannot be parsed; a door that does not exist; no request key. HTTP 400 | `after_change` |
+| `key_reused` | 1 | C6, C4 | A request key, or the number of a message from outside, used again with other content (D-97, D-207). HTTP 409 | `after_change` |
+| `not_tried` | 3 | C4 | Not tried, since an action before it in the request was rejected under "stop" (D-93) | `as_is` |
+| `system_error` | 4 | C3, C4 | A fault of the system; nothing recorded (D-102). HTTP 503 | `as_is` |
+
+**The write gate's own checks** (family 2) — beside a constraint's address and the standard's rule ID (D-98). The limits are one list for workflows and advance approvals alike (D-95).
+
+| Code | Stage | Meaning | Try again |
+|---|---|---|---|
+| `unknown_action_kind` | 3 | The kind of action named does not exist in the module set | `after_change` |
+| `action_not_fitting_kind` | 3 | The action does not fit its kind, or holds steps beyond its procedure (D-159) | `after_change` |
+| `file_not_uploaded` | 3 | An attachment not uploaded by this actor within the waiting time (D-196) | `after_change` |
+| `no_right_add_facts` | 3 | An action with no kind, from someone without "may add facts directly" (D-196) | `person_needed` |
+| `not_in_may_do` | 3 | A kind of action not in the workflow's "may do" (D-83) | `person_needed` |
+| `proposal_only` | 3 | A kind the workflow may only propose, called directly (D-83) | `after_change` |
+| `own_setting` | 3 | An agent changing, or proposing to change, its own workflow's settings (D-83, D-207) | `person_needed` |
+| `setting_not_named` | 3 | A setting the workflow does not name (D-79) | `person_needed` |
+| `outside_subject` | 3 | An entity outside the subject of the task, where the workflow limits to it (D-159) | `person_needed` |
+| `not_there` | 3 | An entity not there for an agent — closed, or not existing (D-207). `after_change`, since `person_needed` would tell "closed" | `after_change` |
+| `task_life` | 3 | The task has ended (D-95, D-215) | `person_needed` |
+| `actions_per_task` | 3 | The limit of actions per task | `person_needed` |
+| `actions_per_period` | 3 | The limit of actions per period across a workflow's tasks (D-95); also a firing not carried out, "limit reached" (D-191) | `person_needed` |
+| `value_per_action` | 3 | The limit of value of one action | `person_needed` |
+| `total_per_task` | 3 | The limit of total value per task | `person_needed` |
+| `only_for` | 3 | An entity the limit "only for these entities" does not name | `person_needed` |
+| `approval_through_agent_door` | 3 | An approval sent through an agent's door (D-26) | `person_needed` |
+| `reference_broken` | 4 | A type correction leaves a reference broken (D-56) | `after_change` |
+| `approval_missing` | 6 | No approval, or not by the approver named from their own door, or withdrawn, or expired (D-94) | `person_needed` |
+| `type_still_used` | special | Retracting a type while a reference or another fact of the entity stays (D-96) | `after_change` |
+| `not_previous_value` | special | "Restore the previous value" with a value other than the one before (D-76) | `after_change` |
+| `redaction_not_present` | special | A redaction not by a person present (D-55) | `person_needed` |
+| `cut_overtaken` | special | Another cut has entered since this cut was prepared (D-96) | `after_change` |
+
+**Identity, readings, the clock, sending, reactions** (families 1, 2, 5 – 7)
+
+| Code | Family | Component | Meaning | Try again |
+|---|---|---|---|---|
+| `confirmation_closed` | 1 | C7 | A confirmation refused: a part of what is confirmed is closed to the person (D-178) | `person_needed` |
+| `not_computable` | 5, 6 | C3, C11 | A value not computable, with the standard's reason (CALC-28 – CALC-30); a field of a message so | `person_needed` |
+| `closed` | 5, 6 | C12 | Closed to the reader, or to the one who receives a message (D-184) | `person_needed` |
+| `too_costly` | 5 | C3 | Not answered: over the limit on cost of a free question or an ad hoc report (D-102) | `after_change` |
+| `closed_while_computing` | 5 | C3, C12 | Not answered: a cell whose computing used something closed to the asker (D-102, D-107) | `person_needed` |
+| `draft_hole` | 5 | C3 | Not answered: a value of a draft whose formula has a hole, the hole named (D-105) | `after_change` |
+| `time_in_future` | 5 | C3 | A question asked at a position after the present (D-101) | `after_change` |
+| `clock_backwards` | 2 | C5 | A scenario's clock moved back (D-188) | `after_change` |
+| `gave_up` | 6 | C11 | Failed: given up after 24 hours of trying (D-211, D-215) | `person_needed` |
+| `secret_missing` | 6 | C11, C7 | Failed: a secret missing or wrong (D-57, D-177) | `person_needed` |
+| `destination_refused` | 6 | C11 | Failed: the destination is refused, never tried (D-215) | `person_needed` |
+| `refused_by_recipient` | 6 | C11 | The recipient refused it — HTTP 4xx other than 429, a redirect, SMTP 5xx (D-211) | `person_needed` |
+| `outcome_unknown` | 6 | C11 | It may or may not have arrived, and is not safe to send again (D-208) | `person_needed` |
+| `no_address` | 6 | C11 | Not sent: the recipient has no address (D-210) | `person_needed` |
+| `ceiling_reached` | 6 | C11 | Not sent: cancelled at the ceiling of the mapping per day (D-213) | `person_needed` |
+| `test_kernel_address` | 6 | C11 | Not sent: an address not on the test kernel's list (D-213) | `person_needed` |
+| `paused` | 7 | C5 | Not carried out: the module's reactions and workflows are paused (D-192) | `person_needed` |
+
+**The results of sending keep their names** (D-208, D-210, D-215): `sent`; `failed`, its reason `gave_up`, `secret_missing`, or `destination_refused`; `refused_by_recipient`; `outcome_unknown`; `not_sent`, its reason `not_computable`, `no_address`, `ceiling_reached`, or `test_kernel_address`; and `closed`.
+
+**The module lifecycle** (family 8)
+
+| Code | Meaning | Try again |
+|---|---|---|
+| `refused_at_freezing` | Freezing refused; **every finding names its source** — the standard's rule ID, a mandatory quality rule's address, **the number of a check of the format** (numbered in part D), or a code of the lifecycle below | `after_change` |
+| `draft_overtaken` | The draft's base is no longer the latest version (D-164) | `after_change` |
+| `expected_by_agent_alone` | An active example whose expected result an agent wrote alone (D-165) | `person_needed` |
+| `two_contributors` | Two modules contribute to a property marked "at most one contribution" (D-166) | `after_change` |
+| `own_workflow_card` | An agent drafting the card of the workflow it runs under (D-205) | `person_needed` |
+| `package_refused` | A package fails a check — the fingerprint, the freeze record, the modules used, the signature, or it holds a draft (D-62, D-168, D-218) | `after_change` |
+| `signature_not_checkable` | The home's key is not known yet: in only by a person's recorded decision (D-218) | `person_needed` |
+| `chain_not_ready` | Installing refused: a module of another author has no version using the new one (D-169) | `person_needed` |
+
+**Warnings** (family 9) — never refusals, never recorded, with no mark of trying again (D-98). The Studio's warnings are rules of the Studio module, named by their addresses (D-86).
+
+| Code | Component | Meaning |
+|---|---|---|
+| `correction_retracted` | C4 | Retracting a correction leaves no value (D-76) |
+| `old_gap` | C4 | An old gap in a required property (`form/04` §2.7, D-99) |
+| `old_violation` | C4, C10 | A constraint already not met before the action (`form/06` §2.12 step 4) |
+| `dead_entry` | C10 | An entry of "may see" no reaction of the set fills (D-201) |
+
+**Left out:** `redacted` — a mark of a value (`form/01` §2.6), not an outcome. The security summary — a kind of action, not an answer (D-220). "The first result for this key" — an outcome already given, not a failure (D-97).
+
+#### Closing of part B
+
+*(D-226)* **The catalogue** above, written from the inventory and reviewed by Fareza: a first draft of 44 codes was checked again across every component, and corrected — the names in use in the format's closed list of fence reasons kept, the two of them missing added, `failed` kept as a result with its reasons, five codes missing added, and **a fourth source of findings at freezing**: the lifecycle's own checks. **58 codes and 4 warnings.** The HTTP code of `key_reused`: **409**. Warnings given codes of their own, with no mark of trying again.
+
+**Tested on nine cases** (5 Dec 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Purchasing | An agent proposes an order to a supplier not there for it, over its value limit, outside the subject of its task | ✓ Three reasons at stage 3; the whole `person_needed`, from the other reasons — "closed" not told |
+| 2 | Payments | Stripe sends a webhook again with the same number and other content | ✓ `key_reused`, HTTP 409, on the responsible person's list; Stripe reads the HTTP code, not the mark |
+| 3 | Clinic | A lab result for a doctor with no e-mail address | ✓ `not_sent`, reason `no_address`; the responsible person told |
+| 4 | Logistics | An agent's question too heavy, some cells closed | ⚠ Found: one mark for the whole would stop the agent where narrowing helps — **marks per cell** |
+| 5 | Migration | 1,000 actions through "submit several" with "continue", 30 rejected | ⚠ Found: one mark for the whole would hide 970 recorded — **marks per action** |
+| 6 | Agents | An agent over the rate limit whose task has also ended | ✓ The door first, `rate_limit`; after waiting, `task_life` stops it |
+| 7 | Finance | The evaluator cannot finish a frozen rule | ✓ `system_error`, `as_is`, sent again with the same key |
+| 8 | Studio | The Studio's agent writes examples with expected results; a check of the format fails | ✓ `refused_at_freezing` with two findings; the whole `person_needed` |
+| 9 | Language | An Indonesian reader; a module's message only in English | ✓ Shown in English, its language marked |
+
+**Compared with the plan:** the four steps within it (D-223 – D-226). **Changes named openly:** the gate's closed list part of the catalogue (D-223, changes D-98); the checks of the format numbered in part D. **The consistency check:** the code of "not carried out, limit reached" written in [reactions and clock](3-components/c5-reactions-and-clock.md#gathering-and-waking-agents); 409 in [the doors in's answers](3-components/c6-doors-in.md#writing-in); the format's closed list of fence reasons pointed to the catalogue; no other text contradicts part B. **Part B closed.**
 
 ## Open
 
@@ -215,9 +330,9 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 | Part | Main question | Taken from |
 |---|---|---|
 | **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers — **decided (D-219)**; 4. watching attacks — failed passkeys and signatures, the technical log — **decided (D-220)**; 5. telling "not there" from "closed" — **decided (D-221)**; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)* — **decided (D-222)**. **Closed (D-222)**; see [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
-| **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told. *Its steps (D-223):* 1. the inventory and one catalogue of codes — **decided (D-223)**; 2. the shape of the catalogue and trying again — **decided (D-224)**; 3. the language of messages — **decided (D-225)**; 4. the closing — the full list of codes, cases, and a consistency check. See [Specification](#refusals-and-errors) | — |
+| **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told. *Its steps (D-223):* 1. the inventory and one catalogue of codes — **decided (D-223)**; 2. the shape of the catalogue and trying again — **decided (D-224)**; 3. the language of messages — **decided (D-225)**; 4. the closing — the full list of codes, cases, and a consistency check — **closed (D-226)**. See [Specification](#refusals-and-errors) | — |
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55) | CONCEPT-20 |
-| **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis | — |
+| **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis; *D-226:* **numbering the checks of the format**, which findings at freezing name | — |
 | **E. Observability** | The technical log, health measures, and who sees what | — |
 | **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps | — |
 | **Closing** | A blind paper test and a consistency check | — |

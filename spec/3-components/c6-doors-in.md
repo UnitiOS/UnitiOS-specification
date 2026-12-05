@@ -76,7 +76,7 @@ What is decided here is below. What was already decided of the doors in and of a
 | What happens | HTTP | MCP |
 |---|---|---|
 | An answer of the gate — recorded, rejected, the first result for this key, not tried | 200, the outcome named in the body | A tool result; **a rejection marked as an error of the tool**, with every reason, so the agent's model sees it |
-| A refusal at the door — not recognised, a rate limit, a size, not readable | 401, 429, 413, 400 | An error of the protocol |
+| A refusal at the door — not recognised, a rate limit, a size, not readable; *D-226:* a key used again with other content | 401, 429, 413, 400; 409 | An error of the protocol |
 | A system error (D-102) | 503, safe to send again with the same key | An error of the protocol |
 
    The field of the outcome is always present, and a client must read it: a careless client could take 200 for success. *D-224:* **an answer that does not succeed always carries a code from the system's catalogue and whether it may be tried again** ([§4](../4-cross-cutting.md#the-shape-of-the-catalogue-and-trying-again)).
