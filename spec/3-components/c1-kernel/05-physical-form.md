@@ -30,7 +30,7 @@
 | Point | Decided |
 |---|---|
 | **The copy is synchronous** — forced by the target, not chosen | An action is **confirmed only after the standby has stored it too**; otherwise the last actions could be lost when a machine fails ([§6](../../6-implementation.md#targets-and-failure-criteria), reliability). *Cost:* each group of writing waits once for the network |
-| **Who switches to the standby: a person, with one command** | An alarm when the main machine fails; a person switches with one command. Automatic switching, with a third machine as witness, is **not in v1**: it can be added later without changing anything above it |
+| **Who switches to the standby: a person, with one command** | An alarm when the main machine fails; a person switches with one command. *D-245:* not a procedure on any organisation's folder; until a new standby is in step, every organisation's door of the state shows it ([§4](../../4-cross-cutting.md#closing-of-the-cross-cutting-section)). Automatic switching, with a third machine as witness, is **not in v1**: it can be added later without changing anything above it |
 | **Never two writers** | A **term number** of the writer: switching raises it, and the old machine, if it comes back, is refused by its lower number |
 | **The target of 15 minutes** | Rests on a person on call ([§6](../../6-implementation.md#targets-and-failure-criteria), reliability) — stated openly |
 

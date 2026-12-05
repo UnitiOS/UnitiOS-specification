@@ -135,7 +135,7 @@ Anchors (sources): Nielsen's limits — 0.1 second feels instant, 1 second keeps
 | A message from outside | As one whole request: it is writing through a door |
 | A reaction | Set off by an action: **≤ 5 seconds**, as the other followers of the stream; set off by time: **the next tick (1 minute) + 5 seconds** |
 | Waking an agent | ≤ 5 seconds, on our side only, as the doors out (D-213) |
-| Installing a module version | **The cut holds writing ≤ 1 second**; the behaviour-change report, in the preparation, as a heavy report: Nusantara ≤ 1 minute, the insurer ≤ 1 hour |
+| Installing a module version | **The cut holds writing ≤ 1 second**; the behaviour-change report, in the preparation, as a heavy report: Nusantara ≤ 1 minute, the insurer ≤ 1 hour — *D-245:* the whole preparation as rebuilding derived storage; the clean-up holds nothing, with no bound ([§4](4-cross-cutting.md#closing-of-the-cross-cutting-section)) |
 | Erasing one person's data | Every derived storage rewritten within **1 hour** — *D-244:* **a group** (D-229) rewritten in one pass, within the time of rebuilding derived storage ([§4](4-cross-cutting.md#closing-of-part-f)) |
 | Export, relocation, recovery to a point in time | As rebuilding derived storage: Nusantara ≤ 1 hour, **the insurer ≤ 24 hours** — rare; a failed machine is taken over by the standby within 15 minutes |
 | The chain checked again | On start, the open segment and the links only; **every closed segment within 7 days**, in the background |

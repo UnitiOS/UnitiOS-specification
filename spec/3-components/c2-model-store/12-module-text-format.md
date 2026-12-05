@@ -1048,7 +1048,7 @@ An example of the kind `agent` — decided as "starting facts, a workflow, a tas
 
 ### The sources of the form versions
 
-*(D-236)* For every version of every form: where it comes from, and the first release of the system that reads it (D-233, D-235). A form taken into the standard is added here as the next version of its name.
+*(D-236)* For every version of every form: where it comes from, and the first release of the system that reads it (D-233, D-235). A form taken into the standard is added here as the next version of its name. *D-245:* **every freeze record names the first release that reads every form version it uses**, from this table, so an older release reads it from the package ([§4](../../4-cross-cutting.md#closing-of-the-cross-cutting-section)).
 
 | Form | Version | Source | First release |
 |---|---|---|---|

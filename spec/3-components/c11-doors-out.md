@@ -73,7 +73,7 @@ What is decided here is below. What was already decided of the doors out stays w
 
    OAuth on a person's behalf stays out of v1 (D-177).
 
-3. **E-mail through SMTP, to a sending service the organisation chooses** — its host and account a setting, its password a secret. A common standard: it runs in the cloud and on an organisation's own servers, and binds no one vendor (D-120). **v1 runs no mail server of its own**: the reputation of a sender cannot be built by it. *Not chosen:* e-mail only through a provider's API as an ordinary HTTP mapping — the base mapping "e-mail a person" (D-86) would then rest on one vendor; such a mapping stays possible for any module.
+3. *D-245:* the system's own e-mails — the operator's alarms, the e-mail when writing is closed — go through **the installation's sending service**, a setting of the operator; while an organisation's writing is closed its doors out stop, nothing sent whose result cannot be recorded [§4](../4-cross-cutting.md#closing-of-the-cross-cutting-section). **E-mail through SMTP, to a sending service the organisation chooses** — its host and account a setting, its password a secret. A common standard: it runs in the cloud and on an organisation's own servers, and binds no one vendor (D-120). **v1 runs no mail server of its own**: the reputation of a sender cannot be built by it. *Not chosen:* e-mail only through a provider's API as an ordinary HTTP mapping — the base mapping "e-mail a person" (D-86) would then rest on one vendor; such a mapping stays possible for any module.
 
 | What | Rule |
 |---|---|
