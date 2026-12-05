@@ -286,6 +286,7 @@ Root question: **when something does not succeed, what does whoever caused it le
 | `two_contributors` | Two modules contribute to a property marked "at most one contribution" (D-166) | `after_change` |
 | `own_workflow_card` | An agent drafting the card of the workflow it runs under (D-205) | `person_needed` |
 | `package_refused` | A package fails a check — the fingerprint, the freeze record, the modules used, the signature, or it holds a draft (D-62, D-168, D-218) | `after_change` |
+| `form_version_unknown` | *D-235:* a package using a form version this release does not read; names the form, its version, and the first release that reads it | `person_needed` |
 | `signature_not_checkable` | The home's key is not known yet: in only by a person's recorded decision (D-218) | `person_needed` |
 | `chain_not_ready` | Installing refused: a module of another author has no version using the new one (D-169) | `person_needed` |
 
@@ -302,7 +303,7 @@ Root question: **when something does not succeed, what does whoever caused it le
 
 #### Closing of part B
 
-*(D-226)* **The catalogue** above, written from the inventory and reviewed by Fareza: a first draft of 44 codes was checked again across every component, and corrected — the names in use in the format's closed list of fence reasons kept, the two of them missing added, `failed` kept as a result with its reasons, five codes missing added, and **a fourth source of findings at freezing**: the lifecycle's own checks. **58 codes and 4 warnings** — *D-228:* 59, with `held_by_law`. The HTTP code of `key_reused`: **409**. Warnings given codes of their own, with no mark of trying again.
+*(D-226)* **The catalogue** above, written from the inventory and reviewed by Fareza: a first draft of 44 codes was checked again across every component, and corrected — the names in use in the format's closed list of fence reasons kept, the two of them missing added, `failed` kept as a result with its reasons, five codes missing added, and **a fourth source of findings at freezing**: the lifecycle's own checks. **58 codes and 4 warnings** — *D-228:* 59, with `held_by_law`; *D-235:* 60, with `form_version_unknown`. The HTTP code of `key_reused`: **409**. Warnings given codes of their own, with no mark of trying again.
 
 **Tested on nine cases** (5 Dec 2026):
 
@@ -530,6 +531,23 @@ The defaults of 1 year and 90 days are Claude's proposals, agreed by Fareza, not
 | 5 | MCP | A new revision; an agent's client still on the old one | ✓ Served one revision back |
 | 6 | Long life | An organisation ten years on the first version of System | ✓ It still runs |
 
+#### Between Unitis
+
+*(D-235)* Root question: **what still works between two Unitis on different releases?** Takes hole 10 of [what has a version](#what-has-a-version). Three paths: **an export and a relocation** — decided by [D-234](#the-versions-of-the-system), forward only; **messages** — their content set by mappings, content, so free of the release; only the protocol's parts depend on it; **module packages** — the hole.
+
+1. **A package using a form version the installation does not read** is refused at admission with **a code of its own, `form_version_unknown`**, naming the form, its version, and **the first release that reads it** — so **the table of sources** ([D-233](#the-versions-of-the-module-text-format)) gains **a column "first release"**. **Community OS shows, for every module version, the release it needs**, so that an organisation knows before trying. Its mark: `person_needed` — the operator upgrades the installation. `package_refused` is not widened, since a code's meaning never changes (D-234). *Not chosen:* an author writing "for an older release" — a burden on authors and the Studio, against "always the newest" (D-233).
+2. **The protocol of messages between Unitis is a fixed door** (D-234, point 2): the header of the message's number (D-209) and the way of signing (D-175) only grow. **A new way of signing is sent beside the old one, the old kept at least 12 months**, so that a receiver on an older release still checks it.
+
+**Tested on five cases** (5 Dec 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | **Conformance** | The standard's conformance modules sent as packages to an old installation | ✓ Only forms of version 1: accepted |
+| 2 | Community | An organisation on its own server, release 1.2, installs a community module using `reaction` version 2 | ✓ Refused, naming release 1.5; the catalogue showed it before |
+| 3 | Supply chain | A supplier in the cloud (1.6) sends orders to a buyer on its own server (1.2) | ✓ Works: the content is set by mappings |
+| 4 | Security | The way of signing changed in release 1.7 | ✓ The buyer on 1.2 still checks the old signature for 12 months |
+| 5 | A group | A private module from a head office on a newer release to a subsidiary on an older one | ✓ As case 2: refused, with its reason |
+
 ## Open
 
 No open question with an ID waits here.
@@ -545,7 +563,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 | **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers — **decided (D-219)**; 4. watching attacks — failed passkeys and signatures, the technical log — **decided (D-220)**; 5. telling "not there" from "closed" — **decided (D-221)**; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)* — **decided (D-222)**. **Closed (D-222)**; see [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
 | **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told. *Its steps (D-223):* 1. the inventory and one catalogue of codes — **decided (D-223)**; 2. the shape of the catalogue and trying again — **decided (D-224)**; 3. the language of messages — **decided (D-225)**; 4. the closing — the full list of codes, cases, and a consistency check — **closed (D-226)**. See [Specification](#refusals-and-errors) | — |
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure — **decided (D-228)**; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default — **decided (D-229)**; 4. the address of origin in the technical log — **decided (D-230)**; 5. the closing — cases from several domains and a consistency check — **closed (D-231)**. See [Specification](#personal-data) | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
-| **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis; *D-226:* **numbering the checks of the format**, which findings at freezing name. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — everything that has a version, and the holes — **decided (D-232)**; 2. the versions of the module text format — how a new version of a form is born, old documents, a system's form taken into the standard, and **numbering the checks** — **decided (D-233)**; 3. the versions of the system — releases and upgrading an installation, the formats of storage and export, the doors for clients, the catalogue of codes — **decided (D-234)**; 4. between Unitis — packages and messages when two Unitis differ in version; 5. the closing — cases from several domains and a consistency check. The compatibility promise of the standard ([decision 0059](../../uniti-standard/decisions/0059-compatibility-promise.md)) the starting point | — |
+| **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis; *D-226:* **numbering the checks of the format**, which findings at freezing name. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — everything that has a version, and the holes — **decided (D-232)**; 2. the versions of the module text format — how a new version of a form is born, old documents, a system's form taken into the standard, and **numbering the checks** — **decided (D-233)**; 3. the versions of the system — releases and upgrading an installation, the formats of storage and export, the doors for clients, the catalogue of codes — **decided (D-234)**; 4. between Unitis — packages and messages when two Unitis differ in version — **decided (D-235)**; 5. the closing — cases from several domains and a consistency check. The compatibility promise of the standard ([decision 0059](../../uniti-standard/decisions/0059-compatibility-promise.md)) the starting point | — |
 | **E. Observability** | The technical log, health measures, and who sees what | — |
 | **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps | — |
 | **Closing** | A blind paper test and a consistency check | — |
@@ -572,7 +590,7 @@ Gathered for part A when this file was created, so that its discussion starts fr
 
 ### For the closing of part D
 
-- *From D-233:* **writing the numbers of the checks** into the [module text format](3-components/c2-model-store/12-module-text-format.md), form by form; and **the table of sources** of the form versions.
+- *From D-233:* **writing the numbers of the checks** into the [module text format](3-components/c2-model-store/12-module-text-format.md), form by form; and **the table of sources** of the form versions — *D-235:* with a column **"first release"**.
 
 ### Handed over by the components
 

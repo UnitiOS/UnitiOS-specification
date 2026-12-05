@@ -67,7 +67,7 @@ What is decided here is below. What was already decided of the doors out stays w
 |---|---|
 | A key in a header — as a bearer or under a header named | Most APIs, Stripe among them |
 | A name and a password | Older APIs |
-| A signature over the body | Another Uniti, whose doors in check it (D-175); systems that receive webhooks |
+| A signature over the body | Another Uniti, whose doors in check it (D-175); systems that receive webhooks. *D-235:* a new way of signing sent beside the old, the old kept at least 12 months ([§4](../4-cross-cutting.md#between-unitis)) |
 | **The address itself is the secret** | Slack's incoming webhooks, whose address holds the token. *Found in the test of this part* |
 | A Google service account | Its key exchanged for a short-lived token, kept in memory only |
 

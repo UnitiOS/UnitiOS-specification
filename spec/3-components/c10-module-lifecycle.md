@@ -210,7 +210,7 @@
 | **What a package holds** | One or more frozen versions, each **the module document and its freeze record** — *D-218:* with **its home's signature**; the modules they use, or fetched later; the markers "deprecated" and "withdrawn" known when it was made, copied as at the home (D-62) |
 | **What it never holds** | **Drafts and facts** |
 | **One form for every way** | A download from Community OS, GitHub, a file carried by hand, and the export of a kernel |
-| **The door "bring in a package"** | From a file or an address: the three checks — *D-218:* four, with the signature; one not yet checkable only by a recorded decision —, then into the local store. *(D-169)* It needs "who may install"; versions missing are fetched when connected. **Installing stays a step of its own**, through "add a module" (D-167). A package holding a draft is refused at the door |
+| **The door "bring in a package"** | From a file or an address: the three checks — *D-218:* four, with the signature; one not yet checkable only by a recorded decision —, *D-235:* a form version this release does not read refused, `form_version_unknown`, naming the first release that reads it ([§4](../4-cross-cutting.md#between-unitis)), then into the local store. *(D-169)* It needs "who may install"; versions missing are fetched when connected. **Installing stays a step of its own**, through "add a module" (D-167). A package holding a draft is refused at the door |
 
 2. **A draft goes home.** A draft may be **sent to its module's home**, naming its base and its authors (D-164):
 
