@@ -619,7 +619,7 @@ The defaults of 1 year and 90 days are Claude's proposals, agreed by Fareza, not
 | The main machine and the standby alive and in step | The alarm already decided (D-154) |
 | **Time since the last backup copied** | 1 hour |
 | **Disk space left** | 15% |
-| **The check of the journal's chain on start**, per organisation | A failure is an alarm |
+| **The check of the journal's chain on start**, per organisation — *D-243:* on start, in the background within 7 days, and by the standby ([targets for the paths with none](#targets-for-the-paths-with-none)) | A failure is an alarm |
 | **The queue of the doors out**: the age of the oldest message waiting | 1 hour |
 | **Faults of the system**, per component | Over a threshold, an alarm |
 | **Speed against the targets** ([§6](6-implementation.md#reference-loads)) | Watched |
@@ -743,13 +743,39 @@ The defaults of 1 year and 90 days are Claude's proposals, agreed by Fareza, not
 
 | # | Path | Why it matters |
 |---|---|---|
-| 1 | **One whole request at the doors in**, with identity's check and the read gate | A person's limit is 1 second, the core given about 200 ms (§6); the rest is unguarded |
-| 2 | **A reaction** — from its condition becoming yes, or a tick of the clock, to its action recorded | No promise how soon a reminder fires |
-| 3 | **Waking an agent** — from the firing to the agent called, on our side only | No promise |
-| 4 | **A message from outside** — the time until its sender is answered | A sender sends again when the answer is slow |
-| 5 | **Installing a module version in a large organisation** — the behaviour-change report over 3 million policies, the cut | Possibly heavy, with no bound |
-| 6 | **Erasing a person's data, exporting, relocating, restoring from a backup** | No bound |
-| 7 | **The chain checked on start, on a very large journal** (D-153) | **May collide** with "recovery after a machine fails ≤ 15 minutes" (D-115): a full check of years of the insurer's journal may take longer. Taken first in step 2 |
+| 1 | **One whole request at the doors in**, with identity's check and the read gate | A person's limit is 1 second, the core given about 200 ms (§6); the rest is unguarded — *answered by D-243* |
+| 2 | **A reaction** — from its condition becoming yes, or a tick of the clock, to its action recorded | No promise how soon a reminder fires — *answered by D-243* |
+| 3 | **Waking an agent** — from the firing to the agent called, on our side only | No promise — *answered by D-243* |
+| 4 | **A message from outside** — the time until its sender is answered | A sender sends again when the answer is slow — *answered by D-243* |
+| 5 | **Installing a module version in a large organisation** — the behaviour-change report over 3 million policies, the cut | Possibly heavy, with no bound — *answered by D-243* |
+| 6 | **Erasing a person's data, exporting, relocating, restoring from a backup** | No bound — *answered by D-243* |
+| 7 | **The chain checked on start, on a very large journal** (D-153) — *answered by D-243* | **May collide** with "recovery after a machine fails ≤ 15 minutes" (D-115): a full check of years of the insurer's journal may take longer. Taken first in step 2 |
+
+#### Targets for the paths with none
+
+*(D-243)* Root question: **what must each path with no target promise, without new numbers where an old one holds?** Takes the seven holes of [what targets exist](#what-targets-exist). **Every number is an assumption, measured in the load test**, and written in [§6](6-implementation.md#targets-and-failure-criteria), its table of targets per path.
+
+1. **The chain checked in the background, not whole on start** — *hole 7; changes D-153, named openly.* A check on start only is also weak: damage to a disk may come at any time, and a machine running for months would hide it for months.
+   - **On start:** only **the open segment and the links between segments** are checked — quick.
+   - **In the background:** **every closed segment is read and checked again in turn**, the whole chain within a period — **7 days**, an assumption.
+   - **The standby checks every record as it receives it.**
+   - **An export checks the whole chain**, as decided (D-58).
+   - **A failure found any of these ways closes writing**, as decided ([D-238](#what-the-operator-sees), [D-240](#the-boundary-between-operator-and-organisation)).
+   
+   So recovery stays within 15 minutes, and old damage is found within one period. *Not chosen:* the whole chain checked on every start — easy to grasp, but "recovery ≤ 15 minutes" cannot hold for a large organisation, and damage between two starts stays unseen.
+2. **The other paths, in §6**, each following a target already decided where one holds:
+
+| # | Path | Target | From |
+|---|---|---|---|
+| 1 | One whole request at the doors in | The doors and identity's check **add at most 50 ms** (p99) to the core's target; the read gate counted in the targets for reading | A person's 1 second (§6) |
+| 4 | A message from outside | **As 1**: it is writing through a door | — |
+| 2 | A reaction | Set off by an action: **≤ 5 seconds**, as the other followers of the stream; set off by time: **the next tick (1 minute) plus 5 seconds** | D-115, D-188 |
+| 3 | Waking an agent | **The doors out's target**: ≤ 5 seconds, on our side only | D-213 |
+| 5 | Installing a module version | **The cut holds writing ≤ 1 second**, as a hot item; the behaviour-change report computed in the preparation **as a heavy report**: Nusantara ≤ 1 minute, the insurer ≤ 1 hour | D-23, D-109 |
+| 6 | Erasing one person's data | **Every derived storage rewritten within 1 hour** | D-55 |
+| 6 | Export, relocation, recovery to a point in time | **As rebuilding derived storage**: Nusantara ≤ 1 hour, the insurer ≤ 24 hours | D-115 |
+
+*Stated openly:* **recovery to a point in time may take the insurer up to 24 hours** — rare; when a machine fails, the standby takes over within 15 minutes.
 
 ## Open
 
@@ -768,7 +794,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure — **decided (D-228)**; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default — **decided (D-229)**; 4. the address of origin in the technical log — **decided (D-230)**; 5. the closing — cases from several domains and a consistency check — **closed (D-231)**. See [Specification](#personal-data) | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis; *D-226:* **numbering the checks of the format**, which findings at freezing name. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — everything that has a version, and the holes — **decided (D-232)**; 2. the versions of the module text format — how a new version of a form is born, old documents, a system's form taken into the standard, and **numbering the checks** — **decided (D-233)**; 3. the versions of the system — releases and upgrading an installation, the formats of storage and export, the doors for clients, the catalogue of codes — **decided (D-234)**; 4. between Unitis — packages and messages when two Unitis differ in version — **decided (D-235)**; 5. the closing — cases from several domains and a consistency check — **closed (D-236)**; see [Specification](#versions). The compatibility promise of the standard ([decision 0059](../../uniti-standard/decisions/0059-compatibility-promise.md)) the starting point | — |
 | **E. Observability** | The technical log, health measures, and who sees what. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every signal that exists, who receives what, and the holes — **decided (D-237)**; 2. what the operator sees — the health of the installation, alarms, the technical log, and **the faults of the system** (from D-223) — **decided (D-238)**; 3. what the organisation sees — whether the lists spread across components need one place, and who is told — **decided (D-239)**; 4. the boundary between the two — signals that cross it without opening meaning to the operator — **decided (D-240)**; 5. the closing — cases from several domains and a consistency check — **closed (D-241)**; see [Specification](#observability) | D-223: who receives a fault of the system |
-| **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every target decided, in §6 and in the components, the paths of the components designed since with no target, and the risks still open — **decided (D-242)**; 2. targets for the paths with none — only where needed, every number an assumption measured in the load test; 3. the closing — cases from several domains and a consistency check. **Every target is written in [§6](6-implementation.md#targets-and-failure-criteria)**, in its tables — one fact, one place; this part holds the inventory and the closing, and points there | — |
+| **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every target decided, in §6 and in the components, the paths of the components designed since with no target, and the risks still open — **decided (D-242)**; 2. targets for the paths with none — only where needed, every number an assumption measured in the load test — **decided (D-243)**; 3. the closing — cases from several domains and a consistency check. **Every target is written in [§6](6-implementation.md#targets-and-failure-criteria)**, in its tables — one fact, one place; this part holds the inventory and the closing, and points there | — |
 | **Closing** | A blind paper test and a consistency check | — |
 
 **Boundary:** this section decides what crosses components; it does not reopen a component's decision unless a part names it openly as a change.
@@ -783,7 +809,7 @@ Gathered for part A when this file was created, so that its discussion starts fr
 |---|---|---|
 | Encryption at rest: the disk encrypted by the operating system, no product added; in transit: encrypted connections between machines and to backups; no encryption per person in v1 | D-42, D-153 | [C1 physical form](3-components/c1-kernel/05-physical-form.md#physical-form), row 8 |
 | Backups copied continuously to a second place, kept at most 30 days | D-153, D-55 | [C1 physical form](3-components/c1-kernel/05-physical-form.md#physical-form), rows 4 – 5 |
-| Every action carries the fingerprint of the one before — a chain, checked on start and on export | D-153 | [C1 physical form](3-components/c1-kernel/05-physical-form.md#physical-form), row 2 |
+| Every action carries the fingerprint of the one before — a chain, checked on start and on export — *changed by D-243:* in the background within 7 days, the open segment on start | D-153 | [C1 physical form](3-components/c1-kernel/05-physical-form.md#physical-form), row 2 |
 | No personal value in technical logs; no fingerprint over a plain personal value — *D-230:* the address of origin the one exception, 30 days | D-42 | [C1 personal data](3-components/c1-kernel/02-boundaries-and-life-cycle.md#personal-data-and-redaction), seam 2 |
 | Operators have no login in any organisation; to read meaning, a login the organisation grants, short-lived, recorded as facts | D-176, D-178 | [C7](3-components/c7-identity.md#the-life-of-an-identity), point 7 |
 | The vault backed up with the organisation's folder, encrypted by a key of the installation kept apart; tokens kept only as fingerprints; the signing keys of the authorisation server in the vault | D-178 | [C7 closing](3-components/c7-identity.md#closing) |

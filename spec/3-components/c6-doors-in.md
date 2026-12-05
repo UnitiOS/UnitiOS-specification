@@ -189,7 +189,7 @@ What is decided here is below. What was already decided of the doors in and of a
 
 ### Limits of mechanism
 
-*(D-199)* Root question: **how do the doors keep the machine safe from too much, without ever judging meaning?** **Kept:** the doors refuse only for a mechanism — not recognised, a rate limit, a size, not readable — and a refusal at the door is not testimony: it leaves only a technical log (D-110, D-194). The limits **protect the machine, not meaning**, so they are not content of modules. **Every number below is an assumption**, measured again in the load test of the whole system ([§6](../6-implementation.md#testing), stage 3).
+*(D-199)* Root question: **how do the doors keep the machine safe from too much, without ever judging meaning?** **Kept:** the doors refuse only for a mechanism — not recognised, a rate limit, a size, not readable — and a refusal at the door is not testimony: it leaves only a technical log (D-110, D-194). The limits **protect the machine, not meaning**, so they are not content of modules. **Every number below is an assumption**, measured again in the load test of the whole system ([§6](../6-implementation.md#testing), stage 3). *D-243:* the doors and identity's check add ≤ 50 ms (p99) to the core's target; a message from outside the same ([§6](../6-implementation.md#targets-and-failure-criteria)).
 
 1. **What is counted, and per whom.**
 

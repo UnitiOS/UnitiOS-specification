@@ -131,6 +131,14 @@ Anchors (sources): Nielsen's limits — 0.1 second feels instant, 1 second keeps
 | Peaks at the same time | Month-end reports of 1,000 organisations on one night, done in ≤ **8 hours** |
 | Rebuilding derived storage — *an addition beyond the plan's list*: "can be dropped and rebuilt" holds only if rebuilding is quick | Nusantara ≤ 1 hour; the insurer ≤ 24 hours |
 | Reliability — *an addition: planned for part S7, set here because targets come first* | **No confirmed action is ever lost**, also when a machine fails; recovery after a machine fails ≤ 15 minutes; recovery to any point in the last 30 days |
+| *D-243 — the paths of the components designed since, every number an assumption ([§4](4-cross-cutting.md#targets-for-the-paths-with-none)):* **One whole request at the doors in** | The doors and identity's check add **≤ 50 ms** (p99) to the core's target; the read gate counted in the targets for reading |
+| A message from outside | As one whole request: it is writing through a door |
+| A reaction | Set off by an action: **≤ 5 seconds**, as the other followers of the stream; set off by time: **the next tick (1 minute) + 5 seconds** |
+| Waking an agent | ≤ 5 seconds, on our side only, as the doors out (D-213) |
+| Installing a module version | **The cut holds writing ≤ 1 second**; the behaviour-change report, in the preparation, as a heavy report: Nusantara ≤ 1 minute, the insurer ≤ 1 hour |
+| Erasing one person's data | Every derived storage rewritten within **1 hour** |
+| Export, relocation, recovery to a point in time | As rebuilding derived storage: Nusantara ≤ 1 hour, **the insurer ≤ 24 hours** — rare; a failed machine is taken over by the standby within 15 minutes |
+| The chain checked again | On start, the open segment and the links only; **every closed segment within 7 days**, in the background |
 
 **Three outcomes**
 

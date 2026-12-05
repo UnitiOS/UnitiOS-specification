@@ -244,7 +244,7 @@ So **the assumption of D-26** — that a platform can carry a permission per tas
 | **The note "attempt started"** | Before every attempt not safe to send again (D-211) | **Watched:** written together for calls started at once |
 | The result as a fact, through the write gate | One per message | As any action |
 
-5. **What "at most 5 seconds behind" means for the doors out** *(found in the count:* the insurer's monthly bills are about 100,000 e-mails at once; a sending service taking 100 a second needs about **17 minutes**, past "caught up within 10 minutes"*)*: **the target is measured on our side only** — from the decision to the call being ready when its destination allows it. **A wait the outside imposes, our own limits, or the ceiling is counted apart**, and stated openly.
+5. **What "at most 5 seconds behind" means for the doors out** *(found in the count:* the insurer's monthly bills are about 100,000 e-mails at once; a sending service taking 100 a second needs about **17 minutes**, past "caught up within 10 minutes"*)*: **the target is measured on our side only** — from the decision to the call being ready when its destination allows it. **A wait the outside imposes, our own limits, or the ceiling is counted apart**, and stated openly. *D-243:* waking an agent has the same target ([§6](../6-implementation.md#targets-and-failure-criteria)).
 
 **Tested on nine cases** (4 Dec 2026), chosen before the test:
 
