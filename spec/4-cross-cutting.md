@@ -88,7 +88,7 @@ Root question: **who may attack what, and what does the system promise against e
 
 2. **Nothing is switched off automatically**: a person decides — revoking a key, replacing a secret (D-199).
 3. **A summary recorded as a fact by the system.** When a threshold is reached, **the system records one summary**: what was attacked — a login, a sender, a client, a package — and how many times, in what span. **At most one summary per kind, per target, per hour**, so an attack that goes on cannot flood the kernel. **The address of origin is not in the summary**; it stays in the technical log, for the operator — *D-230:* for 30 days ([the address of origin](#the-address-of-origin)). **The thresholds are assumptions**, set with the starting numbers of the limits (D-199) and measured again in the load test; the operator changes them. *A widening of D-194, named openly:* a single refusal at the door stays no testimony; only the summary — the system's testimony of what it saw, as the clock's — is recorded.
-4. **Who is told is content.** A kind of action "security summary" and **a default reaction telling the administrators through "e-mail a person"** (D-86) are in the base module System ([base modules](3-components/c2-model-store/11-base-modules.md#base-modules-the-application-and-the-birth-package)); an organisation may change who is told. *Not chosen:* a notice outside the facts, shown and e-mailed by the mechanism — its recipients decided in code, and nothing left to trace.
+4. **Who is told is content.** A kind of action "security summary" and **a default reaction telling the administrators through "e-mail a person"** (D-86) are in the base module System ([base modules](3-components/c2-model-store/11-base-modules.md#base-modules-the-application-and-the-birth-package)); an organisation may change who is told. *D-239:* each summary also **on the administrators' "my list"** ([what the organisation sees](#what-the-organisation-sees)). *Not chosen:* a notice outside the facts, shown and e-mailed by the mechanism — its recipients decided in code, and nothing left to trace.
 
 **Tested on six cases** (5 Dec 2026):
 
@@ -641,6 +641,38 @@ The defaults of 1 year and 90 days are Claude's proposals, agreed by Fareza, not
 | 6 | Certificates | A certificate ends in ten days | ✓ An alarm |
 | 7 | The alarm's way | The operator's mail server is down | ⚠ The status command still shows it; a webhook a second way — stated openly: the way of an alarm can itself fail |
 
+#### What the organisation sees
+
+*(D-239)* Root question: **how does a person in the organisation learn that something waits for them to act, and where?** Takes holes 4 and 6 of [what signals exist](#what-signals-exist). **Kept:** "told" means on a person's list of things to handle, **"my list"**, grouped per reaction and cause with a count, released like an answer (D-190, D-193); no message is sent about a failure in v1 — an organisation wanting e-mail adds an ordinary reaction (D-190); the summaries of attacks e-mailed by a default reaction (D-220); "send again" a person's act (D-207).
+
+1. **"My list" is the one place for what asks a person to act.** **An item goes on it only when it asks someone to act**, and **every item names how to handle it**. What only informs stays where it is.
+
+| Signal | On "my list"? | Whose |
+|---|---|---|
+| What is on it already — rejections of the system's actions, "failed", "not sent", firings set off by knowledge later corrected, messages coming in rejected, a message number used again (D-190, D-193, D-197, D-207) | Yes, as decided | The responsible person; the administrators when that login has ended (D-190) |
+| **Proposals waiting for approval** | **Yes** | The approver named |
+| **Summaries of attacks** (D-220) | **Yes**; the default e-mail stays | The administrators, or whom the organisation names |
+| **Conditions of reactions that cannot be computed** (D-104, D-109) | **Yes**, grouped per reaction with a count | The module's responsible person |
+| **A module whose reactions and workflows are paused** (D-192) | **Yes**, one standing item while paused | The module's responsible person |
+| **A withdrawn or deprecated version still installed** (D-169) | **Yes**, with its replacement | The installer and the administrators |
+| The other health measures of modules (D-166) | No — information, in the Studio | — |
+| The record of releases (D-186), the behaviour-change report (D-23) | No — views, not tasks | — |
+
+2. **The business's work lists stay apart.** A module's named reading — "the invoices waiting for my approval" (D-195) — is not mixed into "my list": that would need a new mark in the format, a new version of a form (D-233). **Stated openly: two places** — the system's matters on "my list", the business's in the module's named readings. An application or an agent may show both together.
+3. **Agents as observers.** **An agent in a conversation may read "my list" of the person it acts for** — to sum it up or suggest steps. **An agent woken by a reaction sees only the items its workflow's sight opens**, as any other fact (D-201). **Handling an item goes through kinds of action as always**; "send again" stays a person's act (D-207), and an approval comes only from a person's own door (D-26).
+4. **Telling outside the system stays as decided:** no message about a failure in v1; the one e-mail by default is the summary of attacks (D-190, D-220). An organisation wanting more adds an ordinary reaction.
+
+**Tested on six cases** (5 Dec 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | Purchasing | A manager has 3 proposals waiting and 2 sendings failed | ✓ All on one list |
+| 2 | Security | A summary of an attack is recorded | ✓ On the administrators' list; the e-mail sent too |
+| 3 | Reactions | A condition cannot be computed for 40 entities | ✓ One line: "cannot be computed (40)" |
+| 4 | Modules | The owner withdraws a version still installed | ✓ On the list, its step: "move to version 3" |
+| 5 | Agents | "What is on my list?", then the agent tries to send a message again | ✓ The agent sums it up; sending again refused — a person's act |
+| 6 | Business | The work list "invoices waiting for approval" | ✓ Stays in its named reading; two places, stated openly |
+
 ## Open
 
 No open question with an ID waits here.
@@ -657,7 +689,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 | **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told. *Its steps (D-223):* 1. the inventory and one catalogue of codes — **decided (D-223)**; 2. the shape of the catalogue and trying again — **decided (D-224)**; 3. the language of messages — **decided (D-225)**; 4. the closing — the full list of codes, cases, and a consistency check — **closed (D-226)**. See [Specification](#refusals-and-errors) | — |
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure — **decided (D-228)**; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default — **decided (D-229)**; 4. the address of origin in the technical log — **decided (D-230)**; 5. the closing — cases from several domains and a consistency check — **closed (D-231)**. See [Specification](#personal-data) | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis; *D-226:* **numbering the checks of the format**, which findings at freezing name. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — everything that has a version, and the holes — **decided (D-232)**; 2. the versions of the module text format — how a new version of a form is born, old documents, a system's form taken into the standard, and **numbering the checks** — **decided (D-233)**; 3. the versions of the system — releases and upgrading an installation, the formats of storage and export, the doors for clients, the catalogue of codes — **decided (D-234)**; 4. between Unitis — packages and messages when two Unitis differ in version — **decided (D-235)**; 5. the closing — cases from several domains and a consistency check — **closed (D-236)**; see [Specification](#versions). The compatibility promise of the standard ([decision 0059](../../uniti-standard/decisions/0059-compatibility-promise.md)) the starting point | — |
-| **E. Observability** | The technical log, health measures, and who sees what. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every signal that exists, who receives what, and the holes — **decided (D-237)**; 2. what the operator sees — the health of the installation, alarms, the technical log, and **the faults of the system** (from D-223) — **decided (D-238)**; 3. what the organisation sees — whether the lists spread across components need one place, and who is told; 4. the boundary between the two — signals that cross it without opening meaning to the operator; 5. the closing — cases from several domains and a consistency check | D-223: who receives a fault of the system |
+| **E. Observability** | The technical log, health measures, and who sees what. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every signal that exists, who receives what, and the holes — **decided (D-237)**; 2. what the operator sees — the health of the installation, alarms, the technical log, and **the faults of the system** (from D-223) — **decided (D-238)**; 3. what the organisation sees — whether the lists spread across components need one place, and who is told — **decided (D-239)**; 4. the boundary between the two — signals that cross it without opening meaning to the operator; 5. the closing — cases from several domains and a consistency check | D-223: who receives a fault of the system |
 | **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps | — |
 | **Closing** | A blind paper test and a consistency check | — |
 
