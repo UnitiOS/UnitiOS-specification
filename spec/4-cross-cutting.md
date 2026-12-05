@@ -454,6 +454,40 @@ The defaults of 1 year and 90 days are Claude's proposals, agreed by Fareza, not
 
 **Compared with the plan:** the four steps within it (D-227 – D-230). **Changes named openly:** the record of releases kept at erasure (D-228, changes D-186); the address of origin in the technical log (D-230, changes D-42). **Widenings named openly:** the kind of action "give a person their data", the code `held_by_law`, and the form `hold`. **Part C closed.**
 
+### Versions
+
+#### What has a version
+
+*(D-232)* Root question: **when one side changes its version, what keeps working, and who must act?** Gathered from every component and the standard. Not new rules; the holes are handed to steps 2 – 4 of [part D](#discussion-plan).
+
+**Already decided:**
+
+| What | Decided | Where |
+|---|---|---|
+| **The standard's promise**: a defined result never changes; a later version only relaxes — not computable, a rejection, or a refusal into a result; an implementation states its version and level | [decision 0059](../../uniti-standard/decisions/0059-compatibility-promise.md); PROOF-26, PROOF-27 | The standard |
+| **Module versions**: a frozen version never changes, users move when they choose (I-A11); doors named by address, stable across module versions | D-195 | [§2](2-architecture.md#principles-and-invariants), [C6](3-components/c6-doors-in.md) |
+| **The module text format**: every document states every form it uses with its version; a form or version not known refused, never guessed; one reader per form version, old readers never edited; the intermediate representation only grows | D-152 | [the format](3-components/c2-model-store/12-module-text-format.md#the-document), [the graph's shape](3-components/c2-model-store/02-shape.md) |
+| **Storage**: every record of the journal carries the version of its format, old records readable for ever; upgrades without stopping, the standby first | D-153 | [C1 physical form](3-components/c1-kernel/05-physical-form.md#physical-form), row 7 |
+| **Base modules**: new organisations on the latest version, existing ones moving by choice; *an assumption:* a release runs with every configuration version still installed | D-88 | [base modules](3-components/c2-model-store/11-base-modules.md) |
+| **Releases of the system** signed | D-222 | [§4 libraries](#code-of-others--libraries) |
+| **Export**: the system's own documented format until the standard has one for exchange | D-58 | [C1](3-components/c1-kernel/02-boundaries-and-life-cycle.md) |
+| **Between Unitis**: another Uniti an outside system, through mappings; the number of a message in a header; packages signed by their home | D-184, D-209, D-218 | [C11](3-components/c11-doors-out.md), [§4 packages](#the-authenticity-of-module-packages) |
+
+**Holes found**, and the step that takes each:
+
+| # | Hole | Step |
+|---|---|---|
+| 1 | **How version 2 of a form is born** — when, and what may change | 2 |
+| 2 | **A system's form taken into the standard** (a reaction in v0.2, say): two forms of one meaning | 2 |
+| 3 | **Numbering the checks of the format**, promised by D-226 | 2 |
+| 4 | **The standard relaxing a result** in a later version: a release taking it in would change existing organisations without their choice — against I-A11 | 2 |
+| 5 | **No compatibility promise of the system's own**, for its forms and its behaviour across releases | 3 |
+| 6 | **The fixed doors and the envelope** (HTTP, MCP) across releases of the system, and revisions of MCP; stability is promised only across module versions | 3 |
+| 7 | **Rules of change for the catalogue of codes** — may a code be removed, or its meaning change | 3 |
+| 8 | **An old export read by a newer release**, in a relocation; the export has no version of its own | 3 |
+| 9 | **The configuration versions a release must run grow without end** — when may an old one retire | 3 |
+| 10 | **Two Unitis on different releases** — a package using a form version the other does not know | 4 |
+
 ## Open
 
 No open question with an ID waits here.
@@ -469,7 +503,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 | **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers — **decided (D-219)**; 4. watching attacks — failed passkeys and signatures, the technical log — **decided (D-220)**; 5. telling "not there" from "closed" — **decided (D-221)**; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)* — **decided (D-222)**. **Closed (D-222)**; see [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
 | **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told. *Its steps (D-223):* 1. the inventory and one catalogue of codes — **decided (D-223)**; 2. the shape of the catalogue and trying again — **decided (D-224)**; 3. the language of messages — **decided (D-225)**; 4. the closing — the full list of codes, cases, and a consistency check — **closed (D-226)**. See [Specification](#refusals-and-errors) | — |
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure — **decided (D-228)**; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default — **decided (D-229)**; 4. the address of origin in the technical log — **decided (D-230)**; 5. the closing — cases from several domains and a consistency check — **closed (D-231)**. See [Specification](#personal-data) | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
-| **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis; *D-226:* **numbering the checks of the format**, which findings at freezing name. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — everything that has a version, and the holes; 2. the versions of the module text format — how a new version of a form is born, old documents, a system's form taken into the standard, and **numbering the checks**; 3. the versions of the system — releases and upgrading an installation, the formats of storage and export, the doors for clients, the catalogue of codes; 4. between Unitis — packages and messages when two Unitis differ in version; 5. the closing — cases from several domains and a consistency check. The compatibility promise of the standard ([decision 0059](../../uniti-standard/decisions/0059-compatibility-promise.md)) the starting point | — |
+| **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis; *D-226:* **numbering the checks of the format**, which findings at freezing name. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — everything that has a version, and the holes — **decided (D-232)**; 2. the versions of the module text format — how a new version of a form is born, old documents, a system's form taken into the standard, and **numbering the checks**; 3. the versions of the system — releases and upgrading an installation, the formats of storage and export, the doors for clients, the catalogue of codes; 4. between Unitis — packages and messages when two Unitis differ in version; 5. the closing — cases from several domains and a consistency check. The compatibility promise of the standard ([decision 0059](../../uniti-standard/decisions/0059-compatibility-promise.md)) the starting point | — |
 | **E. Observability** | The technical log, health measures, and who sees what | — |
 | **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps | — |
 | **Closing** | A blind paper test and a consistency check | — |
