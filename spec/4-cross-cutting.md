@@ -22,7 +22,7 @@ Root question: **who may attack what, and what does the system promise against e
 | 4 | A malicious module author, or a forged package | Smuggling rules in; sending data out | The fingerprint; the checks of a package (D-62, D-163); the address from a setting (D-81, D-210) | **The authenticity of a package** — step 2, [decided](#the-authenticity-of-module-packages) (D-218) |
 | 5 | Those who run the servers | Reading raw data | No login in any organisation (D-176) | Raw access on a running machine — step 3, [decided](#backups-at-rest-and-raw-access) (D-219): stated openly, with two promises |
 | 6 | A thief of a copy of a disk or a backup | Reading everything | The disk encrypted by the operating system (D-153); the vault encrypted by a key kept apart (D-178) | The encryption of backups at rest; the record of releases in the folder — step 3, [decided](#backups-at-rest-and-raw-access) (D-219) |
-| 7 | Code of others inside the system itself — libraries | Getting in through a dependency | Nothing yet | All of it — step 6 |
+| 7 | Code of others inside the system itself — libraries | Getting in through a dependency | Nothing yet | All of it — step 6, [decided](#code-of-others--libraries) (D-222): five principles |
 
 **A limit stated openly:** a person with a right to read who carries out what they may see cannot be stopped. For personal values the system only records it, in the record of releases (D-179).
 
@@ -123,6 +123,34 @@ Root question: **who may attack what, and what does the system promise against e
 | 4 | Payments | Stripe's incoming mapping finds a payment by Stripe's number | ✓ No personal property: no warning; an outside system, as before |
 | 5 | Agents | An agent's action names an entity closed to it | ✓ "Not there", as before (D-207) |
 
+#### Code of others — libraries
+
+*(D-222)* Root question: **code of others runs inside the system with all its power — how is it chosen and kept honest?** **Kept:** everything v1 is built from is open source under a permissive licence, and nothing rests on one small vendor (D-120); the stack of v1 in Rust (D-151). Decided at the level of principles; the tools are §5's.
+
+| # | Principle | Meaning |
+|---|---|---|
+| 1 | **Few, each with its reason** | Every direct library is in **one list**, with its reason and who maintains it. Rust's standard library first; a new library only where writing it ourselves is clearly riskier or dearer |
+| 2 | **Locked and copied** | Exact versions and their fingerprints locked; **their sources copied into our own repository**, so a build rests on no outside server and a new version that was tampered with cannot come in unseen |
+| 3 | **Updated on purpose** | No automatic update; every update's changes looked at, and the whole conformance suite passed; the advisories of a database of vulnerabilities checked at every build |
+| 4 | **No cryptography of our own** | Encryption and signatures from widely tested libraries — the one place where relying on others is the safer way |
+| 5 | **The system's own releases signed** | An operator can check that the program installed is ours — the mirror of the [authenticity of module packages](#the-authenticity-of-module-packages) (D-218) |
+
+**A limit stated openly:** a library cannot be shut in — code in one Rust process cannot cheaply be limited in its power. The defence is in **choosing and locking**, not in confining. *Not chosen:* only locking versions and checking advisories — a build would still rest on outside servers, and libraries could grow with no reason recorded.
+
+**Tested on five cases** (5 Dec 2026):
+
+| # | Case | Result |
+|---|---|---|
+| 1 | A new version of a library is tampered with | ✓ Not taken: versions locked, sources copied; an update is looked at first |
+| 2 | The outside server of packages is down during a build | ✓ The build uses the copied sources |
+| 3 | A vulnerability is announced in a cryptographic library | ✓ Found at the next build; updated on purpose, the conformance suite passed |
+| 4 | An operator is handed a forged program | ✓ The release's signature does not match |
+| 5 | A developer wants a small library for something easily written | ✓ Refused without a reason in the list (principle 1) |
+
+#### Closing of part A
+
+**Compared with the plan:** all six steps within the plan (D-217 – D-222). **Widenings and changes, named openly when decided:** libraries added to part A (D-217); "three checks" of a package become four (D-218, changes D-62, D-163); a destruction makes backups unreadable at once (D-219, changes D-58); a summary of attacks recorded as a fact (D-220, widens D-194); a new Studio warning (D-221). Nothing decided outside the plan. **The consistency check** found no text contradicting part A's decisions; what other components hand to §4 beyond security waits for its part — the receiver of a fault of the system, observability ([C3](3-components/c3-evaluator.md)). **Part A closed.**
+
 ## Open
 
 No open question with an ID waits here.
@@ -135,7 +163,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 
 | Part | Main question | Taken from |
 |---|---|---|
-| **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers — **decided (D-219)**; 4. watching attacks — failed passkeys and signatures, the technical log — **decided (D-220)**; 5. telling "not there" from "closed" — **decided (D-221)**; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)*. See [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
+| **A. Security** | Who may attack what, and what does the system promise against each? *Its steps (D-217):* 1. the map of attackers — **decided (D-217)**; 2. the authenticity of module packages — **decided (D-218)**; 3. encryption at rest, backups, and raw access by those who run the servers — **decided (D-219)**; 4. watching attacks — failed passkeys and signatures, the technical log — **decided (D-220)**; 5. telling "not there" from "closed" — **decided (D-221)**; 6. **code of others — libraries**, at the level of principles, the tools in §5 — *a widening of the plan, named openly (D-217)* — **decided (D-222)**. **Closed (D-222)**; see [Specification](#security) | Q-27 — answered; the notes from [identity](3-components/c7-identity.md#closing), [the read gate](3-components/c12-read-gate.md#from-the-architecture-discussion), and [the doors in](3-components/c6-doors-in.md#closing) |
 | **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told | — |
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55) | CONCEPT-20 |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis | — |

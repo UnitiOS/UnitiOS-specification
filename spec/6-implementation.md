@@ -191,6 +191,7 @@ Still to answer in this section:
 
 Proposed during the discussion, not decided:
 
+- *From §4, D-222* ([libraries](4-cross-cutting.md#code-of-others--libraries)): how an update of a library is looked at belongs to change control.
 - **Who builds v1** (stated by Fareza, 10 Nov 2026): coding agents implement it, with Fareza as supervisor; the specification must be usable by them. **A consideration, not a binding limit.** Claude's reading of what it suggests: languages and tools that are widely known; as few separate systems to run as possible; specifications and tests sharp enough for an agent to check itself — the standard's conformance cases and reference calculator above all. *Added 13 Nov 2026:* Fareza supervises through tests and results, and does not read the code; used in weighing the language (D-123), and in the judge of the system's own forms: examples in the words of the business, which Fareza can check (D-128).
 
 - The specification is corrected first, through a new decision, and only then is the code changed. A finding about the standard itself goes through the standard's *findings gate*.
