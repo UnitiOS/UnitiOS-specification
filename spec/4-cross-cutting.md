@@ -601,12 +601,12 @@ The defaults of 1 year and 90 days are Claude's proposals, agreed by Fareza, not
 
 | # | Hole | Step |
 |---|---|---|
-| 1 | **A fault of the system has no receiver** — a 503, the evaluator unable to finish, **the journal's chain failing its check on start** (D-153) | 2 (the operator's side), 4 (the organisation's) |
-| 2 | **The health of the installation has one alarm only** — none for the copy lagging, backups failing to be copied, a disk nearly full, the queue of the doors out growing, or speed against its targets | 2 |
-| 3 | **What the technical log holds is not decided** — only what it must not | 2 |
-| 4 | **The organisation's signals are spread** — the list of things to handle, summaries by e-mail, health in the Studio, conditions not computable elsewhere: must all end on one list? | 3 |
-| 5 | **The organisation does not know the state of the installation** — a copy lagging, an upgrade planned — though it is about their data | 4 |
-| 6 | **Agents as observers** — may an agent read a list of things to handle, to sum it up or help handle it? | 3 |
+| 1 | **A fault of the system has no receiver** — a 503, the evaluator unable to finish, **the journal's chain failing its check on start** (D-153) | 2 (the operator's side), 4 (the organisation's) — *Answered by D-238, D-240* |
+| 2 | **The health of the installation has one alarm only** — none for the copy lagging, backups failing to be copied, a disk nearly full, the queue of the doors out growing, or speed against its targets | 2 — *Answered by D-238* |
+| 3 | **What the technical log holds is not decided** — only what it must not | 2 — *Answered by D-238* |
+| 4 | **The organisation's signals are spread** — the list of things to handle, summaries by e-mail, health in the Studio, conditions not computable elsewhere: must all end on one list? | 3 — *Answered by D-239* |
+| 5 | **The organisation does not know the state of the installation** — a copy lagging, an upgrade planned — though it is about their data | 4 — *Answered by D-240* |
+| 6 | **Agents as observers** — may an agent read a list of things to handle, to sum it up or help handle it? | 3 — *Answered by D-239* |
 
 #### What the operator sees
 
@@ -686,7 +686,7 @@ The defaults of 1 year and 90 days are Claude's proposals, agreed by Fareza, not
    - **the administrators are told by an e-mail the system sends itself** — *stated openly:* the one exception to "who is told is content" (D-220), since no reaction can record while writing is closed;
    - **writing opens again only when the chain passes its check again** — after the operator switches to the standby or restores from a backup, a procedure told to the administrators (D-219). **No one may accept a broken chain**: the chain is the proof that testimony was not changed. Where no good copy exists, **what is lost since the last good backup is told to the administrators** — stated openly. *Not chosen:* the administrators accepting the broken chain to go on — sooner at work, but the proof lost for ever.
 4. **A fault of the system is not on "my list"**: the organisation cannot act on it. **The answer of a fault carries the request's number**; the organisation gives it to the operator, who finds its line in the technical log, seeing only the organisation's number and the code. The envelope grows by an optional part (D-234).
-5. **A notice of the operator** — an upgrade planned on Sunday at 02:00, say — is written by the operator for one organisation or all. **It is shown on the door of the state, and the system e-mails it to the administrators without the operator seeing their addresses or names.** Not on "my list": it asks no act.
+5. **A notice of the operator** — an upgrade planned on Sunday at 02:00, say — is written by the operator for one organisation or all. **It is shown on the door of the state, and the system e-mails it to the administrators without the operator seeing their addresses or names** — *D-241:* recorded as a fact in each organisation and told by a default reaction ([closing](#closing-of-part-e)). Not on "my list": it asks no act.
 
 **Tested on seven cases** (5 Dec 2026):
 
@@ -699,6 +699,27 @@ The defaults of 1 year and 90 days are Claude's proposals, agreed by Fareza, not
 | 5 | Backups | Backups three hours behind | ✓ An alarm for the operator; shown on the door of the state; nothing on "my list" |
 | 6 | Agents | An agent tries to write while writing is closed | ✓ Refused, `person_needed`; the agent stops |
 | 7 | One installation, many organisations | Organisation A's chain broken | ✓ Organisation B sees nothing and runs on |
+
+#### Closing of part E
+
+*(D-241)*
+
+1. **The notice of an operator is recorded as a fact** — *a gap of D-240, point 5:* how the system e-mails it was not stated, against "who is told is content" (D-220). **A kind of action "operator's notice"** in the base module System, recorded by the system in each organisation it is for — the actor the system entity, as the security summary —, and **a default reaction telling the administrators** through "e-mail a person" (D-86); an organisation may change who is told. **The e-mail sent by the system itself when writing is closed stays the one exception** (D-240, point 3). *Stated openly:* while an organisation's writing is closed, a notice cannot be recorded there; it is shown only on the door of the state. *Not chosen:* the mechanism e-mailing the notice — simpler, but a second exception, with no trace, its recipients set in code.
+2. **The e-mail when writing is closed reads the administrators' addresses from the kernel whose chain failed** — *stated openly:* where the damage touches them, it may fail; the door of the state and the operator's alarm still show it. **No copy of the addresses is kept outside the kernel**: it would be personal data in a place not cleaned at erasure (D-42).
+3. **The consistency check:** the holes of [the inventory](#what-signals-exist) marked with the decisions that answered them; the texts on observability aligned at each step — the summaries of attacks, the lists of the evaluator and reactions, a withdrawn version, waiting proposals, the doors, the kernel's physical form, the count of codes in the [README](../README.md).
+
+**Tested on six cases** (5 Dec 2026). The standard's conformance cases do not apply: observability is outside its scope (`00-principles.md` §2).
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | A small shop, its own server | Copying backups fails | ✓ The owner, also the operator, e-mailed an alarm; the door of the state shows backups behind |
+| 2 | An insurer, at scale | 2,000 conditions cannot be computed after a change of version | ✓ One line on the responsible person's "my list"; health stays in the Studio |
+| 3 | A clinic | The chain fails its check | ✓ Writing refused, reading marked, the e-mail sent; writing opens only when the chain passes |
+| 4 | A cloud, 300 organisations | An upgrade announced | ✓ Recorded in each organisation, e-mailed by the default reaction; an organisation that changed who is told reaches its own person |
+| 5 | An agent in a conversation | "Is there anything I should handle?" | ✓ It reads the list of the person it acts for, and the door of the state |
+| 6 | A notice while writing is closed | Organisation A's chain broken when an upgrade is announced | ⚠ Shown only on the door of the state — stated openly |
+
+**Compared with the plan:** the four steps within it (D-237 – D-240). **Changes named openly:** writing opens again only when the chain passes, not when a person decides (D-240, changing D-238). **Widenings named openly:** the code `writing_closed` and the door "the state of the installation" (D-240); the kind of action "operator's notice" (D-241). **Part E closed.**
 
 ## Open
 
@@ -716,7 +737,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 | **B. Refusals and errors** | One shape for every refusal and error, across components — what the caller is told, what is recorded, who is told. *Its steps (D-223):* 1. the inventory and one catalogue of codes — **decided (D-223)**; 2. the shape of the catalogue and trying again — **decided (D-224)**; 3. the language of messages — **decided (D-225)**; 4. the closing — the full list of codes, cases, and a consistency check — **closed (D-226)**. See [Specification](#refusals-and-errors) | — |
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure — **decided (D-228)**; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default — **decided (D-229)**; 4. the address of origin in the technical log — **decided (D-230)**; 5. the closing — cases from several domains and a consistency check — **closed (D-231)**. See [Specification](#personal-data) | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis; *D-226:* **numbering the checks of the format**, which findings at freezing name. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — everything that has a version, and the holes — **decided (D-232)**; 2. the versions of the module text format — how a new version of a form is born, old documents, a system's form taken into the standard, and **numbering the checks** — **decided (D-233)**; 3. the versions of the system — releases and upgrading an installation, the formats of storage and export, the doors for clients, the catalogue of codes — **decided (D-234)**; 4. between Unitis — packages and messages when two Unitis differ in version — **decided (D-235)**; 5. the closing — cases from several domains and a consistency check — **closed (D-236)**; see [Specification](#versions). The compatibility promise of the standard ([decision 0059](../../uniti-standard/decisions/0059-compatibility-promise.md)) the starting point | — |
-| **E. Observability** | The technical log, health measures, and who sees what. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every signal that exists, who receives what, and the holes — **decided (D-237)**; 2. what the operator sees — the health of the installation, alarms, the technical log, and **the faults of the system** (from D-223) — **decided (D-238)**; 3. what the organisation sees — whether the lists spread across components need one place, and who is told — **decided (D-239)**; 4. the boundary between the two — signals that cross it without opening meaning to the operator — **decided (D-240)**; 5. the closing — cases from several domains and a consistency check | D-223: who receives a fault of the system |
+| **E. Observability** | The technical log, health measures, and who sees what. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every signal that exists, who receives what, and the holes — **decided (D-237)**; 2. what the operator sees — the health of the installation, alarms, the technical log, and **the faults of the system** (from D-223) — **decided (D-238)**; 3. what the organisation sees — whether the lists spread across components need one place, and who is told — **decided (D-239)**; 4. the boundary between the two — signals that cross it without opening meaning to the operator — **decided (D-240)**; 5. the closing — cases from several domains and a consistency check — **closed (D-241)**; see [Specification](#observability) | D-223: who receives a fault of the system |
 | **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps | — |
 | **Closing** | A blind paper test and a consistency check | — |
 
