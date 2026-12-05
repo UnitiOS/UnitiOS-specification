@@ -777,6 +777,29 @@ The defaults of 1 year and 90 days are Claude's proposals, agreed by Fareza, not
 
 *Stated openly:* **recovery to a point in time may take the insurer up to 24 hours** — rare; when a machine fails, the standby takes over within 15 minutes.
 
+#### Closing of part F
+
+*(D-244)*
+
+1. **What is measured, made consistent** — *found:* §6 said "the core only, not the doors", against the targets for the doors of D-243. **The targets of D-115 are measured on the core; those of D-243 in the load test of the whole system**, the network outside the server not counted ([§6](6-implementation.md#targets-and-failure-criteria)).
+2. **The three outcomes hold for the targets of D-243 too** — *found:* they had no failure criteria. Met; missed, at most 3 times slower, tuned; **failed: the mechanism of the component concerned reopened first — never the meaning**.
+3. **Erasing a group** — *found:* the retention of 10,000 former customers ending at once (D-229) does not fit "1 hour a person". **A group is rewritten in one pass, within the time of rebuilding derived storage**: Nusantara ≤ 1 hour, the insurer ≤ 24 hours — stated openly.
+4. **The consistency check:** the holes of [the inventory](#what-targets-exist) marked answered; the chain's check aligned in the kernel's physical form, the operator's health, and the duties gathered; the components point to §6.
+
+**Tested on seven cases** (5 Dec 2026):
+
+| # | Domain | Case | Result |
+|---|---|---|---|
+| 1 | **Conformance** | A result that differs from the reference calculator, however fast | ✓ A failure — speed never trades correctness (§6, criterion 1) |
+| 2 | A small shop | Waking from idle after a weekend | ✓ Only the open segment checked; within 5 seconds |
+| 3 | The insurer | The main machine fails | ✓ The standby takes over within 15 minutes, no whole check of the chain |
+| 4 | A clinic | A critical lab result; a contract ending on a date | ✓ The reaction within 5 seconds; for the date, the next tick + 5 seconds |
+| 5 | Payments | A burst of webhooks at month-end | ✓ The target of writing + 50 ms; a hot item queued ≤ 1 second |
+| 6 | The insurer | A new pricing version installed | ✓ The report within 1 hour in the preparation; the cut ≤ 1 second |
+| 7 | Retail | The retention of 10,000 former customers ends | ✓ One pass, within the time of rebuilding (point 3) |
+
+**Compared with the plan:** the two steps within it (D-242, D-243). **Changes named openly:** the chain checked in the background, not whole on start (D-243, changing D-153); what is measured (point 1). **No widening.** **Part F closed.**
+
 ## Open
 
 No open question with an ID waits here.
@@ -794,7 +817,7 @@ Agreed by Fareza on 5 Dec 2026. One part at a time, closed with clear decisions;
 | **C. Personal data** | Erasure, the rights of the person the data is about, how long things are kept — beyond the seams of the kernel (D-42, D-55). *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — what is decided, and where the holes are — **decided (D-227)**; 2. the rights of the person the data is about — seeing or exporting, correcting, erasing: what v1 builds, what is a module or a procedure — **decided (D-228)**; 3. how long things are kept — rejection records, file contents, the technical log, the security log: who sets it, and the default — **decided (D-229)**; 4. the address of origin in the technical log — **decided (D-230)**; 5. the closing — cases from several domains and a consistency check — **closed (D-231)**. See [Specification](#personal-data) | CONCEPT-20; the note from D-220 on the address of origin, taken into the [inventory](#the-inventory) |
 | **D. Versions** | The versions of the system, of the module text format, and of the protocol between Unitis; *D-226:* **numbering the checks of the format**, which findings at freezing name. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — everything that has a version, and the holes — **decided (D-232)**; 2. the versions of the module text format — how a new version of a form is born, old documents, a system's form taken into the standard, and **numbering the checks** — **decided (D-233)**; 3. the versions of the system — releases and upgrading an installation, the formats of storage and export, the doors for clients, the catalogue of codes — **decided (D-234)**; 4. between Unitis — packages and messages when two Unitis differ in version — **decided (D-235)**; 5. the closing — cases from several domains and a consistency check — **closed (D-236)**; see [Specification](#versions). The compatibility promise of the standard ([decision 0059](../../uniti-standard/decisions/0059-compatibility-promise.md)) the starting point | — |
 | **E. Observability** | The technical log, health measures, and who sees what. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every signal that exists, who receives what, and the holes — **decided (D-237)**; 2. what the operator sees — the health of the installation, alarms, the technical log, and **the faults of the system** (from D-223) — **decided (D-238)**; 3. what the organisation sees — whether the lists spread across components need one place, and who is told — **decided (D-239)**; 4. the boundary between the two — signals that cross it without opening meaning to the operator — **decided (D-240)**; 5. the closing — cases from several domains and a consistency check — **closed (D-241)**; see [Specification](#observability) | D-223: who receives a fault of the system |
-| **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every target decided, in §6 and in the components, the paths of the components designed since with no target, and the risks still open — **decided (D-242)**; 2. targets for the paths with none — only where needed, every number an assumption measured in the load test — **decided (D-243)**; 3. the closing — cases from several domains and a consistency check. **Every target is written in [§6](6-implementation.md#targets-and-failure-criteria)**, in its tables — one fact, one place; this part holds the inventory and the closing, and points there | — |
+| **F. Performance targets** | Mostly decided in the joint session on storage and speed ([§6](6-implementation.md#reference-loads)); gathered here and checked for gaps. *Its steps (agreed by Fareza, 5 Dec 2026):* 1. the inventory — every target decided, in §6 and in the components, the paths of the components designed since with no target, and the risks still open — **decided (D-242)**; 2. targets for the paths with none — only where needed, every number an assumption measured in the load test — **decided (D-243)**; 3. the closing — cases from several domains and a consistency check — **closed (D-244)**; see [Specification](#performance-targets). **Every target is written in [§6](6-implementation.md#targets-and-failure-criteria)**, in its tables — one fact, one place; this part holds the inventory and the closing, and points there | — |
 | **Closing** | A blind paper test and a consistency check | — |
 
 **Boundary:** this section decides what crosses components; it does not reopen a component's decision unless a part names it openly as a change.

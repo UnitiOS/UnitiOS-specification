@@ -94,7 +94,7 @@ Sources: [HCSC at a glance 2024](https://www.hcsc.com/documents/hcsc-glance_2024
 
 | Condition | Rule |
 |---|---|
-| What is measured | The core only: the kernel, the write gate, the evaluator. Not the network, the doors, or display |
+| What is measured | The core only: the kernel, the write gate, the evaluator. Not the network, the doors, or display — *D-244:* for the targets of D-115; **those of D-243 in the load test of the whole system**, the network outside the server not counted ([§4](4-cross-cutting.md#closing-of-part-f)) |
 | How speed is stated | **99 of 100 requests** under the number (p99); an average hides the slow ones |
 | Reference machines | Nusantara: a small server (4 cores, 16 GB). The insurer: **one large server** (32 cores, 256 GB, fast SSD) plus one copy. Many machines only if one fails the targets — as little reliance on outside systems as possible |
 | Correct first | A result different from the reference calculator is a failure, however fast ([plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), S4) |
@@ -136,7 +136,7 @@ Anchors (sources): Nielsen's limits — 0.1 second feels instant, 1 second keeps
 | A reaction | Set off by an action: **≤ 5 seconds**, as the other followers of the stream; set off by time: **the next tick (1 minute) + 5 seconds** |
 | Waking an agent | ≤ 5 seconds, on our side only, as the doors out (D-213) |
 | Installing a module version | **The cut holds writing ≤ 1 second**; the behaviour-change report, in the preparation, as a heavy report: Nusantara ≤ 1 minute, the insurer ≤ 1 hour |
-| Erasing one person's data | Every derived storage rewritten within **1 hour** |
+| Erasing one person's data | Every derived storage rewritten within **1 hour** — *D-244:* **a group** (D-229) rewritten in one pass, within the time of rebuilding derived storage ([§4](4-cross-cutting.md#closing-of-part-f)) |
 | Export, relocation, recovery to a point in time | As rebuilding derived storage: Nusantara ≤ 1 hour, **the insurer ≤ 24 hours** — rare; a failed machine is taken over by the standby within 15 minutes |
 | The chain checked again | On start, the open segment and the links only; **every closed segment within 7 days**, in the background |
 
@@ -148,7 +148,7 @@ Anchors (sources): Nielsen's limits — 0.1 second feels instant, 1 second keeps
 | **Missed** | At most 3 times slower than the target | Tuned — indexes, partitions, hardware. **No decision is reopened** |
 | **Failed** | More than 3 times slower **after tuning, on every finalist** *(since D-125: on the stack measured, and then on the written fallback)*, or worse than the growth of data | A named decision is reopened |
 
-The factor 3 is coarse — fair for writing and light reads, perhaps tight for heavy reads, which depend on hardware — and kept for one simple rule for all.
+The factor 3 is coarse — fair for writing and light reads, perhaps tight for heavy reads, which depend on hardware — and kept for one simple rule for all. *D-244:* **the three outcomes hold for the targets of D-243 too**; failed, the mechanism of the component concerned is reopened first — never the meaning ([§4](4-cross-cutting.md#closing-of-part-f)).
 
 **What is reopened, from the shallowest:** (1) the physical form — tables, indexes, partitions; (2) the technology of storage; (3) the kernel's form of the storage of truth — a row per fact, or a record per action; (4) the mechanisms — the order, kept values, reading rights; (5) **never: the meaning** — results identical to the reference calculator, facts only added, two times, a write gate that never judges with a value behind. **The architecture has failed** if a target can be met only by touching level 5.
 
