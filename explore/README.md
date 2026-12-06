@@ -1,0 +1,18 @@
+# Explore — Topics That May Widen the System
+
+A place for discussions that may widen or re-evaluate the system's design, **before** they are ready to enter the specification. Added on 6 Dec 2026 at Fareza's request ([`CLAUDE.md`](../CLAUDE.md) §5).
+
+## Rules
+
+1. **Not decisions.** Nothing here binds. The specification does not cite these files. A decision is made only in the specification, in the usual way ([`CLAUDE.md`](../CLAUDE.md) §6).
+2. **Rough, but in order.** One file per topic. Each file holds, in this order: its **status**, **the question**, **what exists today**, **the analysis**, **the thesis**, **tensions**, **open points**, **links to other topics**, **the landing map** (which parts of the specification it would change), and **the next step**.
+3. **Statuses:** *raw* → *maturing* → *ready to land*.
+4. **The way out.** When a topic is ready to land, a landing plan is agreed with Fareza: where it enters the specification and what it adds or changes. The decisions are then recorded as usual, with new IDs. The topic file is then cut down to a pointer, or removed; git keeps its history.
+5. **No IDs of its own.** Open points are numbered inside each file only. Decision, question, and finding IDs are given only when something enters the specification or [`standard-findings.md`](../standard-findings.md).
+6. **It does not stop other work.** The specification's sections go on. When a topic may affect one of them — for example the stages of implementation — its landing map says so.
+
+## Topics
+
+| Topic | Status | In short |
+|---|---|---|
+| [Documents](documents.md) | Maturing — direction agreed (6 Dec 2026) | The place of organisational documents in the system's core: four roles of a document, split along the two speeds the system already has, instead of a store of text beside it |

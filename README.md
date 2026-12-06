@@ -2,7 +2,7 @@
 
 This directory produces one thing: **the specification and implementation guide** for the first system built on the [Uniti Standard](../uniti-standard/README.md) ([D-01](log.md)). Working rules are in [`CLAUDE.md`](CLAUDE.md).
 
-*Status on 5 Dec 2026: §1 and §2 done. **All ten components closed** — the kernel (C1), the graph (C2), the write gate (C4), the evaluator (C3), the module lifecycle (C10), identity (C7), the read gate (C12), reactions and clock (C5), doors in (C6), and doors out (C11), the last closed by D-215 (with D-216 after); the change tracker (C9) withdrawn, its duty in the evaluator (D-109). The review of the boundaries of all components closed (D-110); the joint session on storage and speed closed (D-155), deciding the stack of v1 (D-151); the paper test across the main paths closed (D-158 – D-162). **Done since:** §4 cross-cutting (5 Dec 2026, closed by a blind paper test, D-245). **In discussion:** §5 (Q-33, Q-36), §6 (stages, change control, Q-19, Q-23). **Next: to be agreed with Fareza — §5 technology and §6 implementation remain.** How the work went, day by day: [`log.md`](log.md#history-of-this-directory); every decision has its line there.*
+*Status on 5 Dec 2026: §1 and §2 done. **All ten components closed** — the kernel (C1), the graph (C2), the write gate (C4), the evaluator (C3), the module lifecycle (C10), identity (C7), the read gate (C12), reactions and clock (C5), doors in (C6), and doors out (C11), the last closed by D-215 (with D-216 after); the change tracker (C9) withdrawn, its duty in the evaluator (D-109). The review of the boundaries of all components closed (D-110); the joint session on storage and speed closed (D-155), deciding the stack of v1 (D-151); the paper test across the main paths closed (D-158 – D-162). **Done since:** §4 cross-cutting (5 Dec 2026, closed by a blind paper test, D-245). **In discussion:** §5 (Q-33, Q-36), §6 (stages, change control, Q-19, Q-23). **Next: to be agreed with Fareza — §5 technology and §6 implementation remain.** *Since 6 Dec 2026, topics that may widen the design are explored apart, before they enter the specification: [`explore/`](explore/README.md) — documents first.* How the work went, day by day: [`log.md`](log.md#history-of-this-directory); every decision has its line there.*
 
 ## Structure
 
@@ -16,6 +16,7 @@ This directory produces one thing: **the specification and implementation guide*
 | [`tools/`](tools/README.md) | Scripts that check the directory itself: links, IDs, statuses. Not part of the specification |
 | [`standard-findings.md`](standard-findings.md) | Candidate *findings* for the Uniti Standard |
 | [`ecosystem.md`](ecosystem.md) | Notes on ownership and value in the ecosystem around modules; not decisions, not part of the specification |
+| [`explore/`](explore/README.md) | Topics that may widen or re-evaluate the design, maturing before they enter the specification; not decisions |
 
 ## Sections
 
@@ -258,7 +259,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Discussion plan, parts A–F and the closing — security added, part A in six steps, closed; part B in four steps, closed; part C in five steps, closed; part D in five steps, closed; part E in five steps; numbering the checks of the format in part D, libraries added | [§4](spec/4-cross-cutting.md#discussion-plan) |
 | Duties already decided elsewhere; the notes handed over by the components, all taken up | [§4 notes](spec/4-cross-cutting.md#notes) |
 
-**Outside the specification:** candidate findings for the standard — [`standard-findings.md`](standard-findings.md); ownership and value — [`ecosystem.md`](ecosystem.md); paper tests — [`appendix/`](appendix/).
+**Outside the specification:** candidate findings for the standard — [`standard-findings.md`](standard-findings.md); ownership and value — [`ecosystem.md`](ecosystem.md); topics that may widen the design — [`explore/`](explore/README.md); paper tests — [`appendix/`](appendix/).
 
 ## Related directories
 
