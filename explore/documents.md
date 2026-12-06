@@ -103,7 +103,7 @@ As **a way in, not a source of truth** — as already decided for search: *"a wa
 
 ### A first reading of how far v1 goes
 
-Proposed by Claude on 5 Dec 2026, before the four roles; Fareza agreed, but felt something was missing — which led to the four roles. Kept as a floor, to be read again against them.
+Proposed by Claude on 5 Dec 2026, before the four roles; Fareza agreed, but felt something was missing — which led to the four roles. Kept as a floor, to be read again against them. *Read again in [3c](#step-3c--the-smallest-mechanism-and-the-scope-of-v1):* levels 0 – 3 hold for v1; level 4 after v1; level 5 in v1 through the Studio's draft operations, plus the form for clauses.
 
 | Level | What | First reading |
 |---|---|---|
@@ -128,11 +128,11 @@ Stated openly; none answered yet.
 
 ## Open points
 
-1. **Is the ambition to replace documents born inside the organisation** — memos, reports, procedures, minutes — while documents from outside stay evidence until the other side also uses Uniti? Proposed by Claude; not yet confirmed.
+1. ~~**Is the ambition to replace documents born inside the organisation**~~ *Answered by [3c](#step-3c--the-smallest-mechanism-and-the-scope-of-v1):* yes, staged — the foundation in v1, a full word processor after.
 2. ~~Are there kinds of document that fit none of the four roles?~~ *Answered by [3b](#step-3b--the-trace):* none found; roles 3 and 4 each split in two.
-3. Is this a component of its own, or new forms and duties spread over the existing components?
-4. The layer of work before testimony: in the kernel with short retention, or a space of its own, like the drafts of modules? *Narrowed by [3b](#step-3b--the-trace), finding C:* facts are never removed whole, so a private draft that must disappear cannot be facts; a shared discussion is facts. For 3c.
-5. Where a document's text comes from (gap 1) and how a pointer to a place in a file is written (gap 3).
+3. ~~Is this a component of its own, or new forms and duties spread over the existing components?~~ *Answered by 3c:* spread; no new component.
+4. The layer of work before testimony: in the kernel with short retention, or a space of its own, like the drafts of modules? *Narrowed by [3b](#step-3b--the-trace), finding C:* facts are never removed whole, so a private draft that must disappear cannot be facts; a shared discussion is facts. *Answered by 3c:* a space of its own, outside the kernel, after v1.
+5. ~~Where a document's text comes from (gap 1) and how a pointer to a place in a file is written (gap 3).~~ *Answered by 3c:* the text given by the agent or the uploader; the pointer is the file's fingerprint + a place (finding F of 3b).
 
 ## Links to other topics
 
@@ -199,6 +199,56 @@ First reading only — which parts of the specification this may touch: [§1 sco
 
 **No fifth role found** — also checked: a blank form, slides, correspondence, a spreadsheet of scenarios; each fits a role. **Two roles split in two instead** (findings A and C).
 
+## Step 3c — the smallest mechanism and the scope of v1
+
+*Proposed by Claude on 6 Dec 2026; agreed by Fareza.*
+
+**1. The ambition: replace documents born inside the organisation — staged.** The trace shows the design can do it: every such document breaks into parts that exist or are small.
+
+| Born inside | Replaced by |
+|---|---|
+| Memo, request form | A kind of action + a proposal + an approval (**exists**) |
+| Minutes | Decisions as facts + approved minutes as a document issued |
+| Report | A view at (*T*, *R*), frozen when issued |
+| Procedure, policy, policy wording | Text of meaning in the module, its rules pointing to its clauses |
+| A contract drafted inside | A view issued → signed → evidence |
+| Discussion | Ordinary facts in a module |
+
+Documents from outside stay evidence until the other side also uses Uniti. **v1 builds the foundation** — roles 1, 2, 3, and discussion as facts; **the full replacement of a word processor** — private drafts, writing together live — **comes after v1**, as the heaviest part.
+
+**2. The thesis refined** (findings B and C of 3b):
+
+| Where | What |
+|---|---|
+| **The graph — what is slow** | Kinds of document, templates, **general text of meaning** (clauses of procedures, policies, policy wording, regulations) |
+| **The kernel — what is fast** | Facts, files of evidence, issued documents frozen, discussions |
+| **A space of work — before testimony** | Private drafts that may disappear. **Outside both; after v1** |
+
+**3. The scope of v1:**
+
+| Part | v1? | Reason |
+|---|---|---|
+| **A pointer to a place in a file** (fingerprint + page or range) on facts extracted | **Yes** | Cheap, core value; strengthens provenance |
+| **A document's text as a searchable property**, given by the agent or the uploader | **Yes** | As first read (level 3); no OCR or PDF parser in the core |
+| **A form for clauses in a module** + **a rule pointing to its clause**, checked by the compiler | **Yes** | The value particular to Uniti, at small cost: one form, one check. **Community OS needs it** for its guide for contributing |
+| **Review when a clause changes**: at the installation of a new version, show the rules pointing to clauses changed | **Yes** | Only a comparison of two versions of a module, in the existing judgement of an installation |
+| **Formatted text** (paragraphs, headings, lists, emphasis; a closed list) | **Yes** | Needed by clauses and by the prose of reports. A form of the system's own; perhaps a candidate for the standard |
+| **A template + producing a document at (*T*, *R*) + freezing it when issued** | **Yes, on a condition** | Cheap **if it is one mechanism with the interface's views** — decided in 3d; if two layers, its cost rises and it returns to Fareza |
+| **A signal "the numbers have changed since this text was written"** | **Yes** | Joins the shell's locked signals; cheap |
+| **Discussion as facts** | **Yes, no new mechanism** | An ordinary concept in a module of Community OS |
+| **Import**: a procedure → clauses + rules, proposed by an agent through the Studio | **Yes** | Through the existing draft operations, plus an operation "add a clause" |
+| **A space of private drafts**, writing together | **After v1** | Needs new storage, retention, read rules, and a surface to edit: the heaviest part |
+| **Search by meaning** | **After v1** | As decided before (D-202); designed as an index derived from the kernel |
+| **Sending a file with a message** (for example a rejection letter) | **After v1** | In v1 the file is downloaded and sent by hand |
+
+**4. No new component.** The parts spread over the existing ones: **the graph** — the forms of clause, template, formatted text, a rule's pointer to its clause; **the evaluator** — producing a document at (*T*, *R*), shared with the interface's views; **the write gate** — the action "issue" with its frozen file, and the pointer to a place in a file; **the module lifecycle** — review when a clause changes; **the shell** — a clause shown beside its rule.
+
+**Consequences, stated openly:**
+
+- v1 grows by **about four new forms and one path of issuing** — real, though small beside the interface.
+- **The format of an issued file** (PDF or self-contained HTML) is decided in [§5](../spec/5-technology.md), as a matter of libraries.
+- **Formatted text touches the standard's limit** — seven value types, no rich text ([`form/03-values.md`](../../uniti-standard/form/03-values.md) §2.1): an extension of the system's own; if it proves itself, a candidate in [`standard-findings.md`](../standard-findings.md).
+
 ## Next step
 
 **Step 3 of the [order of work](../README.md): made ready to land.** Its plan, agreed by Fareza on 6 Dec 2026:
@@ -207,7 +257,7 @@ First reading only — which parts of the specification this may touch: [§1 sco
 |---|---|---|
 | 3a | **Done** (6 Dec 2026, [above](#step-3a--prior-work)). **Prior work**, above all for role 3, the bridge between text and logic: formats that give every clause of a legal document an address (Akoma Ntoso), languages that tie rules to the legal text behind them (LegalRuleML, Catala), documents holding live data (Notion, Coda, Microsoft Loop) | Lessons from others |
 | 3b | **Done** (6 Dec 2026, [above](#step-3b--the-trace)). **A trace of ten kinds of document** through the four roles, their outcomes expected approved before; traced by Claude | For each: what is really inside, which role, what is left with no place |
-| 3c | **The smallest mechanism and the scope of v1**, the ambition of open point 1 answered | Directions for Fareza to approve |
+| 3c | **Done** (6 Dec 2026, [above](#step-3c--the-smallest-mechanism-and-the-scope-of-v1)). **The smallest mechanism and the scope of v1**, the ambition of open point 1 answered | Directions for Fareza to approve |
 | 3d | **One layer or two** with the [interface](interface.md); **the outline of the full design** for step 5 | Ready to land |
 
 **The ten kinds of document**, with their expected outcomes, approved by Fareza on 6 Dec 2026:
