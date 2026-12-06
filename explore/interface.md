@@ -2,7 +2,7 @@
 
 *An exploration, not decisions ([rules](README.md#rules)). Discussed with Fareza on 6 Dec 2026.*
 
-**Status: ready to land** (6 Dec 2026) — steps 2a – 2d done; the outline of the full design in [step 2d](#step-2d--the-outline-of-the-full-design). **Its shape may change after step 3**, if documents and interface prove one layer of presentation.
+**Status: ready to land** (6 Dec 2026) — steps 2a – 2d done; the outline of the full design in [step 2d](#step-2d--the-outline-of-the-full-design). *Made precise by step 3 of [documents](documents.md#step-3d--one-layer-and-the-outline-of-the-full-design):* **one layer of presentation, two outputs** — a live screen, or a document issued; parts B and G of the outline widened.
 
 ## The question
 
@@ -101,11 +101,11 @@ The aim is the standard, so a view moves smoothly from the Studio to the shell. 
 
 ## Open points
 
-All four answered in [step 2c](#step-2c--the-open-points-answered). Left open: whether a view also gives an issued document — step 3, with [documents](documents.md).
+All four answered in [step 2c](#step-2c--the-open-points-answered). Left open: whether a view also gives an issued document — *answered by [documents, 3d](documents.md#step-3d--one-layer-and-the-outline-of-the-full-design): yes, through the page pattern "a document" and the channel "issue".*
 
 ## Links to other topics
 
-- **[Documents](documents.md)**, closely. Role 2 there — a document produced from the data at (*T*, *R*) — and a screen here may be **one mechanism with two outputs**: the same form of presentation rendered as a live screen, or frozen as an issued document. Role 4 there — work in progress — needs a surface to edit, which is the shell. The two may prove to be one topic: **Uniti's layer of presentation**. Not concluded.
+- **[Documents](documents.md)**, closely. Role 2 there — a document produced from the data at (*T*, *R*) — and a screen here may be **one mechanism with two outputs**: the same form of presentation rendered as a live screen, or frozen as an issued document. Role 4 there — work in progress — needs a surface to edit, which is the shell. The two may prove to be one topic: **Uniti's layer of presentation**. *Concluded in [documents, 3d](documents.md#step-3d--one-layer-and-the-outline-of-the-full-design):* one layer, two outputs.
 
 ## Landing map
 
@@ -225,19 +225,19 @@ Sources of 2a: [MCP Apps specification (2026-01-26)](https://github.com/modelcon
 
 ## Step 2d — the outline of the full design
 
-*Agreed by Fareza, 6 Dec 2026. Provisional: step 3 may join documents and interface into one layer of presentation.*
+*Agreed by Fareza, 6 Dec 2026. Widened by step 3 of [documents](documents.md#step-3d--one-layer-and-the-outline-of-the-full-design): one layer of presentation — parts B and G below.*
 
 **A fifth gap**, found while outlining: the shell must show an agent's work **live** — the map in the Studio changing while an agent builds. The doors answer questions; **no door pushes a change to a client**.
 
 | Part | What | Why here |
 |---|---|---|
 | **A. Concept and boundaries** | The shell a client through the same doors; what the shell holds — form, patterns, signals, style — and what modules hold — content; its relation to identity's pages, agents, MCP Apps; what v1 holds ([2c](#step-2c--the-open-points-answered)) | The ground of every part after it |
-| **B. The form of a view** | **The heart.** A form of the system's own in the module text: the closed list of page patterns, the flow of steps included; regions; pointing by address; conditions for showing, judged as free questions; addresses of a view's parts, for extending. Tested by examples, to the bar of the system's forms (D-132) | Every later part rests on it |
+| **B. The form of a view** | **The heart.** A form of the system's own in the module text: the closed list of page patterns, the flow of steps included; regions; pointing by address; conditions for showing, judged as free questions; addresses of a view's parts, for extending; *from documents:* **the page pattern "a document"** — a flowing page of sections, formatted text, slots by address — and **fields of prose** in the action "issue". Tested by examples, to the bar of the system's forms (D-132) | Every later part rests on it |
 | **C. The generated base** | How each pattern is generated from the model — a concept into a list and a detail, a kind of action into a form, a reading into a table, a work list into things to handle; default order and labels | Uses B |
 | **D. Composition and life cycle** | View modules using logic modules; navigation by the application; extending and copying; judged at installation (gap 3); removal; draft operations; the preview in the Studio | Uses B and C |
 | **E. Preferences and locked signals** | Preferences of the person and the organisation as facts, with their kinds of action and read rules; orphaned preferences; the list of locked signals; the parameter of brand and its test of contrast; preferences of accessibility | A layer over D |
 | **F. Meeting the gates** | A refusal pointing to its part (gap 1); approving several at once (gap 2); the shell a person's own application (gap 4); "check only" while typing; **a door pushing changes to the shell (gap 5)** | Widening closed components, once the shape is clear |
-| **G. Channels** | The web shell served by the core; delivery through MCP Apps — the same view, the rule of confirmation, what the agent may see; the reader's language; notices; targets of speed for a view | How the content reaches people |
+| **G. Channels** | The web shell served by the core; delivery through MCP Apps — the same view, the rule of confirmation, what the agent may see; the reader's language; notices; targets of speed for a view; *from documents:* **"issue" as a channel** — a document produced at (*T*, *R*), frozen as a file attached to its action | How the content reaches people |
 | **H. The design system and patterns of interaction** | The vocabulary of components of v1; the rules of locked style; patterns for the two times, proposals, the explanation of a number, "closed to you"; forms that put the keyboard first; the level of accessibility | Last: it rests on every other part |
 | **Closing** | A blind paper test by a fresh session; a consistency check; the form of a view entering the module text with its examples; a display profile noted as a candidate for the standard | As for the components before |
 
@@ -254,7 +254,7 @@ Sources of 2a: [MCP Apps specification (2026-01-26)](https://github.com/modelcon
 | 2c | **The open points answered:** surfaces for outside parties, composition across modules, the life cycle of a view module, what v1 must not block | Directions for Fareza to approve |
 | 2d | **The outline of the full design** for step 5: its parts and their order | Ready to land |
 
-Whether interface and documents are one layer of presentation waits for step 3, since it rests on the trace of documents.
+Whether interface and documents are one layer of presentation waits for step 3, since it rests on the trace of documents. *Answered: one layer ([documents, 3d](documents.md#step-3d--one-layer-and-the-outline-of-the-full-design)).*
 
 **The cases of 2b**, with their expected outcomes, approved by Fareza on 6 Dec 2026:
 

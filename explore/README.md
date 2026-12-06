@@ -15,8 +15,8 @@ A place for discussions that may widen or re-evaluate the system's design, **bef
 
 | Topic | Status | In short |
 |---|---|---|
-| [Documents](documents.md) | Maturing — direction agreed (6 Dec 2026) | The place of organisational documents in the system's core: four roles of a document, split along the two speeds the system already has, instead of a store of text beside it |
-| [Interface](interface.md) | **Ready to land** (6 Dec 2026); its shape may change after documents | Uniti's own shell: it governs the form, people declare the content in view modules of their own, built through the Studio; styling locked; toward the standard as a companion part. Linked closely to documents |
+| [Documents](documents.md) | **Ready to land** (6 Dec 2026) | The place of organisational documents in the system's core: four roles of a document — evidence, a view issued, a source of meaning, work in progress — what is slow in the graph, what is fast in the kernel; documents born inside replaced, staged; one layer of presentation with the interface |
+| [Interface](interface.md) | **Ready to land** (6 Dec 2026); one layer of presentation with documents | Uniti's own shell: it governs the form, people declare the content in view modules of their own, built through the Studio; styling locked; toward the standard as a companion part. Linked closely to documents |
 | [Running](running.md) | **Ready to land** (6 Dec 2026) | Where the core and the shell run, and who runs them; Vercel and the like for static pages only; the preview on a plain VM on Google Cloud's credit; two environments, the kernel of Uniti moved to production; four phases to a live Community OS; the pipeline of CI/CD |
 
 **The order agreed by Fareza (6 Dec 2026):** running, interface, documents, each made ready to land; then landed, and their new components designed in full, before §5 and §6 — the [order of work](../README.md).

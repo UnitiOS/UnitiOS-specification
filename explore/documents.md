@@ -2,7 +2,7 @@
 
 *An exploration, not decisions ([rules](README.md#rules)). Discussed with Fareza on 5 – 6 Dec 2026.*
 
-**Status: maturing.** The direction — the four roles of a document, split along the two speeds the system already has — agreed by Fareza (6 Dec 2026). The mechanism is not designed yet.
+**Status: ready to land** (6 Dec 2026) — steps 3a – 3d done; one layer of presentation with the [interface](interface.md), and the outline of the full design, in [step 3d](#step-3d--one-layer-and-the-outline-of-the-full-design).
 
 ## The question
 
@@ -136,7 +136,7 @@ Stated openly; none answered yet.
 
 ## Links to other topics
 
-- **[Interface](interface.md)**, closely. Role 2 here — a document produced from the data at (*T*, *R*) — and a screen there may be **one mechanism with two outputs**: a live screen, or a frozen issued document. Role 4 here — work in progress — needs a surface to edit, which is the shell. The two may prove to be one topic: **Uniti's layer of presentation**. Not concluded.
+- **[Interface](interface.md)**, closely. Role 2 here — a document produced from the data at (*T*, *R*) — and a screen there may be **one mechanism with two outputs**: a live screen, or a frozen issued document. Role 4 here — work in progress — needs a surface to edit, which is the shell. The two may prove to be one topic: **Uniti's layer of presentation**. *Concluded in [3d](#step-3d--one-layer-and-the-outline-of-the-full-design):* one layer, two outputs; role 4 after v1.
 
 ## Landing map
 
@@ -249,6 +249,63 @@ Documents from outside stay evidence until the other side also uses Uniti. **v1 
 - **The format of an issued file** (PDF or self-contained HTML) is decided in [§5](../spec/5-technology.md), as a matter of libraries.
 - **Formatted text touches the standard's limit** — seven value types, no rich text ([`form/03-values.md`](../../uniti-standard/form/03-values.md) §2.1): an extension of the system's own; if it proves itself, a candidate in [`standard-findings.md`](../standard-findings.md).
 
+## Step 3d — one layer, and the outline of the full design
+
+*Proposed by Claude on 6 Dec 2026; agreed by Fareza.*
+
+### One layer of presentation, two outputs
+
+| | **A. One layer — chosen** | B. Two layers |
+|---|---|---|
+| Shape | A document is **one more page pattern** — "a document": a flowing page of sections, formatted text, and slots by address; "issue" is **one more channel** beside the shell and MCP Apps | A form of templates of its own, its own vocabulary and life cycle |
+| For | One form, one life cycle, one rule "no logic", one vocabulary; locked styling makes issued documents consistent; **producing at (*T*, *R*) the interface must already do**, for the signal "computed as of position *X*" | Each tuned apart |
+| Against | The pattern "a document" has needs of its own (below) | Everything twice; the same rules kept in two places |
+
+This is also what keeps templates in v1 at small cost, the condition of [3c](#step-3c--the-smallest-mechanism-and-the-scope-of-v1).
+
+**The needs of the pattern "a document":**
+
+| Need | Answer |
+|---|---|
+| **"Produced again exactly"** while the shell's style may change in a new version | **What is exact is the content** — data, text, the template's version — not the pixels; **the legal copy is the file frozen at issue** |
+| **Prose for one issue** (a report's commentary) | **A field of the action "issue"**, through the existing pattern of a form: the prose is a fact, with an author and a time, and the stale-text signal compares positions |
+| **Letterhead, the organisation's identity** | The narrow parameter of brand (logo, one accent colour) suffices; an address block and a signature block are content, not style |
+| **Official forms with a required layout** (for example a government's) | **Not in v1**, stated openly |
+| **Locked signals in an issued document** | "As of position *X*" is printed; the rest — such as a value not computable in a letter — decided in the design |
+| **Data leaving to an outside party** at issue | Written in the existing record of releases ([§4](../spec/4-cross-cutting.md), D-228) |
+
+### Landing
+
+The two topics **meet at role 2**; the rest lands apart:
+
+| Part | Lands in |
+|---|---|
+| Role 1 (evidence) and role 3 (text of meaning) | Existing components: the graph, the kernel, the write gate, the module lifecycle |
+| Role 2 (documents issued) | **With the [interface](interface.md)**, as one layer of presentation |
+| Role 4 (private drafts) | After v1 |
+
+The interface's outline gains two: **part B**, the page pattern "a document" and fields of prose; **part G**, "issue" as a channel.
+
+### The outline of the full design (for step 5)
+
+| Part | What |
+|---|---|
+| **A. Concept and boundaries** | The four roles; what is slow in the graph, what is fast in the kernel; documents born inside and from outside; what v1 holds |
+| **B. Evidence** | The form of a pointer to a place in a file; a document's text as a searchable property; **the path from a document to facts as a named form** (gap 4); personal data in free text |
+| **C. Text of meaning** | **The heart.** The form of a clause in a module — a stable address, its number a label, order, parent, formatted text; a rule's pointer to its clause, many to many, through helpers; the compiler's checks; review when a clause changes; texts from outside (regulations) as modules of their own; import through the Studio |
+| **D. Formatted text** | The closed list — paragraphs, headings, lists, emphasis; where it may be used; search; redaction of personal data |
+| **E. Documents issued** (with the interface) | The pattern "a document"; the action "issue"; freezing with a fingerprint; producing again; the stale-text signal; the record of releases. The file's format in [§5](../spec/5-technology.md) |
+| **F. Discussion as facts** | Its pattern. **A question for step 5:** a concept "a comment on any entity" in a base module, or in Community OS only? |
+| **G. After v1** | A space of private drafts, writing together, search by meaning, sending files — **their shape sketched so that v1 does not block them** |
+| **Closing** | A paper test of the ten cases by a fresh session; a consistency check; candidates for the standard — formatted text, perhaps the form of a clause |
+
+**Every gap found has a place:** gaps 1 – 4 and 6 in parts B – E. The other two:
+
+| Gap | Direction |
+|---|---|
+| **5. Documents that arrive on their own** (an invoice by e-mail, a file in a shared folder) | **v1: through an outside agent** that fetches them, uploads, and proposes, through the existing doors; a door for e-mail after v1 |
+| **7. Copies outside** — an agent building its own index from the files it fetches | **Stated openly as a limit**: it cannot be prevented by technique; governed by terms for agents, as for any outside party that receives data |
+
 ## Next step
 
 **Step 3 of the [order of work](../README.md): made ready to land.** Its plan, agreed by Fareza on 6 Dec 2026:
@@ -258,7 +315,7 @@ Documents from outside stay evidence until the other side also uses Uniti. **v1 
 | 3a | **Done** (6 Dec 2026, [above](#step-3a--prior-work)). **Prior work**, above all for role 3, the bridge between text and logic: formats that give every clause of a legal document an address (Akoma Ntoso), languages that tie rules to the legal text behind them (LegalRuleML, Catala), documents holding live data (Notion, Coda, Microsoft Loop) | Lessons from others |
 | 3b | **Done** (6 Dec 2026, [above](#step-3b--the-trace)). **A trace of ten kinds of document** through the four roles, their outcomes expected approved before; traced by Claude | For each: what is really inside, which role, what is left with no place |
 | 3c | **Done** (6 Dec 2026, [above](#step-3c--the-smallest-mechanism-and-the-scope-of-v1)). **The smallest mechanism and the scope of v1**, the ambition of open point 1 answered | Directions for Fareza to approve |
-| 3d | **One layer or two** with the [interface](interface.md); **the outline of the full design** for step 5 | Ready to land |
+| 3d | **Done** (6 Dec 2026, [above](#step-3d--one-layer-and-the-outline-of-the-full-design)). **One layer or two** with the [interface](interface.md); **the outline of the full design** for step 5 | Ready to land |
 
 **The ten kinds of document**, with their expected outcomes, approved by Fareza on 6 Dec 2026:
 
