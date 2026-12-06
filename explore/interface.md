@@ -114,6 +114,51 @@ The aim is the standard, so a view moves smoothly from the Studio to the shell. 
 
 First reading only: [§1 scope](../spec/1-scope.md) (the interfaces, people interacting with the system, out of scope); [§2 architecture](../spec/2-architecture.md) (the shell's place, a new kind of module); the graph (the form of a view, the compiler's checks, the base modules); the module lifecycle (view modules, the Studio); the doors in (what a renderer needs); identity (signing in to the shell); [§4 cross-cutting](../spec/4-cross-cutting.md) (the language of messages, observability); [§5 technology](../spec/5-technology.md) (the shell's stack); [§6 implementation](../spec/6-implementation.md) (in which stage); [`standard-findings.md`](../standard-findings.md) (a display profile, once it proves itself).
 
+## Step 2a — the scope of v1 and prior work
+
+*6 Dec 2026; agreed by Fareza.*
+
+### Prior work
+
+Checked 6 Dec 2026; most sources secondary, listed at the end of this section.
+
+| Work | How it works | What matches our directions | The lesson |
+|---|---|---|---|
+| **SAP Fiori elements** | Views **generated from annotations on the data model**, into a few fixed page patterns — the *list report*, the *object page*; a layer of adaptation by a *key user* | A generated base, with a layer of adaptation; **proved at the scale of large enterprises** | Freedom lies **inside a few page patterns locked by the shell**, not in a free layout |
+| **Odoo** | Modules carry views — form, list, kanban; other modules change them **by their place in the structure** (XPath) | Close to option A, rejected | **The most common failure:** on an upgrade a view breaks because the structure it pointed into has moved. It confirms the direction: **point to stable addresses, never to a place in a structure** |
+| **Adaptive Cards** (Microsoft) | Pure declarative JSON, **no code needed or allowed**; *the author owns the content, the host the look* | Styling locked, exactly | They are deliberately **not a framework for whole applications**, only light pieces of interface: a warning about the ceiling |
+| **A2UI** (Google) | An agent sends blueprints of a view **using only components of an approved catalogue**; the client renders with its own | A closed vocabulary | **The catalogue is the boundary of security and of quality**: an agent can arrange a view and cannot inject anything |
+| **MCP Apps** (stable since 26 Jan 2026) | An MCP server sends an interface as HTML, which the host — Claude, ChatGPT, VS Code — runs in an isolated frame | Not declarative | Uniti's views can appear **inside an agent's conversation** — see below |
+| The PoC and the early architecture | A declarative layout, a renderer written once, three surfaces, preferences apart from the model | All the directions | The concept right, the execution rough |
+
+**Every direction is proved by at least one mature system; their combination was not found anywhere** — declarative in versioned modules, stable addresses, the two times, honest cells from the read gate, built by agents through the Studio, toward a standard.
+
+**From Fiori, an idea to test in 2b, not decided:** the arrangement is not wholly free but **fills a few page patterns locked by the shell** — for example a list, a detail, a board, a dashboard, a flow of steps. Better quality, at the price of some freedom of layout; it pulls against high customisation.
+
+### The surfaces of the shell of v1
+
+| # | Surface | What | Exists already? |
+|---|---|---|---|
+| 1 | **Signing in and identity** | Logging in, allowing an agent or application, the confirmation page with a passkey | Yes, as the system's own pages (D-173, D-174); **kept apart from the shell** for security; the shell leads to them |
+| 2 | **Navigation and workspaces** | A home per role, from view modules and the generated base | New |
+| 3 | **The generated base per concept** | A list, a detail with "what refers to it", a form per kind of action, a history | From the model |
+| 4 | **Things to handle and approvals** | "My list", proposals, "would be rejected now" | Yes |
+| 5 | **The explanation of a number and the control of time** | "Explain"; "as we knew it on …" | Yes |
+| 6 | **Search** | As a way in | Yes |
+| 7 | **The Studio** | Drafts of logic modules and of view modules, the map and cards, examples, freezing, installing, the list of effects, a preview of a view | Mostly; the preview of a view is new |
+| 8 | **Administration** | Persons and invitations, roles and rights, kinds of client, settings, the state of the installation, rejections, corrections, erasing a person, export | Yes, all as mechanism |
+| 9 | **Notices** | What appears unasked: new things to handle, notices | Partly |
+
+**A required capability — views delivered to an agent's session through MCP Apps** (Fareza, 6 Dec 2026): for example a card for approving a claim shown inside the conversation of the agent a person works with. *In the design of step 5:* the same view, rendered for that channel; a confirmation of will still never happens inside a client — it leads to the system's confirmation page (D-173); and what the view shows is what the agent may see, since the host's model may read it.
+
+### Outside the shell of v1
+
+1. **No conversation with an agent inside the shell.** Agents run outside v1, and v1 has no access to language models (D-08, D-151). Agents work from their own platforms through MCP; **the shell shows their results live** — while an agent builds a module in the Studio, the map in the shell changes as it works, as the PoC did. **Why** (Fareza, 6 Dec 2026): also **cost**. **Later:** an agent runtime of Uniti's own, designed for Uniti, perhaps in v2 or v3.
+2. **The operator's console:** the operator has no login in an organisation, so it is not in the shell.
+3. **Views of Community OS:** content, so they come as view modules; the shell must only be able to hold what they need — for example a flow of steps for onboarding (case 10).
+
+Sources of 2a: [MCP Apps specification (2026-01-26)](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx); [MCP Apps guide](https://mcpblog.org/mcp-apps/); [Introducing A2UI](https://developers.googleblog.com/introducing-a2ui-an-open-project-for-agent-driven-interfaces/); [A2UI v0.9](https://www.copilotkit.ai/blog/a2ui-whats-new-in-google-generative-ui-spec); [Adaptive Cards](https://learn.microsoft.com/en-us/adaptive-cards/); [SAP Fiori elements, the list report](https://developers.sap.com/tutorials/fiori-tools-cap-modify-list-report/); [SAP, adapting an app as a key user](https://learning.sap.com/courses/developing-and-extending-sap-fiori-elements-apps/adapting-an-app-as-a-key-user_LE_66beae86-c07d-4820-ac39-22dc297e20fd); [Odoo, view records](https://www.odoo.com/documentation/latest/developer/reference/user_interface/view_records.html); [Odoo forum, a view not located in its parent on upgrade](https://www.odoo.com/forum/help-1/category-form-view-inheritance-problem-cannot-be-located-in-parent-view-upgrade-module-error-only-180770).
+
 ## Next step
 
 **Step 2 of the [order of work](../README.md): made ready to land.** Its plan, agreed by Fareza on 6 Dec 2026:
