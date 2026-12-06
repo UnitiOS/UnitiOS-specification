@@ -159,6 +159,32 @@ Checked 6 Dec 2026; most sources secondary, listed at the end of this section.
 
 Sources of 2a: [MCP Apps specification (2026-01-26)](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx); [MCP Apps guide](https://mcpblog.org/mcp-apps/); [Introducing A2UI](https://developers.googleblog.com/introducing-a2ui-an-open-project-for-agent-driven-interfaces/); [A2UI v0.9](https://www.copilotkit.ai/blog/a2ui-whats-new-in-google-generative-ui-spec); [Adaptive Cards](https://learn.microsoft.com/en-us/adaptive-cards/); [SAP Fiori elements, the list report](https://developers.sap.com/tutorials/fiori-tools-cap-modify-list-report/); [SAP, adapting an app as a key user](https://learning.sap.com/courses/developing-and-extending-sap-fiori-elements-apps/adapting-an-app-as-a-key-user_LE_66beae86-c07d-4820-ac39-22dc297e20fd); [Odoo, view records](https://www.odoo.com/documentation/latest/developer/reference/user_interface/view_records.html); [Odoo forum, a view not located in its parent on upgrade](https://www.odoo.com/forum/help-1/category-form-view-inheritance-problem-cannot-be-located-in-parent-view-upgrade-module-error-only-180770).
 
+## Step 2b — the paper test
+
+*Traced by Claude, 6 Dec 2026, against the five directions and the mechanisms of the specification; the result agreed by Fareza.*
+
+| # | Case | Outcome | Found |
+|---|---|---|---|
+| 1 | A clinic's receptionist | ✓ As expected | A form generated from the kind of action; "which Budi?" by search; "would this be accepted?" while typing, by the door "check only" ([C4](../spec/3-components/c4-write-gate.md), D-98). **Two gaps:** (a) **a refusal must point to the part of the action at fault**, so a form can mark the field — not found in the specification: a refusal names its code and reason ([§4](../spec/4-cross-cutting.md)), not clearly the part; (b) "check only" is only for a person's own application, a kind set by an administrator (D-173) — **the official shell should be of that kind from birth** |
+| 2 | A claims handler | ✓ Mostly | The work list, the explanation, "would be rejected now" all exist. **A gap:** every approval is a confirmation of will with a passkey (D-173); a handler approving 200 claims a day confirms 200 times. **No way to approve several with one confirmation was found** |
+| 3 | A report "as we knew it on …" | ✓ As expected | A question may have several points of asking (D-101), so "then and now" side by side is possible. Making it feel natural is the shell's design, not a gap |
+| 4 | A dashboard over three modules | ✓ As expected | A number joining modules — a margin from sales and costs — **is a computed property in the organisation's own logic module**, never computed in a view. "No logic in a view" holds |
+| 5 | An upgrade withdraws an address | ⚠ Holds on a condition | Only if **view modules are judged when a logic module is installed**, the list of effects naming the views that would break; preferences pointing to a withdrawn address must not vanish in silence |
+| 6 | A logo, a colour, large text | ✓ As expected | The logo and colour **settings of the organisation** (the mechanism exists); the test of contrast a check of the system's own; large text a person's preference |
+| 7 | An agent changes a view through the Studio | ✓ As expected | Draft operations are derived from the forms (D-164): a form of a view brings its own |
+| 8 | A Gantt chart; a barcode scanner | ✓ As expected | The ceiling stated openly. *A nuance:* a USB scanner works as a keyboard, so it already works; scanning with a camera needs a new component |
+| 9 | Security | ⚠ Holds, with one precision | Closed cells shown honestly. **But a condition for showing can leak:** "show the part *VIP handling* when the salary > X" reveals the salary to whoever may not read it, by showing the part or not. **A condition for showing is judged as a free question for the viewer**: every value it reads must be readable by them — an existing rule used again (D-101, D-195), no new one |
+| 10 | Onboarding in Community OS | ✓ **Possible** — before, not known | If the vocabulary has **a pattern "a flow of steps"**: each step done when a condition over facts holds ("the profile is filled"), so **the state lives in facts, not in the view**; a step such as "connect your agent" leads to the system's page |
+
+**Page patterns or a free layout?** Cases 1, 2, 3, and 10 gain much from locked page patterns — a form for repeated entry, a work list with its detail, a report with the control of time, a flow of steps; case 4 needs free tiles. **Agreed: both** — **the page pattern chosen from a closed list locked by the shell; inside its regions, the arrangement free**: what is shown, its order, its groups, its tiles.
+
+**Result:**
+
+- **The five directions hold**; none changes.
+- **Two precisions:** a condition for showing is judged as a free question; closed page patterns with a free arrangement inside.
+- **The pattern "a flow of steps"** enters the vocabulary.
+- **Four gaps for the full design of step 5:** (1) a refusal pointing to its part; (2) approving several with one confirmation; (3) view modules judged at installation, orphaned preferences never lost in silence; (4) the official shell a person's own application from birth. Gaps 1 and 2 touch closed components — the write gate and identity — and land as widening.
+
 ## Next step
 
 **Step 2 of the [order of work](../README.md): made ready to land.** Its plan, agreed by Fareza on 6 Dec 2026:
