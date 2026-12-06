@@ -136,7 +136,7 @@ Stated openly; none answered yet.
 
 ## Links to other topics
 
-None yet. Fareza named more topics of widening to come, possibly related to this one.
+- **[Interface](interface.md)**, closely. Role 2 here — a document produced from the data at (*T*, *R*) — and a screen there may be **one mechanism with two outputs**: a live screen, or a frozen issued document. Role 4 here — work in progress — needs a surface to edit, which is the shell. The two may prove to be one topic: **Uniti's layer of presentation**. Not concluded.
 
 ## Landing map
 
