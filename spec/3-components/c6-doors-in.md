@@ -455,7 +455,7 @@ Gathered when this file was created, so that the discussion starts from them. No
 
 | Duty | Where decided |
 |---|---|
-| v1 gives only an API and MCP generated from the graph; no end-user application or display | [§1](../1-scope.md#in-scope) (D-07) |
+| v1 gives only an API and MCP generated from the graph; no end-user application or display — *changed by D-246:* v1 has its own shell, a client of these doors; the display is C13's and C14's (D-250) | [§1](../1-scope.md#in-scope) (D-07); [§1 The shell](../1-scope.md#the-shell) |
 | One universal agent on an outside platform, as an MCP client; four roles around its action; one task and a one-time permission per wake-up, the call carrying no business data; approvals and freezing never through an agent's door | [§2 Agents](../2-architecture.md#agents) (D-08, D-26, D-110, D-165) |
 | The one way in for every message from outside, answers to our own calls included; carries and changes shape; refuses only for a mechanism; a file uploaded before its action waits, not yet testimony | [§2 Main paths](../2-architecture.md#main-paths) (D-110) |
 | The whole schema of the API and MCP per module set; which part each reader sees is the read gate's | [§2 Components](../2-architecture.md#components) (D-110); [C12](c12-read-gate.md) |

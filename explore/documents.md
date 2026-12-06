@@ -2,36 +2,7 @@
 
 *An exploration, not decisions ([rules](README.md#rules)). Discussed with Fareza on 5 – 6 Dec 2026.*
 
-**Status: ready to land** (6 Dec 2026) — steps 3a – 3d done; one layer of presentation with the [interface](interface.md), and the outline of the full design, in [step 3d](#step-3d--one-layer-and-the-outline-of-the-full-design).
-
-## The question
-
-Fareza (5 – 6 Dec 2026): how far has the design thought about unstructured data — the organisation's documents — and how far should v1 take it? **Not as an addition beside the system, but with a place in its core**, whenever it is built.
-
-Fareza's observations that shape it:
-
-- The system already holds the organisation's logic, rules, and context as a graph that follows the standard. That logic changes **rarely**, and mostly to improve: efficiency and the like, not on a schedule.
-- Documents change **often**, and many are **temporary**.
-- Organisations have worked through documents for decades. The question is whether the design can **replace document-centric work**, not only store documents.
-- Many outside tools exist for this — RAG and the like — but none was found that fits the design.
-
-## What exists today
-
-Decided before this topic. Documents are handled **as evidence, not as a source of knowledge**: the system treats a file as bytes it does not read.
-
-| Layer | What is decided | Where |
-|---|---|---|
-| Storage | A file is kept in the attachment store, named by its fingerprint, so it never changes; in the organisation's folder, outside the databases; backed up, exported, copied to the standby | [C1 files](../spec/3-components/c1-kernel/01-concept.md#files) (D-34); [C1 physical form](../spec/3-components/c1-kernel/05-physical-form.md) (D-153) |
-| Coming in | The door "upload a file" answers with the fingerprint; the file waits 24 hours; only its uploader may attach it; 25 MB a file, 1 GB a client in 24 hours | [C6](../spec/3-components/c6-doors-in.md#writing-in) (D-196, D-199) |
-| Becoming testimony | An action carries attachments; the write gate checks they exist; a file never attached is removed | D-34 |
-| Meaning | The document entity — kind, what it belongs to, date, issuer — as ordinary facts in the base module Documents | D-34, D-85 |
-| Who may read | A file follows the read rules of the facts that refer to it, released whole | D-25, D-183 |
-| Personal data | A file's content can be redacted, its fingerprint kept; it is kept as long as the facts that refer to it | D-55, D-229 |
-| Finding | Through the entity that refers to it, or a named reading over Documents | [C6 reading out](../spec/3-components/c6-doors-in.md#reading-out) |
-| The raw message | May be attached to its action as evidence, if the mapping is marked | [C6 messages from outside](../spec/3-components/c6-doors-in.md#messages-from-outside) |
-| Search | Only over text properties marked searchable: exact, start of a word, part of a word. Search by meaning, with vectors, not in v1 | D-122, D-198, D-202 |
-
-**The path from a document to facts exists, but only implicitly.** The standard itself has it: *"An AI assistant proposes exam scores from a scanned sheet, then the teacher approves them. The action: actor 'AI assistant', approver 'Kim', source 'scan'"* ([`form/01-facts.md`](../../uniti-standard/form/01-facts.md) §4). In the system: an outside agent reads the file, uploads it, and proposes an action with it attached and its reason; the write gate checks; a person approves. An agent states doubt by proposing, not by a number of confidence (D-201).
+**Status: partly landed** (6 Dec 2026). **Landed in the specification:** documents in the system's core — the four roles, what is slow in the graph and what is fast in the kernel, the ambition staged, what v1 holds ([§1 Documents](../spec/1-scope.md#documents), D-248); one layer of presentation ([§2 Presentation](../spec/2-architecture.md#presentation), D-249); no component of its own, the widening of components ([§2](../spec/2-architecture.md#widening-to-come), D-250). **Kept here, for the full design in step 5:** the gaps found, the tensions still open, the prior work, the trace and its findings, the outline, and the ten cases. Removed when step 5 has taken them; git keeps the history.
 
 ## Gaps found
 
@@ -45,102 +16,23 @@ Found by Claude on 5 Dec 2026, reading the decisions above.
 6. **Personal data inside free text and files.** "Erase a person" does not reach free text — a limit stated openly (D-228). Keeping a document's text would widen it.
 7. **Copies outside.** An outside agent that builds its own index of meaning from the files it fetches takes data out of the reach of the read gate and of redaction. Nothing says anything about that.
 
-## The analysis
+## Tensions still open
 
-### Why RAG does not fit
+For the full design; the others were answered by the landing (D-248 – D-250).
 
-The vision document *Uniti Anatomy of an Intelligent System* (p. 07) sets two views apart:
+1. **Not formalising too much.** There must always be a lowest path: a document that is only text in sections, with no slots and no rules.
+2. **The grain of change.** Not every keystroke becomes a fact. When an edit becomes testimony must be decided.
+3. **The way over.** Organisations will keep word processors for years: importing (a document → sections and proposed facts) and exporting are required.
+4. **Formatted text and the standard.** The standard's value types are a closed list of seven, with no rich text (VALUE-1, VALUE-3; [`form/03-values.md`](../../uniti-standard/form/03-values.md) §2.1): an extension of the system's own, to be shaped so that it can be proposed.
 
-- **Common today, "model at the centre":** *knowledge is fed to the model, and the model decides what is true.*
-- **Uniti, "model at the edge":** *memory and reasoning hold the centre. The model carries between them and the world.*
+## What is left to land
 
-RAG is the purest form of the first view: documents cut up, turned into vectors, fed to a language model, and the model decides. Put in Uniti, it would make **a second source of truth**: a pile of text with no two times, no actor or approver, no read rule per part, nothing that can be computed. So every such tool feels like an addition. **The mismatch is with the system's anatomy, not a missing tool.**
-
-### What a document does
-
-A document has lasted for decades because it was the one medium that carries many functions in one thing that can change hands.
-
-| What a document does | Examples | What the system has for it | Today |
-|---|---|---|---|
-| Records an event or a claim | Invoice, receipt, lab result, minutes of a decision | Facts in the kernel | Exists |
-| Carries a request and its approval | Memo, request form, routing slip | Kinds of action, proposals, approvers, "my list", reactions | Exists |
-| Freezes a point in time | "Report as of 30 Sep", a signed contract | The two times (*T*, *R*), identity | Exists, stronger |
-| Crosses the organisation's edge | Purchase order, invoice between companies | Doors in and out, Uniti to Uniti | Exists |
-| Computes | Spreadsheet, rate table | Computed properties, named readings | Exists |
-| Presents | Monthly report, outgoing letter | Named readings, explanation | Partly: no composition, no prose |
-| **Sets rules** | Procedure, policy, regulation, clauses of a contract | Modules — only the part that can be formalised | **The source text has no place** |
-| **Thinks and drafts** | Drafts, meeting notes, analyses, proposals | — | **Gap** |
-| **Keeps context and reasons** | Why something was decided, background, what people know but never wrote | Only an action's reason, as free text | **Gap** |
-
-**Document-centric work is a workaround.** A document was the only medium that could carry a claim, a rule, a request, a signature, and a point in time together. The system already splits that bundle into better parts. So the question is not "how to store documents" but **"what is left once the bundle is opened"**.
-
-### Two speeds
-
-Fareza's distinction — logic changes rarely, documents often — matches the system's spine:
-
-- **Most changes of a document are changes of facts**: a status, a number, a revised content. The kernel is built for fast, repeated change, with its history in two times.
-- **The kind of a document** — the structure of a memo, the shape of a report, the frame of a contract — changes rarely, and to improve. That is the speed of **the graph**.
-- **Temporary documents are work before testimony.** The pattern exists elsewhere — drafts of modules (draft → freeze) and proposals (proposed → decided) — but not for data and text.
-
-So documents need **no third store**. They split along the two speeds that exist: **the kind in the graph, the content in the kernel**, plus **a layer of work before testimony**. That gives them a place in the core rather than beside it.
-
-## The thesis: four roles of a document
-
-*Proposed by Claude, the direction agreed by Fareza (6 Dec 2026).* In the system a document **stops being a container of truth** and takes one of four roles.
-
-| Role | What it covers | Shape, as first seen |
+| Where | What | When |
 |---|---|---|
-| **1. Evidence** | Documents that come in from outside | Exists: a frozen file attached to an action. Added: extraction gives **proposed** facts that **point to their place in the file**, decided by a person |
-| **2. A view** | Documents that go out, or are issued | **The direction is turned around.** Today a person writes a document and others copy its data out. Here the data produces the document at (*T*, *R*). When issued, its frozen copy is attached to the action that issues it. "The Q3 report as we knew it on 5 October" can be produced again exactly; a report never goes stale in silence |
-| **3. A source of meaning** | Procedures, policies, regulations, contracts | The text split into sections or clauses, each an entity with its own address. **Every rule in a module points to the clause it formalises.** A clause that cannot be formalised stays text that guides a person's judgement, read by people and agents. When a clause changes, the system knows which rules to review; when a rule is questioned, it can show the text behind it — **a bridge both ways between text and logic** |
-| **4. Work in progress** | Drafts, meeting notes, analyses, proposals | A space of work before testimony, with a life cycle: draft → proposed → decided. What matters becomes facts; the rest expires by its retention |
-
-Role 3 is, in Claude's view, the one most particular to Uniti: procedures and systems have always run apart, and this is where they may be joined.
-
-### Where search by meaning fits
-
-As **a way in, not a source of truth** — as already decided for search: *"a way in, not the power of asking"* ([C6](../spec/3-components/c6-doors-in.md#reading-out)). An index of meaning answers only "start from which clause or section", and returns addresses. The answer still comes from facts, cards, and text with an actor and a time. So it can wait until after v1 without moving the core, if it is built as an index **derived from the kernel and rebuilt from it**, as the search index is, so that redaction reaches it.
-
-### A first reading of how far v1 goes
-
-Proposed by Claude on 5 Dec 2026, before the four roles; Fareza agreed, but felt something was missing — which led to the four roles. Kept as a floor, to be read again against them. *Read again in [3c](#step-3c--the-smallest-mechanism-and-the-scope-of-v1):* levels 0 – 3 hold for v1; level 4 after v1; level 5 in v1 through the Studio's draft operations, plus the form for clauses.
-
-| Level | What | First reading |
-|---|---|---|
-| 0. Evidence | Unchangeable files, attached, read under rules | Exists |
-| 1. A document as an entity | Metadata in the base module Documents | Exists; the module's content to be made precise |
-| 2. A document into facts | An agent extracts and proposes, a person approves; a pointer to the place in the file as part of provenance | In v1: cheap, no new engine, core value |
-| 3. A document's text searchable | The text kept as a text property **given by the agent or the uploader**, its source the file, marked searchable | In v1 in this form: no OCR or PDF parser in the core; extraction stays outside, its result testimony that can be audited |
-| 4. Search by meaning | An index of vectors over content | Not in v1; designed as a derived index, rebuilt from the kernel |
-| 5. Documents shape the model | A procedure read by an agent in the Studio becomes a draft module, the document its evidence | Partly exists (D-204); whether a draft may carry attachments to be checked |
-
-## Tensions
-
-Stated openly; none answered yet.
-
-1. **The standard.** Its value types are a closed list of seven, with no rich text and no text holding references inside it (VALUE-1, VALUE-3; [`form/03-values.md`](../../uniti-standard/form/03-values.md) §2.1). A section as an entity with text and references fits. A template that places a computed value inside a sentence needs a form of the system's own — perhaps a candidate for the standard. To be checked, not assumed.
-2. **No code.** A template must not compute. All logic stays in computed properties; a template only places their results.
-3. **No interface in v1** ([§1 out of scope](../spec/1-scope.md#out-of-scope)). Documents are where people actually work. In v1 a conversation with an agent stands in for them. Whether that is enough to replace a word processor, or the full replacement comes only with an application layer, is open.
-4. **Closed parts are touched:** the kernel (volume of text, retention), the graph (new forms), the evaluator (producing a view at *T*, *R*), the read gate (read rules per section), the doors out (a file with a message is not in v1), personal data (free text). Each would be **widened by new decisions, not reopened**.
-5. **Not formalising too much.** There must always be a lowest path: a document that is only text in sections, with no slots and no rules.
-6. **The grain of change.** Not every keystroke becomes a fact. When an edit becomes testimony must be decided.
-7. **The way over.** Organisations will keep word processors for years: importing (a document → sections and proposed facts) and exporting are required.
-
-## Open points
-
-1. ~~**Is the ambition to replace documents born inside the organisation**~~ *Answered by [3c](#step-3c--the-smallest-mechanism-and-the-scope-of-v1):* yes, staged — the foundation in v1, a full word processor after.
-2. ~~Are there kinds of document that fit none of the four roles?~~ *Answered by [3b](#step-3b--the-trace):* none found; roles 3 and 4 each split in two.
-3. ~~Is this a component of its own, or new forms and duties spread over the existing components?~~ *Answered by 3c:* spread; no new component.
-4. The layer of work before testimony: in the kernel with short retention, or a space of its own, like the drafts of modules? *Narrowed by [3b](#step-3b--the-trace), finding C:* facts are never removed whole, so a private draft that must disappear cannot be facts; a shared discussion is facts. *Answered by 3c:* a space of its own, outside the kernel, after v1.
-5. ~~Where a document's text comes from (gap 1) and how a pointer to a place in a file is written (gap 3).~~ *Answered by 3c:* the text given by the agent or the uploader; the pointer is the file's fingerprint + a place (finding F of 3b).
-
-## Links to other topics
-
-- **[Interface](interface.md)**, closely. Role 2 here — a document produced from the data at (*T*, *R*) — and a screen there may be **one mechanism with two outputs**: a live screen, or a frozen issued document. Role 4 here — work in progress — needs a surface to edit, which is the shell. The two may prove to be one topic: **Uniti's layer of presentation**. *Concluded in [3d](#step-3d--one-layer-and-the-outline-of-the-full-design):* one layer, two outputs; role 4 after v1.
-
-## Landing map
-
-First reading only — which parts of the specification this may touch: [§1 scope](../spec/1-scope.md) (documents, the interface); the kernel; the graph (forms for kinds of document, templates, the base module Documents); the evaluator (views at *T*, *R*); the read gate; doors in (documents arriving) and doors out (issued files); the module lifecycle (drafts, rules pointing to clauses); [§4 cross-cutting](../spec/4-cross-cutting.md) (personal data); [§6 implementation](../spec/6-implementation.md) (in which stage); [`standard-findings.md`](../standard-findings.md) (text with references, if it proves itself).
+| The components widened ([§2](../spec/2-architecture.md#widening-to-come)) and C13 | Parts A – G of [the outline](#the-outline-of-the-full-design-for-step-5) | Step 5 |
+| [§5 technology](../spec/5-technology.md) | The format of a file issued — PDF or self-contained HTML | Step 6 |
+| [§6 implementation](../spec/6-implementation.md) | In which stage | Step 7 |
+| [`standard-findings.md`](../standard-findings.md) | Formatted text, perhaps the form of a clause, once they prove themselves | After step 5 |
 
 ## Step 3a — prior work
 
@@ -199,56 +91,6 @@ First reading only — which parts of the specification this may touch: [§1 sco
 
 **No fifth role found** — also checked: a blank form, slides, correspondence, a spreadsheet of scenarios; each fits a role. **Two roles split in two instead** (findings A and C).
 
-## Step 3c — the smallest mechanism and the scope of v1
-
-*Proposed by Claude on 6 Dec 2026; agreed by Fareza.*
-
-**1. The ambition: replace documents born inside the organisation — staged.** The trace shows the design can do it: every such document breaks into parts that exist or are small.
-
-| Born inside | Replaced by |
-|---|---|
-| Memo, request form | A kind of action + a proposal + an approval (**exists**) |
-| Minutes | Decisions as facts + approved minutes as a document issued |
-| Report | A view at (*T*, *R*), frozen when issued |
-| Procedure, policy, policy wording | Text of meaning in the module, its rules pointing to its clauses |
-| A contract drafted inside | A view issued → signed → evidence |
-| Discussion | Ordinary facts in a module |
-
-Documents from outside stay evidence until the other side also uses Uniti. **v1 builds the foundation** — roles 1, 2, 3, and discussion as facts; **the full replacement of a word processor** — private drafts, writing together live — **comes after v1**, as the heaviest part.
-
-**2. The thesis refined** (findings B and C of 3b):
-
-| Where | What |
-|---|---|
-| **The graph — what is slow** | Kinds of document, templates, **general text of meaning** (clauses of procedures, policies, policy wording, regulations) |
-| **The kernel — what is fast** | Facts, files of evidence, issued documents frozen, discussions |
-| **A space of work — before testimony** | Private drafts that may disappear. **Outside both; after v1** |
-
-**3. The scope of v1:**
-
-| Part | v1? | Reason |
-|---|---|---|
-| **A pointer to a place in a file** (fingerprint + page or range) on facts extracted | **Yes** | Cheap, core value; strengthens provenance |
-| **A document's text as a searchable property**, given by the agent or the uploader | **Yes** | As first read (level 3); no OCR or PDF parser in the core |
-| **A form for clauses in a module** + **a rule pointing to its clause**, checked by the compiler | **Yes** | The value particular to Uniti, at small cost: one form, one check. **Community OS needs it** for its guide for contributing |
-| **Review when a clause changes**: at the installation of a new version, show the rules pointing to clauses changed | **Yes** | Only a comparison of two versions of a module, in the existing judgement of an installation |
-| **Formatted text** (paragraphs, headings, lists, emphasis; a closed list) | **Yes** | Needed by clauses and by the prose of reports. A form of the system's own; perhaps a candidate for the standard |
-| **A template + producing a document at (*T*, *R*) + freezing it when issued** | **Yes, on a condition** | Cheap **if it is one mechanism with the interface's views** — decided in 3d; if two layers, its cost rises and it returns to Fareza |
-| **A signal "the numbers have changed since this text was written"** | **Yes** | Joins the shell's locked signals; cheap |
-| **Discussion as facts** | **Yes, no new mechanism** | An ordinary concept in a module of Community OS |
-| **Import**: a procedure → clauses + rules, proposed by an agent through the Studio | **Yes** | Through the existing draft operations, plus an operation "add a clause" |
-| **A space of private drafts**, writing together | **After v1** | Needs new storage, retention, read rules, and a surface to edit: the heaviest part |
-| **Search by meaning** | **After v1** | As decided before (D-202); designed as an index derived from the kernel |
-| **Sending a file with a message** (for example a rejection letter) | **After v1** | In v1 the file is downloaded and sent by hand |
-
-**4. No new component.** The parts spread over the existing ones: **the graph** — the forms of clause, template, formatted text, a rule's pointer to its clause; **the evaluator** — producing a document at (*T*, *R*), shared with the interface's views; **the write gate** — the action "issue" with its frozen file, and the pointer to a place in a file; **the module lifecycle** — review when a clause changes; **the shell** — a clause shown beside its rule.
-
-**Consequences, stated openly:**
-
-- v1 grows by **about four new forms and one path of issuing** — real, though small beside the interface.
-- **The format of an issued file** (PDF or self-contained HTML) is decided in [§5](../spec/5-technology.md), as a matter of libraries.
-- **Formatted text touches the standard's limit** — seven value types, no rich text ([`form/03-values.md`](../../uniti-standard/form/03-values.md) §2.1): an extension of the system's own; if it proves itself, a candidate in [`standard-findings.md`](../standard-findings.md).
-
 ## Step 3d — one layer, and the outline of the full design
 
 *Proposed by Claude on 6 Dec 2026; agreed by Fareza.*
@@ -261,7 +103,7 @@ Documents from outside stay evidence until the other side also uses Uniti. **v1 
 | For | One form, one life cycle, one rule "no logic", one vocabulary; locked styling makes issued documents consistent; **producing at (*T*, *R*) the interface must already do**, for the signal "computed as of position *X*" | Each tuned apart |
 | Against | The pattern "a document" has needs of its own (below) | Everything twice; the same rules kept in two places |
 
-This is also what keeps templates in v1 at small cost, the condition of [3c](#step-3c--the-smallest-mechanism-and-the-scope-of-v1).
+This is also what keeps templates in v1 at small cost, the condition of [3c](../spec/1-scope.md#documents).
 
 **The needs of the pattern "a document":**
 
@@ -314,7 +156,7 @@ The interface's outline gains two: **part B**, the page pattern "a document" and
 |---|---|---|
 | 3a | **Done** (6 Dec 2026, [above](#step-3a--prior-work)). **Prior work**, above all for role 3, the bridge between text and logic: formats that give every clause of a legal document an address (Akoma Ntoso), languages that tie rules to the legal text behind them (LegalRuleML, Catala), documents holding live data (Notion, Coda, Microsoft Loop) | Lessons from others |
 | 3b | **Done** (6 Dec 2026, [above](#step-3b--the-trace)). **A trace of ten kinds of document** through the four roles, their outcomes expected approved before; traced by Claude | For each: what is really inside, which role, what is left with no place |
-| 3c | **Done** (6 Dec 2026, [above](#step-3c--the-smallest-mechanism-and-the-scope-of-v1)). **The smallest mechanism and the scope of v1**, the ambition of open point 1 answered | Directions for Fareza to approve |
+| 3c | **Done** (6 Dec 2026, [above](../spec/1-scope.md#documents)). **The smallest mechanism and the scope of v1**, the ambition of open point 1 answered | Directions for Fareza to approve |
 | 3d | **Done** (6 Dec 2026, [above](#step-3d--one-layer-and-the-outline-of-the-full-design)). **One layer or two** with the [interface](interface.md); **the outline of the full design** for step 5 | Ready to land |
 
 **The ten kinds of document**, with their expected outcomes, approved by Fareza on 6 Dec 2026:

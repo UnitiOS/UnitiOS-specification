@@ -1,36 +1,87 @@
 # §1 — Scope of v1
 
-**Status: Done** (26 Oct 2026).
+**Status: Done** (26 Oct 2026; widened on 6 Dec 2026 by D-246 – D-248 and D-251).
 
 ## Specification
 
 ### Purpose
 
-**v1 is a foundation that integrates with Community OS / the MVP, so that people can contribute to the system and develop it further.** *(D-04)*
+**v1 is a foundation that integrates with Community OS / the MVP, so that people can contribute to the system and develop it further.** *(D-04)* *Made precise by D-247:* **Community OS is not part of v1.** It is an organisation running on v1 — its content the first modules built through the Studio once v1 is mature; v1 gives the mechanism it runs on ([§2](2-architecture.md#kernels-modules-and-projections)).
 
 ### In scope
 
 - **Capabilities.** All six levels of the anatomy ladder are in v1: Remember, Understand, Answer & Explain, Notice, Anticipate, Act & Learn. Levels 4–6 emerge from levels 1–3; they are not separate mechanisms. *(D-05)*
 - **What v1 builds.** A foundation: the graph and the kernel as the only places for content, and a small set of low-level mechanisms that run them ([§2](2-architecture.md#places-of-content-and-mechanisms), D-06). Every capability — including agent workflows and the Studio — is content written on top of that foundation.
-- **Interfaces.** Only an API and MCP generated from the graph. *(D-07)*
+- **Interfaces.** ~~Only~~ An API and MCP generated from the graph. *(D-07)* *Changed by D-246:* **and Uniti's own shell** ([below](#the-shell)).
+- **Documents** in the system's core ([below](#documents), D-248).
 - **Agents.** One universal agent that reads and writes; for now it runs on an outside platform as an MCP client ([§2](2-architecture.md#agents), D-08).
 - **Contribution.** Every component of v1 and its code is declared, so that a graph can be derived from them ([§2](2-architecture.md#component-declarations), D-10).
 
+### The shell
+
+*(D-246)* **v1 has its own shell**, and people do the organisation's work through it. *Changes D-07 and D-11.*
+
+- **Part of the core as ownership, not as a path.** The shell is made, kept, and released with the system; **it goes through the same doors** as agents and outside systems (I-B5), so security and rules are kept in one place. The API and MCP stay open: other clients stay allowed, none is needed.
+- **The form from the shell, the content from modules.** Views are declared in view modules over a base generated from the model; styling is locked ([§2 Presentation](2-architecture.md#presentation), D-249).
+- **Its users in v1:** people with a login in the organisation — employees, members, and invited outside persons. **No public surface** for outside parties: they need access with no login and a freer brand — a topic of its own, later.
+- **The confirmation page stays identity's** (D-173): served by the system itself, apart from the shell, since the shell is a client too and can be driven by software.
+- **No conversation with an agent inside the shell of v1** — agents run outside v1 (D-08), and also **for cost**; the shell shows an agent's work live. Uniti's own agent runtime later, perhaps in v2 or v3.
+- **Only the web shell, served by the core**, in v1. The local way, a desktop application, and a phone application later.
+
+| v1 | Later |
+|---|---|
+| The web shell with nine surfaces: signing in (identity's pages); navigation and workspaces; the generated base per concept; things to handle and approvals; the explanation of a number and the control of time; search; the Studio; administration; notices | Public surfaces for outside parties |
+| The base generated from the model | A conversation with an agent; Uniti's own agent runtime |
+| The form of a view and its life cycle | The local way, desktop, phone |
+| The closed list of page patterns, a flow of steps and a document included | New components growing the vocabulary — a Gantt chart, scanning by camera |
+| Preferences of the person and of the organisation | A display profile as a companion part of the standard |
+| Locked signals; the narrow parameter of brand | |
+| **Views delivered into an agent's session through MCP Apps** — a required capability | |
+| Documents issued ([Documents](#documents)) | |
+
+### Documents
+
+*(D-248)* **Documents have a place in the system's core, not a store of text beside it.** In the system a document stops being a container of truth and takes one of four roles:
+
+| Role | What it covers | In the system |
+|---|---|---|
+| **1. Evidence** | Documents that come in from outside | A frozen file attached to an action (D-34); extraction gives **proposed** facts, each **pointing to its place in the file**, decided by a person |
+| **2. A view issued** | Documents that go out or are issued | Produced from the facts at (*T*, *R*) and **frozen when issued**, attached to the action that issues it: the data produces the document, not the reverse |
+| **3. A source of meaning** | Procedures, policies, policy wording, regulations | **General text** split into clauses in a module, each with a stable address — its number only a label; **every rule points to the clause it formalises**; a clause that cannot be formalised stays text that guides a person. **The terms of one case** — one contract, one policy — are facts pointing to their place in the file |
+| **4. Work in progress** | Drafts, notes, discussions | **A shared discussion is facts**, a record of reasons, kept. **A private draft that may disappear is not testimony** — a space of its own, after v1 |
+
+- **What is slow in the graph, what is fast in the kernel.** The graph holds kinds of document, templates (page patterns of views, D-249), and general text of meaning — it changes rarely, as logic does, and a rule cannot point to one organisation's entity. The kernel holds facts, files of evidence, documents issued, and discussions. A space of private drafts, outside both, comes after v1.
+- **The ambition, staged.** **Documents born inside the organisation are replaced** — a memo by a kind of action, a proposal, and an approval; minutes by decisions as facts and approved minutes issued; a report by a view issued; a procedure by text of meaning and its rules. Documents from outside stay evidence until the other side also uses Uniti. **v1 builds the foundation; the full replacement of a word processor comes after v1.**
+- **No component of its own:** its parts spread over existing components ([§2](2-architecture.md#widening-to-come), D-250).
+
+| v1 | Later |
+|---|---|
+| A pointer to a place in a file — its fingerprint and a place — on facts extracted | A space of private drafts; writing together |
+| A document's text as a searchable property, given by the agent or the uploader — no OCR or PDF parser in the core | Search by meaning, as an index derived from the kernel (D-202) |
+| The form of a clause in a module; a rule pointing to its clause, checked by the compiler; the clauses changed shown before installing | Sending a file with a message — in v1 the file is downloaded and sent by hand |
+| Formatted text — paragraphs, headings, lists, emphasis; a closed list | A door for documents arriving by e-mail — in v1 an outside agent fetches, uploads, and proposes |
+| Documents issued, with fields of prose, and the signal "the numbers have changed since this text was written" | Official forms with a required layout |
+| Discussion as facts, with no new mechanism | |
+| Import — a procedure into clauses and rules, proposed by an agent through the Studio's draft operations | |
+
+**Stated openly:** an outside agent may build its own index from the files it fetches; this cannot be prevented by technique and is governed by terms for agents, as for any outside party that receives data.
+
 ### Users
 
-- **People never interact with v1 directly.** *One narrow exception (D-173):* a small confirmation page, where a person confirms an act of will with a passkey; it shows no business display ([C7](3-components/c7-identity.md#a-persons-own-door)). v1 is only a foundation. People reach it through an agent, through Community OS, or through applications built by others. *(D-11)*
+- ~~**People never interact with v1 directly.**~~ *Changed by D-246:* **people work in v1 through its own shell**, a client of the same doors ([The shell](#the-shell)); the small confirmation page, where a person confirms an act of will with a passkey, stays a page of identity, apart from the shell ([C7](3-components/c7-identity.md#a-persons-own-door), D-173). People also reach v1 through an agent, or through applications built by others. *(D-11)*
 - **Developers contribute to the source code directly.** How they do so is governed by Community OS and is out of scope. *(D-11)*
 
 *(D-12)* All users reach v1 through its doors:
 
 | User | Door | For what |
 |---|---|---|
+| People of the organisation (D-246) | The web shell, through the doors | Record what happened, read and explain numbers, handle and approve, build modules and views through the Studio, administer |
 | The universal agent (on an outside platform) | MCP | Reads and writes the graph and the kernel on a person's behalf, including building modules through workflows |
-| An organisation using Uniti OS | API/MCP, through an agent or an application built by others | Records what happened, reads its numbers, installs modules from Community OS |
+| An organisation using Uniti OS | The shell (D-246), or API/MCP through an agent or an application built by others | Records what happened, reads its numbers, installs modules from Community OS |
 | Outside systems | API, and outgoing calls | Send data in (including migration), receive results, are called by reactions |
 | Application builders | API/MCP | Build displays for end users on top of v1 (D-07) |
 
-**Community OS is not a user of v1's doors.** It derives its map of v1 from v1's source repository, manifests, and CI ([§2](2-architecture.md#component-declarations-notes)), and modules live there (D-09). *(D-12, corrected 26 Oct)*
+~~**Community OS is not a user of v1's doors.**~~ *Changed by D-247:* **Community OS is an organisation running on v1** and uses its doors as any organisation does (D-09). Its map of v1's own code is still derived from v1's source repository, manifests, and CI ([§2](2-architecture.md#component-declarations-notes)), not from v1's kernel or doors (D-10). *(D-12, corrected 26 Oct)*
 
 **Identity recognises both the client** (an agent platform, an application, an outside system) **and the person on whose behalf it acts**, so that the actor and the approver of every action can be named correctly (FACT-19, FACT-20). *(D-12)*
 
@@ -46,6 +97,8 @@
 6. **A module can be installed into an organisation's kernel.** v1 defines the form of a module package and a door to install it; a package may come from any source, and Community OS will be one of them. *Defined by D-168* ([C10](3-components/c10-module-lifecycle.md#modules-in-and-out)). v1 does not wait for Community OS to be done.
 7. **The capability levels are reached and emerge from v1** (D-05). For each level, a small example made **only of content** — modules, reactions, workflows — is checked mechanically: Remember and Understand through the conformance tests; Answer & Explain by answers that always carry their trace, and reasons for what cannot be computed; Notice by a reaction firing when its condition becomes true, from data and from time; Anticipate by correct reading at a future *T*, and scenario kernels that never mix with real facts ([C1](3-components/c1-kernel/02-boundaries-and-life-cycle.md#kinds-of-kernel), D-40); Act & Learn by agent writes through the gate with an approver, a proposal → approval → reaction that continues the work, and graph changes that take effect only after a person freezes them. **If a level needs code beyond the mechanisms in §2, this criterion fails.** It is done in earnest, not as a formality. *(D-14)*
 8. **The outside agent's capability is tested and passes.** How it is tested and what counts as passing: Q-23 in [§6](6-implementation.md#open). *(D-14)*
+9. **People can do the organisation's work through the shell** — its nine surfaces, views from view modules over the generated base, the locked signals — **and a view can be delivered into an agent's session through MCP Apps** (D-246, D-249). *(D-251)*
+10. **A document can be issued and produced again**: produced at (*T*, *R*), frozen as a file attached to its action, its content produced again exactly; **a rule's pointer to its clause** is checked by the compiler, and the clauses changed by a new version are shown before installing (D-248, D-249). *(D-251)*
 
 ### What content can express in standard v0.1
 
@@ -72,7 +125,7 @@
 |---|---|
 | Plans, targets, budgets | Entities such as a promise or a target, with valid times; the gap to actuals is computed |
 | Decisions and their reasons; policies that need human judgement | Entities with text properties; enforced through human approval, not by a rule |
-| Documents | An entity with metadata and text. The file itself is not a value (there is no value type for files); it is kept outside and referred to |
+| Documents | An entity with metadata and text. The file itself is not a value (there is no value type for files); it is kept outside and referred to. *Widened by D-248:* four roles ([Documents](#documents)) |
 | Estimates by an agent | Statements recorded by the agent with an approver (FACT-20), marked as estimates; never computed values (CALC-14) |
 | Agent workflows | Modules with text instructions that the agent reads (D-08); the standard does not need to govern how they run |
 | Confidence | An ordinary property value; there is no built-in notion of uncertainty |
@@ -84,6 +137,7 @@
 | Reactions ("when X happens, do Y") | Designed and proven in v1 first, then proposed for v0.2 of the standard (D-16) |
 | Read permissions, including what may enter an agent's context | Candidate finding CF-06; access rights are outside v0.1 (`00-principles.md` §2) |
 | Ownership and governance of content | Already planned for v0.2 of the standard ([decision 0048](../../uniti-standard/decisions/0048-ownership-to-v02.md)) |
+| Formatted text; clauses with stable addresses and a rule's pointer to its clause; views | Forms of the system's own (D-248, D-249), designed with the new components; candidates for the standard once they prove themselves — a view as a separate companion part, a display profile |
 
 ### Out of scope
 
@@ -91,10 +145,12 @@
 |---|---|
 | A reference case or pilot organisation as a work track | D-02 |
 | Test or evaluation projects beyond the standard's conformance tests, the system's conformance suite (D-132), and mechanical tests | D-02, D-03 |
-| An end-user application or display beyond the API and MCP | D-07 |
-| An internal agent runtime, for now | D-08 |
+| ~~An end-user application or display beyond the API and MCP~~ — *changed by D-246:* v1 has its own shell | D-07, D-246 |
+| Public surfaces for outside parties; a conversation with an agent inside the shell; the local way, a desktop or phone application | D-246 |
+| A space of private drafts and writing together; search by meaning; sending a file with a message | D-248 |
+| An internal agent runtime, for now — Uniti's own, perhaps in v2 or v3 | D-08, D-246 |
 | A digital identity shared across organisations; linking the same person across organisations | D-17 |
-| Hosting and distributing modules, the kinds of contribution, and the collaboration interface (combining code hosting, boards, discussion) — these belong to Community OS | D-09, D-10 |
+| Hosting and distributing modules, the kinds of contribution, and the collaboration interface (combining code hosting, boards, discussion) — these belong to Community OS — *made precise by D-247:* as its content, built on v1; the door for another organisation to fetch a package from its home is v1's | D-09, D-10, D-247 |
 
 ## Open
 
@@ -118,9 +174,3 @@ Nothing open. New out-of-scope items may still be added under Out of scope.
 | **6. Act & Learn** — *does work within limits a person sets, and improves from results and corrections* | Act: X1 carry out a reaction's consequences; X2 act on a person's request; X3 build and change the graph (the Studio workflow); X4 act on its own initiative within limits set in advance. Learn: L1 from corrections and refusals; L2 from outcomes; L3 from repeated questions; L4 improving its own workflows — all as proposals that a person approves; *traced end to end by D-205* ([C6](3-components/c6-doors-in.md#the-learning-loop)) | FACT-20 (every AI action names an approver; how X4 names one: D-21, D-26 in §2) |
 
 Not included at any depth: retraining models, and the graph changing itself without a person's approval.
-
-**The application layer for users.**
-
-- The standard deliberately does not govern display (`00-principles.md` §2). With D-07, whatever a person running a shop, a clinic, or a school sees is built by others on top of the API and MCP — including by the users themselves.
-- The PoC screens proved the ideas but were too technical for most people.
-- The standard's guide says software built on it may offer forms or an assistant, and leaves this open ([introduction §5](../../uniti-standard/guide/introduction.md#5-questions-people-ask)).

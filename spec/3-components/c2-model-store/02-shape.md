@@ -31,7 +31,7 @@ frozen version (C2 store) ──┐
 installation facts (C1) ────┘
 ```
 
-Tested on five situations (30–31 Oct 2026): authoring and freezing in Community OS; installing on an organisation's own servers with no connection (needs a **local store**, B3); a scenario with a draft over real data; a question about the past with past rules (a past set compiled again, B4); exporting a kernel (versions travel from the store; compiled models are rebuilt). Displays built by others and agents reach the compiled model only through the doors (B5; D-07).
+Tested on five situations (30–31 Oct 2026): authoring and freezing in Community OS; installing on an organisation's own servers with no connection (needs a **local store**, B3); a scenario with a draft over real data; a question about the past with past rules (a past set compiled again, B4); exporting a kernel (versions travel from the store; compiled models are rebuilt). Displays built by others — *and the shell, D-246* — and agents reach the compiled model only through the doors (B5; D-07).
 
 ### Module text
 

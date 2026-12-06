@@ -2,7 +2,7 @@
 
 *An exploration, not decisions ([rules](README.md#rules)). Discussed with Fareza on 6 Dec 2026.*
 
-**Status: ready to land** (6 Dec 2026) — see [Made ready to land](#made-ready-to-land). The plan below agreed by Fareza (6 Dec 2026). Prices and offers were checked on 6 Dec 2026 from the sources listed at the end, several of them secondary: **every number is to be checked again before money is spent.**
+**Status: partly landed** (6 Dec 2026): Community OS an organisation running on v1 ([§1](../spec/1-scope.md#purpose), [§2](../spec/2-architecture.md#kernels-modules-and-projections), D-247) and only the web shell served by the core in v1 ([§1 The shell](../spec/1-scope.md#the-shell), D-246) are in the specification; the rest is kept here for §5 and §6 (steps 6 and 7) — see [Made ready to land](#made-ready-to-land). The plan below agreed by Fareza (6 Dec 2026). Prices and offers were checked on 6 Dec 2026 from the sources listed at the end, several of them secondary: **every number is to be checked again before money is spent.**
 
 ## The question
 
@@ -250,8 +250,8 @@ Forcing it would mean storage in an outside PostgreSQL — the written fallback 
    | A scenario kernel per contributor | The mechanism exists; its cost to be counted |
    | The community's discussion and knowledge | Waits for [documents](documents.md) |
 
-   **Earlier texts to fix at landing (step 4):** [§1](../spec/1-scope.md#users) says Community OS is not a user of v1's doors; under this plan it is an organisation running on v1, using its doors. Its map of v1's own code, derived from the source repository, stays apart.
-2. **v1 delivers only the web shell served by the core.** The local way, a desktop application, and a phone application come later: not needed for the milestone. So "an ordinary Linux server" stays true for v1; Windows and macOS are not widened now.
+   *Landed as D-247; the earlier texts fixed.* **Earlier texts to fix at landing (step 4):** [§1](../spec/1-scope.md#users) says Community OS is not a user of v1's doors; under this plan it is an organisation running on v1, using its doors. Its map of v1's own code, derived from the source repository, stays apart.
+2. *Landed in D-246.* **v1 delivers only the web shell served by the core.** The local way, a desktop application, and a phone application come later: not needed for the milestone. So "an ordinary Linux server" stays true for v1; Windows and macOS are not widened now.
 3. **In the milestone, invitations are handed over by the administrator** — Fareza — for example as a link in a chat: enough for fewer than 100, with no cost and no outside service. Sending them by e-mail — an outside sender and the domain set up against spam — comes later.
 4. **The rest placed where it is decided:**
 
@@ -267,14 +267,14 @@ Forcing it would mean storage in an outside PostgreSQL — the written fallback 
 ## Links to other topics
 
 - **[Interface](interface.md):** the shell must be live from phase 1, so the interface must be mature enough **before the stages of implementation are set**.
-- **[Documents](documents.md):** Community OS's discussion and knowledge need role 4, work in progress.
+- **[Documents](documents.md):** Community OS's discussion is facts, its guide text of meaning (D-248).
 - **All three topics are now on the critical path before the stages of implementation** are set in [§6](../spec/6-implementation.md).
 
 ## Landing map
 
 | Where | What lands |
 |---|---|
-| [§1 scope](../spec/1-scope.md) and [§2 architecture](../spec/2-architecture.md) — step 4 | Community OS an organisation running on v1, not part of it; the web shell served by the core the one delivery of v1; the local way, desktop, and phone listed for later |
+| [§1 scope](../spec/1-scope.md) and [§2 architecture](../spec/2-architecture.md) — step 4 | **Landed** (D-246, D-247) |
 | The module lifecycle — step 5 | The door for fetching a module package from its home |
 | [§5 technology](../spec/5-technology.md) — step 6 | Where v1 runs: a plain VM, the cloud as a rented server; free static hosting for the front page and documentation only; the tools of CI; how releases are signed; whether v1 is open source |
 | [§6 implementation](../spec/6-implementation.md) — step 7 | The two environments; the four phases as the frame of the stages; the point of freezing the format; the pipeline, installing by pull, as the way Fareza supervises; backups off the machine and notices to the operator; invitations handed over by hand in the milestone |

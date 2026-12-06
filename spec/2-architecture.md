@@ -1,6 +1,6 @@
 # §2 — Architecture
 
-**Status: Done** (27 Oct 2026). Its remaining questions belong to components and move to their files ([Open](#open)).
+**Status: Done** (27 Oct 2026; widened on 6 Dec 2026 by D-247, D-249, and D-250). Its remaining questions belong to components and move to their files ([Open](#open)).
 
 ## Specification
 
@@ -32,6 +32,7 @@
 | I-B2 | Every fact is written through the write gate, whatever the door. Every change to the model goes through the module lifecycle. Installing a version is both (D-23) | D-06, D-23 |
 | I-B3 | The API and MCP are generated from the graph | D-07 |
 | I-B4 | **Meaning goes out only through the read gate**, to any reader — people, agents, outside systems, the recipients of messages, the organisation itself for an export. With I-B2: **three crossings of the system's boundary, each with one judge** — facts in (the write gate), the model in (the module lifecycle), meaning out (the read gate). **Doors carry; they never judge meaning.** See [Main paths](#main-paths) | D-107, D-110 |
+| I-B5 | **The shell is a client**: it goes through the same doors as every other. **A view holds no logic**, and showing is never security — who may see what stays with the read gate, writing with the write gate | D-246, D-249 |
 
 **S. System choices**
 
@@ -62,8 +63,9 @@
 | Reaction trigger | Starts something when a condition becomes true, from data or from time |
 | Identity | Authentication, kept outside the kernel; maps a session to the acting entity |
 | Doors | API and MCP generated from the graph, in and out, including calls to outside systems |
+| Presentation | Gives meaning a form for people: a view composed for one reader, a document issued ([Presentation](#presentation), D-249) |
 
-This table is the first summary (D-06). The components that carry these mechanisms are listed in [Components](#components) (D-20), which adds one that this table does not name: the **model store** with its one compiler (C2, D-60). *The change tracker (C9), once a second, was withdrawn by D-109; its duty joined the evaluator.*
+This table is the first summary (D-06). The components that carry these mechanisms are listed in [Components](#components) (D-20), which adds one that this table does not name: the **model store** with its one compiler (C2, D-60). *D-250:* presentation is carried by two components, C13 and C14. *The change tracker (C9), once a second, was withdrawn by D-109; its duty joined the evaluator.*
 
 Plus one **build tool**, not part of the running system: a checker that compares component declarations with the code (see Component declarations).
 
@@ -76,6 +78,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 - **Derived tables, operational data, and clusters of data** are projections: derived from the kernel by the shape of the installed modules, bound to the module versions, and disposable and rebuildable. The facts are never touched (CALC-45..47). *Sharpened by D-118:* **facts rearranged** by the kernel — an index per entity, cards with two ranges — are derived too, but are not projections: they need no module and outlive module versions ([C3, what is kept ready](3-components/c3-evaluator.md#what-is-kept-ready), point 5).
 - **Modules live in Community OS** / the collaboration platform. People install or download them from there into their own Uniti OS.
 - **v1 defines the form of a module package and a door to install it.** A package may come from any source; Community OS will be one of them, and v1 does not depend on it *(D-13)*.
+- *(D-247)* **Community OS is an organisation running on v1, not part of v1.** Its content — modules, views, onboarding, the community's rules — is **the first modules built through the Studio once v1 is mature**; "a super module" is **a set of modules** installed in the kernel of the organisation Uniti, with no new mechanism. v1 gives the mechanism it runs on, as for any organisation: joining by invitation, logging in, agents by MCP, drafting, freezing, and signing modules at their home. **A gap:** a door for another organisation to **fetch a module package from its home** — installing a package from any source exists — designed with the new components ([Widening to come](#widening-to-come)).
 
 ### Agents
 
@@ -99,6 +102,35 @@ Plus one **build tool**, not part of the running system: a checker that compares
 - **With no person present, an agent may do only what its workflow module states explicitly:** what it may read, what it may write, and its limits on value, number of actions, and time — the cost of the AI is the outside platform's (D-83). **The form of a workflow is decided in [C2](3-components/c2-model-store/10-agent-workflows.md#agent-workflows)** (D-83): authority = the rights of the party represented ∩ the workflow; limits as settings; a summary computed from the actions recorded; every chat session within a workflow opens a task — *changed by D-175:* one allowing by the person opens one task, and connecting again uses it ([C7](3-components/c7-identity.md#agents-and-outside-systems)).
 - **Every wake-up by a reaction is one task with a one-time permission** that is limited to that task and expires. Every action of the agent in that task names the task as its source. *Sharpened by D-110:* **the call carries only the task and the permission, no business data**; the agent reads what it needs through the read gate, like any reader ([main path 4](#main-paths)). *Assumption:* the outside agent platform can carry such a permission into the agent's session; if not, the fallback is a wider permission per workflow module, with more risk. *Checked by D-212:* Claude Managed Agents cannot in one call, so **a key per workflow** — issued by an administrator, holding only for the open tasks of that workflow — is the way for such platforms, a token per task where a platform can carry it ([C11](3-components/c11-doors-out.md#waking-agents)).
 - **An approval is never recorded through an agent's door**, not even when the agent uses the person's token. Identity tells the client apart from the person (D-12); approvals are accepted only from doors a person uses directly — *made precise by D-173:* **the system's confirmation page, with a passkey** ([C7](3-components/c7-identity.md#a-persons-own-door)). **Nor a freezing** (D-165): an agent may only ask for it.
+
+### Presentation
+
+*(D-249)* **One layer of presentation, with two outputs:** a **live screen** — in the shell ([§1](1-scope.md#the-shell), D-246) or in an agent's session through MCP Apps — or a **document issued**, produced at (*T*, *R*) and frozen ([§1](1-scope.md#documents), D-248). One form, one life cycle, one rule "no logic", one vocabulary.
+
+**Views in modules of their own, over a generated base:**
+
+- **A view module is a module at a level of its own**, apart from logic modules: logic changes rarely, views far more often, and a view may join several modules. A logic module works with no view at all, through **the base generated from the model**. The community may still ship both together, without binding them into one.
+- **Layers, each over the one below:** generated from the model → the community's view modules → the organisation's own → preferences.
+- **No logic in a view** (I-B5). A view only points to addresses in logic modules; a new number is a computed property in a logic module. **A condition for showing** is written in the standard's formula language and **judged as a free question for the viewer**: every value it reads must be readable by them (D-101, D-195). **Showing is never security.**
+- **Page patterns from a closed list locked by the shell** — a list, a detail, a board, a dashboard, a flow of steps, **a document** among them; **inside their regions, the arrangement is free**: what is shown, its order, its groups, its tiles.
+- **Styling locked** — colours, fonts, borders, spacing, the shape of components, motion. Two exceptions: **a narrow parameter of brand** — a logo, one accent colour — checked for contrast; **a person's preferences of accessibility** — dark mode, density, size of text.
+- **A closed vocabulary of components that grows centrally**, in new versions of the shell, contributed through Community OS — as the operations of formulas grow with versions of the standard. An organisation cannot write a component of its own.
+
+**Composition and life cycle:**
+
+| Question | Direction |
+|---|---|
+| The life cycle of a view module | **The same as a logic module's** — drafted, frozen at its home, installed through the application at one confirmation, judged by the checks of the form of a view. No second path |
+| Navigation per role | Set by **the organisation's application**, which assembles with no effect on any computed result (D-87); what it does not choose follows the generated base, then the community's views |
+| Changing another owner's view | **Extend** it in one's own view module, pointing to **the addresses of the view's parts** — never to a place in its structure — or **copy** it (ADDRESS-6) |
+| Removing a logic module a view uses | The list of effects names the view; refused unless the view is removed or updated in the same change. A view module can always be removed: it holds no facts |
+| Preferences | **Facts in the kernel**, pointing to addresses, at two levels: **a person** for themselves, **the organisation** by a holder of a right for a team. Only **hiding, ordering, and pinning** inside views that exist |
+
+**Locked signals**, which no view may hide: "closed to you"; "not computable"; "computed as of position *X*"; "would be rejected now"; the difference between a proposal and a fact; an approval that needs a confirmation; "the numbers have changed since this text was written".
+
+**Documents issued:** a document is the page pattern **"a document"** — a flowing page of sections, formatted text, and slots by address; **prose for one issue is a field of the action "issue"**, so it is a fact with an author and a time; **"issue" is a channel**, beside the shell and MCP Apps. **What is produced again exactly is the content** — data, text, the template's version — not the pixels; **the legal copy is the file frozen at issue**, named by its fingerprint. Data leaving to an outside party at issue is written in the record of releases (D-228).
+
+**Toward the standard:** first a form of the system's own — versioned, proved by examples, tested to the bar of the system's forms (D-132) — then proposed as a separate companion part, a display profile, once it proves itself; the standard leaves display out on purpose (`00-principles.md` §2).
 
 ### Identity across organisations
 
@@ -131,15 +163,17 @@ Plus one **build tool**, not part of the running system: a checker that compares
 | C3 | Evaluator | Computes values and constraints at (*T*, *R*), with traces; **the one place where formulas run**, for reading, judging, reacting, and anticipating (D-100); **knows when results change**, as time passes and as knowledge grows — following the order of actions, keeping the conditions of reactions as timelines (D-109) | Projections: builds, stores, refreshes, and drops them, including a bulk mode |
 | C4 | Write gate | The one path for facts: checks every action in order and records it, or its rejection | The proof of approval (D-21); repeated request keys (D-28); checking that an action's attachments exist (D-34); filling in identifiers, order number, recorded time, and version used, and every rule of fact form (D-43, D-44); checks references from other entities when a type is corrected (D-56) |
 | C5 | Reactions and clock | Holds the clock and decides what fires, from the changes of conditions that C3 reports (*changed by D-109*; before, it detected when a condition becomes true) — **decides that something must happen; the write gate decides whether it may** (D-187) | Remembers how far it has run, moved forward only past what is decided and recorded (D-187); a simulated clock per scenario |
-| C6 | Doors in (API and MCP) | Generated from the graph: input, import, reads; **the one way in for every message from outside**, answers to our own calls included (D-110) | Serving the model to agents; the whole schema of the API and MCP per module set, while which part each reader sees is C12's (D-110); no display or visualisation (D-07) |
+| C6 | Doors in (API and MCP) | Generated from the graph: input, import, reads; **the one way in for every message from outside**, answers to our own calls included (D-110) | Serving the model to agents; the whole schema of the API and MCP per module set, while which part each reader sees is C12's (D-110); no display or visualisation (D-07) — *D-250:* the display is C13's and C14's |
 | C7 | Identity | Authentication; maps a session to the client and the person (D-12); **keeps the credentials between the organisation and every party outside it, both ways** (D-172) | The list of organisations and routing to the right kernel; the vault for secrets (D-27); secrets kept per kind of kernel (D-57); the vault and the login map move with a relocation and go with a destruction (D-58) |
 | ~~C8~~ | ~~Agent runtime~~ | Withdrawn by D-08. The ID is not reused | |
 | ~~C9~~ | ~~Change tracker~~ | Withdrawn by D-109: it owned nothing of its own; its duty joined C3. The ID is not reused | |
 | C10 | Module lifecycle | Draft → freezing → installation (D-23); owns the draft workspace and the freeze gate, the one judge (D-60) | The install plan for chained versions; the behaviour-change report and the list of outgoing effects shown before installing; writing the kernel's register of the number of values (D-46); judging packages from any source before they enter a local store, and planning the birth's installation (D-163) |
 | C11 | Doors out | Delivers outgoing effects: calls to outside systems, waking an agent, e-mail — **only delivers** content released by C12 (*narrowed by D-110*; before, it ran the mappings and asked C3 for their content) | Fills the fields of the mapping (D-27); retries; never sends twice — *made precise by D-208:* the same decision is never delivered twice where its recipient cannot tell, an outcome not known recorded as "outcome unknown" unless the mapping is marked safe to send again; **every call the system makes to the outside** (D-208); refuses every effect from a scenario; uses only secrets registered for its kernel's kind (D-57) |
 | C12 | Read gate | Enforces who may read what, at every door — **decides every release of meaning out, to any reader** (*widened by D-110*) | Filters traces; the narrowest rights for agents (D-25); alone calls the evaluator for meaning out (D-107); the content of outgoing messages, with the recipient as reader; which part of the schema each reader sees; files and rejection records; an export, with the organisation as reader (D-110); the record of releases of personal values (D-179) |
+| C13 | Presentation | *(D-250)* **Gives meaning its form for people:** composes a view for one reader at (*T*, *R*) from the generated base, view modules, and preferences, and produces documents issued and views for MCP Apps (D-249) | The generated base; the rules of page patterns and locked signals; the file of a document issued, frozen with its fingerprint. Its content comes released by C12, never from C3 directly (D-107) |
+| C14 | Web shell | *(D-250)* **Shows pages to people in the browser**, through the doors only (I-B5) | The vocabulary of components and the locked style — the design system; a person's preferences of accessibility applied. Served by the core (D-246) |
 
-**Boundary review** (6 – 7 Nov 2026, agreed by Fareza after D-109; closed). Every component was checked with three tests: (1) does it own something no other component owns — data, knowledge, or a decision; (2) can its role be said in one sentence without "and"; (3) if it were removed, would another component be forced outside its role. **All ten pass; none is added or removed.**
+**Boundary review** (6 – 7 Nov 2026, agreed by Fareza after D-109; closed). Every component was checked with three tests: (1) does it own something no other component owns — data, knowledge, or a decision; (2) can its role be said in one sentence without "and"; (3) if it were removed, would another component be forced outside its role. **All ten pass; none is added or removed.** *D-250:* **two added for presentation, C13 and C14**, passing the same tests: each owns something — C13 the generated base and the file of a document issued, C14 the design system; each role is one sentence; without C13 the doors would have to compose pages, outside their role (D-110), and **the server part is needed with no browser at all** — documents issued and MCP Apps are made on the server, where the fingerprint is computed; without C14 no client would carry the locked style. **Documents add no component** (D-248). Their place on the main paths is designed with them and checked by the paper test across the main paths that follows.
 
 | Group | Component | Its role in one sentence |
 |---|---|---|
@@ -153,6 +187,8 @@ Plus one **build tool**, not part of the running system: a checker that compares
 | | C11 Doors out | Delivers decisions outside, exactly once — *made precise by D-208:* never twice where the recipient cannot tell |
 | The edge | C6 Doors in | Opens the system to outside parties |
 | | C7 Identity | Recognises who comes — *sharpened by D-172:* keeps the credentials between the organisation and every party outside it |
+| Presentation (D-250) | C13 Presentation | Gives meaning its form for people |
+| | C14 Web shell | Shows it to people in the browser |
 
 - **Four findings:** outgoing messages went past the read gate, and "does it still hold" sat in C5 — both decided by D-110, with the paths restated as crossings and triggers; **who owns "now"**, and **the vault in C7** (*decided by D-172:* it stays in C7, since checking incoming signatures needs it too) — left to those components ([C5 notes](3-components/c5-reactions-and-clock.md#from-the-architecture-discussion), [C7 notes](3-components/c7-identity.md#notes)), at Fareza's request.
 - **Checked and kept:** C6 and C11 as two components — a request waited for, and sending exactly once with retries (*made precise by D-208*), fail in different ways; the set resolver in C10, which installs versions; the evaluator, now the largest, one role with three parts inside (D-109). The boundary between C10 and C2, first seen as thin, is clear since D-110: C2 stores and compiles; C10 judges the model coming in.
@@ -255,7 +291,7 @@ Installation in three phases:
 
 - **Changing someone else's module** is not possible: only the owner creates addresses under its name (ADDRESS-6). An organisation either **extends** it in its own module (constraints, open choices, contributions, bridges) and keeps receiving new versions, or **copies** it under its own name and no longer receives them.
 
-*(D-66)* **The Studio as a meta module.** The rules and procedures for making, fixing, and evaluating modules are **content in a module** — a base module of the birth package's capability layer (D-54) — used mainly by agents through MCP and the API, and by people through displays built on the API. *D-204:* the Studio's agent is an ordinary agent workflow of the Studio module, building only through draft operations ([C6](3-components/c6-doors-in.md#building-through-the-studio)). **The lifecycle does not change:** the Studio only uses it. Fewer components follow, since more of the system's own logic lives in the graph (I-B1, I-S4).
+*(D-66)* **The Studio as a meta module.** The rules and procedures for making, fixing, and evaluating modules are **content in a module** — a base module of the birth package's capability layer (D-54) — used mainly by agents through MCP and the API, and by people through displays built on the API — *changed by D-246:* through the shell. *D-204:* the Studio's agent is an ordinary agent workflow of the Studio module, building only through draft operations ([C6](3-components/c6-doors-in.md#building-through-the-studio)). **The lifecycle does not change:** the Studio only uses it. Fewer components follow, since more of the system's own logic lives in the graph (I-B1, I-S4).
 
 - **A floor that never depends on content.** The mechanism of the lifecycle — the closed steps and the one judge — is code and always works without the Studio module, so a broken Studio version can always be replaced through the floor (as "always at least one administrator" guards against lock-out, D-54).
 - **Rules that refuse freezing** live in the configuration layer (mandatory quality rules), so that removing the Studio never removes them; the Studio keeps advice, its workflow, and health measures (D-86). *(D-166)* Health is read against one installed set and never refuses; the correctness of numbers comes only from examples; an expected result written by an agent alone refuses freezing ([C10 Quality](3-components/c10-module-lifecycle.md#quality)).
@@ -448,6 +484,20 @@ No question waits here.
 *Moved:* Q-27, the authenticity of module packages, to [§4](4-cross-cutting.md#open) when its file was created (5 Dec 2026); the notes gathered for C11 to [C11](3-components/c11-doors-out.md#notes) when its file was created (4 Dec 2026); Q-19, the form of the component manifests, to [§6](6-implementation.md#open) (4 Dec 2026), since the manifests are a criterion of v1 being done ([§1](1-scope.md#when-v1-is-done), criterion 5) and are checked in CI. *Answered:* Q-35, whether an ended task still reads — it reads nothing, by D-178 ([C7](3-components/c7-identity.md#closing)). *Moved:* Q-06 and Q-13, with the notes gathered for C6 and for agents, to [C6](3-components/c6-doors-in.md#open) when its file was created (1 Dec 2026); the notes gathered for C5 to [C5](3-components/c5-reactions-and-clock.md#notes) when its file was created (1 Dec 2026); the notes gathered for C12 to [C12](3-components/c12-read-gate.md#notes) when its file was created (30 Nov 2026); Q-07 to [C7](3-components/c7-identity.md#open), with the notes gathered for C7, when its file was created (28 Nov 2026); Q-03 to [C2](3-components/c2-model-store/README.md#open) (D-90); the notes gathered for C10 moved to [C10](3-components/c10-module-lifecycle.md#notes) when its file was created (26 Nov 2026); Q-25 and Q-30 to [C4](3-components/c4-write-gate.md#open), when its file was created (3 Nov 2026); Q-30 answered there by D-96, with the notes gathered for C4. The notes gathered for C3 moved to [C3](3-components/c3-evaluator.md#notes) when its file was created (4 Nov 2026). Q-05 to [C1](3-components/c1-kernel/README.md#open), when the joint session on storage and speed was planned (8 Nov 2026, D-111).
 
 ## Notes
+
+### Widening to come
+
+*(D-250)* What the shell, presentation, and documents ask of the components, designed in full with C13 and C14 — not decided here:
+
+| Component | Widening |
+|---|---|
+| C2 Model store | The forms of a view, of a clause, of formatted text, and a rule's pointer to its clause; the page pattern "a document"; examples and the compiler's checks |
+| C1 Kernel | Formatted text as a value kept and redacted |
+| C4 Write gate | A refusal pointing to the part of the action at fault; the action "issue" with its frozen file; a pointer to a place in a file on facts extracted |
+| C10 Module lifecycle | View modules — using logic modules, extending and copying, judged at installation, orphaned preferences never lost in silence, removal, draft operations, the preview in the Studio; the clauses changed shown before installing; **a door to fetch a module package from its home** (D-247) |
+| C7 Identity | Approving several with one confirmation; the official shell a person's own application from birth |
+| C6 Doors in | A door that pushes changes to the shell; views delivered through MCP Apps |
+| C12 Read gate | A condition for showing judged as a free question; the record of releases at issue |
 
 ### The picture — direction stated by Fareza
 
