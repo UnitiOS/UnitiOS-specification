@@ -116,4 +116,28 @@ First reading only: [§1 scope](../spec/1-scope.md) (the interfaces, people inte
 
 ## Next step
 
-Not agreed yet. Proposed by Claude: test the five directions on paper, with views from several domains — a clinic's front desk, an insurer's claims work, a trader's month-end, the Studio itself — and look for where a closed vocabulary falls short.
+**Step 2 of the [order of work](../README.md): made ready to land.** Its plan, agreed by Fareza on 6 Dec 2026:
+
+| # | Sub-step | Gives |
+|---|---|---|
+| 2a | **The scope of v1 and prior work:** which surfaces the shell of v1 must have — the birth modules, the Studio, administration, what Community OS needs; a short survey of declarative interfaces that exist, so as not to invent again what exists | The surfaces of v1; lessons from others |
+| 2b | **A paper test of the five directions**, on the cases below, their outcomes expected approved before; traced by Claude — a blind test by a fresh session is kept for the closing of the full design in step 5 | Findings sorted: a direction holds, must change, or a gap |
+| 2c | **The open points answered:** surfaces for outside parties, composition across modules, the life cycle of a view module, what v1 must not block | Directions for Fareza to approve |
+| 2d | **The outline of the full design** for step 5: its parts and their order | Ready to land |
+
+Whether interface and documents are one layer of presentation waits for step 3, since it rests on the trace of documents.
+
+**The cases of 2b**, with their expected outcomes, approved by Fareza on 6 Dec 2026:
+
+| # | Domain | Case | Expected |
+|---|---|---|---|
+| 1 | Clinic | A receptionist registers 40 patients a day | A form, generated or arranged by a view module, used fast with the keyboard; no conversation and no AI on the path of work |
+| 2 | Insurance | A claims handler opens a work list, approves a proposal, sees how a number was worked out, and sees "would be rejected now" | All from mechanisms that exist; no logic in the view |
+| 3 | Trading | The month-end report, seen "as we knew it on date X" | The two times shown naturally to ordinary people |
+| 4 | An owner | One dashboard joining sales, stock, and finance from three modules | One view module holds concepts of several modules |
+| 5 | An upgrade | A logic module is upgraded, and an address a view uses is withdrawn | A person's preferences survive; a broken view is found when installing, never empty in silence |
+| 6 | Style | An organisation wants its logo and colour; an employee needs large text | Only a narrow parameter that passes a test of contrast; the need of accessibility met |
+| 7 | The Studio | An agent proposes a change of a view; a person approves | Through draft operations and approval, as when building modules |
+| 8 | The ceiling | An organisation needs a Gantt chart to drag, or a barcode scanner | Not until the vocabulary grows — a ceiling stated openly, no way out through code |
+| 9 | Security | A cell closed to its reader; a condition for showing misused as security | The cell shows "closed to you"; nothing leaks, since security stays with the read gate |
+| 10 | Community OS | A new contributor's onboarding, in several steps | **Not known:** tests whether the vocabulary can state a flow of steps |
