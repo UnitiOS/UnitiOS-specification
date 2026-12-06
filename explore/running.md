@@ -2,7 +2,7 @@
 
 *An exploration, not decisions ([rules](README.md#rules)). Discussed with Fareza on 6 Dec 2026.*
 
-**Status: maturing.** The plan below agreed by Fareza (6 Dec 2026). Prices and offers were checked on 6 Dec 2026 from the sources listed at the end, several of them secondary: **every number is to be checked again before money is spent.**
+**Status: ready to land** (6 Dec 2026) — see [Made ready to land](#made-ready-to-land). The plan below agreed by Fareza (6 Dec 2026). Prices and offers were checked on 6 Dec 2026 from the sources listed at the end, several of them secondary: **every number is to be checked again before money is spent.**
 
 ## The question
 
@@ -119,7 +119,7 @@ Forcing it would mean storage in an outside PostgreSQL — the written fallback 
 
 **The key:** the kernel of Uniti built in the preview from the end of the core of v1 **is** the production kernel later. It is **moved by a verified relocation**, not built again.
 
-**Joining by invitation** in this phase — the mechanism that exists. Open sign-up stays an open point.
+**Joining by invitation** in this phase — the mechanism that exists. Open sign-up comes later (see [Made ready to land](#made-ready-to-land)).
 
 ### Phase 0 — Preparing, before the first line of code
 
@@ -236,13 +236,33 @@ Forcing it would mean storage in an outside PostgreSQL — the written fallback 
 4. **Not every part of Community OS can be a module.** Its vision includes code hosting — for contributions to v1's own Rust code — which is software, not a module, and stays on an outside Git service. Discussion and knowledge touch [documents](documents.md) (work in progress).
 5. **One scenario kernel per contributor**, for trying modules, uses resources — to be counted.
 
-## Open points
+## Made ready to land
 
-1. **Open sign-up with onboarding** — not in the design: every door needs a login, and joining is by invitation. Enough for fewer than 100 (Fareza, 6 Dec 2026); open sign-up later.
-2. **The point of freezing the format** — with the stages.
-3. **Whether v1 is open source** — now with a cost of CI attached.
-4. **Not verified:** Google for Startups in 2026; whether an e2-micro is enough for anything; Vercel's terms for non-commercial use.
-5. **"Super module"** — read by Claude as **a set of modules** (logic and views) installed in the kernel of Uniti, needing no new mechanism; to be confirmed when Community OS is designed.
+*Step 1 of the [order of work](../README.md); agreed by Fareza, 6 Dec 2026.*
+
+1. **Community OS is not part of v1.** It is content — modules, views, onboarding, the community's rules — built through the Studio as **the first modules made after v1 is mature**, like any organisation's modules. "Super module" means **a set of modules** installed in the kernel of the organisation Uniti; no new mechanism. **What v1 must give** is the mechanism Community OS runs on, as for any organisation:
+
+   | Mechanism | In the design today |
+   |---|---|
+   | Joining by invitation, logging in, agents by MCP | Exists |
+   | Drafting, freezing, and signing modules at their home | Exists, the same wherever it runs |
+   | **Another organisation fetching a module package from its home** — the kernel of Uniti | **A gap.** Installing a package from any source exists; a door for another organisation to *fetch* a package from a home is not designed. Taken up in step 5 |
+   | A scenario kernel per contributor | The mechanism exists; its cost to be counted |
+   | The community's discussion and knowledge | Waits for [documents](documents.md) |
+
+   **Earlier texts to fix at landing (step 4):** [§1](../spec/1-scope.md#users) says Community OS is not a user of v1's doors; under this plan it is an organisation running on v1, using its doors. Its map of v1's own code, derived from the source repository, stays apart.
+2. **v1 delivers only the web shell served by the core.** The local way, a desktop application, and a phone application come later: not needed for the milestone. So "an ordinary Linux server" stays true for v1; Windows and macOS are not widened now.
+3. **In the milestone, invitations are handed over by the administrator** — Fareza — for example as a link in a chat: enough for fewer than 100, with no cost and no outside service. Sending them by e-mail — an outside sender and the domain set up against spam — comes later.
+4. **The rest placed where it is decided:**
+
+   | Item | Decided in |
+   |---|---|
+   | The point of freezing the format of the data | [§6](../spec/6-implementation.md) — the stages |
+   | Whether v1 is open source, now with a cost of CI | [§5](../spec/5-technology.md) |
+   | The tools of CI; how releases are signed | [§5](../spec/5-technology.md) |
+   | Where backups go off the machine; how notices reach the operator | [§6](../spec/6-implementation.md) |
+   | Open sign-up with onboarding | Later, after the milestone |
+   | What is not verified — Google for Startups in 2026, an e2-micro, Vercel's terms | Checked before buying, in phase 0 |
 
 ## Links to other topics
 
@@ -252,11 +272,17 @@ Forcing it would mean storage in an outside PostgreSQL — the written fallback 
 
 ## Landing map
 
-First reading only: [§5 technology](../spec/5-technology.md) (where it runs, the local way beyond Linux, the shell's delivery, the tools of CI, how releases are signed); [§6 implementation](../spec/6-implementation.md) (the stages, the two environments, the point of freezing the format, change control, the pipeline as the way Fareza supervises); identity (open sign-up, later); [§4 cross-cutting](../spec/4-cross-cutting.md) (the operator and observability on the preview).
+| Where | What lands |
+|---|---|
+| [§1 scope](../spec/1-scope.md) and [§2 architecture](../spec/2-architecture.md) — step 4 | Community OS an organisation running on v1, not part of it; the web shell served by the core the one delivery of v1; the local way, desktop, and phone listed for later |
+| The module lifecycle — step 5 | The door for fetching a module package from its home |
+| [§5 technology](../spec/5-technology.md) — step 6 | Where v1 runs: a plain VM, the cloud as a rented server; free static hosting for the front page and documentation only; the tools of CI; how releases are signed; whether v1 is open source |
+| [§6 implementation](../spec/6-implementation.md) — step 7 | The two environments; the four phases as the frame of the stages; the point of freezing the format; the pipeline, installing by pull, as the way Fareza supervises; backups off the machine and notices to the operator; invitations handed over by hand in the milestone |
+| Later | Open sign-up; e-mail for invitations; the local way, desktop, phone |
 
 ## Next step
 
-When the stages of implementation are discussed in §6, this plan is their frame. Before then, nothing is bought.
+Lands with steps 4 – 7 of the [order of work](../README.md). Before then, nothing is bought.
 
 ## Sources
 
