@@ -142,13 +142,37 @@ Stated openly; none answered yet.
 
 First reading only — which parts of the specification this may touch: [§1 scope](../spec/1-scope.md) (documents, the interface); the kernel; the graph (forms for kinds of document, templates, the base module Documents); the evaluator (views at *T*, *R*); the read gate; doors in (documents arriving) and doors out (issued files); the module lifecycle (drafts, rules pointing to clauses); [§4 cross-cutting](../spec/4-cross-cutting.md) (personal data); [§6 implementation](../spec/6-implementation.md) (in which stage); [`standard-findings.md`](../standard-findings.md) (text with references, if it proves itself).
 
+## Step 3a — prior work
+
+*Surveyed by Claude on 6 Dec 2026; agreed by Fareza.*
+
+| Work | How it works | Role it proves | The lesson for the system |
+|---|---|---|---|
+| **Akoma Ntoso** (OASIS LegalDocML, a standard for legal and legislative documents) | Every part of a document has a stable identifier by a naming convention (`eId`); when parts are renumbered, the earlier identifier is kept (`wId`) | 3. A source of meaning | **A clause's address is not its number.** "Clause 4.2" is a label that can change, not an identity — the same principle as the standard's: a number such as "PLG-001" is a property, not an identifier. A rule pointing to a clause's number would break when the clauses are renumbered |
+| **Catala** (Inria; used to rewrite the computation of French income tax from its legal texts) | Code is written **beside the legal text** it implements; its structure follows the way law is written: **a general rule, then exceptions** | 3. A source of meaning | **The bridge between text and logic works for real tax law.** The difference: Catala is code written by programmers; the system has no code and is built by agents. **A question for 3b:** law is written as "a general rule, unless…" — can the standard's language of formulas state that shape cleanly? |
+| **Accord Project** (Linux Foundation, Apache 2.0) | A contract template is **text + a data model + logic**; the variables in the text are checked against the data model before use; the result can be turned into other formats | 2. A view issued | **The shape of a template is proved:** text with slots pointing to the model, checked by a compiler. The difference: Accord writes its logic in TypeScript; in the system the logic stays in the module's computed properties and a template only places their results — this confirms "a template does not compute" |
+| **Coda, Notion, Microsoft Loop** | Documents holding tables, formulas, and live data | 2. A view; 4. Work in progress | They show **a large demand** for one document holding text and data. But **the document itself becomes the source of truth**: data lives in its tables; Notion's synced databases are copies of rows. So a number in a shared document either **changes in silence** (live) or **goes stale** (a copy). The two times answer both: **live by default, frozen when issued, produced again exactly** |
+| **Ricardian contracts** (an older idea from finance) | A contract readable by people and machines at once, **identified by its hash**, and signed | 1. Evidence; 2. A view issued | Already in line with the design: evidence is named by its fingerprint, and an issued document is frozen with its fingerprint |
+
+**Conclusions:**
+
+- **Every role is proved by at least one mature work:** evidence by Ricardian contracts, a view issued by Accord, a source of meaning by Akoma Ntoso and Catala.
+- **No work holds all four roles in one system**, with two times, approval, and no code. That is the position particular to Uniti.
+- **Two findings carried to 3b:**
+  1. **A clause's address does not depend on its number.** Renumbering must not break the link from a rule to its clause.
+  2. **The shape "a general rule, unless…".** Whether the standard's language of formulas states it cleanly is to be tested — in case 9 (the regulation) and case 2 (the procedure). If not, it may be a candidate finding for the standard.
+
+**Limits of the sources.** Catala and Accord are taken from their projects' documentation; the state of the French tax project in 2026 could not be confirmed. The comparison of Coda, Notion, and Loop rests mostly on vendors' writing, used only as a picture of demand, not as technical fact. A link for LegalRuleML, named in the plan, was not confirmed.
+
+**Sources:** [Akoma Ntoso naming convention](https://docs.oasis-open.org/legaldocml/akn-nc/v1.0/akn-nc-v1.0.html); [Akoma Ntoso, `eId` and `wId`](https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_idreq.html); [Catala (Microsoft Research)](https://www.microsoft.com/en-us/research/publication/catala-a-programming-language-for-the-law/); [Catala on GitHub](https://github.com/catalalang/catala); [Catala and the French tax code (Northwestern)](https://news.law.northwestern.edu/news/sarah-lawsky-worked-on-a-tax-law-code-that-the-french-government-deemed-officially-awesome/); [Accord, TemplateMark](https://www.mintlify.com/accordproject/template-playground/concepts/templatemark); [Accord, Cicero template library](https://github.com/accordproject/cicero-template-library); [Coda vs Microsoft Loop](https://coda.io/blog/tool-consolidation/coda-vs-microsoft-loop); [Coda vs Notion](https://www.zapier.com/blog/coda-vs-notion).
+
 ## Next step
 
 **Step 3 of the [order of work](../README.md): made ready to land.** Its plan, agreed by Fareza on 6 Dec 2026:
 
 | # | Sub-step | Gives |
 |---|---|---|
-| 3a | **Prior work**, above all for role 3, the bridge between text and logic: formats that give every clause of a legal document an address (Akoma Ntoso), languages that tie rules to the legal text behind them (LegalRuleML, Catala), documents holding live data (Notion, Coda, Microsoft Loop) | Lessons from others |
+| 3a | **Done** (6 Dec 2026, [above](#step-3a--prior-work)). **Prior work**, above all for role 3, the bridge between text and logic: formats that give every clause of a legal document an address (Akoma Ntoso), languages that tie rules to the legal text behind them (LegalRuleML, Catala), documents holding live data (Notion, Coda, Microsoft Loop) | Lessons from others |
 | 3b | **A trace of ten kinds of document** through the four roles, their outcomes expected approved before; traced by Claude | For each: what is really inside, which role, what is left with no place |
 | 3c | **The smallest mechanism and the scope of v1**, the ambition of open point 1 answered | Directions for Fareza to approve |
 | 3d | **One layer or two** with the [interface](interface.md); **the outline of the full design** for step 5 | Ready to land |
