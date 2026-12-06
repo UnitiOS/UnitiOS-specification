@@ -101,10 +101,7 @@ The aim is the standard, so a view moves smoothly from the Studio to the shell. 
 
 ## Open points
 
-1. **Surfaces for outside parties** — a patient portal, a web shop, a public site — where organisations usually want their own brand, and locked styling would be felt as a limit. Proposed by Claude: the shell serves **the organisation's work surfaces** first; these stay open.
-2. **Composition across modules:** whose navigation wins, whether a view may hold concepts of several modules (direction 2 says yes — how it is checked), what happens to a view when a module it points to is removed or changes an address.
-3. **The life cycle of a view module:** the same draft → freeze → install as a logic module, or a lighter judge, since a view changes no fact?
-4. **What v1 must not block** (proposed by Claude): stable addresses (exist); doors that give enough to render (mostly exist); preferences as facts. When the shell is built is decided with the stages.
+All four answered in [step 2c](#step-2c--the-open-points-answered). Left open: whether a view also gives an issued document — step 3, with [documents](documents.md).
 
 ## Links to other topics
 
@@ -184,6 +181,35 @@ Sources of 2a: [MCP Apps specification (2026-01-26)](https://github.com/modelcon
 - **Two precisions:** a condition for showing is judged as a free question; closed page patterns with a free arrangement inside.
 - **The pattern "a flow of steps"** enters the vocabulary.
 - **Four gaps for the full design of step 5:** (1) a refusal pointing to its part; (2) approving several with one confirmation; (3) view modules judged at installation, orphaned preferences never lost in silence; (4) the official shell a person's own application from birth. Gaps 1 and 2 touch closed components — the write gate and identity — and land as widening.
+
+## Step 2c — the open points answered
+
+*Proposed by Claude, agreed by Fareza, 6 Dec 2026.* Mechanisms used again: **the organisation's application** only assembles and holds only what changes no computed result ([§2](../spec/2-architecture.md), D-87) — views change none; **another owner's module cannot be changed**, only extended in one's own module or copied (ADDRESS-6); **installing is one confirmation**, the application's draft judged and frozen at once (D-169).
+
+1. **Surfaces for outside parties are not in v1.** They need access with no login, signing up alone, a freer brand, public traffic — and every door needs a login. The shell of v1 is for people with a login in the organisation: employees, members, and **invited** outside persons — a patient invited by a clinic sees their lab result, in the locked style. A public surface is a topic of its own, later. The milestone does not need one: Community OS's front page is on static hosting.
+2. **Composition across modules:**
+
+   | Question | Direction |
+   |---|---|
+   | Who sets the navigation per role | **The organisation's application** — assembling with no effect on any computation is its task: which view modules are used, the home per role. What it does not choose follows a fixed order: the generated base, then the community's views |
+   | A view holding concepts of several modules | Allowed: a view module **uses** logic modules as modules use each other, and is judged against the set in force |
+   | Changing a community's view | As for logic modules: **extend** it in one's own view module, pointing to **the addresses of the view's parts** — never to a place in its structure, the lesson of Odoo — or **copy** it; never edit another owner's |
+   | Removing a logic module a view uses | The list of effects names the view; refused unless the view is removed or updated in the same change. **A view module can always be removed**: it holds no facts |
+3. **The life cycle of a view module: the same as a logic module's** — drafted, frozen at its home, installed through the application at one confirmation; the judge's checks those of the form of a view. One mechanism, no special path; a home's signature holds for community views. *Not chosen:* a lighter path with no freezing or confirmation — a second path, and a view changes what everyone sees.
+   - **A fast layer: preferences as facts, at two levels** — **a person**, for themselves; **the organisation**, by a holder of a right, for a whole team, with no freezing. **Only hiding, ordering, and pinning inside views that exist**; a new view or a new arrangement goes through a view module — the split of Fiori between developer and key user.
+   - **Locked signals, like styling.** No view may hide: "closed to you"; "not computable"; "computed as of position *X*"; "would be rejected now"; the difference between a proposal and a fact; an approval that needs a confirmation. Without it a view module could mislead without breaking any rule of security.
+4. **What v1 holds, and what comes later:**
+
+   | v1 | Later |
+   |---|---|
+   | The web shell with its nine surfaces | Public surfaces for outside parties |
+   | The generated base from the model | A conversation with an agent; Uniti's own agent runtime (v2 or v3) |
+   | The form of a view and its life cycle | The local way, desktop, phone |
+   | The closed list of page patterns, the flow of steps included | New components growing the vocabulary — a Gantt chart, scanning by camera |
+   | Preferences of the person and of the organisation | A display profile as a companion part of the standard |
+   | Locked signals; the narrow parameter of brand | |
+   | Views delivered through MCP Apps | |
+   | The four gaps of [2b](#step-2b--the-paper-test) | |
 
 ## Next step
 
