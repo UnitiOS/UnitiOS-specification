@@ -129,9 +129,9 @@ Stated openly; none answered yet.
 ## Open points
 
 1. **Is the ambition to replace documents born inside the organisation** — memos, reports, procedures, minutes — while documents from outside stay evidence until the other side also uses Uniti? Proposed by Claude; not yet confirmed.
-2. Are there kinds of document that fit none of the four roles? To be found by the trace below.
+2. ~~Are there kinds of document that fit none of the four roles?~~ *Answered by [3b](#step-3b--the-trace):* none found; roles 3 and 4 each split in two.
 3. Is this a component of its own, or new forms and duties spread over the existing components?
-4. The layer of work before testimony: in the kernel with short retention, or a space of its own, like the drafts of modules?
+4. The layer of work before testimony: in the kernel with short retention, or a space of its own, like the drafts of modules? *Narrowed by [3b](#step-3b--the-trace), finding C:* facts are never removed whole, so a private draft that must disappear cannot be facts; a shared discussion is facts. For 3c.
 5. Where a document's text comes from (gap 1) and how a pointer to a place in a file is written (gap 3).
 
 ## Links to other topics
@@ -166,6 +166,39 @@ First reading only — which parts of the specification this may touch: [§1 sco
 
 **Sources:** [Akoma Ntoso naming convention](https://docs.oasis-open.org/legaldocml/akn-nc/v1.0/akn-nc-v1.0.html); [Akoma Ntoso, `eId` and `wId`](https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_idreq.html); [Catala (Microsoft Research)](https://www.microsoft.com/en-us/research/publication/catala-a-programming-language-for-the-law/); [Catala on GitHub](https://github.com/catalalang/catala); [Catala and the French tax code (Northwestern)](https://news.law.northwestern.edu/news/sarah-lawsky-worked-on-a-tax-law-code-that-the-french-government-deemed-officially-awesome/); [Accord, TemplateMark](https://www.mintlify.com/accordproject/template-playground/concepts/templatemark); [Accord, Cicero template library](https://github.com/accordproject/cicero-template-library); [Coda vs Microsoft Loop](https://coda.io/blog/tool-consolidation/coda-vs-microsoft-loop); [Coda vs Notion](https://www.zapier.com/blog/coda-vs-notion).
 
+## Step 3b — the trace
+
+*Traced by Claude on 6 Dec 2026 against the standard and the decisions; agreed by Fareza.* Six cases hold as expected; four give findings that change the thesis's shape, not its direction.
+
+| # | Document | Expected | Found |
+|---|---|---|---|
+| 1 | An insurance policy | A view issued + a source of meaning | ✓, **sharpened.** Two things: **the policy's data** (insured, sum, period, premium) are facts; **the policy wording** belongs to the product, not to one policy, and changes rarely, as logic does. The issued document = the facts at (*T*, *R*) + the wording of the version in force at issue. Produced again exactly, since every fact records the version of the module used ([`form/01-facts.md`](../../uniti-standard/form/01-facts.md) §2) |
+| 2 | A procedure for claims | A source of meaning | ✓ Steps that can be formalised become kinds of action, workflows, and constraints; steps of judgement stay text. **Where its text lives** — finding B |
+| 3 | A memo requesting a purchase | Gone as a document | ✓ **Fully:** a kind of action, a proposal, an approval, the reason as text, the quotation attached. Nothing left |
+| 4 | Minutes of a meeting | Work in progress; the discussion expires | **Partly wrong.** Decisions and follow-ups become facts. But **facts are never removed whole**, only their personal values ([§4, how long things are kept](../spec/4-cross-cutting.md#how-long-things-are-kept)): a discussion recorded as facts never expires. And in many organisations **approved minutes are a formal record**: draft minutes (work) → approved minutes (a view issued, frozen) |
+| 5 | A monthly report with commentary | A view issued | ✓, **two findings:** a template holds **three kinds of content** — fixed text, computed values, and **prose written by a person for that issue**; prose needs paragraphs, lists, and emphasis, beyond plain text (finding D). **Commentary can go stale:** "sales fell 12% because…" was written for the numbers then; if they are later corrected, it no longer fits (finding E) |
+| 6 | A signed supplier contract | Evidence + a source of meaning | ✓, **sharpened.** Its terms ("pay within 30 days", "a 1% penalty") are **not rules but facts** on the contract's entity, each pointing to its place in the file; the rule is general and in the module: "due date = invoice date + the contract's terms of payment". A truly special clause with no property in the module stays text for a person's judgement |
+| 7 | A lab result in PDF | Evidence | ✓ Extraction into proposed facts, then approved. **A pointer to a place in the file is stable**, since the file is named by its fingerprint and never changes. Redaction already reaches the file's content (D-55) |
+| 8 | A letter rejecting a claim | A view issued | ✓ **and shows the value of role 3:** the rule that rejected points to the policy's clause, so the letter **cites the clause by itself** — "under clause 4.2 of your policy". Frozen when sent, as evidence of what was told. Sending a file with a message is not in v1 |
+| 9 | A regulator's circular | A source of meaning from outside | ✓ Its text is owned outside, versioned; a change calls for review of the rules pointing to the clauses changed. "A general rule, unless…" — finding H |
+| 10 | A guide for contributing + a discussion of a module | A source of meaning + work in progress | **Answered, and not work in progress.** A discussion of a module is not temporary: it is **the record of why** the module took its shape. So it is **ordinary facts** in a module of Community OS — a concept "comment": author, time, text, reply to, about which module. No forum system in the core |
+
+**Findings:**
+
+| | Finding | Consequence |
+|---|---|---|
+| **A** | **Role 3 splits in two:** general text (procedures, policy wording, regulations) becomes **rules**; the terms of one case (one contract, one policy) become **facts** pointing to their place in the file | Contracts and policies are simpler than expected: facts and evidence |
+| **B** | **General text of meaning lives in the graph, with the module, not in the kernel:** a rule may not refer to a particular entity, since an entity's identifier has no meaning ([`appendix/A-notation.md`](../../uniti-standard/appendix/A-notation.md) §2.3); and a module is installed by many organisations, so a rule cannot point to one organisation's kernel. It also fits Fareza's observation: a procedure changes rarely, as logic does | "The kind in the graph, the content in the kernel" to be refined as **"what is slow in the graph, what is fast in the kernel"** — for 3c. **A clause's address = the module's address + a stable name of the clause; its number is only a label** — the first finding of 3a answered |
+| **C** | **Role 4 splits in two:** a private draft must be able to disappear, so it **must not be facts** — a space outside testimony, as the drafts of modules are; a shared discussion is a record of reasons, so it is facts, kept. This fills the gap "keeps context and reasons" | For 3c: a space of work outside the kernel |
+| **D** | **A template holds three kinds of content**, and prose needs text richer than plain text | A form of the system's own; perhaps a candidate for the standard |
+| **E** | **A signal "the numbers have changed since this text was written"** | Joins the locked signals of the [interface](interface.md) |
+| **F** | **A pointer to a place in a file** = the file's fingerprint + a place (page, range of text, area); stable, since the file never changes | A small form, cheap |
+| **G** | **The explanation carries the pointer to the clause** into the issued document | Roles 2 and 3 meet: the particular value |
+| **H** | **"A general rule, unless…":** **inside one module it holds**, with `if … then … else` and helpers, each helper with its own address, so each can point to its clause ([`form/06-calculation-rules.md`](../../uniti-standard/form/06-calculation-rules.md) §2.2, §2.5). **Across modules it does not:** contributions are combined only in ways that do not depend on order ([§2.11](../../uniti-standard/form/06-calculation-rules.md)), so another module cannot override a value; for yes/no conditions, `all_match` and `any_match` suffice | **Not a blocker**: the owner of a rule must review and change its own module anyway. **Not a finding for the standard now**, watched only (Claude's recommendation, agreed) — the second finding of 3a answered |
+| **I** | **A document may change roles:** draft minutes → approved minutes; a contract drafted inside (a view) → signed (evidence) | A life cycle: work → issued → evidence |
+
+**No fifth role found** — also checked: a blank form, slides, correspondence, a spreadsheet of scenarios; each fits a role. **Two roles split in two instead** (findings A and C).
+
 ## Next step
 
 **Step 3 of the [order of work](../README.md): made ready to land.** Its plan, agreed by Fareza on 6 Dec 2026:
@@ -173,7 +206,7 @@ First reading only — which parts of the specification this may touch: [§1 sco
 | # | Sub-step | Gives |
 |---|---|---|
 | 3a | **Done** (6 Dec 2026, [above](#step-3a--prior-work)). **Prior work**, above all for role 3, the bridge between text and logic: formats that give every clause of a legal document an address (Akoma Ntoso), languages that tie rules to the legal text behind them (LegalRuleML, Catala), documents holding live data (Notion, Coda, Microsoft Loop) | Lessons from others |
-| 3b | **A trace of ten kinds of document** through the four roles, their outcomes expected approved before; traced by Claude | For each: what is really inside, which role, what is left with no place |
+| 3b | **Done** (6 Dec 2026, [above](#step-3b--the-trace)). **A trace of ten kinds of document** through the four roles, their outcomes expected approved before; traced by Claude | For each: what is really inside, which role, what is left with no place |
 | 3c | **The smallest mechanism and the scope of v1**, the ambition of open point 1 answered | Directions for Fareza to approve |
 | 3d | **One layer or two** with the [interface](interface.md); **the outline of the full design** for step 5 | Ready to land |
 
