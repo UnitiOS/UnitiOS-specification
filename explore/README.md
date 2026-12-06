@@ -19,4 +19,6 @@ A place for discussions that may widen or re-evaluate the system's design, **bef
 | [Interface](interface.md) | Maturing — five directions agreed (6 Dec 2026) | Uniti's own shell: it governs the form, people declare the content in view modules of their own, built through the Studio; styling locked; toward the standard as a companion part. Linked closely to documents |
 | [Running](running.md) | Maturing — plan agreed (6 Dec 2026) | Where the core and the shell run, and who runs them; Vercel and the like for static pages only; the preview on a plain VM on Google Cloud's credit; two environments, the kernel of Uniti moved to production; four phases to a live Community OS; the pipeline of CI/CD |
 
+**The order agreed by Fareza (6 Dec 2026):** running, interface, documents, each made ready to land; then landed, and their new components designed in full, before §5 and §6 — the [order of work](../README.md).
+
 **All three topics are on the critical path before the stages of implementation are set** in [§6](../spec/6-implementation.md) (6 Dec 2026): the shell is live from the first stage, and Community OS, the first trial, needs the interface and part of documents.
