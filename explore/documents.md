@@ -144,4 +144,28 @@ First reading only — which parts of the specification this may touch: [§1 sco
 
 ## Next step
 
-**Test the four roles on paper before designing a mechanism.** Take 8 – 10 kinds of real document from the reference domains — insurance, a clinic, trading: for example a policy, a claims procedure, a purchase memo, meeting minutes, a monthly report, a supplier contract, a lab result, an outgoing letter. For each: what is really inside it, which role it falls into, and what is left with no place. From that, the smallest mechanism needed, and whether it is a component of its own.
+**Step 3 of the [order of work](../README.md): made ready to land.** Its plan, agreed by Fareza on 6 Dec 2026:
+
+| # | Sub-step | Gives |
+|---|---|---|
+| 3a | **Prior work**, above all for role 3, the bridge between text and logic: formats that give every clause of a legal document an address (Akoma Ntoso), languages that tie rules to the legal text behind them (LegalRuleML, Catala), documents holding live data (Notion, Coda, Microsoft Loop) | Lessons from others |
+| 3b | **A trace of ten kinds of document** through the four roles, their outcomes expected approved before; traced by Claude | For each: what is really inside, which role, what is left with no place |
+| 3c | **The smallest mechanism and the scope of v1**, the ambition of open point 1 answered | Directions for Fareza to approve |
+| 3d | **One layer or two** with the [interface](interface.md); **the outline of the full design** for step 5 | Ready to land |
+
+**The ten kinds of document**, with their expected outcomes, approved by Fareza on 6 Dec 2026:
+
+| # | Document | Domain | Expected |
+|---|---|---|---|
+| 1 | **An insurance policy** issued to a customer | Insurance | **Two roles:** a view issued (the policy's data on its day of issue) and a source of meaning (its terms formalised into rules). It can be produced again exactly, by the two times |
+| 2 | **A procedure for handling claims** | Insurance | A source of meaning: the steps that can be formalised become rules and workflows in modules; those that need judgement stay text that guides; every rule points to its clause |
+| 3 | **A memo requesting a purchase** | Trading | **Gone as a document:** replaced by a kind of action, a proposal, an approval; the supplier's quotation attached as evidence |
+| 4 | **Minutes of a meeting** | Any | Work in progress: decisions and follow-ups become facts; the discussion expires by its retention |
+| 5 | **A monthly management report** with commentary | Trading | A view issued: numbers from readings, **prose commentary** written by a person — tests a template mixing text and numbers |
+| 6 | **A signed supplier contract** | Trading | **Two roles:** evidence (the signed file) and a source of meaning (terms of payment formalised into rules) |
+| 7 | **A lab result in PDF** from an outside lab | Clinic | Evidence: extraction into proposed facts pointing to their place in the file, then approved; personal data and erasure |
+| 8 | **A letter rejecting a claim** to a customer | Insurance | A view issued, its reasons taken from the explanation of the numbers, frozen when sent |
+| 9 | **A regulation from an authority** — a regulator's circular | Insurance | A source of meaning **from outside**, its versions changing over time; rules point to its clauses; a change of it calls for review |
+| 10 | **A guide for contributing, and a discussion of a proposed module** | Community OS | A source of meaning (the guide) and work in progress (the discussion). **Not known:** tests whether a discussion can live as work in progress without becoming a forum system |
+
+Cases 1, 5, and 8 test the bond with the interface, for 3d; case 10 is needed by Community OS in the milestone.
