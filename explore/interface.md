@@ -2,7 +2,7 @@
 
 *An exploration, not decisions ([rules](README.md#rules)). Discussed with Fareza on 6 Dec 2026.*
 
-**Status: maturing.** Five directions agreed by Fareza (6 Dec 2026). The form of a view, the shell, and their life cycle are not designed yet.
+**Status: ready to land** (6 Dec 2026) — steps 2a – 2d done; the outline of the full design in [step 2d](#step-2d--the-outline-of-the-full-design). **Its shape may change after step 3**, if documents and interface prove one layer of presentation.
 
 ## The question
 
@@ -109,7 +109,19 @@ All four answered in [step 2c](#step-2c--the-open-points-answered). Left open: w
 
 ## Landing map
 
-First reading only: [§1 scope](../spec/1-scope.md) (the interfaces, people interacting with the system, out of scope); [§2 architecture](../spec/2-architecture.md) (the shell's place, a new kind of module); the graph (the form of a view, the compiler's checks, the base modules); the module lifecycle (view modules, the Studio); the doors in (what a renderer needs); identity (signing in to the shell); [§4 cross-cutting](../spec/4-cross-cutting.md) (the language of messages, observability); [§5 technology](../spec/5-technology.md) (the shell's stack); [§6 implementation](../spec/6-implementation.md) (in which stage); [`standard-findings.md`](../standard-findings.md) (a display profile, once it proves itself).
+| Where | What lands |
+|---|---|
+| [§1 scope](../spec/1-scope.md) — step 4 | v1 has its own shell; people interact with v1 through it; what v1 holds and what comes later ([2c](#step-2c--the-open-points-answered)); no conversation with an agent in v1, for cost too, Uniti's own agent runtime later |
+| [§2 architecture](../spec/2-architecture.md) — step 4 | A new component: the shell and views; view modules as a kind of module; the list of components |
+| The graph — step 5 | The form of a view in the module text, its examples; the compiler's checks; the generated base |
+| The module lifecycle — step 5 | View modules: using logic modules, extending and copying, judged at installation, removal, draft operations, the preview in the Studio; navigation in the application |
+| The write gate and [§4](../spec/4-cross-cutting.md) — step 5, widening | A refusal pointing to its part (gap 1) |
+| Identity — step 5, widening | Approving several with one confirmation (gap 2); the official shell a person's own application (gap 4) |
+| The doors in — step 5, widening | A door that pushes changes to the shell (gap 5); views delivered through MCP Apps |
+| The read gate — step 5 | A condition for showing judged as a free question |
+| [§5 technology](../spec/5-technology.md) — step 6 | The shell's technology in the browser |
+| [§6 implementation](../spec/6-implementation.md) — step 7 | In which stage; the visual design approved before implementation |
+| [`standard-findings.md`](../standard-findings.md) | A display profile, once it proves itself |
 
 ## Step 2a — the scope of v1 and prior work
 
@@ -210,6 +222,26 @@ Sources of 2a: [MCP Apps specification (2026-01-26)](https://github.com/modelcon
    | Locked signals; the narrow parameter of brand | |
    | Views delivered through MCP Apps | |
    | The four gaps of [2b](#step-2b--the-paper-test) | |
+
+## Step 2d — the outline of the full design
+
+*Agreed by Fareza, 6 Dec 2026. Provisional: step 3 may join documents and interface into one layer of presentation.*
+
+**A fifth gap**, found while outlining: the shell must show an agent's work **live** — the map in the Studio changing while an agent builds. The doors answer questions; **no door pushes a change to a client**.
+
+| Part | What | Why here |
+|---|---|---|
+| **A. Concept and boundaries** | The shell a client through the same doors; what the shell holds — form, patterns, signals, style — and what modules hold — content; its relation to identity's pages, agents, MCP Apps; what v1 holds ([2c](#step-2c--the-open-points-answered)) | The ground of every part after it |
+| **B. The form of a view** | **The heart.** A form of the system's own in the module text: the closed list of page patterns, the flow of steps included; regions; pointing by address; conditions for showing, judged as free questions; addresses of a view's parts, for extending. Tested by examples, to the bar of the system's forms (D-132) | Every later part rests on it |
+| **C. The generated base** | How each pattern is generated from the model — a concept into a list and a detail, a kind of action into a form, a reading into a table, a work list into things to handle; default order and labels | Uses B |
+| **D. Composition and life cycle** | View modules using logic modules; navigation by the application; extending and copying; judged at installation (gap 3); removal; draft operations; the preview in the Studio | Uses B and C |
+| **E. Preferences and locked signals** | Preferences of the person and the organisation as facts, with their kinds of action and read rules; orphaned preferences; the list of locked signals; the parameter of brand and its test of contrast; preferences of accessibility | A layer over D |
+| **F. Meeting the gates** | A refusal pointing to its part (gap 1); approving several at once (gap 2); the shell a person's own application (gap 4); "check only" while typing; **a door pushing changes to the shell (gap 5)** | Widening closed components, once the shape is clear |
+| **G. Channels** | The web shell served by the core; delivery through MCP Apps — the same view, the rule of confirmation, what the agent may see; the reader's language; notices; targets of speed for a view | How the content reaches people |
+| **H. The design system and patterns of interaction** | The vocabulary of components of v1; the rules of locked style; patterns for the two times, proposals, the explanation of a number, "closed to you"; forms that put the keyboard first; the level of accessibility | Last: it rests on every other part |
+| **Closing** | A blind paper test by a fresh session; a consistency check; the form of a view entering the module text with its examples; a display profile noted as a candidate for the standard | As for the components before |
+
+**How deep part H goes** (agreed): **the specification sets behaviour** — the vocabulary of components and how each behaves, the locked signals, the patterns of interaction, the level of accessibility to be met (for example a WCAG level). **The visual design is made apart, before implementation**, as an artefact that can be seen — sample pages or a prototype — approved by Fareza by looking, and cited by the specification. *Why:* what is visual is judged by looking, not on paper. *Not chosen:* colours, fonts, and sizes written as text in the specification.
 
 ## Next step
 
