@@ -17,3 +17,6 @@ A place for discussions that may widen or re-evaluate the system's design, **bef
 |---|---|---|
 | [Documents](documents.md) | Maturing — direction agreed (6 Dec 2026) | The place of organisational documents in the system's core: four roles of a document, split along the two speeds the system already has, instead of a store of text beside it |
 | [Interface](interface.md) | Maturing — five directions agreed (6 Dec 2026) | Uniti's own shell: it governs the form, people declare the content in view modules of their own, built through the Studio; styling locked; toward the standard as a companion part. Linked closely to documents |
+| [Running](running.md) | Maturing — plan agreed (6 Dec 2026) | Where the core and the shell run, and who runs them; Vercel and the like for static pages only; the preview on a plain VM on Google Cloud's credit; two environments, the kernel of Uniti moved to production; four phases to a live Community OS; the pipeline of CI/CD |
+
+**All three topics are on the critical path before the stages of implementation are set** in [§6](../spec/6-implementation.md) (6 Dec 2026): the shell is live from the first stage, and Community OS, the first trial, needs the interface and part of documents.
