@@ -171,3 +171,69 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 | The letter rejecting a claim | Citing a clause — parts C and G |
 
 *Risk, stated openly:* a path of references makes a view depend on **the shape of the model** along it; a reference changed in a new version of a logic module breaks the view. Kept, since without paths almost every list needs a reading of its own; **held in part E** — a view judged at installation, its effects shown before installing.
+
+### Addresses of parts and extending
+
+*(D-256)* Root question: **how can another owner change a view — without its owner's leave, without breaking when the view changes, and without breaking the view?**
+
+**The lesson of Odoo** *(general knowledge, not from the sources)*: an extension points to **a place in the structure** of another view — "after the third element of this group"; when the base view is updated, the extension breaks or lands in the wrong place, silently. The answer here: **names, not places**; **closed operations**; **checked at installation**.
+
+**The addresses of parts:**
+
+- The parts that can be pointed to — **sections, groups, tabs, steps, items** — **are named by their author**. An item with no name of its own is named by what it points to, its property for example.
+- A part's address is **the view's address + the part's name**; its spelling in B5.
+- **A name frozen in a version is never used again for another meaning**, as an address is not (ADDRESS-8).
+
+**The operations of extending — a closed list:**
+
+| Operation | Example |
+|---|---|
+| **Add** — into a named container, before or after a named part, or at its end | A loyalty module adds a section "points" to a customer's detail |
+| **Hide** | An organisation hides the field "fax" |
+| **Move** | "Address" moved to another tab |
+| **Relabel** (D-255) | "Customer" shown as "Patient" |
+| **Add a condition** — joined by "and" to the owner's | Shown only for one branch |
+
+**Not allowed:** changing the pattern, the subject, or the frame; removing the owner's condition. A change beyond these operations is made by **copying**.
+
+**Published parts — a promise:**
+
+- An owner may **publish** a section or a container: **a promise that it stays, with the same meaning, in the next versions** — as the public interface of a library.
+- **A published section may be used again** in other views (D-254).
+- **A published container is "an open region"** — a safe place to add into. *This joins the shape agreed in part B — open regions and contributions — with the operation "add": one mechanism, not two.*
+- A part **not published** may still be extended, but **may break in a new version**; the break is shown at installation (part E).
+
+**Who extends, and in what order:**
+
+- **Any view module may extend any view installed** (D-249).
+- The order of layers stays: generated → the community's → the organisation's → preferences.
+- **Inside one layer:**
+  - several additions are **ordered by the address of their module**, so that the result is determined;
+  - **two relabellings or two moves of the same part conflict**: refused at installation, and the application chooses one, as the mark "at most one contribution" (D-166).
+
+**The compiler's checks:**
+
+| Check | Why |
+|---|---|
+| **A required field with no first value cannot be hidden** | The form could never be sent |
+| **A step of a flow cannot be hidden** | The flow stops at its first step not done, so a person would be stuck at a step they cannot see |
+| **Using sections again makes no loop** | D-254 |
+| **An extension of a published section holds wherever the section is used** in the application | One section, one form. Two places that need different content use two sections, or a condition for showing |
+
+**Copying and preferences:**
+
+- **A copy** takes addresses under its copier's own name (ADDRESS-6) and records **"copied from"**, with the address and version.
+- Updates of the original **do not flow** into a copy; the Studio shows that the original has a new version.
+- **Preferences** — hiding, ordering, pinning — point to **the same addresses of parts**: one system of addresses for all.
+
+**Checked against the cases:**
+
+| Case | Result |
+|---|---|
+| A clinic shows "Customer" as "Patient" in a community CRM detail | Relabel |
+| A loyalty module adds "points" into a published container of a customer's detail | Add, stable |
+| An organisation hides "fax", then tries to hide "date of birth", which is required | The first allowed; the second refused |
+| Two community modules relabel the same part | A conflict at installation; the application chooses |
+| A page for triage uses a patient's card published by the clinic's module | Used again |
+| CRM version 2 removes a group not published, which an organisation had moved | The break shown at installation (part E) |
+| An organisation needs a customer's view as a board | Copy |
