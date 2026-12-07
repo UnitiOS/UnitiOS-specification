@@ -208,4 +208,15 @@ Proposed during the discussion, not decided:
 - Every piece of work names the part of the specification it implements; work that names none is parked. A similar rule worked in P2.
 - The specification is written at the level of behaviour, not implementation detail, and within a time limit.
 - **A clean edition for implementers** (Claude, 4 Dec 2026; Fareza agreed that it is decided here, with the stages): the specification carries its own history — "changed by …, before …" — a trail of the decisions, but heavy for coding agents. Whether an edition without that history is made before implementation, and how it is kept true to the specification, is decided with the stages. *Widened by Fareza, 6 Dec 2026:* the structure and the format of this directory are made tidier and easier for the agents of implementation to use.
+- **Decided at implementation** (Fareza, 7 Dec 2026, with C13): some matters get a surer answer from a prototype or a measure than on paper — numbers, the visual design and interaction, the exact writing of a form whose principle is fixed, heuristics. **They are decided at implementation, never left to a coding agent:** each is recorded as a decision Fareza approves, through the change control of this section. **Their list, kept here until each is decided** — what, and the evidence it needs:
+
+  | Matter | From | Evidence |
+  |---|---|---|
+  | The exact grammar of the writing of formatted text | [C13 text](3-components/c13-presentation/03-text.md#formatted-text) (D-259) | Tests over examples of prose |
+  | The limit of size for every value of text — its number | [C13 text](3-components/c13-presentation/03-text.md#formatted-text) (D-259) | A measure |
+  | The heuristics of the generated base — default order and labels | C13 part D | A prototype |
+  | The targets of speed for a view | C13 part I | A measure |
+  | The details of interaction and the visual design | C13 part J | A prototype, judged by Fareza by looking |
+
+  **So change control is decided early:** after C13 and before the paper test across the main paths (step 5a), not with the stages at the end.
 - **The environment of Claude Code for implementation** (Fareza, 6 Dec 2026): its `CLAUDE.md`, the skills needed, the repository, and the rest that implementation needs — set up in this section. *Why:* so that implementation runs smoothly, with little further discussion, since the specification is mature (the reason Fareza gave for completing the specification before building).
