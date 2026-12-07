@@ -170,3 +170,36 @@ The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.
 **Toward the standard:** the mark "formatted" with its writing, a candidate at the closing.
 
 **The holes of C1 answered:** 1 (formatted text as the value of a fact), 2 (a slot inside a sentence), 4 (search and redaction inside prose).
+
+### The clause
+
+*(D-260, D-261)* Root question: **what is the shape of a clause, so that its address stays when its number changes, and its text can be arranged, read, and searched?**
+
+**The form** — *D-260, decided by Claude* (following from D-248, the standard's addresses, and earlier decisions):
+
+| # | Decision | From |
+|---|---|---|
+| 1 | **A card of the form `clause`:** a name — its address the module's address + the name, **never used again**; a number; a title by language; formatted text, a tree (D-259); a parent. **The order of its parts is a list on the parent.** **A clause with no parent is a whole text** — "Policy wording". One form | D-248; ADDRESS-1, ADDRESS-8 |
+| 2 | **The number is written by the author, never derived from order** — legal texts keep their numbers, as "4.2a" inserted. The Studio may propose renumbering | The lesson of Akoma Ntoso (D-248) |
+| 3 | **The size of a clause is the author's.** Every node has an address; **a rule that must point to part of a clause splits it into parts** — cheap, since a number is a label | Point 1 |
+| 4 | **A clause that guides:** one no rule points to. Its author may mark it **"guidance only"**, written only as `true` ([principle 9](../c2-model-store/12-module-text-format.md#principles)), so that the Studio stops advising to formalise it | The lowest path (D-258) |
+| 5 | **Versions with its module.** A meaning changed at its root takes a new name, as a concept does | ADDRESS-9 |
+| 6 | **Where it lives is free:** in the module of its rules, or in a module of text of its own. **Text from outside, and text used by several modules, live in a module of their own.** *Consequence:* a text changed in another module makes every module pointing to it take a new version — **and that is its review** (C4) | A version used is exact (ADDRESS-11; `module.6`) |
+| 7 | **Who may read it:** read rules over the meta view, with their defaults — community modules open to everyone, private ones to the organisation's members; a confidential procedure closed by a read rule | D-82, point 7; D-203 |
+| 8 | **Searching clauses:** through the plain form of their text (D-259), in the meta view, by the same search (D-122); **the door widened in part H** | D-259; D-198 |
+
+**The language that holds** — *D-261, decided by Fareza:* **every whole text names one language that holds; the others are marked as translations.** A reader of a translation sees the signal **"translation — the text that holds is in Indonesian"**; when the text that holds changes and a translation has not, the signal **"translation behind"**. *Not chosen:* every language equal — simpler, but nothing decides when two versions differ in meaning. *An example only, not checked against a source:* Indonesian law is understood to ask for Indonesian in agreements with Indonesian parties.
+
+**A reference between clauses** — *D-261, decided by Fareza:* **widening of v1, named openly** ([§1](../../1-scope.md#documents)). **A node inside a clause's text that points to the address of another clause** — in the same module, or in a module it uses — **shown with that clause's number of now**; the compiler checks that it exists. **Only to a clause:** never to an entity, never to an address on the web. *Not chosen:* "see clause 5" as plain text — renumbering would make it wrong in silence, the very fault stable addresses close.
+
+**Checked against the cases:**
+
+| Case | Result |
+|---|---|
+| A policy's wording: clause 4.2a inserted; Indonesian holds, English a translation | ✓ The address stays; the signal of translation |
+| A procedure for claims: step 3 split, so that one rule points to one part | ✓ Split into parts |
+| A regulator's new circular; its translation not yet updated | ✓ "Translation behind" |
+| Community OS's guide for contributing, read by anyone | ✓ A community module, open |
+| A procedure for detecting fraud, confidential | ✓ Closed by a read rule |
+
+**The holes of C1 answered:** 3 — its exception, a reference between clauses; 5 (size), 6 (number), 7 (language), 8 (search); 9 in part — where a clause lives, its review in C4.
