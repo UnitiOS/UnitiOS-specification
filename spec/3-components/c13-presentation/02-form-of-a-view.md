@@ -46,7 +46,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 | 4 | **A label changed in a view:** in a clinic, "Customer" shown as "Patient" — allowed, or only through the concept's card? | B3 |
 | 5 | **A view's default time** — a report "as of the end of last month": rules never read the clock, so "the end of last month" is worked out from the time the door gives, not by the view | B3 |
 | 6 | **The first values of a form** — today, or the page's subject: placing a value, not computing, but it needs a rule | B3 |
-| 7 | **"Me" in a condition or a parameter** — "the claims assigned to me": the rule language has no "reader"; perhaps a parameter the door fills, as it fills the time | B3 |
+| 7 | **"Me" in a condition or a parameter** — "the claims assigned to me": the standard's formulas have no "reader"; the system's read rules and named readings have one (`{"op": "reader"}`); perhaps a parameter the door fills, as it fills the time | B3 |
 | 8 | **The language of a view's own text**, and whether help text is plain or formatted | B3; part C |
 | 9 | **A chart on a dashboard:** which columns are its axes is content of the view; its kind of chart is the vocabulary | B2; part J |
 | 10 | **A view when a logic module moves to a new version** | Part E |
@@ -96,3 +96,78 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 | **2. Nested pages** | **A whole page is never embedded in another** — a dependence on another page's structure, the failure of Odoo, and a loop. **A section published by a view module may be used again by its address** — a patient's card from the clinic's module, used in an organisation's page for triage — as a helper is used by other modules; **the compiler refuses a loop**. Related lists are ordinary items pointing to a reading or to "what refers to it", with a link to the full view. Details in B4 |
 | **3. A home with no subject** | **A composed page with no subject**; the home per role is set by the application (D-249) |
 | **9. A chart** | A chart section = **a reading + which of its columns are the category, the value, and the series** — content of the view; **its kind** from the closed list of the vocabulary (part J) |
+
+### Pointing and conditions
+
+*(D-255)* Root question: **how does a view point to its content and give it parameters without writing a formula — with the condition for showing the one exception?**
+
+**Items and how each points** — a pointer is an address, never a formula:
+
+| Item | Points to | Note |
+|---|---|---|
+| **Property** | A property of the subject by its address, **or a path of references** — claim → policy → holder → name | **A path follows only references with one value** — pointing, not logic. Every step must be readable by the reader. A reference with many values goes through a reading |
+| **Computed value** | Its address + its parameters | |
+| **Reading, work list** | Its address + its parameters | |
+| **Kind of action** | Its address + the entity it acts on + first values | Shown as a button, or a form in place |
+| **Link** | Another view's address + its parameters | |
+| **Fixed text** | The view's own text, by language | Plain text now; formatted if part C allows it |
+| **Group, tab** | A labelled container | |
+| **Published section** | The address of a section of another view module | Details in B4 |
+
+**Where a parameter or a first value may come from** — a closed list, no formula:
+
+| Source | Example |
+|---|---|
+| A parameter of the page | The period chosen |
+| The subject of the page, or a path of references from it | "The claims of this policy" |
+| The row shown — in a list or on a board | The action "approve" for this row |
+| **The reader** — `{"op": "reader"}`, as in a read rule and a named reading ([C6](../c6-doors-in.md)) | A work list "mine" |
+| **A relative time from a closed list** | "The end of last month" |
+| A fixed value | The status "new" |
+
+- **A relative time:** rules never read the clock, so **the door** gives "now" and resolves one name from a closed list — today; the start or end of this week, month, quarter, or year; and the one before — **in the organisation's time zone**. The result is shown on the page as its *T* ("as of …"), so the page stays determined. **No formula of dates in a view**; a time more complex is a computed value in a logic module.
+- **First values of a form** come only from the sources above. They are **a proposal**: a person may change them, and the write gate checks as always. A view cannot add a field the kind of action has not (D-254).
+
+**The condition for showing** — the one formula a view may hold (D-253):
+
+- Written in the standard's formulas, with the reader added; it gives **yes or no**; set on an item or a region.
+- **It may read:** the subject, the parameters, the row shown, the reader, and other facts readable by the reader. It is judged as **a free question for the reader** (D-249; D-101).
+- **Three results, never a silent gap:**
+
+| Result | What the page shows |
+|---|---|
+| Yes | The part is shown |
+| No | The part is not shown — normal |
+| **Refused** — it read something closed — **or cannot be computed** | **A mark with a locked signal** — "closed to you", "cannot be computed": the reader knows a part is there, never the value that closed it |
+
+- **Hiding a button is not security:** the write gate still checks, and the signal "would be refused now" still holds.
+
+**Labels and language:**
+
+- A view's own text — its title, help, contextual labels — is written **by language**, in the same shape as the labels of a card.
+- **A label may be changed for its context** — a clinic shows "Customer" as "Patient". **The concept's own label and definition can always be opened** through a locked signal, so that meaning is never hidden. A "patient" that is a concept of its own goes through a logic module.
+
+**The holes of B1 answered:**
+
+| Hole | Answer |
+|---|---|
+| **4. A label changed in a view** | Allowed for its context; the card's label and definition always open |
+| **5. A view's default time** | A relative time from a closed list, resolved by the door in the organisation's time zone, shown as the page's *T* |
+| **6. The first values of a form** | From the closed list of sources; a proposal the person may change |
+| **7. "Me"** | The reader, `{"op": "reader"}`, as read rules and named readings already have it |
+| **8. The language of a view's own text** | By language, as a card's labels; formatted help text in part C |
+
+**Checked against the cases:**
+
+| Case | What it uses |
+|---|---|
+| The receptionist | First values "today" and the subject; side information through a path of references |
+| The claims handler | A work list with the reader as parameter; the holder's name through a path; an action per row |
+| A report "as of the end of last month" | A relative time |
+| A dashboard over three modules | Readings and computed values with the period as parameter |
+| A VIP section with a condition on salary, opened by someone with no right to salaries | The condition refused → the mark "closed to you"; the salary does not leak |
+| Onboarding | "Done when" points to a computed value; steps carry the reader |
+| The policy, the monthly report | Slots of properties and readings, through paths of references |
+| The letter rejecting a claim | Citing a clause — parts C and G |
+
+*Risk, stated openly:* a path of references makes a view depend on **the shape of the model** along it; a reference changed in a new version of a logic module breaks the view. Kept, since without paths almost every list needs a reading of its own; **held in part E** — a view judged at installation, its effects shown before installing.
