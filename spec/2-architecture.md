@@ -403,6 +403,8 @@ Installation in three phases:
 | 4 | An agent's request | **Not a path of its own:** paths 1 and 2 with the agent's identity; waking an agent is path 6 |
 | 5 | Installing a version | A request from outside → the model in → facts in (the cut) |
 | 6 | **Effect out** (*added by D-110*) | Goes on from path 3, or from the approval of a proposal (a request from outside): a fact of decision → meaning out to its recipient, released by C12 → C11 delivers → an answer comes back through C6 as facts in |
+| 7 | **Show a page** (*added by D-252*) | A request from outside → meaning out, composed by C13 as the reader |
+| 8 | **Issue a document** (*added by D-252*) | A request from outside, or path 3 → facts in (the decision "issue") → meaning out at its position, released by C12 → facts in (the file attached) |
 
 Every step names its component. *(D-157)* The paths are tested on paper across the components designed, with what those not designed must deliver: [the paper test across the main paths](../appendix/main-paths-paper-test.md).
 
@@ -474,6 +476,28 @@ Preparation (C10, C3, C6) → the cut, one fact in the order of C4 → clean-up 
 
 - **The content of a message has two natures:** it is computed as a frozen rule that acts — never cut, at the position of the decision, so that it can be produced again exactly (D-107) — and released by the read gate like any meaning out. C12 calls the evaluator for it; C11 never does.
 - **An answer to our own call is a message from outside.** Between two Unitis, the effect out of one side is a request from outside on the other: the same path on both sides.
+
+**7. Show a page** *(added by D-252; widening, rule 5 — the form of a view, D-249)* — the path of reading, in the shape of a page
+
+| # | Component | What happens |
+|---|---|---|
+| 1 | C6 | A request for a page — the view's address, parameters, (*T*, *R*) — from the web shell or through MCP Apps |
+| 2 | C7 | The reader is recognised |
+| 3 | C13 | Chooses the view — the application's navigation, view modules, the reader's preferences — reading the structure of views from C2 |
+| 4 | C12, C3 | Every content is asked **as the reader**; **a condition for showing is judged as a free question**; closed parts come back "closed to you" |
+| 5 | C13 | Composes the page description, the locked signals always in it |
+| 6 | C6, C14 | Answers; the channel renders |
+
+**8. Issue a document** *(added by D-252; widening, rule 5)* — **the decision first, the result after**, as path 6
+
+| # | Component | What happens |
+|---|---|---|
+| 1 | C4 | The action "issue" is recorded — the view and its version, parameters, the position (*T*, *R*), fields of prose — by a person after a preview (path 7), or by a reaction (path 3) |
+| 2 | C13, C12, C3 | The content is computed **at the position of the decision**, as a frozen rule, never cut (D-102, D-107), and released by C12 — **with which reader: C13 part G** |
+| 3 | C13 | Renders the file and computes its fingerprint |
+| 4 | C4 | **A fact of result** attaches the file to the decision; **the legal copy is the file whose fingerprint is recorded** (D-249) |
+
+Writing from the shell is path 1; an approval leads to identity's confirmation page (D-173).
 
 ## Open
 

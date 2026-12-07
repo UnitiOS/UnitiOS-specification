@@ -65,6 +65,7 @@ The five items of the section are decided (D-151); the detail of the API and MCP
 ## Notes
 
 - *From §4, D-222* ([libraries](4-cross-cutting.md#code-of-others--libraries)): chosen here — the list of direct libraries, the tools that lock versions, copy sources, and check advisories, and how the system's releases are signed.
+- *From C13, D-252* ([concept](3-components/c13-presentation/01-concept.md#concept-and-boundaries), point 3): whether the web shell's renderer in the browser is used again on the server to render the file of a document issued — one vocabulary, one visual result.
 - **How decisions are made here:** by analysis, from the component specifications. A short, time-boxed check in [`test/`](../test/README.md) only when a decision cannot be made otherwise (D-03).
 - **Growth, as Fareza stated on 10 Nov 2026 ("grow far"),** read by Claude and agreed: v1 starts on one server, and **no decision may block splitting across many machines later**; one kernel per organisation is already a natural cut for that.
 - **Limits from the standard:** it names no software, database, programming language, or storage format (`00-principles.md` §2). Its reference calculator is written in Python, but it is not normative and is deliberately simple; it is no basis for choosing a production language.

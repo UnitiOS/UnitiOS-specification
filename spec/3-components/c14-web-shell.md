@@ -8,8 +8,8 @@ What is decided of the web shell stays where it was decided — [§1 The shell](
 
 | The web shell does | It does not (whose it is) |
 |---|---|
-| Shows the pages that C13 composes, in the browser, served by the core | Compose a view, generate the base, or produce a document issued (C13) |
-| Holds the vocabulary of components and the locked style — the design system; applies a person's preferences of accessibility | Compute, or judge what may be read (C3, C12) |
+| Shows the pages that C13 composes, in the browser, served by the core — *D-252:* renders **the page description**, the one contract with C13, never omitting a locked signal; for MCP Apps, its renderer goes with the page inside the isolated frame | Compose a view, generate the base, choose the view, or produce a document issued (C13) |
+| Holds the vocabulary of components and the locked style — the design system; applies a person's preferences of accessibility; keeps a form's input not yet sent — not testimony (D-252) | Hold meaning beyond the page descriptions it receives; hold logic; compute, or judge what may be read (C3, C12) |
 | Reaches the system only through the doors, as any client does | Confirm an act of will — that is identity's own page (C7, D-173) |
 
 ## Open

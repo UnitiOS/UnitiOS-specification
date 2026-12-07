@@ -6,7 +6,11 @@
 
 ## Contents
 
-The specification of the component, one file per part, in reading order. **No part is decided yet**; a part file is added when its part is decided ([`CLAUDE.md`](../../../CLAUDE.md) §5). What a part decides for another component is written in that component's file, marked as widening.
+The specification of the component, one file per part, in reading order; a part file is added when its part is decided ([`CLAUDE.md`](../../../CLAUDE.md) §5). What a part decides for another component is written in that component's file, marked as widening.
+
+| File | Sections |
+|---|---|
+| [`01-concept.md`](01-concept.md) | [Concept and boundaries](01-concept.md#concept-and-boundaries); [Two paths](01-concept.md#two-paths); [The four roles of a document as mechanisms](01-concept.md#the-four-roles-of-a-document-as-mechanisms) |
 
 ## Open
 
@@ -20,13 +24,13 @@ Agreed by Fareza on 6 Dec 2026. One part at a time, closed with a clear list of 
 
 | Part | Main question | Touches |
 |---|---|---|
-| **A. Concept and boundaries** | What C13 owns and what C14 owns; the path of one page — the shell → the doors → C13 → the read gate → the evaluator; two new paths, "show a page" and "issue a document", and their place among [the main paths](../../2-architecture.md#main-paths); the four roles of a document as mechanisms | C13, C14; §2 |
+| **A. Concept and boundaries** | **Decided (D-252)**; see [concept](01-concept.md). Before: what C13 owns and what C14 owns; the path of one page — the shell → the doors → C13 → the read gate → the evaluator; two new paths, "show a page" and "issue a document", and their place among [the main paths](../../2-architecture.md#main-paths); the four roles of a document as mechanisms | C13, C14; §2 |
 | **B. The form of a view** — **the heart** | The closed list of page patterns — list, detail, form, board, calendar, timeline, dashboard, flow of steps, document; regions; pointing by address; a condition for showing as a free question; the addresses of a view's parts; examples; the compiler's checks; draft operations | C2 (the module text format) |
 | **C. Text of meaning and formatted text** | The form of a clause — a stable address, its number a label, order, parent; a rule's pointer to its clause; the closed list of formatted text, how it is kept and redacted; texts from outside as modules of their own; review when a clause changes; import through the Studio | C2, C1, C10 |
 | **D. The generated base** | How each page pattern is generated from the model — a concept into a list and a detail, a kind of action into a form, a reading into a table, a work list into things to handle; default order and labels | C13 |
 | **E. Composition and life cycle** | View modules using logic modules; navigation by the application; extending and copying; judged at installation (gap 3 of the interface); orphaned preferences; removal; the preview in the Studio; **the door to fetch a module package from its home** (D-247) | C10 |
 | **F. Preferences and locked signals** | Preferences as facts — their kinds of action and read rules; the list of locked signals; the parameter of brand and its test of contrast; preferences of accessibility; the stale-text signal | C13, C1 |
-| **G. Evidence and documents issued** | A pointer to a place in a file; a document's text searchable; the path from a document to facts as a named form; the action "issue" — freezing, fingerprint, producing again, fields of prose, the record of releases; discussion as facts. **A question:** a concept "a comment on any entity" in a base module, or in Community OS only? | C4, C12 |
+| **G. Evidence and documents issued** | **Who the reader is at issue** — the issuer, or a recipient as in effect out; for a reaction, who (handed by D-252); a pointer to a place in a file; a document's text searchable; the path from a document to facts as a named form; the action "issue" — freezing, fingerprint, producing again, fields of prose, the record of releases; discussion as facts. **A question:** a concept "a comment on any entity" in a base module, or in Community OS only? | C4, C12 |
 | **H. Meeting the gates** — widening | A refusal pointing to its part (gap 1); approving several with one confirmation (gap 2); the official shell a person's own application (gap 4); "check only" while typing; a door that pushes changes to the shell (gap 5) | C4, C7, C6, [§4](../../4-cross-cutting.md) |
 | **I. Channels** | The web shell served by the core; MCP Apps — the same view, the rule of confirmation, what the agent may see; the reader's language; notices; targets of speed for a view | C6, [§6](../../6-implementation.md) |
 | **J. The design system and patterns of interaction** | The vocabulary of components of v1 and how each behaves; how the locked signals show; patterns for the two times, proposals, and the explanation of a number; forms that put the keyboard first; the level of accessibility (for example a WCAG level). **Behaviour only:** the visual design is made apart and approved by Fareza by looking, before implementation | C14 |
