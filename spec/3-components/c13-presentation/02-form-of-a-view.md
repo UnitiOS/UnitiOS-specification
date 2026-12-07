@@ -237,3 +237,102 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 | A page for triage uses a patient's card published by the clinic's module | Used again |
 | CRM version 2 removes a group not published, which an organisation had moved | The break shown at installation (part E) |
 | An organisation needs a customer's view as a board | Copy |
+
+### The written form and its proof
+
+*(D-257)* Root question: **how is a view written, so that the compiler can check it, an agent can make it, and its examples prove what it shows?**
+
+**What B5 closes, and what waits:** the frame of the form, its numbered checks, its kind of example, and its draft operations. Three parts of the form wait for other parts of the plan — the pattern "a document" for part C (formatted text, clauses); the composed page and charts for part J (the vocabulary of components, the kinds of chart); what is generated for part D. **One example per pattern is written at the closing**, when the form enters [the module text format](../c2-model-store/12-module-text-format.md) with its examples ([plan](README.md#discussion-plan)).
+
+**The form:**
+
+- **A view module is an ordinary module document** — the same head, the forms it uses stated, its version, its fingerprint. No second path (D-249).
+- **Two forms of the system's own:** **`view`** — one card, one page; **`view_extension`** — the operations on another view (D-256).
+- **One kind of example: `shows`**, a sibling of the read rule's `sees`.
+- **The mark `published`** is written only as `true` ([principle 9](../c2-model-store/12-module-text-format.md#principles)).
+- **Sources of values are nodes of the formula family**, so that a condition for showing reads them with no second language:
+
+| Node | Meaning |
+|---|---|
+| `this` | The subject of the page — as in a read rule |
+| `row` | The row shown |
+| `parameter` | A parameter of the page |
+| `reader` | The reader (D-255) |
+| `relative_time` | A relative time from its closed list (D-255) |
+| A fixed value | Written as it is |
+
+**A sketch** — its keys fixed at the closing:
+
+```json
+"claims_for_me_to_approve": {
+  "form": "view",
+  "label": {"en": "Claims to approve", "id": "Klaim untuk disetujui"},
+  "pattern": "list",
+  "subject": {"reading": "claims/waiting_for_approval",
+              "with": {"approver": {"op": "reader"}}},
+  "regions": {
+    "columns": [
+      {"column": "number"},
+      {"name": "holder", "path": ["policy", "holder", "name"],
+       "label": {"en": "Holder", "id": "Pemegang"}},
+      {"column": "amount"}],
+    "row_actions": [
+      {"action": "claims/approve", "on": {"op": "row"}},
+      {"name": "vip_review", "action": "claims/send_to_review",
+       "on": {"op": "row"}, "when": { … yes or no … }}]
+  }
+}
+```
+
+**The example `shows` — the layer of meaning:**
+
+```json
+"hana_sees_two_claims": {
+  "form": "example", "kind": "shows",
+  "facts": { … }, "reader": "hana", "read_at": "2026-12-07",
+  "view": "claims_for_me_to_approve",
+  "expect": {
+    "rows": ["c1", "c2"],
+    "parts": {"vip_review": {"shown_for": ["c2"]},
+              "amount": {"closed": "no_opening"}}
+  }
+}
+```
+
+- **It states structure only:** which rows appear; which parts are shown, not shown, closed, or not computable; the first values of a form. **Never a computed value** — values are proved by the examples of logic modules, so a view's proof does not break when a formula changes.
+- **A part closed always states why**, as in `sees` (D-181): closed for another reason than the author meant, the example fails.
+- **The visual layer is not written:** the same example is rendered through "show a page" (part B, agreed shape).
+- **Required where a view holds logic:** **a view with a condition for showing has at least one example `shows`**, since the condition is the one formula a view may hold (D-253). Elsewhere an example is not required; **a view no example shows is a measure of health** in the Studio, as a read rule no example sees ([the read rule](../c2-model-store/12-module-text-format.md#the-read-rule)); a condition no example covers is advised.
+
+**The numbered checks** (D-233) — "freeze" checked per version, "install" per set:
+
+| Number | Check | When |
+|---|---|---|
+| `view.1` | The pattern is from the closed list; the regions are its pattern's | Freeze |
+| `view.2` | The subject fits the pattern — a board has a choice property, a calendar a date | Freeze |
+| `view.3` | Everything pointed to exists in the set and applies | Install |
+| `view.4` | A path follows only references with one value | Install |
+| `view.5` | Sources of values from the closed list; a relative time from its list | Freeze |
+| `view.6` | A condition for showing gives yes or no | Freeze |
+| `view.7` | A form adds no field; its first values fit their parts | Install |
+| `view.8` | A card moved names a kind of action whose part takes the new value | Install |
+| `view.9` | The names of parts are unique in a view; a name frozen is not used again for another meaning | Freeze, against earlier versions |
+| `view.10` | Only published sections are used again; no loop | Install |
+| `view.11` | "Done when" points to a computed property that gives yes or no | Install |
+| `view.12` | Text is written by language, never as one text | Freeze |
+| `view.13` | A view with a condition for showing has at least one example `shows` | Freeze |
+| `view_extension.1` | Its operations are from the closed list; their targets exist | Install |
+| `view_extension.2` | No required field with no first value hidden; no step of a flow hidden | Install |
+| `view_extension.3` | Two relabellings or two moves of one part in one layer conflict | Install |
+| `example.2` *(widened)* | An example `shows` holds only the parts of its kind | Freeze |
+
+**Draft operations:** none written by hand. The closed list **is derived from the forms** — add, change, remove per kind of card ([C10](../c10-module-lifecycle.md), D-164) — so an agent makes a view as it makes a logic module.
+
+**The consistency check of part B:**
+
+| Found | Fixed |
+|---|---|
+| The module text format wrote that `reader` is written only in a read rule's condition and in a workflow's "may see" — **stale since the named reading** (D-198), whose parameters may read it, and now views (D-255) | [The read rule](../c2-model-store/12-module-text-format.md#the-read-rule), rule 11, and the check `formula.5` widened; the number kept |
+| The plan's row B still listed "dashboard" among the patterns | Marked: a composed page in its place (D-254) |
+
+**Compared with the plan:** every point of part B decided. **Decided outside it:** open regions joined with published parts (D-256). **Moved:** one example per pattern, to the closing.

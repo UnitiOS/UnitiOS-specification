@@ -507,7 +507,7 @@ In an example, the action states them as it states its actor: `"action_kind": "a
 | 8 | **Which rules apply** — whether the entity is of the concept a rule names — is read at the two times of the question, not at the time of reading |
 | 9 | **A rule for a concept holds for the concepts below it** |
 | 10 | **The condition is always written.** "Open to everyone" is a condition that is yes. A card with no condition is a half-done draft, and opens nothing |
-| 11 | **`reader` and `question_time` are written in the condition of a read rule, and nowhere else**; *in "may see" of an agent workflow too, with its own two values ([below](#the-agent-workflow))*. A condition shared by several rules is a helper that takes the reader as a parameter |
+| 11 | **`reader` and `question_time` are written in the condition of a read rule, and nowhere else**; *in "may see" of an agent workflow too, with its own two values ([below](#the-agent-workflow))*. *D-257:* **`reader` also** in the parameters of a named reading (D-198), and in a view — its conditions for showing and its sources of values ([C13](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof), D-255). A condition shared by several rules is a helper that takes the reader as a parameter |
 | 12 | **The organisation's own modules** — where a closing may be written — are those whose owner is the organisation's account ([C10](../c10-module-lifecycle.md#installing), D-39); checked for a set of modules when it is installed |
 
 Refused by form: what a rule applies to written as one text with a dot; a list of properties with no member, or one that names a property twice; `closes` written as `false`; a condition written as text; a list of readers on the card; an unknown value in a formula; `named_only` written as `false`.
@@ -1072,7 +1072,7 @@ An example of the kind `agent` — decided as "starting facts, a workflow, a tas
 | `formula.2` | The parts of a record have different names | [Formulas](#formulas); CF-40 |
 | `formula.3` | A unit has a code above the line | [Formulas](#formulas); appendix A §2.4 |
 | `formula.4` | A number written in a formula is never negative: a negative is `negate` | [Formulas](#formulas) |
-| `formula.5` | `reader` and `question_time` only in the condition of a read rule, and in what a workflow may see; `subject` and `subject_key` only in what a workflow may see | [Formulas](#formulas); [the read rule](#the-read-rule), rule 11 |
+| `formula.5` | `reader` and `question_time` only in the condition of a read rule, and in what a workflow may see — *D-257:* `reader` also in a named reading's parameters and in a view; `subject` and `subject_key` only in what a workflow may see | [Formulas](#formulas); [the read rule](#the-read-rule), rule 11 |
 | `formula.6` | An argument is a node, a binding, or a unit; a named argument is one of the list | [Formulas](#formulas) |
 | `property.1` | `searchable` only on a property of type text | [Cards](#cards) (D-198) |
 | `computed.1` | A computed property that passes a personal value on unchanged is not marked "not personal" | [Cards](#cards) (D-160) |
