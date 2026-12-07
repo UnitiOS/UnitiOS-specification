@@ -79,3 +79,94 @@ So an organisation may start from text and formalise a little at a time.
 | A letter rejecting a claim | Fixed text with a slot inside a sentence; a clause cited | **2**, 10 |
 | A regulator's circular | Clauses owned outside | **11**, 12 |
 | Community OS's guide for contributing, and a discussion | Clauses; comments as facts | 3, 7 (place 7) |
+
+### Formatted text
+
+*(D-259)* Root question: **how is formatted text written and kept, so that the standard stays whole, the kernel does not change, text holds no logic, and it can still be searched and its personal parts erased?**
+
+**One model — a closed list:**
+
+| Element | Note |
+|---|---|
+| Paragraph | |
+| Heading, **three levels** | |
+| Bulleted list, numbered list | **May be nested** — legal text uses (a), (i) |
+| Emphasis, **strong emphasis** | |
+| A line break inside a paragraph | For the address of a letter |
+
+The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.md#documents), D-248) — **made precise, named openly:** the levels of heading, two strengths of emphasis, the line break. **The style of numbering** — 1, a, i — is style, locked by the shell (D-249).
+
+**Two places, two writings, one model:**
+
+| | **The graph** — clauses, fixed text in views | **The kernel** — fields of prose, comments |
+|---|---|---|
+| Writing | **A JSON tree**, as [principle 4](../c2-model-store/12-module-text-format.md#principles) of the module text asks — structure, not a small language inside text | **The standard's text**, with a small writing inside it |
+| A slot inside a sentence | **Yes**, as a node that points | **No** — prose written by a person has none |
+| A reference between clauses | Perhaps (C3) | No |
+| Mapped both ways exactly | Yes, for a tree with no slot and no reference | Yes |
+
+**Why a tree in the graph:** a slot inside a sentence must be **a node that points**; written as `{name}` inside text, it would be a language of templates, refused by C1 (D-258).
+
+**Prose as the value of a fact** — five ways compared:
+
+| Way | Keeps the standard | Kernel changed | Readable by a reader of the standard | Cost |
+|---|---|---|---|---|
+| **A. The standard's text + a mark "formatted" on the property card + a small writing** | ✓ | **No** | ✓ As ordinary text | A small language inside text |
+| B. A JSON tree kept as text | ✓ | No | ✗ | Operations on text mean nothing |
+| C. Every paragraph an entity | ✓ The purest | No | In part | **Very heavy**; emphasis inside a sentence impossible |
+| D. Prose as an attached file | ✓ | No | ✗ | Prose is testimony, not evidence; an upload for every text |
+| E. Plain text only | ✓ | No | ✓ | Fails the need for lists and emphasis in a report (finding D of documents) |
+
+**Chosen: A.**
+
+- **The mark `formatted`** on a property card of type text — a mark of the system's own, as `searchable` (D-198) and `named_only` (D-181). The kernel still checks only the standard's value types (D-34; [C1](../c1-kernel/01-concept.md#a-small-kernel)), and an export to the standard stays valid.
+- **Its writing: a small strict part of CommonMark**, few marks:
+
+| Mark | Meaning |
+|---|---|
+| A blank line | A new paragraph |
+| `#`, `##`, `###` at the start of a line | A heading |
+| `- ` or `1. ` at the start of a line | A list |
+| `*…*` and `**…**` | Emphasis |
+| `\` | Makes a mark an ordinary letter |
+
+- **Every other character is an ordinary letter**: Markdown beyond these — tables, links, underscores — **is not refused, it shows as written**. So refusals are rare.
+- **One meaning, one writing.**
+- **What does not parse is refused by the write gate** — a star with no pair, for example (part H). The exact grammar in C5.
+- **An exception to principle 4, named openly:** a second small language, held by its few marks, every other character a letter, and testing to the bar of the system's forms (D-132).
+- **Rules read the value as written** — text, as the standard reads it — so the evaluator does not change and every result of the standard stays identical; the Studio advises against computing on prose.
+
+**A plain form**, defined exactly — the marks removed, paragraphs apart by a blank line — **for the index of search** (part H), so that searching does not stumble on a star, and wherever only plain text can go.
+
+**Personal data inside prose:**
+
+- The standard erases **one whole value**, and only of a property marked personal (FACT-23, FACT-25). Erasing one name inside a paragraph is **not possible in the standard**.
+- So **a formatted property that may hold people is marked personal**, and erasing erases the whole prose.
+- **The Studio asks explicitly** for every formatted property: personal or not — **never a default in silence**.
+- Free text naming a person in a property not marked personal stays **the limit stated openly** (D-228).
+
+**A slot inside a sentence** (the graph):
+
+| Matter | Rule |
+|---|---|
+| The source of its value | The closed list of B3 (D-255) |
+| A value closed or not computable | **The locked signal shown inside the sentence**, never empty in silence |
+| The format of numbers and dates | The shell's, by the reader's language |
+| A slot holding formatted prose | Only as **a whole section**, never inside a sentence |
+
+**A limit of size:** no limit exists yet on **any** value of text in the system — not only formatted text. **One limit for every value of text**: checked in part H, its number in [§6](../../6-implementation.md).
+
+**Checked against the cases:**
+
+| Case | Result |
+|---|---|
+| The commentary of a monthly report, with lists and emphasis | A formatted field of prose ✓ |
+| A letter: "Dear {the holder's name}," | A slot in the graph's tree ✓ |
+| A policy's wording with a table of benefits | Clauses as a tree; the table a slot of data ✓ |
+| A comment in Community OS | A text property marked formatted, no new mechanism ✓ |
+| An agent writes Markdown with a table | Not refused; the table shows as text ✓ |
+| Erasing a claimant whose name is in a letter's prose | The whole prose erased ✓. **The frozen file of the letter holds the name too** — a question for part G |
+
+**Toward the standard:** the mark "formatted" with its writing, a candidate at the closing.
+
+**The holes of C1 answered:** 1 (formatted text as the value of a fact), 2 (a slot inside a sentence), 4 (search and redaction inside prose).
