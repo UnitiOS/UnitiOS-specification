@@ -416,3 +416,4 @@ Corrections made during the discussion.
 - **7 Dec 2026** — presentation, B3 decided (D-255): pointing and conditions; holes 4 – 8 of B1 answered; the risk of paths of references held in part E. Next: B4, the addresses of a view's parts and extending.
 - **7 Dec 2026** — presentation, B4 decided (D-256): addresses of parts and extending; open regions joined with published parts. Next: B5, the written form and its proof.
 - **7 Dec 2026** — presentation, B5 decided (D-257): the written form and its proof; the consistency check of part B fixed the rule on `reader` in the module text format. **Part B done.** Next: part C, text of meaning and formatted text.
+- **7 Dec 2026** — presentation, part C put in five steps, agreed by Fareza: the inventory; formatted text; the clause; a rule and its clause; import and proof. Formatted text in facts: its shape decided in C, the write gate and the doors widened in part H, so that each is opened once.
