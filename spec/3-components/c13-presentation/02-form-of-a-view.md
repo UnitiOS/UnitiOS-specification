@@ -52,3 +52,47 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 | 10 | **A view when a logic module moves to a new version** | Part E |
 
 **Checked against the cases:** every case approved for part B can be said with these parts, **once holes 1, 2, 5, and 7 are answered** — the receptionist (a form, its first values); the claims handler (a work list and its detail, "mine"); a report "as we knew it on …" (a parameter of time); a dashboard over three modules (tiles, charts); onboarding (a flow of steps, its state read from facts); the policy, the monthly report, the letter (the pattern "a document").
+
+### Page patterns and their regions
+
+*(D-254)* Root question: **how much of a page does a view decide, and how much does the shell lock — so that views can be assembled, extended, and combined like logic modules, and still look as one?**
+
+**The principle: the form fixed, the content open and growing, the style locked** — the principle of logic modules, applied to views (Fareza, 7 Dec 2026):
+
+| | **Logic modules** (as they are) | **View modules** |
+|---|---|---|
+| **The form — fixed** | Cards of concepts and properties, calculation rules, examples — set by the standard | **The form of a view:** patterns, sections, items, conditions, the addresses of parts, examples |
+| **The operations — closed, growing centrally** | The operations of formulas, growing with versions of the standard | **The components of the vocabulary** — list, card, form, chart, map of relations …, growing with versions of the shell |
+| **The content — open to anyone** | Concepts, properties, rules: made by anyone, others' extended or copied | **View modules:** made by anyone; others' extended by address, copied, combined |
+| **Shared vocabulary** | Shared modules — items, parties, payments | **The community's views**, used again by many organisations |
+| **Style** | — | **Locked**, but for the narrow parameter of an organisation's brand (D-249) |
+
+- **Components are code, views are content.** "No code" means an organisation ships no code of its own, and **the catalogue of components is the boundary of security and quality**: a view arranges anything and injects nothing. So **the vocabulary grows centrally, open to proposals** — the community proposes components through Community OS; Uniti takes them into the next version of the shell — as the operations of formulas grow through versions of the standard.
+- **One rule for every module.** The views of the birth package and of the base modules — the Studio among them — and of Community OS are **ordinary view modules in the same form**, made by their owners. **What is particular in them comes from components designed centrally** — a map of relations, a graph of modules, an editor of drafts, a comparison of versions — which every organisation may then use: a map of relations serves Community OS's graph of modules as it serves an organisation mapping its supply chain. *Not chosen:* screens of their own written as code in the shell — two ways of making views, built-in screens no organisation could extend, and the Studio, decided as content (D-66), turned into code. **The only exceptions stay those decided:** identity's pages (D-173) and the operator's console.
+
+**The frame, locked by the shell on every page:** the title, the control of time ("as we knew it on …"), the locked signals, notices, navigation. A view fills only **the regions inside the frame**.
+
+**Nine page patterns** — a closed list:
+
+| Pattern | Subject | Regions the view fills | Locked by the shell |
+|---|---|---|---|
+| **List** | A reading or a concept | **Columns** — chosen and ordered from the reading's; **an action per row**; **an action on several rows at once**; the reading's parameters shown as filters; may open the detail beside | Pages, sorting, search, the empty state |
+| **Detail** | One entity | **The head** — main properties, status; **sections** — groups of properties and computed values, stacked or as tabs; **related** — small lists of what refers to it; **actions** | The history of facts in two times; "explain" on every number |
+| **Form** | One kind of action, and the entity it acts on | **The order and groups of fields**, help text, first values (B3), **side information**, read only | "Check only" while typing; marks of required and messages of refusal from the write gate; sending, then the confirmation. **A view cannot add a field** the kind of action has not |
+| **Board** | A reading or a concept + **one choice property** as columns | **What a card shows**; **the kind of action when a card is moved** | The columns and their order, from the choice list in the model |
+| **Calendar** | A reading or a concept + a date or a range | What an event shows; the kind of action when it is moved; the kind of action when an empty slot is chosen, its date given as a first value | Day, week, month |
+| **Timeline** | A reading or a concept + a range, and perhaps a lane — a resource | What a bar shows; the lane | **Read only in v1** — moving bars, a Gantt chart, is later ([§1](../../1-scope.md#the-shell)) |
+| **Composed page** — *in place of the dashboard* | **None**, one entity, or parameters — a period | **A grid of sections**; **each section one component of the vocabulary** bound to its subject — a list from a reading, the card of an entity, **the form of a kind of action**, a chart, a map of relations, text, a work list, a number, a link; their order free; **their sizes from a closed list** | The grid and its spacing |
+| **Flow of steps** | One entity going through it | **Steps:** a title; **"done when" points to a yes/no computed property in a logic module** — never a formula in the view (D-253); a step holds a form, a link — to identity's page, for example —, or a view | The step in progress is the first not done — a fixed rule of the pattern, not the author's logic |
+| **Document** | One entity, or parameters | **Sections in order:** a heading, fixed formatted text (part C), slots — a property, a computed value, a reading as a table —, **named fields of prose**, filled at issue; clauses cited | The head and foot of a page — the logo, the organisation's name; the layout for print |
+
+- **The patterns ready to use** serve common work and the generated base (part D); **the composed page** serves flows of one's own — a page for triage in a clinic: the patient's card, a form for vital signs, and the last visits side by side. **A workflow is assembled** from composed pages, flows of steps, boards, links between views, and work lists per role; **its state always lives in facts** — a status, a step done — so the view holds no logic. People are free in **order and arrangement**; not in writing components or changing style. *Risk, stated openly:* more freedom, more room for a poor page — held by the locked style, the closed sizes, the locked signals, and the Studio's advice of health.
+
+**The holes of B1 answered:**
+
+| Hole | Answer |
+|---|---|
+| **1. Moving a card, dropping on a calendar** | **The view names one kind of action** whose part takes the new value — "change the status", "move the appointment". **None named: read only.** The action goes through the write gate as any; refused, the card returns with its reason; one that needs approval shows the signal "proposed" |
+| **2. Nested pages** | **A whole page is never embedded in another** — a dependence on another page's structure, the failure of Odoo, and a loop. **A section published by a view module may be used again by its address** — a patient's card from the clinic's module, used in an organisation's page for triage — as a helper is used by other modules; **the compiler refuses a loop**. Related lists are ordinary items pointing to a reading or to "what refers to it", with a link to the full view. Details in B4 |
+| **3. A home with no subject** | **A composed page with no subject**; the home per role is set by the application (D-249) |
+| **9. A chart** | A chart section = **a reading + which of its columns are the category, the value, and the series** — content of the view; **its kind** from the closed list of the vocabulary (part J) |
