@@ -2,7 +2,7 @@
 
 ## Status
 
-**Raw** (opened 8 Dec 2026, at Fareza's request, with D-278). Not decisions.
+**Partly landed** (8 Dec 2026, D-284 – D-286): the space of work as the direction after v1, **bound to the same meaning**, and the guards v1 keeps now — [C13 after v1](../spec/3-components/c13-presentation/11-after-v1.md). The rest kept here for later.
 
 ## The question
 
@@ -59,6 +59,7 @@ This is how **the knowledge of the organisation really lives in the system**: da
 4. Spreadsheets: a free grid with the standard's formula language; its relation to scenarios and to readings.
 5. Writing together: a technology of merging edits, for §5 after v1.
 6. The internal agent runtime: cost, models, keys, sandbox; conversations in the shell.
+7. *An idea (8 Dec 2026), not a decision:* a measure of health **"concepts isolated"** — meanings not linked to the rest of the graph, the fragmentation Fareza warned of when systems that exist are turned into a graph.
 
 ## Links to other topics
 

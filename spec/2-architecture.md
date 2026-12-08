@@ -47,7 +47,7 @@
 
 *(D-06)*
 
-**The graph and the kernel are the only places for content:** data, logic, rules, constraints, reactions, permissions, approval rules, agent workflows (the Studio among them), and proposals.
+**The graph and the kernel are the only places for content:** data, logic, rules, constraints, reactions, permissions, approval rules, agent workflows (the Studio among them), and proposals. *D-285:* **so in v1; after v1, a third place — the space of work —** for work that is neither meaning nor testimony, **bound to the same meaning**, only its keeping different; guarded by v1 now ([C13](3-components/c13-presentation/11-after-v1.md#after-v1--the-sketch-and-what-v1-guards-now)).
 
 - **Graph** — versioned modules.
 - **Kernel** — facts with two times, only ever added.
@@ -527,13 +527,14 @@ No question waits here.
 
 At the centre is the **graph**: the place where all of an organisation's logic, flows, rules, and permission rules are written. Beneath it is the **kernel**: the memory that records every event and never erases anything. **Agents** reason on top of the graph. People, agents, and other systems come in and go out through **doors (an API and MCP) generated from the graph**. People decide when the graph is built, and the graph decides what needs approval while the system runs.
 
-Five beliefs behind this picture:
+Six beliefs behind this picture:
 
 1. The standard lets the graph hold the scale and complexity of a real organisation. In the PoC, the graph broke when modules were combined; the form of the standard fixes the causes. → C2
 2. The graph is the centre of agent reasoning, and agents must be able to navigate it easily, quickly, and efficiently. → C2, [Agents](#agents)
 3. The graph is also the system's logic, packaged as an API and MCP generated from the graph — not the PoC's raw generator and compiler. → C6
 4. The kernel keeps its principles; its scale and performance are solved with technology. → C1
 5. The graph can state reactions ("when X happens, do Y"), and the system can run them without the kernel knowing what is in the graph. → C5
+6. *(D-286, Fareza, 8 Dec 2026)* **One language binds everything: meaning, from the standard.** "Sales" means one thing to people, agents, views, data, and the store. **The graph is the picture of the system**, a network of meaning; **the kernel a store bound by meaning**, its form and technology free; **the core is cold code — it knows the grammar of the standard, never its vocabulary**: what a property or a calculation rule is, never what "sales" is. **Forms and technology may change; meaning stays — the conformance tests are its guard**: the code may be rewritten whole, and while every test passes, meaning has not changed. **The standard is the backbone**, maturing as the system's extensions — made in its style, proved by examples — flow back to it. People and agents see almost the same: **the same meaning; access and form differ on purpose**. → all
 
 ### Anatomy map
 
