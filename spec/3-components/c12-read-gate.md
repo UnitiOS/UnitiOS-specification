@@ -172,6 +172,8 @@ What the address of a message shows to whoever carries it is [part F](#discussio
 
 **Compared with the plan:** every decision falls within parts A – G, except gap 9, named as widening when proposed. Added to the configuration layer, which may only grow (D-84): the concept of the record of releases, and a default rule opening the organisation's own entity to its members — without it a total of the organisation opened to all staff opens nothing (fmt rule 4). **The read gate is closed.**
 
+**Widened by C13** ([part H](c13-presentation/08-meeting-the-gates.md#meeting-the-gates), D-279): nothing judged differently — a signal "changed" carries no content; search over clauses read through the meta view's rules; a refusal names a part, never a closed value.
+
 ## Open
 
 No open question is held here yet.

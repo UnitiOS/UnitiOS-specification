@@ -424,6 +424,8 @@ The rest of G3 decided since: the vocabulary of the meta view (D-183), by D-203 
 
 **Compared with the plan:** every part A – G and the closing is done. **Decided outside the plan, each named when proposed:** the doors "corrections" and "repeated questions", and the fence on an agent's own card (D-205); sending a refused message again from "my list" (point 2). The outgoing mapping is left to C11 (D-206) — *entered by D-214*. **The doors in are closed.**
 
+**Widened by C13** ([part H](c13-presentation/08-meeting-the-gates.md#meeting-the-gates), D-279): **a door that pushes only "this page changed"**, never content, the shell asking again through the doors of reading; the index of search over the plain form of formatted text; search over the text of clauses through the meta view.
+
 ## Open
 
 *Moved here when this file was created (1 Dec 2026):* Q-06 and Q-13 from [§2 Open](../2-architecture.md#open); Q-03 and Q-26 from [the graph](c2-model-store/README.md#open), whose part D is part G of this plan. *Answered:* Q-06, by D-195 ([the shape of the doors](#the-shape-of-the-doors)); Q-13, by D-200 ([MCP tools](#mcp-tools)); Q-03, by D-202 ([the form of the model for agents](#the-form-of-the-model-for-agents)); Q-26, by D-205 ([the learning loop](#the-learning-loop)).

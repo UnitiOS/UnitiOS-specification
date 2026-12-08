@@ -180,7 +180,7 @@ Root question: **when something does not succeed, what does whoever caused it le
 
 *(D-224)*
 
-1. **Five columns:** the **code** — a fixed name; the names already in use kept, such as `not_there`, `closed`, `not_computable`, `no_address`; its **family** (above); its **component**; its **meaning**, in one sentence; and **may it be tried again**.
+1. *D-279:* **a refusal of an action also names its part at fault** — entity, part given, property —, never a closed value ([C13](3-components/c13-presentation/08-meeting-the-gates.md#meeting-the-gates)). **Five columns:** the **code** — a fixed name; the names already in use kept, such as `not_there`, `closed`, `not_computable`, `no_address`; its **family** (above); its **component**; its **meaning**, in one sentence; and **may it be tried again**.
 2. **Trying again — four values:**
 
 | Value | Meaning | For example |

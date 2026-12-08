@@ -295,6 +295,8 @@
 
 **The write gate is closed** (D-99).
 
+**Widened by C13** ([part H](c13-presentation/08-meeting-the-gates.md#meeting-the-gates), D-279, D-280): a refusal names the part of the action at fault, never a closed value; the writing of formatted text checked; a pointer's file an attachment of its action, its place's form checked; approvals of a list recorded apart, referring to one confirmation.
+
 ## Open
 
 *Answered:* Q-25, the speed target for the write gate and the kernel — at the closing of the joint session ([C1 closing](c1-kernel/06-closing.md#closing), D-155): the targets set (D-115) and met at Nusantara's volume, writing one after another thin; when hot items are queued is set in implementation.

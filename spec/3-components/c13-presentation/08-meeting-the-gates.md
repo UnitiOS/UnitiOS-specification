@@ -1,0 +1,36 @@
+# C13 — Presentation: meeting the gates
+
+Part H of the [discussion plan](README.md#discussion-plan), in one step: **widening of closed components**, each opened once.
+
+## Specification
+
+### Meeting the gates
+
+*(D-279, D-280)* Root question: **what must the write gate, identity, and the doors add so that the shell is good to use — with no judge weakened?**
+
+**What follows** — *D-279, decided by Claude:*
+
+| # | Decision | Component | From |
+|---|---|---|---|
+| 1 | **A refusal names the part of the action at fault** — which entity, which part given, which property —, beside its code and reason; **never a closed value**. So a form marks the field | [C4](../c4-write-gate.md), [§4](../../4-cross-cutting.md#the-shape-of-the-catalogue-and-trying-again) | Gap 1 of the [interface](../../../explore/interface.md); the read gate |
+| 2 | **The official shell registered as a person's own application from birth**, so that it uses "check only" and the doors for persons only; never an agent | [C7](../c7-identity.md) | Gap 4; the shell part of the core (D-246) |
+| 3 | **"Check only" while typing** through the door that exists (D-98); its limit of rate a number at implementation ([§6](../../6-implementation.md#notes)) | C4 | D-98, D-173 |
+| 4 | **A door that pushes changes to the shell — carrying only "this page changed", never content.** The shell asks again through the ordinary doors of reading, so **the read gate does not change at all**. The evaluator knows when a value may change (D-104). *Stated openly:* a signal "changed" may hint that a part closed to the reader changed — within the limit already stated, **no promise against inference** (D-25). Its technology in [§5](../../5-technology.md) | [C6](../c6-doors-in.md) | Gap 5; D-25; D-104 |
+| 5 | **Formatted text as a value:** the write gate checks its writing and refuses what does not parse; the index of search over its plain form; **one limit of size for every value of text** ([§6](../../6-implementation.md#notes)) | C4, C6, C1 | D-259 |
+| 6 | **Search over the text of clauses**, through the meta view, by its read rules | C6, [C12](../c12-read-gate.md) | D-260 |
+| 7 | **A pointer to a place:** the write gate checks that its file is an attachment of the action, and the place's form — a page ≥ 1, an area within 0 – 1. **The gate never reads a file's content** | C4 | D-274, D-275 |
+| 8 | **The confirmations of review of a changed clause** shown on the confirmation page of freezing — one confirmation | C7, [C10](../c10-module-lifecycle.md#freezing) | D-263 |
+
+**Approving several with one confirmation** — *D-280, decided by Fareza:* **one confirmation of will for a list.** The confirmation page shows **every item**, with its main values, and the totals; **the fingerprint confirmed covers the whole list** (D-173). **Every approval is still recorded apart**, each referring to the same confirmation. **The most items per list is a number at implementation** ([§6](../../6-implementation.md#notes)). **Never through an agent's door** (D-26). Advance approvals with limits stay available beside it (D-21). *Why:* real work — a claims handler approving 200 a day — becomes possible, each item still seen and recorded. *Not chosen:* one by one, with advance approvals for volume — stricter on paper, but pushing organisations to looser automatic approvals.
+
+**Checked against the cases:**
+
+| Case | Result |
+|---|---|
+| A receptionist types a date of birth in the future | ✓ The field marked, with its reason |
+| A claims handler approves 40 claims at once | ✓ One passkey; 40 approvals recorded; the page shows 40 items and their total |
+| An agent tries to approve a batch of claims | ✓ Refused — only a person's door |
+| An agent builds a module; the map in the Studio changes live | ✓ A signal "changed"; the shell asks again |
+| An agent writes formatted text that does not parse | ✓ Refused by the write gate, naming the part |
+
+**Part H is done** (D-279, D-280).

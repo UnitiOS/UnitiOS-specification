@@ -207,6 +207,8 @@ Not in this part: the MCP tools per workflow — C6 (Q-13, *answered by D-200*, 
 
 **Compared with the plan:** every decision falls within parts A – F. Named as widening when proposed: none. The kinds of action of gaps 1 and 2 are added to the configuration layer, which may only grow (D-84). **Identity is closed.**
 
+**Widened by C13** ([part H](c13-presentation/08-meeting-the-gates.md#meeting-the-gates), D-279, D-280): **one confirmation of will for a list of approvals**, every item shown, the fingerprint over the whole list; the official shell a person's own application from birth; the confirmations of review of a changed clause on the page of freezing.
+
 ## Open
 
 *Answered:* Q-07 (the authentication mechanism, and how a session is mapped to an acting entity), by D-174.
