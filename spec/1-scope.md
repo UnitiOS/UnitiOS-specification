@@ -36,6 +36,7 @@
 | The closed list of page patterns, a flow of steps and a document included | New components growing the vocabulary — a Gantt chart, scanning by camera |
 | Preferences of the person and of the organisation | A display profile as a companion part of the standard |
 | Locked signals; the narrow parameter of brand | |
+| *D-283:* **WCAG 2.2 AA**; every page pattern usable in a phone's browser ([C13](3-components/c13-presentation/10-design-system.md#the-design-system)) | |
 | **Views delivered into an agent's session through MCP Apps** — a required capability | |
 | Documents issued ([Documents](#documents)) | |
 
