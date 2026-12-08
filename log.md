@@ -471,3 +471,4 @@ Corrections made during the discussion.
 - **8 Dec 2026** — presentation, closing P2 done by Claude (D-287): the forms of presentation in the module text format, one example per pattern, the checks moved, CF-56 – CF-58. Next: P3, the consistency check.
 - **8 Dec 2026** — presentation, closing P3 done by Claude (D-288): the consistency check; one real gap found — the format's `uses` did not yet say what D-268 decided —, fixed. Next: P4, the blind paper test.
 - **8 Dec 2026** — presentation, closing P4: the blind paper test — eleven of twelve as expected, one premise wrong and corrected; 38 notes sorted; Fareza decided the title of an entity (D-289) and a pointer naming the document (D-290); the rest by Claude (D-291). **C13 closed.** Next: the change control of §6, then step 5a.
+- **8 Dec 2026** — Q-37 opened at Fareza's agreement: whether a read rule for a whole concept opens properties another module applies to it; in C2's Open, for the read rules.

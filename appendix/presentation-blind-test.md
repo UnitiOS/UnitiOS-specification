@@ -319,7 +319,7 @@ Abbreviations: **C13/xx** = `system/spec/3-components/c13-presentation/xx-*.md`;
 | 15 | A deprecated property in a view | Hole | D-268: still shown, advice |
 | 16 | Dropping an "applies to" statement | Fault of the standard | Named in D-268; caught at installation by `view.3` |
 | 17 | Bringing another owner's view up to date | Hole | D-269, point 2 |
-| 18 | A concept's read rule and a property another module adds | Elsewhere | The read rules (C2), not presentation |
+| 18 | A concept's read rule and a property another module adds | Elsewhere | The read rules (C2), not presentation — Q-37 |
 | 19 | Generated columns a heuristic | Implementation | §6 list |
 | 20 | A generated list of persons with no column that tells them apart | Hole | **D-289, the title** |
 | 21 | What is recorded when an issue is refused | Hole | D-273: a rejection record |
