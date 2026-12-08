@@ -110,6 +110,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 | **Reading, work list** | Its address + its parameters | |
 | **Kind of action** | Its address + the entity it acts on + first values | Shown as a button, or a form in place |
 | **Link** | Another view's address + its parameters | |
+| **Citation** — *D-262* | A computed value's address + its parameters | **The clauses of the rules on the path of the trace that decided it** — see [a rule and its clause](03-text.md#a-rule-and-its-clause) |
 | **Fixed text** | The view's own text, by language | Plain text now; formatted if part C allows it |
 | **Group, tab** | A labelled container | |
 | **Published section** | The address of a section of another view module | Details in B4 |

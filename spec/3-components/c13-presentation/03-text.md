@@ -64,10 +64,10 @@ So an organisation may start from text and formalise a little at a time.
 | 6 | **The number of a clause** — a label written by its author, or derived from order; legal texts keep their numbers | C3 |
 | 7 | **Language** — every translation equal, or one language authoritative, as legal text needs | C3 |
 | 8 | **Searching text of meaning** — the door "search" reads the kernel only; "the clause about leave" in the graph has no way yet | C3 |
-| 9 | Clauses **in the logic module** whose rules point to them, or **in a module of text of their own** | C3, C4 |
-| 10 | **Citing a clause in a letter** — "under clause 4.2 of your policy": which label, which version | C4 |
-| 11 | **Text from outside** — a regulator not on Uniti: who owns its addresses, since only an owner may create addresses under its name (ADDRESS-6) | C4 |
-| 12 | Review when a clause changes | C4 |
+| 9 | Clauses **in the logic module** whose rules point to them, or **in a module of text of their own** | C3, C4 — *answered, D-260, D-263* |
+| 10 | **Citing a clause in a letter** — "under clause 4.2 of your policy": which label, which version | C4 — *answered, D-262* |
+| 11 | **Text from outside** — a regulator not on Uniti: who owns its addresses, since only an owner may create addresses under its name (ADDRESS-6) | C4 — *answered, D-263* |
+| 12 | Review when a clause changes | C4 — *answered, D-263* |
 
 **Checked against the cases:**
 
@@ -203,3 +203,41 @@ The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.
 | A procedure for detecting fraud, confidential | ✓ Closed by a read rule |
 
 **The holes of C1 answered:** 3 — its exception, a reference between clauses; 5 (size), 6 (number), 7 (language), 8 (search); 9 in part — where a clause lives, its review in C4.
+
+### A rule and its clause
+
+*(D-262, D-263)* Root question: **how does a rule point to the clause it formalises, so that a number can name its ground — "under clause 4.2" — and a change of the text forces a review of its rules?**
+
+**The pointer and what follows from it** — *D-262, decided by Claude* (following from D-248, D-260, the trace, and the freeze gate):
+
+| # | Decision | From |
+|---|---|---|
+| 1 | **A pointer `clauses` on every card of a rule** — computed, helper, constraint, contribution, read rule, reaction, kind of action, agent workflow, hold: **a list of clause addresses. Never required** — many rules of business have no text. Many to many; a finer pointing goes through a helper, or by splitting the clause (D-260, point 3) | D-248: every rule points to the clause it formalises; the finding "a general rule, except …" |
+| 2 | **The compiler checks** that every clause pointed to exists — in the module itself, or in a module it uses. **A rule pointing to a clause marked "guidance only"**: the Studio advises, since the two contradict | The pattern of the existing checks; D-260, point 4 |
+| 3 | **A new item, "citation"**, in views and documents: it shows the clauses behind a value. **Only the rules on the path of the trace that decided the value** — the branch taken — are cited, never every rule read. A constraint's refusal cites the constraint's clauses the same way | The finding "the explanation carries the clause into a document" (D-248); the trace (D-103) |
+| 4 | **The number and title cited are those of the module set at the *R* of the computation** — so a citation is produced again exactly, and **frozen when its document is issued** | Two times; producing again exactly |
+| 5 | **What starts a review:** only a change of a clause's **text in the language that holds**, or of **its place among its parts** (parent, order). A number, a title, or a translation changed starts none | D-260, D-261 |
+| 6 | **The behaviour-change report before installing** names the clauses changed and the rules pointing to them | The behaviour-change report (D-23) |
+| 7 | **The Studio shows the coverage of every whole text:** clauses formalised, clauses "guidance only", clauses neither — a measure of health | The lowest path (D-258); health |
+
+**The mechanical explanation** ([C6](../c6-doors-in.md), door "explain") names the clauses of the rules on its path — point 3 applied to it.
+
+**Text from outside** — *D-263, decided by Fareza:* **whoever copies it publishes it under its own name, marked as a copy of text from outside**, with its source — the issuer, its number, its date, and **the fingerprint of the original file as evidence**. An association, an organisation, or Community OS as shared vocabulary may be the one who copies. **Never presented as the regulator's own:** a reader sees "copied by X from the OJK circular number …". **An organisation chooses which copy it trusts** — by the module it uses; an organisation copying for itself alone is the same path. **If the issuer joins Uniti later**, rules move to its own addresses by a new version — and that is their review. *How the original file travels with the module is handed to C5*, since import starts from that file. *Not chosen:* Uniti holding the issuer's name in trust — it breaks "only an owner creates addresses under its name" (ADDRESS-6) and could mislead as official; every organisation copying alone — safe, but the work doubled and never shared. *An opportunity, noted:* copies of regulations as shared vocabulary in Community OS.
+
+**Review when a clause changes** — *D-263, decided by Fareza:* **required.** At freezing, **every rule pointing to a clause whose text in the language that holds, or whose place, differs** — between the draft's base and the draft, for a clause of the module itself; between the version used before and after, for a clause of a module used — **is changed in the draft, or confirmed "still right" by a person.** An agent only proposes. The confirmation is a stage of the [freeze gate](../c10-module-lifecycle.md#freezing): accepted only from a door the person uses directly, as the confirmation of an expected result (D-165, D-169), and **kept in the freeze record** — who, against which version of the clause, when. A rule changed in the draft is seen by the person who freezes among the differences. *So compliance can be shown:* "this rule was reviewed against version 2 of the circular, by X, on Y." *The cost:* one confirmation per rule pointing to a changed clause, even for a typo — **confirming several at once is part H** (gap 2). *Not chosen:* advice only — quick, but a rule could drift from its text in silence, the very fault the pointer exists to close. *Noted:* for a clause in another module, a review is already forced by the exact version used (ADDRESS-11); this decision matters most for a clause in the same module.
+
+**Handed on:** a letter to a customer citing a clause of a private module — private clauses closed to outsiders by default (D-82, point 7) — is the question **"who the reader is at issue"**, part G. The confirmation in the freeze record and the stage of the freeze gate are written into [C10](../c10-module-lifecycle.md) in part E; the key `clauses` and its numbered checks in C5.
+
+**Checked against the cases:**
+
+| Case | Result |
+|---|---|
+| A letter refusing a claim: "under clause 4.2 of the policy wording" | ✓ Cited from the path of the trace, the version of the computation, frozen at issue |
+| The policy's clauses renumbered | ✓ Citations already issued stay right; no review |
+| A new version of an OJK circular changes a limit | ✓ The modules using it must take a new version; every rule pointing to the changed clause confirmed by a person |
+| A typo fixed in an internal procedure | One confirmation per rule pointing to it — a cost accepted |
+| A rule of discount with no text | ✓ No pointer; no advice |
+| A rule pointing to a clause marked "guidance only" | ✓ The Studio advises |
+| An association copies a regulation; two insurers use its copy | ✓ "Copied by the association from …"; each chooses to trust it by using it |
+
+**The holes of C1 answered:** 9 (the rest — review of a clause elsewhere), 10 (citing: the path of the trace, the version of the computation), 11 (text from outside), 12 (review).
