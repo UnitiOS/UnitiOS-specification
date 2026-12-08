@@ -1,6 +1,6 @@
 # C13 — Presentation: text of meaning and formatted text
 
-Part C of the [discussion plan](README.md#discussion-plan), in five steps: C1 the inventory; C2 formatted text; C3 the clause; C4 a rule and its clause; C5 import and proof.
+Part C of the [discussion plan](README.md#discussion-plan), in five steps: C1 the inventory; C2 formatted text; C3 the clause; C4 a rule and its clause; C5 import and proof. **Done** (D-258 – D-265).
 
 ## Specification
 
@@ -241,3 +241,55 @@ The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.
 | An association copies a regulation; two insurers use its copy | ✓ "Copied by the association from …"; each chooses to trust it by using it |
 
 **The holes of C1 answered:** 9 (the rest — review of a clause elsewhere), 10 (citing: the path of the trace, the version of the computation), 11 (text from outside), 12 (review).
+
+### Import and proof
+
+*(D-264, D-265)* Root question: **how does text that already exists — a policy in Word, a circular in PDF — come in as clauses, and what proves that all of part C holds?**
+
+**Import and checks** — *D-264, decided by Claude* (following from the draft operations, D-258 – D-263, and the pattern of the numbered checks):
+
+| # | Decision | From |
+|---|---|---|
+| 1 | **Import needs no mechanism of its own.** The Studio's agent turns a file into draft operations — add a clause, and the rest, derived from the forms; a person sees the cards beside the original file, and freezes. **How a file is split into clauses is a heuristic — decided at implementation** ([§6](../../6-implementation.md#notes)) | D-164; the agreement of 7 Dec 2026 |
+| 2 | **Numbered checks for a clause** — the table below. **Two clauses under one parent never share a number**, since a citation would be ambiguous | D-260, D-261, D-263; the pattern of `view.9` |
+| 3 | **No slot in a clause.** A clause has no subject, so a slot would have nothing to point to; slots live in views and documents | D-259, D-260 |
+| 4 | **Checks for the pointer `clauses` and for the item "citation"** | D-262 |
+| 5 | **The review of a changed clause** a numbered stage of the freeze gate | D-263 |
+| 6 | **An example proves a citation:** a question of an example `compute` may state **`cites`** — the clauses expected on the path. **Optional**, so every example already written stays valid | The pattern `questions` → `result` |
+| 7 | **The forms enter [the module text format](../c2-model-store/12-module-text-format.md) at the closing**, with their examples, as the form of a view does | Part B (D-257) |
+
+**The numbered checks** (D-233) — "freeze" checked per version, "install" per set:
+
+| Number | Check | When |
+|---|---|---|
+| `clause.1` | Its parent is a clause of the same module; no loop | Freeze |
+| `clause.2` | The order on a parent names exactly its children, each once | Freeze |
+| `clause.3` | A whole text names its language that holds; every clause has text in that language | Freeze |
+| `clause.4` | Two clauses under one parent never share a number | Freeze |
+| `clause.5` | Its text is formatted text of the closed model (D-259); **no slot**; a reference points only to a clause | Freeze |
+| `clause.6` | A clause referred to exists — in the module, or in a module used | Freeze |
+| `clause.7` | The mark "copy of text from outside" only on a whole text, with issuer, number, date, and the fingerprint of the original file | Freeze |
+| `clause.8` | A name frozen is not used again for another clause | Freeze, against earlier versions |
+| `clauses.1` | Every address in a rule's `clauses` is a clause — in the module, or in a module used | Freeze |
+| `clause_review.1` | Every rule pointing to a clause whose text that holds, or place, changed is changed in the draft or confirmed by a person (D-263) | Freeze — a stage of the freeze gate |
+| `formatted.1` | Text marked formatted in a module — a view's fixed text, a clause — is a tree of the closed model | Freeze |
+| `view.14` | A citation points to a computed value | Install |
+| `example.3` | `cites` only in an example `compute`, and only clauses | Freeze |
+
+*Advice, never a refusal:* a rule pointing to a clause "guidance only"; the coverage of a whole text (D-262).
+
+**The original file of a text from outside** — *D-265, decided by Fareza:* **the module holds only its fingerprint; the file is kept as an attachment** ([D-34](../c1-kernel/01-concept.md)) **in the kernel of the one who copies**, carried by an action of theirs, and read through the read gate. **The shape of a module package does not change** ([C10](../c10-module-lifecycle.md), D-218). Anyone holding the issuer's official file can check that it matches; a copier who does not share the file leaves the reader to fetch it from the issuer. *Not chosen:* the package carrying the file — complete even for an organisation with no connection, but it changes the package's shape, kept for ever and signed, makes it heavier, and opens which files may travel.
+
+**Checked against the cases:**
+
+| Case | Result |
+|---|---|
+| A policy in Word, forty pages, imported | ✓ The agent proposes clauses; a person checks them beside the original, and freezes |
+| Two clauses "4.2" under one chapter | ✓ Refused at freezing, naming both (`clause.4`) |
+| An author writes "{the holder's name}" into a clause | ✓ Refused (`clause.5`) — a slot belongs to a view or a document |
+| An example: a claim refused, the citation expected "4.2" | ✓ Proved by `cites` |
+| An auditor doubts a copy of a circular | ✓ The fingerprint checked against the regulator's file |
+
+**The consistency check of part C** (8 Dec 2026): every place naming clauses, formatted text, or the pointer read again — [§1](../../1-scope.md), [§2](../../2-architecture.md), [§6](../../6-implementation.md), [C6](../c6-doors-in.md), [C10](../c10-module-lifecycle.md), the form of a view, and this folder's plan. **Found and fixed:** the review required at freezing (D-263) was missing from §1's list of documents and from §2's widening of C10; the form of a view still said that the pattern "a document" waited for part C. **No conflict found** with D-34, D-82, D-103, D-122, D-218, or ADDRESS-6, -8, -11. All twelve holes of C1 answered.
+
+**Part C is done** (D-258 – D-265).

@@ -243,7 +243,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 
 *(D-257)* Root question: **how is a view written, so that the compiler can check it, an agent can make it, and its examples prove what it shows?**
 
-**What B5 closes, and what waits:** the frame of the form, its numbered checks, its kind of example, and its draft operations. Three parts of the form wait for other parts of the plan — the pattern "a document" for part C (formatted text, clauses); the composed page and charts for part J (the vocabulary of components, the kinds of chart); what is generated for part D. **One example per pattern is written at the closing**, when the form enters [the module text format](../c2-model-store/12-module-text-format.md) with its examples ([plan](README.md#discussion-plan)).
+**What B5 closes, and what waits:** the frame of the form, its numbered checks, its kind of example, and its draft operations. Three parts of the form wait for other parts of the plan — the pattern "a document" for part C (formatted text, clauses) — *decided since, D-258 – D-265; the issue itself waits for part G*; the composed page and charts for part J (the vocabulary of components, the kinds of chart); what is generated for part D. **One example per pattern is written at the closing**, when the form enters [the module text format](../c2-model-store/12-module-text-format.md) with its examples ([plan](README.md#discussion-plan)).
 
 **The form:**
 

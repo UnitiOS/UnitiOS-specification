@@ -58,7 +58,7 @@
 |---|---|
 | A pointer to a place in a file — its fingerprint and a place — on facts extracted | A space of private drafts; writing together |
 | A document's text as a searchable property, given by the agent or the uploader — no OCR or PDF parser in the core | Search by meaning, as an index derived from the kernel (D-202) |
-| The form of a clause in a module; a rule pointing to its clause, checked by the compiler; the clauses changed shown before installing | Sending a file with a message — in v1 the file is downloaded and sent by hand |
+| The form of a clause in a module; a rule pointing to its clause, checked by the compiler; the clauses changed shown before installing; *D-263:* **a review of the rules pointing to a changed clause, required at freezing** | Sending a file with a message — in v1 the file is downloaded and sent by hand |
 | Formatted text — paragraphs, headings, lists, emphasis; a closed list — *D-261:* and **a reference from a clause to another clause**, widening named openly ([C13](3-components/c13-presentation/03-text.md#the-clause)) | A door for documents arriving by e-mail — in v1 an outside agent fetches, uploads, and proposes |
 | Documents issued, with fields of prose, and the signal "the numbers have changed since this text was written" | Official forms with a required layout |
 | Discussion as facts, with no new mechanism | |

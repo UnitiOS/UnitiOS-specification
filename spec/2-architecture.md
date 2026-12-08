@@ -518,7 +518,7 @@ No question waits here.
 | C2 Model store | The forms of a view, of a clause, of formatted text, and a rule's pointer to its clause; the page pattern "a document"; examples and the compiler's checks |
 | C1 Kernel | Formatted text as a value kept and redacted |
 | C4 Write gate | A refusal pointing to the part of the action at fault; the action "issue" with its frozen file; a pointer to a place in a file on facts extracted |
-| C10 Module lifecycle | View modules — using logic modules, extending and copying, judged at installation, orphaned preferences never lost in silence, removal, draft operations, the preview in the Studio; the clauses changed shown before installing; **a door to fetch a module package from its home** (D-247) |
+| C10 Module lifecycle | View modules — using logic modules, extending and copying, judged at installation, orphaned preferences never lost in silence, removal, draft operations, the preview in the Studio; the clauses changed shown before installing; *D-263:* the review of rules pointing to a changed clause, a stage of freezing; **a door to fetch a module package from its home** (D-247) |
 | C7 Identity | Approving several with one confirmation; the official shell a person's own application from birth |
 | C6 Doors in | A door that pushes changes to the shell; views delivered through MCP Apps |
 | C12 Read gate | A condition for showing judged as a free question; the record of releases at issue |
