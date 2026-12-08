@@ -26,6 +26,7 @@ Content shipped with the system, built from the forms above — no new form. Thr
 | **Permissions** | Base owner | Birth knows the administrator role; "always at least one administrator" must hold from the first action (D-54) |
 | **Approvals and proposals** | Base owner | C4 reads the proof of approval and records approved proposals automatically (D-21, §2 main path 4) |
 | **Documents** | Base owner | C12 must know which property refers to a file, so that files follow the read rules of the facts that refer to them (D-34); redaction of files likewise (D-55) |
+| **Presentation** — *D-270* | Base owner | C13 reads preferences — a person's and the organisation's — and the settings of brand ([C13](../c13-presentation/06-preferences-and-signals.md#preferences-and-locked-signals)) |
 | **Mandatory quality rules** | Base owner | Rules that refuse freezing must never disappear (D-86) |
 | **Meta vocabulary** | Base owner | The compiler emits it; the Studio reads it (D-73); its detail with the intermediate representation (D-64). *Its shape decided by D-203* ([rules](05-rules-and-examples.md#calculation-rules-and-constraints)): one concept per form of card, derived from the forms; it only grows |
 | **Units** (`uniti/unit`) | Standard | The compiler reads it for the algebra of units (D-68, D-78) — **moved from content to the configuration layer** |
