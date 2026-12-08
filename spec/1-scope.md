@@ -61,7 +61,7 @@
 | The form of a clause in a module; a rule pointing to its clause, checked by the compiler; the clauses changed shown before installing; *D-263:* **a review of the rules pointing to a changed clause, required at freezing** | Sending a file with a message — in v1 the file is downloaded and sent by hand |
 | Formatted text — paragraphs, headings, lists, emphasis; a closed list — *D-261:* and **a reference from a clause to another clause**, widening named openly ([C13](3-components/c13-presentation/03-text.md#the-clause)) | A door for documents arriving by e-mail — in v1 an outside agent fetches, uploads, and proposes |
 | Documents issued, with fields of prose, and the signal "the numbers have changed since this text was written" | Official forms with a required layout |
-| Discussion as facts, with no new mechanism | |
+| Discussion as facts, with no new mechanism — *D-277:* **a pattern of the Studio, "add a discussion to this concept"** ([C13](3-components/c13-presentation/07-documents-issued.md#erasing-within-a-document-issued-and-discussion-as-facts)) | |
 | Import — a procedure into clauses and rules, proposed by an agent through the Studio's draft operations | |
 
 **Stated openly:** an outside agent may build its own index from the files it fetches; this cannot be prevented by technique and is governed by terms for agents, as for any outside party that receives data.
@@ -149,6 +149,7 @@
 | Public surfaces for outside parties; a conversation with an agent inside the shell; the local way, a desktop or phone application | D-246 |
 | A space of private drafts and writing together; search by meaning; sending a file with a message | D-248 |
 | An internal agent runtime, for now — Uniti's own, perhaps in v2 or v3 | D-08, D-246 |
+| **Communication between people inside** — chat, sending documents, notifications, a forum — and **a space of work**, alone or in groups — documents, spreadsheets, reports; with the agent runtime above, **their shape sketched at C13's closing** so that v1 does not block them ([work and communication](../explore/work-and-communication.md), not a decision) | D-278 |
 | A digital identity shared across organisations; linking the same person across organisations | D-17 |
 | Hosting and distributing modules, the kinds of contribution, and the collaboration interface (combining code hosting, boards, discussion) — these belong to Community OS — *made precise by D-247:* as its content, built on v1; the door for another organisation to fetch a package from its home is v1's | D-09, D-10, D-247 |
 

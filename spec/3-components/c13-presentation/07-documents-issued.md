@@ -1,6 +1,6 @@
 # C13 — Presentation: evidence and documents issued
 
-Part G of the [discussion plan](README.md#discussion-plan), in three steps (agreed 8 Dec 2026): **G1** the action "issue" and who its reader is; **G2** evidence — a pointer to a place in a file, a document's text searchable, the path from a document to facts; **G3** erasing a person within a document issued, and discussion as facts.
+Part G of the [discussion plan](README.md#discussion-plan), in three steps (agreed 8 Dec 2026): **G1** the action "issue" and who its reader is; **G2** evidence — a pointer to a place in a file, a document's text searchable, the path from a document to facts; **G3** erasing a person within a document issued, and discussion as facts. **Done** (D-272 – D-278).
 
 ## Specification
 
@@ -65,3 +65,41 @@ Part G of the [discussion plan](README.md#discussion-plan), in three steps (agre
 | "Supplier X's invoices of 2026 that mention 'express delivery'" | ✓ Found in the documents' text, by those who may read it |
 | A contract issued, signed, uploaded again | ✓ Two documents, one referring to the other |
 | A supplier's price list as a spreadsheet | ✓ Pointed to only as a whole file in v1 |
+
+### Erasing within a document issued, and discussion as facts
+
+*(D-276, D-277)* Root question: **what happens to a document issued when a person asks to be erased, and how is a discussion kept with no new mechanism?**
+
+**A fact of the standard:** it has **no top concept** — "a concept without a parent stands at the top; the form does not provide one top concept for all entities" (`form/04` §2.4) —, and a reference names its concept (VALUE-16). So "a comment on any entity" cannot be written in the standard's forms.
+
+**What follows** — *D-276, decided by Claude:*
+
+| # | Decision | From |
+|---|---|---|
+| 1 | **The text of a document issued** is marked personal (D-275), so within the reach of erasure as any personal value | D-275 |
+| 2 | **What stays at erasure:** the frame of the fact and **the file's fingerprint** — proof that a document was issued | Redaction keeps the frame (D-55) |
+| 3 | **Produced again after an erasure:** a value redacted shows marked "redacted" | v1 reads "redacted" at every *R* (CF-53) |
+| 4 | **A duty of law to keep** — a tax invoice for ten years — is content per kind of document, through the hold that exists ([§4](../../4-cross-cutting.md#the-rights-of-the-person-the-data-is-about), D-228) | D-228 |
+| 5 | **The recipients of a document** shown from the record of releases, so that they can be told | D-228, point 4 |
+| 6 | **Approved minutes are a document issued**; their decisions and follow-ups facts; private drafts after v1 | Case 4 of the [documents exploration](../../../explore/documents.md) |
+| 7 | **The text of a discussion** formatted, marked personal, never removed whole | D-259, D-275; the kernel only adds |
+
+**Erasing within a document issued** — *D-277, decided by Fareza:* **within reach.** A document issued **whose recipient is the person, or whose subject refers to them**, enters the reach of "erase a person" — grouped by the property through which it refers, chosen by the confirming person, as every group is ([§4](../../4-cross-cutting.md#the-rights-of-the-person-the-data-is-about)). **The file's content is destroyed; its fingerprint and frame stay.** So **a document's file is marked personal, as its text** (D-275). **A hold for a duty of law blocks it while in force.** The person's name written freely in the prose of others stays **a limit stated openly** (D-228). *Not chosen:* the legal copy always whole — simpler, but personal data kept in files for ever after any duty of law has ended.
+
+**A comment on any entity** — *D-277, decided by Fareza:* **no new mechanism.** The Studio has a pattern **"add a discussion to this concept"**: it makes a concept of comment that refers to the concept, with read rules following the concept's own. **Comments then show by themselves as a related list in the detail page** of the generated base (D-266). A discussion of a module in Community OS uses a module of Community OS's own. *Why:* [§1](../../1-scope.md#documents) promises discussion as facts with no new mechanism; the read rules stay ordinary. *Not chosen:* a base module "Discussion" with a reference to any entity — one panel on every detail page, but **an extension of the standard's forms** (no top concept) and read rules over an entity whose concept is unknown.
+
+**Checked against the cases:**
+
+| Case | Result |
+|---|---|
+| A former customer asks to be erased; three letters were sent to them | ✓ The files' content destroyed, their fingerprints kept |
+| That person's tax invoices, kept ten years by law | ✓ Held; the page shows what is held, until when, and why |
+| A claims team wants to discuss each claim | ✓ The Studio's pattern on Claim; comments in each claim's detail |
+| A discussion of a tax module in Community OS | ✓ Community OS's own module |
+| The minutes of a board meeting | ✓ Decisions as facts; the approved minutes a document issued |
+
+**Work and communication beyond v1** — *D-278, decided by Fareza:* communication between people inside — chat, sending documents, notifications, a forum —, a space of work alone or in groups — documents, spreadsheets, reports —, and Uniti's own agent runtime **stay outside v1** ([§1](../../1-scope.md#out-of-scope)); **their shape is sketched at the closing of C13**, so that v1 does not block them. The analysis is kept in the topic [work and communication](../../../explore/work-and-communication.md) — not a decision.
+
+**The consistency check of part G** (8 Dec 2026): every place naming the action "issue", its reader, evidence, a pointer to a place, a document's text, erasure, and discussion read again — §1, §2, §4, §6, C2's base modules, C11, C14, and this folder. **Found and fixed:** the concept's table of the four roles still said the write gate was widened "in part G" — its check is part H's; part H's row lacked the check of a pointer's file. **No conflict found** with D-34, D-55, D-184, D-186, D-228, D-248, or VALUE-16.
+
+**Part G is done** (D-272 – D-278).

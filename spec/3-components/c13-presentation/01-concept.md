@@ -42,7 +42,7 @@ Part A of the [discussion plan](README.md#discussion-plan).
 
 | Role ([§1 Documents](../../1-scope.md#documents), D-248) | Path | New? |
 |---|---|---|
-| Evidence | Write — an upload, an action with its attachment, a pointer to a place in the file | No; the write gate widened in part G |
+| Evidence | Write — an upload, an action with its attachment, a pointer to a place in the file | No; the write gate widened — *D-274:* its check in part H ([evidence](07-documents-issued.md#evidence)) |
 | A view issued | **Issue a document** | **Yes — the one new path of documents** |
 | A source of meaning | The model in — clauses are content of modules | No |
 | Work in progress | Write, for a shared discussion; private drafts after v1 | No |
