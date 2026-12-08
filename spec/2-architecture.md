@@ -120,7 +120,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 
 | Question | Direction |
 |---|---|
-| The life cycle of a view module | **The same as a logic module's** — drafted, frozen at its home, installed through the application at one confirmation, judged by the checks of the form of a view. No second path |
+| The life cycle of a view module | **The same as a logic module's** — drafted, frozen at its home, installed through the application at one confirmation, judged by the checks of the form of a view. No second path. *D-268:* **a view records the versions it was written against and is checked at installation** — not exact versions, as logic modules have ([C13](3-components/c13-presentation/05-composition-and-life-cycle.md#composition-and-life-cycle)) |
 | Navigation per role | Set by **the organisation's application**, which assembles with no effect on any computed result (D-87); what it does not choose follows the generated base, then the community's views |
 | Changing another owner's view | **Extend** it in one's own view module, pointing to **the addresses of the view's parts** — never to a place in its structure — or **copy** it (ADDRESS-6). *D-256:* five closed operations; published parts a promise of stability ([C13](3-components/c13-presentation/02-form-of-a-view.md#addresses-of-parts-and-extending)) |
 | Removing a logic module a view uses | The list of effects names the view; refused unless the view is removed or updated in the same change. A view module can always be removed: it holds no facts |
