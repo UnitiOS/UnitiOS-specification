@@ -110,8 +110,10 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 | **Reading, work list** | Its address + its parameters | |
 | **Kind of action** | Its address + the entity it acts on + first values | Shown as a button, or a form in place |
 | **Link** | Another view's address + its parameters | |
+| **Field of prose** — *D-272* | A name; filled by the action "issue" | In a document only |
+| **Chart** — *D-282* | A reading + its category, value, and series columns | Bars, lines, or one number |
 | **Citation** — *D-262* | A computed value's address + its parameters | **The clauses of the rules on the path of the trace that decided it** — see [a rule and its clause](03-text.md#a-rule-and-its-clause) |
-| **Fixed text** | The view's own text, by language | Plain text now; formatted if part C allows it |
+| **Fixed text** | The view's own text, by language | Plain text now; formatted if part C allows it — *D-259:* formatted |
 | **Group, tab** | A labelled container | |
 | **Published section** | The address of a section of another view module | Details in B4 |
 
@@ -156,7 +158,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 | **5. A view's default time** | A relative time from a closed list, resolved by the door in the organisation's time zone, shown as the page's *T* |
 | **6. The first values of a form** | From the closed list of sources; a proposal the person may change |
 | **7. "Me"** | The reader, `{"op": "reader"}`, as read rules and named readings already have it |
-| **8. The language of a view's own text** | By language, as a card's labels; formatted help text in part C |
+| **8. The language of a view's own text** | By language, as a card's labels; formatted help text in part C — *D-259* |
 
 **Checked against the cases:**
 
@@ -243,7 +245,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 
 *(D-257)* Root question: **how is a view written, so that the compiler can check it, an agent can make it, and its examples prove what it shows?**
 
-**What B5 closes, and what waits:** the frame of the form, its numbered checks, its kind of example, and its draft operations. Three parts of the form wait for other parts of the plan — the pattern "a document" for part C (formatted text, clauses) — *decided since, D-258 – D-265; the issue itself waits for part G*; the composed page and charts for part J (the vocabulary of components, the kinds of chart); what is generated for part D. **One example per pattern is written at the closing**, when the form enters [the module text format](../c2-model-store/12-module-text-format.md) with its examples ([plan](README.md#discussion-plan)).
+**What B5 closes, and what waits:** the frame of the form, its numbered checks, its kind of example, and its draft operations. Three parts of the form wait for other parts of the plan — the pattern "a document" for part C (formatted text, clauses) — *decided since, D-258 – D-265; the issue itself waits for part G* — *decided, D-272 – D-277*; the composed page and charts for part J (the vocabulary of components, the kinds of chart) — *decided, D-282*; what is generated for part D — *decided, D-266, D-267*. **One example per pattern is written at the closing**, when the form enters [the module text format](../c2-model-store/12-module-text-format.md) with its examples ([plan](README.md#discussion-plan)).
 
 **The form:**
 

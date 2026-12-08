@@ -523,6 +523,8 @@ No question waits here.
 | C6 Doors in | A door that pushes changes to the shell; views delivered through MCP Apps |
 | C12 Read gate | A condition for showing judged as a free question; the record of releases at issue |
 
+*Designed since* in C13, parts B – J and its closing (D-252 – D-287): [C13](3-components/c13-presentation/README.md); each component's text notes what it took.
+
 ### The picture — direction stated by Fareza
 
 At the centre is the **graph**: the place where all of an organisation's logic, flows, rules, and permission rules are written. Beneath it is the **kernel**: the memory that records every event and never erases anything. **Agents** reason on top of the graph. People, agents, and other systems come in and go out through **doors (an API and MCP) generated from the graph**. People decide when the graph is built, and the graph decides what needs approval while the system runs.

@@ -35,7 +35,7 @@ Where this file and the draft differ, this file wins.
 | `module` | The module's address | `"paper/s1"` |
 | `version` | Its version | `"v1"` |
 | `forms` | Every form the document uses, with its version. Required | `{"module": "1", "computed": "1", "formula": "1"}` |
-| `uses` | The modules it uses, each with its exact version | `{"uniti/item": "v1"}` |
+| `uses` | The modules it uses, each with its exact version. *D-268:* **in a view module, the version it was written against** — installed with any version that passes the view's checks of installation and its examples `shows` ([C13](../c13-presentation/05-composition-and-life-cycle.md#composition-and-life-cycle)) | `{"uniti/item": "v1"}` |
 | `content` | The cards, by name. Every card names its `form` | `{"Rental": {"form": "concept"}}` |
 | `applies_to` | By concept, then by property; `required` where it is | `{"Rental": {"item": {"required": true}}}` |
 
@@ -1250,7 +1250,7 @@ Every item and part may carry **`name`** (its address in the view, never used ag
 | `module.3` | `forms` is present, and every form the document uses is stated in it | [The document](#the-document) |
 | `module.4` | A form, or a version of a form, the reader does not know is refused, never guessed | [The document](#the-document) |
 | `module.5` | A mark that is "no", or a usual case, is not written — `false` written for a mark of principle 9 is refused | [Principles](#principles), 9 |
-| `module.6` | The module's own chain of dependencies holds no two versions of one module | [Module header](05-rules-and-examples.md) |
+| `module.6` | The module's own chain of dependencies holds no two versions of one module — *D-268:* a view module's `uses` excepted | [Module header](05-rules-and-examples.md) |
 | `formula.1` | A name in a formula, after a dot, of a record part, and in "applies to" is written as the notation writes a name; a local name in small letters, digits, and underscores; neither a word of the notation nor the name of an operation | [Formulas](#formulas); appendix A §2.5, §2.7 |
 | `formula.2` | The parts of a record have different names | [Formulas](#formulas); CF-40 |
 | `formula.3` | A unit has a code above the line | [Formulas](#formulas); appendix A §2.4 |
