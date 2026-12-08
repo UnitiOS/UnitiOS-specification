@@ -213,7 +213,7 @@ Proposed during the discussion, not decided:
   | Matter | From | Evidence |
   |---|---|---|
   | The exact grammar of the writing of formatted text | [C13 text](3-components/c13-presentation/03-text.md#formatted-text) (D-259) | Tests over examples of prose |
-  | The limit of size for every value of text — its number | [C13 text](3-components/c13-presentation/03-text.md#formatted-text) (D-259) | A measure |
+  | The limit of size for every value of text — its number; *D-274:* it must fit a document's text | [C13 text](3-components/c13-presentation/03-text.md#formatted-text) (D-259); [C13 evidence](3-components/c13-presentation/07-documents-issued.md#evidence) | A measure |
   | How an imported file is split into clauses | [C13 text](3-components/c13-presentation/03-text.md#import-and-proof) (D-264) | Tests over real policies and circulars |
   | The heuristics of the generated base — default order and labels | C13 part D | A prototype |
   | The targets of speed for a view | C13 part I | A measure |

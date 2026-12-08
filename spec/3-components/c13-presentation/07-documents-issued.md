@@ -36,3 +36,32 @@ Part G of the [discussion plan](README.md#discussion-plan), in three steps (agre
 | A monthly report with commentary, internal | ✓ The issuer the reader |
 | An administrator issues a lab result to a patient | ✓ Issued; the values locked in the administrator's preview |
 | A letter holding "margin" by mistake | ✓ Refused — margin closed to the customer |
+
+### Evidence
+
+*(D-274, D-275)* Root question: **how does a document from outside — a scanned invoice, a lab result, a signed contract — become facts that can be traced to their place in the file?**
+
+**What follows** — *D-274, decided by Claude:*
+
+| # | Decision | From |
+|---|---|---|
+| 1 | **The entity "document" in the base module Documents:** its kind, what it belongs to, its date, its issuer, its file, **its text**, its language. **A document issued is a document too** — its origin "issued" —, so that a letter sent is found the same way | D-34: the document entity; finding I of the [documents exploration](../../../explore/documents.md); [C6](../c6-doors-in.md): documents reached through a named reading over Documents |
+| 2 | **A pointer to a place: an optional part of every fact** — one attachment of its action and one place. **The write gate checks that the file is an attachment of that action**; that check opened in part H | [§2](../../2-architecture.md#widening-to-come): the write gate widened |
+| 3 | **The path from a document to facts, named, with no new mechanism:** uploaded → the document recorded → an agent proposes facts, each pointing to its place → a person approves as is, or records corrected facts themselves, the pointers kept. **Every fact shows "from: page 3 of invoice X"**, and the file opens at that place — the viewer of files is part J | D-21: approval by a proposal; D-248 |
+| 4 | **A document's text given by an agent or the uploader**, no OCR in the core; searched by the search that exists (D-122). **The one limit of size for text must fit a document's text** — in the list of [§6](../../6-implementation.md#notes) | D-248; D-122; D-259 |
+| 5 | **Reading the file follows the read rules of the facts that refer to it**; a pointer opens nothing more | D-34 |
+| 6 | **A document changing roles:** a contract drafted inside and issued, then signed and uploaded again — **a new file and a new document**, referring to the one issued as "signed copy of" | Finding I |
+
+**The kinds of place** — *D-275, decided by Fareza:* **a closed list — a page, or an area on a page**, the area in fractions of the page's width and height, so that it does not depend on resolution. **No place means the whole file.** A file with no pages — a spreadsheet, audio — is pointed to only as a whole in v1. **No text of the file is copied into a pointer.** The list may grow later — a quotation, say —; a kind once used is never removed. *Not chosen:* a quotation of the text — readable without opening the file, but copying content, often personal, into every pointer, so that redaction would have to reach pointers too; positions of characters in the document's text — precise, but broken when the text is extracted again by another tool, and not checkable by a person.
+
+**A document's text marked personal** — *D-275, decided by Fareza:* **always.** Closed unless opened by a read rule — an organisation opens it per kind of document —; within the reach of erasing a person (G3). It follows v1's rule: marked "yes" when its owner may be a person (CF-21). *Not chosen:* the organisation choosing per kind — more flexible, but open by default and easily forgotten.
+
+**Checked against the cases:**
+
+| Case | Result |
+|---|---|
+| A supplier's scanned invoice; an agent proposes five facts | ✓ Each points to an area of page 1; a person approves |
+| A lab result in PDF; the agent misreads one value | ✓ The person records the corrected fact; its pointer kept |
+| "Supplier X's invoices of 2026 that mention 'express delivery'" | ✓ Found in the documents' text, by those who may read it |
+| A contract issued, signed, uploaded again | ✓ Two documents, one referring to the other |
+| A supplier's price list as a spreadsheet | ✓ Pointed to only as a whole file in v1 |
