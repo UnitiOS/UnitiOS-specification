@@ -262,7 +262,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 | `relative_time` | A relative time from its closed list (D-255) |
 | A fixed value | Written as it is |
 
-**A sketch** — its keys fixed at the closing:
+**A sketch** — *its keys written at the closing in [the module text format](../c2-model-store/12-module-text-format.md#the-view), with one example per pattern (D-287)*:
 
 ```json
 "claims_for_me_to_approve": {
@@ -305,27 +305,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 - **The visual layer is not written:** the same example is rendered through "show a page" (part B, agreed shape).
 - **Required where a view holds logic:** **a view with a condition for showing has at least one example `shows`**, since the condition is the one formula a view may hold (D-253). Elsewhere an example is not required; **a view no example shows is a measure of health** in the Studio, as a read rule no example sees ([the read rule](../c2-model-store/12-module-text-format.md#the-read-rule)); a condition no example covers is advised.
 
-**The numbered checks** (D-233) — "freeze" checked per version, "install" per set:
-
-| Number | Check | When |
-|---|---|---|
-| `view.1` | The pattern is from the closed list; the regions are its pattern's | Freeze |
-| `view.2` | The subject fits the pattern — a board has a choice property, a calendar a date | Freeze |
-| `view.3` | Everything pointed to exists in the set and applies | Install |
-| `view.4` | A path follows only references with one value | Install |
-| `view.5` | Sources of values from the closed list; a relative time from its list | Freeze |
-| `view.6` | A condition for showing gives yes or no | Freeze |
-| `view.7` | A form adds no field; its first values fit their parts | Install |
-| `view.8` | A card moved names a kind of action whose part takes the new value | Install |
-| `view.9` | The names of parts are unique in a view; a name frozen is not used again for another meaning | Freeze, against earlier versions |
-| `view.10` | Only published sections are used again; no loop | Install |
-| `view.11` | "Done when" points to a computed property that gives yes or no | Install |
-| `view.12` | Text is written by language, never as one text | Freeze |
-| `view.13` | A view with a condition for showing has at least one example `shows` | Freeze |
-| `view_extension.1` | Its operations are from the closed list; their targets exist | Install |
-| `view_extension.2` | No required field with no first value hidden; no step of a flow hidden | Install |
-| `view_extension.3` | Two relabellings or two moves of one part in one layer conflict | Install |
-| `example.2` *(widened)* | An example `shows` holds only the parts of its kind | Freeze |
+**The numbered checks** — *moved at the closing (D-287)* to [the module text format](../c2-model-store/12-module-text-format.md#the-checks-of-the-format), one fact in one place.
 
 **Draft operations:** none written by hand. The closed list **is derived from the forms** — add, change, remove per kind of card ([C10](../c10-module-lifecycle.md), D-164) — so an agent makes a view as it makes a logic module.
 

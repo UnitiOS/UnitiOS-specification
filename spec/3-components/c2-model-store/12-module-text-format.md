@@ -9,7 +9,7 @@
 | Part | Where |
 |---|---|
 | **The base** — principles, the document, values, cards, formulas, examples, one writing and the fingerprint: everything the standard's forms need | **Here** |
-| **The seven forms of the system** — the mark for settings, the kind of action, the extensions of the rule language, the reaction, the mappings, the read rule, the agent workflow | **The first three: here**, [below](#three-of-the-systems-forms), since the paper test across the main paths (D-161); **the read rule: here**, [below](#the-read-rule), with the read gate (D-181); **the reaction: here**, [below](#the-reaction), with reactions and clock (D-193); **the incoming mapping and the agent workflow: here**, [below](#the-incoming-mapping), with the doors in (D-206). **the outgoing mapping: here**, [below](#the-outgoing-mapping), with the doors out (D-214); *D-231:* **an eighth, the hold for a duty of law: here**, [below](#the-hold-for-a-duty-of-law), with personal data ([§4](../../4-cross-cutting.md#closing-of-part-c)) |
+| **The seven forms of the system** — the mark for settings, the kind of action, the extensions of the rule language, the reaction, the mappings, the read rule, the agent workflow | **The first three: here**, [below](#three-of-the-systems-forms), since the paper test across the main paths (D-161); **the read rule: here**, [below](#the-read-rule), with the read gate (D-181); **the reaction: here**, [below](#the-reaction), with reactions and clock (D-193); **the incoming mapping and the agent workflow: here**, [below](#the-incoming-mapping), with the doors in (D-206). **the outgoing mapping: here**, [below](#the-outgoing-mapping), with the doors out (D-214); *D-231:* **an eighth, the hold for a duty of law: here**, [below](#the-hold-for-a-duty-of-law), with personal data ([§4](../../4-cross-cutting.md#closing-of-part-c)); *D-287:* **the forms of presentation — view, view extension, clause, formatted text, the pointer to a clause: here**, [below](#the-forms-of-presentation), with C13 |
 | **Its conformance suite** | The standard's forms: the standard's conformance cases. The system's forms: the example documents of the check, entering with their forms (D-135) |
 
 Where this file and the draft differ, this file wins.
@@ -68,7 +68,7 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `form` | Its own parts |
 |---|---|
 | `concept` | `parent` |
-| `property` | `type` (a value type), `personal`; the system's: `named_only` ([below](#the-read-rule), D-181), `setting`, `default` ([below](../../../test/Q-15-module-format/format.md#the-mark-for-settings)), *D-198:* `searchable`, on a text only ([C6](../c6-doors-in.md#reading-out)) |
+| `property` | `type` (a value type), `personal`; the system's: `named_only` ([below](#the-read-rule), D-181), `setting`, `default` ([below](../../../test/Q-15-module-format/format.md#the-mark-for-settings)), *D-198:* `searchable`, on a text only ([C6](../c6-doors-in.md#reading-out)); *D-259:* `formatted`, on a text only ([below](#formatted-text)) |
 | `choice_list` | `kind` (`open`, `closed`, `code`), `choices` (a list, in order); the system's: `ordered` ([below](../../../test/Q-15-module-format/format.md#ordered-choices)) |
 | `choice` | `list` — the open list of another owner it is added to |
 | `computed` | `concept`, `parameters`, `result` (a value type), `open` (*D-166:* with an optional mark **at most one contribution**), `personal`, `formula`. *(D-160)* `personal` is stated as on a property; the compiler refuses "not personal" where the formula passes a personal value on unchanged — read directly, through a branch, or joined into a text; a value worked out of many, as a sum or a count, is not personal |
@@ -83,6 +83,9 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `reading` | *D-198:* the system's — **the named reading**: `parameters`, `formula` (a collection of rows), `columns`, `order`, `work_list`; no read rule of its own. See [C6](../c6-doors-in.md#reading-out) |
 | `agent_workflow` | The system's. See [below](#the-agent-workflow) |
 | `hold` | *D-231:* the system's — `concept`, `properties`, `until` (a formula giving a date), `reason` (by language). See [below](#the-hold-for-a-duty-of-law) |
+| `view`, `view_extension`, `clause` | *D-287:* the system's. See [below](#the-forms-of-presentation) |
+
+*D-262:* **every card of a rule may carry `clauses`**, a list of clause addresses ([below](#the-clause)).
 
 **The letters of a name** are the standard's, by the kind of the card (`form/02` §2.4, ADDRESS-2): a concept and a choice list start with a capital, then letters and digits; a property, a choice, a calculation rule, and an example are written in small letters, digits, and underscores, starting with a letter; a choice of a code list is its code, letters and digits. A name that breaks them is refused. *(Added 18 Nov 2026, D-137: missing from the draft, found by the small compiler.)* The names of the system's cards are not the standard's to rule; the draft sets none.
 
@@ -145,7 +148,7 @@ The measure is the standard's reader itself: every document of the corpus that t
 
 | Part | Content |
 |---|---|
-| `kind` | `compute`, `accept`, `reject`, as the standard names them; the system's: `call`, `react`, `message_in`, `message_out`, `answer`, `sees`, `agent` |
+| `kind` | `compute`, `accept`, `reject`, as the standard names them; the system's: `call`, `react`, `message_in`, `message_out`, `answer`, `sees`, `agent`, *D-257:* `shows` ([below](#the-example-of-a-view-shows)) |
 | `title`, `explanation`, `domain` | As the standard names them |
 | `zone` | The default zone, as an offset: `"+07:00"` |
 | `status`, `reason`, `replaced_by` | For an example that is replaced |
@@ -156,7 +159,8 @@ The measure is the standard's reader itself: every document of the corpus that t
 | `message`, `send`, `result` | The system's: a message received, a decision to send, and what the message becomes ([below](#the-example-of-a-message-in); `send`, and the kinds `message_out` and `answer`, [below](#the-example-of-a-message-out), D-214) |
 | `reader`, `read_at` | The system's: who reads, and when, in an example of the kind `sees` ([below](#the-example-of-a-read-rule-sees)) |
 | `tasks`, `attempts` | The system's: the tasks of agents, and what they try, in order, in an example of the kind `agent` ([below](#the-example-of-a-workflow-agent)) |
-| `questions` | A list; each has `entity`, `property`, `args`, `T`, `R`, and its `result`. In an example of the kind `sees`: no `args`, `property` may be left out, and the result is visible, or closed with its reason ([below](#the-example-of-a-read-rule-sees)) |
+| `view`, `with`, `expect` | *D-257:* the system's: the view, its parameters, and what it must show, in an example of the kind `shows` ([below](#the-example-of-a-view-shows)) |
+| `questions` | A list; each has `entity`, `property`, `args`, `T`, `R`, and its `result`. *D-264:* in an example `compute`, a question may state **`cites`** — the clauses expected on the path of its trace. In an example of the kind `sees`: no `args`, `property` may be left out, and the result is visible, or closed with its reason ([below](#the-example-of-a-read-rule-sees)) |
 
 A **fact**: `label`, `entity`, `property`, `value`, `valid`, and where written `recorded`, `kind` (`replacement`, `ending`, `correction`, `retraction`, `redaction`) with its `target`. A time is a date or an instant; a date where an instant is expected means the start of that day in the example's zone, as the standard says (appendix A §2.9; VALUE-10).
 
@@ -1046,6 +1050,184 @@ An example of the kind `agent` — decided as "starting facts, a workflow, a tas
 
 **Checks at freezing** (compiling): the concept exists; every property named applies to it and is marked personal; the formula gives a date. **When the formula is not computable, the values are held**, its reason shown on the page: holding can be undone later, erasing cannot. **A hold may name another owner's property**: a duty of law is the organisation's. Several holds on one value: the latest date holds.
 
+### The forms of presentation
+
+*(D-287)* The forms decided in [C13](../c13-presentation/README.md) — **`view`, `view_extension`, `clause`**, the mark **`formatted`**, the pointer **`clauses`**, and the example's **`shows`** and **`cites`** — written here as the system's other forms are. **Version 1 of each; its exact writing may still change at implementation, before any version of it is frozen** (agreed 7 Dec 2026, [§6](../../6-implementation.md#notes)). Their reasons are in C13; this section only writes them.
+
+#### The view
+
+*(D-249, D-253 – D-257; C13 [B](../c13-presentation/02-form-of-a-view.md))* One card, one page.
+
+| Part | Content |
+|---|---|
+| `label`, `help` | By language |
+| `pattern` | One of the closed list: `list`, `detail`, `form`, `board`, `calendar`, `timeline`, `composed`, `flow`, `document` |
+| `subject` | What the page is about, by its pattern: `{"reading": …, "with": {…}}` or `{"concept": …}` for a list, a board, a calendar, a timeline; `{"concept": …}` for a detail, a flow, a document — the entity then `{"op": "this"}`; `{"action": …, "on": …}` for a form; none, a concept, or parameters for a composed page or a document |
+| `parameters` | The page's parameters, each with its value type |
+| `first` | For a form: first values by part, from the closed list of sources — a proposal |
+| `by`, `date`, `range`, `lane` | For a board: its choice property; a calendar: its date or range; a timeline: its range, and perhaps its lane |
+| `regions` | The regions of its pattern ([C13 B2](../c13-presentation/02-form-of-a-view.md#page-patterns-and-their-regions)): `columns`, `row_actions`, `many_actions` (list); `head`, `sections`, `related`, `actions` (detail); `groups`, `side` (form); `card`, `move_action` (board); `event`, `move_action`, `slot_action` (calendar); `bar` (timeline); `grid` (composed); `steps` (flow); `sections` (document) |
+
+**An item** — a pointer, never a formula:
+
+| Item | Written |
+|---|---|
+| A property | `{"property": …}`, or `{"path": [ … ]}` — references with one value |
+| A column of a reading | `{"column": …}` |
+| A computed value | `{"computed": …, "args": {…}}` |
+| A reading, a work list | `{"reading": …, "with": {…}}` |
+| A kind of action | `{"action": …, "on": …, "first": {…}}` — first values from the closed list of sources |
+| A link | `{"link": <view>, "with": {…}}` |
+| Fixed text | `{"text": {<language>: <formatted text>}}` |
+| A group, a tab | `{"group": …, "items": [ … ]}`, `{"tab": …, "items": [ … ]}` |
+| A published section of another view | `{"section": <address>}` |
+| A citation (*D-262*) | `{"cite": <computed>, "args": {…}}` |
+| A field of prose (*D-272*) | `{"prose": <name>}` — in a document, filled at issue |
+| A chart (*D-282*) | `{"chart": "bars" \| "stacked_bars" \| "lines" \| "number", "reading": …, "category": …, "value": …, "series": …}` |
+
+Every item and part may carry **`name`** (its address in the view, never used again for another meaning), **`label`** (for its context), **`when`** (the condition for showing — a formula giving yes or no), **`help`**, and on a section or container **`published`** (written only as `true`). **Sources of values** are nodes of the formula family: `this`, `row`, `parameter`, `reader`, `relative_time`, or a fixed value.
+
+**One example per page pattern** (D-257):
+
+*List* — the claims I must approve:
+
+```json
+"claims_to_approve": {"form": "view", "pattern": "list",
+ "label": {"en": "Claims to approve", "id": "Klaim untuk disetujui"},
+ "subject": {"reading": "claims/waiting_for_approval",
+             "with": {"approver": {"op": "reader"}}},
+ "regions": {"columns": [{"column": "number"}, {"column": "amount"},
+                         {"name": "holder", "path": ["policy", "holder", "name"]}],
+             "row_actions": [{"action": "claims/approve", "on": {"op": "row"}}]}}
+```
+
+*Detail* — a patient, with a published section:
+
+```json
+"patient": {"form": "view", "pattern": "detail", "subject": {"concept": "clinic/Patient"},
+ "regions": {"head": [{"property": "name"}, {"property": "status"}],
+             "sections": [{"name": "card", "published": true,
+                           "items": [{"property": "date_of_birth"}, {"property": "blood_type"}]}],
+             "related": [{"reading": "clinic/visits_of", "with": {"patient": {"op": "this"}}}],
+             "actions": [{"action": "clinic/book_visit", "on": {"op": "this"}}]}}
+```
+
+*Form* — registering a patient, its first value today:
+
+```json
+"register_patient": {"form": "view", "pattern": "form",
+ "subject": {"action": "clinic/register_patient"},
+ "regions": {"groups": [{"group": "who", "items": [{"property": "name"}, {"property": "date_of_birth"}]},
+                        {"group": "visit", "items": [{"property": "first_visit"}]}],
+             "side": [{"reading": "clinic/appointments_today"}]},
+ "first": {"first_visit": {"op": "relative_time", "name": "today"}}}
+```
+
+*Board* — claims by status, moved by a kind of action:
+
+```json
+"claims_board": {"form": "view", "pattern": "board",
+ "subject": {"concept": "claims/Claim"}, "by": "status",
+ "regions": {"card": [{"property": "number"}, {"property": "amount"}],
+             "move_action": {"action": "claims/change_status", "on": {"op": "row"}}}}
+```
+
+*Calendar* — appointments, an empty slot booking one:
+
+```json
+"appointments": {"form": "view", "pattern": "calendar",
+ "subject": {"concept": "clinic/Appointment"}, "date": "starts",
+ "regions": {"event": [{"path": ["patient", "name"]}],
+             "slot_action": {"action": "clinic/book_visit", "first": {"starts": {"op": "parameter", "name": "slot"}}}}}
+```
+
+*Timeline* — rentals per item, read only:
+
+```json
+"rentals_timeline": {"form": "view", "pattern": "timeline",
+ "subject": {"concept": "rental/Rental"}, "range": "period", "lane": "item",
+ "regions": {"bar": [{"path": ["customer", "name"]}]}}
+```
+
+*Composed page* — a home for a sales manager:
+
+```json
+"sales_home": {"form": "view", "pattern": "composed",
+ "parameters": {"period": {"type": "range"}},
+ "regions": {"grid": [
+   {"name": "total", "size": "small", "chart": "number", "reading": "sales/total", "value": "amount"},
+   {"name": "by_month", "size": "wide", "chart": "bars", "reading": "sales/by_month",
+    "category": "month", "value": "amount"},
+   {"name": "to_do", "size": "medium", "reading": "sales/my_follow_ups", "with": {"owner": {"op": "reader"}}}]}}
+```
+
+*Flow of steps* — onboarding a member of staff:
+
+```json
+"onboarding": {"form": "view", "pattern": "flow", "subject": {"concept": "hr/Hire"},
+ "regions": {"steps": [
+   {"name": "contract", "title": {"en": "Contract"}, "done_when": "hr/contract_signed",
+    "items": [{"action": "hr/sign_contract", "on": {"op": "this"}}]},
+   {"name": "identity", "title": {"en": "Sign in"}, "done_when": "hr/has_login",
+    "items": [{"link": "identity/invite"}]}]}}
+```
+
+*Document* — a letter refusing a claim, citing its clause:
+
+```json
+"claim_refused_letter": {"form": "view", "pattern": "document",
+ "subject": {"concept": "claims/Claim"},
+ "regions": {"sections": [
+   {"name": "opening", "items": [{"text": {"en": [{"p": ["Dear ",
+      {"slot": {"path": ["policy", "holder", "name"]}}, ","]}]}}]},
+   {"name": "decision", "items": [{"computed": "claims/payable", "args": {}},
+                                  {"cite": "claims/payable", "args": {}}]},
+   {"name": "personal_note", "items": [{"prose": "note"}]}]}}
+```
+
+#### The view extension
+
+*(D-256)* `extends` — the view's address; `operations` — a list, each one of the closed five: `{"op": "add", "into": …, "before" | "after": …, "item": {…}}`; `{"op": "hide", "part": …}`; `{"op": "move", "part": …, "into": …, "before" | "after": …}`; `{"op": "relabel", "part": …, "label": {…}}`; `{"op": "condition", "part": …, "when": …}` — joined by "and".
+
+#### The example of a view: shows
+
+*(D-257)* The kind `shows`: `facts`, `reader`, `read_at`, `view`, its parameters `with`, and **`expect`** — `rows`; `parts`, each `shown`, `not_shown`, `shown_for` (rows), `closed` (with its reason), or `not_computable`; `first` — the first values of a form. **Never a computed value.**
+
+```json
+"hana_sees_two_claims": {"form": "example", "kind": "shows",
+ "facts": {"recorded": "2026-12-01", "rows": [ … ]}, "reader": "hana", "read_at": "2026-12-07",
+ "view": "claims_to_approve",
+ "expect": {"rows": ["c1", "c2"], "parts": {"amount": {"closed": "no_opening"}}}}
+```
+
+#### Formatted text
+
+*(D-259)* **In the graph — a view's fixed text, a clause — a tree:** a list of blocks — `{"p": [ … ]}`, `{"h1": [ … ]}`, `{"h2": [ … ]}`, `{"h3": [ … ]}` — no JSON number ([principle 2](#principles)), `{"ul": [[ … ], …]}`, `{"ol": [[ … ], …]}`, lists nested —; inside a block, inline parts — a text, `{"em": [ … ]}`, `{"strong": [ … ]}`, `{"br": true}`, `{"slot": <an item>}` (in a view only), `{"ref": <a clause>}` (in a clause only, D-261). **In the kernel**, a property marked **`formatted`** (written only as `true`, on a text only) holds the standard's text, written in the strict part of CommonMark of D-259; its exact grammar at implementation.
+
+#### The clause
+
+*(D-260 – D-265; C13 [C](../c13-presentation/03-text.md))*
+
+```json
+"benefits_4_2": {"form": "clause", "parent": "benefits", "number": "4.2",
+ "title": {"id": "Pengecualian", "en": "Exclusions"},
+ "text": {"id": [ {"p": [ … ]} ], "en": [ {"p": [ … ]} ]}},
+"policy_wording": {"form": "clause", "number": "", "holds_in": "id",
+ "title": {"id": "Isi Polis"}, "order": ["general", "benefits", "claims"]}
+```
+
+| Part | Content |
+|---|---|
+| `parent` | Its parent clause; none for a whole text |
+| `order` | On a parent: its children, in order |
+| `number` | Written by its author, a label |
+| `title`, `text` | By language; `text` formatted text |
+| `holds_in` | On a whole text: the language that holds (D-261) |
+| `guidance_only` | Written only as `true` |
+| `copy_of` | On a whole text copied from outside (D-263): `issuer`, `number`, `date`, `fingerprint` of the original file |
+
+**The pointer** (*D-262*): every card of a rule — `computed`, `helper`, `constraint`, `contribution`, `read_rule`, `reaction`, `action_kind`, `agent_workflow`, `hold` — may carry **`clauses`**, a list of clause addresses. **An example `compute`** may state, on a question, **`cites`** — the clauses expected on the path of its trace (D-264).
+
 ### The sources of the form versions
 
 *(D-236)* For every version of every form: where it comes from, and the first release of the system that reads it (D-233, D-235). A form taken into the standard is added here as the next version of its name. *D-245:* **every freeze record names the first release that reads every form version it uses**, from this table, so an older release reads it from the package ([§4](../../4-cross-cutting.md#closing-of-the-cross-cutting-section)).
@@ -1055,6 +1237,7 @@ An example of the kind `agent` — decided as "starting facts, a workflow, a tas
 | `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula` | 1 | The standard, v0.1 | 1.0.0 |
 | `setting`, `action_kind`, `reaction`, `outgoing_mapping`, `incoming_mapping`, `read_rule`, `agent_workflow`, `reading`, `hold` | 1 | The system | 1.0.0 |
 | `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices` | 1 | The system | 1.0.0 |
+| `view`, `view_extension`, `clause`, `formatted`, `clauses` — *D-287* | 1 | The system | 1.0.0 |
 
 ### The checks of the format
 
@@ -1080,7 +1263,7 @@ An example of the kind `agent` — decided as "starting facts, a workflow, a tas
 | `setting.1` | The default fits its property — value type, unit and quantity, choice list, direction | [The mark for settings](#the-mark-for-settings); [settings](06-settings.md) |
 | `setting.2` | A computed property is no setting | [The mark for settings](#the-mark-for-settings) |
 | `example.1` | A label is written twice in no example, nor along a chain of `as_in`, across modules | [Examples](#examples) (D-160) |
-| `example.2` | An example holds only the parts of its kind — `sees` no action, call, steps, message, or send; `react` no action, call, or questions; `message_in`, `message_out`, and `answer` no action, call, steps, or questions | [Examples](#examples) and the examples of each form |
+| `example.2` | An example holds only the parts of its kind — `sees` no action, call, steps, message, or send; `react` no action, call, or questions; `message_in`, `message_out`, and `answer` no action, call, steps, or questions; *D-257:* `shows` only its parts | [Examples](#examples) and the examples of each form |
 | `action_kind.1` | Its concepts and properties exist in the module set and apply | [Kinds of action](04-vocabulary.md#kinds-of-action) |
 | `action_kind.2` | Its fixed facts fit their properties | [Kinds of action](04-vocabulary.md#kinds-of-action) |
 | `action_kind.3` | The parts the caller gives are properties that apply | [Kinds of action](04-vocabulary.md#kinds-of-action) |
@@ -1140,6 +1323,35 @@ An example of the kind `agent` — decided as "starting facts, a workflow, a tas
 | `hold.1` | The concept exists | [The hold for a duty of law](#the-hold-for-a-duty-of-law) |
 | `hold.2` | Every property named applies to the concept and is marked personal | [The hold for a duty of law](#the-hold-for-a-duty-of-law) |
 | `hold.3` | `until` gives a date | [The hold for a duty of law](#the-hold-for-a-duty-of-law) |
+| `view.1` | The pattern is from the closed list; the regions are its pattern's | [The view](#the-view); [C13 B5](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof) |
+| `view.2` | The subject fits the pattern — a board has a choice property, a calendar a date | [The view](#the-view); [C13 B5](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof) |
+| `view.3` | Everything pointed to exists in the set and applies — checked for the set at installing | [The view](#the-view); [C13 B5](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof) |
+| `view.4` | A path follows only references with one value — checked for the set at installing | [The view](#the-view); [C13 B5](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof) |
+| `view.5` | Sources of values from the closed list; a relative time from its list | [The view](#the-view); [C13 B5](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof) |
+| `view.6` | A condition for showing gives yes or no | [The view](#the-view); [C13 B5](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof) |
+| `view.7` | A form adds no field; its first values fit their parts — checked for the set at installing | [The view](#the-view); [C13 B5](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof) |
+| `view.8` | A card moved names a kind of action whose part takes the new value — checked for the set at installing | [The view](#the-view); [C13 B5](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof) |
+| `view.9` | The names of parts are unique in a view; a name frozen is not used again for another meaning — against earlier versions | [The view](#the-view); [C13 B5](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof) |
+| `view.10` | Only published sections are used again; no loop — checked for the set at installing | [The view](#the-view); [C13 B5](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof) |
+| `view.11` | "Done when" points to a computed property that gives yes or no — checked for the set at installing | [The view](#the-view); [C13 B5](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof) |
+| `view.12` | Text is written by language, never as one text | [The view](#the-view); [C13 B5](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof) |
+| `view.13` | A view with a condition for showing has at least one example `shows` | [The view](#the-view); [C13 B5](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof) |
+| `view_extension.1` | Its operations are from the closed list; their targets exist — checked for the set at installing | [The view extension](#the-view-extension); [C13 B5](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof) |
+| `view_extension.2` | No required field with no first value hidden; no step of a flow hidden — checked for the set at installing | [The view extension](#the-view-extension); [C13 B5](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof) |
+| `view_extension.3` | Two relabellings or two moves of one part in one layer conflict — checked for the set at installing | [The view extension](#the-view-extension); [C13 B5](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof) |
+| `clause.1` | Its parent is a clause of the same module; no loop | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
+| `clause.2` | The order on a parent names exactly its children, each once | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
+| `clause.3` | A whole text names its language that holds; every clause has text in that language | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
+| `clause.4` | Two clauses under one parent never share a number | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
+| `clause.5` | Its text is formatted text of the closed model (D-259); **no slot**; a reference points only to a clause | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
+| `clause.6` | A clause referred to exists — in the module, or in a module used | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
+| `clause.7` | The mark "copy of text from outside" only on a whole text, with issuer, number, date, and the fingerprint of the original file | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
+| `clause.8` | A name frozen is not used again for another clause — against earlier versions | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
+| `clauses.1` | Every address in a rule's `clauses` is a clause — in the module, or in a module used | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
+| `clause_review.1` | Every rule pointing to a clause whose text that holds, or place, changed is changed in the draft or confirmed by a person (D-263) — a stage of the freeze gate | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
+| `formatted.1` | Text marked formatted in a module — a view's fixed text, a clause — is a tree of the closed model | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
+| `view.14` | A citation points to a computed value — checked for the set at installing | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
+| `example.3` | `cites` only in an example `compute`, and only clauses | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
 
 ### One writing, and the fingerprint
 

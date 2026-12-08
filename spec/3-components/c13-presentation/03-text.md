@@ -258,23 +258,7 @@ The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.
 | 6 | **An example proves a citation:** a question of an example `compute` may state **`cites`** — the clauses expected on the path. **Optional**, so every example already written stays valid | The pattern `questions` → `result` |
 | 7 | **The forms enter [the module text format](../c2-model-store/12-module-text-format.md) at the closing**, with their examples, as the form of a view does | Part B (D-257) |
 
-**The numbered checks** (D-233) — "freeze" checked per version, "install" per set:
-
-| Number | Check | When |
-|---|---|---|
-| `clause.1` | Its parent is a clause of the same module; no loop | Freeze |
-| `clause.2` | The order on a parent names exactly its children, each once | Freeze |
-| `clause.3` | A whole text names its language that holds; every clause has text in that language | Freeze |
-| `clause.4` | Two clauses under one parent never share a number | Freeze |
-| `clause.5` | Its text is formatted text of the closed model (D-259); **no slot**; a reference points only to a clause | Freeze |
-| `clause.6` | A clause referred to exists — in the module, or in a module used | Freeze |
-| `clause.7` | The mark "copy of text from outside" only on a whole text, with issuer, number, date, and the fingerprint of the original file | Freeze |
-| `clause.8` | A name frozen is not used again for another clause | Freeze, against earlier versions |
-| `clauses.1` | Every address in a rule's `clauses` is a clause — in the module, or in a module used | Freeze |
-| `clause_review.1` | Every rule pointing to a clause whose text that holds, or place, changed is changed in the draft or confirmed by a person (D-263) | Freeze — a stage of the freeze gate |
-| `formatted.1` | Text marked formatted in a module — a view's fixed text, a clause — is a tree of the closed model | Freeze |
-| `view.14` | A citation points to a computed value | Install |
-| `example.3` | `cites` only in an example `compute`, and only clauses | Freeze |
+**The numbered checks** — *moved at the closing (D-287)* to [the module text format](../c2-model-store/12-module-text-format.md#the-checks-of-the-format), one fact in one place.
 
 *Advice, never a refusal:* a rule pointing to a clause "guidance only"; the coverage of a whole text (D-262).
 
