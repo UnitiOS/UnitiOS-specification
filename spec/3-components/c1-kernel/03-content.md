@@ -39,6 +39,7 @@
 | Valid time — a date or an instant (VALUE-9) | The writer |
 | Fact kind — one of six (FACT-8) | The writer |
 | Target — the old fact it touches (FACT-9) | The writer |
+| Pointer to a place — optional; the system's (D-274, D-290): a document and a place on it | The writer; C4 checks it ([C13](../c13-presentation/07-documents-issued.md#evidence)) |
 | Version used | C4, from the installation in force at the action's place in the order (D-46) |
 | Action | C4 |
 

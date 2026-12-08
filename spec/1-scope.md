@@ -57,7 +57,7 @@
 
 | v1 | Later |
 |---|---|
-| A pointer to a place in a file — its fingerprint and a place — on facts extracted; *D-275:* **a page, or an area on a page** ([C13](3-components/c13-presentation/07-documents-issued.md#evidence)) | A space of private drafts; writing together |
+| A pointer to a place in a file — *D-290:* the document and a place — on facts extracted; *D-275:* **a page, or an area on a page** ([C13](3-components/c13-presentation/07-documents-issued.md#evidence)) | A space of private drafts; writing together |
 | A document's text as a searchable property, given by the agent or the uploader — no OCR or PDF parser in the core; *D-275:* **always marked personal** | Search by meaning, as an index derived from the kernel (D-202) |
 | The form of a clause in a module; a rule pointing to its clause, checked by the compiler; the clauses changed shown before installing; *D-263:* **a review of the rules pointing to a changed clause, required at freezing** | Sending a file with a message — in v1 the file is downloaded and sent by hand |
 | Formatted text — paragraphs, headings, lists, emphasis; a closed list — *D-261:* and **a reference from a clause to another clause**, widening named openly ([C13](3-components/c13-presentation/03-text.md#the-clause)) | A door for documents arriving by e-mail — in v1 an outside agent fetches, uploads, and proposes |

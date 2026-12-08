@@ -78,7 +78,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 |---|---|---|---|
 | **List** | A reading or a concept | **Columns** — chosen and ordered from the reading's; **an action per row**; **an action on several rows at once**; the reading's parameters shown as filters; may open the detail beside | Pages, sorting, search, the empty state |
 | **Detail** | One entity | **The head** — main properties, status; **sections** — groups of properties and computed values, stacked or as tabs; **related** — small lists of what refers to it; **actions** | The history of facts in two times; "explain" on every number |
-| **Form** | One kind of action, and the entity it acts on | **The order and groups of fields**, help text, first values (B3), **side information**, read only | "Check only" while typing; marks of required and messages of refusal from the write gate; sending, then the confirmation. **A view cannot add a field** the kind of action has not |
+| **Form** | One kind of action, and the entity it acts on | **The order and groups of fields**, help text, first values (B3), **side information**, read only | "Check only" while typing; marks of required and messages of refusal from the write gate; sending, then the result — recorded, or refused naming the part (D-279); *D-291:* a confirmation of will only for an approval (D-21). **A view cannot add a field** the kind of action has not |
 | **Board** | A reading or a concept + **one choice property** as columns | **What a card shows**; **the kind of action when a card is moved** | The columns and their order, from the choice list in the model |
 | **Calendar** | A reading or a concept + a date or a range | What an event shows; the kind of action when it is moved; the kind of action when an empty slot is chosen, its date given as a first value | Day, week, month |
 | **Timeline** | A reading or a concept + a range, and perhaps a lane — a resource | What a bar shows; the lane | **Read only in v1** — moving bars, a Gantt chart, is later ([§1](../../1-scope.md#the-shell)) |
@@ -128,7 +128,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 | **A relative time from a closed list** | "The end of last month" |
 | A fixed value | The status "new" |
 
-- **A relative time:** rules never read the clock, so **the door** gives "now" and resolves one name from a closed list — today; the start or end of this week, month, quarter, or year; and the one before — **in the organisation's time zone**. The result is shown on the page as its *T* ("as of …"), so the page stays determined. **No formula of dates in a view**; a time more complex is a computed value in a logic module.
+- **A relative time:** rules never read the clock, so **the door** gives "now" and resolves one name from a closed list — today; the start or end of this week, month, quarter, or year; and the one before — **in the organisation's time zone** — *D-291:* a start the first instant of its period, an end its last; the names in [the format](../c2-model-store/12-module-text-format.md#the-view). The result is shown on the page as its *T* ("as of …"), so the page stays determined. **No formula of dates in a view**; a time more complex is a computed value in a logic module.
 - **First values of a form** come only from the sources above. They are **a proposal**: a person may change them, and the write gate checks as always. A view cannot add a field the kind of action has not (D-254).
 
 **The condition for showing** — the one formula a view may hold (D-253):
@@ -173,7 +173,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 | The policy, the monthly report | Slots of properties and readings, through paths of references |
 | The letter rejecting a claim | Citing a clause — parts C and G |
 
-*Risk, stated openly:* a path of references makes a view depend on **the shape of the model** along it; a reference changed in a new version of a logic module breaks the view. Kept, since without paths almost every list needs a reading of its own; **held in part E** — a view judged at installation, its effects shown before installing.
+*Risk, stated openly:* a path of references makes a view depend on **the shape of the model** along it; a reference changed in a new version of a logic module breaks the view — *corrected (D-291):* a reference never changes at its address (CHANGE-7), so a path breaks only when a module along it leaves the set ([E](05-composition-and-life-cycle.md#composition-and-life-cycle)). Kept, since without paths almost every list needs a reading of its own; **held in part E** — a view judged at installation, its effects shown before installing.
 
 ### Addresses of parts and extending
 

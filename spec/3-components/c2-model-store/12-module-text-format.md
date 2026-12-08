@@ -67,7 +67,7 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 
 | `form` | Its own parts |
 |---|---|
-| `concept` | `parent` |
+| `concept` | `parent`; the system's: *D-289:* `title` — the name of one property the same module applies to the concept ([C13](../c13-presentation/04-generated-base.md#the-generated-base)) |
 | `property` | `type` (a value type), `personal`; the system's: `named_only` ([below](#the-read-rule), D-181), `setting`, `default` ([below](../../../test/Q-15-module-format/format.md#the-mark-for-settings)), *D-198:* `searchable`, on a text only ([C6](../c6-doors-in.md#reading-out)); *D-259:* `formatted`, on a text only ([below](#formatted-text)) |
 | `choice_list` | `kind` (`open`, `closed`, `code`), `choices` (a list, in order); the system's: `ordered` ([below](../../../test/Q-15-module-format/format.md#ordered-choices)) |
 | `choice` | `list` — the open list of another owner it is added to |
@@ -1085,7 +1085,7 @@ An example of the kind `agent` — decided as "starting facts, a workflow, a tas
 | A field of prose (*D-272*) | `{"prose": <name>}` — in a document, filled at issue |
 | A chart (*D-282*) | `{"chart": "bars" \| "stacked_bars" \| "lines" \| "number", "reading": …, "category": …, "value": …, "series": …}` |
 
-Every item and part may carry **`name`** (its address in the view, never used again for another meaning), **`label`** (for its context), **`when`** (the condition for showing — a formula giving yes or no), **`help`**, and on a section or container **`published`** (written only as `true`). **Sources of values** are nodes of the formula family: `this`, `row`, `parameter`, `reader`, `relative_time`, or a fixed value.
+Every item and part may carry **`name`** (its address in the view, never used again for another meaning), **`label`** (for its context), **`when`** (the condition for showing — a formula giving yes or no), **`help`**, and on a section or container **`published`** (written only as `true`). **Sources of values** are nodes of the formula family: `this`, `row`, `parameter`, `reader`, `relative_time`, or a fixed value. *D-291:* **the names of `relative_time`** — `today` and `yesterday`; `start_of_week`, `end_of_week`, and the same for `month`, `quarter`, and `year`, each also with `previous_` before it (`previous_end_of_month`). A week starts on Monday (ISO 8601); a start is the first instant of its period, an end its last, in the organisation's time zone.
 
 **One example per page pattern** (D-257):
 
@@ -1238,6 +1238,7 @@ Every item and part may carry **`name`** (its address in the view, never used ag
 | `setting`, `action_kind`, `reaction`, `outgoing_mapping`, `incoming_mapping`, `read_rule`, `agent_workflow`, `reading`, `hold` | 1 | The system | 1.0.0 |
 | `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices` | 1 | The system | 1.0.0 |
 | `view`, `view_extension`, `clause`, `formatted`, `clauses` — *D-287* | 1 | The system | 1.0.0 |
+| `title` — *D-289* | 1 | The system | 1.0.0 |
 
 ### The checks of the format
 
@@ -1352,6 +1353,7 @@ Every item and part may carry **`name`** (its address in the view, never used ag
 | `formatted.1` | Text marked formatted in a module — a view's fixed text, a clause — is a tree of the closed model | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
 | `view.14` | A citation points to a computed value — checked for the set at installing | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
 | `example.3` | `cites` only in an example `compute`, and only clauses | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
+| `title.1` | `title` names a property the same module applies to the concept, with one value, of the type text, number, date, or instant | [Cards](#cards); [C13](../c13-presentation/04-generated-base.md#the-generated-base) (D-289) |
 
 ### One writing, and the fingerprint
 

@@ -295,7 +295,7 @@
 
 **The write gate is closed** (D-99).
 
-**Widened by C13** ([part H](c13-presentation/08-meeting-the-gates.md#meeting-the-gates), D-279, D-280): a refusal names the part of the action at fault, never a closed value; the writing of formatted text checked; a pointer's file an attachment of its action, its place's form checked; approvals of a list recorded apart, referring to one confirmation.
+**Widened by C13** ([part H](c13-presentation/08-meeting-the-gates.md#meeting-the-gates), D-279, D-280): a refusal names the part of the action at fault, never a closed value; the writing of formatted text checked; a pointer's document existing and open to the actor (D-290), its place's form checked; approvals of a list recorded apart, referring to one confirmation.
 
 ## Open
 
