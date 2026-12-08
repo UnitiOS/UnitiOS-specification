@@ -493,7 +493,7 @@ Preparation (C10, C3, C6) → the cut, one fact in the order of C4 → clean-up 
 | # | Component | What happens |
 |---|---|---|
 | 1 | C4 | The action "issue" is recorded — the view and its version, parameters, the position (*T*, *R*), fields of prose — by a person after a preview (path 7), or by a reaction (path 3) |
-| 2 | C13, C12, C3 | The content is computed **at the position of the decision**, as a frozen rule, never cut (D-102, D-107), and released by C12 — **with which reader: C13 part G** |
+| 2 | C13, C12, C3 | The content is computed **at the position of the decision**, as a frozen rule, never cut (D-102, D-107), and released by C12 — *D-273:* **as the recipient**, as for a message out; with none, the issuer; for a reaction with none, its responsible person; a part closed, not issued ([C13](3-components/c13-presentation/07-documents-issued.md#the-action-issue-and-its-reader)) |
 | 3 | C13 | Renders the file and computes its fingerprint |
 | 4 | C4 | **A fact of result** attaches the file to the decision; **the legal copy is the file whose fingerprint is recorded** (D-249) |
 

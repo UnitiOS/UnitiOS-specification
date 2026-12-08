@@ -36,7 +36,7 @@ Part A of the [discussion plan](README.md#discussion-plan).
 
 - **Writing from the shell is not a new path:** a form sends an action by the path of writing; an approval leads to identity's confirmation page (D-173).
 - **Why the decision first:** the file must come from a decision recorded, not the reverse — the system's own initiative is recorded first (rule 4), and a reaction may issue, for example a monthly invoice. The content can always be produced again; **the legal copy is the file whose fingerprint is recorded**.
-- **Who the reader is at issue** — the issuer, or a recipient as in effect out; for a reaction, who — is decided in part G.
+- **Who the reader is at issue** — *D-273:* **the recipient**, as in effect out; with none, the issuer; for a reaction with none, its responsible person ([part G](07-documents-issued.md#the-action-issue-and-its-reader)).
 
 ### The four roles of a document as mechanisms
 
