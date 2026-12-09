@@ -62,6 +62,20 @@ The five items of the section are decided (D-151); the detail of the API and MCP
 
 *Answered:* Q-32 (where v1 runs), by D-120; Q-15 (language and stack), by D-151; Q-16 (what the PoC leaves), by D-156.
 
+### Discussion plan
+
+Agreed by Fareza on 9 Dec 2026, as step 6 of the order of work. One part at a time, closed with clear decisions, by analysis from the component specifications; a short check in [`test/`](../test/README.md) only when a decision cannot be made otherwise (D-03). What is kept for ever and costly to reverse first; then the largest unknown, since the web shell is live from the first stage; what is closest to implementation last.
+
+| Part | Main question | Taken from |
+|---|---|---|
+| **A. Licences** | Is v1 open source — now with a cost of CI? Is the passkey library's licence accepted, or the check of a signature written on permissive libraries? | Q-33; Q-36; [explore: running](../explore/running.md) |
+| **B. The shell and documents** | The technology of the web shell in the browser, which no section has decided; the format of the file of a document issued; whether the shell's renderer is used again on the server | [C14](3-components/c14-web-shell.md); [C13 documents issued](3-components/c13-presentation/07-documents-issued.md); the note from D-252 |
+| **C. Code of others and keys** | The list of direct libraries; the tools that lock versions, copy sources, and check advisories; how releases are signed; how the key that signs community modules is kept | The note from D-222; [§4, the authenticity of module packages](4-cross-cutting.md#the-authenticity-of-module-packages) (D-218) |
+| **D. Running** | Where v1 runs — a plain machine, the cloud as rented servers, free static hosting for the front page and documentation only; the tools of CI; the store of files allowing a holder other than an action | [explore: running](../explore/running.md); the note from D-284 |
+| **Closing** | A blind paper test and a consistency check | — |
+
+**Boundary:** this section chooses technology for what the components decided; it does not reopen a component's decision unless a part names it openly as a change.
+
 ## Notes
 
 - *From §4, D-222* ([libraries](4-cross-cutting.md#code-of-others--libraries)): chosen here — the list of direct libraries, the tools that lock versions, copy sources, and check advisories, and how the system's releases are signed.

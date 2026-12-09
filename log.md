@@ -481,4 +481,5 @@ Corrections made during the discussion.
 - **9 Dec 2026** — change control of §6 decided (D-292 by Claude, D-293 by Fareza). Next: step 5a, the paper test across the main paths.
 - **9 Dec 2026** — step 5a planned (D-294): eight chained stories, blind. README's stale "Next: step 5" fixed.
 - **9 Dec 2026** — step 5a run: eight stories as expected; 27 notes; Fareza decided founding (D-295), a clause's name (D-296), a chat agent's proposal (D-297); the rest by Claude (D-298); Q-38 opened. **Step 5 done.** Next: step 6, §5 technology.
+- **9 Dec 2026** — the work studied again at the start of a new session. Step 6, §5 technology, started: [its discussion plan](spec/5-technology.md#discussion-plan) agreed by Fareza — parts A – D and a closing: licences first, since they are kept for ever; then the shell and documents, the largest unknown; code of others and keys; running; a blind paper test.
 - **8 Dec 2026** — Q-37 opened at Fareza's agreement: whether a read rule for a whole concept opens properties another module applies to it; in C2's Open, for the read rules.
