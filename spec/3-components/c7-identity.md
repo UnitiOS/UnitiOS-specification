@@ -206,7 +206,7 @@ The MCP tools per workflow: [C6](c6-doors-in.md#mcp-tools) (D-200). The credenti
 | **What it keeps** | **Per organisation, in its folder:** the logins and their passkeys; the map of logins to entities per kernel; tokens and issued keys only as fingerprints; the vault — secrets per kind of kernel, the signing keys of the authorisation server, the organisation's key for signing its private modules — encrypted by a key of the installation kept apart. **Per installation:** the list of organisations, each with its certificate of name or marked unregistered. **Never** a password, nor a name or contact — those are properties in the kernel |
 | **Kinds of action it owns** | Of the configuration layer, carried out only once recorded (D-178): invite; allow a client; mark a client's kind; end a login; issue or revoke a key; enter or remove a secret; grant an operator's login; take over; erase a person |
 | **Codes of refusal** | `not_recognised`, `person_door_only`, `slowed`, `confirmation_closed` ([§4, the catalogue of codes](../4-cross-cutting.md#the-catalogue-of-codes)) |
-| **Stages** ([§6](../6-implementation.md#stages)) | 1 — founding, invitations, passkeys, agents' login; 3 — the confirmation page; 5 — certificates of name and statements of recovery; 8 — relocation and erasure |
+| **Stages** ([§6](../6-implementation.md#stages)) | 1 — founding, invitations, passkeys, agents' login, the confirmation page for one act (D-341); 3 — one confirmation for a list; 5 — certificates of name and statements of recovery; 8 — relocation and erasure |
 | **Tests** | The cases of every section above, and the eight cases of the [closing](#closing). No example of the standard logs in (D-88) |
 
 ## Open
