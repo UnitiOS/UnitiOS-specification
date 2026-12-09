@@ -139,7 +139,7 @@
 
 | # | Rule |
 |---|---|
-| 1 | **Every certificate names its purpose** — builds for the preview, releases, community modules; *D-316:* owner names. **An installation refuses a signature outside its key's purpose**: CI's key cannot sign a release or a module |
+| 1 | **Every certificate names its purpose** — builds for the preview, releases, community modules; *D-316:* owner names — *D-319:* and statements of recovery ([C7](3-components/c7-identity.md#the-life-of-an-identity)). **An installation refuses a signature outside its key's purpose**: CI's key cannot sign a release or a module |
 | 2 | **Every package and release carries its certificate**, so it is checked with no connection, by the root alone |
 | 3 | **Statements of revoking and replacing a key are signed by the root**, and valid however they arrive — by hand too. Community OS only carries them; it cannot make one |
 | 4 | **Community OS's own record of what it froze** — facts in its kernel — **is the list of genuine versions.** After a revocation, the versions under the revoked key are checked against that list and the genuine ones signed again by the new key; **a version validly signed but not in the list raises an alarm** to the operator of Community OS and the administrators who installed it |

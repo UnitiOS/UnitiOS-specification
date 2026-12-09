@@ -1,6 +1,6 @@
 # §6 — Implementation
 
-**Status: In discussion.** Testing is decided (D-03); the rest is filled last. *Step 7, from 9 Dec 2026:* by [its discussion plan](#discussion-plan) (D-310), parts A – F and a closing; part A started — Community OS's place and owner names (D-311 – D-314, D-316, in [§2](2-architecture.md#community-oss-place-and-owner-names) and [§5](5-technology.md#specification)), the maintainer's handbook (D-315), the frame and the point of freezing the format of the data (D-317, D-318).
+**Status: In discussion.** Testing is decided (D-03); the rest is filled last. *Step 7, from 9 Dec 2026:* by [its discussion plan](#discussion-plan) (D-310), parts A – F and a closing; part A started — Community OS's place and owner names (D-311 – D-314, D-316, in [§2](2-architecture.md#community-oss-place-and-owner-names) and [§5](5-technology.md#specification)), the maintainer's handbook (D-315), the frame and the point of freezing the format of the data (D-317, D-318); the last resort of recovery (D-319). **Part A done.**
 
 ## Specification
 
@@ -268,7 +268,7 @@ Still to answer in this section:
 
 | Part | Main question | Taken from |
 |---|---|---|
-| **A. The frame** | The two environments, the four phases to a live Community OS, **the point of freezing the format of the data** — **decided (D-317, D-318)**; see [the frame](#the-frame-of-implementation); *added:* Community OS's place and owner names — **decided (D-311 – D-314, D-316)**; the maintainer's handbook — **decided (D-315)** | [explore: running](../explore/running.md); Q-38 |
+| **A. The frame** | The two environments, the four phases to a live Community OS, **the point of freezing the format of the data** — **decided (D-317, D-318)**; see [the frame](#the-frame-of-implementation); *added:* Community OS's place and owner names — **decided (D-311 – D-314, D-316)**; the maintainer's handbook — **decided (D-315)**; the last resort of recovery — **decided (D-319)**. **Part A done**; compared with the plan: Community OS's place, owner names, the handbook, and recovery were added to it, each agreed when raised | [explore: running](../explore/running.md); Q-38 |
 | **B. The stages** | The ordered list, each with its scope and exit criteria; the first stage cutting through every layer, agents included; the matters decided at implementation placed in their stage | Item 1 above; [Notes](#notes) |
 | **C. The component manifests** | What counts as one component; the form of the manifest; its checker in CI | Q-19 |
 | **D. The outside agent's test** | How the outside agent's capability is tested, and what counts as passing | Q-23 |
@@ -300,6 +300,7 @@ Proposed during the discussion, not decided:
   | The waiting period before a new version of a library is taken; the life of a confirmation under WCAG's rule of timing | [§5](5-technology.md#closing-of-the-technology-section) (D-309) | A measure; WCAG 2.2.1 |
   | Making the build reproducible, so that a release is built twice with equal fingerprints | [§5](5-technology.md#closing-of-the-technology-section) (D-308) | A release built on two machines |
   | The tool for the browser's libraries — locked, copied, install scripts off | [§5](5-technology.md#specification) (D-304) | The rules of D-304 met; a short check |
+  | The waiting period of a recovery by the registry | [C7](3-components/c7-identity.md#the-life-of-an-identity) (D-319) | Long enough to be seen and cancelled, short enough for a locked-out organisation |
   | The format of the signature of a release — checkable offline with a common tool | [§5](5-technology.md#specification) (D-303, D-304) | The condition met; works with hardware security keys |
   | Whether a document issued must also be PDF/UA, and how, with PDF/A | [§5](5-technology.md#specification) (D-302) | What the law asks of accessible documents; what Typst supports then |
 
