@@ -231,7 +231,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 
 | | |
 |---|---|
-| **What freezing means** | Not that nothing changes: **from that point the promises of versions bind** — a record of the journal carries its format's version, old ones read for ever (D-153); form versions and their contracts never change (D-233, D-234); exports read by every release; the fixed doors and the catalogue only grow; addresses and owner names fixed. **Before it, the preview may be reset** and any format changed. Derived storage, the shell's look, and the inner structure of the code are never frozen |
+| **What freezing means** | Not that nothing changes: **from that point the promises of versions bind** — a record of the journal carries its format's version, old ones read for ever (D-153); form versions and their contracts never change (D-233, D-234); exports read by every release; the fixed doors and the catalogue only grow; addresses and owner names fixed — *D-342:* the base modules' owner, `uniti-base`, among them, so its name is final by then. **Before it, the preview may be reset** and any format changed. Derived storage, the shell's look, and the inner structure of the code are never frozen |
 | **When** | **At the end of the core of v1, before the kernel of Uniti is born** — since that kernel moves to production with the same journal unchanged (D-58) |
 | **Its gates** — the format is declared stable only when | (1) **the standard's conformance at all three levels and the examples of the system's forms pass**; (2) **the tests of reliability that can reopen the technology of storage pass** — cutting the power, crashes, replication (D-151); (3) **the load test at Nusantara's size passes**. Until then, freezing waits |
 | **Stated openly** | **The insurer's scale in full is not a gate** — it needs a large machine and is due only before v1 is offered to a large organisation (D-124). If it fails and the technology of storage is reopened (D-151), the kernel of Uniti is converted — costly, possible |
@@ -491,6 +491,9 @@ Proposed during the discussion, not decided:
   | The exact format of a component's manifest file | [Component manifests](#component-manifests) (D-324) | Read by the checker and by the reader of the repository of Community OS | 1 |
   | The provider of the store of backups off the machine, and its country | [Operations](#operations) (D-330) | Checked before buying | 0 |
   | How often recovery from a backup is tried again automatically | [Operations](#operations) (D-330) | A measure of the time a recovery takes | 8 |
+  | *D-343:* the life of an invitation; the life of a person's token, and logging out; how the wait after a failed passkey grows | [C7](3-components/c7-identity.md) | A prototype; the advice of WebAuthn and OAuth | 1 |
+  | *D-343:* the longest and the default life of a chat task with no workflow | [C7](3-components/c7-identity.md#agents-and-outside-systems), point 1 | A prototype | 1 |
+  | *D-343:* the content of the base modules — the parts of their kinds of action, identity's among them — written with the birth package; their addresses final before freezing (D-342) | [C2 base modules](3-components/c2-model-store/11-base-modules.md) | The examples of the system's forms (D-132) | 1, then as each stage needs |
   | The format of the signature of a release — checkable offline with a common tool | [§5](5-technology.md#specification) (D-303, D-304) | The condition met; works with hardware security keys | 0 |
   | Whether a document issued must also be PDF/UA, and how, with PDF/A | [§5](5-technology.md#specification) (D-302) | What the law asks of accessible documents; what Typst supports then | 7 |
 
