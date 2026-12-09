@@ -211,6 +211,10 @@ Not in this part: the MCP tools per workflow — C6 (Q-13, *answered by D-200*, 
 
 ## Open
 
+| ID | Question |
+|---|---|
+| Q-38 | **How is an owner name made unique across the ecosystem**, when v1 founds organisations by its own door (D-295) and Community OS, which registers owner names (ADDRESS-5), comes later? *Found by the [second run of the paper test across the main paths](../../appendix/main-paths-paper-test.md#second-run--the-whole-system-step-5a) (9 Dec 2026).* |
+
 *Answered:* Q-07 (the authentication mechanism, and how a session is mapped to an acting entity), by D-174.
 
 ### Discussion plan
@@ -240,7 +244,7 @@ Gathered when this file was created, so that the discussion starts from them. No
 | Identity recognises the client and the person on whose behalf it acts; the users and their doors; ~~people never interact with v1 directly~~ — *changed by D-246:* they work through the shell | [§1 Users](../1-scope.md#users) (D-11, D-12) |
 | Identity kept outside the kernel; it maps a session to the acting entity | [§2 Places of content and mechanisms](../2-architecture.md#places-of-content-and-mechanisms) (D-06) |
 | The actor always taken from the login, never from the content of a request; the only exception an example kernel | [§2 Principles](../2-architecture.md#principles-and-invariants), I-S3 (D-21, D-88) |
-| Its role and what it also owns: the list of organisations and routing to the right kernel, the vault, secrets per kind of kernel, the vault and the login map moving with a relocation and going with a destruction | [§2 Components](../2-architecture.md#components) (D-20, D-27, D-57, D-58, D-110) |
+| Its role and what it also owns: the list of organisations — *D-295:* an organisation added by the door "found an organisation", run by the operator ([C1](c1-kernel/02-boundaries-and-life-cycle.md)) — and routing to the right kernel, the vault, secrets per kind of kernel, the vault and the login map moving with a relocation and going with a destruction | [§2 Components](../2-architecture.md#components) (D-20, D-27, D-57, D-58, D-110) |
 | Every organisation keeps its own record of a person; linking across organisations out of v1 (*one login per organisation since D-174*) | [§2 Identity across organisations](../2-architecture.md#identity-across-organisations) (D-17, D-75) |
 | Agents: an entity of their own; four roles; one task and a one-time permission per wake-up, the call carrying no business data; **approvals and freezing never through an agent's door** | [§2 Agents](../2-architecture.md#agents) (D-26, D-110, D-165) |
 | Approval recorded by the approver from their own login; the proof of approval a closed list, through a door a person uses directly; four kinds of actor | [§2 Approval](../2-architecture.md#approval) (D-21); [C4 who acts](c4-write-gate.md#who-acts-and-approval) (D-94) |

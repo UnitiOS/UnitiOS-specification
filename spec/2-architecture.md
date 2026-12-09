@@ -275,7 +275,7 @@ Installation in three phases:
 | What Community OS knows about an organisation | Only what the account does in Community OS | Community OS's kernel |
 
 - **Downloading is not installing.** Community OS does not learn whether or when a module is installed.
-- **Owner names are accounts registered in Community OS:** members for the modules they make, an organisation account for its private modules. So owner names are unique across the ecosystem (ADDRESS-5).
+- **Owner names are accounts registered in Community OS:** members for the modules they make, an organisation account for its private modules. So owner names are unique across the ecosystem (ADDRESS-5). *D-295:* in v1 an organisation is founded by v1's own door, run by the operator; its name unique within the installation; across the ecosystem, Q-38 ([C7](3-components/c7-identity.md#open)).
 - **Organisations are mainly users of finished modules.** Adjusting a module, from most to least recommended:
 
 | Level | Example | Own module needed? |
@@ -475,6 +475,7 @@ Preparation (C10, C3, C6) → the cut, one fact in the order of C4 → clean-up 
 | 5 | C6 | An answer from outside comes in as every message from outside does, through an incoming mapping, and goes to C4 as facts in (D-27, D-81) |
 
 - **The content of a message has two natures:** it is computed as a frozen rule that acts — never cut, at the position of the decision, so that it can be produced again exactly (D-107) — and released by the read gate like any meaning out. C12 calls the evaluator for it; C11 never does.
+- *D-298:* **an approved proposal of a business action** — a purchase order — **is sent by a reaction on the fact recorded** (path 3); a decision to send is itself proposed only for a message that needs judgement.
 - **An answer to our own call is a message from outside.** Between two Unitis, the effect out of one side is a request from outside on the other: the same path on both sides.
 
 **7. Show a page** *(added by D-252; widening, rule 5 — the form of a view, D-249)* — the path of reading, in the shape of a page
@@ -495,7 +496,7 @@ Preparation (C10, C3, C6) → the cut, one fact in the order of C4 → clean-up 
 | 1 | C4 | The action "issue" is recorded — the view and its version, parameters, the position (*T*, *R*), fields of prose — by a person after a preview (path 7), or by a reaction (path 3) |
 | 2 | C13, C12, C3 | The content is computed **at the position of the decision**, as a frozen rule, never cut (D-102, D-107), and released by C12 — *D-273:* **as the recipient**, as for a message out; with none, the issuer; for a reaction with none, its responsible person; a part closed, not issued ([C13](3-components/c13-presentation/07-documents-issued.md#the-action-issue-and-its-reader)) |
 | 3 | C13 | Renders the file and computes its fingerprint |
-| 4 | C4 | **A fact of result** attaches the file to the decision; **the legal copy is the file whose fingerprint is recorded** (D-249) |
+| 4 | C4 | **A fact of result** attaches the file to the decision; **the legal copy is the file whose fingerprint is recorded** (D-249). *D-298:* or the result **"not issued"**, naming the parts closed, never their values — as a message out not sent (path 6) |
 
 Writing from the shell is path 1; an approval leads to identity's confirmation page (D-173).
 
