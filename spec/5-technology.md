@@ -1,6 +1,6 @@
 # §5 — Technology
 
-**Status: In discussion.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127); **the stack of v1** (D-151). Still open: Q-33. *D-156:* what the PoC leaves.
+**Status: In discussion.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127); **the stack of v1** (D-151). *D-156:* what the PoC leaves. *Step 6, 9 Dec 2026:* v1 open source under Apache-2.0 (D-299); the passkey library and the narrow exception to the first filter (D-300).
 
 ## Specification
 
@@ -44,8 +44,27 @@
 
 | Filter | Rule | Why | Its cost |
 |---|---|---|---|
-| **1. Licence** | Everything v1 is built from — databases, engines, libraries — is **open source under a permissive licence** (such as MIT, Apache 2.0, BSD, the PostgreSQL licence, public domain). Not accepted: licences that put conditions on our own code (GPL, AGPL), "source available" licences, and closed products. And **nothing rests on one small vendor** | Whether v1 itself is open source (Q-33) can be decided later, either way; an organisation installs v1 on its own servers with no licence to buy; no vendor can change the terms on us — as little reliance on outside systems as possible; coding agents know popular open-source tools best | Some good products fall out, for example Oracle and CockroachDB |
+| **1. Licence** | Everything v1 is built from — databases, engines, libraries — is **open source under a permissive licence** (such as MIT, Apache 2.0, BSD, the PostgreSQL licence, public domain). Not accepted: licences that put conditions on our own code (GPL, AGPL), "source available" licences, and closed products. And **nothing rests on one small vendor**. *Narrowed by D-300:* a licence that binds only its own files (such as MPL-2.0), for a library used unmodified with no permissive library of the same maturity, its reason recorded | Whether v1 itself is open source could be decided later, either way — *decided by D-299:* Apache-2.0; an organisation installs v1 on its own servers with no licence to buy; no vendor can change the terms on us — as little reliance on outside systems as possible; coding agents know popular open-source tools best | Some good products fall out, for example Oracle and CockroachDB |
 | **2. Where it runs** | v1 runs **both in the cloud and on an organisation's own servers** (answers Q-32): on an ordinary Linux server, with **no service that exists in one cloud only**. The cloud is treated as rented servers. A cloud service may be an optional addition (for example a backup to object storage), never a requirement | The reference loads already assume both: many small organisations on shared infrastructure, and the large insurer on its own ([§6](6-implementation.md#reference-loads)). Cloud only was weighed and not chosen: v1 would be done sooner, but the way to large organisations that ask for their own servers would close | Backup, replication, and recovery are designed by us, not taken from a cloud service |
+
+*(D-299)* **v1 is open source, under the Apache License 2.0**, from its first public repository. Decided in part A of step 6; answers Q-33.
+
+| | |
+|---|---|
+| **Why** | The mission of Uniti: *"Keep it open to all. Anyone can inspect it, contribute to it, and adapt it"* (*Uniti — Purpose, Vision, Mission*, mission 04). A private repository is costly to work in; CI for public repositories is free ([explore: running](../explore/running.md#cicd)) |
+| **What a licence binds** | A version made public binds for ever: every copy taken keeps the licence it came with, even if the repository later closes. A public repository is a release, whoever reads it. A later version may carry another licence |
+| **The way stays open** | Code under Apache-2.0 may be taken into a project under the AGPL with no one's permission: moving later versions to the AGPL needs no agreement of contributors. Moving to a closed licence would, and is against the mission |
+| **Accepted openly** | The versions released under Apache-2.0 may be used by anyone, also inside closed products or a closed service. Small while v1 is young |
+| **The name** | Apache-2.0 grants no right to the name (its section 6): the code may be used, not sold as Uniti. Protecting the name is apart from the licence |
+| **Reviewed** | **Before v1 is first offered to organisations outside the team** — when Community OS goes live: whether later versions move to the AGPL, so that whoever runs a changed v1 for others must show the change |
+
+*(D-300)* **The passkey library: `webauthn-rs`**, under MPL-2.0 (checked 9 Dec 2026). Answers Q-36.
+
+| | |
+|---|---|
+| **Why** | The mature library for passkeys in Rust. MPL-2.0 binds only its own files: used unmodified, our duty is to say where its source is. It fits Apache-2.0 and the AGPL alike |
+| **Not chosen** | Writing the check of a passkey signature ourselves — against "no cryptography of our own" (D-222): mistakes live in the checks of the protocol, not only in the primitives. `passki`, under Apache-2.0 — young (version 0.3), resting on one small maintainer, against the first filter, in code of security |
+| **The rule it adds** | **A narrow exception to the first filter** (D-120): a licence that binds only its own files, for a library used unmodified, with no permissive library of the same maturity, its reason recorded in the list of libraries (part C) |
 
 *(D-234)* **Releases** numbered in three parts — fixes, additions, and a first part kept for a removal the system never makes; signed (D-222); what a release may change: [§4](4-cross-cutting.md#the-versions-of-the-system).
 
@@ -55,12 +74,9 @@
 
 The five items of the section are decided (D-151); the detail of the API and MCP stays with C6, of tooling with implementation.
 
-| ID | Question |
-|---|---|
-| Q-33 | Is v1 open source? Not decided by Fareza (10 Nov 2026); Claude proposed open source as the default, following "as little reliance on outside systems as possible" — for example, XTDB depends on one small vendor. *Since D-120:* v1 is built only from permissive open source, so either answer stays possible and the question no longer blocks a choice of technology |
-| Q-36 | **The licence of the passkey library.** The most mature Rust library for passkeys, `webauthn-rs`, is under MPL-2.0 (checked 29 Nov 2026): it binds only its own files, not our code, but is not one of the permissive licences of the first filter (D-120). Accept MPL-2.0 on that ground, or write the check of a passkey signature on permissive cryptographic libraries? *Claude's estimate, not checked:* the core of the check is a few hundred lines. Found with [C7, a person's own door](3-components/c7-identity.md#a-persons-own-door) (D-173) |
+No open question: the questions still to answer are the parts of the [discussion plan](#discussion-plan).
 
-*Answered:* Q-32 (where v1 runs), by D-120; Q-15 (language and stack), by D-151; Q-16 (what the PoC leaves), by D-156.
+*Answered:* Q-32 (where v1 runs), by D-120; Q-15 (language and stack), by D-151; Q-16 (what the PoC leaves), by D-156; Q-33 (is v1 open source), by D-299; Q-36 (the licence of the passkey library), by D-300.
 
 ### Discussion plan
 
@@ -68,7 +84,7 @@ Agreed by Fareza on 9 Dec 2026, as step 6 of the order of work. One part at a ti
 
 | Part | Main question | Taken from |
 |---|---|---|
-| **A. Licences** | Is v1 open source — now with a cost of CI? Is the passkey library's licence accepted, or the check of a signature written on permissive libraries? | Q-33; Q-36; [explore: running](../explore/running.md) |
+| **A. Licences** | Is v1 open source — now with a cost of CI? Is the passkey library's licence accepted, or the check of a signature written on permissive libraries? — **decided (D-299, D-300); part A done**; see [Specification](#specification) | Q-33; Q-36; [explore: running](../explore/running.md) |
 | **B. The shell and documents** | The technology of the web shell in the browser, which no section has decided; the format of the file of a document issued; whether the shell's renderer is used again on the server | [C14](3-components/c14-web-shell.md); [C13 documents issued](3-components/c13-presentation/07-documents-issued.md); the note from D-252 |
 | **C. Code of others and keys** | The list of direct libraries; the tools that lock versions, copy sources, and check advisories; how releases are signed; how the key that signs community modules is kept | The note from D-222; [§4, the authenticity of module packages](4-cross-cutting.md#the-authenticity-of-module-packages) (D-218) |
 | **D. Running** | Where v1 runs — a plain machine, the cloud as rented servers, free static hosting for the front page and documentation only; the tools of CI; the store of files allowing a holder other than an action | [explore: running](../explore/running.md); the note from D-284 |

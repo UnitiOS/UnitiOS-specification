@@ -226,7 +226,7 @@ Forcing it would mean storage in an outside PostgreSQL — the written fallback 
 
 **What Fareza does himself:** the accounts — repository, Google Cloud, domain; keeping the signing key safe; pressing approve. **The pipeline's files are written by agents.**
 
-**The cost of CI:** on GitHub, CI for **public repositories is free, with no limit of minutes**; private repositories get a small monthly allowance — since October 2026, by secondary sources, a pool in dollars. Rust builds are heavy and use it fast. So **whether v1 is open source has a real cost**.
+**The cost of CI:** on GitHub, CI for **public repositories is free, with no limit of minutes**; private repositories get a small monthly allowance — since October 2026, by secondary sources, a pool in dollars. Rust builds are heavy and use it fast. So **whether v1 is open source has a real cost**. *Decided 9 Dec 2026 (D-299):* open source under Apache-2.0, the repository public.
 
 ## Tensions
 
@@ -258,7 +258,7 @@ Forcing it would mean storage in an outside PostgreSQL — the written fallback 
    | Item | Decided in |
    |---|---|
    | The point of freezing the format of the data | [§6](../spec/6-implementation.md) — the stages |
-   | Whether v1 is open source, now with a cost of CI | [§5](../spec/5-technology.md) |
+   | ~~Whether v1 is open source, now with a cost of CI~~ — *decided, D-299:* Apache-2.0 | [§5](../spec/5-technology.md#specification) |
    | The tools of CI; how releases are signed | [§5](../spec/5-technology.md) |
    | Where backups go off the machine; how notices reach the operator | [§6](../spec/6-implementation.md) |
    | Open sign-up with onboarding | Later, after the milestone |
@@ -276,7 +276,7 @@ Forcing it would mean storage in an outside PostgreSQL — the written fallback 
 |---|---|
 | [§1 scope](../spec/1-scope.md) and [§2 architecture](../spec/2-architecture.md) — step 4 | **Landed** (D-246, D-247) |
 | The module lifecycle — step 5 | The door for fetching a module package from its home |
-| [§5 technology](../spec/5-technology.md) — step 6 | Where v1 runs: a plain VM, the cloud as a rented server; free static hosting for the front page and documentation only; the tools of CI; how releases are signed; whether v1 is open source |
+| [§5 technology](../spec/5-technology.md) — step 6 | Where v1 runs: a plain VM, the cloud as a rented server; free static hosting for the front page and documentation only; the tools of CI; how releases are signed; ~~whether v1 is open source~~ — *landed, D-299* |
 | [§6 implementation](../spec/6-implementation.md) — step 7 | The two environments; the four phases as the frame of the stages; the point of freezing the format; the pipeline, installing by pull, as the way Fareza supervises; backups off the machine and notices to the operator; invitations handed over by hand in the milestone |
 | Later | Open sign-up; e-mail for invitations; the local way, desktop, phone |
 

@@ -125,7 +125,7 @@ Root question: **who may attack what, and what does the system promise against e
 
 #### Code of others — libraries
 
-*(D-222)* Root question: **code of others runs inside the system with all its power — how is it chosen and kept honest?** **Kept:** everything v1 is built from is open source under a permissive licence, and nothing rests on one small vendor (D-120); the stack of v1 in Rust (D-151). Decided at the level of principles; the tools are §5's.
+*(D-222)* Root question: **code of others runs inside the system with all its power — how is it chosen and kept honest?** **Kept:** everything v1 is built from is open source under a permissive licence, and nothing rests on one small vendor (D-120) — *narrowed by D-300:* a licence binding only its own files, for a library used unmodified with no permissive library of the same maturity; the stack of v1 in Rust (D-151). Decided at the level of principles; the tools are §5's.
 
 | # | Principle | Meaning |
 |---|---|---|

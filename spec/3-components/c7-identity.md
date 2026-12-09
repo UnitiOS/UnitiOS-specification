@@ -97,7 +97,7 @@ What is already decided of identity elsewhere stays where it was decided — [§
 
 8. **No request without an identity**, except the pages themselves, the metadata OAuth requires, and incoming messages proved by a signature.
 
-**What v1 builds for it:** the pages above, the usual endpoints of an OAuth authorisation server, the check of a passkey, and a store of logins per organisation. A permissive Rust library exists (`oxide-auth` 0.5, MIT or Apache 2.0); whether it covers OAuth 2.1 is not confirmed — chosen in implementation.
+**What v1 builds for it:** the pages above, the usual endpoints of an OAuth authorisation server, the check of a passkey — *D-300:* with the library `webauthn-rs` ([§5](../5-technology.md#specification)) — and a store of logins per organisation. A permissive Rust library exists (`oxide-auth` 0.5, MIT or Apache 2.0); whether it covers OAuth 2.1 is not confirmed — chosen in implementation.
 
 **Tested on six cases** (29 Nov 2026):
 
