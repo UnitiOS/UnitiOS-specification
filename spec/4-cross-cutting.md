@@ -1,6 +1,6 @@
 # §4 — Cross-cutting
 
-**Status: Done.** Closed 5 Dec 2026 by a blind paper test (D-245). Started 5 Dec 2026, after all ten components closed (D-215). Topics that no one component owns and every component touches: security, refusals and errors, personal data, versions, observability, and performance targets. Its place in the order of work: D-91, after the components, before §5 and §6.
+**Status: Done.** Closed 5 Dec 2026 by a blind paper test (D-245). Started 5 Dec 2026, after all ten components closed (D-215). Topics that no one component owns and every component touches: security, refusals and errors, personal data, versions, observability, and performance targets. Its place in the order of work: D-91, after the components, before §5 and §6. *Widened by §6, part E:* two alarms of the operator (D-328, D-331).
 
 ## Specification
 
@@ -625,6 +625,8 @@ The defaults of 1 year and 90 days are Claude's proposals, agreed by Fareza, not
 | **Speed against the targets** ([§6](6-implementation.md#reference-loads)) | Watched |
 | The limit of kept values in memory reached (D-150) | Watched |
 | **A certificate of encrypted connections near its end** | 14 days |
+| *D-328:* **A security release that applies** — from the signed list of releases, fetched once a day ([§6 operations](6-implementation.md#operations)) | An alarm |
+| *D-331:* **Another installation watched falls silent** — its address of health, a setting of the operator | An alarm |
 
 2. **How the operator learns it.** **Two levels**: an **alarm** — act now —, and **watch** — a trend. **Alarms sent by the system itself**, by e-mail to the operator's addresses in the installation's settings — *D-245:* **through the installation's own sending service**, a setting of the operator ([closing](#closing-of-the-cross-cutting-section)); a webhook may be added as a second way. **A status page, or command, on the server** shows every measure. **An endpoint of metrics in an open standard format** for operators with their own tools — **a choice, never a dependence**.
 3. **A chain that fails its check: closed for writing.** It means data damaged or changed outside the system. **That organisation's kernel is closed for writing** — *changed by D-240:* until the chain passes its check again, not until a person decides; reading goes on, marked; the other organisations run on. **Failing closed**: writing on a broken chain would make it worse. How the organisation is told: [the boundary between operator and organisation](#the-boundary-between-operator-and-organisation) (D-240).

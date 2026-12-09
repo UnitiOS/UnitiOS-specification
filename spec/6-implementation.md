@@ -196,7 +196,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 | **A matter left to implementation is ready** — [its list](#notes) | Its evidence — a prototype, a measure — → a decision Fareza approves (agreed 7 Dec 2026) |
 | **Something about the standard** | [`standard-findings.md`](../standard-findings.md), then the standard's own gate of findings |
 | **A new idea** | The list [out of scope](1-scope.md#out-of-scope) of §1 — **never into the stage under way** |
-| **An update of a library** | Looked at, the conformance suite passed (D-222) |
+| **An update of a library** | Looked at, the conformance suite passed (D-222) — *D-329:* by a separate session of an agent, its report attached to the request to merge ([operations](#operations)) |
 
 - **Every piece of work names the part of the specification it implements**; work that names none is parked.
 - **Who decides is the line of [`CLAUDE.md`](../CLAUDE.md) §8, item 15**, unchanged: Claude, as keeper of the specification, decides what follows from it and what is small, recorded in full and marked; Fareza what is his.
@@ -333,6 +333,31 @@ The exact format of the file is decided at implementation, stage 1 ([its list](#
 
 **The numbers are a start:** the exact ones are approved by Fareza before the first run, as for the earlier test. **Passing is required for the core of v1 to be done; it is not a gate of freezing** (D-317): what a failure usually mends — the descriptions of tools, the map and cards, the messages — is derived and never frozen, and a door still needed may be added after freezing, since the doors only grow. *Not chosen:* a gate of freezing — stricter, but freezing held back by what it does not freeze.
 
+### Operations
+
+Root question: **how are the mechanisms already decided — signed releases built twice (D-305, D-308), backups encrypted and copied continuously (D-154, D-219), alarms sent by the system itself (D-238) — carried out for Uniti's own installations, and what happens when Fareza is away?** Agreed by Fareza in part E.
+
+*(D-328)* **Security releases.**
+
+| | |
+|---|---|
+| **A report of a weakness** | Received **through a private way** — the private reporting of weaknesses of the repository's host; since the repository is public, **the fix is made in private until it is released** |
+| **The release** | **An ordinary release of fixes**, built twice and signed by Fareza (D-308). **No short way**: a short way would itself be a weakness |
+| **The notice** | **Published with the release that fixes it**, never before a fix exists |
+| **Operators on their own servers** | **The installation fetches the signed list of releases once a day** — a fetch only, sending no data — through the doors out, as every call outward (C11). **A security release that applies is an alarm to the operator** ([§4](4-cross-cutting.md#what-the-operator-sees); *widens D-238's fixed list, named openly*). The operator may turn the fetch off, for a server with no Internet |
+
+*(D-329)* **Who reviews an update of a library.** Fareza does not read code, and an agent does not judge its own work, so **a separate session of an agent reviews it**, by a fixed list: why the update, its notes of changes; the libraries it brings in; its licence and scripts of installing; new reach to files, the network, or code not checked as safe; known advisories. **Its report is attached to the request to merge**, and Fareza approves the merge from the report, as for every change. **The libraries of cryptography and of passkeys are always marked** in the report. *Widens the path of [change control](#change-control) for an update of a library.*
+
+*(D-330)* **Backups off the machine.**
+
+- **A store of objects at a provider other than the machines'**, so that one account or one provider in trouble does not take both. The provider and its country chosen and checked in phase 0, before buying ([its list](#notes)).
+- **The preview is backed up from phase 2**, since Community OS is built there and its content is real work; before, it may be reset (D-318).
+- **Recovery tried once before production** (D-315), **then tried again automatically and regularly** on a machine for the purpose; how often, at implementation.
+
+*(D-331)* **Notices to the operator.** A server wholly down cannot send its own alarm. **Installations may watch each other's address of health**, the addresses a setting of the operator, and **raise an alarm when one falls silent** — no outside service; **the preview and production watch each other**. **Alarms reach Fareza two ways**, e-mail and a webhook to his phone (D-238, point 2), so that an alarm arrives when e-mail is what failed. *Widens D-238's fixed list, named openly.*
+
+*(D-332)* **A second person.** While Fareza is the only operator and the only holder of the root, his long absence would leave production with no operator and the root unusable. **One of the two hardware keys of the root is kept in a sealed custody** — a place or a person Fareza trusts — **its PIN sealed apart, with another person**, together with the sheet of the keys (D-315). **No one else holds daily access**, and the key cannot be used without both. Who, and where, are only on the sheet, **never a secret** written there. *Not chosen:* no second person until there is a team — the risk stated openly; a second operator now — full access to one more person from the start.
+
 ### The maintainer's handbook
 
 *(D-315)* Root question: **the keys, the vault, the credentials, and the mechanisms must not rest on Fareza's memory alone — when, and how, are they written down?**
@@ -370,7 +395,7 @@ Still to answer in this section:
 | **B. The stages** | The ordered list, each with its scope and exit criteria; the first stage cutting through every layer, agents included; the matters decided at implementation placed in their stage — **decided (D-320 – D-322); part B done**; see [stages](#stages) | Item 1 above; [Notes](#notes) |
 | **C. The component manifests** | What counts as one component; the form of the manifest; its checker in CI — **decided (D-323 – D-325); part C done**; see [component manifests](#component-manifests) | Q-19 |
 | **D. The outside agent's test** | How the outside agent's capability is tested, and what counts as passing — **decided (D-326, D-327); part D done**; see [the outside agent's test](#the-outside-agents-test) | Q-23 |
-| **E. Operations** | The process of security releases; who reviews an update of a library; backups off the machine; how notices reach the operator | [Notes](#notes) (D-309); [explore: running](../explore/running.md) |
+| **E. Operations** | The process of security releases; who reviews an update of a library; backups off the machine; how notices reach the operator — **decided (D-328 – D-331)**; *added:* a second person — **decided (D-332)**; **part E done**; see [operations](#operations) | [Notes](#notes) (D-309); [explore: running](../explore/running.md) |
 | **F. Handing over to implementation** | A clean edition of the specification; the directory made tidier for coding agents; the environment of Claude Code | [Notes](#notes) |
 | **Closing** | A blind paper test and a consistency check; then the specification is complete | — |
 
@@ -381,7 +406,6 @@ Proposed during the discussion, not decided:
 - **Who builds v1** (stated by Fareza, 10 Nov 2026): coding agents implement it, with Fareza as supervisor; the specification must be usable by them. **A consideration, not a binding limit.** Claude's reading of what it suggests: languages and tools that are widely known; as few separate systems to run as possible; specifications and tests sharp enough for an agent to check itself — the standard's conformance cases and reference calculator above all. *Added 13 Nov 2026:* Fareza supervises through tests and results, and does not read the code; used in weighing the language (D-123), and in the judge of the system's own forms: examples in the words of the business, which Fareza can check (D-128).
 
 - The specification is written at the level of behaviour, not implementation detail, and within a time limit.
-- *From §5, D-309:* **the process of security releases** — a fix kept private until published, how operators on their own servers learn of a security release; and **who reviews an update of a library**, apart from the agent that made it. Decided with the stages.
 - **A clean edition for implementers** (Claude, 4 Dec 2026; Fareza agreed that it is decided here, with the stages): the specification carries its own history — "changed by …, before …" — a trail of the decisions, but heavy for coding agents. Whether an edition without that history is made before implementation, and how it is kept true to the specification, is decided with the stages. *Widened by Fareza, 6 Dec 2026:* the structure and the format of this directory are made tidier and easier for the agents of implementation to use.
 - **Decided at implementation** (Fareza, 7 Dec 2026, with C13): some matters get a surer answer from a prototype or a measure than on paper — numbers, the visual design and interaction, the exact writing of a form whose principle is fixed, heuristics. **They are decided at implementation, never left to a coding agent:** each is recorded as a decision Fareza approves, through the change control of this section. **Their list, kept here until each is decided** — what, and the evidence it needs:
 
@@ -399,6 +423,8 @@ Proposed during the discussion, not decided:
   | The tool for the browser's libraries — locked, copied, install scripts off | [§5](5-technology.md#specification) (D-304) | The rules of D-304 met; a short check | 0 |
   | The waiting period of a recovery by the registry | [C7](3-components/c7-identity.md#the-life-of-an-identity) (D-319) | Long enough to be seen and cancelled, short enough for a locked-out organisation | 5 |
   | The exact format of a component's manifest file | [Component manifests](#component-manifests) (D-324) | Read by the checker and by the reader of the repository of Community OS | 1 |
+  | The provider of the store of backups off the machine, and its country | [Operations](#operations) (D-330) | Checked before buying | 0 |
+  | How often recovery from a backup is tried again automatically | [Operations](#operations) (D-330) | A measure of the time a recovery takes | 8 |
   | The format of the signature of a release — checkable offline with a common tool | [§5](5-technology.md#specification) (D-303, D-304) | The condition met; works with hardware security keys | 0 |
   | Whether a document issued must also be PDF/UA, and how, with PDF/A | [§5](5-technology.md#specification) (D-302) | What the law asks of accessible documents; what Typst supports then | 7 |
 
