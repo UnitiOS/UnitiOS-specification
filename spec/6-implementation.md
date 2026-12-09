@@ -520,6 +520,7 @@ Proposed during the discussion, not decided:
   | *D-354:* what tells the doors in that a page changed — the push of "this page changed" | [C13](3-components/c13-presentation/01-concept.md#its-doors) (D-279) | — | 7 |
   | *D-354:* the answers of sending a package, a draft or an offer, and what fetching the items waiting in Community OS is given | [C11](3-components/c11-doors-out.md#its-doors), doors 1, 2, 4 | The interface of Community OS | 5 |
   | *D-354:* which component carries an export to the person's own door | [C12](3-components/c12-read-gate.md#its-doors), door 13 | — | 8 |
+  | *D-355:* the closed list of schemes of `body_signature` — of signing a body, at least one with a shared secret over a time and the body | [C7](3-components/c7-identity.md#agents-and-outside-systems), point 4; [C11 channels](3-components/c11-doors-out.md#channels-and-the-shape-of-a-call), point 2 | The schemes of the outside systems of the examples | 4 |
 
   **So change control is decided early:** after C13 and before the paper test across the main paths (step 5a), not with the stages at the end — *decided, D-292, D-293:* see [change control](#change-control).
 - **The environment of Claude Code for implementation** (Fareza, 6 Dec 2026): its `CLAUDE.md`, the skills needed, the repository, and the rest that implementation needs — set up in this section. *Why:* so that implementation runs smoothly, with little further discussion, since the specification is mature (the reason Fareza gave for completing the specification before building).

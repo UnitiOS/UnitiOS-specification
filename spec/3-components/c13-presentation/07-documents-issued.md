@@ -86,7 +86,7 @@ Part G of the [discussion plan](README.md#discussion-plan), in three steps (agre
 | 2 | **What stays at erasure:** the frame of the fact and **the file's fingerprint** — proof that a document was issued | Redaction keeps the frame (D-55) |
 | 3 | **Produced again after an erasure:** a value redacted shows marked "redacted" | v1 reads "redacted" at every *R* (CF-53) |
 | 4 | **A duty of law to keep** — a tax invoice for ten years — is content per kind of document, through the hold that exists ([§4](../../4-cross-cutting.md#the-rights-of-the-person-the-data-is-about), D-228). *D-291:* a hold on the document's file and text, its formula giving, for a kind not held, the document's own date — a hold already ended —, so that "not computable means held" never holds the other kinds | D-228 |
-| 5 | **The recipients of a document** shown from the record of releases ([C12](../c12-read-gate.md#its-doors), door 14), so that they can be told | D-228, point 4 |
+| 5 | **The recipients of a document** shown from the record of releases ([C12](../c12-read-gate.md#its-doors), door 14), so that they can be told — *D-355:* read from stage 7 | D-228, point 4; D-355 |
 | 6 | **Approved minutes are a document issued**; their decisions and follow-ups facts; private drafts after v1 | Case 4 of the [documents exploration](../../../explore/documents.md) |
 | 7 | **The text of a discussion** formatted, marked personal, never removed whole | D-259, D-275; the kernel only adds |
 

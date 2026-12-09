@@ -968,6 +968,7 @@ An example of the kind `answer` — decided as "answer → facts" (D-81, D-77): 
 | `used_by_people` | People may use it in a chat | Only a reaction wakes it |
 | `responsible` | The setting that names who answers for it | The installer |
 | `summary` | The name of an outgoing mapping, about the task ([the outgoing mapping](#the-outgoing-mapping), D-214) | |
+| `wake` | *D-355:* the name of the outgoing mapping about the task that wakes the agent ([C11](../c11-doors-out.md#waking-agents)). With a field `task_token`, the permission travels as a token per task (way a); without, as a key per workflow (way b) | No agent is woken: the workflow is used only by people in a chat, and a reaction naming it is refused at freezing (D-355) |
 | `brief` | By language, a text | |
 
 ```json

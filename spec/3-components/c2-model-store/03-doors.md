@@ -58,7 +58,7 @@
 | 28 | C7 | The outside systems and names of secrets a set needs | c | D-81 |
 | 29 | C7 | The workflow of a task or permission | c | D-83 |
 | 30 | C7 | The concepts of actors, for mapping logins | c | D-85 |
-| 31 | C11, C12 | Outgoing mappings: for C11, the channel, the destination, and the fields; for C12, the rules of the content and of the recipient, to ask C3 (*changed by D-110*; before, C11 alone, with the content plans) | c | D-81, D-110 |
+| 31 | C11, C12 | Outgoing mappings: for C11, *D-355:* **the whole outgoing mapping** — every part, `http`, `safe_to_send_again`, `ceiling`, `answer`, and `proof` included; for C12, the rules of the content and of the recipient, to ask C3 (*changed by D-110*; before, C11 alone, with the content plans) | c | D-81, D-110, D-355 |
 | ~~32~~ | ~~C11~~ | *Withdrawn by D-110:* a recipient is a reader, judged by C12 through door 33. The number is not reused | | |
 | 33 | C12 | The effective read rules per readable thing, parts of the model included through the meta view — for every reader, recipients of messages and the schema of the doors included (D-110) | c | D-82, D-110 |
 | 34 | C12 | A workflow's read limits | c | D-83 |
