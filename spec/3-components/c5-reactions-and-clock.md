@@ -35,9 +35,9 @@ Duties of reactions and the clock decided in other files — among them [the gra
 
 1. **One clock per kernel, held by C5; every "now" in that kernel is read from it** — the recorded time, the default *T* of a reading and the default valid time — the latter given by the write gate, equal to the recorded time (D-196, [C6](c6-doors-in.md#writing-in)) — the read gate's time of reading, and the ticks. **The write gate gives the recorded time**, read from this clock, and it never goes back (D-43, D-48). The main and test kernels run by the real clock; an example kernel by the clock its steps set, its recorded times as its examples state them (D-88).
 2. **The clock is read in two ways.** **The instant**, for readings and for recording: a payment recorded at 10:00:37 is seen by a question at 10:00:40. **The tick**, only for changes of conditions caused by time passing (D-108): **one minute, on the whole minute**, fixed in v1. The targets: a firing set off by an action ≤ 5 seconds; by time, the next tick + 5 seconds (D-243, [§6](../6-implementation.md#targets-and-failure-criteria)). Changes caused by an action do not wait for a tick.
-3. **A scenario's clock is the real clock plus a shift that only grows.** Its creator moves it forward ("jump to 1 January"), **never back**; to go back, a new scenario is made. The clock is moved through the doors by those who may write in the scenario, and the move is a fact of the scenario; **a jump is one tick holding every point crossed, in order** — a reaction once per day fires for each day crossed (D-193). So a scenario's recorded times never go back, and "knowledge arrived late" ([concept](#concept-and-boundaries), discipline 3) holds inside it.
+3. **A scenario's clock is the real clock plus a shift that only grows.** Those who may write in the scenario move it forward ("jump to 1 January", D-193), **never back**; to go back, a new scenario is made. The clock is moved through the doors by those who may write in the scenario, and the move is a fact of the scenario; **a jump is one tick holding every point crossed, in order** — a reaction once per day fires for each day crossed (D-193). So a scenario's recorded times never go back, and "knowledge arrived late" ([concept](#concept-and-boundaries), discipline 3) holds inside it.
 4. **Reactions run in a scenario.** Their decisions are recorded inside it; **nothing leaves** — the doors out refuse every effect from a scenario, and no agent is woken (D-57, D-105); an e-mail or an agent refused in a scenario has its decision recorded, no result, and no one told (D-193). What is yes when a scenario is made is its baseline (D-193). Stated openly: a scenario shows what the system would decide, not what people and agents would then do. **A scenario's firings use none of a workflow's limits**, which count only actions in the main kernel (D-105, D-193). A test kernel runs reactions as the main kernel does, its effects only to test destinations (D-40, D-193).
-5. **Rights in a scenario are judged by the main kernel, at the real now:** a scenario's facts and clock never widen what anyone may see ([C12, how it judges](c12-read-gate.md#how-it-judges)); a scenario inherits its creator's rights (D-25). **Writing in a scenario follows the scenario's facts**; only reading is guarded by the main kernel (D-193).
+5. **Reading rights in a scenario are judged by the main kernel, at the real now:** a scenario's facts and clock never widen what anyone may see ([C12, how it judges](c12-read-gate.md#how-it-judges)); a scenario inherits its creator's rights (D-25). **Writing in a scenario follows the scenario's facts**; only reading is guarded by the main kernel (D-193).
 
 **Tested on five cases:**
 
@@ -65,7 +65,7 @@ Duties of reactions and the clock decided in other files — among them [the gra
 
 A key with no period is refused: its meaning would be unclear. **A firing's period is that of its *learned***; **a key is yes when some entity of that key is yes**, not counting one made yes by a redaction; its *since* is when the key first became yes in the period, or the period's start for a firing again (D-193).
 
-5. **The three choices of late** — knowledge arrived late when a change begins before the recorded time of the action that taught it ([concept](#concept-and-boundaries), discipline 3):
+5. **The three choices of late** — knowledge arrived late when a change begins before the start of the day, in the organisation's time zone, on which the action that taught it was recorded (D-193) ([concept](#concept-and-boundaries), discipline 3):
 
 | Choice | Fires when |
 |---|---|
@@ -144,7 +144,7 @@ A key with no period is refused: its meaning would be unclear. **A firing's peri
 | # | Domain | Case | Result |
 |---|---|---|---|
 | 1 | Retail | A loyalty module no longer used, kept since facts use it, is paused; resumed three months later, 2,000 members already yes | ✓ No reminders while paused; at resuming the baseline by default, the count shown (point 1) |
-| 2 | Purchasing | A window opens at 10:05; at 10:10 a version changing the reorder reaction is installed | ✓ The window closes at 10:10 and the agent is woken under the old version; no item missed (point 2) |
+| 2 | Purchasing | A window opens at 10:05; at 10:10 a version changing the reorder reaction is installed | ✓ The window closes at 10:10 and the group is recorded under the new set, the reaction found by its address; no item missed (point 2, D-193) |
 | 3 | Audit | "Why was this customer e-mailed on 3 November?" | ✓ From the facts: the reaction, yes since 1 November, not late; the content produced again (point 3) |
 | 4 | Billing | A reminder sent on the 5th; a payment dated 31 October imported on the 7th | ✓ The firing goes on the list; Sari sees it and may apologise; nothing taken back (point 4) |
 | 5 | Example | An example states that a firing goes on the list of corrections | ✓ Writable and checked (point 4) |
@@ -187,7 +187,7 @@ Where duties of reactions and the clock were decided outside this file. Not new 
 | A reaction's own action carries a request key derived from its firing | [C4](c4-write-gate.md) (D-97, case 6) |
 | Agents' limits, also per period across all tasks of a workflow; tasks opened only by mechanisms | [C4 agents](c4-write-gate.md#agents-and-workflows-at-the-gate) (D-95) |
 | Outgoing effects as two facts, the body not stored; the content released by the read gate at the position of the decision, with the recipient as reader; a closed part — not sent, recorded, the responsible person told; C11 sends once where the recipient can tell, otherwise "outcome unknown" (D-208) | [§2 Main paths](../2-architecture.md#main-paths), path 6 (D-22, D-110); [C12](c12-read-gate.md#messages-out-and-exports) (D-184) |
-| Notices to the organisation's own persons released like answers, never stopped | [C12 closing](c12-read-gate.md#closing) (D-186) |
+| Notices of the system's own mechanisms to the organisation's own persons released like answers, never stopped; a module's message to them follows "not sent" (D-193) | [C12 closing](c12-read-gate.md#closing) (D-186) |
 | Installing: the list of effects, the installer's advance approval, the baseline at the cut | [C10](c10-module-lifecycle.md) (D-23) |
 | "Does the condition still hold", when a proposal is read: the read gate's, asking the evaluator | [§2 Main paths](../2-architecture.md#main-paths), path 4 (D-85, D-110) |
 
