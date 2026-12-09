@@ -1,6 +1,6 @@
 # §5 — Technology
 
-**Status: In discussion.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127); **the stack of v1** (D-151). *D-156:* what the PoC leaves. *Step 6, 9 Dec 2026:* v1 open source under Apache-2.0 (D-299); the passkey library and the narrow exception to the first filter (D-300); the web shell in TypeScript and React (D-301); a document issued as PDF/A, made by Typst on the server (D-302); the keys in two levels (D-303); the tools that guard libraries (D-304).
+**Status: In discussion.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127); **the stack of v1** (D-151). *D-156:* what the PoC leaves. *Step 6, 9 Dec 2026:* v1 open source under Apache-2.0 (D-299); the passkey library and the narrow exception to the first filter (D-300); the web shell in TypeScript and React (D-301); a document issued as PDF/A, made by Typst on the server (D-302); the keys in two levels (D-303); the tools that guard libraries (D-304); two kinds of release (D-305); where v1 runs, CI, and the store of files (D-306).
 
 ## Specification
 
@@ -102,6 +102,27 @@
 | 3 | **The list of direct libraries** (D-222, principle 1): one file in the repository of implementation. It starts with the libraries already decided — `webauthn-rs` (D-300), SQLite and DuckDB (D-151), the MCP library (D-195), Typst (D-302), React and React Aria (D-301); every other library added at implementation with its reason |
 | 4 | **The format of the signature of a release** chosen at implementation ([§6](6-implementation.md#notes)), on one condition: **checkable offline with a common tool**, under a working key of D-303 |
 
+*(D-305)* **Two kinds of release**, so that the preview is installed by itself while the key of releases stays in Fareza's hands (D-303). Decided in part D of step 6.
+
+| Kind | Signed by | Trusted by |
+|---|---|---|
+| **A build for the preview** | **A working key of CI**, certified by the root **for the preview only**; made by itself at every merge | **The preview only** — installed by pull within minutes ([explore: running](../explore/running.md#cicd)) |
+| **A release** | **Fareza, with the key of releases on a hardware security key** | **Production and every organisation's installation** |
+
+| | |
+|---|---|
+| **Why** | The working rhythm of the agents and Fareza's supervision through results kept; a CI broken into reaches only the preview, which may be reset; what reaches production and organisations bears only Fareza's signature. One more working key of D-303, of narrow reach |
+| **Not chosen** | Every build signed by Fareza — the strictest, but a touch of the hardware key after every build slows the agents' work; the key of releases kept in CI — against D-303: a CI broken into would reach every installation |
+
+*(D-306)* **Where v1 runs, CI, and the store of files** — *decided by Claude*, landing the plan agreed by Fareza on 6 Dec 2026 ([explore: running](../explore/running.md#the-plan)) within D-120, D-299, and D-305. Decided in part D of step 6.
+
+| # | Decision |
+|---|---|
+| 1 | **Where v1 runs:** an ordinary Linux server; the cloud treated as rented servers (D-120). **The preview** one plain virtual machine — on Google Cloud while its credit lasts. **Production** two machines, the main and a synchronous standby, and a backup outside both (D-153, D-154). **Free static hosting only for the front page and the documentation**, never the core |
+| 2 | **CI:** the repository on GitHub, with **GitHub Actions** — free while the repository is public (D-299). **The steps of CI written as plain scripts that the workflow calls**, so that CI can move to another service without being written again — as little reliance on outside systems as possible |
+| 3 | **Installing by pull:** the server fetches a new build or release, **checks its signature** (D-305), installs, checks its health, and goes back to the old version on failure; the CI service holds no key to any server |
+| 4 | **The store of files** (D-284, guard 3): **files named by their fingerprint, each with a list of its holders**; in v1 two kinds of holder — an action, and the waiting room of 24 hours (D-196); a file removed when no holder remains. **A space of work after v1 adds a kind of holder**, the store unchanged |
+
 *(D-234)* **Releases** numbered in three parts — fixes, additions, and a first part kept for a removal the system never makes; signed (D-222); what a release may change: [§4](4-cross-cutting.md#the-versions-of-the-system).
 
 *(D-238)* **Watching the installation needs no outside system**: alarms by e-mail from the system itself, a status page or command; **an endpoint of metrics in an open standard format is a choice** for operators with their own tools, never a dependence ([§4](4-cross-cutting.md#what-the-operator-sees)).
@@ -123,14 +144,13 @@ Agreed by Fareza on 9 Dec 2026, as step 6 of the order of work. One part at a ti
 | **A. Licences** | Is v1 open source — now with a cost of CI? Is the passkey library's licence accepted, or the check of a signature written on permissive libraries? — **decided (D-299, D-300); part A done**; see [Specification](#specification) | Q-33; Q-36; [explore: running](../explore/running.md) |
 | **B. The shell and documents** | The technology of the web shell in the browser, which no section has decided; the format of the file of a document issued; whether the shell's renderer is used again on the server — **decided (D-301, D-302); part B done**; see [Specification](#specification) | [C14](3-components/c14-web-shell.md); [C13 documents issued](3-components/c13-presentation/07-documents-issued.md); the note from D-252 |
 | **C. Code of others and keys** | The list of direct libraries; the tools that lock versions, copy sources, and check advisories; how releases are signed; how the key that signs community modules is kept — **decided (D-303, D-304); part C done**; see [Specification](#specification) | The note from D-222; [§4, the authenticity of module packages](4-cross-cutting.md#the-authenticity-of-module-packages) (D-218) |
-| **D. Running** | Where v1 runs — a plain machine, the cloud as rented servers, free static hosting for the front page and documentation only; the tools of CI; the store of files allowing a holder other than an action | [explore: running](../explore/running.md); the note from D-284 |
+| **D. Running** | Where v1 runs — a plain machine, the cloud as rented servers, free static hosting for the front page and documentation only; the tools of CI; the store of files allowing a holder other than an action — **decided (D-305, D-306); part D done**; see [Specification](#specification) | [explore: running](../explore/running.md); the note from D-284 |
 | **Closing** | A blind paper test and a consistency check | — |
 
 **Boundary:** this section chooses technology for what the components decided; it does not reopen a component's decision unless a part names it openly as a change.
 
 ## Notes
 
-- *From C13, D-284* ([after v1](3-components/c13-presentation/11-after-v1.md#after-v1--the-sketch-and-what-v1-guards-now), guard 3): **the store of files must allow a holder other than an action** — a space of work after v1 holds files; v1's rule of 24 hours for a file named by no action unchanged.
 - **How decisions are made here:** by analysis, from the component specifications. A short, time-boxed check in [`test/`](../test/README.md) only when a decision cannot be made otherwise (D-03).
 - **Growth, as Fareza stated on 10 Nov 2026 ("grow far"),** read by Claude and agreed: v1 starts on one server, and **no decision may block splitting across many machines later**; one kernel per organisation is already a natural cut for that.
 - **Limits from the standard:** it names no software, database, programming language, or storage format (`00-principles.md` §2). Its reference calculator is written in Python, but it is not normative and is deliberately simple; it is no basis for choosing a production language.

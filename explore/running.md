@@ -218,7 +218,7 @@ Forcing it would mean storage in an outside PostgreSQL — the written fallback 
 |---|---|---|
 | 1 | A repository with **a rule of merging**: nothing enters the main branch without ✓ and Fareza's approval | A change that fails its tests cannot be merged |
 | 2 | Minimal CI — build and test — **on the first day of implementation**, even over a skeleton | ✓ or ✗ on every change |
-| 3 | Signed releases made automatically | Every merge gives a numbered, signed release |
+| 3 | Signed releases made automatically — *D-305:* builds for the preview, signed by CI's key; releases for production signed by Fareza | Every merge gives a numbered, signed build |
 | 4 | The VM from the recipe, with the updater (pull) and an address for checking health | The server installs new releases itself |
 | 5 | **A failure on purpose:** a broken release sent | The server goes back to the old version by itself |
 | 6 | The smoke test and a notice to Fareza | Every installation reports its result |
@@ -259,7 +259,7 @@ Forcing it would mean storage in an outside PostgreSQL — the written fallback 
    |---|---|
    | The point of freezing the format of the data | [§6](../spec/6-implementation.md) — the stages |
    | ~~Whether v1 is open source, now with a cost of CI~~ — *decided, D-299:* Apache-2.0 | [§5](../spec/5-technology.md#specification) |
-   | The tools of CI; how releases are signed | [§5](../spec/5-technology.md) |
+   | ~~The tools of CI; how releases are signed~~ — *landed, D-303 – D-306* | [§5](../spec/5-technology.md#specification) |
    | Where backups go off the machine; how notices reach the operator | [§6](../spec/6-implementation.md) |
    | Open sign-up with onboarding | Later, after the milestone |
    | What is not verified — Google for Startups in 2026, an e2-micro, Vercel's terms | Checked before buying, in phase 0 |
@@ -276,7 +276,7 @@ Forcing it would mean storage in an outside PostgreSQL — the written fallback 
 |---|---|
 | [§1 scope](../spec/1-scope.md) and [§2 architecture](../spec/2-architecture.md) — step 4 | **Landed** (D-246, D-247) |
 | The module lifecycle — step 5 | The door for fetching a module package from its home |
-| [§5 technology](../spec/5-technology.md) — step 6 | Where v1 runs: a plain VM, the cloud as a rented server; free static hosting for the front page and documentation only; the tools of CI; how releases are signed; ~~whether v1 is open source~~ — *landed, D-299* |
+| [§5 technology](../spec/5-technology.md) — step 6 | Where v1 runs: a plain VM, the cloud as a rented server; free static hosting for the front page and documentation only; the tools of CI; how releases are signed; whether v1 is open source — ***landed*** *(D-299, D-303 – D-306)* |
 | [§6 implementation](../spec/6-implementation.md) — step 7 | The two environments; the four phases as the frame of the stages; the point of freezing the format; the pipeline, installing by pull, as the way Fareza supervises; backups off the machine and notices to the operator; invitations handed over by hand in the milestone |
 | Later | Open sign-up; e-mail for invitations; the local way, desktop, phone |
 

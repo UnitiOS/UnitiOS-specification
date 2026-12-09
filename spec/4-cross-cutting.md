@@ -36,7 +36,7 @@ Root question: **who may attack what, and what does the system promise against e
    - **A signature checked and wrong: always refused.** No way round it.
    - **A signature that cannot be checked yet** — the home's key not known, for an organisation with no connection: **brought in only by an explicit decision of a person who may install**, recorded, and **checked again when connected**; found false, the administrators are told, as for a version withdrawn (D-62, point 5). *Not chosen:* always refused until checked — an organisation without a connection could install nothing from outside.
    - **Two different versions with the same number, both signed validly by one home: both refused, the administrators told** — the home's key may have leaked.
-4. **The weakest point, stated openly:** one key guards every community module. How it is kept is §5's — *decided by D-303:* two levels, the root offline on hardware security keys, so that a leaked working key is revoked with no change to installations.
+4. **The weakest point, stated openly:** one key guards every community module. How it is kept is §5's — *decided by D-303:* two levels, the root offline on hardware security keys, so that a leaked working key is revoked with no change to installations; *D-305:* builds for the preview signed by a working key of CI trusted by the preview only.
 
 **Tested on six cases** (5 Dec 2026):
 
