@@ -175,7 +175,6 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Installing: the three closed steps and one confirmation; what is seen before deciding; the advance approval per module version; an overtaken cut | [C10](spec/3-components/c10-module-lifecycle.md#installing) |
 | Modules in and out: the module package and its door; a draft sent home, offers; publishing to Community OS | [C10](spec/3-components/c10-module-lifecycle.md#modules-in-and-out) |
 | The closing of the module lifecycle: the blind paper test, the gaps decided, the comparison with the plan | [C10](spec/3-components/c10-module-lifecycle.md#closing) |
-| Discussion plan, parts A–F and the closing; the graph's part E (quality) as part D; what is touched only at the boundary | [C10](spec/3-components/c10-module-lifecycle.md#discussion-plan) |
 | Duties already decided elsewhere; the notes gathered for it | [C10 notes](spec/3-components/c10-module-lifecycle.md#notes) |
 
 **Identity** — [file](spec/3-components/c7-identity.md)
