@@ -247,7 +247,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 
 | Stage | Capability | Scope | Done when |
 |---|---|---|---|
-| **0** | Preparing — phase 0 | The repository and minimal CI; **the root key and CI's working key made**, with their sheet (D-315); the server from the recipe; the front page | A server installed from nothing; a signed build installs itself on the preview |
+| **0** | Preparing — phase 0 | The repository and minimal CI; **the repository of the specification public, its content checked first, and the environment of Claude Code** (D-334, D-335); **the root key and CI's working key made**, with their sheet (D-315); the server from the recipe; the front page | A server installed from nothing; a signed build installs itself on the preview |
 | **1** | **Remember** | The kernel — the journal, the value store, two times, corrections ([C1](3-components/c1-kernel/README.md)); the graph's compiler and the birth package ([C2](3-components/c2-model-store/README.md)); the write gate's stages ([C4](3-components/c4-write-gate.md)); the API and MCP generated ([C6](3-components/c6-doors-in.md)); founding — unregistered in the preview (D-312) —, invitations, passkeys, agents' login ([C7](3-components/c7-identity.md)); the shell with the generated base ([C14](3-components/c14-web-shell.md), [C13 part D](3-components/c13-presentation/04-generated-base.md)) | The standard's conformance cases with no calculation rule pass; **a person records and reads in the shell, and an agent on an outside platform reads and writes through MCP**; reading at two times |
 | **2** | **Understand, Answer & Explain** | Calculation rules and constraints at all three levels and beyond; traces and explanations; free questions and their limit of cost; yes/no questions; kept values ([C3](3-components/c3-evaluator.md)); read rules in full, both layers ([C12](3-components/c12-read-gate.md)) | **The standard's conformance at all three levels** ([§1](1-scope.md#when-v1-is-done), criterion 1); every answer carries its trace, or a reason for what cannot be computed |
 | **3** | **Act** | Approval at once, later, in advance; proposals; agents and workflows at the gate; special actions ([C4](3-components/c4-write-gate.md)); "my list"; the confirmation page ([C7](3-components/c7-identity.md#a-persons-own-door)) | An agent writes through the gate with an approver; a proposal ends in an approval |
@@ -358,6 +358,35 @@ Root question: **how are the mechanisms already decided — signed releases buil
 
 *(D-332)* **A second person.** While Fareza is the only operator and the only holder of the root, his long absence would leave production with no operator and the root unusable. **One of the two hardware keys of the root is kept in a sealed custody** — a place or a person Fareza trusts — **its PIN sealed apart, with another person**, together with the sheet of the keys (D-315). **No one else holds daily access**, and the key cannot be used without both. Who, and where, are only on the sheet, **never a secret** written there. *Not chosen:* no second person until there is a team — the risk stated openly; a second operator now — full access to one more person from the start.
 
+### Handing over to implementation
+
+Root question: **how do the coding agents read a specification of about 227,000 words in 47 files, carrying its own history, without mistaking an old text for the one in force?** Agreed by Fareza in part F.
+
+*(D-333)* **A clean edition, made in place.** **One specification**, cleaned before the closing: its text states only what holds now; **the history stays in [`log.md`](../log.md) and in git**.
+
+| | |
+|---|---|
+| **Taken out** | "Changed by …, before …"; struck texts; chains of "widened by"; the history in lines of status |
+| **Kept** | **The numbers of decisions**, so that the reasons are found in the log; **a short *Why* and *Not chosen***, so that an agent does not "improve" toward a design already rejected; the tables of cases tested, as examples of acceptance |
+| **When** | **Before the closing**, so that its blind paper test reads the clean edition and shows that cleaning changed no meaning |
+| *Not chosen* | An edition apart for the agents — two copies that would part; the text left as it is — agents reading old texts beside the new |
+
+*(D-334)* **How the repository of implementation reaches the specification.**
+
+- **The specification and the standard are referred to from the repository of implementation at a locked version**; every change of the code names the version of the specification it implements.
+- **CI reads the examples and the conformance cases from there**, never from a copy.
+- **The agents of implementation read only `spec/` and the standard.** `log.md`, `explore/`, `appendix/`, and `test/` are background, opened only to find a reason.
+- **The repository of the specification is public from stage 0**, since the repository of code and its free CI are public (D-299) and contributors need the reasons too; **its content checked once before it is opened**.
+
+*(D-335)* **The environment of Claude Code for implementation**, written in stage 0 as files of the repository of implementation, not of the specification — so that it may be improved without changing the specification. Only its principles are here:
+
+| Part | Holds |
+|---|---|
+| **Rules of work** (its `CLAUDE.md`) | Every piece of work names its part of the specification (D-292); a finding goes to the specification first, never decided in silence; the line is behaviour (D-293); components, door crates, and manifests (D-323 – D-325); testing (D-03, D-132) |
+| **Practice of coding** | Short files; one crate, one purpose; each crate explained, with a link to its part of the specification; tests beside the code; codes of errors from [the catalogue](4-cross-cutting.md#the-catalogue-of-codes); the technical log as [§4](4-cross-cutting.md#what-the-operator-sees); strict formatting and lints; no unchecked code without a reason |
+| **Hooks** | Formatting, checks, and the checker of manifests run by themselves |
+| **Agents of their own** | The reviewer of an update of a library (D-329); the runner of the outside agent's test (D-326); the writer of findings into the specification |
+
 ### The maintainer's handbook
 
 *(D-315)* Root question: **the keys, the vault, the credentials, and the mechanisms must not rest on Fareza's memory alone — when, and how, are they written down?**
@@ -396,7 +425,7 @@ Still to answer in this section:
 | **C. The component manifests** | What counts as one component; the form of the manifest; its checker in CI — **decided (D-323 – D-325); part C done**; see [component manifests](#component-manifests) | Q-19 |
 | **D. The outside agent's test** | How the outside agent's capability is tested, and what counts as passing — **decided (D-326, D-327); part D done**; see [the outside agent's test](#the-outside-agents-test) | Q-23 |
 | **E. Operations** | The process of security releases; who reviews an update of a library; backups off the machine; how notices reach the operator — **decided (D-328 – D-331)**; *added:* a second person — **decided (D-332)**; **part E done**; see [operations](#operations) | [Notes](#notes) (D-309); [explore: running](../explore/running.md) |
-| **F. Handing over to implementation** | A clean edition of the specification; the directory made tidier for coding agents; the environment of Claude Code | [Notes](#notes) |
+| **F. Handing over to implementation** | A clean edition of the specification; the directory made tidier for coding agents; the environment of Claude Code — **decided (D-333 – D-335); part F done**; see [handing over](#handing-over-to-implementation) | [Notes](#notes) |
 | **Closing** | A blind paper test and a consistency check; then the specification is complete | — |
 
 ## Notes
@@ -406,7 +435,6 @@ Proposed during the discussion, not decided:
 - **Who builds v1** (stated by Fareza, 10 Nov 2026): coding agents implement it, with Fareza as supervisor; the specification must be usable by them. **A consideration, not a binding limit.** Claude's reading of what it suggests: languages and tools that are widely known; as few separate systems to run as possible; specifications and tests sharp enough for an agent to check itself — the standard's conformance cases and reference calculator above all. *Added 13 Nov 2026:* Fareza supervises through tests and results, and does not read the code; used in weighing the language (D-123), and in the judge of the system's own forms: examples in the words of the business, which Fareza can check (D-128).
 
 - The specification is written at the level of behaviour, not implementation detail, and within a time limit.
-- **A clean edition for implementers** (Claude, 4 Dec 2026; Fareza agreed that it is decided here, with the stages): the specification carries its own history — "changed by …, before …" — a trail of the decisions, but heavy for coding agents. Whether an edition without that history is made before implementation, and how it is kept true to the specification, is decided with the stages. *Widened by Fareza, 6 Dec 2026:* the structure and the format of this directory are made tidier and easier for the agents of implementation to use.
 - **Decided at implementation** (Fareza, 7 Dec 2026, with C13): some matters get a surer answer from a prototype or a measure than on paper — numbers, the visual design and interaction, the exact writing of a form whose principle is fixed, heuristics. **They are decided at implementation, never left to a coding agent:** each is recorded as a decision Fareza approves, through the change control of this section. **Their list, kept here until each is decided** — what, and the evidence it needs:
 
   | Matter | From | Evidence | Stage *(D-322)* |
