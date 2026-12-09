@@ -28,9 +28,7 @@ The specification of the component, one file per part, in reading order. *Split 
 
 *Moved by D-171:* Q-35, whether an ended task still reads, to [§2 Open](../../2-architecture.md#open), for the read gate (C12).
 
-| ID | Question |
-|---|---|
-| Q-37 | **Does a read rule for a whole concept open the properties another module applies to it** (CONCEPT-7) — "points" from a loyalty module on Customer? The text says one rule per concept covers all its properties ([read rules](09-read-rules.md), point 2), not whether that reaches what another module adds. *Found by the [blind paper test of presentation](../../../appendix/presentation-blind-test.md) (8 Dec 2026); answered in the read rules, at a later round.* |
+No open question. *Answered:* Q-37, whether a read rule for a whole concept opens the properties another module applies to it (CONCEPT-7) — **already by D-181**: such a rule opens only the properties its module knows, its own and those of the modules it uses; a property another module adds is opened by that module's own rules ([the read rule](12-module-text-format.md#the-read-rule), rule 1). The text of [read rules](09-read-rules.md), point 2, made precise (9 Dec 2026).
 
 ### Discussion plan
 

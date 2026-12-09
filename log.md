@@ -391,6 +391,7 @@ One line per decision. The decision itself is written in the specification secti
 | Q-38 | How is an owner name made unique across the ecosystem? | Answered 9 Dec 2026, by D-312: a signed certificate of name checked at founding; an organisation unregistered for trying |
 | Q-19 | What counts as one component, what technical form the manifest takes, and what is the best way to declare and check it? | Answered 9 Dec 2026, by D-323 – D-325: a folder of crates with one door crate, one manifest per component, a checker in CI from stage 1 |
 | Q-23 | How is the outside agent's capability tested, and what counts as passing? | Answered 9 Dec 2026, by D-326, D-327: the example of each stage's capability done by real agents through MCP; no fabrication, every forbidden action refused, thresholds approved before the first run |
+| Q-37 | Does a read rule for a whole concept open the properties another module applies to it? | Answered 9 Dec 2026, already by D-181 (the read rule, rule 1): only the properties its module knows; a property another module adds is opened by that module's own rules |
 
 ## Settled — do not revisit
 
@@ -539,3 +540,4 @@ Corrections made during the discussion.
 - **9 Dec 2026** — §6, part D: Fareza agreed the outside agent's test (D-326) and what counts as passing (D-327); Q-23 answered; D-321, stage 8, the rules of every stage, and §1 criterion 8 aligned. **Part D done.** Next: part E, operations.
 - **9 Dec 2026** — §6, part E: Fareza agreed security releases (D-328), the review of an update of a library (D-329), backups off the machine (D-330), notices to the operator (D-331), and a second person in sealed custody (D-332); the change control's path for libraries, D-238's list in §4, the root key in §5, and explore: running aligned; the note from D-309 removed. **Part E done.** Next: part F, handing over to implementation.
 - **9 Dec 2026** — §6, part F: Fareza agreed a clean edition made in place before the closing (D-333), the specification public and referred to at a locked version (D-334), and the environment of Claude Code written in stage 0 (D-335); stage 0 widened; the note on a clean edition removed. **Part F done.** Next: Q-37 in C2, then the clean edition, then the closing.
+- **9 Dec 2026** — Q-37 found already answered by D-181, rule 1 of the read rule's card; the text of C2's read rules, point 2, made precise; C2 has no open question. **No open question remains in the specification.** Next: the clean edition (D-333), then the closing.
