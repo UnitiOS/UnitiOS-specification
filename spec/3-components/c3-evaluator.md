@@ -30,7 +30,7 @@
 | # | Discipline | Note |
 |---|---|---|
 | 1 | **The one place where formulas run.** Other components ask; none computes on its own | A lesson of the PoC: two judges end in disagreement (D-52). C4 does not compute (D-92) |
-| 2 | **Meaning only in the evaluator.** The kernel and the database only find and filter facts as written. Whatever needs a rule, a conversion of units, or a computed value is computed here | The kernel says which facts hold; the evaluator what they mean (D-37). Which filters the kernel may run is set in the joint session on storage and speed |
+| 2 | **Meaning only in the evaluator.** The kernel and the database only find and filter facts as written. Whatever needs a rule, a conversion of units, or a computed value is computed here | The kernel says which facts hold; the evaluator what they mean (D-37). The kernel filters only the facts in force at (*T*, *R*) and values as written — no rule, no conversion of units — and hands several properties sorted per entity; the evaluator joins and computes (D-148, D-155; [C1 door 3](c1-kernel/04-doors.md)) |
 | 3 | **Only reads.** Never records a fact; its results are not facts; a projection may be dropped at any time | I-A3; CALC-16; CALC-45..47 |
 | 4 | **Always the same.** A result depends only on the facts, the module set, parameters, *T*, and *R*. No "now", no randomness, nothing from outside, no call to an AI model | I-A4, I-A5; CALC-14, CALC-15 |
 | 5 | **One reading of the language.** A relaxing of a later version of the standard is read by the version the content was written for — a module's by its form versions, the kernel's by System (D-233, [§4](../4-cross-cutting.md#the-versions-of-the-module-text-format)). Reads only the compiler's intermediate representation, never interprets rules on its own; may compute in any way if the result is exactly the same, measured against the conformance cases and the reference calculator | D-64; CALC-19 |
@@ -38,7 +38,7 @@
 | 7 | **Honest.** Empty or not computable, with a reason, never a guess; an estimate is not a computed value but a fact with an actor and an approver | CALC-28..30; D-15 |
 | 8 | **What judges or acts comes only from frozen rules.** Constraints, conditions of reactions, and read rules are frozen and proved by examples; a free question only answers | The read gate judges a free question **before** it is computed, and it reads only details the asker may read (D-101, point 5) — in two layers: before computing and, before anything is released, on what was really read (D-107) |
 
-**The direction of speed.** The evaluator is fast because it **keeps results ready and updates them step by step**, per action — not because of where the arithmetic runs. Computing outside the database does not make it faster by itself: data must still be brought to it. The numbers are measured in the joint session on storage and speed (D-49, D-91), including a scale that does not fit in memory (the large insurer).
+**The direction of speed.** The evaluator is fast because it **keeps results ready and updates them step by step**, per action — not because of where the arithmetic runs. Computing outside the database does not make it faster by itself: data must still be brought to it. Measured at Nusantara's volume (D-147, D-148, D-150); the insurer's scale, which does not fit in memory, is an open risk measured in the load test of the whole system ([§6](../6-implementation.md#testing), D-124).
 
 *(D-148)* **Who computes: the evaluator in memory, alone.** Rules are never translated into SQL or into another engine's language, also for heavy reports: one reader of the rule language. Heavy reports read the two-range cards (D-147) and are computed by the evaluator in batches. Measured in the joint session: about 3.4 ms a policy against about 1 ms assumed (D-117), while one simple rule runs at about 9 million evaluations a second per core (D-129) — the cost lies in how the evaluator handles data, so making it faster is work for implementation. Reports asked again and again use **summaries kept ready** (D-117), the step that comes after the cards by failure criterion 5 ([§6](../6-implementation.md#targets-and-failure-criteria)). Nusantara's heavy report keeps its target of 10 seconds; reading the cards alone took 15 – 20 seconds a time, so it is reachable only with summaries kept ready. **An open risk with a trigger:** measured again in the load test of the whole system ([§6](../6-implementation.md#testing), stage 3).
 
@@ -86,7 +86,7 @@ A free question is **only an answer**: never used by a constraint, a reaction, o
 | 5 | Clinic | A critical lab result sent to the doctor on duty | ✓ Content and recipient computed by the evaluator; the content filtered by C12 by the recipient's read rules (D-80, case 3) |
 | 6 | Studio | The quality rule "every setting has sensible bounds" (D-79) | ✓ Computed over the meta view. *Found:* **a second source** — facts about modules come from the graph, not from the kernel |
 | 7 | School | A teacher's agent asks the average grade per class, with no formula in any module | ✓ With discipline 8: the teacher may read only the grades of their own class, so the averages of other classes are refused, not summarised |
-| 8 | Insurance | A policy's cap read by every claim, at scale | ✓ In principle: the cap kept ready and updated per claim. The numbers in the joint session |
+| 8 | Insurance | A policy's cap read by every claim, at scale | ✓ In principle: the cap kept ready and updated per claim. The numbers in the load test of the whole system ([§6](../6-implementation.md#testing)) |
 
 ### The questions that can be asked
 
@@ -210,7 +210,7 @@ A table has **one head** — *T*, *R*, the module set, and the kernel (D-108) �
 | **New facts** | What judges or acts — the write gate, reactions, read rules — **always reads the latest state**. People and agents may be served a kept result, marked "computed as of position *X*; *n* relevant new facts since" — **relevant** by the dependency index (D-73), not every new fact, or the mark would always show |
 | **The module set** | A kept result of another module set **is never served** — prototype 2's stock table that kept showing an old number, silently, after a module swap (`PoC/P2.md` §6.1) |
 
-The default for people and agents: **the latest state when it is cheap; otherwise a kept result, marked**. What is cheap, and the number of "too costly", are set in implementation, in the load test (D-91, D-155). An answer at an *R* already past is never stale (`form/06` §2.15); the exception is redaction **[provisional]**: a kept result that used a redacted value is discarded.
+The default for people and agents: **the latest state when it is cheap; otherwise a kept result, marked**. What is cheap, and the number of "too costly", are set in implementation, in the load test (D-91, D-155). An answer at an *R* already past is never stale (`form/06` §2.15); the exception is redaction: a kept result that used a redacted value is discarded (provisional in the standard, `form/06` §2.15; decided for the system, D-55, D-109), and a redacted value reads as "redacted" at every *R* (D-231).
 
 **The standard's gaps left in the reference calculator** (`../../../uniti-standard/reference/README.md`, Findings): almost all are decided in the standard. What is left belongs elsewhere, or here:
 
@@ -522,7 +522,7 @@ The content of an outgoing message and "does it still hold" are asked by C12, si
 
 Door 9 is withdrawn: the evaluator follows the kernel's stream itself, redactions included; the number is not reused (D-109). Not a door of the evaluator: an agent's attempts in a scenario go through C4 (D-105).
 
-5. **What the load shows** (assumptions from the reference loads, [§6](../6-implementation.md#testing); measured in the joint session on storage and speed, D-91):
+5. **What the load shows** (assumptions from the reference loads, [§6](../6-implementation.md#testing); measured in the load test of the whole system, D-124):
 
 | Point | Rule |
 |---|---|
@@ -533,7 +533,7 @@ Door 9 is withdrawn: the evaluator follows the kernel's stream itself, redaction
 | **A bulk mode for migration** | Values read by constraints are still updated per action; the others are built at the end (the duty "a bulk mode" in [§2, Components](../2-architecture.md#components)) |
 | **Questions a day** | The [reference loads](../6-implementation.md#reference-loads) (D-114): for the insurer about 3 million reads a day at the base, about 10 million at the stress, agents included; the cost of layer 2 has its failure criterion (D-115, [§6](../6-implementation.md#targets-and-failure-criteria), criterion 6) |
 
-6. **Handed to others:** the evaluator reports **a fault of the system** — a kept value that differs from computing again (D-103, D-106), a frozen rule it cannot finish (D-102) — and who receives it belongs to §4, observability. The list of conditions of reactions that cannot be computed (D-104) is kept by the evaluator, as a reading of the timelines of conditions (D-109, [knowing what changed](#knowing-what-changed), point 7).
+6. **Handed to others:** the evaluator reports **a fault of the system** — a kept value that differs from computing again (D-103, D-106), a frozen rule it cannot finish (D-102) — it is written in the technical log with its component and request, an alarm to the operator over a threshold (D-238, point 4); its answer, `system_error`, carries the request's number and is not on "my list" (D-240, point 4). The list of conditions of reactions that cannot be computed (D-104) is kept by the evaluator, as a reading of the timelines of conditions (D-109, [knowing what changed](#knowing-what-changed), point 7).
 
 **Tested on eight cases**, chosen before the test:
 
@@ -640,7 +640,7 @@ A payment changes the timeline. The passing of time changes nothing in it: the c
 | Keeping and following | Following the order of actions; updating kept values, timelines of conditions, and the dependencies of the data ([what is kept ready](#what-is-kept-ready) and this section) |
 | Answering | The doors ([the evaluator's doors](#the-evaluators-doors) and this section) |
 
-A division of the work inside one component, not new components. How it is built belongs to §5 and the joint session on storage and speed.
+A division of the work inside one component, not new components. How it is built belongs to [§5](../5-technology.md) (D-151); its inside is left to the coding agents (D-293).
 
 **Tested on seven cases:**
 
