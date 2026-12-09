@@ -10,7 +10,7 @@ The specification of the component, one file per part, in reading order; a part 
 
 | File | Sections |
 |---|---|
-| [`01-concept.md`](01-concept.md) | [Concept and boundaries](01-concept.md#concept-and-boundaries); [Two paths](01-concept.md#two-paths); [The four roles of a document as mechanisms](01-concept.md#the-four-roles-of-a-document-as-mechanisms) |
+| [`01-concept.md`](01-concept.md) | [Concept and boundaries](01-concept.md#concept-and-boundaries); [Two paths](01-concept.md#two-paths); [The four roles of a document as mechanisms](01-concept.md#the-four-roles-of-a-document-as-mechanisms); [Its doors](01-concept.md#its-doors) |
 | [`02-form-of-a-view.md`](02-form-of-a-view.md) | [The inventory](02-form-of-a-view.md#the-inventory); [Page patterns and their regions](02-form-of-a-view.md#page-patterns-and-their-regions); [Pointing and conditions](02-form-of-a-view.md#pointing-and-conditions); [Addresses of parts and extending](02-form-of-a-view.md#addresses-of-parts-and-extending); [The written form and its proof](02-form-of-a-view.md#the-written-form-and-its-proof) |
 | [`03-text.md`](03-text.md) | [The inventory](03-text.md#the-inventory); [Formatted text](03-text.md#formatted-text); [The clause](03-text.md#the-clause); [A rule and its clause](03-text.md#a-rule-and-its-clause); [Import and proof](03-text.md#import-and-proof) |
 | [`04-generated-base.md`](04-generated-base.md) | [The generated base](04-generated-base.md#the-generated-base) |

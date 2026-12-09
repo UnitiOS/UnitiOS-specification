@@ -452,7 +452,7 @@ Every step names its component. *(D-157)* The paths are tested on paper across t
 | 7 | C4 | Checks the proof of approval (D-21) |
 | 8 | C4, C1 | The action takes its place in the order and **its recorded time**; checked again if an action before it touched what it read (D-97), asked of C3 (D-109); C1 stores all facts at once, or the rejection record |
 | 9 | C3 | Follows the kernel's stream: updates kept values and the timelines of the conditions of reactions (*changed by D-109*; before, C9) |
-| 10 | C6 | Answers: accepted, or rejected with its reasons, filtered by C12 (D-98) |
+| 10 | C6 | Answers: accepted, or rejected with its reasons, filtered by C12 (D-98) — its door 4 ([C12](3-components/c12-read-gate.md#its-doors)) |
 
 - **The write gate gives the recorded time** when the action takes its place in the order, and the recorded time never goes back compared with the action before it. Actions are checked in the order they are recorded (`form/06` §2.12).
 
@@ -500,7 +500,7 @@ Preparation (C10, C3, C6) → the cut, one fact in the order of C4 → clean-up 
 | # | Component | What happens |
 |---|---|---|
 | 1 | C4 | A decision to send is recorded — by a reaction (path 3), or as an approved proposal for a message that needs judgement (D-27) |
-| 2 | C11, C12 | For the decision, C11 asks C12 for the content. C12 asks C3 for the content and the recipient, **computed at the position of the decision** as a frozen rule — never cut (D-102, D-107) — and judges it **with the recipient as reader** ([C2 read rules](3-components/c2-model-store/09-read-rules.md#read-rules), point 5). A part closed to the recipient: **nothing is released** |
+| 2 | C11, C12 | For the decision, C11 asks C12 twice — *D-354:* the recipient and address (door 10), then the content (door 11) ([C12](3-components/c12-read-gate.md#its-doors)). C12 asks C3 for the content and the recipient, **computed at the position of the decision** as a frozen rule — never cut (D-102, D-107) — and judges it **with the recipient as reader** ([C2 read rules](3-components/c2-model-store/09-read-rules.md#read-rules), point 5). A part closed to the recipient: **nothing is released** |
 | 3 | C11 | Fills the fields of the mapping; sends exactly once (*made precise by D-208:* never twice where the recipient cannot tell), the identity of the decision fact as key (D-22); retries; refuses an effect from a scenario; uses only secrets registered for its kernel's kind (D-57) |
 | 4 | C4 | The result is recorded: sent, failed after giving up — *D-215:* or failed, a destination refused —, *D-208:* outcome unknown, or **closed, since a part is closed to its recipient** (D-226), or **not sent** — *D-210:* since a field is not computable, or there is no address; *D-213:* or cancelled at the ceiling, or a test kernel's address not on its list; *D-215:* the first reason met, in a fixed order ([C11, the outgoing mapping](3-components/c11-doors-out.md#the-outgoing-mapping-and-its-content)) — and then the responsible person is told (D-26) |
 | 5 | C6 | An answer from outside comes in as every message from outside does, through an incoming mapping, and goes to C4 as facts in (D-27, D-81) |
@@ -513,10 +513,10 @@ Preparation (C10, C3, C6) → the cut, one fact in the order of C4 → clean-up 
 
 | # | Component | What happens |
 |---|---|---|
-| 1 | C6 | A request for a page — the view's address, parameters, (*T*, *R*) — from the web shell or through MCP Apps |
+| 1 | C6 | A request for a page — the view's address, parameters, (*T*, *R*) — from the web shell or through MCP Apps, to C13's door 1 ([C13](3-components/c13-presentation/01-concept.md#its-doors)) |
 | 2 | C7 | The reader is recognised |
 | 3 | C13 | Chooses the view — the application's navigation, view modules, the reader's preferences — reading the structure of views from C2 |
-| 4 | C12, C3 | Every content is asked **as the reader**; **a condition for showing is judged as a free question**; closed parts come back "closed to you" |
+| 4 | C12, C3 | Every content is asked **as the reader** — the read gate's door 1 ([C12](3-components/c12-read-gate.md#its-doors)); **a condition for showing is judged as a free question**; closed parts come back "closed to you" |
 | 5 | C13 | Composes the page description, the locked signals always in it |
 | 6 | C6, C14 | Answers; the channel renders |
 
@@ -525,9 +525,9 @@ Preparation (C10, C3, C6) → the cut, one fact in the order of C4 → clean-up 
 | # | Component | What happens |
 |---|---|---|
 | 1 | C4 | The action "issue" is recorded — the view and its version, parameters, the position (*T*, *R*), fields of prose — by a person after a preview (path 7), or by a reaction (path 3) |
-| 2 | C13, C12, C3 | The content is computed **at the position of the decision**, as a frozen rule, never cut (D-102, D-107), and released by C12 — *D-273:* **as the recipient**, as for a message out; with none, the issuer; for a reaction with none, its responsible person; a part closed, not issued ([C13](3-components/c13-presentation/07-documents-issued.md#the-action-issue-and-its-reader)) |
+| 2 | C13, C12, C3 | *D-354:* C13 reads the action through C3's door 13, as the doors out read a decision to send, and asks C12's door 12 for the content ([C13](3-components/c13-presentation/01-concept.md#its-doors), door 2; [C12](3-components/c12-read-gate.md#its-doors)). The content is computed **at the position of the decision**, as a frozen rule, never cut (D-102, D-107), and released by C12 — *D-273:* **as the recipient**, as for a message out; with none, the issuer; for a reaction with none, its responsible person; a part closed, not issued ([C13](3-components/c13-presentation/07-documents-issued.md#the-action-issue-and-its-reader)) |
 | 3 | C13 | Renders the file and computes its fingerprint |
-| 4 | C4 | **A fact of result** attaches the file to the decision; **the legal copy is the file whose fingerprint is recorded** (D-249). *D-298:* or the result **"not issued"**, naming the parts closed, never their values — as a message out not sent (path 6) |
+| 4 | C13, C1, C4 | *D-354:* C13 stores the file through C1's door 7 and submits **a fact of result** through C4, which attaches the file to the decision; **the legal copy is the file whose fingerprint is recorded** (D-249). *D-298:* or the result **"not issued"**, naming the parts closed, never their values — as a message out not sent (path 6) |
 
 Writing from the shell is path 1; an approval leads to identity's confirmation page (D-173).
 

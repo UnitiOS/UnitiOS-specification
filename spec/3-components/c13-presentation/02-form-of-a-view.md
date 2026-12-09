@@ -70,7 +70,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 - **Components are code, views are content.** "No code" means an organisation ships no code of its own, and **the catalogue of components is the boundary of security and quality**: a view arranges anything and injects nothing. So **the vocabulary grows centrally, open to proposals** — the community proposes components through Community OS; Uniti takes them into the next version of the shell — as the operations of formulas grow through versions of the standard.
 - **One rule for every module.** The views of the birth package and of the base modules — the Studio among them — and of Community OS are **ordinary view modules in the same form**, made by their owners. **What is particular in them comes from components designed centrally** — a map of relations, a graph of modules, an editor of drafts, a comparison of versions — which every organisation may then use: a map of relations serves Community OS's graph of modules as it serves an organisation mapping its supply chain. *Not chosen:* screens of their own written as code in the shell — two ways of making views, built-in screens no organisation could extend, and the Studio, decided as content (D-66), turned into code. **The only exceptions stay those decided:** identity's pages (D-173) and the operator's console.
 
-**The frame, locked by the shell on every page:** the title, the control of time ("as we knew it on …"), the locked signals, notices, navigation. A view fills only **the regions inside the frame**.
+**The frame, locked by the shell on every page:** the title, the control of time ("as we knew it on …"), the locked signals, notices, navigation — *D-354:* the navigation comes with every page ([its doors](01-concept.md#its-doors), door 1). A view fills only **the regions inside the frame**.
 
 **Nine page patterns** — a closed list:
 
@@ -155,7 +155,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 | Hole | Answer |
 |---|---|
 | **4. A label changed in a view** | Allowed for its context; the card's label and definition always open |
-| **5. A view's default time** | A relative time from a closed list, resolved by the door in the organisation's time zone, shown as the page's *T* |
+| **5. A view's default time** | A relative time from a closed list, resolved by the door in the organisation's time zone — *D-354:* door 1 of [its doors](01-concept.md#its-doors), as part of composing —, shown as the page's *T* |
 | **6. The first values of a form** | From the closed list of sources; a proposal the person may change |
 | **7. "Me"** | The reader, `{"op": "reader"}`, as read rules and named readings already have it |
 | **8. The language of a view's own text** | By language, as a card's labels; formatted help text in part C — *D-259* |
@@ -304,7 +304,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 
 - **It states structure only:** which rows appear; which parts are shown, not shown, closed, or not computable; the first values of a form. **Never a computed value** — values are proved by the examples of logic modules, so a view's proof does not break when a formula changes.
 - **A part closed always states why**, as in `sees` (D-181): closed for another reason than the author meant, the example fails.
-- **The visual layer is not written:** the same example is rendered through "show a page" (part B, agreed shape).
+- **The visual layer is not written:** the same example is rendered through "show a page" (part B, agreed shape) — door 4 of [its doors](01-concept.md#its-doors); checked through door 5.
 - **Required where a view holds logic:** **a view with a condition for showing has at least one example `shows`**, since the condition is the one formula a view may hold (D-253). Elsewhere an example is not required; **a view no example shows is a measure of health** in the Studio, as a read rule no example sees ([the read rule](../c2-model-store/12-module-text-format.md#the-read-rule)); a condition no example covers is advised.
 
 **The numbered checks** — *moved at the closing (D-287)* to [the module text format](../c2-model-store/12-module-text-format.md#the-checks-of-the-format), one fact in one place.
