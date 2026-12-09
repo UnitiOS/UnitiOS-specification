@@ -161,7 +161,7 @@ Root question: **when something does not succeed, what does whoever caused it le
 
 | # | Family | For example | Kept in | Told |
 |---|---|---|---|---|
-| 1 | A refusal at the door — mechanism ([C6](3-components/c6-doors-in.md#concept-and-boundaries), [C7](3-components/c7-identity.md)) | Not recognised, a rate limit, a size, not readable; a request key used again with other content | The technical log only | The caller — HTTP 401, 429, 413, 400 |
+| 1 | A refusal at the door — mechanism ([C6](3-components/c6-doors-in.md#concept-and-boundaries), [C7](3-components/c7-identity.md)) | Not recognised, a rate limit, a size, not readable; a request key used again with other content | The technical log only | The caller — HTTP 401, 429, 413, 400, 409 |
 | 2 | A rejection by the write gate ([C4](3-components/c4-write-gate.md#rejections-answers-and-doors)) | A constraint failed; a fact's form wrong; a fence | A rejection record | The writer, with every reason, filtered by the read gate |
 | 3 | The gate's other answers ([C4](3-components/c4-write-gate.md#rejections-answers-and-doors)) | The first result for this key; not tried | Nothing new | The writer |
 | 4 | A fault of the system ([C3](3-components/c3-evaluator.md), [C4](3-components/c4-write-gate.md#rejections-answers-and-doors)) | A frozen rule not finished; a kept value differing from computing again | Nothing | The writer: "a system error, send again"; **who else is told — part E, observability** |
