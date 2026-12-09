@@ -71,13 +71,14 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Identity across organisations | [§2](spec/2-architecture.md#identity-across-organisations) |
 | Migration | [§2](spec/2-architecture.md#migration) |
 | Request keys, rejection records, projections, the simulated clock | [§2](spec/2-architecture.md#smaller-boundary-decisions) |
-| Handing over to implementation: the clean edition, how the repository of implementation reaches the specification, the environment of Claude Code | [§6](spec/6-implementation.md#handing-over-to-implementation) |
+| Handing over to implementation: the clean edition, presenting to outside readers (D-337), how the repository of implementation reaches the specification, the environment of Claude Code | [§6](spec/6-implementation.md#handing-over-to-implementation) |
 | Operations: security releases, the review of libraries, backups off the machine, notices to the operator, a second person | [§6](spec/6-implementation.md#operations) |
 | The outside agent's test: what is judged, how it runs, what counts as passing | [§6](spec/6-implementation.md#the-outside-agents-test) |
 | Component declarations (manifests): one component a folder of crates with one door crate, the manifest, the checker in CI | [§2](spec/2-architecture.md#component-declarations); [§6](spec/6-implementation.md#component-manifests) |
 | Testing; the system's conformance suite — its forms tested to the same bar as the standard's; speed and load; looser rules for the joint session; the checks made, kept as a reference | [§6](spec/6-implementation.md#testing); [`test/`](test/README.md) |
 | The four reference loads; targets and failure criteria | [§6](spec/6-implementation.md#reference-loads) |
 | Implementation, step 7: the discussion plan — the frame, the stages, the component manifests, the outside agent's test, operations, handing over, and a closing | [§6](spec/6-implementation.md#discussion-plan) |
+| The order of preparing — accounts, keys, domains (D-338) | [§6](spec/6-implementation.md#stages) |
 | The frame of implementation: two environments, four phases; the point of freezing the format of the data and its gates | [§6](spec/6-implementation.md#the-frame-of-implementation) |
 | The stages: cut by capability as vertical slices; the core of v1 every stage before freezing; the eight stages, their scope and exit, the rules for every stage | [§6](spec/6-implementation.md#stages) |
 | The maintainer's handbook: after implementation, from the system that runs; records of what cannot be made again, made when it is made | [§6](spec/6-implementation.md#the-maintainers-handbook) |

@@ -268,6 +268,17 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 - Whatever cannot be made again is recorded on its sheet when made (D-315).
 - *Where each matter decided at implementation is taken:* the column "Stage" of [its list](#notes).
 
+*(D-338)* **The order of preparing**, so that the trial credit of the cloud, lost 90 days after signing up ([explore: running](../explore/running.md)), is spent on building:
+
+| When | What |
+|---|---|
+| **Before stage 0, during the closing** | The two hardware security keys ordered; Google for Startups applied for; the lasting domain checked, and bought if Fareza chooses, to keep the name — used from phase 3 |
+| **The start of stage 0** | The repository of implementation, the rule of merging, minimal CI; the repository of the specification public, its content checked first (D-334); the environment of Claude Code (D-335); the root key and CI's working key with their sheet (D-315); a temporary domain |
+| **The end of stage 0** | **Only then the account of the cloud**: a budget alert, one VM from the recipe of installation — **the recipe tried on a local machine first** |
+| **Pushed and used** | Code pushed from the first day of stage 0, every merge a signed build; **the preview used from the end of stage 1** (phase 1), by invitation |
+
+*Stated openly:* stages 1 – 8 will outlast 90 days; the recipe makes moving to a small rented server, or to startup credits, a matter of hours. The preview and production keep **two domains**, so that their passkeys stay apart.
+
 ### Component manifests
 
 *(D-323)* Root question: **must the code follow the specification's components, or is that split only for people?** **At the level of components, yes; inside one, no.** The guarantees of the system rest on the boundaries between components — only the write gate writes facts, only the read gate lets meaning out, doors carry and never judge (I-B2, I-B4) — so the code keeps them; inside a component the coding agents split as they judge best (D-293).
@@ -388,6 +399,18 @@ Root question: **how do the coding agents read a specification of about 227,000 
 | **Practice of coding** | Short files; one crate, one purpose; each crate explained, with a link to its part of the specification; tests beside the code; codes of errors from [the catalogue](4-cross-cutting.md#the-catalogue-of-codes); the technical log as [§4](4-cross-cutting.md#what-the-operator-sees); strict formatting and lints; no unchecked code without a reason |
 | **Hooks** | Formatting, checks, and the checker of manifests run by themselves |
 | **Agents of their own** | The reviewer of an update of a library (D-329); the runner of the outside agent's test (D-326); the writer of findings into the specification |
+
+*(D-337)* **Fit for coding agents and for readers outside.** The coding agents are its main users; others will read it to follow Uniti's progress or to understand it. **One specification with two ways in** — what helps a person understand also helps an agent choose what to read:
+
+| Part | Holds |
+|---|---|
+| **The README as the front door** | Uniti in plain words; one diagram of the components; the status of the specification; a link to the progress of implementation; **two ways of reading** — for people and for agents |
+| **"In short" at the head of every file** | Three to five sentences: what the file holds and its main decisions — written with the cleaning of each file |
+| **A few diagrams in Mermaid** | The components and the crossings; the main paths; the stages — shown as pictures by the repository's host, read as text by agents |
+| **The folders of background labelled** | `log.md`, `explore/`, `appendix/`, `test/` marked as background, not specification |
+| **The progress of implementation** | Kept in one place, the README of the repository of implementation; the specification links to it |
+
+The README and the diagrams are made after the cleaning, before the closing. *Not chosen now:* a site of documentation apart — the Markdown on the repository's host suffices; a site can be added later without changing the content.
 
 ### The maintainer's handbook
 
