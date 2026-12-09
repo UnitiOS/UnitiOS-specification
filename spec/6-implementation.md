@@ -371,6 +371,8 @@ Root question: **how do the coding agents read a specification of about 227,000 
 | **When** | **Before the closing**, so that its blind paper test reads the clean edition and shows that cleaning changed no meaning |
 | *Not chosen* | An edition apart for the agents — two copies that would part; the text left as it is — agents reading old texts beside the new |
 
+*(D-336)* **The clean edition made precise.** **Also taken out:** the discussion plans of every file and their comparisons with the plan — the history of the work, not the behaviour of the system. **How it is made:** a pilot on one file by Claude ([C7](3-components/c7-identity.md)), seen by Fareza so that the rules are fixed; then **one agent per file**, by the same rules; **checked by a machine per file** — the numbers of decisions and questions and the rule IDs of the standard equal before and after, save those inside struck texts, which are reported; the links whole — and every difference read by Claude.
+
 *(D-334)* **How the repository of implementation reaches the specification.**
 
 - **The specification and the standard are referred to from the repository of implementation at a locked version**; every change of the code names the version of the specification it implements.
