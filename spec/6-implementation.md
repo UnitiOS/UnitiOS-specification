@@ -241,6 +241,7 @@ Proposed during the discussion, not decided:
   | The heuristics of the generated base — default order and labels | C13 part D | A prototype |
   | The targets of speed for a view | C13 part I | A measure |
   | The details of interaction and the visual design | C13 part J | A prototype, judged by Fareza by looking |
+  | Whether a document issued must also be PDF/UA, and how, with PDF/A | [§5](5-technology.md#specification) (D-302) | What the law asks of accessible documents; what Typst supports then |
 
   **So change control is decided early:** after C13 and before the paper test across the main paths (step 5a), not with the stages at the end — *decided, D-292, D-293:* see [change control](#change-control).
 - **The environment of Claude Code for implementation** (Fareza, 6 Dec 2026): its `CLAUDE.md`, the skills needed, the repository, and the rest that implementation needs — set up in this section. *Why:* so that implementation runs smoothly, with little further discussion, since the specification is mature (the reason Fareza gave for completing the specification before building).

@@ -14,7 +14,7 @@ What is decided of the web shell stays where it was decided — [§1 The shell](
 
 ## Open
 
-**Its design is part J of [C13's discussion plan](c13-presentation/README.md#discussion-plan)** — *decided by D-282 and D-283* ([the design system](c13-presentation/10-design-system.md#the-design-system)): the vocabulary of v1 and how each component behaves, the locked signals, the patterns of interaction, **WCAG 2.2 AA**, every pattern usable in a phone's browser. **Still open:** the visual design and the details of interaction, made through a prototype in [`test/`](../../test/README.md) and approved by Fareza by looking, before implementation. Its technology in the browser: [§5](../5-technology.md), step 6 of the order of work.
+**Its design is part J of [C13's discussion plan](c13-presentation/README.md#discussion-plan)** — *decided by D-282 and D-283* ([the design system](c13-presentation/10-design-system.md#the-design-system)): the vocabulary of v1 and how each component behaves, the locked signals, the patterns of interaction, **WCAG 2.2 AA**, every pattern usable in a phone's browser. **Still open:** the visual design and the details of interaction, made through a prototype in [`test/`](../../test/README.md) and approved by Fareza by looking, before implementation. Its technology in the browser: [§5](../5-technology.md#specification), step 6 of the order of work — *decided by D-301:* TypeScript and React, with React Aria.
 
 ## Notes
 

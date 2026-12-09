@@ -1,6 +1,6 @@
 # §5 — Technology
 
-**Status: In discussion.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127); **the stack of v1** (D-151). *D-156:* what the PoC leaves. *Step 6, 9 Dec 2026:* v1 open source under Apache-2.0 (D-299); the passkey library and the narrow exception to the first filter (D-300).
+**Status: In discussion.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127); **the stack of v1** (D-151). *D-156:* what the PoC leaves. *Step 6, 9 Dec 2026:* v1 open source under Apache-2.0 (D-299); the passkey library and the narrow exception to the first filter (D-300); the web shell in TypeScript and React (D-301); a document issued as PDF/A, made by Typst on the server (D-302).
 
 ## Specification
 
@@ -66,6 +66,22 @@
 | **Not chosen** | Writing the check of a passkey signature ourselves — against "no cryptography of our own" (D-222): mistakes live in the checks of the protocol, not only in the primitives. `passki`, under Apache-2.0 — young (version 0.3), resting on one small maintainer, against the first filter, in code of security |
 | **The rule it adds** | **A narrow exception to the first filter** (D-120): a licence that binds only its own files, for a library used unmodified, with no permissive library of the same maturity, its reason recorded in the list of libraries (part C) |
 
+*(D-301)* **The web shell in the browser: TypeScript and React**, with **React Aria** (Adobe, Apache-2.0) for the behaviour of components — the keyboard, screen readers, the patterns of ARIA. Decided in part B of step 6.
+
+| | |
+|---|---|
+| **Why** | The promises already made: WCAG 2.2 AA, the keyboard first, every pattern usable in a phone's browser (D-282, D-283) — the only choice with a mature base for them. The same renderer runs inside MCP Apps, an HTML document in a sandboxed frame ([C13 channels](3-components/c13-presentation/09-channels.md#channels)). The tools coding agents know best |
+| **Not chosen** | Rust compiled for the browser (WebAssembly) — one language for the whole system, but its libraries of accessibility not mature; HTML from the server with little JavaScript — the simplest, but MCP Apps need the renderer inside the frame, and the editor of formatted text and the charts need JavaScript anyway |
+| **Accepted openly** | Two languages and two sets of tools — Rust on the server, TypeScript in the browser — joined only through the doors (I-B5). The ecosystem of npm open to attacks on the supply chain: guarded by the principles of libraries (D-222), its tools chosen in part C |
+
+*(D-302)* **The file of a document issued: PDF/A**, the ISO standard for archiving, **made on the server by Typst** (Apache-2.0) used as a Rust library — **a second renderer, of the pattern "a document" only**, not the shell's renderer used again. Decided in part B of step 6.
+
+| | |
+|---|---|
+| **Why** | The legal copy is kept for years — tax invoices ten; PDF/A is made for that. One Rust program, no browser on the server. The promise is the same content, not the same pixels (D-272, point 3), so the second renderer may differ in look; it renders one pattern of a closed vocabulary, so it stays small |
+| **Not chosen** | A headless browser printing the shell's page — the look exactly the screen's, but a whole browser run on the server, against "as little reliance on outside systems as possible", heavy on an organisation's own servers, and no PDF/A; a file of HTML as the legal copy — the easiest, but no standard of archiving, printed differently by each reader |
+| **Accepted openly** | Typst rests mostly on one small company, against the first filter's "nothing rests on one small vendor" (D-120): taken since it is mature with a large community, a failure touches the look of documents, not security, and it is used behind one boundary, replaceable. Typst does not yet make PDF/A and PDF/UA (the standard of an accessible PDF) at once (checked 9 Dec 2026); its PDF is tagged by default — **PDF/UA checked again at implementation**, if the law asks for accessible documents ([§6](6-implementation.md#notes)) |
+
 *(D-234)* **Releases** numbered in three parts — fixes, additions, and a first part kept for a removal the system never makes; signed (D-222); what a release may change: [§4](4-cross-cutting.md#the-versions-of-the-system).
 
 *(D-238)* **Watching the installation needs no outside system**: alarms by e-mail from the system itself, a status page or command; **an endpoint of metrics in an open standard format is a choice** for operators with their own tools, never a dependence ([§4](4-cross-cutting.md#what-the-operator-sees)).
@@ -85,7 +101,7 @@ Agreed by Fareza on 9 Dec 2026, as step 6 of the order of work. One part at a ti
 | Part | Main question | Taken from |
 |---|---|---|
 | **A. Licences** | Is v1 open source — now with a cost of CI? Is the passkey library's licence accepted, or the check of a signature written on permissive libraries? — **decided (D-299, D-300); part A done**; see [Specification](#specification) | Q-33; Q-36; [explore: running](../explore/running.md) |
-| **B. The shell and documents** | The technology of the web shell in the browser, which no section has decided; the format of the file of a document issued; whether the shell's renderer is used again on the server | [C14](3-components/c14-web-shell.md); [C13 documents issued](3-components/c13-presentation/07-documents-issued.md); the note from D-252 |
+| **B. The shell and documents** | The technology of the web shell in the browser, which no section has decided; the format of the file of a document issued; whether the shell's renderer is used again on the server — **decided (D-301, D-302); part B done**; see [Specification](#specification) | [C14](3-components/c14-web-shell.md); [C13 documents issued](3-components/c13-presentation/07-documents-issued.md); the note from D-252 |
 | **C. Code of others and keys** | The list of direct libraries; the tools that lock versions, copy sources, and check advisories; how releases are signed; how the key that signs community modules is kept | The note from D-222; [§4, the authenticity of module packages](4-cross-cutting.md#the-authenticity-of-module-packages) (D-218) |
 | **D. Running** | Where v1 runs — a plain machine, the cloud as rented servers, free static hosting for the front page and documentation only; the tools of CI; the store of files allowing a holder other than an action | [explore: running](../explore/running.md); the note from D-284 |
 | **Closing** | A blind paper test and a consistency check | — |
@@ -95,7 +111,6 @@ Agreed by Fareza on 9 Dec 2026, as step 6 of the order of work. One part at a ti
 ## Notes
 
 - *From §4, D-222* ([libraries](4-cross-cutting.md#code-of-others--libraries)): chosen here — the list of direct libraries, the tools that lock versions, copy sources, and check advisories, and how the system's releases are signed.
-- *From C13, D-252* ([concept](3-components/c13-presentation/01-concept.md#concept-and-boundaries), point 3): whether the web shell's renderer in the browser is used again on the server to render the file of a document issued — one vocabulary, one visual result.
 - *From C13, D-284* ([after v1](3-components/c13-presentation/11-after-v1.md#after-v1--the-sketch-and-what-v1-guards-now), guard 3): **the store of files must allow a holder other than an action** — a space of work after v1 holds files; v1's rule of 24 hours for a file named by no action unchanged.
 - **How decisions are made here:** by analysis, from the component specifications. A short, time-boxed check in [`test/`](../test/README.md) only when a decision cannot be made otherwise (D-03).
 - **Growth, as Fareza stated on 10 Nov 2026 ("grow far"),** read by Claude and agreed: v1 starts on one server, and **no decision may block splitting across many machines later**; one kernel per organisation is already a natural cut for that.
