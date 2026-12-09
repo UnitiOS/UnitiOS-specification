@@ -241,7 +241,31 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 
 *(D-320)* **Stages cut by capability, each a vertical slice.** Every stage adds one capability of the system — Remember; Understand, Answer & Explain; Act; Notice; Learn and build; Anticipate — and **cuts through every layer**: the kernel, the gates, the evaluator, the doors of API and MCP, the shell, and agents; each layer built only as far as that capability needs. *Why:* the seams between components are found from the first stage; progress is seen and tried in the preview; every stage ends with the example of its capability from [§1](1-scope.md#when-v1-is-done), criterion 7. *Not chosen:* by component, the foundation first — tidy for coding agents, but nothing seen for long and the seams found last; by the needs of Community OS — quick to it, but the order of one case.
 
-*(D-321)* **The core of v1 is every stage, 1 – 7, before the format of the data is frozen** (D-317) and Community OS is built (phase 2). After it remain only the insurer's scale in full, the outside agent's test, and the checker of the manifests, as their parts decide. *Why:* freezing is the costliest decision; the forms are frozen only after every one has been built — presentation and documents the newest and least tried. *Not chosen:* only what Community OS uses before freezing, presentation and documents after it — Community OS sooner, but a change those forms ask of a frozen one would be a new version for ever.
+*(D-321)* **The core of v1 is every stage, 1 – 8 (D-322), before the format of the data is frozen** (D-317) and Community OS is built (phase 2). After it remain only the insurer's scale in full, the outside agent's test, and the checker of the manifests, as their parts decide. *Why:* freezing is the costliest decision; the forms are frozen only after every one has been built — presentation and documents the newest and least tried. *Not chosen:* only what Community OS uses before freezing, presentation and documents after it — Community OS sooner, but a change those forms ask of a frozen one would be a new version for ever.
+
+*(D-322)* **The stages.** Agreed by Fareza; stage 0 is phase 0, stages 1 – 8 the core of v1. Each stage builds every layer only as far as its capability needs — stage 1 already holds the parts of the evaluator, the read gate, and installing that the birth package's permissions need.
+
+| Stage | Capability | Scope | Done when |
+|---|---|---|---|
+| **0** | Preparing — phase 0 | The repository and minimal CI; **the root key and CI's working key made**, with their sheet (D-315); the server from the recipe; the front page | A server installed from nothing; a signed build installs itself on the preview |
+| **1** | **Remember** | The kernel — the journal, the value store, two times, corrections ([C1](3-components/c1-kernel/README.md)); the graph's compiler and the birth package ([C2](3-components/c2-model-store/README.md)); the write gate's stages ([C4](3-components/c4-write-gate.md)); the API and MCP generated ([C6](3-components/c6-doors-in.md)); founding — unregistered in the preview (D-312) —, invitations, passkeys, agents' login ([C7](3-components/c7-identity.md)); the shell with the generated base ([C14](3-components/c14-web-shell.md), [C13 part D](3-components/c13-presentation/04-generated-base.md)) | The standard's conformance cases with no calculation rule pass; **a person records and reads in the shell, and an agent on an outside platform reads and writes through MCP**; reading at two times |
+| **2** | **Understand, Answer & Explain** | Calculation rules and constraints at all three levels and beyond; traces and explanations; free questions and their limit of cost; yes/no questions; kept values ([C3](3-components/c3-evaluator.md)); read rules in full, both layers ([C12](3-components/c12-read-gate.md)) | **The standard's conformance at all three levels** ([§1](1-scope.md#when-v1-is-done), criterion 1); every answer carries its trace, or a reason for what cannot be computed |
+| **3** | **Act** | Approval at once, later, in advance; proposals; agents and workflows at the gate; special actions ([C4](3-components/c4-write-gate.md)); "my list"; the confirmation page ([C7](3-components/c7-identity.md#a-persons-own-door)) | An agent writes through the gate with an approver; a proposal ends in an approval |
+| **4** | **Notice** | Reactions and the clock; gathering and waking agents ([C5](3-components/c5-reactions-and-clock.md)); the doors out, HTTP and e-mail, delivering once ([C11](3-components/c11-doors-out.md)); messages from outside ([C6](3-components/c6-doors-in.md#messages-from-outside)) | Reactions fire from data and from time (criterion 4); a proposal → an approval → a reaction that continues the work; delivering once holds through a crash |
+| **5** | **Learn and build** | The module lifecycle in full — drafts, freezing, quality, installing with its reports, packages, signatures ([C10](3-components/c10-module-lifecycle.md)); certificates of name and statements of recovery (D-312, D-319); the Studio; the learning loop; the door to fetch a package | Criterion 6; an agent drafts through the Studio, a person freezes, and the change takes effect only then; a package moves between installations, checked offline |
+| **6** | **Anticipate** | A future *T*; scenario kernels; what-if; a preview with a chosen module set ([C3](3-components/c3-evaluator.md#anticipating-and-testing), [C1](3-components/c1-kernel/02-boundaries-and-life-cycle.md#kinds-of-kernel)) | Scenarios never mix with real facts |
+| **7** | **Presentation and documents** | View modules and extensions; formatted text; clauses and pointers; documents issued as PDF/A; evidence; preferences and locked signals; the design system in full; MCP Apps ([C13](3-components/c13-presentation/README.md), [C14](3-components/c14-web-shell.md)) | **Criteria 9 and 10:** the organisation's work done through the shell; a document issued and produced again exactly |
+| **8** | **Hardening and freezing** | The tests of reliability; the load test at Nusantara's size and the targets of D-243; many organisations on one server; export and relocation verified; erasure and retention; observability ([C1](3-components/c1-kernel/05-physical-form.md), [§4](4-cross-cutting.md)) | **The gates of D-317 pass → the format frozen → the core of v1 done** |
+
+**In every stage:**
+
+- CI green; the standard's conformance cases and the examples of the system's forms pass **for everything the stage built** (D-03, D-132), and the mechanical tests its components list.
+- It runs on the preview, and **Fareza tries it from its results**, not its code (D-293).
+- **The example of its capability is content only** (criterion 7), written by agents, checked by Fareza in the words of the business (D-128).
+- Findings go through [change control](#change-control); a finding parks only the part it touches.
+- The load map is measured from stage 1 (stage 3 of [testing](#testing) grows with the stages).
+- Whatever cannot be made again is recorded on its sheet when made (D-315).
+- *Where each matter decided at implementation is taken:* the column "Stage" of [its list](#notes).
 
 ### The maintainer's handbook
 
@@ -263,7 +287,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 
 Still to answer in this section:
 
-1. **Stages** — an ordered list, each with a fixed scope (the parts of the specification it implements) and exit criteria.
+1. ~~**Stages**~~ — *decided, D-320 – D-322:* see [stages](#stages).
 2. ~~**Change control during implementation**~~ — *decided, D-292, D-293:* see [change control](#change-control).
 
 *Answered in part A:* Q-38 (owner names unique across the ecosystem), opened in [C7](3-components/c7-identity.md#open) and taken here since its answer rests on the phases — by D-312 ([§2](2-architecture.md#community-oss-place-and-owner-names)).
@@ -275,7 +299,7 @@ Still to answer in this section:
 | Part | Main question | Taken from |
 |---|---|---|
 | **A. The frame** | The two environments, the four phases to a live Community OS, **the point of freezing the format of the data** — **decided (D-317, D-318)**; see [the frame](#the-frame-of-implementation); *added:* Community OS's place and owner names — **decided (D-311 – D-314, D-316)**; the maintainer's handbook — **decided (D-315)**; the last resort of recovery — **decided (D-319)**. **Part A done**; compared with the plan: Community OS's place, owner names, the handbook, and recovery were added to it, each agreed when raised | [explore: running](../explore/running.md); Q-38 |
-| **B. The stages** | The ordered list, each with its scope and exit criteria; the first stage cutting through every layer, agents included; the matters decided at implementation placed in their stage — *begun:* cut by capability, the core every stage (D-320, D-321) | Item 1 above; [Notes](#notes) |
+| **B. The stages** | The ordered list, each with its scope and exit criteria; the first stage cutting through every layer, agents included; the matters decided at implementation placed in their stage — **decided (D-320 – D-322); part B done**; see [stages](#stages) | Item 1 above; [Notes](#notes) |
 | **C. The component manifests** | What counts as one component; the form of the manifest; its checker in CI | Q-19 |
 | **D. The outside agent's test** | How the outside agent's capability is tested, and what counts as passing | Q-23 |
 | **E. Operations** | The process of security releases; who reviews an update of a library; backups off the machine; how notices reach the operator | [Notes](#notes) (D-309); [explore: running](../explore/running.md) |
@@ -288,27 +312,26 @@ Proposed during the discussion, not decided:
 
 - **Who builds v1** (stated by Fareza, 10 Nov 2026): coding agents implement it, with Fareza as supervisor; the specification must be usable by them. **A consideration, not a binding limit.** Claude's reading of what it suggests: languages and tools that are widely known; as few separate systems to run as possible; specifications and tests sharp enough for an agent to check itself — the standard's conformance cases and reference calculator above all. *Added 13 Nov 2026:* Fareza supervises through tests and results, and does not read the code; used in weighing the language (D-123), and in the judge of the system's own forms: examples in the words of the business, which Fareza can check (D-128).
 
-- The first stage cuts through every layer, agents included, instead of building the foundation first and agents last.
 - The specification is written at the level of behaviour, not implementation detail, and within a time limit.
 - *From §5, D-309:* **the process of security releases** — a fix kept private until published, how operators on their own servers learn of a security release; and **who reviews an update of a library**, apart from the agent that made it. Decided with the stages.
 - **A clean edition for implementers** (Claude, 4 Dec 2026; Fareza agreed that it is decided here, with the stages): the specification carries its own history — "changed by …, before …" — a trail of the decisions, but heavy for coding agents. Whether an edition without that history is made before implementation, and how it is kept true to the specification, is decided with the stages. *Widened by Fareza, 6 Dec 2026:* the structure and the format of this directory are made tidier and easier for the agents of implementation to use.
 - **Decided at implementation** (Fareza, 7 Dec 2026, with C13): some matters get a surer answer from a prototype or a measure than on paper — numbers, the visual design and interaction, the exact writing of a form whose principle is fixed, heuristics. **They are decided at implementation, never left to a coding agent:** each is recorded as a decision Fareza approves, through the change control of this section. **Their list, kept here until each is decided** — what, and the evidence it needs:
 
-  | Matter | From | Evidence |
-  |---|---|---|
-  | The exact grammar of the writing of formatted text | [C13 text](3-components/c13-presentation/03-text.md#formatted-text) (D-259) | Tests over examples of prose |
-  | The limit of size for every value of text — its number; *D-274:* it must fit a document's text | [C13 text](3-components/c13-presentation/03-text.md#formatted-text) (D-259); [C13 evidence](3-components/c13-presentation/07-documents-issued.md#evidence) | A measure |
-  | How an imported file is split into clauses | [C13 text](3-components/c13-presentation/03-text.md#import-and-proof) (D-264) | Tests over real policies and circulars |
-  | The limit of rate of "check only" while typing; the most items in one confirmation of a list | [C13 meeting the gates](3-components/c13-presentation/08-meeting-the-gates.md#meeting-the-gates) (D-279, D-280) | A prototype and a measure |
-  | The heuristics of the generated base — default order and labels | C13 part D | A prototype |
-  | The targets of speed for a view | C13 part I | A measure |
-  | The details of interaction and the visual design | C13 part J | A prototype, judged by Fareza by looking |
-  | The waiting period before a new version of a library is taken; the life of a confirmation under WCAG's rule of timing | [§5](5-technology.md#closing-of-the-technology-section) (D-309) | A measure; WCAG 2.2.1 |
-  | Making the build reproducible, so that a release is built twice with equal fingerprints | [§5](5-technology.md#closing-of-the-technology-section) (D-308) | A release built on two machines |
-  | The tool for the browser's libraries — locked, copied, install scripts off | [§5](5-technology.md#specification) (D-304) | The rules of D-304 met; a short check |
-  | The waiting period of a recovery by the registry | [C7](3-components/c7-identity.md#the-life-of-an-identity) (D-319) | Long enough to be seen and cancelled, short enough for a locked-out organisation |
-  | The format of the signature of a release — checkable offline with a common tool | [§5](5-technology.md#specification) (D-303, D-304) | The condition met; works with hardware security keys |
-  | Whether a document issued must also be PDF/UA, and how, with PDF/A | [§5](5-technology.md#specification) (D-302) | What the law asks of accessible documents; what Typst supports then |
+  | Matter | From | Evidence | Stage *(D-322)* |
+  |---|---|---|---|
+  | The exact grammar of the writing of formatted text | [C13 text](3-components/c13-presentation/03-text.md#formatted-text) (D-259) | Tests over examples of prose | 7 |
+  | The limit of size for every value of text — its number; *D-274:* it must fit a document's text | [C13 text](3-components/c13-presentation/03-text.md#formatted-text) (D-259); [C13 evidence](3-components/c13-presentation/07-documents-issued.md#evidence) | A measure | 7 |
+  | How an imported file is split into clauses | [C13 text](3-components/c13-presentation/03-text.md#import-and-proof) (D-264) | Tests over real policies and circulars | 7 |
+  | The limit of rate of "check only" while typing; the most items in one confirmation of a list | [C13 meeting the gates](3-components/c13-presentation/08-meeting-the-gates.md#meeting-the-gates) (D-279, D-280) | A prototype and a measure | 3 |
+  | The heuristics of the generated base — default order and labels | C13 part D | A prototype | 1 |
+  | The targets of speed for a view | C13 part I | A measure | 8 |
+  | The details of interaction and the visual design | C13 part J | A prototype, judged by Fareza by looking | 1, then every stage |
+  | The waiting period before a new version of a library is taken; the life of a confirmation under WCAG's rule of timing | [§5](5-technology.md#closing-of-the-technology-section) (D-309) | A measure; WCAG 2.2.1 | 0; the life of a confirmation, 3 |
+  | Making the build reproducible, so that a release is built twice with equal fingerprints | [§5](5-technology.md#closing-of-the-technology-section) (D-308) | A release built on two machines | 8 |
+  | The tool for the browser's libraries — locked, copied, install scripts off | [§5](5-technology.md#specification) (D-304) | The rules of D-304 met; a short check | 0 |
+  | The waiting period of a recovery by the registry | [C7](3-components/c7-identity.md#the-life-of-an-identity) (D-319) | Long enough to be seen and cancelled, short enough for a locked-out organisation | 5 |
+  | The format of the signature of a release — checkable offline with a common tool | [§5](5-technology.md#specification) (D-303, D-304) | The condition met; works with hardware security keys | 0 |
+  | Whether a document issued must also be PDF/UA, and how, with PDF/A | [§5](5-technology.md#specification) (D-302) | What the law asks of accessible documents; what Typst supports then | 7 |
 
   **So change control is decided early:** after C13 and before the paper test across the main paths (step 5a), not with the stages at the end — *decided, D-292, D-293:* see [change control](#change-control).
 - **The environment of Claude Code for implementation** (Fareza, 6 Dec 2026): its `CLAUDE.md`, the skills needed, the repository, and the rest that implementation needs — set up in this section. *Why:* so that implementation runs smoothly, with little further discussion, since the specification is mature (the reason Fareza gave for completing the specification before building).
