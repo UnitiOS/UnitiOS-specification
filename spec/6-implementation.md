@@ -384,6 +384,17 @@ Root question: **how do the coding agents read a specification of about 227,000 
 
 *(D-336)* **The clean edition made precise.** **Also taken out:** the discussion plans of every file and their comparisons with the plan — the history of the work, not the behaviour of the system. **How it is made:** a pilot on one file by Claude ([C7](3-components/c7-identity.md)), seen by Fareza so that the rules are fixed; then **one agent per file**, by the same rules; **checked by a machine per file** — the numbers of decisions and questions and the rule IDs of the standard equal before and after, save those inside struck texts, which are reported; the links whole — and every difference read by Claude.
 
+*(D-339)* **The clean edition widened to a build-ready one.** The content can be implemented, but the files are shaped by the decisions and their history, not by what an agent builds. So the cleaning also:
+
+| # | Adds | Why |
+|---|---|---|
+| A | **One topic, one place within a file:** the decisions of a closing or of a later part folded into the sections they change; the closing reduced to a line, its marker kept | A rule left in a closing is missed by an agent building the section it changes |
+| B | **A build sheet at the end of every component's Specification**, derived from its text, never a new decision: the doors it offers and uses, what it keeps, the kinds of action it owns, the codes of refusal it gives, the stages that build it, and its tests | The contract an agent needs, and the draft of its manifest (D-324) |
+| C | **A list of the system's own terms** in [§2](2-architecture.md) | The standard has a glossary; the system's terms are defined only where they arose |
+| D | **Ways of reading per stage**, for agents, in the README (D-337) | An agent at a stage reads what that stage needs |
+
+**A test of readiness first, on [C7](3-components/c7-identity.md):** restructured by A and B, then **a fresh agent plans its implementation for stage 1, writes its manifest, and lists what it cannot answer from the documents**; the number and kind of its questions measure readiness, before the other files.
+
 *(D-334)* **How the repository of implementation reaches the specification.**
 
 - **The specification and the standard are referred to from the repository of implementation at a locked version**; every change of the code names the version of the specification it implements.
