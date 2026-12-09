@@ -161,7 +161,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Anticipating: a future *T*, what-if, a preview with a chosen module set, the impact in numbers; running examples; agents testing their proposals | [C3](spec/3-components/c3-evaluator.md#anticipating-and-testing) |
 | What is kept ready: values and timelines for the latest *R*, who chooses, updates per action, four layers of proof; what projections are for, facts rearranged apart from projections, choosing the source; ready lists and "at least as of position *N*" | [C3](spec/3-components/c3-evaluator.md#what-is-kept-ready) |
 | The evaluator's doors: two groups of callers, the read gate wrapping the evaluator, reading rights in two layers, the ten doors and their load | [C3](spec/3-components/c3-evaluator.md#the-evaluators-doors) |
-| The blind test of closing and its nine fixes; the proof of "when may this change" and the tick of the clock — **closed** | [C3](spec/3-components/c3-evaluator.md#closing) |
+| The blind test of closing and its nine fixes; the proof of "when may this change" and the tick of the clock — **closed** | [C3, closing](spec/3-components/c3-evaluator.md#closing); [yes/no questions](spec/3-components/c3-evaluator.md#yesno-questions) |
 | Knowing what changed: why the change tracker was withdrawn; two axes of change; following the order of actions; dependencies in two layers; "still valid?" for the write gate; conditions of reactions as timelines; changes of conditions for C5; three parts inside | [C3](spec/3-components/c3-evaluator.md#knowing-what-changed) |
 
 **The module lifecycle** — [file](spec/3-components/c10-module-lifecycle.md)

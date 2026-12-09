@@ -181,7 +181,7 @@ Where duties of reactions and the clock were decided outside this file. Not new 
 |---|---|
 | The form of a reaction: three triggers; card, condition, one consequence, once per, late, gather; five fences — judges nothing, no steps, does not read the clock, never taken back, records only through a kind of action; approving automatic records; the four boxes; the kind of example "react", run with a simulated clock | [C2 reactions](c2-model-store/07-reactions.md#reactions) (D-80) |
 | Conditions kept by the evaluator as timelines of their honest value; door 12 returns their changes in order, one entry per action and per tick, never net, each with its cause; C5 keeps no schedule; the evaluator never knows "now" | [C3 knowing what changed](c3-evaluator.md#knowing-what-changed) (D-109) |
-| The clock gives *T* only on its tick, so "when may this change" always has a bound | [C3](c3-evaluator.md#closing) (D-108) |
+| The clock gives *T* only on its tick, so "when may this change" always has a bound | [C3, yes/no questions](c3-evaluator.md#yesno-questions), point 3 (D-108) |
 | The list of conditions that cannot be computed: a reading of the timelines, kept by the evaluator | [C3 knowing what changed](c3-evaluator.md#knowing-what-changed), point 7 (D-109) |
 | The reaction path: it runs after the action that set it off is stored; its own action recorded through the write gate, the actor the system entity, the reaction its basis of authority, the installer's advance approval; a rejected action not retried | [§2 Main paths](../2-architecture.md#main-paths), path 3 (D-94, D-110) |
 | A reaction's own action carries a request key derived from its firing | [C4](c4-write-gate.md) (D-97, case 6) |
