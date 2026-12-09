@@ -1,6 +1,6 @@
 # §5 — Technology
 
-**Status: Done.** Closed 9 Dec 2026 by a blind paper test (D-307 – D-309). *Before:* in discussion. Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127); **the stack of v1** (D-151). *D-156:* what the PoC leaves. *Step 6, 9 Dec 2026:* v1 open source under Apache-2.0 (D-299); the passkey library and the narrow exception to the first filter (D-300); the web shell in TypeScript and React (D-301); a document issued as PDF/A, made by Typst on the server (D-302); the keys in two levels (D-303); the tools that guard libraries (D-304); two kinds of release (D-305); where v1 runs, CI, and the store of files (D-306); the closing — the keys completed (D-307), releases built twice (D-308), its notes (D-309).
+**Status: Done.** Closed 9 Dec 2026 by a blind paper test (D-307 – D-309). *Before:* in discussion. Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127); **the stack of v1** (D-151). *D-156:* what the PoC leaves. *Step 6, 9 Dec 2026:* v1 open source under Apache-2.0 (D-299); the passkey library and the narrow exception to the first filter (D-300); the web shell in TypeScript and React (D-301); a document issued as PDF/A, made by Typst on the server (D-302); the keys in two levels (D-303); the tools that guard libraries (D-304); two kinds of release (D-305); where v1 runs, CI, and the store of files (D-306); the closing — the keys completed (D-307), releases built twice (D-308), its notes (D-309). *Widened by §6, part A:* the key of names (D-314, D-316).
 
 ## Specification
 
@@ -87,11 +87,19 @@
 | | |
 |---|---|
 | **The root key** | **Offline, on two hardware security keys kept in two places**, used rarely: only to certify the working keys and to revoke them. **Every installation trusts the root key** — *changes D-218, point 2:* the public key that comes with every installation is the root's, not Community OS's working key |
-| **The working keys** | Sign day by day, each certified by the root: **Community OS's key for the community modules, in its vault** (as D-218); **the key of the system's releases, held by Fareza** |
+| **The working keys** | Sign day by day, each certified by the root: **Community OS's key for the community modules, in its vault** (as D-218); **the key of the system's releases, held by Fareza**; *D-316:* **the key of names**, signing certificates of name ([§2](2-architecture.md#community-oss-place-and-owner-names), D-312) — *D-314:* see below |
 | **A working key leaked** | The root revokes it and certifies a new one; installations need no change, those offline included once they receive the statement. Versions under the revoked key checked again (D-218) |
 | **Why** | The weakest point of D-218 — one key guarding every community module — **its root** no longer on a server that is online; *made precise by D-309:* the working key of Community OS still is, so its theft is contained by D-307, not prevented. The common pattern for keys that guard many parties |
 | **Its cost** | Two hardware security keys; a small ceremony whenever a working key is replaced |
 | **Not chosen** | One key per purpose — the simplest, but a new key must reach every installation through a release, and those offline are left behind; Sigstore for releases with no long-lived key — no key to leak, but resting on a public service outside and on GitHub's identity, harder to check offline, and for releases only |
+
+*(D-314)* **Who holds the key of names.** Decided in part A of [§6](6-implementation.md#discussion-plan), with D-312.
+
+| | |
+|---|---|
+| **Until Community OS is live** | **Held by Fareza, on a hardware security key**, as the key of releases. Few organisations are founded in production then — at first Uniti alone |
+| **When Community OS is live** | The root certifies **a new key of names in Community OS's vault**; Fareza's key is **retired, not revoked**, so the certificates it issued stay valid |
+| *Not chosen* | The key of names in the vault of the organisation Uniti from the start — easier, but on a server that is online, the weakness that took the root offline (D-303) |
 
 *(D-304)* **The tools that guard code of others** — *decided by Claude*, applying the five principles of libraries (D-222). Decided in part C of step 6.
 
@@ -131,7 +139,7 @@
 
 | # | Rule |
 |---|---|
-| 1 | **Every certificate names its purpose** — builds for the preview, releases, community modules. **An installation refuses a signature outside its key's purpose**: CI's key cannot sign a release or a module |
+| 1 | **Every certificate names its purpose** — builds for the preview, releases, community modules; *D-316:* owner names. **An installation refuses a signature outside its key's purpose**: CI's key cannot sign a release or a module |
 | 2 | **Every package and release carries its certificate**, so it is checked with no connection, by the root alone |
 | 3 | **Statements of revoking and replacing a key are signed by the root**, and valid however they arrive — by hand too. Community OS only carries them; it cannot make one |
 | 4 | **Community OS's own record of what it froze** — facts in its kernel — **is the list of genuine versions.** After a revocation, the versions under the revoked key are checked against that list and the genuine ones signed again by the new key; **a version validly signed but not in the list raises an alarm** to the operator of Community OS and the administrators who installed it |

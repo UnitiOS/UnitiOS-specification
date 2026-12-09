@@ -1,6 +1,6 @@
 # §6 — Implementation
 
-**Status: In discussion.** Testing is decided (D-03); the rest is filled last.
+**Status: In discussion.** Testing is decided (D-03); the rest is filled last. *Step 7, from 9 Dec 2026:* by [its discussion plan](#discussion-plan) (D-310), parts A – F and a closing; part A started — Community OS's place and owner names (D-311 – D-314, D-316, in [§2](2-architecture.md#community-oss-place-and-owner-names) and [§5](5-technology.md#specification)), the maintainer's handbook (D-315).
 
 ## Specification
 
@@ -209,6 +209,17 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 | 2 | **A finding parks only the part it touches**; other work goes on, and the parked part is shown | The whole stage stopping until it is decided — stricter, but one question could hold everything |
 | 3 | **Findings are kept here**, as open questions under **Open** of the section that will answer them, as now; small ones decided and recorded by Claude at once, only those that are Fareza's left open. **The repository of implementation links to them.** *Why:* one fact in one place, the checker guarding it | The tracker of issues of the repository of implementation, the specification receiving only decisions — familiar to coding agents, but the reasons kept apart from the specification |
 
+### The maintainer's handbook
+
+*(D-315)* Root question: **the keys, the vault, the credentials, and the mechanisms must not rest on Fareza's memory alone — when, and how, are they written down?**
+
+| | |
+|---|---|
+| **The handbook** | Two layers — **understanding** (how the system works, in plain words) and **doing** (procedures step by step: keys, the vault, backup and recovery, releases, incidents) — **written after implementation, from the system that runs**, not from assumptions |
+| **During implementation** | The coding agents are its main users, and **the specification is their understanding**; no handbook is written |
+| **The exception** | **What is made during implementation and cannot be made again is recorded when it is made**, as a short sheet, not a book: when a key is made — what was made, where every copy is kept, who knows; **never a secret**; when production starts — how to restore from a backup, **tried at least once** |
+| *Not chosen* | Written during the stages — procedures on tools that do not exist yet, written again later; no exception — the keys and recovery only in Fareza's memory while production runs before v1 is done |
+
 ## Open
 
 | ID | Question |
@@ -220,6 +231,22 @@ Still to answer in this section:
 
 1. **Stages** — an ordered list, each with a fixed scope (the parts of the specification it implements) and exit criteria.
 2. ~~**Change control during implementation**~~ — *decided, D-292, D-293:* see [change control](#change-control).
+
+*Answered in part A:* Q-38 (owner names unique across the ecosystem), opened in [C7](3-components/c7-identity.md#open) and taken here since its answer rests on the phases — by D-312 ([§2](2-architecture.md#community-oss-place-and-owner-names)).
+
+### Discussion plan
+
+*(D-310)* Agreed by Fareza on 9 Dec 2026, as step 7 of the order of work. One part at a time, closed with clear decisions, by analysis from the specification; a short check in [`test/`](../test/README.md) only when a decision cannot be made otherwise (D-03). The frame first, since the stages are laid in it; the manifests and the agent's test only shape the exit of the last stage, so they follow the stages.
+
+| Part | Main question | Taken from |
+|---|---|---|
+| **A. The frame** | The two environments, the four phases to a live Community OS, **the point of freezing the format of the data**; *added:* Community OS's place and owner names — **decided (D-311 – D-314, D-316)**; the maintainer's handbook — **decided (D-315)** | [explore: running](../explore/running.md); Q-38 |
+| **B. The stages** | The ordered list, each with its scope and exit criteria; the first stage cutting through every layer, agents included; the matters decided at implementation placed in their stage | Item 1 above; [Notes](#notes) |
+| **C. The component manifests** | What counts as one component; the form of the manifest; its checker in CI | Q-19 |
+| **D. The outside agent's test** | How the outside agent's capability is tested, and what counts as passing | Q-23 |
+| **E. Operations** | The process of security releases; who reviews an update of a library; backups off the machine; how notices reach the operator | [Notes](#notes) (D-309); [explore: running](../explore/running.md) |
+| **F. Handing over to implementation** | A clean edition of the specification; the directory made tidier for coding agents; the environment of Claude Code | [Notes](#notes) |
+| **Closing** | A blind paper test and a consistency check; then the specification is complete | — |
 
 ## Notes
 

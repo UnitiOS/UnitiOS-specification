@@ -264,7 +264,7 @@ Installation in three phases:
 
 - Decided now: the three stages; drafts are not facts; frozen versions never change; installation is a fact; freezing and installing by a person, with proof of approval; one version per module per organisation (CHANGE-16); **the lifecycle works the same wherever it runs** — in Community OS or in an organisation's own environment.
 - Postponed until the system runs: where a module or an application should be made; who may publish to the community and how it is reviewed (the mechanism: D-168); who keeps the shared vocabulary; mentors' holds, stakes, and revenue sharing; privacy of an organisation's applications. These rules can later be written as modules, for example in Community OS's own kernel.
-- Conditions that keep the postponement safe: (1) no single place of authoring is assumed; (2) owner names are kept in a local list in v1 — *risk:* two organisations may use the same owner name and clash only when they share modules (ADDRESS-5 leaves registration to v0.2) — closed by D-39: owner names are accounts registered in Community OS; (3) a complete record from day one of who drafted, froze, installed, and derived what.
+- Conditions that keep the postponement safe: (1) no single place of authoring is assumed; (2) owner names are kept in a local list in v1 — *risk:* two organisations may use the same owner name and clash only when they share modules (ADDRESS-5 leaves registration to v0.2) — closed by D-39: owner names are accounts registered in Community OS — *made precise by D-312:* by a signed certificate of name, checked at founding; (3) a complete record from day one of who drafted, froze, installed, and derived what.
 *(D-39)* **Community OS and organisations around modules.**
 
 | What | Happens in | Recorded in |
@@ -275,7 +275,7 @@ Installation in three phases:
 | What Community OS knows about an organisation | Only what the account does in Community OS | Community OS's kernel |
 
 - **Downloading is not installing.** Community OS does not learn whether or when a module is installed.
-- **Owner names are accounts registered in Community OS:** members for the modules they make, an organisation account for its private modules. So owner names are unique across the ecosystem (ADDRESS-5). *D-295:* in v1 an organisation is founded by v1's own door, run by the operator; its name unique within the installation; across the ecosystem, Q-38 ([C7](3-components/c7-identity.md#open)).
+- **Owner names are registered:** members for the modules they make, an organisation account for its private modules. So owner names are unique across the ecosystem (ADDRESS-5). *D-295:* in v1 an organisation is founded by v1's own door, run by the operator. *Changed by D-312:* **a name is registered by a signed certificate of name**, checked at founding — see [Community OS's place and owner names](#community-oss-place-and-owner-names) below.
 - **Organisations are mainly users of finished modules.** Adjusting a module, from most to least recommended:
 
 | Level | Example | Own module needed? |
@@ -290,6 +290,36 @@ Installation in three phases:
 - For a need that is not met, the recommended path is to ask for or fund a community module, or to contribute a private one; the detail is governance (D-24).
 
 - **Changing someone else's module** is not possible: only the owner creates addresses under its name (ADDRESS-6). An organisation either **extends** it in its own module (constraints, open choices, contributions, bridges) and keeps receiving new versions, or **copies** it under its own name and no longer receives them.
+
+#### Community OS's place and owner names
+
+*(D-311)* **Community OS is a registry and a home, not a parent.** Decided in part A of §6.
+
+| | |
+|---|---|
+| **What Community OS is to organisations** | **The registry of owner names** and **the home of community modules**. It is not a parent with authority over organisations: it sees only the account (D-38), never enters a kernel, and an organisation runs without it |
+| **Where an organisation is born** | By v1's door "found an organisation", in its own installation (D-295). In the installation hosted by Uniti, Community OS may be the front door of signing up; the bridge from it to the operator's door is checked in part A of [§6](6-implementation.md#discussion-plan) |
+| **The organisation Uniti** | Born first — Community OS is a set of modules in its kernel (D-247), so it cannot be the place of Uniti's own birth. **It differs only in trust:** its owner name `uniti` is reserved by the standard (ADDRESS-7), and the keys of [§5](5-technology.md#specification). **No path of code of its own**; its work runs on the mechanisms of any organisation |
+| *Not chosen* | Community OS as a parent: every organisation born and registered through it, an installation of its own included — every installation then depends on Community OS at birth, and no organisation could be born before it, Uniti included (D-38, D-295) |
+
+*(D-312)* **An owner name is unique by a signed certificate of name.** Decided in part A of §6; answers Q-38. *Why:* an owner name enters every address of its modules, and an address once frozen never changes (ADDRESS-8); every organisation normally has its own application, a private module under its name (D-39, D-87), and installing it is a fact (D-24) — so **a name is fixed from the first private module**, long before any module leaves, and a clash found then could never be mended. The standard asks names to be unique and leaves their registration to its v0.2 (ADDRESS-5; [decision 0048](../../uniti-standard/decisions/0048-ownership-to-v02.md)): the system fills the hole.
+
+| # | Rule |
+|---|---|
+| 1 | **The door "found an organisation" asks for a certificate of name** from the registry, **signed, and checked offline** by the keys every installation already trusts (D-303, D-307). One rule for every installation. Afterwards the kernel never needs the registry while it runs (D-38) |
+| 2 | **One namespace** for organisations and for members who make modules |
+| 3 | **The registry by phase.** The preview: none needed, its data may be reset. Production before Community OS is live: the installation hosted by Uniti, the only one founding real organisations — its list of organisations is the registry. Once Community OS is live: Community OS, **the list carried over** as its first entries |
+| 4 | **An organisation founded unregistered**, for trying v1 on a laptop or a server of one's own with no connection: marked "unregistered"; **its modules never leave its installation** — no publishing, no package out, no draft sent home — and **it cannot relocate to another installation**. So a clash stays impossible |
+| 5 | *D-313:* **the certificate of name also names the organisation's public key**, so its private modules are checked offline through the chain root → key of names → the organisation's key ([§4](4-cross-cutting.md#the-authenticity-of-module-packages)); *D-314:* who holds the key of names ([§5](5-technology.md#specification)) |
+| *Not chosen* | A name local first, registered only when a module leaves — simplest now, but a clash found then could never be mended; a name carrying its installation — against the form of an address (`form/02` §2.4), long, and changed by a relocation |
+
+*(D-316)* **Decided by Claude**, following from D-311, D-312, D-303, and D-307:
+
+1. **The kernel of Uniti is founded with its certificate already in the preview**, since it moves to production by relocation ([explore: running](../explore/running.md#the-plan)), which an unregistered organisation cannot do. So the key that signs names exists from its birth.
+2. **An unregistered organisation becomes registered** when a certificate is issued for its own name, if the name is still free; otherwise it stays unregistered.
+3. **The key that signs names is a working key with a purpose of its own, "owner names"**, certified by the root ([§5](5-technology.md#specification)).
+
+*Left to governance* ([`ecosystem.md`](../ecosystem.md)), not decided here: disputes over a name — someone registering the name of another's brand.
 
 *(D-66)* **The Studio as a meta module.** The rules and procedures for making, fixing, and evaluating modules are **content in a module** — a base module of the birth package's capability layer (D-54) — used mainly by agents through MCP and the API, and by people through displays built on the API — *changed by D-246:* through the shell. *D-204:* the Studio's agent is an ordinary agent workflow of the Studio module, building only through draft operations ([C6](3-components/c6-doors-in.md#building-through-the-studio)). **The lifecycle does not change:** the Studio only uses it. Fewer components follow, since more of the system's own logic lives in the graph (I-B1, I-S4).
 
