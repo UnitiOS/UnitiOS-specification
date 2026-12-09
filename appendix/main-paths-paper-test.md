@@ -142,3 +142,24 @@ About **2 working days**, the brake at **3**: the inputs about half a day; the b
 **Card A10 held.** Proposed: installing in an example kernel records the defaults of settings, as in a main kernel. Found while recording: the bare birth of an example kernel has no organisation (C4, closing, fix 11), so a default of the organisation has no entity to be recorded on. Brought back to Fareza, 26 Nov 2026: **kept as it is** (D-162) — an example kernel records no defaults, and an example states the settings it needs; its results are the same in meaning, a statement there where a main kernel records a replacement of the default.
 
 **Run again.** The proofs of the module format, after the fixes: all eight tools pass, no difference. The small compiler's reader (Rust) changed in the same two places — a reason on any action of an example, a task in a call — not built or run again on 25 Nov 2026, Docker not running. **Run again on 26 Nov 2026:** the small compiler built and run — no difference from the reference or the standard's reader, all 12 planted faults caught; the core built and run — every example as the reference's, 0 differences, all 42 planted faults caught.
+
+## Second run — the whole system (step 5a)
+
+*Planned 9 Dec 2026, agreed by Fareza (D-294).* Step 5a of the order of work: **one paper test across the main paths, the shell and documents included**, once every component is designed. The first run traced six components as black boxes; this one has none. Every component was closed by its own blind test, so this run tests **the seams, end to end**, not the components again.
+
+**Method:** as at the closing of presentation ([its test](presentation-blind-test.md)) — a fresh agent in a folder outside this repository, with a copy of `spec/` (the tables of cases removed) and the standard's normative text; no log, no expected results. The expected results were written from the specification before the run, approved by Fareza, and kept hidden.
+
+**Eight chained stories**, each crossing at least three paths; together all seven paths:
+
+| # | Story | Domain | The chain |
+|---|---|---|---|
+| 1 | A clinic is born, installs a community module set, registers a patient, a nurse opens the list of patients | Clinic | Birth → installing → page → write → read |
+| 2 | A lab result corrected to critical: the doctor told, then opens the patient | Clinic | Message in → reaction → effect out → page |
+| 3 | Nusantara: an order, stock below its point, an agent proposes, a manager approves five on a phone, the purchase order out, the supplier's answer in | Trade | Write → reaction → agent → a list approved → effect out → answer in |
+| 4 | Monthly invoices issued by a reaction; a payment from Stripe | Insurance | Reaction → issue → effect out → message in |
+| 5 | A claim refused by a letter citing the policy wording; a year later, the customer asks to be erased | Insurance | Page → issue → erasure |
+| 6 | A regulator changes a limit; the association freezes a new copy; an insurer installs new versions with their views | Insurance | Installing at two homes |
+| 7 | Sari, through an agent in a chat with MCP Apps: a list of salaries, a bonus proposed, then approved | Personnel | Page through MCP → proposal → confirmation |
+| 8 | Month-end: read "as of the end of last month", a report issued with commentary, a backdated correction, an auditor | Finance | Read at two times → issue → correction → signal → the door of corrections |
+
+**Budget:** about one working day, the brake at one and a half.
