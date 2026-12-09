@@ -237,6 +237,12 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 | **Stated openly** | **The insurer's scale in full is not a gate** — it needs a large machine and is due only before v1 is offered to a large organisation (D-124). If it fails and the technology of storage is reopened (D-151), the kernel of Uniti is converted — costly, possible |
 | *Not chosen* | The end of the core with no gates — simplest, but the tests that can reopen storage might run after it; at the move to production — the kernel of Uniti could not be relocated as it is, and the contributors' work of phase 2 lost or migrated; from the first stage — every early mistake carried for ever as an old version |
 
+### Stages
+
+*(D-320)* **Stages cut by capability, each a vertical slice.** Every stage adds one capability of the system — Remember; Understand, Answer & Explain; Act; Notice; Learn and build; Anticipate — and **cuts through every layer**: the kernel, the gates, the evaluator, the doors of API and MCP, the shell, and agents; each layer built only as far as that capability needs. *Why:* the seams between components are found from the first stage; progress is seen and tried in the preview; every stage ends with the example of its capability from [§1](1-scope.md#when-v1-is-done), criterion 7. *Not chosen:* by component, the foundation first — tidy for coding agents, but nothing seen for long and the seams found last; by the needs of Community OS — quick to it, but the order of one case.
+
+*(D-321)* **The core of v1 is every stage, 1 – 7, before the format of the data is frozen** (D-317) and Community OS is built (phase 2). After it remain only the insurer's scale in full, the outside agent's test, and the checker of the manifests, as their parts decide. *Why:* freezing is the costliest decision; the forms are frozen only after every one has been built — presentation and documents the newest and least tried. *Not chosen:* only what Community OS uses before freezing, presentation and documents after it — Community OS sooner, but a change those forms ask of a frozen one would be a new version for ever.
+
 ### The maintainer's handbook
 
 *(D-315)* Root question: **the keys, the vault, the credentials, and the mechanisms must not rest on Fareza's memory alone — when, and how, are they written down?**
@@ -269,7 +275,7 @@ Still to answer in this section:
 | Part | Main question | Taken from |
 |---|---|---|
 | **A. The frame** | The two environments, the four phases to a live Community OS, **the point of freezing the format of the data** — **decided (D-317, D-318)**; see [the frame](#the-frame-of-implementation); *added:* Community OS's place and owner names — **decided (D-311 – D-314, D-316)**; the maintainer's handbook — **decided (D-315)**; the last resort of recovery — **decided (D-319)**. **Part A done**; compared with the plan: Community OS's place, owner names, the handbook, and recovery were added to it, each agreed when raised | [explore: running](../explore/running.md); Q-38 |
-| **B. The stages** | The ordered list, each with its scope and exit criteria; the first stage cutting through every layer, agents included; the matters decided at implementation placed in their stage | Item 1 above; [Notes](#notes) |
+| **B. The stages** | The ordered list, each with its scope and exit criteria; the first stage cutting through every layer, agents included; the matters decided at implementation placed in their stage — *begun:* cut by capability, the core every stage (D-320, D-321) | Item 1 above; [Notes](#notes) |
 | **C. The component manifests** | What counts as one component; the form of the manifest; its checker in CI | Q-19 |
 | **D. The outside agent's test** | How the outside agent's capability is tested, and what counts as passing | Q-23 |
 | **E. Operations** | The process of security releases; who reviews an update of a library; backups off the machine; how notices reach the operator | [Notes](#notes) (D-309); [explore: running](../explore/running.md) |
