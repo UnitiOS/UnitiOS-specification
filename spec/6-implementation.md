@@ -1,6 +1,6 @@
 # §6 — Implementation
 
-**Status: In discussion.** Testing is decided (D-03); the rest is filled last. *Step 7, from 9 Dec 2026:* by [its discussion plan](#discussion-plan) (D-310), parts A – F and a closing; part A started — Community OS's place and owner names (D-311 – D-314, D-316, in [§2](2-architecture.md#community-oss-place-and-owner-names) and [§5](5-technology.md#specification)), the maintainer's handbook (D-315).
+**Status: In discussion.** Testing is decided (D-03); the rest is filled last. *Step 7, from 9 Dec 2026:* by [its discussion plan](#discussion-plan) (D-310), parts A – F and a closing; part A started — Community OS's place and owner names (D-311 – D-314, D-316, in [§2](2-architecture.md#community-oss-place-and-owner-names) and [§5](5-technology.md#specification)), the maintainer's handbook (D-315), the frame and the point of freezing the format of the data (D-317, D-318).
 
 ## Specification
 
@@ -209,6 +209,34 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 | 2 | **A finding parks only the part it touches**; other work goes on, and the parked part is shown | The whole stage stopping until it is decided — stricter, but one question could hold everything |
 | 3 | **Findings are kept here**, as open questions under **Open** of the section that will answer them, as now; small ones decided and recorded by Claude at once, only those that are Fareza's left open. **The repository of implementation links to them.** *Why:* one fact in one place, the checker guarding it | The tracker of issues of the repository of implementation, the specification receiving only decisions — familiar to coding agents, but the reasons kept apart from the specification |
 
+### The frame of implementation
+
+*(D-318)* **Two environments and four phases** — *decided by Claude*, landing the plan Fareza agreed on 6 Dec 2026 ([explore: running](../explore/running.md#the-plan)); the stages of part B are laid in this frame.
+
+| Environment | When | Nature |
+|---|---|---|
+| **Preview** | During the staged implementation | Live, its progress visible; **may be reset until the format of the data is frozen** (D-317), each reset announced; a demonstration kernel apart, reset regularly |
+| **Production** | From the end of the core of v1 | The kernel of Uniti, Community OS's home — **never reset**; it is the kernel born in the preview, **moved by a verified relocation**, not built again |
+
+| Phase | What | Done when |
+|---|---|---|
+| **0. Preparing** | Before the first line of code: a temporary domain, the repository and CI, one plain server, the recipe of installation, the front page | A new server is installed from nothing by the recipe |
+| **1. The preview live** | From the first stage: every build installed by pull on the preview (D-305, D-306); the shell, the birth modules, agents by MCP; by invitation only | A change visible within minutes; an agent reads and writes |
+| **2. Community OS built in the preview** | After the core of v1: **the format of the data frozen** (D-317); the kernel of Uniti born, with its certificate of name (D-316); Community OS built as modules through the Studio; a few early contributors; every lack found back to the specification through change control | One community module born from a contributor other than Fareza |
+| **3. Moving to production** | Two machines and a backup outside them; the kernel of Uniti relocated, its chain and fingerprint verified; the lasting domain; opened to fewer than 100 people, **by invitation handed over by hand** | **The milestone reached** |
+
+- **No front door of signing up through Community OS in v1** — *decided by Claude* (D-318): open sign-up was agreed to come after the milestone, and invitations are handed over by hand; so the bridge from Community OS to the operator's door of founding (D-311) is not designed now.
+
+*(D-317)* **The point of freezing the format of the data.** Root question: **from when must every change of format be a new version, the old carried for ever — and what must be known before?**
+
+| | |
+|---|---|
+| **What freezing means** | Not that nothing changes: **from that point the promises of versions bind** — a record of the journal carries its format's version, old ones read for ever (D-153); form versions and their contracts never change (D-233, D-234); exports read by every release; the fixed doors and the catalogue only grow; addresses and owner names fixed. **Before it, the preview may be reset** and any format changed. Derived storage, the shell's look, and the inner structure of the code are never frozen |
+| **When** | **At the end of the core of v1, before the kernel of Uniti is born** — since that kernel moves to production with the same journal unchanged (D-58) |
+| **Its gates** — the format is declared stable only when | (1) **the standard's conformance at all three levels and the examples of the system's forms pass**; (2) **the tests of reliability that can reopen the technology of storage pass** — cutting the power, crashes, replication (D-151); (3) **the load test at Nusantara's size passes**. Until then, freezing waits |
+| **Stated openly** | **The insurer's scale in full is not a gate** — it needs a large machine and is due only before v1 is offered to a large organisation (D-124). If it fails and the technology of storage is reopened (D-151), the kernel of Uniti is converted — costly, possible |
+| *Not chosen* | The end of the core with no gates — simplest, but the tests that can reopen storage might run after it; at the move to production — the kernel of Uniti could not be relocated as it is, and the contributors' work of phase 2 lost or migrated; from the first stage — every early mistake carried for ever as an old version |
+
 ### The maintainer's handbook
 
 *(D-315)* Root question: **the keys, the vault, the credentials, and the mechanisms must not rest on Fareza's memory alone — when, and how, are they written down?**
@@ -240,7 +268,7 @@ Still to answer in this section:
 
 | Part | Main question | Taken from |
 |---|---|---|
-| **A. The frame** | The two environments, the four phases to a live Community OS, **the point of freezing the format of the data**; *added:* Community OS's place and owner names — **decided (D-311 – D-314, D-316)**; the maintainer's handbook — **decided (D-315)** | [explore: running](../explore/running.md); Q-38 |
+| **A. The frame** | The two environments, the four phases to a live Community OS, **the point of freezing the format of the data** — **decided (D-317, D-318)**; see [the frame](#the-frame-of-implementation); *added:* Community OS's place and owner names — **decided (D-311 – D-314, D-316)**; the maintainer's handbook — **decided (D-315)** | [explore: running](../explore/running.md); Q-38 |
 | **B. The stages** | The ordered list, each with its scope and exit criteria; the first stage cutting through every layer, agents included; the matters decided at implementation placed in their stage | Item 1 above; [Notes](#notes) |
 | **C. The component manifests** | What counts as one component; the form of the manifest; its checker in CI | Q-19 |
 | **D. The outside agent's test** | How the outside agent's capability is tested, and what counts as passing | Q-23 |

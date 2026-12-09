@@ -298,7 +298,7 @@ Installation in three phases:
 | | |
 |---|---|
 | **What Community OS is to organisations** | **The registry of owner names** and **the home of community modules**. It is not a parent with authority over organisations: it sees only the account (D-38), never enters a kernel, and an organisation runs without it |
-| **Where an organisation is born** | By v1's door "found an organisation", in its own installation (D-295). In the installation hosted by Uniti, Community OS may be the front door of signing up; the bridge from it to the operator's door is checked in part A of [§6](6-implementation.md#discussion-plan) |
+| **Where an organisation is born** | By v1's door "found an organisation", in its own installation (D-295). In the installation hosted by Uniti, Community OS may be the front door of signing up — *D-318:* **not in v1**, open sign-up coming after the milestone, so the bridge from it to the operator's door is not designed now ([§6](6-implementation.md#the-frame-of-implementation)) |
 | **The organisation Uniti** | Born first — Community OS is a set of modules in its kernel (D-247), so it cannot be the place of Uniti's own birth. **It differs only in trust:** its owner name `uniti` is reserved by the standard (ADDRESS-7), and the keys of [§5](5-technology.md#specification). **No path of code of its own**; its work runs on the mechanisms of any organisation |
 | *Not chosen* | Community OS as a parent: every organisation born and registered through it, an installation of its own included — every installation then depends on Community OS at birth, and no organisation could be born before it, Uniti included (D-38, D-295) |
 
