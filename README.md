@@ -234,9 +234,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | The learning loop of agents: five ways of learning traced; the doors "corrections" and "repeated questions"; no agent drafting its own fence | [C6](spec/3-components/c6-doors-in.md#the-learning-loop) |
 | The closing of the doors in: the blind paper test, a missing entity counted as not there for an agent, a refused message sent again from "my list", the door "corrections" sharpened | [C6](spec/3-components/c6-doors-in.md#closing), [appendix](appendix/doors-in-blind-test.md) |
 | The closing of presentation: the blind paper test, the title of an entity, a pointer naming the document, what can really break a view | [C13](spec/3-components/c13-presentation/README.md#discussion-plan); [appendix](appendix/presentation-blind-test.md) |
-| Discussion plan, parts A–G and the closing; the graph's part D (agents) as part G; the incoming mapping and the agent workflow brought in; what is touched only at the boundary | [C6](spec/3-components/c6-doors-in.md#discussion-plan) |
-| The questions moved here, all answered — the stability of the doors, the MCP tools, the form of the model for agents, the learning loop | [C6 open](spec/3-components/c6-doors-in.md#open) |
-| Duties already decided elsewhere; the notes gathered for it and for agents | [C6 notes](spec/3-components/c6-doors-in.md#notes) |
+| Duties already decided elsewhere; notes for agents | [C6 notes](spec/3-components/c6-doors-in.md#notes) |
 
 **Doors out** — [file](spec/3-components/c11-doors-out.md)
 
