@@ -39,7 +39,7 @@
 | ID | Invariant | Source |
 |---|---|---|
 | I-S1 | The approver is always a person. For work done with no person present (for example at capability level 6), a person may give the approval in advance, within limits; the gate checks that this approval exists. This is stricter than the standard, which does not require the approver to be a person. How it is recorded and checked: [Approval](#approval) (D-21) | D-19 |
-| I-S2 | Every component declares what it offers and what it uses. The form of the declaration: Q-19 | D-10 |
+| I-S2 | Every component declares what it offers and what it uses. The form of the declaration: a manifest per component, checked in CI ([§6](6-implementation.md#component-manifests)) | D-10, D-324 |
 | I-S3 | The actor is always taken from the login, never from the content of a request. *Only exception:* an example kernel takes the actor, the approver, and the recorded time as an example states them, since it holds no testimony ([C1](3-components/c1-kernel/03-content.md#action-and-fact), D-88) | D-21, D-88 |
 | I-S4 | **Mechanisms now; procedures as content later.** The system provides the mechanisms likely to be needed; procedures and policies (migration steps, recovery steps, retention, governance, the law) are content in modules, adjusted when the need is known | D-53 |
 
@@ -67,7 +67,7 @@
 
 This table is the first summary (D-06). The components that carry these mechanisms are listed in [Components](#components) (D-20), which adds one that this table does not name: the **model store** with its one compiler (C2, D-60). *D-250:* presentation is carried by two components, C13 and C14. *The change tracker (C9), once a second, was withdrawn by D-109; its duty joined the evaluator.*
 
-Plus one **build tool**, not part of the running system: a checker that compares component declarations with the code (see Component declarations).
+Plus one **build tool**, not part of the running system: a checker that compares component declarations with the code (see [Component declarations](#component-declarations); [§6](6-implementation.md#component-manifests), D-325).
 
 ### Kernels, modules, and projections
 
@@ -151,6 +151,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 - Every component of v1 and its code is declared, so that a graph of the system can be derived from the declarations.
 - **Every component also declares the content addresses it relies on** (D-84), so that the code's dependence on content is visible, as small as possible, and checked when a base module is frozen ([C2](3-components/c2-model-store/11-base-modules.md#base-modules-the-application-and-the-birth-package)).
 - The interface that shows and works with that graph (combining code hosting, boards, discussion) belongs to Community OS.
+- *D-323 – D-325:* **one component is one folder of crates with one door crate; one manifest per component; a checker in CI from stage 1.** Community OS derives its map from the sources, not from v1's kernel or doors — the repository (manifests and code), Git hosting, CI, and its own workspaces. See [§6, component manifests](6-implementation.md#component-manifests).
 
 ### Components
 
@@ -536,7 +537,7 @@ Nothing is left to decide for the architecture itself. Questions that belong to 
 
 No question waits here.
 
-*Moved:* Q-27, the authenticity of module packages, to [§4](4-cross-cutting.md#open) when its file was created (5 Dec 2026); the notes gathered for C11 to [C11](3-components/c11-doors-out.md#notes) when its file was created (4 Dec 2026); Q-19, the form of the component manifests, to [§6](6-implementation.md#open) (4 Dec 2026), since the manifests are a criterion of v1 being done ([§1](1-scope.md#when-v1-is-done), criterion 5) and are checked in CI. *Answered:* Q-35, whether an ended task still reads — it reads nothing, by D-178 ([C7](3-components/c7-identity.md#closing)). *Moved:* Q-06 and Q-13, with the notes gathered for C6 and for agents, to [C6](3-components/c6-doors-in.md#open) when its file was created (1 Dec 2026); the notes gathered for C5 to [C5](3-components/c5-reactions-and-clock.md#notes) when its file was created (1 Dec 2026); the notes gathered for C12 to [C12](3-components/c12-read-gate.md#notes) when its file was created (30 Nov 2026); Q-07 to [C7](3-components/c7-identity.md#open), with the notes gathered for C7, when its file was created (28 Nov 2026); Q-03 to [C2](3-components/c2-model-store/README.md#open) (D-90); the notes gathered for C10 moved to [C10](3-components/c10-module-lifecycle.md#notes) when its file was created (26 Nov 2026); Q-25 and Q-30 to [C4](3-components/c4-write-gate.md#open), when its file was created (3 Nov 2026); Q-30 answered there by D-96, with the notes gathered for C4. The notes gathered for C3 moved to [C3](3-components/c3-evaluator.md#notes) when its file was created (4 Nov 2026). Q-05 to [C1](3-components/c1-kernel/README.md#open), when the joint session on storage and speed was planned (8 Nov 2026, D-111).
+*Moved:* Q-27, the authenticity of module packages, to [§4](4-cross-cutting.md#open) when its file was created (5 Dec 2026); the notes gathered for C11 to [C11](3-components/c11-doors-out.md#notes) when its file was created (4 Dec 2026); Q-19, the form of the component manifests, to [§6](6-implementation.md#open) (4 Dec 2026) — answered there by D-323 – D-325, since the manifests are a criterion of v1 being done ([§1](1-scope.md#when-v1-is-done), criterion 5) and are checked in CI. *Answered:* Q-35, whether an ended task still reads — it reads nothing, by D-178 ([C7](3-components/c7-identity.md#closing)). *Moved:* Q-06 and Q-13, with the notes gathered for C6 and for agents, to [C6](3-components/c6-doors-in.md#open) when its file was created (1 Dec 2026); the notes gathered for C5 to [C5](3-components/c5-reactions-and-clock.md#notes) when its file was created (1 Dec 2026); the notes gathered for C12 to [C12](3-components/c12-read-gate.md#notes) when its file was created (30 Nov 2026); Q-07 to [C7](3-components/c7-identity.md#open), with the notes gathered for C7, when its file was created (28 Nov 2026); Q-03 to [C2](3-components/c2-model-store/README.md#open) (D-90); the notes gathered for C10 moved to [C10](3-components/c10-module-lifecycle.md#notes) when its file was created (26 Nov 2026); Q-25 and Q-30 to [C4](3-components/c4-write-gate.md#open), when its file was created (3 Nov 2026); Q-30 answered there by D-96, with the notes gathered for C4. The notes gathered for C3 moved to [C3](3-components/c3-evaluator.md#notes) when its file was created (4 Nov 2026). Q-05 to [C1](3-components/c1-kernel/README.md#open), when the joint session on storage and speed was planned (8 Nov 2026, D-111).
 
 ## Notes
 
@@ -580,15 +581,6 @@ From the deck *Anatomy of an Intelligent System*:
 | **Nerves** | Language models connecting people and the system; the agent runs outside v1 (D-08) | C6 |
 | **Senses** | Doors in: forms, API, MCP, import and migration | C6 |
 | **Hands & feet** | Doors out and actions: API, MCP, reactions, agent proposals | C11, C5 |
-
-### Component declarations (notes)
-
-From *Community OS MVP: Direction and Plan* (16 Oct; partly outdated, see [CLAUDE.md](../CLAUDE.md#2-sources-of-truth)), not yet decided for v1:
-
-- **A declaration is a manifest in the code**, one per component. It lists what the component offers and what it uses — including SQL and HTTP paths — and names its purpose, its district, and its anatomy part.
-- **Components meet only through declared doors.**
-- **A checker in CI compares each manifest with the code** and refuses a mismatch with a named reason, in the style of a refusal code.
-- **Community OS derives its map from the sources, not from v1's kernel or doors:** a reader of the repository (components and edges, from manifests and code), Git hosting (commits), CI (test runs and observed edges), and its own workspaces. Every edge carries its source.
 
 ### Component boundaries and the map of the system
 

@@ -241,7 +241,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 
 *(D-320)* **Stages cut by capability, each a vertical slice.** Every stage adds one capability of the system — Remember; Understand, Answer & Explain; Act; Notice; Learn and build; Anticipate — and **cuts through every layer**: the kernel, the gates, the evaluator, the doors of API and MCP, the shell, and agents; each layer built only as far as that capability needs. *Why:* the seams between components are found from the first stage; progress is seen and tried in the preview; every stage ends with the example of its capability from [§1](1-scope.md#when-v1-is-done), criterion 7. *Not chosen:* by component, the foundation first — tidy for coding agents, but nothing seen for long and the seams found last; by the needs of Community OS — quick to it, but the order of one case.
 
-*(D-321)* **The core of v1 is every stage, 1 – 8 (D-322), before the format of the data is frozen** (D-317) and Community OS is built (phase 2). After it remain only the insurer's scale in full, the outside agent's test, and the checker of the manifests, as their parts decide. *Why:* freezing is the costliest decision; the forms are frozen only after every one has been built — presentation and documents the newest and least tried. *Not chosen:* only what Community OS uses before freezing, presentation and documents after it — Community OS sooner, but a change those forms ask of a frozen one would be a new version for ever.
+*(D-321)* **The core of v1 is every stage, 1 – 8 (D-322), before the format of the data is frozen** (D-317) and Community OS is built (phase 2). After it remain only the insurer's scale in full and the outside agent's test, as their parts decide. *Changed by D-325:* the checker of the manifests runs from stage 1, not after the core. *Why:* freezing is the costliest decision; the forms are frozen only after every one has been built — presentation and documents the newest and least tried. *Not chosen:* only what Community OS uses before freezing, presentation and documents after it — Community OS sooner, but a change those forms ask of a frozen one would be a new version for ever.
 
 *(D-322)* **The stages.** Agreed by Fareza; stage 0 is phase 0, stages 1 – 8 the core of v1. Each stage builds every layer only as far as its capability needs — stage 1 already holds the parts of the evaluator, the read gate, and installing that the birth package's permissions need.
 
@@ -267,6 +267,45 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 - Whatever cannot be made again is recorded on its sheet when made (D-315).
 - *Where each matter decided at implementation is taken:* the column "Stage" of [its list](#notes).
 
+### Component manifests
+
+*(D-323)* Root question: **must the code follow the specification's components, or is that split only for people?** **At the level of components, yes; inside one, no.** The guarantees of the system rest on the boundaries between components — only the write gate writes facts, only the read gate lets meaning out, doors carry and never judge (I-B2, I-B4) — so the code keeps them; inside a component the coding agents split as they judge best (D-293).
+
+| | |
+|---|---|
+| **One component** | **One folder of the repository, named after the component in the specification, holding one or more crates** — a crate is a package of code with many files, not one file |
+| **Its door crate** | **Exactly one crate of the folder is its door: the only part other components may use.** It links the component's section of the specification, so that an agent goes from the specification to the code and back |
+| **Inside** | The other crates are free: split as small as is sensible, using each other freely. **The inner map is derived from the code** and needs no manifest |
+| **Between components** | **Only through the door crate.** The Rust compiler refuses a use not declared as a dependency; the checker refuses one not in the manifest (D-325) |
+| **The shared folder** | One, for types of data and helpers only: **no doors, no reach outside** — no files, no tables, no network — and it uses no component |
+| **The shell** | One TypeScript package; it reaches the server **only through the doors** (I-B5) and uses no server code. A component with a part in the browser keeps that part in a folder of the same name inside the package |
+| **The rules of coding practice** | The length of files, documentation per crate, patterns of tests: **guidance for the agents, not behaviour** — placed in [part F](#discussion-plan), in the environment of Claude Code |
+| *Not chosen* | One component, one crate — large crates, slow to compile, hard to navigate; components split or merged by the agents — freer, but the map leaves the specification and the boundaries the guarantees rest on cannot be checked by a machine |
+
+*(D-324)* **The manifest: one per component, a file in its folder**, stating what the checker and the map of Community OS need (D-10):
+
+1. **Its role** in one sentence, and its section of the specification.
+2. **The doors it offers** — each door of its door crate.
+3. **The doors of other components it uses.**
+4. **The crossing it judges, if any** — facts in, the model in, meaning out (I-B4) — so that "only the judge makes a crossing" ([§2, main paths](2-architecture.md#main-paths), rule 6) can be checked.
+5. **The content addresses it relies on** (D-84), as few as possible.
+6. **Its reach outside the process:** files, tables of storage, the network.
+
+The exact format of the file is decided at implementation, stage 1 ([its list](#notes)).
+
+*(D-325)* **The checker in CI compares each manifest with the code**, and refuses a mismatch with a named reason, in the style of a refusal code:
+
+| It refuses | Example |
+|---|---|
+| A use of another component **not through its door crate** | A crate of C5 reaching an inner crate of C1 |
+| A use **not in the manifest**, or a use listed and not made | C11 calling the evaluator without declaring it |
+| A door **offered and not listed**, or listed and not offered | — |
+| **A crossing made by a component that is not its judge** | Any component but C4 calling the kernel's door to write; any but C12 calling the evaluator's answering doors for an outside asker (D-107) |
+| **A reach outside not declared** | A component opening a table or a network connection its manifest does not name; the shared folder reaching outside at all |
+| **The shell using server code**, or a server address other than the doors | — |
+
+**It runs from stage 1**, as the first components are made; a refusal fails CI like a failed test. Community OS derives its map from the manifests and the code ([§2](2-architecture.md#component-declarations)). *Not chosen:* after the core of v1 (D-321 as first written) — a boundary crossed in the stages found only at the end, when it is costly to undo.
+
 ### The maintainer's handbook
 
 *(D-315)* Root question: **the keys, the vault, the credentials, and the mechanisms must not rest on Fareza's memory alone — when, and how, are they written down?**
@@ -282,13 +321,14 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 
 | ID | Question |
 |---|---|
-| Q-19 | What counts as one component, what technical form the manifest takes, and what is the best way to declare and check it? To be discussed in technical detail. *Moved here from [§2](2-architecture.md#component-declarations) on 4 Dec 2026* |
 | Q-23 | How is the outside agent's capability tested, and what counts as passing? |
 
 Still to answer in this section:
 
 1. ~~**Stages**~~ — *decided, D-320 – D-322:* see [stages](#stages).
 2. ~~**Change control during implementation**~~ — *decided, D-292, D-293:* see [change control](#change-control).
+
+*Answered in part C:* Q-19 (what counts as one component, the form of the manifest, its checker) — by D-323 – D-325 ([component manifests](#component-manifests)).
 
 *Answered in part A:* Q-38 (owner names unique across the ecosystem), opened in [C7](3-components/c7-identity.md#open) and taken here since its answer rests on the phases — by D-312 ([§2](2-architecture.md#community-oss-place-and-owner-names)).
 
@@ -300,7 +340,7 @@ Still to answer in this section:
 |---|---|---|
 | **A. The frame** | The two environments, the four phases to a live Community OS, **the point of freezing the format of the data** — **decided (D-317, D-318)**; see [the frame](#the-frame-of-implementation); *added:* Community OS's place and owner names — **decided (D-311 – D-314, D-316)**; the maintainer's handbook — **decided (D-315)**; the last resort of recovery — **decided (D-319)**. **Part A done**; compared with the plan: Community OS's place, owner names, the handbook, and recovery were added to it, each agreed when raised | [explore: running](../explore/running.md); Q-38 |
 | **B. The stages** | The ordered list, each with its scope and exit criteria; the first stage cutting through every layer, agents included; the matters decided at implementation placed in their stage — **decided (D-320 – D-322); part B done**; see [stages](#stages) | Item 1 above; [Notes](#notes) |
-| **C. The component manifests** | What counts as one component; the form of the manifest; its checker in CI | Q-19 |
+| **C. The component manifests** | What counts as one component; the form of the manifest; its checker in CI — **decided (D-323 – D-325); part C done**; see [component manifests](#component-manifests) | Q-19 |
 | **D. The outside agent's test** | How the outside agent's capability is tested, and what counts as passing | Q-23 |
 | **E. Operations** | The process of security releases; who reviews an update of a library; backups off the machine; how notices reach the operator | [Notes](#notes) (D-309); [explore: running](../explore/running.md) |
 | **F. Handing over to implementation** | A clean edition of the specification; the directory made tidier for coding agents; the environment of Claude Code | [Notes](#notes) |
@@ -330,6 +370,7 @@ Proposed during the discussion, not decided:
   | Making the build reproducible, so that a release is built twice with equal fingerprints | [§5](5-technology.md#closing-of-the-technology-section) (D-308) | A release built on two machines | 8 |
   | The tool for the browser's libraries — locked, copied, install scripts off | [§5](5-technology.md#specification) (D-304) | The rules of D-304 met; a short check | 0 |
   | The waiting period of a recovery by the registry | [C7](3-components/c7-identity.md#the-life-of-an-identity) (D-319) | Long enough to be seen and cancelled, short enough for a locked-out organisation | 5 |
+  | The exact format of a component's manifest file | [Component manifests](#component-manifests) (D-324) | Read by the checker and by the reader of the repository of Community OS | 1 |
   | The format of the signature of a release — checkable offline with a common tool | [§5](5-technology.md#specification) (D-303, D-304) | The condition met; works with hardware security keys | 0 |
   | Whether a document issued must also be PDF/UA, and how, with PDF/A | [§5](5-technology.md#specification) (D-302) | What the law asks of accessible documents; what Typst supports then | 7 |
 
