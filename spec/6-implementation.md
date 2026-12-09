@@ -488,6 +488,7 @@ Proposed during the discussion, not decided:
   | Making the build reproducible, so that a release is built twice with equal fingerprints | [§5](5-technology.md#closing-of-the-technology-section) (D-308) | A release built on two machines | 8 |
   | The tool for the browser's libraries — locked, copied, install scripts off | [§5](5-technology.md#specification) (D-304) | The rules of D-304 met; a short check | 0 |
   | The waiting period of a recovery by the registry | [C7](3-components/c7-identity.md#the-life-of-an-identity) (D-319) | Long enough to be seen and cancelled, short enough for a locked-out organisation | 5 |
+  | *D-347:* the exact form of the page description, versioned with the shell | [C13 concept](3-components/c13-presentation/01-concept.md), point 3 (D-252) | The examples of the generated base rendered | 1 |
   | The exact format of a component's manifest file | [Component manifests](#component-manifests) (D-324) | Read by the checker and by the reader of the repository of Community OS | 1 |
   | The provider of the store of backups off the machine, and its country | [Operations](#operations) (D-330) | Checked before buying | 0 |
   | How often recovery from a backup is tried again automatically | [Operations](#operations) (D-330) | A measure of the time a recovery takes | 8 |

@@ -283,7 +283,7 @@ Root question: **when something does not succeed, what does whoever caused it le
 |---|---|---|
 | `refused_at_freezing` | Freezing refused; **every finding names its source** — the standard's rule ID, a mandatory quality rule's address, **the number of a check of the format** (*D-236:* numbered, [the format](3-components/c2-model-store/12-module-text-format.md#the-checks-of-the-format); before, numbered in part D), or a code of the lifecycle below | `after_change` |
 | `draft_overtaken` | The draft's base is no longer the latest version (D-164) | `after_change` |
-| `expected_by_agent_alone` | An active example whose expected result an agent wrote alone (D-165) | `person_needed` |
+| `expected_by_agent_alone` | An active example whose expected result an agent wrote alone (D-166; refused at stage 5 of the freeze gate, D-165) | `person_needed` |
 | `two_contributors` | Two modules contribute to a property marked "at most one contribution" (D-166) | `after_change` |
 | `own_workflow_card` | An agent drafting the card of the workflow it runs under (D-205) | `person_needed` |
 | `package_refused` | A package fails a check — the fingerprint, the freeze record, the modules used, the signature, or it holds a draft (D-62, D-168, D-218) | `after_change` |

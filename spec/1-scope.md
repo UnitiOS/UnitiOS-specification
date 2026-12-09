@@ -30,7 +30,7 @@
 
 | v1 | Later |
 |---|---|
-| The web shell with nine surfaces: signing in (identity's pages); navigation and workspaces; the generated base per concept; things to handle and approvals; the explanation of a number and the control of time; search; the Studio; administration; notices | Public surfaces for outside parties |
+| The web shell with nine surfaces: signing in — identity's own pages, served apart from the shell and built with its technology ([C7](3-components/c7-identity.md), D-173, D-309); navigation and workspaces; the generated base per concept; things to handle and approvals; the explanation of a number and the control of time; search; the Studio; administration; notices | Public surfaces for outside parties |
 | The base generated from the model | A conversation with an agent; Uniti's own agent runtime |
 | The form of a view and its life cycle | The local way, desktop, phone |
 | The closed list of page patterns, a flow of steps and a document included | New components growing the vocabulary — a Gantt chart, scanning by camera |
