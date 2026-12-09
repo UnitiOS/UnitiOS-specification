@@ -190,7 +190,7 @@ What the core — the kernel, the write gate, the evaluator — asks of its lang
 | Language | Judgement (Claude's) | Status |
 |---|---|---|
 | Python | Used by the PoC and the reference calculator; too slow for the evaluator, weak in parallel work | Out for the core; kept for test tools |
-| TypeScript | Hard to share a large memory across cores | Out |
+| TypeScript | Hard to share a large memory across cores | Out — for the core; *D-301:* the web shell's language |
 | Java, C# | Able and mature; more memory per item, and a separate runtime to install | Out, to keep the focus |
 | **Go** | Simple, easy to read, written fluently by coding agents, one program file. A garbage collector: with hundreds of GB in memory it may cost CPU and stall at times. A small cost per call into SQLite and DuckDB | Finalist — the challenger. *Since D-126:* not tried now; the first alternative if Rust fails its gate |
 | **Rust** | The fastest and the leanest in memory, no garbage collector; its strict compiler refuses many kinds of fault before the program runs. Harder for a person to read, slow to compile, fewer people know it | **Finalist** — the main candidate. *Since D-126:* **tried directly** |

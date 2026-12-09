@@ -14,7 +14,7 @@ Part of the closing of the [discussion plan](README.md#discussion-plan) — step
 
 | # | Guard | From |
 |---|---|---|
-| 1 | **One judge of reading for every place**, those to come included; no component reads around the read gate | I-B4 |
+| 1 | **One judge of reading for every place**, those to come included; no component reads around the read gate. *D-309:* a file with several holders read only through a holder its reader may read; redaction destroys the one copy for every holder | I-B4 |
 | 2 | **Testimony only through the write gate.** A space of work never writes facts; **"make it a record" is an ordinary action** by a person or an agent, **the item of the space attached as evidence** — as a conversation with an agent is | I-B2; D-35 |
 | 3 | **The store of files.** Today a file named by no action is removed after 24 hours (D-196). A space will hold files too — one sent in a chat. **The store must allow a holder other than an action** — *decided by D-306:* a list of holders per file, a space adding a kind of holder ([§5](../../5-technology.md#specification)); v1 unchanged | D-34, D-196 |
 | 4 | **The model of formatted text is the one model of prose** — drafts and chats after v1 included — so a draft becomes a field of prose or a clause with no conversion. Writing together adds identities of nodes **inside the space only**, never in a value of the kernel | D-259 |

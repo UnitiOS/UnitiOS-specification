@@ -229,6 +229,7 @@ Proposed during the discussion, not decided:
 
 - The first stage cuts through every layer, agents included, instead of building the foundation first and agents last.
 - The specification is written at the level of behaviour, not implementation detail, and within a time limit.
+- *From §5, D-309:* **the process of security releases** — a fix kept private until published, how operators on their own servers learn of a security release; and **who reviews an update of a library**, apart from the agent that made it. Decided with the stages.
 - **A clean edition for implementers** (Claude, 4 Dec 2026; Fareza agreed that it is decided here, with the stages): the specification carries its own history — "changed by …, before …" — a trail of the decisions, but heavy for coding agents. Whether an edition without that history is made before implementation, and how it is kept true to the specification, is decided with the stages. *Widened by Fareza, 6 Dec 2026:* the structure and the format of this directory are made tidier and easier for the agents of implementation to use.
 - **Decided at implementation** (Fareza, 7 Dec 2026, with C13): some matters get a surer answer from a prototype or a measure than on paper — numbers, the visual design and interaction, the exact writing of a form whose principle is fixed, heuristics. **They are decided at implementation, never left to a coding agent:** each is recorded as a decision Fareza approves, through the change control of this section. **Their list, kept here until each is decided** — what, and the evidence it needs:
 
@@ -241,6 +242,8 @@ Proposed during the discussion, not decided:
   | The heuristics of the generated base — default order and labels | C13 part D | A prototype |
   | The targets of speed for a view | C13 part I | A measure |
   | The details of interaction and the visual design | C13 part J | A prototype, judged by Fareza by looking |
+  | The waiting period before a new version of a library is taken; the life of a confirmation under WCAG's rule of timing | [§5](5-technology.md#closing-of-the-technology-section) (D-309) | A measure; WCAG 2.2.1 |
+  | Making the build reproducible, so that a release is built twice with equal fingerprints | [§5](5-technology.md#closing-of-the-technology-section) (D-308) | A release built on two machines |
   | The tool for the browser's libraries — locked, copied, install scripts off | [§5](5-technology.md#specification) (D-304) | The rules of D-304 met; a short check |
   | The format of the signature of a release — checkable offline with a common tool | [§5](5-technology.md#specification) (D-303, D-304) | The condition met; works with hardware security keys |
   | Whether a document issued must also be PDF/UA, and how, with PDF/A | [§5](5-technology.md#specification) (D-302) | What the law asks of accessible documents; what Typst supports then |

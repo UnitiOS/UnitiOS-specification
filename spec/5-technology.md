@@ -1,6 +1,6 @@
 # §5 — Technology
 
-**Status: In discussion.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127); **the stack of v1** (D-151). *D-156:* what the PoC leaves. *Step 6, 9 Dec 2026:* v1 open source under Apache-2.0 (D-299); the passkey library and the narrow exception to the first filter (D-300); the web shell in TypeScript and React (D-301); a document issued as PDF/A, made by Typst on the server (D-302); the keys in two levels (D-303); the tools that guard libraries (D-304); two kinds of release (D-305); where v1 runs, CI, and the store of files (D-306).
+**Status: Done.** Closed 9 Dec 2026 by a blind paper test (D-307 – D-309). *Before:* in discussion. Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127); **the stack of v1** (D-151). *D-156:* what the PoC leaves. *Step 6, 9 Dec 2026:* v1 open source under Apache-2.0 (D-299); the passkey library and the narrow exception to the first filter (D-300); the web shell in TypeScript and React (D-301); a document issued as PDF/A, made by Typst on the server (D-302); the keys in two levels (D-303); the tools that guard libraries (D-304); two kinds of release (D-305); where v1 runs, CI, and the store of files (D-306); the closing — the keys completed (D-307), releases built twice (D-308), its notes (D-309).
 
 ## Specification
 
@@ -30,7 +30,7 @@
 | **Its risk, written down** | Replication, backup, and moving to the standby machine are assembled by us — in the layer where losing one confirmed action cannot be traded ([§6](6-implementation.md#targets-and-failure-criteria)); SQLite at the scale of terabytes is unproved. Designed on paper in part S7 — [physical form](3-components/c1-kernel/05-physical-form.md) (D-153, D-154); tested in implementation |
 | **The trigger for A** | B fails a test of implementation — cutting the power and crashes, replication, or the insurer's scale in full ([§6](6-implementation.md#testing), stage 3). Then only the technology of storage is reopened, behind the kernel's doors; nothing above it changes |
 
-**Risk accepted openly:** six components are not designed yet (C5, C6, C7, C10, C11, C12), and one of them may ask for something the chosen stack cannot give. Judged by Claude when the change was agreed: **doors in (C6)** may press on the choice — generating the API and MCP from the graph, and a mature MCP library; the others are unlikely to (a scheduler, authentication by common practice, sending exactly once with a transactional database, filtering and module lifecycle resting on the evaluator and the compiler tested in the session).
+**Risk accepted openly** *(closed at the closing of step 6, D-309: every component is designed; none asked for what the stack cannot give — the doors in put no pressure on Rust, D-195; identity found only a question of licence, answered by D-300)*: six components are not designed yet (C5, C6, C7, C10, C11, C12), and one of them may ask for something the chosen stack cannot give. Judged by Claude when the change was agreed: **doors in (C6)** may press on the choice — generating the API and MCP from the graph, and a mature MCP library; the others are unlikely to (a scheduler, authentication by common practice, sending exactly once with a transactional database, filtering and module lifecycle resting on the evaluator and the compiler tested in the session).
 
 *(D-156)* **What the PoC leaves** — decided at the closing of the joint session ([C1 closing](3-components/c1-kernel/06-closing.md#closing)). Answers Q-16.
 
@@ -55,7 +55,7 @@
 | **What a licence binds** | A version made public binds for ever: every copy taken keeps the licence it came with, even if the repository later closes. A public repository is a release, whoever reads it. A later version may carry another licence |
 | **The way stays open** | Code under Apache-2.0 may be taken into a project under the AGPL with no one's permission: moving later versions to the AGPL needs no agreement of contributors. Moving to a closed licence would, and is against the mission |
 | **Accepted openly** | The versions released under Apache-2.0 may be used by anyone, also inside closed products or a closed service. Small while v1 is young |
-| **The name** | Apache-2.0 grants no right to the name (its section 6): the code may be used, not sold as Uniti. Protecting the name is apart from the licence |
+| **The name** | Apache-2.0 grants no right to the name (its section 6). *Made precise by D-309:* the licence itself forbids nothing about the name; protecting it — a trademark — is apart from the licence and from this specification. **Stated openly:** a changed copy may write exports or packages; the system does not judge the software that wrote what it receives — only its chain, fingerprints, and signatures (D-58, D-218) |
 | **Reviewed** | **Before v1 is first offered to organisations outside the team** — when Community OS goes live: whether later versions move to the AGPL, so that whoever runs a changed v1 for others must show the change |
 
 *(D-300)* **The passkey library: `webauthn-rs`**, under MPL-2.0 (checked 9 Dec 2026). Answers Q-36.
@@ -80,7 +80,7 @@
 |---|---|
 | **Why** | The legal copy is kept for years — tax invoices ten; PDF/A is made for that. One Rust program, no browser on the server. The promise is the same content, not the same pixels (D-272, point 3), so the second renderer may differ in look; it renders one pattern of a closed vocabulary, so it stays small |
 | **Not chosen** | A headless browser printing the shell's page — the look exactly the screen's, but a whole browser run on the server, against "as little reliance on outside systems as possible", heavy on an organisation's own servers, and no PDF/A; a file of HTML as the legal copy — the easiest, but no standard of archiving, printed differently by each reader |
-| **Accepted openly** | Typst rests mostly on one small company, against the first filter's "nothing rests on one small vendor" (D-120): taken since it is mature with a large community, a failure touches the look of documents, not security, and it is used behind one boundary, replaceable. Typst does not yet make PDF/A and PDF/UA (the standard of an accessible PDF) at once (checked 9 Dec 2026); its PDF is tagged by default — **PDF/UA checked again at implementation**, if the law asks for accessible documents ([§6](6-implementation.md#notes)) |
+| **Accepted openly** | Typst rests mostly on one small company, against the first filter's "nothing rests on one small vendor" (D-120): taken since it is mature with a large community, a failure touches the look of documents, not security, and it is used behind one boundary, replaceable. Typst does not yet make PDF/A and PDF/UA (the standard of an accessible PDF) at once (checked 9 Dec 2026); its PDF is tagged by default — **PDF/UA checked again at implementation**, if the law asks for accessible documents ([§6](6-implementation.md#notes)). *D-309:* **a second named exception to "nothing rests on one small vendor"**, beside D-300, its reason recorded in the list of libraries |
 
 *(D-303)* **The keys that guard everything, in two levels.** Decided in part C of step 6. Widens D-218, named openly.
 
@@ -89,7 +89,7 @@
 | **The root key** | **Offline, on two hardware security keys kept in two places**, used rarely: only to certify the working keys and to revoke them. **Every installation trusts the root key** — *changes D-218, point 2:* the public key that comes with every installation is the root's, not Community OS's working key |
 | **The working keys** | Sign day by day, each certified by the root: **Community OS's key for the community modules, in its vault** (as D-218); **the key of the system's releases, held by Fareza** |
 | **A working key leaked** | The root revokes it and certifies a new one; installations need no change, those offline included once they receive the statement. Versions under the revoked key checked again (D-218) |
-| **Why** | The weakest point of D-218 — one key guarding every community module — no longer on a server that is online. The common pattern for keys that guard many parties |
+| **Why** | The weakest point of D-218 — one key guarding every community module — **its root** no longer on a server that is online; *made precise by D-309:* the working key of Community OS still is, so its theft is contained by D-307, not prevented. The common pattern for keys that guard many parties |
 | **Its cost** | Two hardware security keys; a small ceremony whenever a working key is replaced |
 | **Not chosen** | One key per purpose — the simplest, but a new key must reach every installation through a release, and those offline are left behind; Sigstore for releases with no long-lived key — no key to leak, but resting on a public service outside and on GitHub's identity, harder to check offline, and for releases only |
 
@@ -123,6 +123,39 @@
 | 3 | **Installing by pull:** the server fetches a new build or release, **checks its signature** (D-305), installs, checks its health, and goes back to the old version on failure; the CI service holds no key to any server |
 | 4 | **The store of files** (D-284, guard 3): **files named by their fingerprint, each with a list of its holders**; in v1 two kinds of holder — an action, and the waiting room of 24 hours (D-196); a file removed when no holder remains. **A space of work after v1 adds a kind of holder**, the store unchanged |
 
+### Closing of the technology section
+
+*9 Dec 2026.* A blind paper test of nine cases, by a fresh agent with only the specification and the standard ([the test](../appendix/technology-blind-test.md)): every case ended as expected; 39 notes, the two holes expected among them. Decided by Fareza: D-307, D-308; the rest by Claude: D-309.
+
+*(D-307)* **The keys of D-303 completed.** Changes D-218, points 2 and 3, named openly.
+
+| # | Rule |
+|---|---|
+| 1 | **Every certificate names its purpose** — builds for the preview, releases, community modules. **An installation refuses a signature outside its key's purpose**: CI's key cannot sign a release or a module |
+| 2 | **Every package and release carries its certificate**, so it is checked with no connection, by the root alone |
+| 3 | **Statements of revoking and replacing a key are signed by the root**, and valid however they arrive — by hand too. Community OS only carries them; it cannot make one |
+| 4 | **Community OS's own record of what it froze** — facts in its kernel — **is the list of genuine versions.** After a revocation, the versions under the revoked key are checked against that list and the genuine ones signed again by the new key; **a version validly signed but not in the list raises an alarm** to the operator of Community OS and the administrators who installed it |
+| 5 | **The root replaced by the root:** while one copy works, the old root signs its successor; **a copy lost means the root replaced at once.** **Both lost — stated openly:** a new root only through a release installed by hand, as the installation's key (D-219) |
+
+*Why:* the holes the test found — a key used outside its purpose, no check offline, forged versions not told apart from genuine ones, no rule for a lost root, and the revoker the very party broken into. *Not chosen:* the design of D-303 alone, its holes accepted as risks — at the weakest point of the system.
+
+*(D-308)* **A release is built twice.** CI builds it; **a second, clean machine apart builds it again from the same source**; **Fareza signs only if the fingerprints of the two are equal.** The build made reproducible in implementation. Builds for the preview stay as D-305.
+
+*Why:* a signature proves where a release comes from, not what it holds; a CI broken into would otherwise reach production with Fareza's signature. Releases are few, and the check is mechanical — supervision through results. *Not chosen:* building only on Fareza's machine — the machine becomes the target, and he runs the builds; signing what CI built, the risk stated — production resting wholly on CI.
+
+*(D-309)* **The notes of the closing** — *decided by Claude*:
+
+| # | Decision | From |
+|---|---|---|
+| 1 | **Identity's pages** — login, "allow", confirmation — **meet WCAG 2.2 AA and use the shell's technology**, served apart (D-246); the short life of a confirmation follows WCAG's rule of timing, its length at implementation ([C7](3-components/c7-identity.md#who-comes)) | D-283, D-301; note 9, 10 |
+| 2 | **In MCP Apps** our renderer keeps AA; the frame is the host's; **a person's preferences of accessibility are not applied there** — they are personal, and MCP Apps read as the agent's session — stated openly. D-271's "only the person" made precise: not an administrator; the person's agents as D-270, point 3 | D-270, D-271, D-281; notes 11, 12 |
+| 3 | **A library patched in an emergency:** only through change control, recorded in the list of libraries with its report to the maintainers, removed when they release the fix; the exception of D-300 holds for it; **not cryptography of our own** (D-222, principle 4: no primitive or protocol written anew). **The process of security releases** — a fix kept private until published, how operators learn of it — in [§6 notes](6-implementation.md#notes) | D-222, D-292, D-300; notes 4 – 8 |
+| 4 | **A document issued:** the renderer's version recorded with the fact of result; **PDF/A-2b**; "produced again exactly" holds unless a fault of the system was fixed since (D-234), which is shown | D-234, D-272, D-302; notes 14 – 16 |
+| 5 | **The browser:** the shell, and its renderer in MCP Apps, under **a strict content security policy** — scripts only from the core, data sent only to the core; **a new version of a library taken only after a waiting period**, its length at implementation; who reviews an update in [§6 notes](6-implementation.md#notes); **CI cannot push to the main branch**, its access to the repository read and publish only | D-222, D-304, D-306; notes 28 – 30, 34 |
+| 6 | **Files with several holders:** a file read only through a holder its reader may read; **redaction destroys the one copy for every holder**; attaching a space's item and when a deleted chat lets go of its file, to the design of the space after v1 ([C13 after v1](3-components/c13-presentation/11-after-v1.md)) | D-284, D-306; notes 36 – 39 |
+| 7 | **Text made precise:** the name (D-299); a working key still online (D-303); the old risk of six components closed; "TypeScript out" for the core only ([C1](3-components/c1-kernel/README.md)) | Notes 1, 2, 23 |
+| 8 | **As designed, or elsewhere:** the licence of community content — the standard's open question (`form/02-addresses.md`); the end of a hold — the module's author; an outside auditor's check of a file — the fingerprint, a signature of documents not in v1; what the preview holds — §6 | Notes 3, 13, 17, 35 |
+
 *(D-234)* **Releases** numbered in three parts — fixes, additions, and a first part kept for a removal the system never makes; signed (D-222); what a release may change: [§4](4-cross-cutting.md#the-versions-of-the-system).
 
 *(D-238)* **Watching the installation needs no outside system**: alarms by e-mail from the system itself, a status page or command; **an endpoint of metrics in an open standard format is a choice** for operators with their own tools, never a dependence ([§4](4-cross-cutting.md#what-the-operator-sees)).
@@ -145,7 +178,7 @@ Agreed by Fareza on 9 Dec 2026, as step 6 of the order of work. One part at a ti
 | **B. The shell and documents** | The technology of the web shell in the browser, which no section has decided; the format of the file of a document issued; whether the shell's renderer is used again on the server — **decided (D-301, D-302); part B done**; see [Specification](#specification) | [C14](3-components/c14-web-shell.md); [C13 documents issued](3-components/c13-presentation/07-documents-issued.md); the note from D-252 |
 | **C. Code of others and keys** | The list of direct libraries; the tools that lock versions, copy sources, and check advisories; how releases are signed; how the key that signs community modules is kept — **decided (D-303, D-304); part C done**; see [Specification](#specification) | The note from D-222; [§4, the authenticity of module packages](4-cross-cutting.md#the-authenticity-of-module-packages) (D-218) |
 | **D. Running** | Where v1 runs — a plain machine, the cloud as rented servers, free static hosting for the front page and documentation only; the tools of CI; the store of files allowing a holder other than an action — **decided (D-305, D-306); part D done**; see [Specification](#specification) | [explore: running](../explore/running.md); the note from D-284 |
-| **Closing** | A blind paper test and a consistency check | — |
+| **Closing** | A blind paper test and a consistency check — **closed (D-307 – D-309)**; see [Closing](#closing-of-the-technology-section) | — |
 
 **Boundary:** this section chooses technology for what the components decided; it does not reopen a component's decision unless a part names it openly as a change.
 
