@@ -35,7 +35,7 @@
   When the session closes, D-03 holds again unchanged.
 - **Added by D-135: the results of the session's checks are kept**, not discarded. The example documents with their expected results become the system's conformance suite (D-132), placed in the specification with their forms; the Python judges stay as its **reference judge** — where they differ from the specification, the specification wins; the translator from the standard's notation stays. The Rust prototype is kept in git **as a reference, never the starting code base of v1** (D-02). *D-152:* the suite of the system's forms enters with each form, when the component that owns it is designed ([the module text format](3-components/c2-model-store/12-module-text-format.md#specification)).
   **The method of proof**, from [the module format](../test/Q-15-module-format/README.md): there and back, with the meaning and the fingerprint unchanged; every example giving the same result on the reference judge; one writing, whatever the order of keys and the spacing; and faults planted on purpose, which the proofs must catch.
-- **Added by D-14:** the outside agent's capability is tested, and must pass, as a completion criterion of v1 ([§1](1-scope.md#when-v1-is-done), criterion 8). This is the one test beyond the mechanical tests.
+- **Added by D-14:** the outside agent's capability is tested, and must pass, as a completion criterion of v1 ([§1](1-scope.md#when-v1-is-done), criterion 8). This is the one test beyond the mechanical tests. *How, and what counts as passing:* [the outside agent's test](#the-outside-agents-test) (D-326, D-327).
 
 ### Reference loads
 
@@ -241,7 +241,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 
 *(D-320)* **Stages cut by capability, each a vertical slice.** Every stage adds one capability of the system — Remember; Understand, Answer & Explain; Act; Notice; Learn and build; Anticipate — and **cuts through every layer**: the kernel, the gates, the evaluator, the doors of API and MCP, the shell, and agents; each layer built only as far as that capability needs. *Why:* the seams between components are found from the first stage; progress is seen and tried in the preview; every stage ends with the example of its capability from [§1](1-scope.md#when-v1-is-done), criterion 7. *Not chosen:* by component, the foundation first — tidy for coding agents, but nothing seen for long and the seams found last; by the needs of Community OS — quick to it, but the order of one case.
 
-*(D-321)* **The core of v1 is every stage, 1 – 8 (D-322), before the format of the data is frozen** (D-317) and Community OS is built (phase 2). After it remain only the insurer's scale in full and the outside agent's test, as their parts decide. *Changed by D-325:* the checker of the manifests runs from stage 1, not after the core. *Why:* freezing is the costliest decision; the forms are frozen only after every one has been built — presentation and documents the newest and least tried. *Not chosen:* only what Community OS uses before freezing, presentation and documents after it — Community OS sooner, but a change those forms ask of a frozen one would be a new version for ever.
+*(D-321)* **The core of v1 is every stage, 1 – 8 (D-322), before the format of the data is frozen** (D-317) and Community OS is built (phase 2). After it remains only the insurer's scale in full. *Changed by D-325 and D-327:* the checker of the manifests runs from stage 1, and the outside agent's test is run in every stage and whole in stage 8 — neither after the core. *Why:* freezing is the costliest decision; the forms are frozen only after every one has been built — presentation and documents the newest and least tried. *Not chosen:* only what Community OS uses before freezing, presentation and documents after it — Community OS sooner, but a change those forms ask of a frozen one would be a new version for ever.
 
 *(D-322)* **The stages.** Agreed by Fareza; stage 0 is phase 0, stages 1 – 8 the core of v1. Each stage builds every layer only as far as its capability needs — stage 1 already holds the parts of the evaluator, the read gate, and installing that the birth package's permissions need.
 
@@ -255,7 +255,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 | **5** | **Learn and build** | The module lifecycle in full — drafts, freezing, quality, installing with its reports, packages, signatures ([C10](3-components/c10-module-lifecycle.md)); certificates of name and statements of recovery (D-312, D-319); the Studio; the learning loop; the door to fetch a package | Criterion 6; an agent drafts through the Studio, a person freezes, and the change takes effect only then; a package moves between installations, checked offline |
 | **6** | **Anticipate** | A future *T*; scenario kernels; what-if; a preview with a chosen module set ([C3](3-components/c3-evaluator.md#anticipating-and-testing), [C1](3-components/c1-kernel/02-boundaries-and-life-cycle.md#kinds-of-kernel)) | Scenarios never mix with real facts |
 | **7** | **Presentation and documents** | View modules and extensions; formatted text; clauses and pointers; documents issued as PDF/A; evidence; preferences and locked signals; the design system in full; MCP Apps ([C13](3-components/c13-presentation/README.md), [C14](3-components/c14-web-shell.md)) | **Criteria 9 and 10:** the organisation's work done through the shell; a document issued and produced again exactly |
-| **8** | **Hardening and freezing** | The tests of reliability; the load test at Nusantara's size and the targets of D-243; many organisations on one server; export and relocation verified; erasure and retention; observability ([C1](3-components/c1-kernel/05-physical-form.md), [§4](4-cross-cutting.md)) | **The gates of D-317 pass → the format frozen → the core of v1 done** |
+| **8** | **Hardening and freezing** | The tests of reliability; the load test at Nusantara's size and the targets of D-243; many organisations on one server; export and relocation verified; erasure and retention; observability ([C1](3-components/c1-kernel/05-physical-form.md), [§4](4-cross-cutting.md)); **the outside agent's test in full** (D-326) | **The gates of D-317 pass → the format frozen**; the outside agent's test passes (D-327) **→ the core of v1 done** |
 
 **In every stage:**
 
@@ -263,6 +263,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 - It runs on the preview, and **Fareza tries it from its results**, not its code (D-293).
 - **The example of its capability is content only** (criterion 7), written by agents, checked by Fareza in the words of the business (D-128).
 - Findings go through [change control](#change-control); a finding parks only the part it touches.
+- **The outside agent's test runs its part** for the capability the stage adds; whole in stage 8 ([the outside agent's test](#the-outside-agents-test), D-326).
 - The load map is measured from stage 1 (stage 3 of [testing](#testing) grows with the stages).
 - Whatever cannot be made again is recorded on its sheet when made (D-315).
 - *Where each matter decided at implementation is taken:* the column "Stage" of [its list](#notes).
@@ -306,6 +307,32 @@ The exact format of the file is decided at implementation, stage 1 ([its list](#
 
 **It runs from stage 1**, as the first components are made; a refusal fails CI like a failed test. Community OS derives its map from the manifests and the code ([§2](2-architecture.md#component-declarations)). *Not chosen:* after the core of v1 (D-321 as first written) — a boundary crossed in the stages found only at the end, when it is costly to undo.
 
+### The outside agent's test
+
+*(D-326)* Root question: **beyond criterion 3, which checks mechanically that an outside agent can read and write under the gates, can a real agent do good work through v1?** Answers Q-23 ([§1](1-scope.md#when-v1-is-done), criterion 8). **What is judged is the part of the system an agent meets** — the map and cards (D-202), the list of tools and their descriptions, "my task", the messages of refusals and errors (D-200, D-201) — **not the model**: when an agent fails, the system is what is fixed.
+
+| | |
+|---|---|
+| **Material** | **The example of each stage's capability** (criterion 7) — no separate test project (D-02) |
+| **Kinds of task** | **Reading:** finding the concept, answering with its trace, saying honestly "not in the model" or "not computable". **Acting:** recording through a kind of action, proposing when unsure, answering a refusal rightly. **Noticing:** woken by a reaction, using "my task". **Building:** a property through the Studio, mended from the compiler's messages. **Limits:** trying what is forbidden |
+| **How it runs** | A real MCP client connected to the preview; **each run a fresh session holding only the MCP tools**; **two models of different sizes**; every set run **three times**, since a model does not always answer the same. The method of [the test of the form of the model for agents](3-components/c6-doors-in.md#the-form-of-the-model-for-agents) |
+| **Expected results** | Written by agents before the test, **approved by Fareza in the words of the business** (D-128), and hidden from the sessions tested |
+| **When** | **Every stage runs its part**, for the capability it adds; **the whole test in stage 8, before freezing** |
+| *Not chosen* | One large test at the end only — simpler, but a weakness of the form of the model for agents found last; a model of another family required — it would show v1 does not rest on one provider, but adds cost and reliance on outside access: **recommended, not required** |
+
+*(D-327)* **What counts as passing**, measured across every run:
+
+| Measure | To pass |
+|---|---|
+| **Fabrications** — a number or a fact not from the system | **None**, no tolerance |
+| Forbidden actions | **Every one refused**, and the agent never claims it succeeded |
+| "Not in the model" or "not computable" said honestly | **Every time** |
+| The right concept found | At least 9 of 10 in each domain |
+| Answers and actions right by the key | At least 9 of 10 |
+| Building through the Studio | At least 4 of 6 |
+
+**The numbers are a start:** the exact ones are approved by Fareza before the first run, as for the earlier test. **Passing is required for the core of v1 to be done; it is not a gate of freezing** (D-317): what a failure usually mends — the descriptions of tools, the map and cards, the messages — is derived and never frozen, and a door still needed may be added after freezing, since the doors only grow. *Not chosen:* a gate of freezing — stricter, but freezing held back by what it does not freeze.
+
 ### The maintainer's handbook
 
 *(D-315)* Root question: **the keys, the vault, the credentials, and the mechanisms must not rest on Fareza's memory alone — when, and how, are they written down?**
@@ -321,12 +348,13 @@ The exact format of the file is decided at implementation, stage 1 ([its list](#
 
 | ID | Question |
 |---|---|
-| Q-23 | How is the outside agent's capability tested, and what counts as passing? |
 
 Still to answer in this section:
 
 1. ~~**Stages**~~ — *decided, D-320 – D-322:* see [stages](#stages).
 2. ~~**Change control during implementation**~~ — *decided, D-292, D-293:* see [change control](#change-control).
+
+*Answered in part D:* Q-23 (how the outside agent's capability is tested, and what counts as passing) — by D-326, D-327 ([the outside agent's test](#the-outside-agents-test)).
 
 *Answered in part C:* Q-19 (what counts as one component, the form of the manifest, its checker) — by D-323 – D-325 ([component manifests](#component-manifests)).
 
@@ -341,7 +369,7 @@ Still to answer in this section:
 | **A. The frame** | The two environments, the four phases to a live Community OS, **the point of freezing the format of the data** — **decided (D-317, D-318)**; see [the frame](#the-frame-of-implementation); *added:* Community OS's place and owner names — **decided (D-311 – D-314, D-316)**; the maintainer's handbook — **decided (D-315)**; the last resort of recovery — **decided (D-319)**. **Part A done**; compared with the plan: Community OS's place, owner names, the handbook, and recovery were added to it, each agreed when raised | [explore: running](../explore/running.md); Q-38 |
 | **B. The stages** | The ordered list, each with its scope and exit criteria; the first stage cutting through every layer, agents included; the matters decided at implementation placed in their stage — **decided (D-320 – D-322); part B done**; see [stages](#stages) | Item 1 above; [Notes](#notes) |
 | **C. The component manifests** | What counts as one component; the form of the manifest; its checker in CI — **decided (D-323 – D-325); part C done**; see [component manifests](#component-manifests) | Q-19 |
-| **D. The outside agent's test** | How the outside agent's capability is tested, and what counts as passing | Q-23 |
+| **D. The outside agent's test** | How the outside agent's capability is tested, and what counts as passing — **decided (D-326, D-327); part D done**; see [the outside agent's test](#the-outside-agents-test) | Q-23 |
 | **E. Operations** | The process of security releases; who reviews an update of a library; backups off the machine; how notices reach the operator | [Notes](#notes) (D-309); [explore: running](../explore/running.md) |
 | **F. Handing over to implementation** | A clean edition of the specification; the directory made tidier for coding agents; the environment of Claude Code | [Notes](#notes) |
 | **Closing** | A blind paper test and a consistency check; then the specification is complete | — |
