@@ -1,6 +1,6 @@
 # §5 — Technology
 
-**Status: In discussion.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127); **the stack of v1** (D-151). *D-156:* what the PoC leaves. *Step 6, 9 Dec 2026:* v1 open source under Apache-2.0 (D-299); the passkey library and the narrow exception to the first filter (D-300); the web shell in TypeScript and React (D-301); a document issued as PDF/A, made by Typst on the server (D-302).
+**Status: In discussion.** Filled after §1, §2, and the components, because technology is chosen from what the components need. *Changed by D-113:* most of it is decided in the joint session on storage and speed, part S8 of its [plan](3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), after measuring — see the Specification below. Decided so far: the two filters for every choice (D-120); the language tried directly, Rust (D-126), its first gate passed (D-129); the format of the module text, JSON (D-127); **the stack of v1** (D-151). *D-156:* what the PoC leaves. *Step 6, 9 Dec 2026:* v1 open source under Apache-2.0 (D-299); the passkey library and the narrow exception to the first filter (D-300); the web shell in TypeScript and React (D-301); a document issued as PDF/A, made by Typst on the server (D-302); the keys in two levels (D-303); the tools that guard libraries (D-304).
 
 ## Specification
 
@@ -82,6 +82,26 @@
 | **Not chosen** | A headless browser printing the shell's page — the look exactly the screen's, but a whole browser run on the server, against "as little reliance on outside systems as possible", heavy on an organisation's own servers, and no PDF/A; a file of HTML as the legal copy — the easiest, but no standard of archiving, printed differently by each reader |
 | **Accepted openly** | Typst rests mostly on one small company, against the first filter's "nothing rests on one small vendor" (D-120): taken since it is mature with a large community, a failure touches the look of documents, not security, and it is used behind one boundary, replaceable. Typst does not yet make PDF/A and PDF/UA (the standard of an accessible PDF) at once (checked 9 Dec 2026); its PDF is tagged by default — **PDF/UA checked again at implementation**, if the law asks for accessible documents ([§6](6-implementation.md#notes)) |
 
+*(D-303)* **The keys that guard everything, in two levels.** Decided in part C of step 6. Widens D-218, named openly.
+
+| | |
+|---|---|
+| **The root key** | **Offline, on two hardware security keys kept in two places**, used rarely: only to certify the working keys and to revoke them. **Every installation trusts the root key** — *changes D-218, point 2:* the public key that comes with every installation is the root's, not Community OS's working key |
+| **The working keys** | Sign day by day, each certified by the root: **Community OS's key for the community modules, in its vault** (as D-218); **the key of the system's releases, held by Fareza** |
+| **A working key leaked** | The root revokes it and certifies a new one; installations need no change, those offline included once they receive the statement. Versions under the revoked key checked again (D-218) |
+| **Why** | The weakest point of D-218 — one key guarding every community module — no longer on a server that is online. The common pattern for keys that guard many parties |
+| **Its cost** | Two hardware security keys; a small ceremony whenever a working key is replaced |
+| **Not chosen** | One key per purpose — the simplest, but a new key must reach every installation through a release, and those offline are left behind; Sigstore for releases with no long-lived key — no key to leak, but resting on a public service outside and on GitHub's identity, harder to check offline, and for releases only |
+
+*(D-304)* **The tools that guard code of others** — *decided by Claude*, applying the five principles of libraries (D-222). Decided in part C of step 6.
+
+| # | Decision |
+|---|---|
+| 1 | **Rust:** versions locked in the lock file; the sources of libraries copied into the repository; **`cargo-deny` at every build** — licences against the first filter and its exception (D-120, D-300), the sources of packages, and the advisories of the RustSec database |
+| 2 | **The browser's libraries (npm):** versions locked with their fingerprints; the packages copied into the repository; **install scripts switched off** — the main way of attack in npm; an audit of advisories at every build. The tool chosen at implementation ([§6](6-implementation.md#notes)) |
+| 3 | **The list of direct libraries** (D-222, principle 1): one file in the repository of implementation. It starts with the libraries already decided — `webauthn-rs` (D-300), SQLite and DuckDB (D-151), the MCP library (D-195), Typst (D-302), React and React Aria (D-301); every other library added at implementation with its reason |
+| 4 | **The format of the signature of a release** chosen at implementation ([§6](6-implementation.md#notes)), on one condition: **checkable offline with a common tool**, under a working key of D-303 |
+
 *(D-234)* **Releases** numbered in three parts — fixes, additions, and a first part kept for a removal the system never makes; signed (D-222); what a release may change: [§4](4-cross-cutting.md#the-versions-of-the-system).
 
 *(D-238)* **Watching the installation needs no outside system**: alarms by e-mail from the system itself, a status page or command; **an endpoint of metrics in an open standard format is a choice** for operators with their own tools, never a dependence ([§4](4-cross-cutting.md#what-the-operator-sees)).
@@ -102,7 +122,7 @@ Agreed by Fareza on 9 Dec 2026, as step 6 of the order of work. One part at a ti
 |---|---|---|
 | **A. Licences** | Is v1 open source — now with a cost of CI? Is the passkey library's licence accepted, or the check of a signature written on permissive libraries? — **decided (D-299, D-300); part A done**; see [Specification](#specification) | Q-33; Q-36; [explore: running](../explore/running.md) |
 | **B. The shell and documents** | The technology of the web shell in the browser, which no section has decided; the format of the file of a document issued; whether the shell's renderer is used again on the server — **decided (D-301, D-302); part B done**; see [Specification](#specification) | [C14](3-components/c14-web-shell.md); [C13 documents issued](3-components/c13-presentation/07-documents-issued.md); the note from D-252 |
-| **C. Code of others and keys** | The list of direct libraries; the tools that lock versions, copy sources, and check advisories; how releases are signed; how the key that signs community modules is kept | The note from D-222; [§4, the authenticity of module packages](4-cross-cutting.md#the-authenticity-of-module-packages) (D-218) |
+| **C. Code of others and keys** | The list of direct libraries; the tools that lock versions, copy sources, and check advisories; how releases are signed; how the key that signs community modules is kept — **decided (D-303, D-304); part C done**; see [Specification](#specification) | The note from D-222; [§4, the authenticity of module packages](4-cross-cutting.md#the-authenticity-of-module-packages) (D-218) |
 | **D. Running** | Where v1 runs — a plain machine, the cloud as rented servers, free static hosting for the front page and documentation only; the tools of CI; the store of files allowing a holder other than an action | [explore: running](../explore/running.md); the note from D-284 |
 | **Closing** | A blind paper test and a consistency check | — |
 
@@ -110,7 +130,6 @@ Agreed by Fareza on 9 Dec 2026, as step 6 of the order of work. One part at a ti
 
 ## Notes
 
-- *From §4, D-222* ([libraries](4-cross-cutting.md#code-of-others--libraries)): chosen here — the list of direct libraries, the tools that lock versions, copy sources, and check advisories, and how the system's releases are signed.
 - *From C13, D-284* ([after v1](3-components/c13-presentation/11-after-v1.md#after-v1--the-sketch-and-what-v1-guards-now), guard 3): **the store of files must allow a holder other than an action** — a space of work after v1 holds files; v1's rule of 24 hours for a file named by no action unchanged.
 - **How decisions are made here:** by analysis, from the component specifications. A short, time-boxed check in [`test/`](../test/README.md) only when a decision cannot be made otherwise (D-03).
 - **Growth, as Fareza stated on 10 Nov 2026 ("grow far"),** read by Claude and agreed: v1 starts on one server, and **no decision may block splitting across many machines later**; one kernel per organisation is already a natural cut for that.

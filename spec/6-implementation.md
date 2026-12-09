@@ -241,6 +241,8 @@ Proposed during the discussion, not decided:
   | The heuristics of the generated base — default order and labels | C13 part D | A prototype |
   | The targets of speed for a view | C13 part I | A measure |
   | The details of interaction and the visual design | C13 part J | A prototype, judged by Fareza by looking |
+  | The tool for the browser's libraries — locked, copied, install scripts off | [§5](5-technology.md#specification) (D-304) | The rules of D-304 met; a short check |
+  | The format of the signature of a release — checkable offline with a common tool | [§5](5-technology.md#specification) (D-303, D-304) | The condition met; works with hardware security keys |
   | Whether a document issued must also be PDF/UA, and how, with PDF/A | [§5](5-technology.md#specification) (D-302) | What the law asks of accessible documents; what Typst supports then |
 
   **So change control is decided early:** after C13 and before the paper test across the main paths (step 5a), not with the stages at the end — *decided, D-292, D-293:* see [change control](#change-control).

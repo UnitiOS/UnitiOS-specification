@@ -31,12 +31,12 @@ Root question: **who may attack what, and what does the system promise against e
 *(D-218)* Root question: **how does a local store know that a version was frozen by its home, and not forged?** A fingerprint proves a package is whole, not who froze it (D-62). *Answers Q-27.*
 
 1. **Signed by the home.** Every home has a signing key: Community OS signs the community modules; every organisation signs its private modules. **What is signed:** every frozen version with its freeze record, and the owner's statements "deprecated" and "withdrawn" — otherwise a forged "withdrawn" could block a module in use. **The signer is the home, not a person**: the freeze record already names who froze; the signature adds "this home froze it". *Not chosen:* asking the home online for each version — installing must not need the home (D-38, D-62); a warning only — warnings are ignored.
-2. **The keys.** **The public key of Community OS comes with every installation. An organisation's public key is registered in Community OS with its account** (D-39), every organisation having one from its founding (D-176). **An organisation's private signing key lives in the vault** (D-177, D-178), and so moves with a relocation. **Replacing and revoking a key are announced by Community OS**; versions signed by a revoked key are checked again.
+2. **The keys.** **The public key of Community OS comes with every installation** — *changed by D-303:* the root key's, which certifies Community OS's working key ([§5](5-technology.md#specification)). An organisation's public key is registered in Community OS with its account** (D-39), every organisation having one from its founding (D-176). **An organisation's private signing key lives in the vault** (D-177, D-178), and so moves with a relocation. **Replacing and revoking a key are announced by Community OS**; versions signed by a revoked key are checked again.
 3. **The fourth check.** A package enters a local store after **four checks** — the three of D-62 and **the signature** — judged by the module lifecycle (D-163). *Changes "three checks" of D-62 and D-163, named openly.*
    - **A signature checked and wrong: always refused.** No way round it.
    - **A signature that cannot be checked yet** — the home's key not known, for an organisation with no connection: **brought in only by an explicit decision of a person who may install**, recorded, and **checked again when connected**; found false, the administrators are told, as for a version withdrawn (D-62, point 5). *Not chosen:* always refused until checked — an organisation without a connection could install nothing from outside.
    - **Two different versions with the same number, both signed validly by one home: both refused, the administrators told** — the home's key may have leaked.
-4. **The weakest point, stated openly:** one key guards every community module. How it is kept is §5's.
+4. **The weakest point, stated openly:** one key guards every community module. How it is kept is §5's — *decided by D-303:* two levels, the root offline on hardware security keys, so that a leaked working key is revoked with no change to installations.
 
 **Tested on six cases** (5 Dec 2026):
 
@@ -131,7 +131,7 @@ Root question: **who may attack what, and what does the system promise against e
 |---|---|---|
 | 1 | **Few, each with its reason** | Every direct library is in **one list**, with its reason and who maintains it. Rust's standard library first; a new library only where writing it ourselves is clearly riskier or dearer |
 | 2 | **Locked and copied** | Exact versions and their fingerprints locked; **their sources copied into our own repository**, so a build rests on no outside server and a new version that was tampered with cannot come in unseen |
-| 3 | **Updated on purpose** | No automatic update; every update's changes looked at, and the whole conformance suite passed; the advisories of a database of vulnerabilities checked at every build |
+| 3 | **Updated on purpose** | No automatic update; every update's changes looked at, and the whole conformance suite passed; the advisories of a database of vulnerabilities checked at every build. *The tools: D-304* ([§5](5-technology.md#specification)) |
 | 4 | **No cryptography of our own** | Encryption and signatures from widely tested libraries — the one place where relying on others is the safer way |
 | 5 | **The system's own releases signed** | An operator can check that the program installed is ours — the mirror of the [authenticity of module packages](#the-authenticity-of-module-packages) (D-218) |
 
