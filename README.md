@@ -190,7 +190,6 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | The life of an identity: invitations, several passkeys, lost devices and recovery, leaving and the handover list, erasure, relocation, operator access | [C7](spec/3-components/c7-identity.md#the-life-of-an-identity) |
 | The vault: entering and never showing secrets; backup and the installation's key; only secrets entered in v1; replacing a secret | [C7](spec/3-components/c7-identity.md#the-vault) |
 | The closing of identity: the blind paper test, the gaps decided — identity's own acts through the write gate, "take over", the confirmation link, relocation, addresses — Q-35 answered, the comparison with the plan | [C7](spec/3-components/c7-identity.md#closing) |
-| Discussion plan, parts A–F and the closing; what is touched only at the boundary | [C7](spec/3-components/c7-identity.md#discussion-plan) |
 | Duties already decided elsewhere; the notes gathered for it | [C7 notes](spec/3-components/c7-identity.md#notes) |
 
 **Reactions and clock** — [file](spec/3-components/c5-reactions-and-clock.md)
