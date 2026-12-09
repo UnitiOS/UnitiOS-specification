@@ -368,7 +368,7 @@ An example of the kind `call` — decided as "a call → the facts recorded" ([e
 
 Budi is on both lists, so no fact is recorded about Budi: a member since 2020 stays a member since 2020.
 
-Whole documents: [`samples/system/`](../../../test/Q-15-module-format/samples/system/demo.team@v1.json).
+Whole documents: [`samples/system/`](../../conformance/module-text/system/demo.team@v1.json).
 
 #### The extensions of the rule language
 
@@ -547,7 +547,7 @@ An example of the kind `sees` has no `action`, `call`, `steps`, `message`, or `s
 
 **Quality.** A read rule that no example sees — dropped from the set, no example fails — is a health measure, never a refusal ([C10 Quality](../c10-module-lifecycle.md#quality)). *D-182:* the Studio warns where a closing reads a value that may be empty, and advises where an example shows a value visible and the entity it refers to not there ([C12](../c12-read-gate.md#how-it-judges)).
 
-**Its conformance suite:** the six documents of [`samples/read/`](../../../test/Q-15-module-format/samples/read/demo.hr@v1.json), entering with the form (D-135), their closed answers to be given their reasons.
+**Its conformance suite:** the six documents of [`samples/read/`](../../conformance/module-text/read/demo.hr@v1.json), entering with the form (D-135), their closed answers to be given their reasons.
 
 ### The reaction
 
@@ -647,7 +647,18 @@ An example of the kind `react` (D-77, D-80): its starting `facts` and its `steps
 }
 ```
 
-**The variants the graph asks for** — fires and does not fire; does not fire twice; late knowledge; does not fire when a version is installed; fires at installing with `fire_existing`; a firing on the list of corrections — are written as in [the draft's table](../../../test/Q-15-module-format/format.md#the-example-of-a-reaction-steps), the last two with `at_install` and `corrected`. **Known debt:** the samples in [`samples/reactions/`](../../../test/Q-15-module-format/samples/reactions/demo.dunning@v1.json) write `once_per` as an amount of time; they are rewritten to a period of the calendar before they enter the conformance suite.
+**The variants the graph asks for** *(D-351: the table brought in from the draft)*:
+
+| Variant | Written as | Example in [`reactions/`](../../conformance/module-text/reactions/demo.dunning@v1.json) |
+|---|---|---|
+| Fires, and does not fire | A step with a firing; a step with an empty list | `critical_result_recorded`, `normal_result_recorded` |
+| Does not fire twice | A later step with an empty list, the condition still yes | `reminder_on_the_first_day`, `no_second_proposal_while_below` |
+| Late knowledge | A step that is an action with an earlier valid time; the firing marked `late`, or none | `receipt_corrected`, `appointment_learned_late` |
+| Does not fire when a version is installed | Starting facts for which the condition is yes already; the clock run; an empty list | `already_overdue_at_the_start` |
+| Fires at installing with `fire_existing` | Starting facts for which the condition is yes already; the firing marked `at_install` | Not yet written — [debt](../../conformance/README.md#known-debt) |
+| A firing on the list of corrections | A step that is an action correcting a fact a firing used; the firing marked `corrected` | Not yet written — [debt](../../conformance/README.md#known-debt) |
+
+**Known debt:** the samples write `once_per` as an amount of time; they are rewritten to a period of the calendar ([the suite's debts](../../conformance/README.md#known-debt)).
 
 ### The incoming mapping
 
@@ -781,7 +792,7 @@ An example of the kind `message_in` — decided as "message in → action" (D-81
 }
 ```
 
-**Known debt:** the samples in [`samples/mappings/`](../../../test/Q-15-module-format/samples/mappings/demo.stripe@v1.json) and their proofs ([`tool/mappings.py`](../../../test/Q-15-module-format/tool/mappings.py)) still reject at the mapping with the draft's ten reasons, and know neither `received`, a sender of a concept, `reason`, nor `keep_raw`; they are brought in line when the doors in are built.
+**Known debt:** the samples in [`samples/mappings/`](../../conformance/module-text/mappings/demo.stripe@v1.json) still reject at the mapping with the draft's ten reasons, and know neither `received`, a sender of a concept, `reason`, nor `keep_raw`; they are brought in line when the doors in are built.
 
 ### The outgoing mapping
 
@@ -930,7 +941,7 @@ An example of the kind `answer` — decided as "answer → facts" (D-81, D-77): 
 }
 ```
 
-**Its conformance suite:** the six documents of [`samples/mappings/`](../../../test/Q-15-module-format/samples/mappings/demo.wake@v1.json), entering with the form (D-135). **Changed with it:** the e-mails of the samples write `text`, not `body`; three messages of [`samples/read/`](../../../test/Q-15-module-format/samples/read/demo.clinic@v1.json) whose parts are closed one by one go by a call, as rule 5 says. **Run by the stand-in:** the recipient, the address — *D-215:* from the recipient's entity, or a setting with the path —, *D-216:* a path with a property, judged as a field and empty leaving no address, every field, a list, the token's place, "not sent" for no address, and the number of a message read from a header. **Not run, and waiting for implementation:** sending, the key of the sending, giving up, the ceiling, a test kernel's list, and a field not computable on a sample.
+**Its conformance suite:** the six documents of [`samples/mappings/`](../../conformance/module-text/mappings/demo.wake@v1.json), entering with the form (D-135). **Changed with it:** the e-mails of the samples write `text`, not `body`; three messages of [`samples/read/`](../../conformance/module-text/read/demo.clinic@v1.json) whose parts are closed one by one go by a call, as rule 5 says. **Run by the stand-in:** the recipient, the address — *D-215:* from the recipient's entity, or a setting with the path —, *D-216:* a path with a property, judged as a field and empty leaving no address, every field, a list, the token's place, "not sent" for no address, and the number of a message read from a header. **Not run, and waiting for implementation:** sending, the key of the sending, giving up, the ceiling, a test kernel's list, and a field not computable on a sample.
 
 ### The agent workflow
 
@@ -1026,7 +1037,7 @@ An example of the kind `agent` — decided as "starting facts, a workflow, a tas
 }
 ```
 
-**Known debt:** the samples in [`samples/workflows/`](../../../test/Q-15-module-format/samples/workflows/demo.purchasing@v1.json) and their proofs ([`tool/workflows.py`](../../../test/Q-15-module-format/tool/workflows.py)) know neither `beyond_subject`, `outside_subject`, nor `not_there`; they are brought in line when the gates are built.
+**Known debt:** the samples in [`samples/workflows/`](../../conformance/module-text/workflows/demo.purchasing@v1.json) know neither `beyond_subject`, `outside_subject`, nor `not_there`; they are brought in line when the gates are built.
 
 ### The hold for a duty of law
 

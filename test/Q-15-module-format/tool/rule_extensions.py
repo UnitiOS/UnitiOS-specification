@@ -53,7 +53,7 @@ from calculator.examples import run_all              # noqa: E402
 from calculator.module_set import ModuleSet           # noqa: E402
 from prove import FILES, LIBRARY, shuffled, with_wrong_results  # noqa: E402
 
-SAMPLES = sorted((HERE.parent / "samples" / "rules").glob("*.json"))
+SAMPLES = sorted((HERE.parents[2] / "spec" / "conformance" / "module-text" / "rules").glob("*.json"))
 ACTION_PARTS = ("action_kind", "task", "on_behalf_of")
 
 _library = None

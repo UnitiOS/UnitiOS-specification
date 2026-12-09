@@ -79,6 +79,8 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | The four reference loads; targets and failure criteria | [§6](spec/6-implementation.md#reference-loads) |
 | Implementation, step 7: the discussion plan — the frame, the stages, the component manifests, the outside agent's test, operations, handing over, and a closing | [§6](spec/6-implementation.md#discussion-plan) |
 | The order of preparing — accounts, keys, domains (D-338) | [§6](spec/6-implementation.md#stages) |
+| What stage 1 takes from later stages (D-350) | [§6](spec/6-implementation.md#what-stage-1-takes-from-later-stages) |
+| The system's own conformance suites, their debts (D-351) | [`spec/conformance/`](spec/conformance/README.md) |
 | The frame of implementation: two environments, four phases; the point of freezing the format of the data and its gates | [§6](spec/6-implementation.md#the-frame-of-implementation) |
 | The stages: cut by capability as vertical slices; the core of v1 every stage before freezing; the eight stages, their scope and exit, the rules for every stage | [§6](spec/6-implementation.md#stages) |
 | The maintainer's handbook: after implementation, from the system that runs; records of what cannot be made again, made when it is made | [§6](spec/6-implementation.md#the-maintainers-handbook) |

@@ -71,7 +71,7 @@ from calculator.reader import Example                                      # noq
 from calculator import values as V                                         # noqa: E402
 from prove import shuffled                                                 # noqa: E402
 
-SAMPLES = sorted((HERE.parent / "samples" / "mappings").glob("*.json"))
+SAMPLES = sorted((HERE.parents[2] / "spec" / "conformance" / "module-text" / "mappings").glob("*.json"))
 UTC = dt.timezone.utc
 EPOCH = dt.datetime(1970, 1, 1, tzinfo=UTC)
 MISSING = object()

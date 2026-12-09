@@ -347,7 +347,7 @@ An example of the kind `call` — decided as "a call → the facts recorded" ([e
 
 Budi is on both lists, so no fact is recorded about Budi: a member since 2020 stays a member since 2020.
 
-Whole documents: [`samples/system/`](samples/system/demo.team@v1.json).
+Whole documents: [`samples/system/`](../../spec/conformance/module-text/system/demo.team@v1.json).
 
 ### Holes of the system's forms
 
@@ -590,7 +590,7 @@ A firing that gathers, with one member learned late:
    {"entity": "tents_jakarta", "at": "2026-11-05T14:00:00+07:00", "late": true}]}
 ```
 
-The four variants the decision asks for, each in [`samples/reactions/`](samples/reactions/demo.dunning@v1.json):
+The four variants the decision asks for, each in [`samples/reactions/`](../../spec/conformance/module-text/reactions/demo.dunning@v1.json):
 
 | Variant | Written as | Example |
 |---|---|---|
@@ -839,7 +839,7 @@ Three kinds — decided as "message in → action", "facts → message out", "an
 }
 ```
 
-Whole documents: [`samples/mappings/`](samples/mappings/demo.stripe@v1.json).
+Whole documents: [`samples/mappings/`](../../spec/conformance/module-text/mappings/demo.stripe@v1.json).
 
 **What can be run today.** A mapping is a table, and what a table means is decided: other than a reaction, it can be applied. [`tool/mappings.py`](tool/mappings.py) holds a stand-in for the parts of the system that will do it — the outside doors, the write gate — none of them designed yet.
 
@@ -983,7 +983,7 @@ An example of the kind `sees` has no `action`, `call`, `steps`, `message`, or `s
 
 A field of a message is one property, so it is judged as one value under its own read rule, with the one who receives as the reader and the time of the decision as the time of reading and of the question. A member of a group that is not there for the reader closes the group. The address is not judged: it is where the message goes, not what it says.
 
-Whole documents: [`samples/read/`](samples/read/demo.hr@v1.json).
+Whole documents: [`samples/read/`](../../spec/conformance/module-text/read/demo.hr@v1.json).
 
 **What can be run today.** How rules combine is decided, so — as for mappings — the form can be applied. [`tool/read_rules.py`](tool/read_rules.py) holds a stand-in for the read gate, which is not designed yet. Every condition is asked of the standard's reference calculator, with the reader and the time of the question given as two names; the stand-in only combines the answers by rules 1 – 9.
 
@@ -1108,7 +1108,7 @@ The kind `agent` — decided as "starting facts, a workflow, a task with its sub
 }
 ```
 
-Whole documents: [`samples/workflows/`](samples/workflows/demo.purchasing@v1.json).
+Whole documents: [`samples/workflows/`](../../spec/conformance/module-text/workflows/demo.purchasing@v1.json).
 
 **What can be run today.** What a fence means is decided — what may be seen as read rules, what may be done and the limits at stage 3 of the write gate (D-95) — so, as for read rules, the form can be applied. [`tool/workflows.py`](tool/workflows.py) holds a stand-in for two parts not designed yet: the read gate for an agent, and stage 3 of the write gate. Every condition and every value is asked of the standard's reference calculator, and every action recorded directly is judged by it; the stand-in only combines and counts.
 

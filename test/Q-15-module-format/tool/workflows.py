@@ -73,7 +73,7 @@ from calculator import operations as op                                         
 from calculator import values as V                                                  # noqa: E402
 from prove import shuffled                                                           # noqa: E402
 
-SAMPLES = sorted((HERE.parent / "samples" / "workflows").glob("*.json"))
+SAMPLES = sorted((HERE.parents[2] / "spec" / "conformance" / "module-text" / "workflows").glob("*.json"))
 VALUES = D.READ_VALUES + D.WORKFLOW_VALUES
 
 

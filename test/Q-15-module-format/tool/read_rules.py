@@ -65,7 +65,7 @@ from calculator.reader import Concept, Example, Property, Rule, parse_text  # no
 from calculator import values as V                                         # noqa: E402
 from prove import shuffled                                                 # noqa: E402
 
-SAMPLES = sorted((HERE.parent / "samples" / "read").glob("*.json"))
+SAMPLES = sorted((HERE.parents[2] / "spec" / "conformance" / "module-text" / "read").glob("*.json"))
 
 # The sets of modules installed together, and - told to this tool, since no
 # document says it - which modules are the organisation's own.

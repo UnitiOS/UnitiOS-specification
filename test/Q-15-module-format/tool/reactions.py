@@ -69,7 +69,7 @@ from calculator.reader import Concept, Example, parse_text                 # noq
 from calculator.values import NotComputable                                # noqa: E402
 from prove import shuffled                                                 # noqa: E402
 
-SAMPLES = sorted((HERE.parent / "samples" / "reactions").glob("*.json"))
+SAMPLES = sorted((HERE.parents[2] / "spec" / "conformance" / "module-text" / "reactions").glob("*.json"))
 SECOND = dt.timedelta(seconds=1)
 UNITS = {"second": "seconds", "minute": "minutes", "hour": "hours", "day": "days", "week": "weeks"}
 

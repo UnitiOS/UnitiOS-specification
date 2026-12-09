@@ -55,7 +55,7 @@ import to_notation as N       # noqa: E402
 from calculator.examples import run_all              # noqa: E402
 from calculator.module_set import ModuleSet           # noqa: E402
 
-SAMPLES = sorted((HERE.parent / "samples" / "system").glob("*.json"))
+SAMPLES = sorted((HERE.parents[2] / "spec" / "conformance" / "module-text" / "system").glob("*.json"))
 
 
 # --- What is known before the call -----------------------------------------

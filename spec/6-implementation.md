@@ -34,6 +34,7 @@
 
   When the session closes, D-03 holds again unchanged.
 - **Added by D-135: the results of the session's checks are kept**, not discarded. The example documents with their expected results become the system's conformance suite (D-132), placed in the specification with their forms; the Python judges stay as its **reference judge** — where they differ from the specification, the specification wins; the translator from the standard's notation stays. The Rust prototype is kept in git **as a reference, never the starting code base of v1** (D-02). *D-152:* the suite of the system's forms enters with each form, when the component that owns it is designed ([the module text format](3-components/c2-model-store/12-module-text-format.md#specification)).
+- *(D-351)* **The system's own conformance suites are part of the specification**, in [`spec/conformance/`](conformance/README.md): the example documents of every system form, with the debts of each and the stage that brings them in line. *Why:* the coding agents read only the specification and the standard (D-334); a suite kept in `test/` would be out of their reach. *Not chosen:* leaving them in `test/` with an exception for the agents — a second place to read, and a check's record mixed with the specification.
   **The method of proof**, from [the module format](../test/Q-15-module-format/README.md): there and back, with the meaning and the fingerprint unchanged; every example giving the same result on the reference judge; one writing, whatever the order of keys and the spacing; and faults planted on purpose, which the proofs must catch.
 - **Added by D-14:** the outside agent's capability is tested, and must pass, as a completion criterion of v1 ([§1](1-scope.md#when-v1-is-done), criterion 8). This is the one test beyond the mechanical tests. *How, and what counts as passing:* [the outside agent's test](#the-outside-agents-test) (D-326, D-327).
 
@@ -268,6 +269,21 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 - Whatever cannot be made again is recorded on its sheet when made (D-315).
 - *Where each matter decided at implementation is taken:* the column "Stage" of [its list](#notes).
 
+#### What stage 1 takes from later stages
+
+*(D-350)* **Stage 1 builds a thin part of some components before their own stage**, because the birth package already holds formulas — the constraint that one administrator always remains, the rights, the default read rules, the generated lists — and because the write gate and the read gate read the time from the clock. Agreed by Fareza after the tests of readiness. Each part is only what stage 1's capability needs; the rest stays in its stage.
+
+| Component | Built in stage 1, ahead of its own stage | Why |
+|---|---|---|
+| [C3](3-components/c3-evaluator.md) | Doors 1, 3, 4, 6, 11 and 14; the rule language as far as the birth package's constraints, rights, default read rules and generated lists need; reading the meta view | The birth package's formulas; identity's acts (D-344); conformance |
+| [C4](3-components/c4-write-gate.md) | A proposal approved at once on the confirmation page (approval later and in advance stays in stage 3); the birth action and the actions of an example kernel (D-41, D-88); "check only", its limit of rate in stage 3 | Founding; D-341; conformance |
+| [C5](3-components/c5-reactions-and-clock.md) | Its door crate with **the instant of each kernel's one clock** — the real clock for main and test kernels, the clock set by the steps for example kernels (D-88, D-188); the ticks, reactions and gathering stay in stage 4 | The write gate's recorded time; the read gate's time of reading |
+| [C10](3-components/c10-module-lifecycle.md) | The set resolver; planning a kernel's birth; the birth package brought into the local store — shipped inside the signed release and trusted by its signature until stage 5; the bare birth of an example kernel | D-322; founding; conformance |
+| [C12](3-components/c12-read-gate.md) | Rules over recorded values; the floor; the record of releases of personal values, written before the answer leaves | Every release of a personal value is recorded (D-179) |
+| [C2](3-components/c2-model-store/README.md) | The meta view of a set | The default read rules and the navigation read the model |
+
+**Conformance in stage 1** is driven by a harness in CI: for each example, the module lifecycle makes a bare example kernel and the evaluator's door 6 runs it ([the system's suites](conformance/README.md)); the standard's cases enter through the translator from its notation (D-127, D-135).
+
 *(D-338)* **The order of preparing**, so that the trial credit of the cloud, lost 90 days after signing up ([explore: running](../explore/running.md)), is spent on building:
 
 | When | What |
@@ -302,6 +318,8 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 4. **The crossing it judges, if any** — facts in, the model in, meaning out (I-B4) — so that "only the judge makes a crossing" ([§2, main paths](2-architecture.md#main-paths), rule 6) can be checked.
 5. **The content addresses it relies on** (D-84), as few as possible.
 6. **Its reach outside the process:** files, tables of storage, the network.
+
+*(D-352)* **The doors a component offers are written as a numbered table in its build sheet** — each door with its callers, what is given and what is answered, and the stage that first builds it — as the kernel, the graph and the evaluator already do. A door that another component's text calls is listed by its owner. Agreed by Fareza after the tests of readiness, where the seams were where agents most had to guess. Written from the decided texts for reactions and the clock, identity, the doors out, the read gate and presentation, and for the doors not yet named, then tested again for readiness. *Not chosen:* the agents of each stage writing them into the manifests — two agents could give one door two shapes.
 
 The exact format of the file is decided at implementation, stage 1 ([its list](#notes)).
 

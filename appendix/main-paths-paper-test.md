@@ -42,7 +42,7 @@
 
 ## Cases
 
-Chosen before the test; none added during it. Samples are in [`test/Q-15-module-format/samples/`](../test/Q-15-module-format/samples/system/demo.sales@v1.json).
+Chosen before the test; none added during it. Samples are in [`spec/conformance/module-text/`](../spec/conformance/module-text/system/demo.sales@v1.json).
 
 | # | Path | Case (source) | Domain | What it tests |
 |---|---|---|---|---|
