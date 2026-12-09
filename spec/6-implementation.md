@@ -183,6 +183,32 @@ For reliability, losing one confirmed action is a failure that cannot be traded;
 
 Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles/website-response-times/); [CAQH CORE rule 156](https://www.caqh.org/hubfs/drupal/core/phase-i/policy-rules/156-v5010.pdf); [CFO.com on APQC's monthly close](https://www.cfo.com/accounting-2/2018/03/metric-month-cycle-time-monthly-close/).
 
+### Change control
+
+*(D-292, D-293)* Root question: **when building shows that the specification is wrong, silent, or that a matter left to implementation is ready, how does the specification change — so that code and specification never part, no coding agent decides in silence, and Fareza decides only what is his?**
+
+**The paths** — *D-292, decided by Claude* (from the notes of this section, [§4](4-cross-cutting.md#code-of-others--libraries), and [`CLAUDE.md`](../CLAUDE.md) §8):
+
+| What is found | Its path |
+|---|---|
+| **The specification is wrong** — a contradiction, something that cannot be built as written | A finding → a decision → the specification changed → **only then the code** |
+| **The specification is silent** about a behaviour | The same |
+| **A matter left to implementation is ready** — [its list](#notes) | Its evidence — a prototype, a measure — → a decision Fareza approves (agreed 7 Dec 2026) |
+| **Something about the standard** | [`standard-findings.md`](../standard-findings.md), then the standard's own gate of findings |
+| **A new idea** | The list [out of scope](1-scope.md#out-of-scope) of §1 — **never into the stage under way** |
+| **An update of a library** | Looked at, the conformance suite passed (D-222) |
+
+- **Every piece of work names the part of the specification it implements**; work that names none is parked.
+- **Who decides is the line of [`CLAUDE.md`](../CLAUDE.md) §8, item 15**, unchanged: Claude, as keeper of the specification, decides what follows from it and what is small, recorded in full and marked; Fareza what is his.
+
+**Three choices** — *D-293, decided by Fareza:*
+
+| # | Decision | *Not chosen* |
+|---|---|---|
+| 1 | **The line is behaviour.** Whatever a person, an agent, a module's author, or another component can observe — results, refusals, contracts, forms, what is kept — belongs to the specification. **The inner structure of the code is the coding agent's**, as long as the conformance suite and the system's tests are unchanged and pass. *Why:* the agents can work quickly, and Fareza supervises through tests and results, as he does | A coding agent deciding nothing without asking — safest, very slow; a coding agent deciding small matters of the specification too — quick, but the specification drifts |
+| 2 | **A finding parks only the part it touches**; other work goes on, and the parked part is shown | The whole stage stopping until it is decided — stricter, but one question could hold everything |
+| 3 | **Findings are kept here**, as open questions under **Open** of the section that will answer them, as now; small ones decided and recorded by Claude at once, only those that are Fareza's left open. **The repository of implementation links to them.** *Why:* one fact in one place, the checker guarding it | The tracker of issues of the repository of implementation, the specification receiving only decisions — familiar to coding agents, but the reasons kept apart from the specification |
+
 ## Open
 
 | ID | Question |
@@ -193,19 +219,15 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 Still to answer in this section:
 
 1. **Stages** — an ordered list, each with a fixed scope (the parts of the specification it implements) and exit criteria.
-2. **Change control during implementation** — what happens when implementation shows that the specification is wrong or incomplete.
+2. ~~**Change control during implementation**~~ — *decided, D-292, D-293:* see [change control](#change-control).
 
 ## Notes
 
 Proposed during the discussion, not decided:
 
-- *From §4, D-222* ([libraries](4-cross-cutting.md#code-of-others--libraries)): how an update of a library is looked at belongs to change control.
 - **Who builds v1** (stated by Fareza, 10 Nov 2026): coding agents implement it, with Fareza as supervisor; the specification must be usable by them. **A consideration, not a binding limit.** Claude's reading of what it suggests: languages and tools that are widely known; as few separate systems to run as possible; specifications and tests sharp enough for an agent to check itself — the standard's conformance cases and reference calculator above all. *Added 13 Nov 2026:* Fareza supervises through tests and results, and does not read the code; used in weighing the language (D-123), and in the judge of the system's own forms: examples in the words of the business, which Fareza can check (D-128).
 
-- The specification is corrected first, through a new decision, and only then is the code changed. A finding about the standard itself goes through the standard's *findings gate*.
-- A new idea during implementation goes to the out-of-scope list in [§1](1-scope.md#out-of-scope), not into the current stage.
 - The first stage cuts through every layer, agents included, instead of building the foundation first and agents last.
-- Every piece of work names the part of the specification it implements; work that names none is parked. A similar rule worked in P2.
 - The specification is written at the level of behaviour, not implementation detail, and within a time limit.
 - **A clean edition for implementers** (Claude, 4 Dec 2026; Fareza agreed that it is decided here, with the stages): the specification carries its own history — "changed by …, before …" — a trail of the decisions, but heavy for coding agents. Whether an edition without that history is made before implementation, and how it is kept true to the specification, is decided with the stages. *Widened by Fareza, 6 Dec 2026:* the structure and the format of this directory are made tidier and easier for the agents of implementation to use.
 - **Decided at implementation** (Fareza, 7 Dec 2026, with C13): some matters get a surer answer from a prototype or a measure than on paper — numbers, the visual design and interaction, the exact writing of a form whose principle is fixed, heuristics. **They are decided at implementation, never left to a coding agent:** each is recorded as a decision Fareza approves, through the change control of this section. **Their list, kept here until each is decided** — what, and the evidence it needs:
@@ -220,5 +242,5 @@ Proposed during the discussion, not decided:
   | The targets of speed for a view | C13 part I | A measure |
   | The details of interaction and the visual design | C13 part J | A prototype, judged by Fareza by looking |
 
-  **So change control is decided early:** after C13 and before the paper test across the main paths (step 5a), not with the stages at the end.
+  **So change control is decided early:** after C13 and before the paper test across the main paths (step 5a), not with the stages at the end — *decided, D-292, D-293:* see [change control](#change-control).
 - **The environment of Claude Code for implementation** (Fareza, 6 Dec 2026): its `CLAUDE.md`, the skills needed, the repository, and the rest that implementation needs — set up in this section. *Why:* so that implementation runs smoothly, with little further discussion, since the specification is mature (the reason Fareza gave for completing the specification before building).
