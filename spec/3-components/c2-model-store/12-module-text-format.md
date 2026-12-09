@@ -664,7 +664,7 @@ An example of the kind `react` (D-77, D-80): its starting `facts` and its `steps
 | No mapping fits | **Answered "received"; nothing recorded** — no longer a rejection. Two mappings of one sender that can fit one message are refused at freezing | D-197, point 4 |
 | The draft's reasons of rejection | **The doors refuse only what is not readable.** A value they cannot change goes on **as written**; a field not there leaves its part not given; finding an entity is the write gate's. So a missing field, a value of the wrong shape, a code not in the table, and an entity not found **become rejections by the write gate**, with its reasons | D-194, point 3; D-96; D-197 |
 | A reason | `reason`, new | Point 11 below |
-| The number in a header | `number` may name **a header of the call**, `{"header": …}`; a message in an example states its `headers` — *a widening, named openly* | D-215, point 7 ([C11](../c11-doors-out.md#closing)) |
+| The number in a header | `number` may name **a header of the call**, `{"header": …}`; a message in an example states its `headers` — *a widening, named openly* | D-215 ([C11, delivering once](../c11-doors-out.md#delivering-once)) |
 
 | Part | Content | Left out |
 |---|---|---|

@@ -137,7 +137,6 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 
 | Topic | Main place |
 |---|---|
-| Discussion plan, parts A–G; duties already decided elsewhere; speed target — **closed** | [C4](spec/3-components/c4-write-gate.md#open) |
 | What the write gate is and is not; its six disciplines; where an attempt starts | [C4](spec/3-components/c4-write-gate.md#concept-and-boundaries) |
 | The seven stages of checking one action; what stops and what is gathered; several actions in one request | [C4](spec/3-components/c4-write-gate.md#checking-one-action) |
 | Four kinds of actor, the system among them; agents acting for a person; the proof of approval; one fixed list of limits; a proposal that fails to record | [C4](spec/3-components/c4-write-gate.md#who-acts-and-approval) |
@@ -203,7 +202,6 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Gathering and waking agents: the window; who stays; one group one firing; gathering only for agents; an agent at its limit | [C5](spec/3-components/c5-reactions-and-clock.md#gathering-and-waking-agents) |
 | Reactions across time: pausing and resuming; a window at a cut; the firing log from the facts; the list of firings on knowledge later corrected | [C5](spec/3-components/c5-reactions-and-clock.md#reactions-across-time) |
 | The closing of reactions and clock: the blind paper test, three proposals changed, the gaps decided — late by the day, the position of the change, tasks per period, installing and resuming, a window at a cut, once per key, scenarios, messages to own persons; the form of a reaction | [C5](spec/3-components/c5-reactions-and-clock.md#closing), [format](spec/3-components/c2-model-store/12-module-text-format.md#the-reaction) |
-| Discussion plan, parts A–F and the closing; the holes of the reaction's draft per part; what is touched only at the boundary | [C5](spec/3-components/c5-reactions-and-clock.md#discussion-plan) |
 | Duties already decided elsewhere; the notes gathered for it | [C5 notes](spec/3-components/c5-reactions-and-clock.md#notes) |
 
 **The read gate** — [file](spec/3-components/c12-read-gate.md)
@@ -218,7 +216,6 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Messages out and exports: a group that repeats; the address of a message; the notice "not sent"; the record of releases for messages and exports | [C12](spec/3-components/c12-read-gate.md#messages-out-and-exports) |
 | Speed: rules sorted by what they read; kept values; an access path with the same answer; verdicts within one request; the record of releases before the answer leaves; where it is measured | [C12](spec/3-components/c12-read-gate.md#speed) |
 | The closing of the read gate: the blind paper test, the gaps decided — narrowing an input, a value shown or used, a past *R*, closings for every reader, notices to own persons, the reader of a message, the record of releases, an agent acting only on what it may see — the comparison with the plan | [C12](spec/3-components/c12-read-gate.md#closing) |
-| Discussion plan, parts A–G and the closing; the form of a read rule made final as part C; what is touched only at the boundary | [C12](spec/3-components/c12-read-gate.md#discussion-plan) |
 | Duties already decided elsewhere; the notes gathered for it | [C12 notes](spec/3-components/c12-read-gate.md#notes) |
 
 **Doors in (API and MCP)** — [file](spec/3-components/c6-doors-in.md)
@@ -253,7 +250,6 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Waking agents: a short check of a real platform; waking as an outgoing mapping about the task; two ways of carrying the permission — a token per task, a key per workflow — and the risk of the second; a platform not reached; a fixed list in a field | [C11](spec/3-components/c11-doors-out.md#waking-agents) |
 | Limits, and kinds of kernel: per organisation, per destination, the ceiling per mapping per day; what may leave a test kernel; the load map; the target of 5 seconds on our side | [C11](spec/3-components/c11-doors-out.md#limits-and-kinds-of-kernel) |
 | The closing of the doors out: the blind paper test, a destination refused, the order of the checks before a message leaves, the ceiling's day, reads under a key per workflow, the number of a message in a header | [C11](spec/3-components/c11-doors-out.md#closing), [appendix](appendix/doors-out-blind-test.md) |
-| Discussion plan, parts A–F and the closing — **closed**; the outgoing mapping brought in; what is touched only at the boundary | [C11](spec/3-components/c11-doors-out.md#discussion-plan) |
 | Duties already decided elsewhere; the notes gathered for it | [C11 notes](spec/3-components/c11-doors-out.md#notes) |
 
 **Cross-cutting** — [file](spec/4-cross-cutting.md)
