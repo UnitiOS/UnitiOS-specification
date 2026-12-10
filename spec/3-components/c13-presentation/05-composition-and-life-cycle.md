@@ -1,6 +1,6 @@
 # C13 — Presentation: composition and life cycle
 
-Part E of the [discussion plan](README.md#discussion-plan), in one step.
+*In short:* a view module records the versions it was written against and is checked at installation, a break refused with three ways out; the navigation per role is content of the application, a preference that points to nothing is never lost in silence, a view module can always be removed, and a package is fetched from its home by the read rules of the model.
 
 ## Specification
 
@@ -15,7 +15,7 @@ Part E of the [discussion plan](README.md#discussion-plan), in one step.
 - **A difference from the standard, named openly:** a version referred to must be exact, never a range (ADDRESS-11). In effect this is a range for view modules only. **Display is outside the standard's scope** (`00-principles.md` §2), so the choice is the system's; logic modules keep exact versions (CHANGE-14, CHANGE-16). Noted for a display profile in [`standard-findings.md`](../../../standard-findings.md) (CF-55).
 - *Why:* D-255 and D-256 already show a break **at installation**, which only checking against the version installed allows; the examples `shows` were made to state structure only, so that a view's proof does not break when values change. Views change far more often than logic, so exact versions would make every release of a logic module a chain of new versions through every view and extension, and could hold an organisation back for a view's slow owner.
 - *Not chosen:* exact versions, as for logic modules — one rule with the standard, at that cost.
-- **What can really break a view** — *D-291, corrected by the [blind paper test](../../../appendix/presentation-blind-test.md):* **not a new version of the same module** — an address never disappears and never changes its meaning (CHANGE-6, CHANGE-7, ADDRESS-8), so a property removed is refused already at the freeze gate of its home. A view breaks when **a module it uses leaves the set**; when **it is installed with a version older than the one it was written against**; when **a statement "applies to" it relies on is no longer in the set** — whether a later version may drop one, the standard does not say (`form/04` §2.9 names it in neither list: a hole of the standard); or when **a part not published of another view** it extends moves ([B4](02-form-of-a-view.md#addresses-of-parts-and-extending)). **A property deprecated** (CHANGE-8 – CHANGE-10) still shows; the report of installation and the Studio name it with its replacement — advice, never a refusal.
+- **What can really break a view** — *D-291* ([the blind paper test](../../../appendix/presentation-blind-test.md)): **not a new version of the same module** — an address never disappears and never changes its meaning (CHANGE-6, CHANGE-7, ADDRESS-8), so a property removed is refused already at the freeze gate of its home. A view breaks when **a module it uses leaves the set**; when **it is installed with a version older than the one it was written against**; when **a statement "applies to" it relies on is no longer in the set** — whether a later version may drop one, the standard does not say (`form/04` §2.9 names it in neither list: a hole of the standard); or when **a part not published of another view** it extends moves ([B4](02-form-of-a-view.md#addresses-of-parts-and-extending)). **A property deprecated** (CHANGE-8 – CHANGE-10) still shows; the report of installation and the Studio name it with its replacement — advice, never a refusal.
 
 **What follows** — *D-269, decided by Claude:*
 
@@ -35,10 +35,8 @@ Part E of the [discussion plan](README.md#discussion-plan), in one step.
 | Case | Result |
 |---|---|
 | A rental module v2 fixes only a formula | ✓ Its views pass the checks and install with it; nothing frozen again |
-| A logic module v2 removes a property a community view points to | *Corrected by the blind paper test (D-291):* refused already at the freeze gate of its home — an address never disappears; its owner may only deprecate it, and the view still shows it |
+| A logic module v2 removes a property a community view points to | Refused already at the freeze gate of its home (D-291) — an address never disappears; its owner may only deprecate it, and the view still shows it |
 | An organisation removes a logic module a community view uses | ✓ Refused, naming the view and the part; the organisation removes the view, copies it, or keeps the module |
 | "Fax" hidden by a preference; then the view module removed | ✓ The preference applies to nothing; "1 of your preferences no longer applies" |
 | Last year's letter produced again after its view was removed | ✓ The version is still in the store |
 | An organisation installs a private module from its own home on a second server | ✓ Fetched by a member; the four checks pass |
-
-**Part E is done** (D-268, D-269).

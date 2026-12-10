@@ -438,7 +438,7 @@ Where duties of the doors in were decided outside this file. Not new decisions.
 | A question ranges only over what is there for the asker, every answer stating its scope; an identifier that does not exist answered as an entity not there | [C12](c12-read-gate.md#what-is-released-and-how) (D-183, D-186) |
 | The default time of a reading read from the kernel's clock, as the instant; the default valid time given by the write gate, equal to the recorded time (D-196) | [C5](c5-reactions-and-clock.md#the-clock-and-now) (D-188) |
 | Files: actions carry attachments, checked by the write gate; the archive takes the modules' structure of meaning | [C1](c1-kernel/01-concept.md#files) (D-34) |
-| Reading needs: work lists, reading one's own writes, a search index over values marked searchable | [C1 open](c1-kernel/README.md#reading-needs-added-after-s2) (D-119, D-155) |
+| Reading needs: work lists, reading one's own writes, a search index over values marked searchable | [C1 open](c1-kernel/05-physical-form.md#physical-form) (D-119, D-155) |
 
 ### Agents (from the architecture discussion)
 

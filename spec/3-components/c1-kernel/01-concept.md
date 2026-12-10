@@ -1,5 +1,7 @@
 # C1 — Kernel: Concept
 
+*In short:* what the kernel is — the record of an organisation's testimony, mechanism and not policy — what may enter it, how files, conversations with agents, and machine data stand to it, and the test that keeps it small.
+
 *Part of [C1 — Kernel](README.md). Specification only: open questions and notes are in the README.*
 
 ## Specification
@@ -51,7 +53,7 @@ Only when questions 1 and 2 are both yes is something testimony. Question 1 alon
 - A file uploaded but never named by an action has never been testimony. The kernel removes such **orphan files** after a waiting time, so that an action on its way is not hit. *D-196:* the waiting time is **24 hours**; the waiting room records **who uploaded** each file, and a file is attached only by an actor who uploaded it within that time ([C6](../c6-doors-in.md#writing-in)).
 - Reading a file follows the read rules of the facts that refer to it (D-25).
 - The physical store never follows the model. The archive takes **the structure of the modules' meaning**, and people and agents navigate it that way; when a module changes its structure, no file moves. Navigating by meaning belongs to C6, C3, and C12.
-- Redacting the contents of files attached to personal data is in v1 (D-55, which answered Q-24); ~~how long file contents are kept comes later as modules and procedures~~ — *D-229:* file contents have no period of their own; they follow the facts that refer to them ([§4](../../4-cross-cutting.md#how-long-things-are-kept)).
+- Redacting the contents of files attached to personal data is in v1 (D-55). File contents have no period of their own; they follow the facts that refer to them (D-229; [§4](../../4-cross-cutting.md#how-long-things-are-kept)).
 - Candidate for the standard: attachments as evidence on an action (CF-09).
 
 ### Conversations with agents
@@ -70,9 +72,9 @@ Only when questions 1 and 2 are both yes is something testimony. Question 1 alon
 |---|---|
 | The log: actions and facts, only ever added | The current state and every projection → C3 |
 | The attachment store (D-34) | Judging business rules, proof of approval, checking attachments → C4 |
-| Reading at two times by the standard's steps: **which facts hold** | What a change affects → C3 (D-109; C9 withdrawn) |
+| Reading at two times by the standard's steps: **which facts hold** | What a change affects → C3 (D-109) |
 | Order numbers, and the stream of changes by order number | Who may read what → C12 |
-| Rejection records, kept apart from the facts; the kind of the kernel (D-40, which replaced the areas first listed here) | Definitions and meaning → graph |
+| Rejection records, kept apart from the facts; the kind of the kernel (D-40) | Definitions and meaning → graph |
 
 - The kernel answers *which facts hold* for a property of an entity at *T* as known at *R*. The evaluator answers *what it means and what the result is*.
 - The kernel checks only the general shape of a fact (an entity, a property, a value of one of the standard's value types, a fact kind, an action). The write gate checks it against the model.

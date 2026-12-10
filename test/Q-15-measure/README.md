@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Question** | Q-05 and Q-15 ([C1](../../spec/3-components/c1-kernel/README.md#open), [§5](../../spec/5-technology.md#open)), the session's third question (D-125): is the speed of the core reasonable against [the targets](../../spec/6-implementation.md#targets-and-failure-criteria) — met at Nusantara's volume on this machine, and estimated for the insurer from a curve? |
-| **Serves** | The joint session on storage and speed, step 5 of its [six steps](../../spec/3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench): parts S5 and S6 of [its plan](../../spec/3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed), as narrowed by D-124 and D-125 (D-141) |
+| **Serves** | The joint session on storage and speed, step 5 of its [six steps](../../spec/3-components/c1-kernel/06-closing.md#closing): parts S5 and S6 of [its plan](../../spec/3-components/c1-kernel/06-closing.md#closing), as narrowed by D-124 and D-125 (D-141) |
 | **Time limit** | **4 working days** *(D-141; was 2)*, in six stages below. The brake falls at 6 days |
 | **Date** | Specified 20 Nov 2026; closed 24 Nov 2026 (D-145); step 6's try run and closed 24 Nov 2026 (D-147) |
 | **Failure criterion** | Below (D-141) |
@@ -336,7 +336,7 @@ Read by Claude:
 
 *(D-146)* A short try within step 6 of the joint session, specified on 24 Nov 2026 before it runs.
 
-**Why.** Step 5's heavy report read the facts one entity at a time from the per-entity index — the path of the light reads. The analytical copy designed for heavy reports ([C1, path 3](../../spec/3-components/c1-kernel/README.md#result-of-part-s2--hypotheses-to-measure), D-117) — the two-range cards in DuckDB, filtered by range, handed sorted per entity, computed by the evaluator in batches — was written for every action and proved by rung 3, but never read for speed. The failure of D-143 judges the first path, not the design.
+**Why.** Step 5's heavy report read the facts one entity at a time from the per-entity index — the path of the light reads. The analytical copy designed for heavy reports ([C1, path 3](../../spec/3-components/c1-kernel/05-physical-form.md#physical-form), D-117) — the two-range cards in DuckDB, filtered by range, handed sorted per entity, computed by the evaluator in batches — was written for every action and proved by rung 3, but never read for speed. The failure of D-143 judges the first path, not the design.
 
 | | |
 |---|---|

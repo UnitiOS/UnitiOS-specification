@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Question** | Q-15, language and stack ([§5](../../spec/5-technology.md#open)): can the compiler of the graph be written in Rust, reading the module text in JSON into one compiled model per module set, with exactly the meaning the reference gives — for the standard's forms and the system's own forms alike (D-127, D-132, D-133)? |
-| **Serves** | The joint session on storage and speed, step 3 of its [six steps](../../spec/3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench) (D-125, D-136) |
+| **Serves** | The joint session on storage and speed, step 3 of its [six steps](../../spec/3-components/c1-kernel/06-closing.md#closing) (D-125, D-136) |
 | **Time limit** | 3.5 working days: 3 for the compiler, 0.5 for the blind check of the expected results. The brake falls at 5.25 days (D-136) |
 | **Date** | Specified 18 Nov 2026 |
 | **Failure criterion** | Any of the five below (D-136) |

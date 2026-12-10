@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Question** | Q-15, language and stack ([§5](../../spec/5-technology.md#open)): can the core be written in Rust — fast enough, lean enough, and built smoothly by coding agents? |
-| **Serves** | The joint session on storage and speed, step 1 of its [six steps](../../spec/3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench) (D-125, D-126) |
+| **Serves** | The joint session on storage and speed, step 1 of its [six steps](../../spec/3-components/c1-kernel/06-closing.md#closing) (D-125, D-126) |
 | **Time limit** | 1 working day; the brake falls at 1.5 days |
 | **Date** | Specified 13 Nov 2026. Run 13 Nov 2026 |
 | **Failure criterion** | Any threshold below missed, or not built and passing within the time limit |
@@ -34,7 +34,7 @@ The numbers are Claude's assumptions, derived from the [targets](../../spec/6-im
 | Pauses | No pause longer than 10 ms with about 30 GB in memory |
 | Built smoothly | Built by a coding agent and passing every test within the time limit |
 
-Recorded without a threshold: the time of one evaluation of the heavy formula and the size its numbers reach — it feeds the guess of about 1 ms per policy in the insurer's valuation ([result of part S2](../../spec/3-components/c1-kernel/README.md#result-of-part-s2--hypotheses-to-measure), path 3); and the cost of 1 million small reads from SQLite.
+Recorded without a threshold: the time of one evaluation of the heavy formula and the size its numbers reach — it feeds the guess of about 1 ms per policy in the insurer's valuation ([result of part S2](../../spec/3-components/c1-kernel/05-physical-form.md#physical-form), path 3); and the cost of 1 million small reads from SQLite.
 
 ## Where it runs
 

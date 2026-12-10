@@ -1,6 +1,6 @@
 # C13 — Presentation: channels
 
-Part I of the [discussion plan](README.md#discussion-plan), in one step: *the principle now; the targets of speed for a view measured at implementation* (agreed 7 Dec 2026).
+*In short:* one page description reaches every channel — the web shell, MCP Apps in an agent's session, a document issued — with no rule that differs by channel; in MCP Apps content is read as the agent's session and no approval happens inside the frame, and a label missing in the reader's language shows in another, marked.
 
 ## Specification
 
@@ -20,7 +20,7 @@ Part I of the [discussion plan](README.md#discussion-plan), in one step: *the pr
 | 6 | **The reader's language** in the order that exists — the person's choice, the organisation's language, English. **A label or text missing in it shows in a language it has, that language marked**, never empty in silence. A document issued in the language its action "issue" names, by the same rule | [§4](../../4-cross-cutting.md) (D-225); [G1](07-documents-issued.md#the-action-issue-and-its-reader) (D-272) |
 | 7 | **Notices in the frame** — the system's notices and the count of things to handle — refreshed through the door pushing "changed" | [H](08-meeting-the-gates.md#meeting-the-gates) (D-279) |
 | 8 | **A personal value shown through any channel** is written in the record of releases, MCP Apps included | [C12](../c12-read-gate.md) (D-179) |
-| 9 | **Targets of speed for a view measured at implementation** — in the list of [§6](../../6-implementation.md#notes) | The agreement of 7 Dec 2026 |
+| 9 | **Targets of speed for a view measured at implementation** — in the list of [§6](../../6-implementation.md#notes) | Decided at implementation, with a measure |
 
 **Checked against the cases:**
 
@@ -31,5 +31,3 @@ Part I of the [discussion plan](README.md#discussion-plan), in one step: *the pr
 | A community module's labels only in English, read by a person choosing Indonesian | ✓ Shown in English, the language marked |
 | An agent makes a board for claims | ✓ Its examples rendered in the agent's session |
 | A letter to a customer in English | ✓ The language named by the action "issue" |
-
-**Part I is done** (D-281).

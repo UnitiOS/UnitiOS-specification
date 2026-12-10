@@ -1,6 +1,6 @@
 # C13 — Presentation: text of meaning and formatted text
 
-Part C of the [discussion plan](README.md#discussion-plan), in five steps: C1 the inventory; C2 formatted text; C3 the clause; C4 a rule and its clause; C5 import and proof. **Done** (D-258 – D-265).
+*In short:* text is meaning for people and never computes; this part sets where text appears, the one closed model of formatted text — a tree in the graph, the standard's text marked `formatted` in the kernel —, the form `clause` with its number a label and one language that holds, a rule's pointer to its clauses with a review required when a clause's text changes, and import through the Studio's draft operations.
 
 ## Specification
 
@@ -18,14 +18,14 @@ Part C of the [discussion plan](README.md#discussion-plan), in five steps: C1 th
 | 4 | **Clauses** — text of meaning: procedures, policy wording, regulations | The graph | **Formatted**, by language | D-248; its form here |
 | 5 | **Fields of prose filled at issue** — the commentary of a monthly report | **The kernel, as facts** | **Formatted** | D-249; its shape here |
 | 6 | Ordinary properties of text — a description, a note | The kernel | Plain, the standard's text | The standard |
-| 7 | Comments and discussion | The kernel, as facts | **No new mechanism** (D-248): the standard's text — formatted only if the mark of C2 exists | D-248 |
+| 7 | Comments and discussion | The kernel, as facts | **No new mechanism** (D-248): the standard's text — formatted where the property is marked `formatted` (D-259) | D-248 |
 | 8 | The text of a document of evidence, for search | The kernel | Plain | D-248 |
 | 9 | Sentences of the mechanical explanation | Made by the system | Plain | D-103 |
 | 10 | The text of an e-mail in an outgoing mapping — subject and text | The graph; its values from properties | Plain | D-214; `outgoing_mapping.4` |
 | 11 | The reason of an action or a proposal | The kernel | Plain | D-35 |
 | 12 | The brief of an agent workflow | The graph | Plain, by language | `agent_workflow.11` |
 
-**A fact of the standard:** its value types are **a closed list of seven**, and "text" is a sequence of letters that may come with a language code (`form/03` §2.1, §2.5; VALUE-1); **content may not add a value type**, and must use the existing types, units, choice lists, or concepts (VALUE-3). Formatted text in the graph (places 3, 4) is a form of the system's module documents; **in the kernel (place 5) it becomes the value of a fact** — the question of C2.
+**A fact of the standard:** its value types are **a closed list of seven**, and "text" is a sequence of letters that may come with a language code (`form/03` §2.1, §2.5; VALUE-1); **content may not add a value type**, and must use the existing types, units, choice lists, or concepts (VALUE-3). Formatted text in the graph (places 3, 4) is a form of the system's module documents; **in the kernel (place 5) it becomes the value of a fact** — see [formatted text](#formatted-text).
 
 **What text says, and what it does not:**
 
@@ -52,33 +52,16 @@ Part C of the [discussion plan](README.md#discussion-plan), in five steps: C1 th
 
 So an organisation may start from text and formalise a little at a time.
 
-**Holes found, and where they go:**
-
-| # | Hole | To |
-|---|---|---|
-| 1 | **Formatted text as the value of a fact.** *Direction, agreed for C2:* **no new value type** — the kernel checks only the standard's value types, and the design of files chose no new value type for the same reason (D-34); **the standard's text, with a mark of the system's own on the property card, "formatted"**, as the marks "searchable" (D-198) and "opened only when named" (D-181); the write gate checks its writing (part H). *Cost:* a small language inside text — an exception to [principle 4](../c2-model-store/12-module-text-format.md#principles) of the module text, to be named openly, with one way of writing | C2 |
-| 2 | **A slot inside a sentence**, not only a section — the letter | C2 |
-| 3 | **Links, tables, and pictures inside text** — **not open: widening beyond v1**, since v1's list is decided — paragraphs, headings, lists, emphasis; a closed list ([§1](../../1-scope.md#documents), D-248) — its answer by default no. **One exception to weigh:** a reference from one clause to another — "see clause 5" — common in legal text | C3 |
-| 4 | **Search and redaction of personal data inside prose** — the whole value, or a part | C2 |
-| 5 | **The size of a clause** — an article, a paragraph, a sentence; a rule pointing to part of a clause | C3 |
-| 6 | **The number of a clause** — a label written by its author, or derived from order; legal texts keep their numbers | C3 |
-| 7 | **Language** — every translation equal, or one language authoritative, as legal text needs | C3 |
-| 8 | **Searching text of meaning** — the door "search" reads the kernel only; "the clause about leave" in the graph has no way yet | C3 |
-| 9 | Clauses **in the logic module** whose rules point to them, or **in a module of text of their own** | C3, C4 — *answered, D-260, D-263* |
-| 10 | **Citing a clause in a letter** — "under clause 4.2 of your policy": which label, which version | C4 — *answered, D-262* |
-| 11 | **Text from outside** — a regulator not on Uniti: who owns its addresses, since only an owner may create addresses under its name (ADDRESS-6) | C4 — *answered, D-263* |
-| 12 | Review when a clause changes | C4 — *answered, D-263* |
-
 **Checked against the cases:**
 
-| Case | Where its text is | Holes it raises |
-|---|---|---|
-| A policy's wording | Clauses; fixed text in the document; the table of benefits as **data** | 3, 5, 7 |
-| A procedure for claims | Clauses, some pointed to by rules, the rest guidance | 5, 9 |
-| A monthly report | Prose at issue, as facts | **1**, 4 |
-| A letter rejecting a claim | Fixed text with a slot inside a sentence; a clause cited | **2**, 10 |
-| A regulator's circular | Clauses owned outside | **11**, 12 |
-| Community OS's guide for contributing, and a discussion | Clauses; comments as facts | 3, 7 (place 7) |
+| Case | Where its text is |
+|---|---|
+| A policy's wording | Clauses; fixed text in the document; the table of benefits as **data** |
+| A procedure for claims | Clauses, some pointed to by rules, the rest guidance |
+| A monthly report | Prose at issue, as facts |
+| A letter rejecting a claim | Fixed text with a slot inside a sentence; a clause cited |
+| A regulator's circular | Clauses owned outside |
+| Community OS's guide for contributing, and a discussion | Clauses; comments as facts |
 
 ### Formatted text
 
@@ -102,10 +85,10 @@ The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.
 |---|---|---|
 | Writing | **A JSON tree**, as [principle 4](../c2-model-store/12-module-text-format.md#principles) of the module text asks — structure, not a small language inside text | **The standard's text**, with a small writing inside it |
 | A slot inside a sentence | **Yes**, as a node that points | **No** — prose written by a person has none |
-| A reference between clauses | Perhaps (C3) | No |
+| A reference between clauses | Yes, as a node that points (D-261; [the clause](#the-clause)) | No |
 | Mapped both ways exactly | Yes, for a tree with no slot and no reference | Yes |
 
-**Why a tree in the graph:** a slot inside a sentence must be **a node that points**; written as `{name}` inside text, it would be a language of templates, refused by C1 (D-258).
+**Why a tree in the graph:** a slot inside a sentence must be **a node that points**; written as `{name}` inside text, it would be a language of templates, refused by [the inventory](#the-inventory) (D-258).
 
 **Prose as the value of a fact** — five ways compared:
 
@@ -132,11 +115,11 @@ The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.
 
 - **Every other character is an ordinary letter**: Markdown beyond these — tables, links, underscores — **is not refused, it shows as written**. So refusals are rare.
 - **One meaning, one writing.**
-- **What does not parse is refused by the write gate** — a star with no pair, for example (part H). The exact grammar in C5.
+- **What does not parse is refused by the write gate** — a star with no pair, for example ([meeting the gates](08-meeting-the-gates.md#meeting-the-gates), point 5). The exact grammar is decided at implementation ([§6, the list](../../6-implementation.md#notes)).
 - **An exception to principle 4, named openly:** a second small language, held by its few marks, every other character a letter, and testing to the bar of the system's forms (D-132).
 - **Rules read the value as written** — text, as the standard reads it — so the evaluator does not change and every result of the standard stays identical; the Studio advises against computing on prose.
 
-**A plain form**, defined exactly — the marks removed, paragraphs apart by a blank line — **for the index of search** (part H), so that searching does not stumble on a star, and wherever only plain text can go.
+**A plain form**, defined exactly — the marks removed, paragraphs apart by a blank line — **for the index of search** ([meeting the gates](08-meeting-the-gates.md#meeting-the-gates), point 5), so that searching does not stumble on a star, and wherever only plain text can go.
 
 **Personal data inside prose:**
 
@@ -154,7 +137,7 @@ The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.
 | The format of numbers and dates | The shell's, by the reader's language |
 | A slot holding formatted prose | Only as **a whole section**, never inside a sentence |
 
-**A limit of size:** no limit exists yet on **any** value of text in the system — not only formatted text. **One limit for every value of text**: checked in part H (*D-279*), its number in [§6](../../6-implementation.md).
+**A limit of size:** no limit exists yet on **any** value of text in the system — not only formatted text. **One limit for every value of text**: checked by the write gate (D-279), its number in [§6](../../6-implementation.md).
 
 **Checked against the cases:**
 
@@ -165,11 +148,9 @@ The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.
 | A policy's wording with a table of benefits | Clauses as a tree; the table a slot of data ✓ |
 | A comment in Community OS | A text property marked formatted, no new mechanism ✓ |
 | An agent writes Markdown with a table | Not refused; the table shows as text ✓ |
-| Erasing a claimant whose name is in a letter's prose | The whole prose erased ✓. **The frozen file of the letter holds the name too** — a question for part G, *answered by D-277* |
+| Erasing a claimant whose name is in a letter's prose | The whole prose erased ✓. **The frozen file of the letter holds the name too**: its content destroyed, its fingerprint kept (D-277; [G3](07-documents-issued.md#erasing-within-a-document-issued-and-discussion-as-facts)) |
 
-**Toward the standard:** the mark "formatted" with its writing, a candidate at the closing.
-
-**The holes of C1 answered:** 1 (formatted text as the value of a fact), 2 (a slot inside a sentence), 4 (search and redaction inside prose).
+**Toward the standard:** the mark "formatted" with its writing, a candidate (CF-56).
 
 ### The clause
 
@@ -184,9 +165,9 @@ The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.
 | 3 | **The size of a clause is the author's.** Every node has an address; **a rule that must point to part of a clause splits it into parts** — cheap, since a number is a label | Point 1 |
 | 4 | **A clause that guides:** one no rule points to. Its author may mark it **"guidance only"**, written only as `true` ([principle 9](../c2-model-store/12-module-text-format.md#principles)), so that the Studio stops advising to formalise it | The lowest path (D-258) |
 | 5 | **Versions with its module.** A meaning changed at its root takes a new name, as a concept does. *D-296:* **a clause's name names the provision — "article 5" — not its wording**; a wording changed keeps the name and **forces the review** of every rule pointing to it (D-263); a new name only when the provision becomes another | ADDRESS-9 |
-| 6 | **Where it lives is free:** in the module of its rules, or in a module of text of its own. **Text from outside, and text used by several modules, live in a module of their own.** *Consequence:* a text changed in another module makes every module pointing to it take a new version — **and that is its review** (C4) | A version used is exact (ADDRESS-11; `module.6`) |
+| 6 | **Where it lives is free:** in the module of its rules, or in a module of text of its own. **Text from outside, and text used by several modules, live in a module of their own.** *Consequence:* a text changed in another module makes every module pointing to it take a new version — **and that is its review** ([a rule and its clause](#a-rule-and-its-clause)) | A version used is exact (ADDRESS-11; `module.6`) |
 | 7 | **Who may read it:** read rules over the meta view, with their defaults — community modules open to everyone, private ones to the organisation's members; a confidential procedure closed by a read rule | D-82, point 7; D-203 |
-| 8 | **Searching clauses:** through the plain form of their text (D-259), in the meta view, by the same search (D-122); **the door widened in part H** (*D-279*) | D-259; D-198 |
+| 8 | **Searching clauses:** through the plain form of their text (D-259), in the meta view, by the same search (D-122); **the door widened** (D-279; [meeting the gates](08-meeting-the-gates.md#meeting-the-gates), point 6) | D-259; D-198 |
 
 **The language that holds** — *D-261, decided by Fareza:* **every whole text names one language that holds; the others are marked as translations.** A reader of a translation sees the signal **"translation — the text that holds is in Indonesian"**; when the text that holds changes and a translation has not, the signal **"translation behind"**. *Not chosen:* every language equal — simpler, but nothing decides when two versions differ in meaning. *An example only, not checked against a source:* Indonesian law is understood to ask for Indonesian in agreements with Indonesian parties.
 
@@ -201,8 +182,6 @@ The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.
 | A regulator's new circular; its translation not yet updated | ✓ "Translation behind" |
 | Community OS's guide for contributing, read by anyone | ✓ A community module, open |
 | A procedure for detecting fraud, confidential | ✓ Closed by a read rule |
-
-**The holes of C1 answered:** 3 — its exception, a reference between clauses; 5 (size), 6 (number), 7 (language), 8 (search); 9 in part — where a clause lives, its review in C4.
 
 ### A rule and its clause
 
@@ -222,20 +201,20 @@ The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.
 
 **The mechanical explanation** ([C6](../c6-doors-in.md), door "explain") names the clauses of the rules on its path — point 3 applied to it.
 
-**Text from outside** — *D-263, decided by Fareza:* **whoever copies it publishes it under its own name, marked as a copy of text from outside**, with its source — the issuer, its number, its date, and **the fingerprint of the original file as evidence**. An association, an organisation, or Community OS as shared vocabulary may be the one who copies. **Never presented as the regulator's own:** a reader sees "copied by X from the OJK circular number …". **An organisation chooses which copy it trusts** — by the module it uses; an organisation copying for itself alone is the same path. **If the issuer joins Uniti later**, rules move to its own addresses by a new version — and that is their review. *How the original file travels with the module is handed to C5*, since import starts from that file. *Not chosen:* Uniti holding the issuer's name in trust — it breaks "only an owner creates addresses under its name" (ADDRESS-6) and could mislead as official; every organisation copying alone — safe, but the work doubled and never shared. *An opportunity, noted:* copies of regulations as shared vocabulary in Community OS.
+**Text from outside** — *D-263, decided by Fareza:* **whoever copies it publishes it under its own name, marked as a copy of text from outside**, with its source — the issuer, its number, its date, and **the fingerprint of the original file as evidence**. An association, an organisation, or Community OS as shared vocabulary may be the one who copies. **Never presented as the regulator's own:** a reader sees "copied by X from the OJK circular number …". **An organisation chooses which copy it trusts** — by the module it uses; an organisation copying for itself alone is the same path. **If the issuer joins Uniti later**, rules move to its own addresses by a new version — and that is their review. How the original file travels with the module: [import and proof](#import-and-proof) (D-265). *Not chosen:* Uniti holding the issuer's name in trust — it breaks "only an owner creates addresses under its name" (ADDRESS-6) and could mislead as official; every organisation copying alone — safe, but the work doubled and never shared. *An opportunity, noted:* copies of regulations as shared vocabulary in Community OS.
 
-**Made clear by the [blind paper test](../../../appendix/presentation-blind-test.md)** — *D-291, decided by Claude:*
+**Made clear** — *D-291, decided by Claude* ([the blind paper test](../../../appendix/presentation-blind-test.md)):
 
-1. **A provision changed keeps its clause's name**, its new text starting review; a new provision takes a new name (`clause.8`). *D-296, decided by Fareza after the [second run of the paper test across the main paths](../../../appendix/main-paths-paper-test.md#second-run--the-whole-system-step-5a):* **a difference from the standard, stated openly** — an address whose meaning changes takes a new one (CHANGE-7); a clause is the system's form, and **the forced review guards those who point to it** in place of a new address. *Why:* the citation "article 5" stays continuous. *Not chosen:* a new name for every wording — one rule with the standard, but rules pointing to the old name would not be forced to review and would cite the old wording in silence.
+1. **A provision changed keeps its clause's name**, its new text starting review; a new provision takes a new name (`clause.8`). *D-296, decided by Fareza* ([the second run of the paper test across the main paths](../../../appendix/main-paths-paper-test.md#second-run--the-whole-system-step-5a)): **a difference from the standard, stated openly** — an address whose meaning changes takes a new one (CHANGE-7); a clause is the system's form, and **the forced review guards those who point to it** in place of a new address. *Why:* the citation "article 5" stays continuous. *Not chosen:* a new name for every wording — one rule with the standard, but rules pointing to the old name would not be forced to review and would cite the old wording in silence.
 2. **"Translation behind" is computed at freezing:** a translation whose text has not changed since the version in which the text that holds last changed; it clears when the translation changes.
 3. **The mark of a copy and its fingerprint describe the text that holds.** A translation is the copier's own — even one the issuer published — and is never marked a copy.
 4. *D-298:* **a copy kept by an association for its members is a community module, open to all** — the text of a regulation is public; sharing with named organisations only is not in v1.
 5. **Nothing in v1 watches an issuer outside the system:** a new circular reaches the copy only when a person of the copier brings it in — a limit stated openly.
 6. **A constraint's refusal cites its clauses in the refusal itself** (D-262, point 3); the item "citation" of a view points to a computed value (`view.14`).
 
-**Review when a clause changes** — *D-263, decided by Fareza:* **required.** At freezing, **every rule pointing to a clause whose text in the language that holds, or whose place, differs** — between the draft's base and the draft, for a clause of the module itself; between the version used before and after, for a clause of a module used — **is changed in the draft, or confirmed "still right" by a person.** An agent only proposes. The confirmation is a stage of the [freeze gate](../c10-module-lifecycle.md#freezing): accepted only from a door the person uses directly, as the confirmation of an expected result (D-165, D-169), and **kept in the freeze record** — who, against which version of the clause, when. A rule changed in the draft is seen by the person who freezes among the differences. *So compliance can be shown:* "this rule was reviewed against version 2 of the circular, by X, on Y." *The cost:* one confirmation per rule pointing to a changed clause, even for a typo — **confirming several at once is part H** (gap 2) — *D-280*. *Not chosen:* advice only — quick, but a rule could drift from its text in silence, the very fault the pointer exists to close. *Noted:* for a clause in another module, a review is already forced by the exact version used (ADDRESS-11); this decision matters most for a clause in the same module.
+**Review when a clause changes** — *D-263, decided by Fareza:* **required.** At freezing, **every rule pointing to a clause whose text in the language that holds, or whose place, differs** — between the draft's base and the draft, for a clause of the module itself; between the version used before and after, for a clause of a module used — **is changed in the draft, or confirmed "still right" by a person.** An agent only proposes. The confirmation is a stage of the [freeze gate](../c10-module-lifecycle.md#freezing): accepted only from a door the person uses directly, as the confirmation of an expected result (D-165, D-169), and **kept in the freeze record** — who, against which version of the clause, when. A rule changed in the draft is seen by the person who freezes among the differences. *So compliance can be shown:* "this rule was reviewed against version 2 of the circular, by X, on Y." *The cost:* one confirmation per rule pointing to a changed clause, even for a typo — **several confirmed at once, as one list** (D-280; [meeting the gates](08-meeting-the-gates.md#meeting-the-gates)). *Not chosen:* advice only — quick, but a rule could drift from its text in silence, the very fault the pointer exists to close. *Noted:* for a clause in another module, a review is already forced by the exact version used (ADDRESS-11); this decision matters most for a clause in the same module.
 
-**Handed on:** a letter to a customer citing a clause of a private module — private clauses closed to outsiders by default (D-82, point 7) — is the question **"who the reader is at issue"**, part G — *answered by D-273*. The confirmation in the freeze record and the stage of the freeze gate are written into [C10](../c10-module-lifecycle.md) in part E — *done, D-269*; the key `clauses` and its numbered checks in C5 — *done, D-264, D-287*.
+**A letter to a customer citing a clause of a private module** — private clauses closed to outsiders by default (D-82, point 7) — follows who the reader is at issue: the clause must be opened to the recipient by a read rule (D-273; [G1](07-documents-issued.md#the-action-issue-and-its-reader)). The confirmation in the freeze record and the stage of the freeze gate are in [C10](../c10-module-lifecycle.md) (D-269); the key `clauses` and its numbered checks in [the module text format](../c2-model-store/12-module-text-format.md#the-checks-of-the-format) (D-264, D-287).
 
 **Checked against the cases:**
 
@@ -249,25 +228,23 @@ The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.
 | A rule pointing to a clause marked "guidance only" | ✓ The Studio advises |
 | An association copies a regulation; two insurers use its copy | ✓ "Copied by the association from …"; each chooses to trust it by using it |
 
-**The holes of C1 answered:** 9 (the rest — review of a clause elsewhere), 10 (citing: the path of the trace, the version of the computation), 11 (text from outside), 12 (review).
-
 ### Import and proof
 
-*(D-264, D-265)* Root question: **how does text that already exists — a policy in Word, a circular in PDF — come in as clauses, and what proves that all of part C holds?**
+*(D-264, D-265)* Root question: **how does text that already exists — a policy in Word, a circular in PDF — come in as clauses, and what proves that all of this part holds?**
 
 **Import and checks** — *D-264, decided by Claude* (following from the draft operations, D-258 – D-263, and the pattern of the numbered checks):
 
 | # | Decision | From |
 |---|---|---|
-| 1 | **Import needs no mechanism of its own.** The Studio's agent turns a file into draft operations — add a clause, and the rest, derived from the forms; a person sees the cards beside the original file, and freezes. **How a file is split into clauses is a heuristic — decided at implementation** ([§6](../../6-implementation.md#notes)) | D-164; the agreement of 7 Dec 2026 |
+| 1 | **Import needs no mechanism of its own.** The Studio's agent turns a file into draft operations — add a clause, and the rest, derived from the forms; a person sees the cards beside the original file, and freezes. **How a file is split into clauses is a heuristic — decided at implementation** ([§6](../../6-implementation.md#notes)) | D-164 |
 | 2 | **Numbered checks for a clause** — the table below. **Two clauses under one parent never share a number**, since a citation would be ambiguous | D-260, D-261, D-263; the pattern of `view.9` |
 | 3 | **No slot in a clause.** A clause has no subject, so a slot would have nothing to point to; slots live in views and documents | D-259, D-260 |
 | 4 | **Checks for the pointer `clauses` and for the item "citation"** | D-262 |
 | 5 | **The review of a changed clause** a numbered stage of the freeze gate | D-263 |
 | 6 | **An example proves a citation:** a question of an example `compute` may state **`cites`** — the clauses expected on the path. **Optional**, so every example already written stays valid | The pattern `questions` → `result` |
-| 7 | **The forms enter [the module text format](../c2-model-store/12-module-text-format.md) at the closing**, with their examples, as the form of a view does | Part B (D-257) |
+| 7 | **The forms are in [the module text format](../c2-model-store/12-module-text-format.md)**, with their examples, as the form of a view is (D-287) | D-257 |
 
-**The numbered checks** — *moved at the closing (D-287)* to [the module text format](../c2-model-store/12-module-text-format.md#the-checks-of-the-format), one fact in one place.
+**The numbered checks** are in [the module text format](../c2-model-store/12-module-text-format.md#the-checks-of-the-format) (D-287), one fact in one place.
 
 *Advice, never a refusal:* a rule pointing to a clause "guidance only"; the coverage of a whole text (D-262).
 
@@ -282,7 +259,3 @@ The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.
 | An author writes "{the holder's name}" into a clause | ✓ Refused (`clause.5`) — a slot belongs to a view or a document |
 | An example: a claim refused, the citation expected "4.2" | ✓ Proved by `cites` |
 | An auditor doubts a copy of a circular | ✓ The fingerprint checked against the regulator's file |
-
-**The consistency check of part C** (8 Dec 2026): every place naming clauses, formatted text, or the pointer read again — [§1](../../1-scope.md), [§2](../../2-architecture.md), [§6](../../6-implementation.md), [C6](../c6-doors-in.md), [C10](../c10-module-lifecycle.md), the form of a view, and this folder's plan. **Found and fixed:** the review required at freezing (D-263) was missing from §1's list of documents and from §2's widening of C10; the form of a view still said that the pattern "a document" waited for part C. **No conflict found** with D-34, D-82, D-103, D-122, D-218, or ADDRESS-6, -8, -11. All twelve holes of C1 answered.
-
-**Part C is done** (D-258 – D-265).

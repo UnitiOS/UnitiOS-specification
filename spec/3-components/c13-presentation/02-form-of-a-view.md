@@ -1,6 +1,6 @@
 # C13 — Presentation: the form of a view
 
-Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 the inventory; B2 page patterns and their regions; B3 pointing and conditions; B4 the addresses of a view's parts and extending; B5 the written form and its proof.
+*In short:* a view says its page pattern, its subject, what goes in which region, and where it leads — never a calculation, a filter by a formula, style, or who may see; this part fixes the nine page patterns, pointing by address with a condition for showing as a view's one formula, extending by named parts and closed operations, and the written form `view`, proved by examples `shows`.
 
 ## Specification
 
@@ -22,42 +22,27 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 - **The one formula in a view is a condition for showing**, yes or no. Filtering and calculating always live in a logic module, as a reading or a computed property. So **"no logic in a view" is checked by the compiler**, not only meant. *Cost, stated openly:* an author sometimes adds a small reading to a logic module for one list; in return every rule stays in one place, proved by examples, and used again by agents and the API.
 - **Interaction while in use is not part of a view:** sorting by a column, moving between pages of a list, a search box, an empty state are behaviour of the shell (part J). What a person wants kept becomes a preference — hiding, ordering, pinning (D-249).
 
-**The parts of the form** — candidates:
+**The parts of the form:**
 
-| # | Part | Decided in |
+| # | Part | Where |
 |---|---|---|
-| 1 | **The head:** address, label by language, pattern, subject, parameters | B2, B3 |
-| 2 | **Regions**, per pattern | B2 |
-| 3 | **Items** in a region: a property, a computed value, a reading, a kind of action, a work list, a link, fixed text, a group or a tab | B3 |
-| 4 | **Arrangement:** order, groups, the size of tiles on a dashboard | B2 |
-| 5 | **Conditions for showing**, on an item or a region | B3 |
-| 6 | **Links** between views, with parameters | B3 |
-| 7 | **The addresses of parts**, and the operations of extending | B4 |
-| 8 | **Examples** — the layer of meaning and the visual layer | B5 |
-| 9 | **The pattern "a document":** sections, fixed formatted text, slots, fields of prose | B2; part C |
+| 1 | **The head:** address, label by language, pattern, subject, parameters | [page patterns](#page-patterns-and-their-regions); [pointing](#pointing-and-conditions) |
+| 2 | **Regions**, per pattern | [page patterns](#page-patterns-and-their-regions) |
+| 3 | **Items** in a region: a property, a computed value, a reading, a kind of action, a work list, a link, fixed text, a group or a tab | [pointing](#pointing-and-conditions) |
+| 4 | **Arrangement:** order, groups, the size of tiles on a dashboard | [page patterns](#page-patterns-and-their-regions) |
+| 5 | **Conditions for showing**, on an item or a region | [pointing](#pointing-and-conditions) |
+| 6 | **Links** between views, with parameters | [pointing](#pointing-and-conditions) |
+| 7 | **The addresses of parts**, and the operations of extending | [addresses of parts](#addresses-of-parts-and-extending) |
+| 8 | **Examples** — the layer of meaning and the visual layer | [the written form](#the-written-form-and-its-proof) |
+| 9 | **The pattern "a document":** sections, fixed formatted text, slots, fields of prose | [page patterns](#page-patterns-and-their-regions); [text](03-text.md) |
 
-**Holes found, and where they go:**
-
-| # | Hole | To |
-|---|---|---|
-| 1 | **Moving a card on a board, or dropping on a calendar, is which action?** It must map to a kind of action — "change the status" | B2 |
-| 2 | **Nested pages:** a customer's detail holds a list of their claims — another view embedded, or an ordinary item? | B2 |
-| 3 | **A home with no subject** (a dashboard) against a page about one entity | B2 |
-| 4 | **A label changed in a view:** in a clinic, "Customer" shown as "Patient" — allowed, or only through the concept's card? | B3 |
-| 5 | **A view's default time** — a report "as of the end of last month": rules never read the clock, so "the end of last month" is worked out from the time the door gives, not by the view | B3 |
-| 6 | **The first values of a form** — today, or the page's subject: placing a value, not computing, but it needs a rule | B3 |
-| 7 | **"Me" in a condition or a parameter** — "the claims assigned to me": the standard's formulas have no "reader"; the system's read rules and named readings have one (`{"op": "reader"}`); perhaps a parameter the door fills, as it fills the time | B3 |
-| 8 | **The language of a view's own text**, and whether help text is plain or formatted | B3; part C |
-| 9 | **A chart on a dashboard:** which columns are its axes is content of the view; its kind of chart is the vocabulary | B2; part J |
-| 10 | **A view when a logic module moves to a new version** | Part E |
-
-**Checked against the cases:** every case approved for part B can be said with these parts, **once holes 1, 2, 5, and 7 are answered** — the receptionist (a form, its first values); the claims handler (a work list and its detail, "mine"); a report "as we knew it on …" (a parameter of time); a dashboard over three modules (tiles, charts); onboarding (a flow of steps, its state read from facts); the policy, the monthly report, the letter (the pattern "a document").
+**Checked against the cases:** every case can be said with these parts, with the answers below on moving a card, nested pages, a view's default time, and "me" — the receptionist (a form, its first values); the claims handler (a work list and its detail, "mine"); a report "as we knew it on …" (a parameter of time); a dashboard over three modules (tiles, charts); onboarding (a flow of steps, its state read from facts); the policy, the monthly report, the letter (the pattern "a document").
 
 ### Page patterns and their regions
 
 *(D-254)* Root question: **how much of a page does a view decide, and how much does the shell lock — so that views can be assembled, extended, and combined like logic modules, and still look as one?**
 
-**The principle: the form fixed, the content open and growing, the style locked** — the principle of logic modules, applied to views (Fareza, 7 Dec 2026):
+**The principle: the form fixed, the content open and growing, the style locked** — the principle of logic modules, applied to views (stated by Fareza):
 
 | | **Logic modules** (as they are) | **View modules** |
 |---|---|---|
@@ -78,7 +63,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 |---|---|---|---|
 | **List** | A reading or a concept | **Columns** — chosen and ordered from the reading's; **an action per row**; **an action on several rows at once**; the reading's parameters shown as filters; may open the detail beside | Pages, sorting, search, the empty state |
 | **Detail** | One entity | **The head** — main properties, status; **sections** — groups of properties and computed values, stacked or as tabs; **related** — small lists of what refers to it; **actions** | The history of facts in two times; "explain" on every number |
-| **Form** | One kind of action, and the entity it acts on | **The order and groups of fields**, help text, first values (B3), **side information**, read only | "Check only" while typing; marks of required and messages of refusal from the write gate; sending, then the result — recorded, or refused naming the part (D-279); *D-291:* a confirmation of will only for an approval (D-21). **A view cannot add a field** the kind of action has not |
+| **Form** | One kind of action, and the entity it acts on | **The order and groups of fields**, help text, first values ([pointing](#pointing-and-conditions)), **side information**, read only | "Check only" while typing; marks of required and messages of refusal from the write gate; sending, then the result — recorded, or refused naming the part (D-279); *D-291:* a confirmation of will only for an approval (D-21). **A view cannot add a field** the kind of action has not |
 | **Board** | A reading or a concept + **one choice property** as columns | **What a card shows**; **the kind of action when a card is moved** | The columns and their order, from the choice list in the model |
 | **Calendar** | A reading or a concept + a date or a range | What an event shows; the kind of action when it is moved; the kind of action when an empty slot is chosen, its date given as a first value | Day, week, month |
 | **Timeline** | A reading or a concept + a range, and perhaps a lane — a resource | What a bar shows; the lane | **Read only in v1** — moving bars, a Gantt chart, is later ([§1](../../1-scope.md#the-shell)) |
@@ -88,14 +73,14 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 
 - **The patterns ready to use** serve common work and the generated base (part D); **the composed page** serves flows of one's own — a page for triage in a clinic: the patient's card, a form for vital signs, and the last visits side by side. **A workflow is assembled** from composed pages, flows of steps, boards, links between views, and work lists per role; **its state always lives in facts** — a status, a step done — so the view holds no logic. People are free in **order and arrangement**; not in writing components or changing style. *Risk, stated openly:* more freedom, more room for a poor page — held by the locked style, the closed sizes, the locked signals, and the Studio's advice of health.
 
-**The holes of B1 answered:**
+**Settled for page patterns:**
 
-| Hole | Answer |
+| Matter | Answer |
 |---|---|
-| **1. Moving a card, dropping on a calendar** | **The view names one kind of action** whose part takes the new value — "change the status", "move the appointment". **None named: read only.** The action goes through the write gate as any; refused, the card returns with its reason; one that needs approval shows the signal "proposed" |
-| **2. Nested pages** | **A whole page is never embedded in another** — a dependence on another page's structure, the failure of Odoo, and a loop. **A section published by a view module may be used again by its address** — a patient's card from the clinic's module, used in an organisation's page for triage — as a helper is used by other modules; **the compiler refuses a loop**. Related lists are ordinary items pointing to a reading or to "what refers to it", with a link to the full view. Details in B4 |
-| **3. A home with no subject** | **A composed page with no subject**; the home per role is set by the application (D-249) |
-| **9. A chart** | A chart section = **a reading + which of its columns are the category, the value, and the series** — content of the view; **its kind** from the closed list of the vocabulary (part J) |
+| **Moving a card, dropping on a calendar** | **The view names one kind of action** whose part takes the new value — "change the status", "move the appointment". **None named: read only.** The action goes through the write gate as any; refused, the card returns with its reason; one that needs approval shows the signal "proposed" |
+| **Nested pages** | **A whole page is never embedded in another** — a dependence on another page's structure, the failure of Odoo, and a loop. **A section published by a view module may be used again by its address** — a patient's card from the clinic's module, used in an organisation's page for triage — as a helper is used by other modules; **the compiler refuses a loop**. Related lists are ordinary items pointing to a reading or to "what refers to it", with a link to the full view. Details in B4 |
+| **A home with no subject** | **A composed page with no subject**; the home per role is set by the application (D-249) |
+| **A chart** | A chart section = **a reading + which of its columns are the category, the value, and the series** — content of the view; **its kind** from the closed list of the vocabulary (part J) |
 
 ### Pointing and conditions
 
@@ -113,9 +98,9 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 | **Field of prose** — *D-272* | A name; filled by the action "issue" | In a document only |
 | **Chart** — *D-282* | A reading + its category, value, and series columns | Bars, lines, or one number |
 | **Citation** — *D-262* | A computed value's address + its parameters | **The clauses of the rules on the path of the trace that decided it** — see [a rule and its clause](03-text.md#a-rule-and-its-clause) |
-| **Fixed text** | The view's own text, by language | Plain text now; formatted if part C allows it — *D-259:* formatted |
+| **Fixed text** | The view's own text, by language | Formatted (D-259) |
 | **Group, tab** | A labelled container | |
-| **Published section** | The address of a section of another view module | Details in B4 |
+| **Published section** | The address of a section of another view module | Details in [addresses of parts](#addresses-of-parts-and-extending) |
 
 **Where a parameter or a first value may come from** — a closed list, no formula:
 
@@ -150,15 +135,15 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 - A view's own text — its title, help, contextual labels — is written **by language**, in the same shape as the labels of a card.
 - **A label may be changed for its context** — a clinic shows "Customer" as "Patient". **The concept's own label and definition can always be opened** through a locked signal, so that meaning is never hidden. A "patient" that is a concept of its own goes through a logic module.
 
-**The holes of B1 answered:**
+**Settled for pointing:**
 
-| Hole | Answer |
+| Matter | Answer |
 |---|---|
-| **4. A label changed in a view** | Allowed for its context; the card's label and definition always open |
-| **5. A view's default time** | A relative time from a closed list, resolved by the door in the organisation's time zone — *D-354:* door 1 of [its doors](01-concept.md#its-doors), as part of composing —, shown as the page's *T* |
-| **6. The first values of a form** | From the closed list of sources; a proposal the person may change |
-| **7. "Me"** | The reader, `{"op": "reader"}`, as read rules and named readings already have it |
-| **8. The language of a view's own text** | By language, as a card's labels; formatted help text in part C — *D-259* |
+| **A label changed in a view** | Allowed for its context; the card's label and definition always open |
+| **A view's default time** | A relative time from a closed list, resolved by the door in the organisation's time zone — *D-354:* door 1 of [its doors](01-concept.md#its-doors), as part of composing —, shown as the page's *T* |
+| **The first values of a form** | From the closed list of sources; a proposal the person may change |
+| **"Me"** | The reader, `{"op": "reader"}`, as read rules and named readings already have it |
+| **The language of a view's own text** | By language, as a card's labels; formatted text: [formatted text](03-text.md#formatted-text) (D-259) |
 
 **Checked against the cases:**
 
@@ -173,7 +158,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 | The policy, the monthly report | Slots of properties and readings, through paths of references |
 | The letter rejecting a claim | Citing a clause — parts C and G |
 
-*Risk, stated openly:* a path of references makes a view depend on **the shape of the model** along it; a reference changed in a new version of a logic module breaks the view — *corrected (D-291):* a reference never changes at its address (CHANGE-7), so a path breaks only when a module along it leaves the set ([E](05-composition-and-life-cycle.md#composition-and-life-cycle)). Kept, since without paths almost every list needs a reading of its own; **held in part E** — a view judged at installation, its effects shown before installing.
+*Risk, stated openly:* a path of references makes a view depend on **the shape of the model** along it. A reference never changes at its address (CHANGE-7), so a path breaks only when a module along it leaves the set (D-291; [E](05-composition-and-life-cycle.md#composition-and-life-cycle)). Kept, since without paths almost every list needs a reading of its own; **held in [part E](05-composition-and-life-cycle.md#composition-and-life-cycle)** — a view judged at installation, its effects shown before installing.
 
 ### Addresses of parts and extending
 
@@ -184,7 +169,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 **The addresses of parts:**
 
 - The parts that can be pointed to — **sections, groups, tabs, steps, items** — **are named by their author**. An item with no name of its own is named by what it points to, its property for example.
-- A part's address is **the view's address + the part's name**; its spelling in B5.
+- A part's address is **the view's address + the part's name**; its spelling in [the written form](#the-written-form-and-its-proof).
 - **A name frozen in a version is never used again for another meaning**, as an address is not (ADDRESS-8).
 
 **The operations of extending — a closed list:**
@@ -203,7 +188,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 
 - An owner may **publish** a section or a container: **a promise that it stays, with the same meaning, in the next versions** — as the public interface of a library.
 - **A published section may be used again** in other views (D-254).
-- **A published container is "an open region"** — a safe place to add into. *This joins the shape agreed in part B — open regions and contributions — with the operation "add": one mechanism, not two.*
+- **A published container is "an open region"** — a safe place to add into. **One mechanism, not two:** a view declares a region open, and other view modules contribute sections into it when installed — as contributions to an open computed property — by the operation "add" into a published container.
 - A part **not published** may still be extended, but **may break in a new version**; the break is shown at installation (part E).
 
 **Who extends, and in what order:**
@@ -245,7 +230,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 
 *(D-257)* Root question: **how is a view written, so that the compiler can check it, an agent can make it, and its examples prove what it shows?**
 
-**What B5 closes, and what waits:** the frame of the form, its numbered checks, its kind of example, and its draft operations. Three parts of the form wait for other parts of the plan — the pattern "a document" for part C (formatted text, clauses) — *decided since, D-258 – D-265; the issue itself waits for part G* — *decided, D-272 – D-277*; the composed page and charts for part J (the vocabulary of components, the kinds of chart) — *decided, D-282*; what is generated for part D — *decided, D-266, D-267*. **One example per pattern is written at the closing**, when the form enters [the module text format](../c2-model-store/12-module-text-format.md) with its examples ([plan](README.md#discussion-plan)).
+**One example per page pattern** is in [the module text format](../c2-model-store/12-module-text-format.md#the-forms-of-presentation), with the forms of presentation (D-287).
 
 **The form:**
 
@@ -264,7 +249,7 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 | `relative_time` | A relative time from its closed list (D-255) |
 | A fixed value | Written as it is |
 
-**A sketch** — *its keys written at the closing in [the module text format](../c2-model-store/12-module-text-format.md#the-view), with one example per pattern (D-287)*:
+**A sketch** — its keys are written in [the module text format](../c2-model-store/12-module-text-format.md#the-view) (D-287):
 
 ```json
 "claims_for_me_to_approve": {
@@ -304,18 +289,9 @@ Part B of the [discussion plan](README.md#discussion-plan), in five steps: B1 th
 
 - **It states structure only:** which rows appear; which parts are shown, not shown, closed, or not computable; the first values of a form. **Never a computed value** — values are proved by the examples of logic modules, so a view's proof does not break when a formula changes.
 - **A part closed always states why**, as in `sees` (D-181): closed for another reason than the author meant, the example fails.
-- **The visual layer is not written:** the same example is rendered through "show a page" (part B, agreed shape) — door 4 of [its doors](01-concept.md#its-doors); checked through door 5.
+- **The visual layer is not written:** the same example is rendered through "show a page" over its example kernel, for people to look at, in the Studio and in an agent's session — door 4 of [its doors](01-concept.md#its-doors). **Shown before freezing, never required:** the system cannot prove that someone looked, and the layer of meaning keeps the results right. The layer of meaning is checked through door 5.
 - **Required where a view holds logic:** **a view with a condition for showing has at least one example `shows`**, since the condition is the one formula a view may hold (D-253). Elsewhere an example is not required; **a view no example shows is a measure of health** in the Studio, as a read rule no example sees ([the read rule](../c2-model-store/12-module-text-format.md#the-read-rule)); a condition no example covers is advised.
 
-**The numbered checks** — *moved at the closing (D-287)* to [the module text format](../c2-model-store/12-module-text-format.md#the-checks-of-the-format), one fact in one place.
+**The numbered checks** are in [the module text format](../c2-model-store/12-module-text-format.md#the-checks-of-the-format) (D-287), one fact in one place.
 
 **Draft operations:** none written by hand. The closed list **is derived from the forms** — add, change, remove per kind of card ([C10](../c10-module-lifecycle.md), D-164) — so an agent makes a view as it makes a logic module.
-
-**The consistency check of part B:**
-
-| Found | Fixed |
-|---|---|
-| The module text format wrote that `reader` is written only in a read rule's condition and in a workflow's "may see" — **stale since the named reading** (D-198), whose parameters may read it, and now views (D-255) | [The read rule](../c2-model-store/12-module-text-format.md#the-read-rule), rule 11, and the check `formula.5` widened; the number kept |
-| The plan's row B still listed "dashboard" among the patterns | Marked: a composed page in its place (D-254) |
-
-**Compared with the plan:** every point of part B decided. **Decided outside it:** open regions joined with published parts (D-256). **Moved:** one example per pattern, to the closing.

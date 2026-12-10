@@ -1,6 +1,6 @@
 # Paper test A — the forms of the standard in the graph
 
-*31 Oct 2026. Planned in [C2](../spec/3-components/c2-model-store/README.md#discussion-plan) (D-67). It tests the decisions of C0 – C5 (D-67 – D-77) on cases from the standard's own conformance tests, and looks for ideas for the extensions left open (packaging units, ordered choices; D-75). Findings are proposals until Fareza decides; each names the place it would go.*
+*31 Oct 2026. Planned in [C2](../spec/3-components/c2-model-store/README.md) (D-67). It tests the decisions of C0 – C5 (D-67 – D-77) on cases from the standard's own conformance tests, and looks for ideas for the extensions left open (packaging units, ordered choices; D-75). Findings are proposals until Fareza decides; each names the place it would go.*
 
 ## Cases
 

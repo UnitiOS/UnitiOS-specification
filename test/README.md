@@ -15,7 +15,7 @@ A place for **short, time-boxed checks** allowed by D-03: only when a decision i
 
 *(D-112)* For that session only, these rules are looser ([§6](../spec/6-implementation.md#testing)):
 
-- **Rule 1:** a check may also confirm an analysis, or compare choices side by side; several checks may answer one question. Each check still names its open question, and the part of the [session's plan](../spec/3-components/c1-kernel/README.md#plan-of-the-joint-session-on-storage-and-speed) it serves.
+- **Rule 1:** a check may also confirm an analysis, or compare choices side by side; several checks may answer one question. Each check still names its open question, and the part of the [session's plan](../spec/3-components/c1-kernel/06-closing.md#closing) it serves.
 - **Rule 3:** a check also states its **failure criterion** before it starts.
 - **Rule 2:** tools shared by several checks (a data generator, measuring tools) are kept in one folder of their own, `shared/`, created when its first tool exists; reused until the session closes; never product code. *Since D-135:* kept as a reference after the session, not discarded.
 - Only the core already designed is touched: the kernel, the write gate, the evaluator, the graph's compiler. *Since D-133:* for correctness, stand-ins for components not designed apply only what is decided; their speed is not measured (D-134).

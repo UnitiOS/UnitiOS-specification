@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Question** | Q-05 and Q-15 ([C1](../../spec/3-components/c1-kernel/README.md#open), [§5](../../spec/5-technology.md#open)), the session's second question (D-125): do the components already designed — the kernel on stack B, the write gate, the evaluator — run together behind the small compiler, with results exactly those of the reference, for the standard's forms and the system's own forms alike (D-132, D-133)? Speed is step 5's |
-| **Serves** | The joint session on storage and speed, step 4 of its [six steps](../../spec/3-components/c1-kernel/README.md#result-of-part-s4--the-test-bench) (D-125, D-136, D-139) |
+| **Serves** | The joint session on storage and speed, step 4 of its [six steps](../../spec/3-components/c1-kernel/06-closing.md#closing) (D-125, D-136, D-139) |
 | **Time limit** | 4.5 working days, in six stages below. The brake falls at 6.75 days (D-136) |
 | **Date** | Specified 19 Nov 2026; passed 20 Nov 2026 (D-140) |
 | **Failure criterion** | Any of the five below (D-139) |

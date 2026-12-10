@@ -1,28 +1,14 @@
 # C2 — Model store (the graph): Closing
 
+*In short:* the graph was closed by a light closing — a consistency check, the load map, and where the local store lives — and its build sheet gathers what it offers, uses, keeps, and owns.
+
 *Part of [C2 — Model store](README.md). Specification only: open questions and notes are in the README.*
 
 ## Specification
 
 ### Closing
 
-*(D-171)* Part F of [the graph's discussion plan](README.md#discussion-plan), closed on 28 Nov 2026, after part E was done with the module lifecycle (D-166, D-170). A light closing: a consistency check of every part file against the decisions taken since part C closed (D-90), the load map, what part F still held, and a comparison with the plan. No blind paper test: the graph had paper tests A and B (D-78, D-89), and the texts changed since were traced blind in the paper test across the main paths (D-158) and in the closing of the module lifecycle (D-169).
-
-**Part F, item by item:**
-
-| Item of part F | Where it stands |
-|---|---|
-| Technology | **Done** in the joint session on storage and speed: structures in memory, no graph database (D-121); the module text in JSON, the compiler in the language of the core (D-127); Rust (D-151) |
-| Where the store lives | **Decided here:** the local store in the organisation's folder, as truth, backed up and copied to the standby ([02 shape](02-shape.md#module-store), point 7) |
-| What the PoC leaves | **Done** by D-156 — no code; its lessons taken up: the file store became the module store (D-62); the seal, the fingerprint and the freeze record, with signatures by the home — *decided by D-218* ([§4](../../4-cross-cutting.md#the-authenticity-of-module-packages)); the transcript, evidence that may be attached (D-62); the computed catalog, the compiled model (D-63); the health report, the health measures (D-166) |
-| The load map | **Decided here:** [below](#load-map) |
-| Minimal mechanical tests | Those of [§6](../../6-implementation.md#testing): the standard's conformance cases, the system's conformance suite with its reference judge (D-132, D-135), the compiler's three tiers (D-127, D-133), and the fingerprint test — every set ever used compiled again, identical (D-63, point 7). **Nothing is added** |
-
-**Two open points of the format, decided** ([the module text format](12-module-text-format.md)): units are spelled as the notation spells them, confirmed; two lists whose order means nothing — the bridges of a card, the facts a call records — are kept as written, an exception to principle 5 named openly. The third point, the view for agents, stays with part D (Q-03). *Decided by D-202:* a map and cards ([C6](../c6-doors-in.md#the-form-of-the-model-for-agents)).
-
-**A gap decided:** a proposal keeps its proposed facts as facts of their properties, never as one block of text, so that the personal mark and redaction reach them ([base modules](11-base-modules.md#base-modules-the-application-and-the-birth-package); found by D-98, case 6).
-
-**The consistency check** found seven texts left behind by later decisions, each fixed in its place and marked D-171: a withdrawn version already installed may be kept by an application (D-169) — in the module header and in the module store; Rust confirmed (D-151); the mark "at most one contribution" among the mandatory checks of door 41 (D-166); the doors' load pointed to the load map; five generic kinds of action, not two (D-96, D-159); no defaults of settings in an example kernel (D-162).
+*(D-171)* A light closing, with no blind paper test: the graph had paper tests A and B (D-78, D-89), and its texts were traced blind in the paper test across the main paths (D-158) and in the closing of the module lifecycle (D-169). A consistency check of every part file against the later decisions; the gaps it found — where the local store lives, two points of the format, the mark "at most one contribution" among the mandatory checks, and a proposal keeping its proposed facts as facts of their properties (found by the write gate's test, D-98, case 6) — are decided in the sections above and in [the module text format](12-module-text-format.md), marked D-171. Technology: structures in memory, no graph database (D-121); the module text in JSON, the compiler in Rust (D-127, D-151). What the PoC leaves is taken up (D-156): the file store became the module store (D-62); the seal, the fingerprint and the freeze record, signed by the home (D-218); the transcript, evidence that may be attached (D-62); the computed catalog, the compiled model (D-63); the health report, the health measures (D-166). Its mechanical tests are those of [§6](../../6-implementation.md#testing), nothing added: the standard's conformance cases, the system's conformance suite with its reference judge (D-132, D-135), the compiler's three tiers (D-127, D-133), and the fingerprint test — every set ever used compiled again, identical (D-63, point 7).
 
 ### Load map
 
@@ -37,6 +23,16 @@
 | **Comparing two sets** — the behaviour-change report | At every installation and freezing | Small | No; **the numbers of the impact** on real data are the evaluator's, in the background (D-105, D-107) |
 | **Quality rules and health** over the meta view | At every freezing; health on demand | One meta view per set or draft | Computed by C3 at the call of C10 (D-107) |
 
-**Compared with the plan:** every item of part F is closed; nothing was decided outside it. The decision on where the store lives also aligns the kernel's physical form ([C1 05](../c1-kernel/05-physical-form.md#physical-form)). **What stays open of the graph:** part D, agents, with doors in (D-91) — Q-03 and Q-26. *Moved:* Q-35, whether an ended task still reads, to the read gate ([§2 Open](../../2-architecture.md#open)); the note on identifiers of entities moved to another kernel, to the [kernel's notes](../c1-kernel/README.md#from-the-kernelgraph-paper-test).
+### Build sheet
 
-**The graph is closed, except part D.** **Next:** identity (C7), then the read gate (C12) (D-91, D-170).
+*Derived from the sections above and the files they link; no new decision.*
+
+| | |
+|---|---|
+| **Doors it offers** | The numbered doors of [the doors](03-doors.md#doors), 2 – 48 (32 withdrawn), read only, every answer naming its module set (D-65, D-90) — to C3, C4, C5, C6, C7, C10, C11, C12, and C13 directly; to agents, people, the Studio, and applications only through the doors in and the read gate (D-30). **Door 1, the set resolver**, is listed with them but offered by the module lifecycle (D-65; [C10](../c10-module-lifecycle.md#build-sheet)) |
+| **Doors it uses** | **None of another component.** The graph never reads the kernel — the module set of every question is named by its caller, from the module lifecycle's resolver (D-65) — and never calls the evaluator: quality rules over the meta view are computed by C3 at the call of C10 (D-107). Where the meta view of an installed set takes its two numbers per property from the kernel ([rules](05-rules-and-examples.md#calculation-rules-and-constraints), point 6, decision 7): not stated |
+| **What it keeps** | **The local store** of each organisation, in its folder, **truth**: frozen versions with their freeze records and the owner's statements, kept as long as something refers to them, backed up continuously ([the shape](02-shape.md#module-store), D-62, D-171) — written only by the module lifecycle, at freezing and when a package is brought in (D-353, [C10](../c10-module-lifecycle.md#build-sheet)). The Community OS store, the home of community modules, by the same mechanism (D-62). **Compiled models**, derived, a cache: per version kept by its fingerprint, per set by the set fingerprint, in memory, perhaps on disk for a fast restart (D-63). **Never** drafts (C10's workspace, D-60), installation facts or the values of settings (the kernel), secrets (the vault), or an organisation's particular data (D-51) |
+| **Forms it owns** | **The module text** (D-61, D-127) and its format, [the module text format](12-module-text-format.md) (D-152): the standard's forms, followed fully where it defines the result, and **the system's forms** — the kind of action (D-71), the marker for settings (D-79), reactions (D-80), mappings (D-81), read rules (D-82), agent workflows (D-83), the extensions of the rule language (D-73, D-78, D-89), and the meta vocabulary (D-203) — each with its kind of example (D-77), tested by the system's suites ([spec/conformance](../../conformance/README.md), D-132). **The content shipped with the system:** the birth package — the configuration layer, the capability layer, and the first application ([base modules](11-base-modules.md#base-modules-the-application-and-the-birth-package), D-84 – D-88) |
+| **Codes of refusal** | None of its own in [§4, the catalogue of codes](../../4-cross-cutting.md#the-catalogue-of-codes). The compiler's findings are data, each with its rule ID (D-64); refusing a freeze is the module lifecycle's `refused_at_freezing`, every finding naming its source. A failure of the store's re-check is an error, never a rejection (D-60) |
+| **Stages** ([§6](../../6-implementation.md#stages)) | **1** — the compiler and the birth package (D-322); the meta view of a set, door 47, for the default read rules and the navigation ([what stage 1 takes from later stages](../../6-implementation.md#what-stage-1-takes-from-later-stages), D-350, D-353); the load map measured from stage 1. Per door and per form beyond stage 1: not stated — each stage builds every layer only as far as its capability needs (D-322) |
+| **Tests** | The cases of every section above; the standard's conformance cases and the system's conformance suites (D-132, D-135); the compiler's three tiers (D-127, D-133); the fingerprint test (D-63, point 7); [the load map](#load-map), measured in the load test ([§6](../../6-implementation.md#testing)) |

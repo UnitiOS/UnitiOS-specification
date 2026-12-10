@@ -1,6 +1,6 @@
 # Blind paper test of presentation
 
-*Run 8 Dec 2026, at the closing of presentation (step P4). Cited by [C13](../spec/3-components/c13-presentation/README.md#discussion-plan) (D-289 – D-291).*
+*Run 8 Dec 2026, at the closing of presentation (step P4). Cited by [C13](../spec/3-components/c13-presentation/README.md) (D-289 – D-291).*
 
 ## Method
 

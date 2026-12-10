@@ -1,6 +1,6 @@
 # C13 — Presentation: the design system and patterns of interaction
 
-Part J of the [discussion plan](README.md#discussion-plan), in one step: *the list of components and how the locked signals behave now; the details of interaction and the visual design through a prototype*, a short check in [`test/`](../../../test/README.md) (D-03), Fareza judging by looking (agreed 7 Dec 2026).
+*In short:* the closed vocabulary of components of v1 — the frame, the nine page patterns, the sections of a composed page, an input per value type, bars, lines, and one number, a viewer of files marking a place —, the locked signals always openable, WCAG 2.2 AA, and every pattern usable in a phone's browser; the visual design and the details of interaction come through a prototype.
 
 ## Specification
 
@@ -19,10 +19,10 @@ Part J of the [discussion plan](README.md#discussion-plan), in one step: *the li
 | 5 | **Not in v1:** editing a Gantt chart, scanning by camera — a USB scanner already works, as a keyboard —, a geographic map. Each may be added centrally later | [§1](../../1-scope.md#the-shell); case 8 of the [interface](../../../explore/interface.md) |
 | 6 | **How the locked signals behave:** each has a fixed look, can never be hidden, and **can always be opened** to its explanation — why closed, as of which time, a proposal or a fact | [F](06-preferences-and-signals.md#preferences-and-locked-signals) (D-270) |
 | 7 | **The patterns of the two times:** the control of time in the frame; when not "now", **a fixed band "as we knew it on …"** across the page; "then and now" side by side through a composed page (D-101). **A proposal always told apart from a fact. Every number has "explain"** | D-101; D-254; D-270 |
-| 8 | **The keyboard first:** every action reachable by the keyboard; the order of focus follows the view's order; the shortcuts by the prototype | The plan of part J |
-| 9 | **The prototype in [`test/`](../../../test/README.md):** sample pages of the nine patterns, the locked signals, and forms, judged by Fareza by looking; its visual decisions recorded through the change control of [§6](../../6-implementation.md#notes) | The agreement of 7 Dec 2026 |
+| 8 | **The keyboard first:** every action reachable by the keyboard; the order of focus follows the view's order; the shortcuts by the prototype | The scope of the design system: forms that put the keyboard first |
+| 9 | **The prototype in [`test/`](../../../test/README.md):** sample pages of the nine patterns, the locked signals, and forms, judged by Fareza by looking — a short check (D-03); its visual decisions recorded through the change control of [§6](../../6-implementation.md#notes) | Decided at implementation, with a prototype |
 
-**The level of accessibility** — *D-283, decided by Fareza:* **WCAG 2.2, level AA.** Among others: a contrast of 4.5 : 1 for text and 3 : 1 for components — **the threshold of the brand's colour** ([F](06-preferences-and-signals.md#preferences-and-locked-signals), point 8); fully usable by the keyboard; readable by a screen reader. *Not chosen:* level AAA — the most inclusive, but some criteria hard to meet in dense pages of data, a contrast of 7 : 1 among them; no level promised — against the preferences of accessibility of part F.
+**The level of accessibility** — *D-283, decided by Fareza:* **WCAG 2.2, level AA.** Among others: a contrast of 4.5 : 1 for text and 3 : 1 for components — **the threshold of the brand's colour** ([F](06-preferences-and-signals.md#preferences-and-locked-signals), point 8); fully usable by the keyboard; readable by a screen reader. *Not chosen:* level AAA — the most inclusive, but some criteria hard to meet in dense pages of data, a contrast of 7 : 1 among them; no level promised — against the preferences of accessibility ([F](06-preferences-and-signals.md#preferences-and-locked-signals)).
 
 **The shell on a phone** — *D-283, decided by Fareza:* **every page pattern usable in a phone's browser.** The heavy components for editing — the graph of modules, the editor of drafts, the comparison of versions — are designed for a desktop first and **only read on a phone**. A phone application stays later ([§1](../../1-scope.md#the-shell)). *Why:* approving and filling forms are the work most often done from a phone. *Not chosen:* a desktop only in v1 — quicker to build, but daily work in the field, approving on the way, not served.
 
@@ -35,5 +35,3 @@ Part J of the [discussion plan](README.md#discussion-plan), in one step: *the li
 | A monthly sales report with bars and a line | ✓ |
 | A person using a screen reader opens a claim's detail | ✓ |
 | An organisation wants a map of its branches | Not in v1; proposed through Community OS |
-
-**Part J is done** (D-282, D-283).

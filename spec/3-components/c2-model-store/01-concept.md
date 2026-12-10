@@ -1,5 +1,7 @@
 # C2 — Model store (the graph): Concept
 
+*In short:* the graph is the model of how an organisation works — what things mean and the rules, never particular data — kept apart from the kernel, which holds what was stated to have happened, under five disciplines: no construct without its runner, one judge, no code, readable by people and machines, and a boundary both ways.
+
 *Part of [C2 — Model store](README.md). Specification only: open questions and notes are in the README.*
 
 ## Specification
@@ -56,14 +58,14 @@ Three test questions, in order:
 | A module draft | Neither — the draft space | — |
 | Examples of proof | Part of the module, with no real personal data (PROOF-9) | — |
 
-- **Tax rates set by law** are a dated rule in a community tax module (the rule picks the rate by date; a new law → a new version). A tax facility that only one organisation has is a fact. This case was the main test of the module set for a past question, decided by D-101: the set follows *R*, so a rule set by law is written as a dated rule ([C3](../c3-evaluator.md#the-questions-that-can-be-asked), point 4).
+- **Tax rates set by law** are a dated rule in a community tax module (the rule picks the rate by date; a new law → a new version). A tax facility that only one organisation has is a fact. The module set follows *R*, so a rule set by law is written as a dated rule (D-101, [C3](../c3-evaluator.md#the-questions-that-can-be-asked), point 4).
 - **Rules disguised as settings** — a setting can change behaviour without proof or freezing (for example an approval limit set to 1 trillion). Four guards:
-  1. A module **declares its settings** with a mark on the property card and an optional default; **who may change them** and their **sensible bounds** are ordinary constraints, required by a rule of the mandatory quality rules in the configuration layer (changed by D-79 and D-86; see [the marker for settings](06-settings.md#the-marker-for-settings)).
+  1. A module **declares its settings** with a mark on the property card and an optional default; **who may change them** and their **sensible bounds** are ordinary constraints, required by a rule of the mandatory quality rules in the configuration layer (D-79, D-86; [the marker for settings](06-settings.md#the-marker-for-settings)).
   2. **Every change of a setting is a fact**, with history, actor, reason, and two times — through the base kind of action "change a setting", which requires the reason (D-79).
   3. A module's **examples cover the range** of its settings.
   4. **The value of a fact never holds logic.** Storing "price × 1.1" as a setting for the system to run would smuggle a rule into the kernel past proof and freezing.
 - **And the reverse: the graph holds no particular data** of an organisation — a module does not plant Nusantara's warehouses as a choice list.
-- **Guidelines for module authors** (from the [kernel–graph paper test](../../../appendix/kernel-graph-paper-test.md); moved from the notes by D-90): values agreed with or sent to outside parties are stated as facts in the transaction itself, not computed again from lists that change; **a change for everyone is a rule**, not a mass of facts (it also saves load).
+- **Guidelines for module authors** (D-90; from the [kernel–graph paper test](../../../appendix/kernel-graph-paper-test.md)): values agreed with or sent to outside parties are stated as facts in the transaction itself, not computed again from lists that change; **a change for everyone is a rule**, not a mass of facts (it also saves load).
 
 ### Disciplines
 
@@ -73,6 +75,6 @@ Three test questions, in order:
 |---|---|---|
 | **1. No construct without its runner** | Every form enters the graph together with the mechanism that runs it. Each of the four new forms (reactions, read rules, mappings, agent workflows) **comes with its mechanism in v1**, or is not in the graph | PoC P2 |
 | **2. One judge** | The check at freezing is the only judge. Studio, agents, and editors that want to "check first" **call the same judge**; no second checker can disagree | PoC P2: a second gate and a parallel linter failed |
-| **3. Declarative, no code** | The graph holds no code that runs. **No form — the standard's or the system's — may run a text value as a formula or a command** (the standard's operations are closed; the four new forms must not open that door; added after case 10 of the [paper test](../../../appendix/kernel-graph-paper-test.md)). Computation beyond the standard goes through **outside calculation**: the result enters as a fact with actor and approver (`conformance/13-outside-calculation.md`) | I-B1; the standard |
+| **3. Declarative, no code** | The graph holds no code that runs. **No form — the standard's or the system's — may run a text value as a formula or a command** (the standard's operations are closed; the four new forms must not open that door). Computation beyond the standard goes through **outside calculation**: the result enters as a fact with actor and approver (`conformance/13-outside-calculation.md`) | I-B1; the standard |
 | **4. Readable by people and machines** | Every concept has a definition, with what it includes and excludes; nothing only a machine understands | The standard (CONCEPT-1, P10) |
 | **5. A boundary both ways** | No logic in the kernel; no particular data in the graph | D-51 |

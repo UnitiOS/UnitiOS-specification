@@ -1,6 +1,6 @@
 # Paper test B — the graph end to end
 
-*2 Nov 2026. Planned in [C2](../spec/3-components/c2-model-store/README.md#discussion-plan) (D-67). Paper test A proved that the standard's forms can be written and compiled; this test checks that the system's new forms (settings, reactions, mappings, read rules, agent workflows) and the base modules (D-79 – D-88) work together end to end. Findings decided by D-89.*
+*2 Nov 2026. Planned in [C2](../spec/3-components/c2-model-store/README.md) (D-67). Paper test A proved that the standard's forms can be written and compiled; this test checks that the system's new forms (settings, reactions, mappings, read rules, agent workflows) and the base modules (D-79 – D-88) work together end to end. Findings decided by D-89.*
 
 ## Goals
 
