@@ -223,8 +223,8 @@ Root question: **when something does not succeed, what does whoever caused it le
 | `not_readable` | 1 | C6 | The envelope cannot be parsed; a door that does not exist; no request key. HTTP 400 | `after_change` |
 | `key_reused` | 1 | C6, C4 | A request key, or the number of a message from outside, used again with other content (D-97, D-207). HTTP 409 | `after_change` |
 | `not_tried` | 3 | C4 | Not tried, since an action before it in the request was rejected under "stop" (D-93) | `as_is` |
-| `system_error` | 4 | C3, C4 | A fault of the system; nothing recorded (D-102). HTTP 503. The answer carries the request's number (D-240) | `as_is` |
-| `writing_closed` | 4 | C1, C4 | The organisation's kernel closed for writing, its chain having failed its check; opens again only when it passes (D-240, [the boundary between operator and organisation](#the-boundary-between-operator-and-organisation)). HTTP 503 | `person_needed` |
+| `system_error` | 4 | C3, C4, C6 | A fault of the system; nothing recorded (D-102). HTTP 503. The answer carries the request's number (D-240) | `as_is` |
+| `writing_closed` | 4 | C1, C4, C6 | The organisation's kernel closed for writing, its chain having failed its check; opens again only when it passes (D-240, [the boundary between operator and organisation](#the-boundary-between-operator-and-organisation)). HTTP 503 | `person_needed` |
 
 **The write gate's own checks** (family 2) — beside a constraint's address and the standard's rule ID (D-98). The limits are one list for workflows and advance approvals alike (D-95).
 
@@ -261,7 +261,7 @@ Root question: **when something does not succeed, what does whoever caused it le
 |---|---|---|---|---|
 | `confirmation_closed` | 1 | C7 | A confirmation refused: a part of what is confirmed is closed to the person (D-178) | `person_needed` |
 | `not_computable` | 5, 6 | C3, C11 | A value not computable, with the standard's reason (CALC-28 – CALC-30); a field of a message so | `person_needed` |
-| `closed` | 5, 6 | C12 | Closed to the reader, or to the one who receives a message (D-184) | `person_needed` |
+| `closed` | 5, 6 | C12, C11 | Closed to the reader, or to the one who receives a message (D-184) | `person_needed` |
 | `too_costly` | 5 | C3 | Not answered: over the limit on cost of a free question or an ad hoc report (D-102) | `after_change` |
 | `closed_while_computing` | 5 | C3, C12 | Not answered: a cell whose computing used something closed to the asker (D-102, D-107) | `person_needed` |
 | `draft_hole` | 5 | C3 | Not answered: a value of a draft whose formula has a hole, the hole named (D-105) | `after_change` |

@@ -13,6 +13,7 @@ The terms the system adds, each with one sentence taken from the specification a
 | Term | Meaning | Defined in |
 |---|---|---|
 | **Order number** | The number the write gate gives an action when it takes its place in the order; it gives the definite order the standard needs where actions share a recorded time, and a higher number never has an earlier time | [C1 action and fact](3-components/c1-kernel/03-content.md#action-and-fact) |
+| **Position** | A place in a kernel's order of actions, named by its order number: "as of position *N*", "the position of the decision", "how far it has run" (D-356) | [C1 doors](3-components/c1-kernel/04-doors.md) |
 | **The order guard** | The write gate adds an action saying "this follows order number *N*", and the kernel accepts it only if its last action is *N*; otherwise it returns an error and the write gate checks again | [C1 doors](3-components/c1-kernel/04-doors.md#doors) |
 | **The clock, "now"** | One clock per kernel, held by C5; every "now" in that kernel — the recorded time, the default *T* and valid time, the read gate's time of reading, the ticks — is read from it; a scenario's clock is the real clock plus a shift that only grows | [C5 the clock and "now"](3-components/c5-reactions-and-clock.md#the-clock-and-now) |
 | **Tick** | The clock read for changes of conditions caused by time passing — one minute, on the whole minute; readings and recording use **the instant** instead | [C5 the clock and "now"](3-components/c5-reactions-and-clock.md#the-clock-and-now), point 2 |
@@ -26,6 +27,7 @@ The terms the system adds, each with one sentence taken from the specification a
 
 | Term | Meaning | Defined in |
 |---|---|---|
+| **Uniti OS; an installation** | **Uniti OS** is the system this specification describes, as an organisation uses it; v1 is its first version. **An installation** is one running copy of it on a server, serving one or many organisations — not to be confused with installing a version of a module (D-356) | [§1](1-scope.md); [§6, operations](6-implementation.md#operations) |
 | **Kinds of kernel** | One mechanism, four kinds, set when a kernel is born and never changed: **main** — real testimony, never discarded; **test** — test data, effects only to test destinations; **scenario** — assumptions, nothing leaves; **example** — a module's example data, rebuilt from the module | [C1 kinds of kernel](3-components/c1-kernel/02-boundaries-and-life-cycle.md#kinds-of-kernel) |
 | **Scenario layer** | A scenario is a layer on the main kernel at one *R*, holding facts of assumption; the base stays at that *R*, and a scenario has no birth action of its own | [C1 kinds of kernel](3-components/c1-kernel/02-boundaries-and-life-cycle.md#kinds-of-kernel); [life cycle](3-components/c1-kernel/02-boundaries-and-life-cycle.md#life-cycle) |
 | **Birth action** | The first action of a main kernel: it installs one frozen version of the birth package and records the defaults of its settings, the organisation itself, its founder as administrator, its default time zone, and the system entity | [C1 life cycle](3-components/c1-kernel/02-boundaries-and-life-cycle.md#life-cycle) |
@@ -114,6 +116,8 @@ The terms the system adds, each with one sentence taken from the specification a
 | Term | Meaning | Defined in |
 |---|---|---|
 | **The shell** | v1's own web client, through which people do the organisation's work; it goes through the same doors as every other client, and a view holds no logic | [§1 the shell](1-scope.md#the-shell); I-B5 |
+| **The envelope** | The parts of a request around the call it carries — the door, the request key, the kernel, the points of asking — read by the doors in, which check no content; it only grows (D-194, D-234, D-356) | [C6](3-components/c6-doors-in.md#the-shape-of-the-doors) |
+| **Protocol sessions** | The state that HTTP or MCP keeps between the requests of one client, held by the doors in as state of a mechanism, never business data (D-194, D-356) | [C6](3-components/c6-doors-in.md#concept-and-boundaries) |
 | **View module** | A module at a level of its own, apart from logic modules, that only points to addresses in logic modules | [Presentation](#presentation) |
 | **Generated base** | What makes every module usable with no view — a list and a detail for every concept, a form for every kind of action, a list for every named reading — computed by the system's own rules, never stored | [C13 the generated base](3-components/c13-presentation/04-generated-base.md#the-generated-base) |
 | **Locked signals** | Signals of the system's own, from a closed list, that no view may hide — "closed to you", "not computable", and the rest | [Presentation](#presentation); [C13](3-components/c13-presentation/06-preferences-and-signals.md#preferences-and-locked-signals) |
@@ -443,7 +447,7 @@ Installation in three phases:
 - **A floor that never depends on content.** The mechanism of the lifecycle — the closed steps and the one judge — is code and always works without the Studio module, so a broken Studio version can always be replaced through the floor (as "always at least one administrator" guards against lock-out, D-54).
 - **Rules that refuse freezing** live in the configuration layer (mandatory quality rules), so that removing the Studio never removes them; the Studio keeps advice, its workflow, and health measures (D-86). *(D-166)* Health is read against one installed set and never refuses; the correctness of numbers comes only from examples; an expected result written by an agent alone refuses freezing ([C10 Quality](3-components/c10-module-lifecycle.md#quality)).
 - **One judge still.** Checks the Studio adds are run by the same judge, never by a second checker (D-52). How such checks are written: the meta view (D-73).
-- **Kept tightly:** controlled mainly by Fareza; standard in character, needing few changes. If it cannot be made to fit the rules of other modules, it may be treated differently — *proposed by Claude:* every such difference is named openly as an exception.
+- **Kept tightly:** controlled mainly by Fareza; standard in character, needing few changes. If it cannot be made to fit the rules of other modules, it may be treated differently — every such difference named openly as an exception (D-356).
 - **Read rules** likewise live in modules; the read and write gates enforce them (D-25).
 
 ### Read permissions

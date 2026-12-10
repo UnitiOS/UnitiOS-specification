@@ -155,14 +155,14 @@ The factor 3 is coarse — fair for writing and light reads, perhaps tight for h
 
 | # | Path | Failed if | Reopened first | If still failing |
 |---|---|---|---|---|
-| 1 | **Correctness** | **One** result differs from the reference calculator or a conformance case | The finalist is dropped at once | — |
+| 1 | **Correctness** | **One** result differs from the reference calculator or a conformance case | The stack measured is dropped at once, for the written fallback (D-125, D-356) | — |
 | 2 | **Writing** | p99 > 1 second, or throughput below about 55 actions a second (the base peak) | **The order:** how much must be one at a time, the grain of the read set, the queue for hot items (D-48, D-97) | The form of the storage of truth |
 | 3 | **Kept values not keeping up** | Updating the values read by the write gate takes most of the time of writing | Which values are kept, and how they are updated — by a difference or computed again (D-106) | Those values computed when needed. **Not reopened:** the write gate judging with a value behind |
 | 4 | **Light or medium reads**, work lists and searches *(D-119)* | Light > 250 ms, or medium, a page of a work list, or a search > 1.5 seconds | The form of derived storage | The form of the storage of truth — never its meaning |
 | 5 | **Heavy reads** | The insurer's valuation > 4 hours, or Nusantara's report > 60 seconds | The analytical copy (a columnar form), and who computes — the evaluator in memory, or rules translated for the database | How far evaluation is incremental |
 | 6 | **Reading rights in two layers** | Checking rights adds more than 50% to the cost of a read or a report | First, keeping per reader the verdicts of rules that read only the reader (D-185; [C12](3-components/c12-read-gate.md#speed)); then the second layer, checked per cell (D-107) | How the compiler marks what a formula may read |
 | 7 | **Followers of the stream** | At the base load, the lag keeps growing and never catches up | How the evaluator and the doors out follow the stream (D-109) | The kernel's door for the stream of changes (D-48) |
-| 8 | **Migration** | Nusantara below 40 actions a second, or one insurer wave not done in two weekends | The steps of migration — cheap to change, still an assumption (D-53) | The bulk mode of the write gate |
+| 8 | **Migration** | Nusantara below 40 actions a second, or one insurer wave not done in two weekends | The steps of migration — cheap to change, still an assumption (D-53) | The bulk mode of the evaluator, its door 10 (D-356) |
 | 9 | **Many organisations** | An idle organisation holds memory, waking takes > 30 seconds, or a noisy neighbour breaks another's targets | How kernels are mapped to machines (physical) | **Never:** one organisation = one kernel, logically (D-38) |
 | 10 | **Rebuilding derived storage** | Nusantara > 3 hours, or the insurer > 3 days | The form of derived storage | Derived storage backed up too: "can be dropped" weakens to "can be dropped, at a cost" |
 
@@ -176,7 +176,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 
 *(D-292, D-293)* Root question: **when building shows that the specification is wrong, silent, or that a matter left to implementation is ready, how does the specification change — so that code and specification never part, no coding agent decides in silence, and Fareza decides only what is his?**
 
-**The paths** (D-292; see also [§4](4-cross-cutting.md#code-of-others--libraries) and [`CLAUDE.md`](../CLAUDE.md) §8):
+**The paths** (D-292; see also [§4](4-cross-cutting.md#code-of-others--libraries)):
 
 | What is found | Its path |
 |---|---|
@@ -188,7 +188,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 | **An update of a library** | Looked at, the conformance suite passed (D-222) — by a separate session of an agent, its report attached to the request to merge (D-329; [operations](#operations)) |
 
 - **Every piece of work names the part of the specification it implements**; work that names none is parked.
-- **Who decides is the line of [`CLAUDE.md`](../CLAUDE.md) §8, item 15**, unchanged: Claude, as keeper of the specification, decides what follows from it and what is small, recorded in full and marked; Fareza what is his.
+- **Who decides** *(D-356: the line of the specification's own rules of work, stated here so that the coding agents have it)*: **the keeper of the specification decides** what follows directly from the specification or the standard, an established pattern applied to a new case, small details cheap to change, and stale text — each recorded in full, with an ID, marked "decided by Claude". **Fareza decides** scope; direction and principles; what is kept for ever and costly to reverse — the shape of facts, addresses, promises of compatibility; security, privacy and law; a choice that trades one value for another; a change to a decision he took; and **whatever the keeper is unsure of, or where the sources conflict**.
 
 **Three choices** (D-293):
 
