@@ -4,7 +4,7 @@
 
 ## The stack of v1
 
-*(D-113)* **Five items of technology** — the language, the storage, how the API and MCP are produced, language-model access, and tooling — make *(D-151)* **the stack of v1**, decided by analysis on the results of the prototype of the joint session on storage and speed ([C1 closing](../spec/3-components/c1-kernel/06-closing.md#closing)).
+*(D-113)* **Five items of technology** — the language, the storage, how the API and MCP are produced, language-model access, and tooling — make *(D-151)* **the stack of v1**, decided by analysis on the results of the prototype of the joint session on storage and speed ([its closing](components/c1-kernel.md#the-joint-session-on-storage-and-speed--its-closing)).
 
 | Item | Decided |
 |---|---|
@@ -53,7 +53,7 @@ Every component is designed, and none asks for what the stack cannot give: the d
 | A lesson of the PoC: two judges end in disagreement (D-52). In prototype 2 (PoC P2), a second gate and a parallel linter failed; discipline 1, no construct without its runner, is also from PoC P2 | Prototype 2 | [C2 disciplines](../spec/3-components/c2-model-store/01-concept.md#disciplines) 1 and 2 (D-52); [C2 layers](../spec/3-components/c2-model-store/02-shape.md#layers-and-boundaries), point 5: one compiler; [C3](../spec/3-components/c3-evaluator.md#concept-and-boundaries), discipline 1; [C3, knowing what changed](../spec/3-components/c3-evaluator.md#knowing-what-changed): no change tracker apart |
 | One more move at freezing is the cost of drafts kept apart, where the PoC kept drafts and versions in one folder | The PoC | [C2 layers](../spec/3-components/c2-model-store/02-shape.md#layers-and-boundaries), point 3: drafts in C10's workspace |
 | Agents writing raw files failed in the PoC; the judge is the same either way | The PoC | [C2 module text](../spec/3-components/c2-model-store/02-shape.md#module-text): agents write through closed steps; [C6, building through the Studio](../spec/3-components/c6-doors-in.md#building-through-the-studio), point 3: draft operations only |
-| The PoC had 121 refusal codes | The PoC | [C2 compiler](../spec/3-components/c2-model-store/02-shape.md#compiler), stage 3: every hole reported at once, as data |
+| The PoC had 121 refusal codes | The PoC | [C2 compiler](../spec/3-components/c2-model-store/02-shape.md#compiler): every hole reported at once, as data; its stage 3, the checks, in [the compiler inside](components/c2-model-store.md#the-compiler-inside) |
 | A small compiler is tested in the prototype of the joint session on storage and speed, in three tiers (D-133; [its result](../test/Q-15-compiler/README.md#result)). Measured numbers of the load map come from the small compiler of the joint session | The joint session on storage and speed | [C2 compiler](../spec/3-components/c2-model-store/02-shape.md#compiler) (D-127); [C2 load map](../spec/3-components/c2-model-store/13-closing.md#load-map) |
 | What the PoC leaves is taken up (D-156): the file store became the module store (D-62); the seal, the fingerprint and the freeze record, signed by the home (D-218); the transcript, evidence that may be attached (D-62); the computed catalog, the compiled model (D-63); the health report, the health measures (D-166) | The PoC | [C2 closing](../spec/3-components/c2-model-store/13-closing.md#closing) |
 | The PoC's diagnoses of graph health become content | The PoC | [C2 rules](../spec/3-components/c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints), point 6: the meta view |

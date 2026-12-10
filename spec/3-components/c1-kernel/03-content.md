@@ -47,9 +47,9 @@
 
 - **The system's additions are parts of the action, not facts about it.** On behalf of, the reference to the proof of approval, the agent task, the request key, and the attachments are provenance, not claims about the world, and C4 needs them while checking. *Cost:* a system that follows only the standard may not read them after an export. The standard has no form for facts about facts yet (`form/01` §8, question 3). Candidate for the standard: CF-10.
 - **New entity identifiers** may be made by the writer (random, so that sending again gives the same identifier and a writer may work offline) or by the door, which turns temporary names such as "c1" into identifiers. C4 checks that the identifier of a new entity has never been used (FACT-5).
-- **Order number and recorded time are both kept, both given by C4.** The standard allows actions with the same recorded time but needs a definite order; the order number gives it. A higher number never has an earlier time.
+- **Order number and recorded time are both kept, both given by C4.** The standard allows actions with the same recorded time but needs a definite order; the order number gives it. A higher number never has an earlier time. *D-364:* the first action of a kernel takes order number 1.
 - **An example kernel accepts recorded times stated by its module's examples**, as the conformance examples do; main and test kernels never do (D-40, FACT-15). It also accepts the **actor** and the **approver** as an example states them, with no proof of approval, so that the standard's examples pass (D-88). Its starting facts are loaded unchecked (PROOF-30), and FACT-19 – FACT-21 are checked only for examples in the system's structured form (D-99). They are loaded at its birth as **one action per recorded time, in the order of their recorded times**, so that the order never goes back (D-108). The actor is only a name there — no approver is required by kind of actor, and no fence of agents applies (D-95; conformance 13).
-- **The organisation's default time zone** (VALUE-10) is recorded in the birth action (D-41).
+- **The organisation's default time zone** (VALUE-10) is recorded in the birth action (D-41) — *D-364:* and written into the kernel's register, so that the kernel reads it without the model ([relation to the model](#relation-to-the-model)).
 
 ### Fact kinds, values, and entities
 
@@ -71,8 +71,9 @@
 **Entities.**
 
 - An identifier is random, unique in the whole world, permanent, and meaningless (FACT-5). Codes such as a customer number are properties (FACT-6).
+- *D-369:* **Identifiers are written as UUID version 4** — 128 random bits. Version 4, since an identifier carries no time (FACT-5: meaningless). **A file's fingerprint is SHA-256**, as a module's fingerprint is ([the format](../c2-model-store/12-module-text-format.md#one-writing-and-the-fingerprint)). Both are seen from outside; both may change until the format of the data is frozen (D-317).
 - **An entity exists from its type fact on** (FACT-7). C4 makes sure the first action of every new entity carries its type fact.
-- **The kernel enforces no uniqueness except its own identifiers.** "An invoice number may not repeat" is a rule of a module, checked by C4; otherwise the kernel would start to understand the business.
+- **The kernel enforces no uniqueness except its own identifiers** — *D-370:* those of actions, facts, and entities (FACT-5), and the order numbers; a request key is unique per actor, through the kernel's index (D-97). "An invoice number may not repeat" is a rule of a module, checked by C4; otherwise the kernel would start to understand the business.
 - **A hole: correcting a type.** A type is a fact and can be corrected, but the standard does not say what happens to facts whose properties apply only to the old type. Safe rule for v1: a correction of a type is accepted only if it leaves no fact whose property does not apply to the new type; such facts must be retracted in the same action. Checked by C4. Candidate for the standard: CF-11. The check also covers **references from other entities** (D-56) — a correction is accepted only if no fact of another entity refers to this one through a property that requires the old type, unless that fact is retracted or corrected in the same action. C4 finds them through door 10. **Retracting a type** (D-96) is accepted only if no reference to the entity and no other fact of it stays in force ([C4](../c4-write-gate.md#special-actions)).
 
 ### Reading at two times
@@ -83,7 +84,7 @@
 |---|---|
 | "The one recorded last" (step 3, same valid time) | Decided by the **order number**, never by the recorded time, which two actions may share |
 | *R* | A time (for people and auditors) or an **order number** (exact, for projections and for following changes, C3, D-109) |
-| *T* | A date or an instant. A date read at an instant starts at the beginning of that day in the organisation's default time zone (VALUE-10) |
+| *T* | A date or an instant. A date read at an instant starts at the beginning of that day in the organisation's default time zone (VALUE-10) — *D-364:* read from the kernel's register |
 | One value or many | From the kernel's register (D-46) |
 | Redaction | Minimal redaction is in v1 (D-55): a redacted value is returned as "redacted" while its fact stays in force (step 4) — *D-231:* **at every *R***, also one before the redaction (FACT-25 first; [§4](../../4-cross-cutting.md#closing-of-part-c)) |
 
@@ -97,8 +98,9 @@
 
 - **The kernel names the model but never reads it.** Property addresses, versions used, choice addresses, and the concept address of a type fact are **opaque labels** to the kernel: stored and compared as they are, never opened. Checking against the model is C4's.
 - **A register of the number of values** (one or many) per property address is kept inside the kernel. It is **written by the installation path** (C10) when a module version is installed, for every property address it brings, and never changes, because changing the number of values requires a new address (`form/04` §2.9). The asker of reading at two times (D-45) does not bring it, so it cannot bring it wrongly. It passes the test of D-37: the same for every organisation, and structure, not business meaning.
+- *D-364:* **The default time zone is kept in the same register**, by the same pattern, so that "a date read at an instant" (D-45) needs no model. It is written through door 9: **at birth, by C10** — for a main kernel the zone given at founding (D-41), for an example kernel the example's `zone` ([C2](../c2-model-store/11-base-modules.md#base-modules-the-application-and-the-birth-package)) — and **at its correction, by C4**, when it records the correction action of System, allowed only while no fact has a date as its valid time (D-41, D-54). Door 13 answers it.
 - **Version used** is filled in by C4 from the installation in force at the action's place in the order (D-23), so actions before a cut get the old version and those after it the new one.
-- **Installations are ordinary facts** in the main kernel: about the organisation itself, with a property such as "application installed", read at two times like any other fact.
+- **Installations are ordinary facts** in the main kernel: about the organisation itself, with a property such as "application installed", read at two times like any other fact. *D-364:* in an example kernel, which has no organisation (D-99), they are about **an entity standing for the kernel**, made by the bare birth for that alone and holding nothing else.
 - **Base modules.** The mechanisms rest on a small set of base modules, owned in Community OS (by an owner account of their own, D-84). The configuration layer also holds mandatory quality rules, the meta vocabulary, and two modules of the standard (units and parties), and System holds the organisation's own concept, agents, outside systems, tasks, and four generic kinds of action, "correct a value" and "retract a value" among them (D-85, D-159); beside them "merge entities" (D-96) — see [C2](../c2-model-store/11-base-modules.md#base-modules-the-application-and-the-birth-package):
 
 | Base module | Holds | Used by |

@@ -10,7 +10,7 @@
 
 *(D-111)* **Three layers, with no compromise between them.** The **logical layer** — facts with two times, actions, the kernel's doors — follows the needs of the system, people, and agents. **The storage of truth** follows the machine, within the limits of safety and lasting: facts only added, and that enforced; redaction of a value (D-55); export and relocation that can be verified (D-58); lasting for decades and easy to move, with as little reliance on outside systems as possible. **Derived storage** follows the machine alone, and can be dropped and rebuilt. **Three needs of access**, served apart: appending to the log; transactional reading, never behind for the write gate; analytical reading, which may be behind if the answer is marked (D-102).
 
-*(D-121)* **The data model and the format of the truth, the journal, are the system's own**, simple and documented to last; the export of the journal is the export of the truth (D-117). Everything else sits behind the kernel's doors, and can change without changing them.
+*(D-121)* **The data model and the format of the truth, the journal, are the system's own**, simple and documented to last; the export of the journal, with its value store, is the export of the truth (D-117, D-370). Everything else sits behind the kernel's doors, and can change without changing them.
 
 *(D-117)* **The layers of storage** (path 8). The journal is the truth; derived storage holds the facts rearranged, written alongside.
 

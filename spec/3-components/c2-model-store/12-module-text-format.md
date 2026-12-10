@@ -26,7 +26,7 @@
 | 6 | **The document keeps what the author wrote, and looks nothing up.** A short name stays a short name; "facts as in" stays a reference. One exception: the value of a fact in an example names its kind | A translator that judges meaning before the fingerprint is taken: a second compiler |
 | 7 | **Well formed is not complete.** A half-done draft is a well-formed document; completeness is checked by the compiler | Writing tools that cannot save a draft |
 | 8 | **Keys are plain ASCII; text is in the Unicode normal form NFC.** A key written twice is refused | Two texts that look the same with two fingerprints |
-| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written`, `late` in an example, `when_new`, `about`, `closes`, `named_only`, `visible`, `direct`, `used_by_people`, `propose`, `proposal` appear only as `true`; the mode of a part, the way a reaction is late, the change "direct", and a scale of 1 appear only when not the usual one. Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
+| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written`, `late` in an example, `when_new`, `about`, `closes`, `named_only`, `visible`, `direct`, `used_by_people`, `propose`, `proposal` — *D-370:* and `published`, `guidance_only`, `formatted` — appear only as `true`; the mode of a part, the way a reaction is late, the change "direct", and a scale of 1 appear only when not the usual one. Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
 
 ### The document
 
@@ -39,7 +39,7 @@
 | `content` | The cards, by name. Every card names its `form` | `{"Rental": {"form": "concept"}}` |
 | `applies_to` | By concept, then by property; `required` where it is | `{"Rental": {"item": {"required": true}}}` |
 
-Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`, `reaction`, `outgoing_mapping`, `incoming_mapping`, `read_rule`, `agent_workflow`, *D-231:* `hold`, *D-236:* `reading` (D-198); the extensions of the rule language, each a form of its own: `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices`.
+Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`, `reaction`, `outgoing_mapping`, `incoming_mapping`, `read_rule`, `agent_workflow`, *D-231:* `hold`, *D-236:* `reading` (D-198); the extensions of the rule language, each a form of its own: `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices`; *D-370:* the forms of presentation (D-287): `view`, `view_extension`, `clause`, `formatted`, `clauses`, and *D-289:* `title` ([the sources of the form versions](#the-sources-of-the-form-versions)).
 
 **A form used is a form stated.** A document that holds a card of a form, "applies to", the mark for settings, an example that names a kind of action, an example of the kind `react`, an example of a message, an example of the kind `sees`, a message with closed parts, or an example of the kind `agent`, without stating that form, is refused. So is a form or a version the reader does not know: it is never guessed.
 
@@ -368,7 +368,7 @@ An example of the kind `call` — decided as "a call → the facts recorded" ([e
 
 Budi is on both lists, so no fact is recorded about Budi: a member since 2020 stays a member since 2020.
 
-Whole documents: [`samples/system/`](../../conformance/module-text/system/demo.team@v1.json).
+Whole documents: [`conformance/module-text/system/`](../../conformance/module-text/system/demo.team@v1.json).
 
 #### The extensions of the rule language
 
@@ -1267,8 +1267,8 @@ Every item and part may carry **`name`** (its address in the view, never used ag
 | `module.2` | No JSON number and no `null`, anywhere | [Principles](#principles), 2 |
 | `module.3` | `forms` is present, and every form the document uses is stated in it | [The document](#the-document) |
 | `module.4` | A form, or a version of a form, the reader does not know is refused, never guessed | [The document](#the-document) |
-| `module.5` | A mark that is "no", or a usual case, is not written — `false` written for a mark of principle 9 is refused | [Principles](#principles), 9 |
-| `module.6` | The module's own chain of dependencies holds no two versions of one module — *D-268:* a view module's `uses` excepted | [Module header](05-rules-and-examples.md) |
+| `module.5` | A mark that is "no", or a usual case, is not written — `false` written for a mark of principle 9 is refused — *D-370:* `published` and `guidance_only` among them | [Principles](#principles), 9 |
+| `module.6` | The module's own chain of dependencies holds no two versions of one module — *D-268:* a view module's `uses` excepted | [Module header](05-rules-and-examples.md#the-module-as-a-whole-and-its-examples) |
 | `formula.1` | A name in a formula, after a dot, of a record part, and in "applies to" is written as the notation writes a name; a local name in small letters, digits, and underscores; neither a word of the notation nor the name of an operation | [Formulas](#formulas); appendix A §2.5, §2.7 |
 | `formula.2` | The parts of a record have different names | [Formulas](#formulas); CF-40 |
 | `formula.3` | A unit has a code above the line | [Formulas](#formulas); appendix A §2.4 |

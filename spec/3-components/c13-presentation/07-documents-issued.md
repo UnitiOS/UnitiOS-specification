@@ -27,7 +27,7 @@
 
 - **So:** what leaves is guarded by the read rules of **the one it goes to**. A letter to a customer holds only what that customer may see.
 - **A consequence** (D-262): **a clause of a private module cited in a letter must be opened to the recipient by a read rule** — the policy wording to its holders —, or the letter is refused, naming the clause. *D-298:* the opening is a read rule over the meta view whose condition relates the reader to the wording — "the reader holds a policy on this wording" ([C2 read rules](../c2-model-store/09-read-rules.md#read-rules), point 7).
-- *D-291, D-298:* **the decision "issue" stays recorded, and its result is "not issued"**, naming the parts closed, never their values (D-279) — as a message out not sent ([§2](../../2-architecture.md#main-paths), path 8; [C11](../c11-doors-out.md)).
+- *D-291, D-298:* **the decision "issue" stays recorded, and its result is "not issued"** — *D-368:* the code `not_issued` ([§4](../../4-cross-cutting.md#the-catalogue-of-codes)) —, naming the parts closed, never their values (D-279) — as a message out not sent ([§2](../../2-architecture.md#main-paths), path 8; [C11](../c11-doors-out.md)).
 - *D-291:* **the fields of prose reach readers only through the document issued**, whose text and file are marked personal (D-275, D-277).
 - *Not chosen:* always the issuer — simpler, but the issuer's rights would decide what an outsider receives, and the read gate would no longer guard what leaves; the issuer and the recipient both — the strictest, but a clerk could not issue a patient their own lab result the clerk may not see, which is lawful work.
 

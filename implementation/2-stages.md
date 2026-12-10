@@ -17,9 +17,9 @@
 | **2** | **Understand, Answer & Explain** | Calculation rules and constraints at all three levels and beyond; traces and explanations; free questions and their limit of cost; yes/no questions; kept values ([C3](../spec/3-components/c3-evaluator.md)); read rules in full, both layers ([C12](../spec/3-components/c12-read-gate.md)) | **The standard's conformance at all three levels** ([§1](../spec/1-scope.md#when-v1-is-done), criterion 1); every answer carries its trace, or a reason for what cannot be computed |
 | **3** | **Act** | Approval later and in advance (approval at once is already in stage 1, D-341); one confirmation for a list (D-280); proposals; agents and workflows at the gate; special actions ([C4](../spec/3-components/c4-write-gate.md)); "my list"; the confirmation page for a list (D-280) ([C7](../spec/3-components/c7-identity.md#a-persons-own-door)) | An agent writes through the gate with an approver; a proposal ends in an approval |
 | **4** | **Notice** | Reactions and the clock; gathering and waking agents ([C5](../spec/3-components/c5-reactions-and-clock.md)); the doors out, HTTP and e-mail, delivering once ([C11](../spec/3-components/c11-doors-out.md)); messages from outside ([C6](../spec/3-components/c6-doors-in.md#messages-from-outside)) | Reactions fire from data and from time (criterion 4); a proposal → an approval → a reaction that continues the work; delivering once holds through a crash |
-| **5** | **Learn and build** | The module lifecycle in full — drafts, freezing, quality, installing with its reports, packages, signatures ([C10](../spec/3-components/c10-module-lifecycle.md)); certificates of name and statements of recovery (D-312, D-319); the Studio; the learning loop; the door to fetch a package; **what the Studio's own views need of view modules** (D-354) — each layer only as far as its capability needs (D-322); the rest of view modules stays in stage 7 | Criterion 6; an agent drafts through the Studio, a person freezes, and the change takes effect only then; a package moves between installations, checked offline |
+| **5** | **Learn and build** | The module lifecycle in full — drafts, freezing, quality, installing with its reports, packages, signatures ([C10](../spec/3-components/c10-module-lifecycle.md)); *D-364:* test kernels; certificates of name and statements of recovery (D-312, D-319); the Studio; the learning loop; the door to fetch a package; **what the Studio's own views need of view modules** (D-354) — each layer only as far as its capability needs (D-322); the rest of view modules stays in stage 7 | Criterion 6; an agent drafts through the Studio, a person freezes, and the change takes effect only then; a package moves between installations, checked offline |
 | **6** | **Anticipate** | A future *T*; scenario kernels; what-if; a preview with a chosen module set ([C3](../spec/3-components/c3-evaluator.md#anticipating-and-testing), [C1](../spec/3-components/c1-kernel/02-boundaries-and-life-cycle.md#kinds-of-kernel)) | Scenarios never mix with real facts |
-| **7** | **Presentation and documents** | View modules and extensions; formatted text; clauses and pointers; documents issued as PDF/A; evidence; preferences and locked signals; the design system in full; MCP Apps ([C13](../spec/3-components/c13-presentation/README.md), [C14](../spec/3-components/c14-web-shell.md)) | **Criteria 9 and 10:** the organisation's work done through the shell; a document issued and produced again exactly |
+| **7** | **Presentation and documents** | View modules and extensions; formatted text; clauses and pointers; documents issued as PDF/A; evidence; preferences and the locked signals not built in stage 1 — *D-370:* stage 1 builds those the generated base shows, "closed to you", "cannot be computed", the control of time, the card's own label (D-249, D-266); the design system in full; MCP Apps ([C13](../spec/3-components/c13-presentation/README.md), [C14](../spec/3-components/c14-web-shell.md)) | **Criteria 9 and 10:** the organisation's work done through the shell; a document issued and produced again exactly |
 | **8** | **Hardening and freezing** | The tests of reliability; the load test at Nusantara's size and the targets of D-243; many organisations on one server; export and relocation verified; erasure and retention; observability ([C1](../spec/3-components/c1-kernel/05-physical-form.md), [§4](../spec/4-cross-cutting.md)); **the outside agent's test in full** (D-326) | **The gates of D-317 pass → the format frozen**; the outside agent's test passes (D-327) **→ the core of v1 done** |
 
 **In every stage:**
@@ -35,18 +35,18 @@
 
 ### What stage 1 takes from later stages
 
-*(D-350)* **Stage 1 builds a thin part of some components before their own stage**, because the birth package already holds formulas — the constraint that one administrator always remains, the rights, the default read rules, the generated lists — and because the write gate and the read gate read the time from the clock. Each part is only what stage 1's capability needs; the rest stays in its stage.
+*(D-350)* **Stage 1 builds a thin part of some components before their own stage**, because the birth package already holds formulas — the constraint that one administrator always remains, the rights, the default read rules, *D-370:* the generated base's lists and the default navigation — and because the write gate and the read gate read the time from the clock. Each part is only what stage 1's capability needs; the rest stays in its stage.
 
 | Component | Built in stage 1, ahead of its own stage | Why |
 |---|---|---|
-| [C3](../spec/3-components/c3-evaluator.md) | Doors 1, 3, 4, 6, 11 and 14; the rule language as far as the birth package's constraints, rights, default read rules and generated lists need; reading the meta view | The birth package's formulas; identity's acts (D-344); conformance |
+| [C3](../spec/3-components/c3-evaluator.md) | Doors 1, 3, 4, 6, 11 and 14; the rule language as far as the birth package's constraints, rights, default read rules, *D-370:* the generated base's lists and the default navigation need; reading the meta view | The birth package's formulas; identity's acts (D-344); conformance |
 | [C4](../spec/3-components/c4-write-gate.md) | A proposal approved at once on the confirmation page (approval later and in advance stays in stage 3); the birth action and the actions of an example kernel (D-41, D-88); "check only", its limit of rate in stage 3 | Founding; D-341; conformance |
 | [C5](../spec/3-components/c5-reactions-and-clock.md) | Its door crate with **the instant of each kernel's one clock** — its door 1 ([C5](../spec/3-components/c5-reactions-and-clock.md#its-doors)) — the real clock for main and test kernels, the clock set by the steps for example kernels (D-88, D-188); the ticks, reactions and gathering stay in stage 4 | The write gate's recorded time; the read gate's time of reading |
-| [C10](../spec/3-components/c10-module-lifecycle.md) | The set resolver; planning a kernel's birth; the birth package brought into the local store — shipped inside the signed release and trusted by its signature until stage 5; the bare birth of an example kernel | D-322; founding; conformance |
+| [C10](../spec/3-components/c10-module-lifecycle.md) | The set resolver; planning a kernel's birth; the birth package brought into the local store — shipped inside the signed release and trusted by its signature until stage 5; the bare birth of an example kernel. *D-364 – D-366:* the birth of a kernel for main and example kernels, preparing an example's kernel, and the runner of examples by the route of each kind built so far ([C10](../spec/3-components/c10-module-lifecycle.md#its-doors), doors 2 – 4); the birth package stored through the graph's door 49 | D-322; founding; conformance |
 | [C12](../spec/3-components/c12-read-gate.md) | Rules over recorded values; the floor; the record of releases of personal values, written before the answer leaves | Every release of a personal value is recorded (D-179) |
 | [C2](../spec/3-components/c2-model-store/README.md) | The meta view of a set | The default read rules and the navigation read the model |
 
-**Conformance in stage 1** is driven by a harness in CI: for each example, the module lifecycle makes a bare example kernel and the evaluator's door 6 runs it ([the system's suites](../spec/conformance/README.md)); the standard's cases enter through the translator from its notation (D-127, D-135). The harness drives the runner of examples of [C10](../spec/3-components/c10-module-lifecycle.md#freezing) in stage 1 (D-350, D-355).
+**Conformance in stage 1** is driven by a harness in CI: for each example, the module lifecycle makes a bare example kernel and *D-365:* **its runner of examples runs it, through the door of each kind** ([C10](../spec/3-components/c10-module-lifecycle.md#its-doors), door 4; [the system's suites](../spec/conformance/README.md)) — in stage 1 the evaluator's door 6 for compute, accept, and reject; the standard's cases enter through the translator from its notation (D-127, D-135) — *D-370:* **a build tool, never product code**, read by CI from the repository of the specification at its locked version, as the conformance cases are (D-334; [C2 — for building](components/c2-model-store.md#the-compiler-inside)). The harness drives the runner of examples of [C10](../spec/3-components/c10-module-lifecycle.md#freezing) in stage 1 (D-350, D-355).
 
 ### The conformance suites by stage
 
@@ -54,13 +54,15 @@ The system's suites ([`spec/conformance/`](../spec/conformance/README.md), D-351
 
 | Folder | First built in stage | Its debt brought in line by stage |
 |---|---|---|
-| `module-text/` | 1 | — |
+| `module-text/` | 1 — reading, there and back, and the fingerprint; its example of calculation from 2 | — |
 | `module-text/system/` | 1 | — |
 | `module-text/rules/` | 2 | — |
-| `module-text/read/` | 1, in full by 2 | 1 |
+| `module-text/read/` | 1, in full by 2 — its outgoing mappings and examples `message_out` from 4 | 1 |
 | `module-text/workflows/` | 3 | 3 |
 | `module-text/reactions/` | 4 | 4 |
 | `module-text/mappings/` | 4 | 4 |
+
+*D-370:* **a document's examples run from the stage that builds their kind** ([C10](../spec/3-components/c10-module-lifecycle.md#its-doors), door 4): the outgoing mappings and the examples `message_out` in `read/demo.clinic` and `read/nusantara.pricing` from stage 4. In stage 1, `module-text/` means reading, there and back, and the fingerprint ([the shape](../spec/3-components/c2-model-store/02-shape.md#module-text), guard 4); its calculation example runs from stage 2.
 
 ### The order of preparing
 
@@ -128,7 +130,7 @@ The system's suites ([`spec/conformance/`](../spec/conformance/README.md), D-351
 5. **The content addresses it relies on** (D-84), as few as possible.
 6. **Its reach outside the process:** files, tables of storage, the network.
 
-*(D-352)* **The doors a component offers are written as a numbered table in its build sheet** — each door with its callers, what is given and what is answered, and the stage that first builds it — as the kernel, the graph and the evaluator do. A door that another component's text calls is listed by its owner. *Why:* in the tests of readiness, the seams were where agents most had to guess. *Not chosen:* the agents of each stage writing them into the manifests — two agents could give one door two shapes.
+*(D-352)* **The doors a component offers are written as a numbered table** — *D-361, D-367:* **in the component's specification, "Its doors"**, each door with its callers, what is given and what is answered; **the stage that first builds each door in its build sheet**, "When each door is first built" — for every component, the write gate, the doors in, and the module lifecycle among them. A door that another component's text calls is listed by its owner. *Why:* in the tests of readiness, the seams were where agents most had to guess. *Not chosen:* the agents of each stage writing them into the manifests — two agents could give one door two shapes.
 
 The exact format of the file is decided at implementation, stage 1 ([its list](#matters-decided-at-implementation)).
 
@@ -149,7 +151,7 @@ The checker is **a build tool, not part of the running system**: it compares com
 
 ## Matters decided at implementation
 
-**Some matters get a surer answer from a prototype or a measure than on paper** — numbers, the visual design and interaction, the exact writing of a form whose principle is fixed, heuristics. The specification lists them as [not fixed by it](../spec/6-targets-and-conformance.md#not-fixed-by-this-specification). **They are decided at implementation, never left to a coding agent:** each is recorded as a decision, through [change control](3-testing.md#change-control). **Their list, kept here until each is decided** — what, the evidence it needs, and the stage that takes it:
+**Some matters get a surer answer from a prototype or a measure than on paper** — numbers, the visual design and interaction, the exact writing of a form whose principle is fixed, heuristics. The specification lists them as [not fixed by it](../spec/6-targets-and-conformance.md#not-fixed-by-this-specification). **They are decided at implementation, never left to a coding agent:** each is recorded as a decision, through [change control](3-testing.md#change-control). *D-370:* **each is decided before the work of the stage that needs it starts**; a coding agent that meets one undecided stops and reports it through change control (D-292). **Their list, kept here until each is decided** — what, the evidence it needs, and the stage that takes it:
 
 | Matter | From | Evidence | Stage *(D-322)* |
 |---|---|---|---|
@@ -157,9 +159,9 @@ The checker is **a build tool, not part of the running system**: it compares com
 | The limit of size for every value of text — its number, which must fit a document's text (D-274) | [C13 text](../spec/3-components/c13-presentation/03-text.md#formatted-text) (D-259); [C13 evidence](../spec/3-components/c13-presentation/07-documents-issued.md#evidence) | A measure | 7 |
 | How an imported file is split into clauses | [C13 text](../spec/3-components/c13-presentation/03-text.md#import-and-proof) (D-264) | Tests over real policies and circulars | 7 |
 | The limit of rate of "check only" while typing; the most items in one confirmation of a list | [C13 meeting the gates](../spec/3-components/c13-presentation/08-meeting-the-gates.md#meeting-the-gates) (D-279, D-280) | A prototype and a measure | 3 |
-| The heuristics of the generated base — default order and labels | C13 part D | A prototype | 1 |
-| The targets of speed for a view | C13 part I | A measure | 8 |
-| The details of interaction and the visual design | C13 part J | A prototype, judged by the system's owner by looking | 1, then every stage |
+| The heuristics of the generated base — default order and labels | [C13 part D](../spec/3-components/c13-presentation/04-generated-base.md#the-generated-base) | A prototype | 1 |
+| The targets of speed for a view | [C13 part I](../spec/3-components/c13-presentation/09-channels.md#channels) | A measure | 8 |
+| The details of interaction and the visual design | [C13 part J](../spec/3-components/c13-presentation/10-design-system.md#the-design-system) | A prototype, judged by the system's owner by looking | 1, then every stage |
 | The waiting period before a new version of a library is taken; the life of a confirmation under WCAG's rule of timing | [Libraries](1-technology.md#libraries) (D-304); [§5 the web shell](../spec/5-technology.md#the-web-shell) (D-309) | A measure; WCAG 2.2.1 | 0; the life of a confirmation, 3 |
 | Making the build reproducible, so that a release is built twice with equal fingerprints | [Keys and releases](4-operations.md#keys-and-releases) (D-308) | A release built on two machines | 8 |
 | The tool for the browser's libraries — locked, copied, install scripts off | [Libraries](1-technology.md#libraries) (D-304) | The rules of D-304 met; a short check | 0 |
@@ -170,7 +172,7 @@ The checker is **a build tool, not part of the running system**: it compares com
 | How often recovery from a backup is tried again automatically | [Operations](4-operations.md#unitis-own-installations) (D-330) | A measure of the time a recovery takes | 8 |
 | The life of an invitation; the life of a person's token, and logging out; how the wait after a failed passkey grows (D-343) | [C7](../spec/3-components/c7-identity.md) | A prototype; the advice of WebAuthn and OAuth | 1 |
 | The longest and the default life of a chat task with no workflow (D-343) | [C7](../spec/3-components/c7-identity.md#agents-and-outside-systems), point 1 | A prototype | 1 |
-| The content of the base modules — the parts of their kinds of action, identity's among them — written with the birth package; their addresses final before freezing (D-342, D-343) | [C2 base modules](../spec/3-components/c2-model-store/11-base-modules.md) | The examples of the system's forms (D-132) | 1, then as each stage needs |
+| The content of the base modules — the parts of their kinds of action, identity's among them — written with the birth package; their addresses final before freezing (D-342, D-343). *D-370:* written with the birth package, **before stage 1's coding of the birth package begins**; a first content only as far as stage 1's capability needs, grown by each stage; never written by a coding agent; approved as the rules of work say (D-358) | [C2 base modules](../spec/3-components/c2-model-store/11-base-modules.md) | The examples of the system's forms (D-132) | 1, then as each stage needs |
 | The format of the signature of a release — checkable offline with a common tool | [§5 releases](../spec/5-technology.md#releases) (D-303, D-304) | The condition met; works with hardware security keys | 0 |
 | Whether a document issued must also be PDF/UA, and how, with PDF/A | [§5 documents issued](../spec/5-technology.md#documents-issued) (D-302) | What the law asks of accessible documents; what Typst supports then | 7 |
 | The shape of the operator's webhook call; how often another installation's health is watched (D-354) | [C11](../spec/3-components/c11-doors-out.md#its-doors), doors 7, 8 | — | 8 |

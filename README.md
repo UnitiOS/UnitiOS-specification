@@ -180,7 +180,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Personal data and redaction | [02](spec/3-components/c1-kernel/02-boundaries-and-life-cycle.md#personal-data-and-redaction) |
 | The parts of an action and a fact; values; entities | [03 content](spec/3-components/c1-kernel/03-content.md) |
 | Reading at two times; corrections and retractions | [03](spec/3-components/c1-kernel/03-content.md#reading-at-two-times) |
-| The kernel's doors; the order guard; finding an action by its request key | [04 doors](spec/3-components/c1-kernel/04-doors.md) |
+| The kernel's doors — 13, search, actions by actor or kind, and the kernel's state among them (D-364); the order guard; finding an action by its request key | [04 doors](spec/3-components/c1-kernel/04-doors.md) |
 | Physical form and reliability: each organisation's data kept apart, the journal, the value store, redaction, backup, upgrades, encryption, export, attachments, indexes, the needs of reading | [05 physical form](spec/3-components/c1-kernel/05-physical-form.md) |
 | Replication and the standby machine | [05](spec/3-components/c1-kernel/05-physical-form.md#replication-and-the-standby-machine) |
 | The storage chosen; the joint session on storage and speed — its three questions answered, the open risks and their triggers; the lessons behind the kernel's rules | [storage, in the guide](implementation/components/c1-kernel.md#physical-form--the-storage-chosen); [the session's closing](implementation/components/c1-kernel.md#the-joint-session-on-storage-and-speed--its-closing); [lessons](implementation/components/c1-kernel.md#lessons-behind-the-rules) |
@@ -194,7 +194,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | The graph as a whole; its parts in reading order | [C2](spec/3-components/c2-model-store/README.md) |
 | What the graph is; the boundary with the kernel; its disciplines | [01 concept](spec/3-components/c2-model-store/01-concept.md) |
 | The layers; module text; module store; compiled model; compiler | [02 shape](spec/3-components/c2-model-store/02-shape.md) |
-| The graph's doors — 48 numbered doors, door 1 the set resolver | [03 doors](spec/3-components/c2-model-store/03-doors.md) |
+| The graph's doors — 49 numbered doors, door 1 the set resolver, door 49 storing a version (D-366) | [03 doors](spec/3-components/c2-model-store/03-doors.md) |
 | Values, units, choice lists | [04](spec/3-components/c2-model-store/04-vocabulary.md#values) |
 | Concepts and properties; kinds of action; relations and bridges | [04 vocabulary](spec/3-components/c2-model-store/04-vocabulary.md) |
 | Calculation rules, constraints, extensions of the language, the meta view | [05](spec/3-components/c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints) |
@@ -207,6 +207,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Base modules, the application, the birth package | [11](spec/3-components/c2-model-store/11-base-modules.md) |
 | The module text format: its principles; the system's forms — settings, the kind of action, the extensions of the rule language, the read rule, the reaction, the mappings, the agent workflow, the hold, the forms of presentation; the checks of the format; the fingerprint | [12 format](spec/3-components/c2-model-store/12-module-text-format.md) |
 | The graph's closing; the load map; its build sheet | [13 closing](spec/3-components/c2-model-store/13-closing.md); [build sheet, in the guide](implementation/components/c2-model-store.md#build-sheet) |
+| The compiler inside — its stages, caching, and the translator (for building) | [guide](implementation/components/c2-model-store.md#the-compiler-inside) |
 | Agents reading and building the graph; the learning loop | [C6](spec/3-components/c6-doors-in.md#mcp-tools), from MCP tools to the learning loop |
 
 **The evaluator (C3)** — [file](spec/3-components/c3-evaluator.md)
@@ -228,6 +229,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 
 | Topic | Main place |
 |---|---|
+| Its doors — a numbered table (D-367) | [C4](spec/3-components/c4-write-gate.md#its-doors) |
 | What the write gate is and is not; its disciplines; where an attempt starts | [C4](spec/3-components/c4-write-gate.md#concept-and-boundaries) |
 | The stages of checking one action; what stops and what is gathered; several actions in one request | [C4](spec/3-components/c4-write-gate.md#checking-one-action) |
 | Four kinds of actor; agents acting for a person; the proof of approval; one fixed list of limits | [C4](spec/3-components/c4-write-gate.md#who-acts-and-approval) |
@@ -253,6 +255,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 
 | Topic | Main place |
 |---|---|
+| Its doors to the components inside — a numbered table (D-367) | [C6](spec/3-components/c6-doors-in.md#its-doors) |
 | What the doors in are and are not; the one edge of the network; generated or fixed doors; the closed list of refusals at the door | [C6](spec/3-components/c6-doors-in.md#concept-and-boundaries) |
 | One list of doors, two protocols; doors named by address; stability across versions; the named reading; the MCP library | [C6](spec/3-components/c6-doors-in.md#the-shape-of-the-doors) |
 | Writing in: the body of an action; several actions and request keys; the general door; files waiting; writing in a scenario | [C6](spec/3-components/c6-doors-in.md#writing-in) |
@@ -282,6 +285,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 
 | Topic | Main place |
 |---|---|
+| Its doors — a numbered table: the set resolver, the birth of a kernel, the runner of examples and the route of every kind of example (D-364, D-365, D-367) | [C10](spec/3-components/c10-module-lifecycle.md#its-doors) |
 | What the module lifecycle is and is not; its disciplines; packages from any source and the birth's installation judged here | [C10](spec/3-components/c10-module-lifecycle.md#concept-and-boundaries) |
 | The draft workspace: several drafts and their base; who may start, read, change, freeze; the closed list of draft operations | [C10](spec/3-components/c10-module-lifecycle.md#the-draft-workspace) |
 | Freezing: the stages of the freeze gate; only from a person's own door; the personal mark | [C10](spec/3-components/c10-module-lifecycle.md#freezing) |

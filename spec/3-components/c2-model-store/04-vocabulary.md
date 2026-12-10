@@ -15,7 +15,7 @@
 | Group | Part | In short | From | Where |
 |---|---|---|---|---|
 | Module | **Module header** | Module address; modules used with exact versions (CHANGE-14); versions of the forms used (D-61) | Standard, plus the form versions | [module](05-rules-and-examples.md#the-module-as-a-whole-and-its-examples) |
-| | Examples as proof | Three kinds: compute, accept, reject (`form/08`) | Standard | [module](05-rules-and-examples.md#the-module-as-a-whole-and-its-examples) |
+| | Examples as proof | Three kinds in the standard: compute, accept, reject (`form/08`); *D-370:* eleven with the system's own — `call`, `react`, `message_in`, `message_out`, `answer`, `sees`, `agent`, `shows` ([the format](12-module-text-format.md#examples)) | Standard, plus the system's kinds | [module](05-rules-and-examples.md#the-module-as-a-whole-and-its-examples) |
 | Vocabulary | Concept card | Label, definition, includes, excludes, one parent (`form/04`) | Standard | [concepts and properties](#concepts-and-properties) |
 | | Property card | Value type, number of values, quantity and direction for numbers, personal data mark; the system's mark "opened only when named" ([format](12-module-text-format.md#the-read-rule), D-181) | Standard | [concepts and properties](#concepts-and-properties) |
 | | "Applies to", and required | | Standard | [concepts and properties](#concepts-and-properties) |
@@ -88,7 +88,7 @@ Three goal questions: **held?** yes — the three gaps each have a way; **easy?*
 
 **Generic kinds of action** (D-85): a part of the type "which property", limited to settings or to any property — only in the configuration layer. Five (D-96, D-159, D-171) — "change a setting", "restore the previous value", "correct a value", "retract a value", and "merge entities" — listed in [base modules](11-base-modules.md#base-modules-the-application-and-the-birth-package); the form of a kind of action as written: [the module text format](12-module-text-format.md#the-kind-of-action) (D-161).
 
-**Repeating parts** (D-81): a part given by the caller may be a **repeating group** with parts of its own — the lines of an order — for incoming mappings and MCP tools alike.
+**Repeating parts** (D-81): a part given by the caller may be a **repeating group** with parts of its own — the lines of an order — for incoming mappings and MCP tools alike. *D-370:* written as the mark `repeats` on a part of a kind of action ([the format](12-module-text-format.md#the-kind-of-action)).
 
 Constraints that read the action may read its kind (D-89), so a status can be allowed to change only through a given kind of action.
 

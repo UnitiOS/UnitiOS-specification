@@ -12,7 +12,7 @@ Duties of the doors out decided in other files: [§2 Outgoing effects](../2-arch
 
 | The doors out do | They do not (whose it is) |
 |---|---|
-| Make every call the system makes to the outside | Receive a message from outside (C6) — *D-354:* they receive only the replies to their own calls; an answer to be recorded is carried to the doors in |
+| Make every call the system makes to the outside | Receive a message from outside (C6) — *D-354:* they receive only the replies to their own calls; an answer to be recorded is carried to the doors in — *D-367:* their door 2 ([C6](c6-doors-in.md#its-doors)) |
 | Ask the read gate for the content and the recipient of a decision, and fill the fields of the mapping | Compute the content (C3), judge what may be released (C12) |
 | Deliver, try again where it is safe, and hand the result to the write gate | Record facts (C4), decide what fires or when (C5) |
 | Use a secret for one call, and hand a woken agent its token | Keep or check credentials (C7) |
