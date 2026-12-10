@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Question** | Q-05 and Q-15 ([C1](../../spec/3-components/c1-kernel/README.md#open), [§5](../../spec/5-technology.md#open)), the session's third question (D-125): is the speed of the core reasonable against [the targets](../../spec/6-targets-and-conformance.md#targets-and-failure-criteria) — met at Nusantara's volume on this machine, and estimated for the insurer from a curve? |
-| **Serves** | The joint session on storage and speed, step 5 of its [six steps](../../spec/3-components/c1-kernel/06-closing.md#closing): parts S5 and S6 of [its plan](../../spec/3-components/c1-kernel/06-closing.md#closing), as narrowed by D-124 and D-125 (D-141) |
+| **Serves** | The joint session on storage and speed, step 5 of its [six steps](../../implementation/components/c1-kernel.md#the-joint-session-on-storage-and-speed--its-closing): parts S5 and S6 of [its plan](../../implementation/components/c1-kernel.md#the-joint-session-on-storage-and-speed--its-closing), as narrowed by D-124 and D-125 (D-141) |
 | **Time limit** | **4 working days** *(D-141; was 2)*, in six stages below. The brake falls at 6 days |
 | **Date** | Specified 20 Nov 2026; closed 24 Nov 2026 (D-145); step 6's try run and closed 24 Nov 2026 (D-147) |
 | **Failure criterion** | Below (D-141) |
@@ -39,7 +39,7 @@ The core passed in [step 4](../Q-15-core/README.md) — module → small compile
 
 ## Where it runs
 
-On the one machine of the session, on Linux in Docker, with limits on cores and memory (D-124, D-128). The version of SQLite used is stated with the result; the one named in [the facts of the products](../../spec/3-components/c1-kernel/README.md#product-facts-checked-for-part-s3-13-nov-2026) is preferred.
+On the one machine of the session, on Linux in Docker, with limits on cores and memory (D-124, D-128). The version of SQLite used is stated with the result; the one named in [the facts of the products](../../implementation/components/c1-kernel.md#product-facts-checked-for-part-s3-13-nov-2026) is preferred.
 
 ## Result
 

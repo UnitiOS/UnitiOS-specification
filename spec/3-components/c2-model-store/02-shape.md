@@ -20,9 +20,9 @@
 
 1. **Source and derived kept apart.** The graph has two sources only: **frozen versions** and **installation facts in the kernel**. The compiled model is derived: it may be dropped and rebuilt at any time and is never treated as truth, like a projection (I-A3).
 2. **C2 holds and serves; C10 changes.** C2 owns the **store of frozen versions**, **the compiler**, the compiled models, and the **doors**. C10 owns the **draft workspace** and every move: draft → frozen → installed. The kernel records which set is installed from when.
-3. **Drafts live in C10's workspace, not in C2's store**. The store holds only what never changes, so fingerprints, copies, caches, and export stay simple. C2 can still **compile a draft** — for examples before freezing, for finding holes, for a scenario using a draft (D-40, D-57), and for agents reading a draft — but never stores it as a version. *Cost:* one more move at freezing, where the PoC kept drafts and versions in one folder.
+3. **Drafts live in C10's workspace, not in C2's store**. The store holds only what never changes, so fingerprints, copies, caches, and export stay simple. C2 can still **compile a draft** — for examples before freezing, for finding holes, for a scenario using a draft (D-40, D-57), and for agents reading a draft — but never stores it as a version. *Cost:* one more move at freezing.
 4. **A double guard at freezing**, as in the kernel (D-44). **The one judge** is C10's freeze gate: completeness, examples, a person freezing. **C2's store re-checks integrity only**: the version did not exist before, its number follows the previous version, its fingerprint matches, its owner is right. A failure in the store is an **error** (a bug), never a rejection.
-5. **One compiler** for drafts, frozen versions, examples, the freeze gate, and the running system, so that no second checker can disagree (D-52; the PoC's lesson).
+5. **One compiler** for drafts, frozen versions, examples, the freeze gate, and the running system, so that no second checker can disagree (D-52).
 
 ```
 draft (C10 workspace)
@@ -43,7 +43,7 @@ Tested on five situations: authoring and freezing in Community OS; installing on
 |---|---|---|
 | **Compiler** | Reads every module, all the time | An exact structure, easy to parse, with one meaning |
 | **People** | Almost never read raw text: most authors are not programmers and work through an agent or the Studio; the person who freezes must see the content and the differences between versions | **Views**: readable cards and clear differences |
-| **Agents** | **Read** to understand the logic; **write** through closed steps (writing raw files failed in the PoC) | To read, a compact text; to write, structured commands (tool calls) |
+| **Agents** | **Read** to understand the logic; **write** through closed steps | To read, a compact text; to write, structured commands (tool calls) |
 
 1. **The stored form is a structured document, in JSON** (D-127). **Formulas are stored as a structured tree**, with the standard's notation as the default view (D-73).
 2. **Views are generated from the structure, never stored as a source**: cards and differences for people (shown by the Studio or applications through the doors); for agents, **a map and cards** (D-202, [C6](../c6-doors-in.md#the-form-of-the-model-for-agents)).
@@ -135,7 +135,7 @@ Compared with other systems (31 Oct 2026): Salesforce keeps metadata per tenant 
 |---|---|---|
 | 1. **Form readers** | One reader per form version; each translates its version into the current intermediate representation ("upgraded when read") | New readers are added; **old readers are never edited** |
 | 2. **Intermediate representation** | The meaning, in one canonical structure; **the only thing fingerprinted** | **Only grows.** The one part that is hard to change later, like the kernel's log format |
-| 3. **Checks** | Small checks, one per rule of the standard, each with its rule ID and a structured finding; **never stop at the first** — every hole is reported at once, as data (the PoC had 121 refusal codes) | Added often |
+| 3. **Checks** | Small checks, one per rule of the standard, each with its rule ID and a structured finding; **never stop at the first** — every hole is reported at once, as data | Added often |
 | 4. **Linker** | Per set: "applies to" across modules, contributions, inheritance, dependencies | Follows the standard's rules on module sets |
 | 5. **Emitters** | One per caller: C4, C3, C5, C6 (API and MCP), C7, C10, C11, C12, agents, views for people, the behaviour-change report (D-90) | **Free**: they only read the intermediate representation and never change meaning |
 
@@ -153,4 +153,4 @@ Compared with other systems (31 Oct 2026): Salesforce keeps metadata per tenant 
 
 - **The largest risk is the intermediate representation, not the compiler.** Box (c), "structure", of each form **is the design of the intermediate representation**, one form at a time — where the care goes.
 - **C3 reads the same intermediate representation** and must never interpret rules on its own (one judge, D-52); "meaning never changes silently" holds for the evaluator too.
-- *(D-127)* **The compiler is written in the language of the core** (D-126, D-151), since the evaluator reads the compiled model straight from memory, and one compiler serves everything (D-60, point 5). It is not critical in speed, so it gets no contest of languages of its own. A small compiler is tested in the prototype of the joint session on storage and speed, in three tiers (D-133; [its result](../../../test/Q-15-compiler/README.md#result)).
+- *(D-127)* **The compiler is written in the language of the core** (D-126, D-151), since the evaluator reads the compiled model straight from memory, and one compiler serves everything (D-60, point 5). It is not critical in speed, so it gets no contest of languages of its own.

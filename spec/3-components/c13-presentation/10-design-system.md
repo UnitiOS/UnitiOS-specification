@@ -1,6 +1,6 @@
 # C13 — Presentation: the design system and patterns of interaction
 
-*In short:* the closed vocabulary of components of v1 — the frame, the nine page patterns, the sections of a composed page, an input per value type, bars, lines, and one number, a viewer of files marking a place —, the locked signals always openable, WCAG 2.2 AA, and every pattern usable in a phone's browser; the visual design and the details of interaction come through a prototype.
+*In short:* the closed vocabulary of components of v1 — the frame, the nine page patterns, the sections of a composed page, an input per value type, bars, lines, and one number, a viewer of files marking a place —, the locked signals always openable, WCAG 2.2 AA, and every pattern usable in a phone's browser; the visual design and the details of interaction are left to implementation.
 
 ## Specification
 

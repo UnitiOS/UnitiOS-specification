@@ -17,7 +17,7 @@
 
 | Context | Term |
 |---|---|
-| Technical documents | **"Graph"**, as in all documents, the PoC, and the decisions |
+| Technical documents | **"Graph"**, as in all documents and the decisions |
 | Explaining the graph's role | **"The model of how the organisation works"**: its understanding and its rules |
 | Vision and market, for the whole system | **"A digital twin of the organisation"**: the graph (model) + the kernel (state and history) + the evaluator (computing any state) + scenario kernels (what if). Palantir uses the same term for its Ontology, a semantic and kinetic layer over an organisation's data; Uniti differs by its memory of testimony at two times, simulation built in, and a model that is open and assembled from community modules under an open standard |
 | The brain as a metaphor, following the anatomy map ([§2](../../2-architecture.md#anatomy-map)) | Graph = **understanding and rules**; kernel = **memory**; evaluator = **thinking and computing**; agents = **language and nerves**; doors = **senses and hands** |
@@ -73,8 +73,8 @@ Three test questions, in order:
 
 | Discipline | Meaning | From |
 |---|---|---|
-| **1. No construct without its runner** | Every form enters the graph together with the mechanism that runs it. Each of the four new forms (reactions, read rules, mappings, agent workflows) **comes with its mechanism in v1**, or is not in the graph | PoC P2 |
-| **2. One judge** | The check at freezing is the only judge. Studio, agents, and editors that want to "check first" **call the same judge**; no second checker can disagree | PoC P2: a second gate and a parallel linter failed |
+| **1. No construct without its runner** | Every form enters the graph together with the mechanism that runs it. Each of the four new forms (reactions, read rules, mappings, agent workflows) **comes with its mechanism in v1**, or is not in the graph | The system (D-52) |
+| **2. One judge** | The check at freezing is the only judge. Studio, agents, and editors that want to "check first" **call the same judge**; no second checker can disagree | The system (D-52) |
 | **3. Declarative, no code** | The graph holds no code that runs. **No form — the standard's or the system's — may run a text value as a formula or a command** (the standard's operations are closed; the four new forms must not open that door). Computation beyond the standard goes through **outside calculation**: the result enters as a fact with actor and approver (`conformance/13-outside-calculation.md`) | I-B1; the standard |
 | **4. Readable by people and machines** | Every concept has a definition, with what it includes and excludes; nothing only a machine understands | The standard (CONCEPT-1, P10) |
 | **5. A boundary both ways** | No logic in the kernel; no particular data in the graph | D-51 |

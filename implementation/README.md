@@ -63,7 +63,7 @@ For every stage, also: [§2 terms](../spec/2-architecture.md#the-systems-own-ter
 
 | File | Holds |
 |---|---|
-| [1. The inner technology](1-technology.md) | The stack of v1; what the PoC leaves; libraries and their tools; the shell's technology; the engine of documents; where v1 runs, CI, and the store of files |
+| [1. The inner technology](1-technology.md) | The stack of v1; what the PoC leaves and the lessons behind the rules; libraries and their tools; the shell's technology; the engine of documents; where v1 runs, CI, and the store of files |
 | [2. Building in stages](2-stages.md) | The stages and what stage 1 takes from later ones; the frame of implementation and the point of freezing; component manifests; the matters decided at implementation, with evidence and stage |
 | [3. Testing](3-testing.md) | The method; speed and load; how targets are measured and what follows when one fails; the outside agent's test; change control |
 | [4. Operations](4-operations.md) | Who holds the keys and how a release is made; Uniti's own installations; the second person; the maintainer's handbook |

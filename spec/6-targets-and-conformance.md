@@ -12,7 +12,7 @@
 
 - *(D-351)* **The system's own conformance suites are part of the specification**, in [`spec/conformance/`](conformance/README.md): the example documents of every system form, with the debts of each. *Why:* a sample is part of what an implementation must meet, so it belongs with the specification (D-334); a suite kept in `test/` would be out of its readers' reach. *Not chosen:* leaving them in `test/` with an exception for the agents — a second place to read, and a check's record mixed with the specification.
 - **The method of proof**, from [the module format](../test/Q-15-module-format/README.md): there and back, with the meaning and the fingerprint unchanged; every example giving the same result on the reference judge; one writing, whatever the order of keys and the spacing; and faults planted on purpose, which the proofs must catch.
-- **The reference judge** is kept from the joint session on storage and speed (D-135): where it differs from the specification, the specification wins.
+- **The reference judge** (D-135): where it differs from the specification, the specification wins.
 - **Beyond conformance, a real outside agent must do good work through v1** — [§1](1-scope.md#when-v1-is-done), criterion 8 (D-14).
 - **Speed and load are part of the mechanical tests** (D-49), against the reference loads and targets below.
 
@@ -77,7 +77,7 @@ Sources: [HCSC at a glance 2024](https://www.hcsc.com/documents/hcsc-glance_2024
 | How speed is stated | **99 of 100 requests** under the number (p99); an average hides the slow ones |
 | Reference machines | Nusantara: a small server (4 cores, 16 GB). The insurer: **one large server** (32 cores, 256 GB, fast SSD) plus one copy. Many machines only if one fails the targets — as little reliance on outside systems as possible |
 | Correct first | A result different from the reference calculator is a failure, however fast ([plan](3-components/c1-kernel/06-closing.md#closing), S4) |
-| Headroom *(D-124)* | The read gate and reactions are not measured in the prototype (their correctness is run, D-133), and both add work per read and per write: a target must be met with room to spare. **The targets for reading count as met only after the read gate's read rules are measured** (D-134), in the load test of the whole system (D-185; [C12](3-components/c12-read-gate.md#speed)) |
+| Headroom *(D-124)* | The read gate and reactions add work per read and per write: a target must be met with room to spare. **The targets for reading count as met only after the read gate's read rules are measured** (D-134), in the load test of the whole system (D-185; [C12](3-components/c12-read-gate.md#speed)) |
 
 Anchors (sources): Nielsen's limits — 0.1 second feels instant, 1 second keeps the flow of thought, 10 seconds holds attention — so if a person may wait 1 second, the core gets about 200 ms; CAQH CORE allows a real-time check of cover 20 seconds for the round trip, with 4 seconds or less per hop recommended — the tight targets come from people, not partners; the median monthly close takes about 6 calendar days (APQC, 2017) — the system must not be what slows it.
 

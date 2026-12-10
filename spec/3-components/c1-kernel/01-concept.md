@@ -17,8 +17,6 @@ Purpose:
 3. **One form for every module** — modules from many authors combine.
 4. **Safe ground for AI** — AI may help manage meaning, but never owns a number or the history; every number can be computed again without AI.
 
-From the first kernel design (`../../../../archived/06-SPEK-KERNEL.md` §1–2), confirmed against the standard and the system design on 28 Oct 2026.
-
 ### What may enter
 
 *(D-33)* Three test questions, each with its own job:
@@ -62,7 +60,7 @@ Only when questions 1 and 2 are both yes is something testimony. Question 1 alon
 
 ### Machine data
 
-*(D-36)* Not in v1. Machine data is testimony at machine pace (the standard allows a device as source, `form/01` §2.4). When it is needed, an **observation store** is added as part of the kernel's family, with lighter guarantees and the same entity identifiers as its link, as in the first design (`../../../../archived/07-LAPISAN-DAN-BI.md` §3). I-B1 (content only in the graph and the kernel) stays true, because that store is part of the kernel.
+*(D-36)* Not in v1. Machine data is testimony at machine pace (the standard allows a device as source, `form/01` §2.4). When it is needed, an **observation store** is added as part of the kernel's family, with lighter guarantees and the same entity identifiers as its link. I-B1 (content only in the graph and the kernel) stays true, because that store is part of the kernel.
 
 ### A small kernel
 

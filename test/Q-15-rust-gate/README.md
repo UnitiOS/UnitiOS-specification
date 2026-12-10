@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Question** | Q-15, language and stack ([§5](../../spec/5-technology.md#open)): can the core be written in Rust — fast enough, lean enough, and built smoothly by coding agents? |
-| **Serves** | The joint session on storage and speed, step 1 of its [six steps](../../spec/3-components/c1-kernel/06-closing.md#closing) (D-125, D-126) |
+| **Serves** | The joint session on storage and speed, step 1 of its [six steps](../../implementation/components/c1-kernel.md#the-joint-session-on-storage-and-speed--its-closing) (D-125, D-126) |
 | **Time limit** | 1 working day; the brake falls at 1.5 days |
 | **Date** | Specified 13 Nov 2026. Run 13 Nov 2026 |
 | **Failure criterion** | Any threshold below missed, or not built and passing within the time limit |

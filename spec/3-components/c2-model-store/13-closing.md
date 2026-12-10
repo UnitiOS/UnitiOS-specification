@@ -8,11 +8,11 @@
 
 ### Closing
 
-*(D-171)* A light closing, with no blind paper test: the graph had paper tests A and B (D-78, D-89), and its texts were traced blind in the paper test across the main paths (D-158) and in the closing of the module lifecycle (D-169). A consistency check of every part file against the later decisions; the gaps it found — where the local store lives, two points of the format, the mark "at most one contribution" among the mandatory checks, and a proposal keeping its proposed facts as facts of their properties (found by the write gate's test, D-98, case 6) — are decided in the sections above and in [the module text format](12-module-text-format.md), marked D-171. The module text is written in JSON (D-127). What the PoC leaves is taken up (D-156): the file store became the module store (D-62); the seal, the fingerprint and the freeze record, signed by the home (D-218); the transcript, evidence that may be attached (D-62); the computed catalog, the compiled model (D-63); the health report, the health measures (D-166).
+*(D-171)* A light closing, with no blind paper test: the graph had paper tests A and B (D-78, D-89), and its texts were traced blind in the paper test across the main paths (D-158) and in the closing of the module lifecycle (D-169). A consistency check of every part file against the later decisions; the gaps it found — where the local store lives, two points of the format, the mark "at most one contribution" among the mandatory checks, and a proposal keeping its proposed facts as facts of their properties (found by the write gate's test, D-98, case 6) — are decided in the sections above and in [the module text format](12-module-text-format.md), marked D-171. The module text is written in JSON (D-127).
 
 ### Load map
 
-*(D-171)* The load map ([testing](../../../implementation/3-testing.md#speed-and-load), D-49): the graph's operations, how often they run, the size of their data, and which are expensive. Measured numbers come from the small compiler of the joint session ([its result](../../../test/Q-15-compiler/README.md#result)).
+*(D-171)* The load map ([testing](../../../implementation/3-testing.md#speed-and-load), D-49): the graph's operations, how often they run, the size of their data, and which are expensive.
 
 | Operation | How often | Size | Expensive? |
 |---|---|---|---|

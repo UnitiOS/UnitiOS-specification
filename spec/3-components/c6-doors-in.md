@@ -355,7 +355,7 @@ The vocabulary of the meta view (D-183): [C2 rules](c2-model-store/05-rules-and-
 
 1. **The Studio's agent is an ordinary agent workflow of the Studio module.** Its "may do" names draft operations, its "may see" the meta view of drafts and sets, and its brief holds the procedure. An organisation may write a building workflow of its own. No special mechanism: limits, rights, and rejection records apply as to any workflow.
 2. **A draft is read in the same form as an installed set: a map and cards**, with its holes. **Every finding of the compiler on a draft goes back in words an agent can act on** — not only a formula's errors ([the form of the model for agents](#the-form-of-the-model-for-agents), point 3).
-3. **An agent never sends a whole module text; it uses draft operations only.** A person, such as a developer, may still send a module document through the floor. *Why:* agents writing raw files failed in the PoC; the judge is the same either way.
+3. **An agent never sends a whole module text; it uses draft operations only.** A person, such as a developer, may still send a module document through the floor. *Why:* the judge is the same either way.
 4. **The Studio's brief holds guidance, not rules:** an order of work it suggests; and **the definition of a measure is chosen by a person** — the agent offers the choices and writes the one chosen into the card's definition. What guards is still the one judge, and a person confirming the expected results.
 
 **Traced on case 5 of the seven:** an insurer's agent builds "claim ratio".
@@ -432,9 +432,8 @@ Where duties of the doors in were decided outside this file. Not new decisions.
 
 The agent runs outside v1 (D-08); these notes inform the doors (C6) and identity and access (C7). Not decided.
 
-- **From the PoC:** a builder agent put together modules from business language; a separate accountant agent worked out the expected numbers without seeing the model; a person approved every step. Realistic sessions were more honest than scripted evals. Prototype 1 had an MCP connector with 11 tools for outside AI (tag `p1-final`), not carried over to P2.
 - **What MCP allows** (checked on 26 Oct 2026 against the MCP specification, SEP-2260): a server cannot start an agent session on its own; requests from a server to a client (sampling, elicitation) may only be sent inside a request the client started. So v1 cannot wake an outside agent through MCP; it can only call out (for example to a webhook or a scheduled task of the agent platform), after which the agent connects to v1's MCP. Asking a person for input in the middle of a session (elicitation) is possible while the session runs; support in clients is uneven.
-- **Safeguard** (proposal, not decided): the independent check (the PoC's accountant) runs as a separate session with narrower read permissions — for example, it may not read the draft it checks. It can be written as an ordinary workflow with a narrower "may see" ([building through the Studio](#building-through-the-studio), point 1); nothing decided requires it (D-207).
+- **Safeguard** (proposal, not decided): the independent check — an [independent session](../2-architecture.md#the-systems-own-terms) — runs as a separate session with narrower read permissions — for example, it may not read the draft it checks. It can be written as an ordinary workflow with a narrower "may see" ([building through the Studio](#building-through-the-studio), point 1); nothing decided requires it (D-207).
 - **Possibility map — what the standard gives agents** (not a decision):
 
 | In the standard | What agents can do because of it |

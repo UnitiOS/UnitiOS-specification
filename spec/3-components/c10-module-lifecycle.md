@@ -82,7 +82,7 @@ Duties of the module lifecycle decided in other files: [§2 Module lifecycle](..
 
 | Stage | Content | From |
 |---|---|---|
-| **0. Admission** | The person holds "may freeze" and belongs to the module's owner account; at the module's home; the draft's base is the latest version; the draft is not empty | D-62, D-164; the PoC |
+| **0. Admission** | The person holds "may freeze" and belongs to the module's owner account; at the module's home; the draft's base is the latest version; the draft is not empty | D-62, D-164 |
 | **1. Compiling** | No holes: every check of the forms at freezing — properties, rules, kinds of action (generic kinds only in the configuration layer), settings, reactions, mappings, read rules, workflows; *D-231:* holds for a duty of law ([the format](c2-model-store/12-module-text-format.md#the-hold-for-a-duty-of-law)) | D-68 – D-85 |
 | **2. Against the previous version** | Addresses never disappear (CHANGE-6); no change of meaning at an address (CHANGE-7); the kind of change computed, not stated (CHANGE-5); configuration modules only grow (D-84); widening of authority marked (D-80 – D-83) | The standard; D-84 |
 | **3. Per module set** | One version per module (CHANGE-16, D-77); no withdrawn version added or installed again (CHANGE-11) — one already installed may be kept (D-169; below); no cycle of reactions (D-80); every mapping and workflow a consequence names is found in the set (D-161); a property marked "at most one contribution" has at most one (D-166); *D-197:* no two incoming mappings of one sender can fit one message ([C6](c6-doors-in.md#messages-from-outside)). *D-268:* **a view module's checks of installation and its examples `shows` run against the set**, a break refused naming the part ([C13](c13-presentation/05-composition-and-life-cycle.md#composition-and-life-cycle)). For an application: it holds every configuration module and changes no computed result (D-87); no module used by recorded facts removed (CHANGE-17, D-169) | The standard; D-77 – D-87 |
@@ -117,7 +117,7 @@ Duties of the module lifecycle decided in other files: [§2 Module lifecycle](..
 
 *(D-166)* Root question: **how do we know a graph is good, and who says so when it is not?** This part is also **the graph's part E** (D-91).
 
-**Kept:** examples are proof, contract, and teaching material (D-77; `form/08` §2.7); the mandatory quality rules apart from the Studio's advice, both inside the one judge (D-86); an agent never proves itself (D-77); the map of coverage through the meta view (D-73, D-77). **Lesson of the PoC:** its health report meant something only when read against one installed set, its readers included mechanisms, not only rules, and over a month of data **it found no wrong number** — people found them (`PoC/DESIGN_NOTES.md` §8.4; `PoC/archived/COMPOSITION_EXPERIMENT.md`).
+**Kept:** examples are proof, contract, and teaching material (D-77; `form/08` §2.7); the mandatory quality rules apart from the Studio's advice, both inside the one judge (D-86); an agent never proves itself (D-77); the map of coverage through the meta view (D-73, D-77).
 
 1. **Three layers of quality:**
 
@@ -128,24 +128,24 @@ Duties of the module lifecycle decided in other files: [§2 Module lifecycle](..
 | **Health** — the graph in use | Measures read **against one installed set and its facts**; content in the Studio, over the meta view and the kernel together (D-73; C3, two sources in one formula), never code; the kernel's numbers per property given in the meta view (D-203) | **Never** |
 
    **The correctness of numbers comes only from examples** — a module's examples, and the organisation's acceptance tests (D-77). Health shows only what is dead or lagging; it does not promise to find a wrong number.
-2. **The health measures of v1** — the PoC's six, adapted, and five of the system's own. Content of the Studio, so the list grows without a new version of the system:
+2. **The health measures of v1** — twelve. Content of the Studio, so the list grows without a new version of the system:
 
-| Measure | Meaning in the system | From the PoC |
-|---|---|---|
-| **Never filled, never read** | A property no fact fills and no rule or mechanism reads — a problem | Dead term, split in two |
-| **Filled, not read by rules** | Information only: a date or a label is read by people (in the PoC this list grew too long to use) | Dead term, split in two |
-| **Never filled** | A property no fact ever fills | Empty column |
-| **Empty concept** | A concept with no entity in the kernel | Empty class |
-| **Not written by any kind of action** | A concept or property that no kind of action of the set writes | Replaces the unfilled role |
-| **Lagging version** | A newer version exists, or the version used is deprecated or withdrawn | Lagging pin |
-| **Installed, not recording** | A module still installed whose properties no new fact uses within the window the measure states (D-169). Replaces the orphaned fact, **which cannot happen**: a module whose facts exist is never uninstalled | Replaces the orphaned fact |
-| **A reaction not computable** | A reaction whose condition is not computable for some entity | New |
-| **A rule with no example** | The map of coverage (D-77) | New |
-| **A concept open to no one** | No read rule opens it (D-82) | New |
-| **Closed because a rule cannot tell** *(D-182)* | The values and entities closed because the condition of a closing is not computable or empty — for readers it was not written about too ([C12](c12-read-gate.md#how-it-judges)) | New |
-| **A read rule no example sees** *(D-181)* | Dropped from the set, no example fails: a dead rule, such as one opening a property to readers for whom its concept is not open ([format](c2-model-store/12-module-text-format.md#the-read-rule)) | New |
+| Measure | Meaning in the system |
+|---|---|
+| **Never filled, never read** | A property no fact fills and no rule or mechanism reads — a problem |
+| **Filled, not read by rules** | Information only: a date or a label is read by people |
+| **Never filled** | A property no fact ever fills |
+| **Empty concept** | A concept with no entity in the kernel |
+| **Not written by any kind of action** | A concept or property that no kind of action of the set writes |
+| **Lagging version** | A newer version exists, or the version used is deprecated or withdrawn |
+| **Installed, not recording** | A module still installed whose properties no new fact uses within the window the measure states (D-169). Replaces the orphaned fact, **which cannot happen**: a module whose facts exist is never uninstalled |
+| **A reaction not computable** | A reaction whose condition is not computable for some entity |
+| **A rule with no example** | The map of coverage (D-77) |
+| **A concept open to no one** | No read rule opens it (D-82) |
+| **Closed because a rule cannot tell** *(D-182)* | The values and entities closed because the condition of a closing is not computable or empty — for readers it was not written about too ([C12](c12-read-gate.md#how-it-judges)) |
+| **A read rule no example sees** *(D-181)* | Dropped from the set, no example fails: a dead rule, such as one opening a property to readers for whom its concept is not open ([format](c2-model-store/12-module-text-format.md#the-read-rule)) |
 
-3. **Who confirms an expected result.** For every example, **who confirmed its expected result** is noted: a person, or **an independent session that does not see the rule** (as the PoC's "accountant"). *(D-169)* It is noted in **the freeze record**, not in the module text, which keeps what its author wrote (D-61); a confirmation is accepted only from a door the person uses directly, as freezing (D-165). **Freezing is refused** while any active example has an expected result written by an agent alone (stage 5, D-165). Without this, one agent could write a rule and its proof.
+3. **Who confirms an expected result.** For every example, **who confirmed its expected result** is noted: a person, or **an independent session that does not see the rule**. *(D-169)* It is noted in **the freeze record**, not in the module text, which keeps what its author wrote (D-61); a confirmation is accepted only from a door the person uses directly, as freezing (D-165). **Freezing is refused** while any active example has an expected result written by an agent alone (stage 5, D-165). Without this, one agent could write a rule and its proof.
 4. **A slot: "at most one contribution"** — an **extension of the system** (`form/06` §2.11 has no such mark). An open computed property may carry the mark **at most one contribution**; a module set with two contributors to such a property is **refused at freezing** (stage 3, D-165), naming both modules — counted by the compiler's linking per set, reported at stage 3 (D-169). With it, a replaceable part — a tax computed by one of several modules — is written safely, and two installed together never count twice. **A tool authors may use, not a rule on how modules are cut**: how modules are cut, and where they leave seams, is for their authors and the community. As closing an open property is refused (`form/06` §2.11), adding the mark to an open property in a later version is refused at stage 2; removing it is allowed; so a slot on an existing open property is a new property carrying the mark (D-169). Proved by examples, then proposed to the standard (CF-44).
 
 **Tested on six cases:**

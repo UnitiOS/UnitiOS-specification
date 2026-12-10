@@ -12,7 +12,7 @@ Tools used by several checks of [the joint session on storage and speed](../READ
 | [`insurer/generate.py`](insurer/generate.py) — the generator | One file of actions from a fixed seed, every action a call of a kind of action: a migration of the policies' full history, then live days at the mix of the reference loads, backdated corrections 2%; hard cases marked. The same bytes on every run. *Stage 5.4:* `--corrections`, per mille of a day's plain work — 21 (the default, 2% of all actions), 5 (0.5%), 114 (10%); the default's output unchanged, byte for byte | Stage 5.2 |
 | [`insurer/check.py`](insurer/check.py) — the generator's judge | Every call fits the model, names entities that exist, and keeps the valid times of the rules; the mix follows the knobs. Four faults planted in the generator (`GEN_FAULT`), every one caught | Stage 5.2 |
 
-Rust, on Linux in Docker. SQLite 3.54.1, bundled by `rusqlite` 0.43.0 — the version of [the facts of the products](../../spec/3-components/c1-kernel/README.md#product-facts-checked-for-part-s3-13-nov-2026).
+Rust, on Linux in Docker. SQLite 3.54.1, bundled by `rusqlite` 0.43.0 — the version of [the facts of the products](../../implementation/components/c1-kernel.md#product-facts-checked-for-part-s3-13-nov-2026).
 
 ## How to run
 

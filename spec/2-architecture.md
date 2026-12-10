@@ -105,7 +105,7 @@ The terms the system adds, each with one sentence taken from the specification a
 | Term | Meaning | Defined in |
 |---|---|---|
 | **Runner of examples** | The module lifecycle's runner of a module's examples — compute, accept, and reject through the evaluator, `react` through reactions and clock, `shows` through presentation, `sees` through the read gate — at freezing, and when the system's conformance suites run ([§6](6-targets-and-conformance.md#conformance)) | [C10 freezing](3-components/c10-module-lifecycle.md#freezing) |
-| **Independent session** | A session that confirms an expected result of an example without seeing the rule, as the PoC's "accountant"; the freeze record notes whether a person or such a session confirmed | [C10 quality](3-components/c10-module-lifecycle.md#quality), point 3 |
+| **Independent session** | A session that confirms an expected result of an example without seeing the rule; the freeze record notes whether a person or such a session confirmed | [C10 quality](3-components/c10-module-lifecycle.md#quality), point 3 |
 
 **The shell**
 
@@ -127,7 +127,7 @@ The terms the system adds, each with one sentence taken from the specification a
 
 | ID | Invariant | Source |
 |---|---|---|
-| I-A1 | **Keep, extend, propose** — for the whole system (D-59, D-74). **Keep:** every result the standard defines stays identical. **Extend:** where the standard is silent, has a hole, or limits what the system needs, the system adds its own forms and operations — versioned, proved by examples, **tested to the same bar as the standard's forms** (D-132), within the system's principles (no code, as little reliance on outside systems as possible). **Propose:** what proves itself goes to the standard's v0.2. Outside the standard's scope, the choice is the system's ([CLAUDE.md](../CLAUDE.md) §2) | [decision 0001](../../uniti-standard/decisions/0001-standard-first.md), [0052](../../uniti-standard/decisions/0052-quick-test-then-lock.md), [0059](../../uniti-standard/decisions/0059-compatibility-promise.md) |
+| I-A1 | **Keep, extend, propose** — for the whole system (D-59, D-74). **Keep:** every result the standard defines stays identical. **Extend:** where the standard is silent, has a hole, or limits what the system needs, the system adds its own forms and operations — versioned, proved by examples, **tested to the same bar as the standard's forms** (D-132), within the system's principles (no code, as little reliance on outside systems as possible). **Propose:** what proves itself goes to the standard's v0.2. Outside the standard's scope, the choice is the system's | [decision 0001](../../uniti-standard/decisions/0001-standard-first.md), [0052](../../uniti-standard/decisions/0052-quick-test-then-lock.md), [0059](../../uniti-standard/decisions/0059-compatibility-promise.md) |
 | I-A2 | Facts are only added. A recorded fact is never changed or deleted | FACT-3 |
 | I-A3 | A computed value is never recorded as a fact. It may be stored as a projection, which is disposable; when a projection differs from a recalculation from the facts, the recalculation wins | FACT-4, CALC-5, CALC-45..47 |
 | I-A4 | The same facts, module set, parameters, *T*, and *R* always give the same result | CALC-14 |
@@ -372,7 +372,7 @@ Installation in three phases:
 - **The person who installs a version gives the advance approval for every effect of the reactions in that version**, while it is installed. *(D-167)* Per module version: a module not changed by an installation keeps the approval of the person who installed its version; installing only from a door a person uses directly, freezing the application and installing it one confirmation ([C10](3-components/c10-module-lifecycle.md#installing)). Before installing, the system **must** show the behaviour-change report and the list of all outgoing effects the version can send, with reactions that record facts automatically and incoming mappings shown apart (D-80, D-81) (the standard only says SHOULD, PROOF-23).
 - **Freezing refuses a module whose properties do not each state whether their value is personal data** (CONCEPT-20), so that personal values can be protected later ([C1](3-components/c1-kernel/02-boundaries-and-life-cycle.md#personal-data-and-redaction), D-42). A package frozen at another home is not judged again; a property with no mark in it is treated as personal ([C10](3-components/c10-module-lifecycle.md#freezing), D-165).
 - **Chained installs:** C10 computes the install plan — every version that must change with it. If a module of another author has no matching version yet, the install is refused, naming that module (`form/07` §2.5, CHANGE-16), and the plan shows the newest set that can be installed now (D-167).
-- Recording installations as facts with two times answers which rules applied at a past time, as known then: an open question of the standard (`form/06` §8, question 8). The PoC did the same (`PoC/README.md` §1.4). Candidate: CF-08.
+- Recording installations as facts with two times answers which rules applied at a past time, as known then: an open question of the standard (`form/06` §8, question 8). Candidate: CF-08.
 
 *(D-24)* **Mechanism now, governance later.**
 
@@ -670,9 +670,9 @@ At the centre is the **graph**: the place where all of an organisation's logic, 
 
 Six beliefs behind this picture:
 
-1. The standard lets the graph hold the scale and complexity of a real organisation. In the PoC, the graph broke when modules were combined; the form of the standard fixes the causes. → C2
+1. The standard lets the graph hold the scale and complexity of a real organisation. → C2
 2. The graph is the centre of agent reasoning, and agents must be able to navigate it easily, quickly, and efficiently. → C2, [Agents](#agents)
-3. The graph is also the system's logic, packaged as an API and MCP generated from the graph — not the PoC's raw generator and compiler. → C6
+3. The graph is also the system's logic, packaged as an API and MCP generated from the graph. → C6
 4. The kernel keeps its principles; its scale and performance are solved with technology. → C1
 5. The graph can state reactions ("when X happens, do Y"), and the system can run them without the kernel knowing what is in the graph. → C5
 6. *(D-286)* **One language binds everything: meaning, from the standard.** "Sales" means one thing to people, agents, views, data, and the store. **The graph is the picture of the system**, a network of meaning; **the kernel a store bound by meaning**, its form and technology free; **the core is cold code — it knows the grammar of the standard, never its vocabulary**: what a property or a calculation rule is, never what "sales" is. **Forms and technology may change; meaning stays — the conformance tests are its guard**: the code may be rewritten whole, and while every test passes, meaning has not changed. **The standard is the backbone**, maturing as the system's extensions — made in its style, proved by examples — flow back to it. People and agents see almost the same: **the same meaning; access and form differ on purpose**. → all
@@ -695,4 +695,4 @@ Background to [component declarations](#component-declarations) (D-10, D-323 –
 
 - The system is made of clear components: one job, one owner, a declared boundary.
 - The structure of the code should be turnable into a graph shown in Community OS, so that the map of the system is **derived from the system itself**, not drawn by hand. One practical coding standard for all contributors.
-- From *Community OS MVP: Direction and Plan*: the map must be derived from its sources, never drawn by hand. An experiment on the PoC code showed that reading the code alone gives a wrong map; components must **declare** their connections (*component manifest*, *declared doors*), and those declarations must be checked automatically.
+- From *Community OS MVP: Direction and Plan*: the map must be derived from its sources, never drawn by hand. Reading the code alone gives a wrong map; components must **declare** their connections (*component manifest*, *declared doors*), and those declarations must be checked automatically.

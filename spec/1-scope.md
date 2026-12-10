@@ -163,8 +163,8 @@ No open question.
 
 **The direction.**
 
-- The new system is **not a revision of the PoC**. It is built from the Uniti Standard.
-- **Its intelligence is designed from the start**, following the AI-native principle. In the PoC, agents were like an added component, even though many foundation decisions were made with agents in mind; the final layer and its impact were never visible because the agents were never the focus.
+- The new system is **built from the Uniti Standard**.
+- **Its intelligence is designed from the start**, following the AI-native principle.
 
 **The capability ladder** (deck *Anatomy of an Intelligent System*, p. 8): Remember → Understand → Answer & Explain → Notice → Anticipate → Act & Learn. What the standard gives agents at each step is in the [possibility map](3-components/c6-doors-in.md#agents-from-the-architecture-discussion).
 

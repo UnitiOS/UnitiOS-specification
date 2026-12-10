@@ -27,9 +27,19 @@
 
 *From the Notes of [the evaluator](../../spec/3-components/c3-evaluator.md):* for the joint session on storage and speed.
 
-**Left for implementation** when the joint session closed ([C1 closing](../../spec/3-components/c1-kernel/06-closing.md#closing), D-155); its plan: [C1, plan of the joint session](../../spec/3-components/c1-kernel/06-closing.md#closing) (D-111).
+**Left for implementation** when the joint session closed ([C1 closing](c1-kernel.md#the-joint-session-on-storage-and-speed--its-closing), D-155); its plan: [C1, plan of the joint session](c1-kernel.md#the-joint-session-on-storage-and-speed--its-closing) (D-111).
 
 - **From the gate for Rust (D-129)**, measured in [the check](../../test/Q-15-rust-gate/README.md#result):
   - **A long iteration reduces its fraction once at the end, not at every step.** Compound interest over 360 steps: 18.5 – 41.1 ms reduced at every step, 0.15 – 0.33 ms reduced at the end, the same number to the last digit. CALC-19 allows any way of calculating that gives the identical result. The usual open-source library for large numbers in Rust is slow at reducing; faster ones exist but are — from memory, not checked — under the LGPL, which the licence filter (D-120) does not accept.
   - **Kept values grow in small pieces**, or in a structure that never moves what it holds. A hash map of about 30,000 values takes about 1 ms to grow, and the time rises with its size. Finding a value by key cost about 3 times the memory and 1.6 times the time of finding it by position.
 - **From part S2 (D-117), for the evaluator and C5:** when derived storage is rebuilt, **the timelines of conditions of reactions are rebuilt at the position the reaction scheduler still needs** — C5's door 2, how far it has run ([C5](../../spec/3-components/c5-reactions-and-clock.md#its-doors)) — then followed forward in order, so that no change of a condition between that position and the latest is skipped. The hypotheses of S2 that touch the evaluator — kept values in memory outside the disk transaction, computing reports in batches of entities, rules not translated into SQL, what counts as cheap — are in [C1, result of S2](../../spec/3-components/c1-kernel/05-physical-form.md#physical-form).
+
+## Background — the first design
+
+Where the evaluator's rules repeat the first design (Aug 2026, kept in `../../../archived/`), as background (D-363):
+
+| In the first design | Where the rule is now |
+|---|---|
+| "The ontology is the source, the schema is derived" and "AI never owns numbers" | [Concept](../../spec/3-components/c3-evaluator.md) — everything an organisation needs to know is derived |
+| The two ways of computing (`01-ARSITEKTUR.md` §5.5) — again, with no added mechanism | [The evaluator](../../spec/3-components/c3-evaluator.md) |
+| A log of use (`02-KERNEL-DAN-KOMPONEN.md` §5) — the system chooses | [The evaluator](../../spec/3-components/c3-evaluator.md) |

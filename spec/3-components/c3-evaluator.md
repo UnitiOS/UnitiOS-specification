@@ -8,7 +8,7 @@
 
 *(D-100)* Root question: **given what the organisation knows as of *R*, and how it works by its module set, what is true at *T*?** Reading, judging an action, reacting, and anticipating are all forms of this one question.
 
-**Why an evaluator.** The kernel keeps only testimony; a computed value is never recorded as a fact (I-A3). So everything an organisation needs to know — stock, balances, statuses, what is overdue — must be **derived**, by the meaning written in the graph, not by code, and reproducibly. The first design (Aug 2026) stated it as "the ontology is the source, the schema is derived" and "AI never owns numbers"; both prototypes derived numbers by translating the graph into SQL, so the database computed, and the graph was shaped to fit the compiler. The standard gives calculation a language of its own (`form/06`), with a meaning set by its text, not by a database.
+**Why an evaluator.** The kernel keeps only testimony; a computed value is never recorded as a fact (I-A3). So everything an organisation needs to know — stock, balances, statuses, what is overdue — must be **derived**, by the meaning written in the graph, not by code, and reproducibly. The standard gives calculation a language of its own (`form/06`), with a meaning set by its text, not by a database.
 
 **The picture:** **the standard is the language; the graph holds the rules, the logic, and how the organisation works; the kernel is the book of record; the evaluator is the one that reads the book through the rules** — the place of thinking and computing, in the brain metaphor of D-50.
 
@@ -29,7 +29,7 @@
 
 | # | Discipline | Note |
 |---|---|---|
-| 1 | **The one place where formulas run.** Other components ask; none computes on its own | A lesson of the PoC: two judges end in disagreement (D-52). C4 does not compute (D-92) |
+| 1 | **The one place where formulas run.** Other components ask; none computes on its own | Two judges end in disagreement (D-52). C4 does not compute (D-92) |
 | 2 | **Meaning only in the evaluator.** The kernel and the database only find and filter facts as written. Whatever needs a rule, a conversion of units, or a computed value is computed here | The kernel says which facts hold; the evaluator what they mean (D-37). The kernel filters only the facts in force at (*T*, *R*) and values as written — no rule, no conversion of units — and hands several properties sorted per entity; the evaluator joins and computes (D-148, D-155; [C1 door 3](c1-kernel/04-doors.md)) |
 | 3 | **Only reads.** Never records a fact; its results are not facts; a projection may be dropped at any time | I-A3; CALC-16; CALC-45..47 |
 | 4 | **Always the same.** A result depends only on the facts, the module set, parameters, *T*, and *R*. No "now", no randomness, nothing from outside, no call to an AI model | I-A4, I-A5; CALC-14, CALC-15 |
@@ -40,7 +40,7 @@
 
 **The direction of speed.** The evaluator is fast because it **keeps results ready and updates them step by step**, per action — not because of where the arithmetic runs. Computing outside the database does not make it faster by itself: data must still be brought to it. Measured at Nusantara's volume (D-147, D-148, D-150); the insurer's scale, which does not fit in memory, is an open risk measured in the load test of the whole system ([§6](../../implementation/3-testing.md#speed-and-load), D-124).
 
-*(D-148)* **Who computes: the evaluator in memory, alone.** Rules are never translated into SQL or into another engine's language, also for heavy reports: one reader of the rule language. Heavy reports read the two-range cards (D-147) and are computed by the evaluator in batches. Measured in the joint session: about 3.4 ms a policy against about 1 ms assumed (D-117), while one simple rule runs at about 9 million evaluations a second per core (D-129) — the cost lies in how the evaluator handles data, so making it faster is work for implementation. Reports asked again and again use **summaries kept ready** (D-117), the step that comes after the cards by failure criterion 5 ([§6](../6-targets-and-conformance.md#targets-and-failure-criteria)). Nusantara's heavy report keeps its target of 10 seconds; reading the cards alone took 15 – 20 seconds a time, so it is reachable only with summaries kept ready. **An open risk with a trigger:** measured again in the load test of the whole system ([testing](../../implementation/3-testing.md#speed-and-load)).
+*(D-148)* **Who computes: the evaluator in memory, alone.** Rules are never translated into SQL or into another engine's language, also for heavy reports: one reader of the rule language. Heavy reports read the two-range cards (D-147) and are computed by the evaluator in batches. Reports asked again and again use **summaries kept ready** (D-117), the step that comes after the cards by failure criterion 5 ([§6](../6-targets-and-conformance.md#targets-and-failure-criteria)). Nusantara's heavy report keeps its target of 10 seconds, reachable only with summaries kept ready. **An open risk with a trigger:** measured in the load test of the whole system ([testing](../../implementation/3-testing.md#speed-and-load)).
 
 **Free questions are in v1.** Five kinds of question, and what v1 does with each:
 
@@ -111,7 +111,7 @@ Ordinary questions and free questions run on the same machinery; they differ onl
 | Kind | How | Note |
 |---|---|---|
 | One value | The smallest formula | Exactly as the standard |
-| Lists and reports | A formula whose result is a collection | The answer is **a table**: rows, columns, and every cell may be empty or not computable with its own reason. The bridge between the prototypes' tables and the standard's values per entity |
+| Lists and reports | A formula whose result is a collection | The answer is **a table**: rows, columns, and every cell may be empty or not computable with its own reason |
 | History over a range | Recorded properties: `history`; computed values: `split` and `at` (`form/06` §2.7) | For example, stock per day in October |
 | A future *T* | *T* after *R* | The answer is marked **"based on the plans and promises recorded, not a forecast"** |
 | Inside a scenario | The point of asking names a scenario kernel | A scenario has its own installations; a draft only there (D-40, D-57) |
@@ -129,7 +129,7 @@ Ordinary questions and free questions run on the same machinery; they differ onl
 | The knowledge of then with today's rules (a restatement) | *R* = then, with the choice **"with today's rules"**, always marked |
 | A draft on real data (a preview) | A chosen module set, always marked "preview" (D-105) |
 
-These are the first design's two ways of computing again (`../../../archived/01-ARSITEKTUR.md` §5.5), with no added mechanism. **Guideline for module authors:** a rule that changes by law from a date is written as **a dated rule** ("11% before 1 January, 12% from it"), never only as a changed value in a new version — otherwise a question about December asked in February is computed with the new rate (the guideline in [the boundary with the kernel](c2-model-store/01-concept.md#the-boundary-with-the-kernel)).
+These two ways of computing need no added mechanism. **Guideline for module authors:** a rule that changes by law from a date is written as **a dated rule** ("11% before 1 January, 12% from it"), never only as a changed value in a new version — otherwise a question about December asked in February is computed with the new rate (the guideline in [the boundary with the kernel](c2-model-store/01-concept.md#the-boundary-with-the-kernel)).
 
 5. **What a question may read.** **Every value a formula reads must be readable by the asker, values used to filter included; a computed property of a module counts as one value, under its own read rule.** So "a summary open while its details are closed" (D-25) holds where the module's owner made the summary a computed property; a free question cannot make a new summary over closed details; and filtering is reading ("employees with a salary above 20 million" reveals salaries even if they are not shown). Enforced by C12, before computing (D-100), and, before anything is released, on what was really read, per cell (D-107).
 
@@ -145,7 +145,7 @@ These are the first design's two ways of computing again (`../../../archived/01-
 
 **The evaluator cannot tell the five kinds of question of D-100 apart:** it sees only formulas. Outside knowledge (kind 4) and estimates (kind 5) are recognised by the agent, at the level of language; the evaluator's one signal is "this formula names something not in the model". This keeps the evaluator small. The evaluator also **counts the shapes of free questions per period** — a formula with every fixed value taken out — for the door "repeated questions"; not facts, no personal values (D-205, [C6](c6-doors-in.md#the-learning-loop)).
 
-7. **Two sources in one formula.** A formula may read facts in the kernel and facts about modules through the meta view (D-73) together; the meta view's entities are read like any entities, and its module set follows *R*. For example, the prototype's health report: "properties with facts in the kernel that no rule in the set reads" (`PoC/DESIGN_NOTES.md` §8.4). A formula cannot count the facts of a property known only as a meta entity, so the meta view of an installed set carries, per property, how many entities hold a value and when one was last recorded, at the question's *R*, as far as the asker may see (D-203, [C2 rules](c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints)).
+7. **Two sources in one formula.** A formula may read facts in the kernel and facts about modules through the meta view (D-73) together; the meta view's entities are read like any entities, and its module set follows *R*. For example, the health measure "filled, not read by rules" ([C10 quality](c10-module-lifecycle.md#quality)): properties with facts in the kernel that no rule in the set reads. A formula cannot count the facts of a property known only as a meta entity, so the meta view of an installed set carries, per property, how many entities hold a value and when one was last recorded, at the question's *R*, as far as the asker may see (D-203, [C2 rules](c2-model-store/05-rules-and-examples.md#calculation-rules-and-constraints)).
 
 **Tested on eight cases**, chosen before the test:
 
@@ -208,7 +208,7 @@ A table has **one head** — *T*, *R*, the module set, and the kernel (D-108) �
 | Axis | Rule |
 |---|---|
 | **New facts** | What judges or acts — the write gate, reactions, read rules — **always reads the latest state**. People and agents may be served a kept result, marked "computed as of position *X*; *n* relevant new facts since" — **relevant** by the dependency index (D-73), not every new fact, or the mark would always show |
-| **The module set** | A kept result of another module set **is never served** — prototype 2's stock table that kept showing an old number, silently, after a module swap (`PoC/P2.md` §6.1) |
+| **The module set** | A kept result of another module set **is never served** |
 
 The default for people and agents: **the latest state when it is cheap; otherwise a kept result, marked**. What is cheap, and the number of "too costly", are not fixed by this specification ([§6](../6-targets-and-conformance.md#not-fixed-by-this-specification); D-91, D-155). An answer at an *R* already past is never stale (`form/06` §2.15); the exception is redaction: a kept result that used a redacted value is discarded (provisional in the standard, `form/06` §2.15; decided for the system, D-55, D-109), and a redacted value reads as "redacted" at every *R* (D-231).
 
@@ -237,7 +237,7 @@ The default for people and agents: **the latest state when it is cheap; otherwis
 
 *(D-103)* Root question: **why is this number what it is** — answered from evidence, never made up.
 
-**From the standard.** A trace is "the facts that formed it"; it does not have to be stored, but must be possible to show on request (`form/06` §2.14, CALC-44). A list of facts does not say how they were combined, so it is not yet an explanation. **From prototype 2:** no second path of computing for explaining a cell; a mismatch must show on the screen, not be hidden (`PoC/DESIGN_NOTES.md` §11).
+**From the standard.** A trace is "the facts that formed it"; it does not have to be stored, but must be possible to show on request (`form/06` §2.14, CALC-44). A list of facts does not say how they were combined, so it is not yet an explanation. **No second path of computing** for explaining a cell; a mismatch must show on the screen, not be hidden.
 
 1. **A trace is a tree that follows the formula:**
 
@@ -307,7 +307,7 @@ A mechanical explanation from the trace and the labels is always available and a
 | "Does it still hold?" | **"Cannot tell"**, never "still holds" | New |
 | A limit of a workflow or an advance approval — a fixed formula of the mechanism | **The limit counts as reached**: the action is rejected at the fences, with the reason (D-108) | New — fails safe |
 
-Without the list, a reorder reaction whose reorder point was never filled **never fires, silently** — the kind of lie of prototype 2's stale table (D-102).
+Without the list, a reorder reaction whose reorder point was never filled **never fires, silently** — the kind of lie of a stale table (D-102).
 
 2. **Before and after an action not yet recorded.** A constraint needs the value **after** an action that is not in the kernel yet. **The point of asking may carry "plus this action being checked"** — a layer over the kernel for one action, not a scenario kernel (D-101, point 1). Used **only by the write gate**, when checking and through the door "check only" ([C4](c4-write-gate.md#rejections-answers-and-doors)); only in this mode may a formula use `before_action` and `this_action` (`form/06` §2.12). Which entities and times are read is decided by the evaluator itself (D-109); the evaluator **may skip** an entity whose result is surely the same before and after (`form/06` §2.12, decision 0047) **only when the dependency index proves it** — how fast: [what is kept ready](#what-is-kept-ready).
 
@@ -366,7 +366,7 @@ Branches not taken, `let` names not used, and members not reached cannot change 
 
 **Forecasts:** an AI guesses the inputs — a sales forecast — as **estimated facts** in a scenario, with an actor and an approver (`form/06` §2.1); the evaluator computes their consequences exactly, such as the cash needed. *Anticipate* works **without an AI owning a number** (D-32).
 
-2. **A preview of a draft on real data** — prototype 2's most important property: real numbers change while a rule is typed; "a graph is not verified by reading it, but by running it" (`PoC/DESIGN_NOTES.md` §8.3). **The point of asking may name "a chosen module set"** holding drafts, and the answer is marked **"preview"**. **No scenario kernel is needed**, since no fact is added — fast enough for a loop while typing. A marked exception to one module set per *R* (D-101, point 4), like "with today's rules". **A draft with holes** is previewed where the compiler accepts it; a value whose formula has a hole is "not answered", naming the hole (the graph's door 44) (D-108).
+2. **A preview of a draft on real data:** real numbers change while a rule is typed; a graph is verified by running it, not by reading it. **The point of asking may name "a chosen module set"** holding drafts, and the answer is marked **"preview"**. **No scenario kernel is needed**, since no fact is added — fast enough for a loop while typing. A marked exception to one module set per *R* (D-101, point 4), like "with today's rules". **A draft with holes** is previewed where the compiler accepts it; a value whose formula has a hole is "not answered", naming the hole (the graph's door 44) (D-108).
 
 | Fence | Why |
 |---|---|
@@ -398,9 +398,9 @@ Branches not taken, `let` names not used, and members not reached cannot change 
 
 ### What is kept ready
 
-*(D-106)* Root question: **how to answer fast without ever answering differently** from computing from the facts? The evaluator is a long-lived process per organisation, its kept values in memory with a limit, on disk past it (D-150), with snapshots for sleep and recovery (D-155); numbers, where values are stored, and technology belong to the joint session on storage and speed (D-91).
+*(D-106)* Root question: **how to answer fast without ever answering differently** from computing from the facts? The evaluator is a long-lived process per organisation, its kept values in memory with a limit, on disk past it (D-150), with snapshots for sleep and recovery (D-155); numbers, where values are stored, and technology are left to implementation (D-91, D-155).
 
-**From the standard.** A kept value may be discarded and rebuilt at any time; if it differs from a calculation from the facts, the facts win (CALC-46); it names the last fact taken into account (CALC-45); any way of computing is allowed if the result is exactly the same (CALC-19). **Lessons:** prototype 1 was fast but fragile, on hints to the database's planner; prototype 2's stale table was silent (`PoC/P2.md` §6.1); the reactions paper test found that the cost is **one evaluation**, not the number of reactions — a dependency index plus step-by-step updates ([paper test](../../appendix/reactions-paper-test.md) §4).
+**From the standard.** A kept value may be discarded and rebuilt at any time; if it differs from a calculation from the facts, the facts win (CALC-46); it names the last fact taken into account (CALC-45); any way of computing is allowed if the result is exactly the same (CALC-19). **From the reactions paper test:** the cost is **one evaluation**, not the number of reactions — a dependency index plus step-by-step updates ([paper test](../../appendix/reactions-paper-test.md) §4).
 
 1. **What is kept:**
 
@@ -420,7 +420,7 @@ Branches not taken, `let` names not used, and members not reached cannot change 
 |---|---|
 | Values read by what judges or acts — constraints, reactions, read rules | **Always kept** |
 | A hint from the module's author ("often used") | Advice |
-| A log of use (the first design, `../../../archived/02-KERNEL-DAN-KOMPONEN.md` §5) | The system chooses |
+| A log of use | The system chooses |
 | A named reading marked "work list" | **A ready list, always kept** (D-198, [C6](c6-doors-in.md#reading-out)) |
 | The organisation | May pin: administrators, from a person's own door (D-198) |
 
@@ -584,7 +584,7 @@ Door 9 is withdrawn: the evaluator follows the kernel's stream itself, redaction
 
 *(D-109)* Root question: **when does an answer change, and who must know?**
 
-**Why the change tracker is withdrawn.** Knowing what a change affects is the other side of knowing what a formula reads, and only the component that runs formulas knows what a formula really read — as the engine of a spreadsheet knows which cells to compute again. C9 owned nothing of its own: the dependencies of the model are the graph's (D-73, D-78); what a computation really read (D-97, D-107), the bound of "when may this change" (D-104), and updating kept values (D-106) are the evaluator's. A tracker apart would either run formulas, against discipline 1, or read dependencies roughly from the structure — a second judge of what was read, the lesson of the prototypes (D-52). Its six users were a count of callers, not a duty of its own. So **C9 is withdrawn**, its ID not reused, and its duty is the evaluator's (D-20). By the same reasoning, **detecting when the condition of a reaction changes** is the evaluator's, not C5's: a condition is a formula, and its value is kept (D-106). C5 keeps the clock and decides what fires.
+**Why the change tracker is withdrawn.** Knowing what a change affects is the other side of knowing what a formula reads, and only the component that runs formulas knows what a formula really read — as the engine of a spreadsheet knows which cells to compute again. C9 owned nothing of its own: the dependencies of the model are the graph's (D-73, D-78); what a computation really read (D-97, D-107), the bound of "when may this change" (D-104), and updating kept values (D-106) are the evaluator's. A tracker apart would either run formulas, against discipline 1, or read dependencies roughly from the structure — a second judge of what was read (D-52). Its six users were a count of callers, not a duty of its own. So **C9 is withdrawn**, its ID not reused, and its duty is the evaluator's (D-20). By the same reasoning, **detecting when the condition of a reaction changes** is the evaluator's, not C5's: a condition is a formula, and its value is kept (D-106). C5 keeps the clock and decides what fires.
 
 1. **Two axes of change.** An answer depends on *T* and *R*, so it changes in two ways:
 

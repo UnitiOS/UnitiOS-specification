@@ -30,7 +30,7 @@ No open question.
 
 ### From the architecture discussion
 
-- **What the standard improves over the PoC graph:** addresses that carry their owner, so many authors do not collide (`form/02`); concept cards with a definition, includes, and excludes (CONCEPT-1); bridges `same_as` / `broader` / `narrower` / `similar` between modules (RELATION-8..12); open computed properties and contributions, so a number can receive parts from many modules (`form/06` §2.11); a closed set of core operations plus a calculation library (`form/06` §2.5); versions that never change (CHANGE-1) and examples as proof (`form/08`).
+- **What the standard gives the graph:** addresses that carry their owner, so many authors do not collide (`form/02`); concept cards with a definition, includes, and excludes (CONCEPT-1); bridges `same_as` / `broader` / `narrower` / `similar` between modules (RELATION-8..12); open computed properties and contributions, so a number can receive parts from many modules (`form/06` §2.11); a closed set of core operations plus a calculation library (`form/06` §2.5); versions that never change (CHANGE-1) and examples as proof (`form/08`).
 - **For machines and AI:** content must be readable and checkable by humans and machines, including AI (`00-principles.md` P10).
 - **Limits of v0.1:** the standard does not govern software, storage, display, security, or access rights (`00-principles.md` §2).
 - **Model graph vs. fact data:**

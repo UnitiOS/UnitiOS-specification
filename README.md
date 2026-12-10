@@ -157,7 +157,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Topic | Main place |
 |---|---|
 | What the guide is; its terms; the stages at a glance; ways of reading per stage | [guide](implementation/README.md) |
-| The inner technology — the stack of v1, what the PoC leaves, libraries, the web shell's technology, the engine of documents, where v1 runs, CI, the store of files | [guide](implementation/1-technology.md) |
+| The inner technology — the stack of v1, what the PoC leaves and the lessons behind the rules, libraries, the web shell's technology, the engine of documents, where v1 runs, CI, the store of files | [guide](implementation/1-technology.md) |
 | The stages; what stage 1 takes from later stages; the conformance suites by stage; the order of preparing | [guide](implementation/2-stages.md#stages) |
 | The frame of implementation — two environments, four phases, the point of freezing the format of the data | [guide](implementation/2-stages.md#the-frame-of-implementation) |
 | Component manifests — one component a folder of crates with one door crate; the checker in CI | [guide](implementation/2-stages.md#component-manifests) |
@@ -181,9 +181,10 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | The parts of an action and a fact; values; entities | [03 content](spec/3-components/c1-kernel/03-content.md) |
 | Reading at two times; corrections and retractions | [03](spec/3-components/c1-kernel/03-content.md#reading-at-two-times) |
 | The kernel's doors; the order guard; finding an action by its request key | [04 doors](spec/3-components/c1-kernel/04-doors.md) |
-| Physical form and reliability: the layout per organisation, the journal, the value store, redaction, backup, upgrades, encryption, export, attachments, indexes, the needs of reading | [05 physical form](spec/3-components/c1-kernel/05-physical-form.md) |
+| Physical form and reliability: each organisation's data kept apart, the journal, the value store, redaction, backup, upgrades, encryption, export, attachments, indexes, the needs of reading | [05 physical form](spec/3-components/c1-kernel/05-physical-form.md) |
 | Replication and the standby machine | [05](spec/3-components/c1-kernel/05-physical-form.md#replication-and-the-standby-machine) |
-| The joint session on storage and speed: its three questions answered, the open risks and their triggers, the numbers left to implementation | [06 closing](spec/3-components/c1-kernel/06-closing.md#closing) |
+| The storage chosen; the joint session on storage and speed — its three questions answered, the open risks and their triggers; the lessons behind the kernel's rules | [storage, in the guide](implementation/components/c1-kernel.md#physical-form--the-storage-chosen); [the session's closing](implementation/components/c1-kernel.md#the-joint-session-on-storage-and-speed--its-closing); [lessons](implementation/components/c1-kernel.md#lessons-behind-the-rules) |
+| The numbers left open | [06 closing](spec/3-components/c1-kernel/06-closing.md#closing) |
 | The kernel's build sheet | [build sheet, in the guide](implementation/components/c1-kernel.md#build-sheet) |
 
 **The graph (C2)** — [folder](spec/3-components/c2-model-store/README.md)

@@ -55,7 +55,7 @@
 
 *(D-44)*
 
-**Fact kinds.** The six kinds of the standard (`form/01` §2.3): statement, replacement (the world changed), ending, correction (the record was wrong), retraction, and redaction (minimal in v1, D-55). Checking their rules is split, as a **double guard** like the PoC's (triggers plus revoked rights):
+**Fact kinds.** The six kinds of the standard (`form/01` §2.3): statement, replacement (the world changed), ending, correction (the record was wrong), retraction, and redaction (minimal in v1, D-55). Checking their rules is split, as a **double guard**:
 
 | | C4 write gate | C1 kernel |
 |---|---|---|
@@ -66,7 +66,7 @@
 
 - C1 checks that a value is **well formed**: a number is an exact decimal, an instant has a time zone, a reference has the form of an identifier, a choice has the form of an address.
 - C4 checks that a value **fits its property**, which needs the model: the value type (VALUE-2), the quantity and unit (VALUE-5), the direction (VALUE-18), the choice list (VALUE-14), the concept referred to (VALUE-16; checked with the structure, at the write gate's stage 4, D-99).
-- **Numbers are kept as exact decimals** (VALUE-4), unlike the PoC, which kept every value as text. C3 also computes with exact decimals.
+- **Numbers are kept as exact decimals** (VALUE-4). C3 also computes with exact decimals.
 
 **Entities.**
 
