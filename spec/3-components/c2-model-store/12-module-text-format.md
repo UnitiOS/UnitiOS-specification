@@ -1,18 +1,18 @@
 # C2 — Model store (the graph): The module text format
 
+*In short:* the JSON in which every module is written and kept — its principles, the document, values, cards, formulas, and examples, then the exact writing of each of the system's own forms, the sources of the form versions, the numbered checks of the format, and the canonical form its fingerprint is taken over.
+
 *Part of [C2 — Model store](README.md). Specification only: open questions and notes are in the README.*
 
 ## Specification
 
-*(D-152)* **The format of the module text, version 1 of its base** — decided in step 6 of the joint session on storage and speed, 24 Nov 2026. It writes down the JSON of [the module text](02-shape.md#module-text) (D-61, D-127), under its five guards. Taken unchanged from the draft of [the check of the module format](../../../test/Q-15-module-format/README.md), where it was proved with no difference over every module of the standard's cases (D-131), read by the small compiler as the standard's reader reads it (D-138), and run in the core (D-140); only its links are changed.
+*(D-152)* **The format of the module text, version 1 of its base.** It writes down the JSON of [the module text](02-shape.md#module-text) (D-61, D-127), under its five guards.
 
 | Part | Where |
 |---|---|
 | **The base** — principles, the document, values, cards, formulas, examples, one writing and the fingerprint: everything the standard's forms need | **Here** |
-| **The seven forms of the system** — the mark for settings, the kind of action, the extensions of the rule language, the reaction, the mappings, the read rule, the agent workflow | **The first three: here**, [below](#three-of-the-systems-forms), since the paper test across the main paths (D-161); **the read rule: here**, [below](#the-read-rule), with the read gate (D-181); **the reaction: here**, [below](#the-reaction), with reactions and clock (D-193); **the incoming mapping and the agent workflow: here**, [below](#the-incoming-mapping), with the doors in (D-206). **the outgoing mapping: here**, [below](#the-outgoing-mapping), with the doors out (D-214); *D-231:* **an eighth, the hold for a duty of law: here**, [below](#the-hold-for-a-duty-of-law), with personal data ([§4](../../4-cross-cutting.md#closing-of-part-c)); *D-287:* **the forms of presentation — view, view extension, clause, formatted text, the pointer to a clause: here**, [below](#the-forms-of-presentation), with C13 |
-| **Its conformance suite** | The standard's forms: the standard's conformance cases. The system's forms: the example documents of the check, entering with their forms (D-135) |
-
-Where this file and the draft differ, this file wins.
+| **The forms of the system** — the mark for settings, the kind of action, the extensions of the rule language, the read rule, the reaction, the incoming and outgoing mappings, the agent workflow, the hold for a duty of law, the forms of presentation | **Here:** [the first three](#three-of-the-systems-forms) (D-161); [the read rule](#the-read-rule) (D-181); [the reaction](#the-reaction) (D-193); [the incoming mapping](#the-incoming-mapping) and [the agent workflow](#the-agent-workflow) (D-206); [the outgoing mapping](#the-outgoing-mapping) (D-214); [the hold for a duty of law](#the-hold-for-a-duty-of-law) (D-231); [the forms of presentation](#the-forms-of-presentation) — view, view extension, clause, formatted text, the pointer to a clause (D-287) |
+| **Its conformance suite** | The standard's forms: the standard's conformance cases. The system's forms: their example documents in [the system's own conformance suites](../../conformance/README.md), each entering with its form (D-135) |
 
 ### Principles
 
@@ -23,10 +23,10 @@ Where this file and the draft differ, this file wins.
 | 3 | **A formula is a tree; the name of an operation is a plain word** (`multiply`, not `×`) | Characters that look alike: `×` and `x`, `−` and `-` |
 | 4 | **Structure, not small languages inside text.** A unit is a map of codes and powers, not `"IDR/day"` | A second grammar to read, with its own traps (`a/b·c` is read from the left) |
 | 5 | **What has no order is kept without order** — cards, "applies to", labels by language. What has an order is a list — arguments, choices, facts of an example. *D-171:* **two lists whose order means nothing are kept as written** — the bridges of a card, and the facts a call records — **an exception named openly:** two orders give two fingerprints for one meaning. Accepted, since a frozen version is written once and versions are compared by their content, never by their fingerprint | The fingerprint changing when two cards swap places |
-| 6 | **The document keeps what the author wrote, and looks nothing up.** A short name stays a short name; "facts as in" stays a reference. *(Chosen by Fareza, 14 Nov 2026.)* One exception: the value of a fact in an example names its kind | A translator that judges meaning before the fingerprint is taken: a second compiler |
+| 6 | **The document keeps what the author wrote, and looks nothing up.** A short name stays a short name; "facts as in" stays a reference. One exception: the value of a fact in an example names its kind | A translator that judges meaning before the fingerprint is taken: a second compiler |
 | 7 | **Well formed is not complete.** A half-done draft is a well-formed document; completeness is checked by the compiler | Writing tools that cannot save a draft |
 | 8 | **Keys are plain ASCII; text is in the Unicode normal form NFC.** A key written twice is refused | Two texts that look the same with two fingerprints |
-| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written`, `late` in an example, `when_new`, `about`, `closes`, `named_only`, `visible`, `direct`, `used_by_people`, `propose`, `proposal` appear only as `true`; the mode of a part, the way a reaction is late, the change "direct", and a scale of 1 appear only when not the usual one. *(Added with the system's forms.)* Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
+| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written`, `late` in an example, `when_new`, `about`, `closes`, `named_only`, `visible`, `direct`, `used_by_people`, `propose`, `proposal` appear only as `true`; the mode of a part, the way a reaction is late, the change "direct", and a scale of 1 appear only when not the usual one. Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
 
 ### The document
 
@@ -59,7 +59,7 @@ A value is an object with exactly one kind.
 | Instant | ISO 8601, to the second, always with its offset | `{"instant": "2026-10-06T09:00:00+07:00"}` |
 | In an example only: choice, entity, concept | The name as written | `{"choice": "paid"}`, `{"entity": "tent"}`, `{"concept": "Item"}` |
 
-A unit code is spelled as the standard's notation spells it, in the singular: `day`, not `d` and not `days`. *Confirmed by D-171:* the small compiler passed with it (D-138), and spelling by the code of the list of units would make the translator look the unit up, against principle 6.
+A unit code is spelled as the standard's notation spells it, in the singular: `day`, not `d` and not `days` (D-171). *Why:* spelling by the code of the list of units would make the translator look the unit up, against principle 6.
 
 ### Cards
 
@@ -68,16 +68,16 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `form` | Its own parts |
 |---|---|
 | `concept` | `parent`; the system's: *D-289:* `title` — the name of one property the same module applies to the concept ([C13](../c13-presentation/04-generated-base.md#the-generated-base)) |
-| `property` | `type` (a value type), `personal`; the system's: `named_only` ([below](#the-read-rule), D-181), `setting`, `default` ([below](../../../test/Q-15-module-format/format.md#the-mark-for-settings)), *D-198:* `searchable`, on a text only ([C6](../c6-doors-in.md#reading-out)); *D-259:* `formatted`, on a text only ([below](#formatted-text)) |
-| `choice_list` | `kind` (`open`, `closed`, `code`), `choices` (a list, in order); the system's: `ordered` ([below](../../../test/Q-15-module-format/format.md#ordered-choices)) |
+| `property` | `type` (a value type), `personal`; the system's: `named_only` ([below](#the-read-rule), D-181), `setting`, `default` ([below](#the-mark-for-settings)), *D-198:* `searchable`, on a text only ([C6](../c6-doors-in.md#reading-out)); *D-259:* `formatted`, on a text only ([below](#formatted-text)) |
+| `choice_list` | `kind` (`open`, `closed`, `code`), `choices` (a list, in order); the system's: `ordered` ([below](#ordered-choices)) |
 | `choice` | `list` — the open list of another owner it is added to |
 | `computed` | `concept`, `parameters`, `result` (a value type), `open` (*D-166:* with an optional mark **at most one contribution**), `personal`, `formula`. *(D-160)* `personal` is stated as on a property; the compiler refuses "not personal" where the formula passes a personal value on unchanged — read directly, through a branch, or joined into a text; a value worked out of many, as a sum or a count, is not personal |
 | `helper` | `concept` (if it has one), `parameters`, `result`, `formula` |
 | `constraint` | `concept`, `message` (by language), `formula` |
 | `contribution` | `to` (`concept` and `property`), `formula` |
 | `example` | See [below](#examples) |
-| `action_kind` | The system's. See [below](../../../test/Q-15-module-format/format.md#the-kind-of-action) |
-| `reaction` | The system's. See [below](../../../test/Q-15-module-format/format.md#the-reaction) |
+| `action_kind` | The system's. See [below](#the-kind-of-action) |
+| `reaction` | The system's. See [below](#the-reaction) |
 | `outgoing_mapping`, `incoming_mapping` | The system's. See [below](#the-incoming-mapping) and [below](#the-outgoing-mapping) (D-214) |
 | `read_rule` | The system's. See [below](#the-read-rule) |
 | `reading` | *D-198:* the system's — **the named reading**: `parameters`, `formula` (a collection of rows), `columns`, `order`, `work_list`; no read rule of its own. See [C6](../c6-doors-in.md#reading-out) |
@@ -87,7 +87,7 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 
 *D-262:* **every card of a rule may carry `clauses`**, a list of clause addresses ([below](#the-clause)).
 
-**The letters of a name** are the standard's, by the kind of the card (`form/02` §2.4, ADDRESS-2): a concept and a choice list start with a capital, then letters and digits; a property, a choice, a calculation rule, and an example are written in small letters, digits, and underscores, starting with a letter; a choice of a code list is its code, letters and digits. A name that breaks them is refused. *(Added 18 Nov 2026, D-137: missing from the draft, found by the small compiler.)* The names of the system's cards are not the standard's to rule; the draft sets none.
+**The letters of a name** are the standard's, by the kind of the card (`form/02` §2.4, ADDRESS-2): a concept and a choice list start with a capital, then letters and digits; a property, a choice, a calculation rule, and an example are written in small letters, digits, and underscores, starting with a letter; a choice of a code list is its code, letters and digits. A name that breaks them is refused (D-137). The names of the system's cards are not the standard's to rule; none is set for them.
 
 A **value type**: `type` — `text`, `number`, `yes_no`, `date`, `instant`, `choice`, `reference`; for a helper also `collection`, `record`, `range` —, `to` (the concept or the list), `quantity` (a map from quantity to power), `direction`, `many`.
 
@@ -100,7 +100,7 @@ Every node is an object with its `op`. A number written in a formula is never ne
 | `value` | `value` | `50,000 IDR/day`, `5%`, `"text"`, `yes`, `6 Oct 2026` |
 | `name` | `name` | A local name, a choice, or a unit — decided by the compiler |
 | `this`, `T`, `this_action`, `contributions` | — | The same words |
-| `reader`, `question_time` | — | The system's, in the condition of [a read rule](../../../test/Q-15-module-format/format.md#the-read-rule) only; `question_time` also in what [a workflow](#the-agent-workflow) may see. No notation |
+| `reader`, `question_time` | — | The system's, in the condition of [a read rule](#the-read-rule) only; `question_time` also in what [a workflow](#the-agent-workflow) may see. No notation |
 | `subject`, `subject_key` | — | The system's, in what [a workflow](#the-agent-workflow) may see only. No notation |
 | `get` | `from`, `name`, `args` (if called with arguments) | `x.s`, `x.s(…)` |
 | `call` | `name`, `args`, `named` | A core operation: `sum(k, x: x.amount)`, `split(r, step: 1 month)` |
@@ -127,7 +127,7 @@ An argument of a core operation is a node, a **binding** — `{"bind": ["x"], "b
 
 is `this.item.daily_rate × span(this.term, day)`.
 
-**The standard's rules on what is written** hold for the document as for the notation *(added 18 Nov 2026, D-137: the draft accepted about 85 documents of the corpus that the standard's reader refuses; found by the small compiler)*. Each is checked where its kind belongs (principle 7):
+**The standard's rules on what is written** hold for the document as for the notation (D-137). Each is checked where its kind belongs (principle 7):
 
 | Rule | Source | Well formed: what is written | Complete: the compiler |
 |---|---|---|---|
@@ -142,7 +142,7 @@ is `this.item.daily_rate × span(this.term, day)`.
 | A name is used once in a module: cards and the choices of its lists alike | ADDRESS-3 | ✓ | |
 | A rule has its formula; a computed rule and a helper name their result; a computed rule and a constraint name their concept; a computed rule says open or closed; a contribution names what it adds to; a choice names its list; a property has its type | appendix A §2.8, CALC-4 | | ✓ |
 
-The measure is the standard's reader itself: every document of the corpus that the compiler takes — well formed, then complete — the reader reads, and every one it refuses the reader refuses ([`test/Q-15-compiler/`](../../../test/Q-15-compiler/README.md), `tool/agreement.py`).
+The measure is the standard's reader itself: every document of the corpus that the compiler takes — well formed, then complete — the reader reads, and every one it refuses the reader refuses.
 
 ### Examples
 
@@ -153,9 +153,9 @@ The measure is the standard's reader itself: every document of the corpus that t
 | `zone` | The default zone, as an offset: `"+07:00"` |
 | `status`, `reason`, `replaced_by` | For an example that is replaced |
 | `facts` | `as_in` (another example), or `recorded` (for all rows); `rows`, a list of facts |
-| `action` | `recorded`, `actor`, `approver`, `facts`, and its `result`; the system's: `action_kind`, the kind of action it names; a `reason`, on any action (*changed by D-159*; before, only beside a kind of action); `task` and `on_behalf_of`, two entities by name ([reading the action](../../../test/Q-15-module-format/format.md#reading-the-action)) |
-| `call` | The system's: a call of a kind of action, with its result ([below](../../../test/Q-15-module-format/format.md#the-example-of-a-kind-of-action-a-call)) |
-| `steps` | The system's: the steps of an example of a reaction, each with the firings it sets off ([below](../../../test/Q-15-module-format/format.md#the-example-of-a-reaction-steps)) |
+| `action` | `recorded`, `actor`, `approver`, `facts`, and its `result`; the system's: `action_kind`, the kind of action it names; a `reason`, on any action (D-159); `task` and `on_behalf_of`, two entities by name ([reading the action](#reading-the-action)) |
+| `call` | The system's: a call of a kind of action, with its result ([below](#the-example-of-a-kind-of-action-a-call)) |
+| `steps` | The system's: the steps of an example of a reaction, each with the firings it sets off ([below](#the-example-of-a-reaction)) |
 | `message`, `send`, `result` | The system's: a message received, a decision to send, and what the message becomes ([below](#the-example-of-a-message-in); `send`, and the kinds `message_out` and `answer`, [below](#the-example-of-a-message-out), D-214) |
 | `reader`, `read_at` | The system's: who reads, and when, in an example of the kind `sees` ([below](#the-example-of-a-read-rule-sees)) |
 | `tasks`, `attempts` | The system's: the tasks of agents, and what they try, in order, in an example of the kind `agent` ([below](#the-example-of-a-workflow-agent)) |
@@ -164,14 +164,14 @@ The measure is the standard's reader itself: every document of the corpus that t
 
 A **fact**: `label`, `entity`, `property`, `value`, `valid`, and where written `recorded`, `kind` (`replacement`, `ending`, `correction`, `retraction`, `redaction`) with its `target`. A time is a date or an instant; a date where an instant is expected means the start of that day in the example's zone, as the standard says (appendix A §2.9; VALUE-10).
 
-**Every fact has a label** *(agreed with Fareza, 14 Nov 2026)*, so that a writing tool reaches a fact by name, not by its place in the list. The facts stay a list: their order is the order they are loaded in. A label is written twice in no example, **nor along a chain of `as_in`, across modules** — checked by the compiler (D-160). The standard's notation makes a label optional; the translator names a fact written without one after its example — `three_nights_1`, `three_nights_2`.
+**Every fact has a label**, so that a writing tool reaches a fact by name, not by its place in the list. The facts stay a list: their order is the order they are loaded in. A label is written twice in no example, **nor along a chain of `as_in`, across modules** — checked by the compiler (D-160). The standard's notation makes a label optional; the translator names a fact written without one after its example — `three_nights_1`, `three_nights_2`.
 
 A **result** is one of: `{"value": …}` (a formula node), `{"empty": true}`, `{"not_computable": "not single"}`, `{"accepted": true}`, `{"rejected_by": "no_overlap", "entity": "r2", "at": "2026-10-12"}`.
 
 
 ### Three of the system's forms
 
-*(D-161)* **The mark for settings, the kind of action, and the extensions of the rule language** — entered from [the draft](../../../test/Q-15-module-format/format.md#the-systems-forms) at [the paper test across the main paths](../../../appendix/main-paths-paper-test.md), their components being designed (D-152). Proved there with no difference (D-131), read by the small compiler (D-138), and run in the core (D-140); the holes the draft handed to the test decided by D-159 and D-160, and marked where they apply. The four other forms stay in the draft until their components are designed. What is marked **new** was new against the decisions when drafted.
+*(D-161)* **The mark for settings, the kind of action, and the extensions of the rule language.** Their gaps are decided by D-159 and D-160, marked where they apply. What is marked **new** is not in the decisions of the graph these forms write down; it is decided with the form.
 
 #### The mark for settings
 
@@ -296,7 +296,7 @@ With `correct` and `retract`, an agent — which acts only through kinds of acti
 
 #### From a call to facts
 
-**New** *(agreed with Fareza, 14 Nov 2026)*. Which facts a call records is fixed by the declaration, the call, and what is in force when the action takes its place. *(D-159)* **The write gate carries the rule out, inside the gate, right after the frame** — the action's place in the order — with the state at that place, as "find or create" is (D-96): turning a call into facts reads what is in force, which is meaning, and a door carries but never judges meaning. Two calls at once then never reject each other. **The identifier of a new entity** is the caller's, if it gives one never used (FACT-5), or else made by the gate; the answer names them.
+**New.** Which facts a call records is fixed by the declaration, the call, and what is in force when the action takes its place. *(D-159)* **The write gate carries the rule out, inside the gate, right after the frame** — the action's place in the order — with the state at that place, as "find or create" is (D-96): turning a call into facts reads what is in force, which is meaning, and a door carries but never judges meaning. Two calls at once then never reject each other. **The identifier of a new entity** is the caller's, if it gives one never used (FACT-5), or else made by the gate; the answer names them.
 
 **One valid time for the whole call**, a date or an instant, given by the caller. Tried on paper on thirteen cases — sales, a restaurant, inventory, payroll, logistics, finance, a clinic, rental, insurance, subscriptions, projects, hiring, payments; twelve need no more. The thirteenth — a courier reporting several deliveries, each with its own hour — is served by several actions in one request, as decided for the write gate (D-93).
 
@@ -324,7 +324,7 @@ The compiler checks what needs the property: `add` only for many values; `correc
 
 **Two results of the standard to know** — both run on the reference calculator:
 
-- **Two values of one property on one date, both by date, are rejected** (FACT-10): an order recorded and approved on the same day, each with the date as its valid time. With the second valid time to the second, accepted. So a caller that names no time should be given "now" to the second — a principle for the outside doors, not decided here. *D-196:* given by the write gate, equal to the recorded time ([C6](../c6-doors-in.md#writing-in)).
+- **Two values of one property on one date, both by date, are rejected** (FACT-10): an order recorded and approved on the same day, each with the date as its valid time. With the second valid time to the second, accepted. So a caller that names no time is given "now" to the second, by the write gate, equal to the recorded time (D-196, [C6](../c6-doors-in.md#writing-in)).
 - **The same value added twice to a property with many values is read as two members.** The kind of action judges nothing, so the guard is a constraint of the module.
 
 #### A kind whose facts are given as written
@@ -346,7 +346,7 @@ An example of the kind `call` — decided as "a call → the facts recorded" ([e
 | `entities` | By the name of the entity, a list of those given. Each has its `id` — the local name the example uses, also for one that is created —, `given` (the parts, by name; a list for a part with `many`), `within` (the `id` it belongs to, where the entity above it repeats), `new` where an entity that may be found or created is created, and `concept` where the caller names a narrower one |
 | `result` | `{"recorded": [ … ]}` — **exactly** the facts recorded, no more and no fewer, their order not compared; or `{"rejected_by": …}` with `entity` and `at`, as for an action. **New:** the rejection — the way to prove a status flow, which is a kind of action plus one constraint ([paper test A](../../../appendix/graph-paper-test-a.md), F7) |
 
-**A fact recorded** is written at the level of meaning: `entity`, `property`, `value`, and one mark where the fact is not a plain value — `added`, `ended`, `corrected`, `retracted`. It does not say which earlier fact is replaced: the caller need not know, and the example need not either. [The rule](#from-a-call-to-facts) says it. **A fact that ends or retracts the value of a property with one value carries no `value`**: the value in force is the one that ends. Of a property with many values, it carries the value that ends, since that says which. *(Added 18 Nov 2026, D-137: the draft was silent, found by the blind check.)*
+**A fact recorded** is written at the level of meaning: `entity`, `property`, `value`, and one mark where the fact is not a plain value — `added`, `ended`, `corrected`, `retracted`. It does not say which earlier fact is replaced: the caller need not know, and the example need not either. [The rule](#from-a-call-to-facts) says it. **A fact that ends or retracts the value of a property with one value carries no `value`**: the value in force is the one that ends. Of a property with many values, it carries the value that ends, since that says which (D-137).
 
 ```json
 "a_new_roster": {
@@ -372,7 +372,7 @@ Whole documents: [`samples/system/`](../../conformance/module-text/system/demo.t
 
 #### The extensions of the rule language
 
-From [calculation rules and constraints](05-rules-and-examples.md#calculation-rules-and-constraints) (D-73, D-89), [values](04-vocabulary.md#values) (D-78, ordered choices), and [honest answers](../c3-evaluator.md#honest-answers) (D-102, the two reason kinds). Shown to Fareza as cards on 14 Nov 2026, with ten holes and an answer proposed for each; agreed the same day. The names, the call forms, and those ten answers are **new**, and stay in this draft.
+From [calculation rules and constraints](05-rules-and-examples.md#calculation-rules-and-constraints) (D-73, D-89), [values](04-vocabulary.md#values) (D-78, ordered choices), and [honest answers](../c3-evaluator.md#honest-answers) (D-102, the two reason kinds). The names and the call forms are **new**, and so are the answers given below where the decisions were silent.
 
 **The frame.** Nothing new in the shape of a formula.
 
@@ -418,7 +418,7 @@ From [calculation rules and constraints](05-rules-and-examples.md#calculation-ru
 
 is `iterate(initial: 1, step: n: n + 1, until: n: this.payment × n ≥ this.principal, limit: 600)`.
 
-**Exact fractions swell in an iteration** *(measured 14 Nov 2026, Python's exact fractions)*. Newton's step for the root of 2, `(x + 2 ÷ x) ÷ 2`, with nothing rounded: the denominator has about 391 digits after 10 steps, 401,369 after 20, and 1.6 million after 22, which took 12.7 seconds. With the state rounded to 12 decimals in every step: 12 digits after 20 steps. The draft adds no part for this: the author rounds inside the step, and the Studio warns of a step that does not — to be shown again in step 3. A search by halving does not swell: its denominators only double.
+**Exact fractions swell in an iteration** *(measured with Python's exact fractions)*. Newton's step for the root of 2, `(x + 2 ÷ x) ÷ 2`, with nothing rounded: the denominator has about 391 digits after 10 steps, 401,369 after 20, and 1.6 million after 22, which took 12.7 seconds. With the state rounded to 12 decimals in every step: 12 digits after 20 steps. The format adds no part for this: the author rounds inside the step, and the Studio warns of a step that does not. A search by halving does not swell: its denominators only double.
 
 ##### Text: `length`, `cut`, `join`, `contains`, `text`
 
@@ -430,7 +430,7 @@ is `iterate(initial: 1, step: n: n + 1, until: n: this.payment × n ≥ this.pri
 | `contains(t, part)` | Yes if `part` is found in `t`, character by character. Upper and lower case differ. *(D-160)* No operation of upper and lower case in v1; added when a real need appears |
 | `text(x)` | A number or a date as text, **in the one writing of this document**: `-1500.5`, `2026-10-06`. A number with a unit: not computable, unit mismatch — the author divides by the unit first. A number that does not terminate: not computable, needs rounding *(D-160)* **An instant** is written one way, in the organisation's time zone, fixed at birth: `2026-11-01T00:00:00+07:00`; another zone with the named argument `zone`. **A choice** gives its name; **yes or no** gives `yes` or `no`. Words for people — the name of a month, a label — are content, in a library |
 
-`text` is **new against the decisions**, which name only the first four *(agreed by Fareza, 14 Nov 2026, as a widening)*: without it a document number or the content of a message cannot be put together. The format of a country — a thousands mark, the name of a month — is content, written in a library from these.
+`text` is **new**, a widening named openly — the decisions name only the first four: without it a document number or the content of a message cannot be put together. The format of a country — a thousands mark, the name of a month — is content, written in a library from these.
 
 *(D-160)* **The result of every operation on text is put in the normal form NFC**, so that two texts that look the same are the same, and `length` counts as the reader sees. A joined text has no language. **The names `count` and `with`**, taken from the notation's own words, are kept: one name in the notation and in the document.
 
@@ -475,7 +475,7 @@ In an example, the action states them as it states its actor: `"action_kind": "a
 
 ### The read rule
 
-*(D-181)* **The read rule enters the specification** with the design of the read gate (D-152), from [the draft](../../../test/Q-15-module-format/format.md#the-read-rule), where it was proved with no difference (D-131), read by the small compiler (D-138), and run in the core (D-140). The meaning of combining rules is the graph's ([read rules](09-read-rules.md#read-rules), D-82); how the read gate judges with them is [C12](../c12-read-gate.md). Changed against the draft, by D-181: the mark **opened only when named**; the reason of a closed answer in an example; which modules are the organisation's own.
+*(D-181)* **The read rule.** The meaning of combining rules is the graph's ([read rules](09-read-rules.md#read-rules), D-82); how the read gate judges with them is [C12](../c12-read-gate.md).
 
 | Part | Content |
 |---|---|
@@ -543,15 +543,15 @@ Refused by form: what a rule applies to written as one text with a dot; a list o
 
 An example of the kind `sees` has no `action`, `call`, `steps`, `message`, or `send`; a question of it takes no arguments. `reader` and `read_at` belong to this kind only. The rules that count are those of the module set of the example (`form/08` §2.2): the example of a vendor's module proves its defaults, and the example of the organisation's module proves how the three layers combine.
 
-**A field of a message is one property**, judged as one value under its own read rule — a computed property among them counting as one value (D-107) — with the one who receives as reader (*D-186*, from the draft). **The one who receives a message** is stated in the result of an example of the kind `message_out`, by `closed`: the fields closed to the one who receives, each by its path ([the draft](../../../test/Q-15-module-format/format.md#the-example-of-a-read-rule-sees)) — a form of the mappings, entering with doors out. How a trace shows its closed parts: [C12, what is released](../c12-read-gate.md#what-is-released-and-how) (D-183). *D-184:* a member of a group that repeats closed to the one who receives — the whole message is not sent; the address of a message is not judged ([C12, messages out](../c12-read-gate.md#messages-out-and-exports)).
+**A field of a message is one property**, judged as one value under its own read rule — a computed property among them counting as one value (D-107) — with the one who receives as reader, and the time of the decision as the time of reading and of the question (D-186). **The one who receives a message** is stated in the result of an example of the kind `message_out`, by `closed`: the fields closed to the one who receives, each by its path ([the example of a message out](#the-example-of-a-message-out)). How a trace shows its closed parts: [C12, what is released](../c12-read-gate.md#what-is-released-and-how) (D-183). *D-184:* a member of a group that repeats closed to the one who receives — the whole message is not sent; the address of a message is not judged ([C12, messages out](../c12-read-gate.md#messages-out-and-exports)).
 
 **Quality.** A read rule that no example sees — dropped from the set, no example fails — is a health measure, never a refusal ([C10 Quality](../c10-module-lifecycle.md#quality)). *D-182:* the Studio warns where a closing reads a value that may be empty, and advises where an example shows a value visible and the entity it refers to not there ([C12](../c12-read-gate.md#how-it-judges)).
 
-**Its conformance suite:** the six documents of [`samples/read/`](../../conformance/module-text/read/demo.hr@v1.json), entering with the form (D-135), their closed answers to be given their reasons.
+**Its conformance suite:** the six documents of [`module-text/read/`](../../conformance/module-text/read/demo.hr@v1.json) (D-135); what they still lack: [known debt](../../conformance/README.md#known-debt).
 
 ### The reaction
 
-*(D-193)* **The reaction enters the specification** with the design of reactions and clock (D-152), from [the draft](../../../test/Q-15-module-format/format.md#the-reaction), where it was proved (D-131) and its conditions answered by the reference calculator (D-127, D-133). Its meaning is the graph's ([reactions](07-reactions.md#reactions), D-80) and C5's ([C5](../c5-reactions-and-clock.md)). **Changed against the draft:** `once_per` takes a key and a period of the calendar (D-189); `at_install` is new (D-189, D-193); a formula of the consequence reads three values of the firing (D-190); an example may state a firing that goes on the list of corrections (D-192).
+*(D-193)* **The reaction.** Its meaning is the graph's ([reactions](07-reactions.md#reactions), D-80) and C5's ([C5](../c5-reactions-and-clock.md)).
 
 | Part | Content | Left out |
 |---|---|---|
@@ -561,7 +561,7 @@ An example of the kind `sees` has no `action`, `call`, `steps`, `message`, or `s
 | `consequence` | **One** thing to do: see below | |
 | `once_per` | `{"period": "day"}` — `day`, `week`, or `month` of the calendar, in the organisation's time zone; and `key`, a formula on `this`, left out for the entity itself | Once for each entity, armed again only when the condition becomes no |
 | `late` | `fire_marked` or `skip` | Current only |
-| `at_install` | `fire_existing` | The baseline |
+| `at_install` | `fire_existing` (D-189) | The baseline |
 | `gather` | `window`, an amount of time, and `key`, a formula on `this` | Nothing is gathered |
 
 **The consequence** names exactly one of three:
@@ -579,7 +579,7 @@ An example of the kind `sees` has no `action`, `call`, `steps`, `message`, or `s
 3. **`once_per` without `period` has no key**: a key with no period is refused (D-189).
 4. **Only a reaction that wakes a workflow gathers** (D-191).
 5. **A formula of the consequence is read at *T* = `since`**, at the position of the change for a kind of action (D-190, D-193); it reads `this` — or, for once per key, the key — and the three values. To read who holds a role now, a formula reads it at `learned`; the Studio advises it for a reaction marked `fire_marked` (D-193).
-6. **A reaction gives each entity of its kind of action once**: no entity that repeats (the kinds of action, [hole 6 of the draft](../../../test/Q-15-module-format/format.md#holes-of-the-reaction)).
+6. **A reaction gives each entity of its kind of action once**: no entity that repeats.
 7. The name of a mapping or a workflow stays a name ([principle 6](#principles)). A mapping so named is about the concept the reaction watches.
 8. **For the condition of a reaction, the Studio does not advise guarding an optional value with `exists`** (D-189).
 
@@ -647,7 +647,7 @@ An example of the kind `react` (D-77, D-80): its starting `facts` and its `steps
 }
 ```
 
-**The variants the graph asks for** *(D-351: the table brought in from the draft)*:
+**The variants the graph asks for** *(D-351)*:
 
 | Variant | Written as | Example in [`reactions/`](../../conformance/module-text/reactions/demo.dunning@v1.json) |
 |---|---|---|
@@ -658,23 +658,22 @@ An example of the kind `react` (D-77, D-80): its starting `facts` and its `steps
 | Fires at installing with `fire_existing` | Starting facts for which the condition is yes already; the firing marked `at_install` | Not yet written — [debt](../../conformance/README.md#known-debt) |
 | A firing on the list of corrections | A step that is an action correcting a fact a firing used; the firing marked `corrected` | Not yet written — [debt](../../conformance/README.md#known-debt) |
 
-**Known debt:** the samples write `once_per` as an amount of time; they are rewritten to a period of the calendar ([the suite's debts](../../conformance/README.md#known-debt)).
+**Its conformance suite:** the documents of [`module-text/reactions/`](../../conformance/module-text/reactions/demo.dunning@v1.json) (D-135); what they still lack: [known debt](../../conformance/README.md#known-debt).
 
 ### The incoming mapping
 
-*(D-206)* **The incoming mapping enters the specification** with the design of the doors in (D-152), from [the draft](../../../test/Q-15-module-format/format.md#the-incoming-mapping), where it was proved (D-131); its proofs run again on 3 Dec 2026, with no difference. Its meaning is the graph's ([mappings](08-mappings.md#mappings), D-81) and the doors in's ([messages from outside](../c6-doors-in.md#messages-from-outside), D-197). **The outgoing mapping, and the examples `message_out` and `answer`, enter with C11**, the component that owns them: an answer needs the decision to send it answers. *Entered by D-214:* [below](#the-outgoing-mapping).
+*(D-206)* **The incoming mapping.** Its meaning is the graph's ([mappings](08-mappings.md#mappings), D-81) and the doors in's ([messages from outside](../c6-doors-in.md#messages-from-outside), D-197). The outgoing mapping, and the examples `message_out` and `answer`, belong to the doors out, C11: [below](#the-outgoing-mapping).
 
-**Changed against the draft:**
+**Set by the doors in:**
 
-| What | Now | From |
+| What | Rule | Decision |
 |---|---|---|
 | The sender | One outside system — a setting — **or every outside system of a concept** | D-197, point 3 |
 | Formats | **JSON, a web form, and CSV**, each row one message; XML not in v1 | D-197, point 6 |
 | Text | Put in the Unicode normal form NFC | D-197, point 6 |
 | The raw message | Kept as evidence only where the mapping is marked `keep_raw` | D-197, point 7 |
-| No mapping fits | **Answered "received"; nothing recorded** — no longer a rejection. Two mappings of one sender that can fit one message are refused at freezing | D-197, point 4 |
-| The draft's reasons of rejection | **The doors refuse only what is not readable.** A value they cannot change goes on **as written**; a field not there leaves its part not given; finding an entity is the write gate's. So a missing field, a value of the wrong shape, a code not in the table, and an entity not found **become rejections by the write gate**, with its reasons | D-194, point 3; D-96; D-197 |
-| A reason | `reason`, new | Point 11 below |
+| No mapping fits | **Answered "received"; nothing recorded.** Two mappings of one sender that can fit one message are refused at freezing | D-197, point 4 |
+| What is refused | **The doors refuse only what is not readable.** A value they cannot change goes on **as written**; a field not there leaves its part not given; finding an entity is the write gate's. So a missing field, a value of the wrong shape, a code not in the table, and an entity not found **become rejections by the write gate**, with its reasons | D-194, point 3; D-96; D-197 |
 | The number in a header | `number` may name **a header of the call**, `{"header": …}`; a message in an example states its `headers` — *a widening, named openly* | D-215 ([C11, delivering once](../c11-doors-out.md#delivering-once)) |
 
 | Part | Content | Left out |
@@ -716,17 +715,17 @@ An example of the kind `react` (D-77, D-80): its starting `facts` and its `steps
 
 1. **Exactly one mapping fits a message**, checked at freezing. A message that none fits is answered "received" and records nothing. A mapping that an outgoing mapping names as its `answer` reads answers only, and is never chosen for a message that arrives by itself.
 2. **A number is read from its digits**, never through a machine fraction: 1,500,005 cents are 15,000.05, and not 15000.050000000001.
-3. **"Direct" reads by the type of the property**: into a text, a text as it is or a number as its digits are written; into a number, a JSON number or a text written as the module text writes a number — digits and a point, `-` for negative, no thousands mark ([values](#values)) *(made precise by D-207)*; into yes or no, `true` or `false`. An outside identifier is often a JSON number, and is a text with us (hole 11 of the draft, accepted).
-4. **An instant with no offset is no instant. A time finer than a second is cut to the second** (hole 19, accepted).
-5. **An entity is found if exactly one holds the identifier**, looked up **as known when the message arrives, not at the valid time of the call** — an identifier is a name, not a state; looked up at the valid time, an order that arrives late would create its customer a second time (hole 10, accepted). **The write gate does it**, inside the gate (D-96, D-159); not found, or found twice, rejects the action.
+3. **"Direct" reads by the type of the property**: into a text, a text as it is or a number as its digits are written; into a number, a JSON number or a text written as the module text writes a number — digits and a point, `-` for negative, no thousands mark ([values](#values)) (D-207); into yes or no, `true` or `false`. An outside identifier is often a JSON number, and is a text with us.
+4. **An instant with no offset is no instant. A time finer than a second is cut to the second.**
+5. **An entity is found if exactly one holds the identifier**, looked up **as known when the message arrives, not at the valid time of the call** — an identifier is a name, not a state; looked up at the valid time, an order that arrives late would create its customer a second time. **The write gate does it**, inside the gate (D-96, D-159); not found, or found twice, rejects the action.
 6. **A mapping states no fact that its kind of action does not declare.** The identifier of an entity that is created is given as an ordinary part of the kind of action, marked `when_new`.
 7. **`null` is a field that is not there.** Not there for the number: no request key, so refused at the door as not readable (D-194, point 3). For another part: the part is not given, and the write gate judges what is required.
 8. **A value the doors cannot change goes on as written**, as the text received: a code not in the table with no row "otherwise", or a number or a time that does not read. The whole value goes on as written: **no scale and no unit are applied to it** *(D-207)*. The write gate rejects it, or accepts it as written (D-194, point 3).
 9. **A code table is a list of rows**, not an object of codes: an outside code need not be plain ASCII, and a key must be (principle 8).
-10. **The setting that names an outside system is filled at installing**, as other settings with no default; the entity belongs to the organisation, not to the module (hole 4, accepted). *D-207:* **it refers to the party it belongs to**; with a sender of a concept, a constraint of the module ties the actor to what it touches, and the Studio warns where none does ([C6](../c6-doors-in.md#closing)).
-11. **A reason and an approval.** A kind of action that requires a reason takes it from `reason`. **An approval has no rule of its own here**: the write gate judges it as for any actor, and an outside system never approves — the approver is always a person (D-26). An action that needs one waits as a proposal, or is covered by an advance approval with its limits (D-21) (hole 15).
+10. **The setting that names an outside system is filled at installing**, as other settings with no default; the entity belongs to the organisation, not to the module. *D-207:* **it refers to the party it belongs to**; with a sender of a concept, a constraint of the module ties the actor to what it touches, and the Studio warns where none does ([C6](../c6-doors-in.md#closing)).
+11. **A reason and an approval.** A kind of action that requires a reason takes it from `reason`. **An approval has no rule of its own here**: the write gate judges it as for any actor, and an outside system never approves — the approver is always a person (D-26). An action that needs one waits as a proposal, or is covered by an advance approval with its limits (D-21).
 
-**Not written by any change, a limit stated openly** (hole 20): a unit named by a field, as for several currencies; a code to yes or no; a member of a list by its place; a part of a line read from the top of the message; a list of plain values for a part with many.
+**Not written by any change, a limit stated openly:** a unit named by a field, as for several currencies; a code to yes or no; a member of a list by its place; a part of a line read from the top of the message; a list of plain values for a part with many.
 
 ```json
 "shop_order_received": {
@@ -792,22 +791,22 @@ An example of the kind `message_in` — decided as "message in → action" (D-81
 }
 ```
 
-**Known debt:** the samples in [`samples/mappings/`](../../conformance/module-text/mappings/demo.stripe@v1.json) still reject at the mapping with the draft's ten reasons, and know neither `received`, a sender of a concept, `reason`, nor `keep_raw`; they are brought in line when the doors in are built.
+Whole documents: [`module-text/mappings/`](../../conformance/module-text/mappings/demo.stripe@v1.json); what they still lack: [known debt](../../conformance/README.md#known-debt).
 
 ### The outgoing mapping
 
-*(D-214)* **The outgoing mapping enters the specification** with the design of the doors out (D-152), from [the draft](../../../test/Q-15-module-format/format.md#the-outgoing-mapping), where it was proved (D-131), **with the parts the doors out added**; its proofs run again on 4 Dec 2026, with no difference. Its meaning is the graph's ([mappings](08-mappings.md#mappings), D-81) and the doors out's ([C11](../c11-doors-out.md#specification)); the release of its content, the read gate's ([messages out](../c12-read-gate.md#messages-out-and-exports), D-184).
+*(D-214)* **The outgoing mapping.** Its meaning is the graph's ([mappings](08-mappings.md#mappings), D-81) and the doors out's ([C11](../c11-doors-out.md#specification)); the release of its content, the read gate's ([messages out](../c12-read-gate.md#messages-out-and-exports), D-184).
 
-**Changed against the draft:**
+**Set by the doors out:**
 
-| What | Now | From |
+| What | Rule | Decision |
 |---|---|---|
-| The mark "safe to send again" | `safe_to_send_again`, new | D-208 |
-| The shape of a call | `http`, new: method, body, fixed headers, the header of the key, a path | D-209 |
-| Proving who calls | `proof` in `destination`, new, from a closed list | D-209 |
+| The mark "safe to send again" | `safe_to_send_again` | D-208 |
+| The shape of a call | `http`: method, body, fixed headers, the header of the key, a path | D-209 |
+| Proving who calls | `proof` in `destination`, from a closed list | D-209 |
 | An e-mail | **Exactly the fields `subject` and `text`**, plain text | D-210 |
 | A field | Also **a list of fixed length**, `list`, and **the task's token**, `task_token` | D-212 |
-| The ceiling per day | `ceiling`, new: the default; the organisation's value is a setting | D-213 |
+| The ceiling per day | `ceiling`: the default; the organisation's value is a setting | D-213 |
 | A message not sent | `not_sent` in the result of an example, with its reason | D-210 |
 | The address | **A property of the recipient's entity**; for an outside system, **a setting**, the path of the call after it | D-184, D-210, D-215 |
 | The path of a call | A text, or **a list of parts**: fixed texts and properties of the concept | D-209, D-216 |
@@ -828,7 +827,7 @@ An example of the kind `message_in` — decided as "message in → action" (D-81
 |---|---|
 | `recipient` | A property of the concept that gives **the entity who receives**. The content is released with that entity as reader (D-110) |
 | `system` | Instead of `recipient`: an outside system, by the setting that names it ([the incoming mapping](#the-incoming-mapping), rule 10) |
-| `address` | The address, a text. **With `recipient`: a property of the recipient's entity**, read at the position of the decision — an e-mail address, or the address of a call (D-184, D-210). **With `system`: a setting**, the base address of the outside system; `http.path` goes after it (D-209). Not judged as content (D-184). *Made precise by D-215* |
+| `address` | The address, a text. **With `recipient`: a property of the recipient's entity**, read at the position of the decision — an e-mail address, or the address of a call (D-184, D-210). **With `system`: a setting**, the base address of the outside system; `http.path` goes after it (D-209). Not judged as content (D-184, D-215) |
 | `secret` | The name of a secret, kept per kind of kernel in the vault (D-57); never the secret |
 | `proof` | For a call: `way` — `header_key`, `name_and_password`, `body_signature`, `secret_address`, or `google_service_account` (D-209); `header`, the header of a key, only for `header_key`. Not written for an e-mail: its account is a setting |
 
@@ -851,7 +850,7 @@ An example of the kind `message_in` — decided as "message in → action" (D-81
 
 1. **One property for each field** (D-210). A property of another concept named as a field is **refused at freezing**; the content is always computed, and the card holds no formula.
 2. **A field takes a text, a number without a unit, yes or no, a date, or an instant.** A number with a unit is divided by its unit in the rule. A choice and an entity are not sent: the rule gives the outside code, or the outside identifier.
-3. **An empty value: the field is left out — in a list of fixed length, the member** (*made precise by D-215*). **A field not computable, or an address that is empty: the message is not sent**, the result naming its reason (D-210).
+3. **An empty value: the field is left out — in a list of fixed length, the member** (D-215). **A field not computable, or an address that is empty: the message is not sent**, the result naming its reason (D-210).
 4. **A group from a collection with no order has no order**; an example compares it without its order. *A limit stated openly:* a text has no order, so a list cannot be put in the order of a name (D-210).
 5. **An e-mail has exactly the fields `subject` and `text`**, both plain text, one recipient (D-209, D-210). **Its text is one value**, judged under its own read rule with the one who receives as reader (D-107): a module that puts a value into a text closes the text where that value would be closed. A message whose parts must be closed one by one goes by a call. *D-215:* **the Studio warns** where a field is computed from a property closed to some readers while its own property is not closed as tightly ([C10](../c10-module-lifecycle.md#quality)).
 6. **A mapping that wakes an agent** is about the concept of tasks: **its fields hold only the identity of the task, its token, and fixed values or settings**; any other property is refused at freezing (D-212).
@@ -906,7 +905,7 @@ An example of the kind `message_out` — decided as "facts → message out" (D-8
 | `recipient` or `system` | The entity that receives |
 | `address` | The address, a value |
 | `fields` | By field: a value; `{"fields": {…}}` for a group; a list of members for a group that repeats; `{"list": […]}` for a list; `{"task_token": true}` where the token goes — its value is identity's, never in an example |
-| `closed` | Instead of `address` and `fields`: **the fields closed to the one who receives**, each by its path; the message is not sent ([the read rule](#the-read-rule), D-184) |
+| `closed` | Instead of `address` and `fields`: **the fields closed to the one who receives**, each by its path — a list of names, as a field of a message is named; for a group that repeats, the path names the group and the field, without a place in the list. The message is not sent ([the read rule](#the-read-rule), D-184) |
 | `not_sent` | Instead of `address` and `fields`: `reason` — `not_computable`, with `fields`, the paths of the fields not computable; or `no_address` (D-210). *The two other reasons — cancelled at the ceiling, a test kernel — cannot happen in an example kernel, which sends nothing (D-213).* A part closed is written `closed`, above, not as a reason of `not_sent` (D-215) |
 
 ```json
@@ -923,6 +922,12 @@ An example of the kind `message_out` — decided as "facts → message out" (D-8
   "facts": { … Ana has no e-mail address … },
   "send": {"mapping": "reminder_email", "about": "inv7", "at": "2026-11-01T00:00:00+07:00"},
   "result": {"not_sent": {"reason": "no_address"}}
+},
+"a_message_with_a_closed_part_is_not_sent": {
+  "form": "example", "kind": "message_out", "zone": "+07:00",
+  "facts": { … the doctor on duty is not the attending doctor of this patient … },
+  "send": {"mapping": "critical_result_notice", "about": "r2", "at": "2026-11-16T08:00:00+07:00"},
+  "result": {"recipient": "dr_adi", "closed": [["patient"]]}
 }
 ```
 
@@ -941,21 +946,21 @@ An example of the kind `answer` — decided as "answer → facts" (D-81, D-77): 
 }
 ```
 
-**Its conformance suite:** the six documents of [`samples/mappings/`](../../conformance/module-text/mappings/demo.wake@v1.json), entering with the form (D-135). **Changed with it:** the e-mails of the samples write `text`, not `body`; three messages of [`samples/read/`](../../conformance/module-text/read/demo.clinic@v1.json) whose parts are closed one by one go by a call, as rule 5 says. **Run by the stand-in:** the recipient, the address — *D-215:* from the recipient's entity, or a setting with the path —, *D-216:* a path with a property, judged as a field and empty leaving no address, every field, a list, the token's place, "not sent" for no address, and the number of a message read from a header. **Not run, and waiting for implementation:** sending, the key of the sending, giving up, the ceiling, a test kernel's list, and a field not computable on a sample.
+**Its conformance suite:** the six documents of [`module-text/mappings/`](../../conformance/module-text/mappings/demo.wake@v1.json) (D-135); three messages of [`module-text/read/`](../../conformance/module-text/read/demo.clinic@v1.json) whose parts are closed one by one go by a call, as rule 5 says. They prove the recipient, the address — from the recipient's entity, or a setting with the path (D-215) —, a path with a property, judged as a field and empty leaving no address (D-216), every field, a list, the token's place, "not sent" for no address, and the number of a message read from a header; what they do not yet prove: [known debt](../../conformance/README.md#known-debt).
 
 ### The agent workflow
 
-*(D-206)* **The agent workflow enters the specification** with the design of the doors in (D-152), from [the draft](../../../test/Q-15-module-format/format.md#the-agent-workflow), where it was proved; its proofs run again on 3 Dec 2026, with no difference. Its meaning is the graph's ([agent workflows](10-agent-workflows.md#agent-workflows), D-83) and the doors in's ([agents at work](../c6-doors-in.md#agents-at-work), D-200, D-201). Every hole of the draft is answered or accepted (D-201).
+*(D-206)* **The agent workflow.** Its meaning is the graph's ([agent workflows](10-agent-workflows.md#agent-workflows), D-83) and the doors in's ([agents at work](../c6-doors-in.md#agents-at-work), D-200, D-201).
 
-**Changed against the draft:**
+**Set by the doors in:**
 
-| What | Now | From |
+| What | Rule | Decision |
 |---|---|---|
 | `responsible` | May be left out: **the installer** | D-26, D-190 |
 | Only the subject of the task | On, for every kind of action, in a task woken by a reaction; **switched off per kind with `beyond_subject`** | D-159; point 5 below |
 | Draft operations | Names from C10's closed list, guarded by C10; **never on the card of the workflow the agent runs under** | D-169, D-205 |
-| Refusals | Two reasons added: `outside_subject`; `not_there`, for an entity the agent may not see, the same answer as for one that does not exist | D-159; D-186, D-201 point 4 |
-| The limit per period | Counted per workflow, and **per person in a chat**; no change of form | D-201, point 3 |
+| Refusals | Among the reasons: `outside_subject`; `not_there`, for an entity the agent may not see, the same answer as for one that does not exist | D-159; D-186, D-201 point 4 |
+| The limit per period | Counted per workflow, and **per person in a chat** | D-201, point 3 |
 | An entry reading `subject_key` where no reaction gathers | A warning before installing | D-201, point 8 |
 
 | Part | Content | Left out |
@@ -994,10 +999,10 @@ An example of the kind `answer` — decided as "answer → facts" (D-81, D-77): 
 ```
 
 1. **Authority = the party's rights ∩ the workflow.** Woken by a reaction, the party is the organisation; in a chat, the person of the task (D-83, D-200).
-2. **What it may see follows the rules of [the read rule](#the-read-rule), and only opens**: what no entry opens is outside the fence. **An entry that names properties also makes the entity there**, and opens only those; the fence only narrows what the party may already see, so this opens nothing new (chosen by Fareza, 16 Nov 2026).
+2. **What it may see follows the rules of [the read rule](#the-read-rule), and only opens**: what no entry opens is outside the fence. **An entry that names properties also makes the entity there**, and opens only those; the fence only narrows what the party may already see, so this opens nothing new.
 3. **`subject`** is always a collection — one member where nothing was gathered —, and **`subject_key`** the key of the group, empty where nothing was gathered. A chat task has no subject. `reader` is not written here; `question_time` may be.
 4. **A kind is a proposal unless it says `direct`.** A direct call of a kind that is not direct is refused, never turned into a proposal (D-93). A kind that is direct may still be proposed — **the way an agent says it is unsure**, with why in the reason (D-201, point 6).
-5. **Only the subject of the task** (D-159): in a task woken by a reaction, an existing entity whose facts the action changes must be in the subject, or be its key — unless the kind says `beyond_subject`, written only as `true`. A chat task has no subject, so the rule does not apply there. **Two rules, kept apart** *(made precise by D-207)*: this one counts the entities whose facts the action **changes**; every entity it **touches** — the subject of a fact, or one referred to — must be there for the agent, and one that does not exist counts as not there (D-201, point 4; D-207).
+5. **Only the subject of the task** (D-159): in a task woken by a reaction, an existing entity whose facts the action changes must be in the subject, or be its key — unless the kind says `beyond_subject`, written only as `true`. A chat task has no subject, so the rule does not apply there. **Two rules, kept apart** (D-207): this one counts the entities whose facts the action **changes**; every entity it **touches** — the subject of a fact, or one referred to — must be there for the agent, and one that does not exist counts as not there (D-201, point 4; D-207).
 6. **The settings it may change are named**, and never one of its own — those its limits point to, and the one that names who answers for it: the document is refused, and a call is refused as `own_setting`, **proposed or direct** *(D-207)*.
 7. **A limit names the setting that carries its value**, with the default on the card of that setting. One set of limits for each workflow in an organisation; a difference by person comes from the person's rights, by branch from a second workflow (D-201, point 2).
 8. **The value of a limit of value is a property of one entity of the action**, named by kind of action; a computed property may be named.
@@ -1038,7 +1043,7 @@ An example of the kind `agent` — decided as "starting facts, a workflow, a tas
 }
 ```
 
-**Known debt:** the samples in [`samples/workflows/`](../../conformance/module-text/workflows/demo.purchasing@v1.json) know neither `beyond_subject`, `outside_subject`, nor `not_there`; they are brought in line when the gates are built.
+**Its conformance suite:** the documents of [`module-text/workflows/`](../../conformance/module-text/workflows/demo.purchasing@v1.json) (D-135); what they still lack: [known debt](../../conformance/README.md#known-debt).
 
 ### The hold for a duty of law
 
@@ -1064,7 +1069,7 @@ An example of the kind `agent` — decided as "starting facts, a workflow, a tas
 
 ### The forms of presentation
 
-*(D-287)* The forms decided in [C13](../c13-presentation/README.md) — **`view`, `view_extension`, `clause`**, the mark **`formatted`**, the pointer **`clauses`**, and the example's **`shows`** and **`cites`** — written here as the system's other forms are. **Version 1 of each; its exact writing may still change at implementation, before any version of it is frozen** (agreed 7 Dec 2026, [§6](../../6-implementation.md#notes)). Their reasons are in C13; this section only writes them.
+*(D-287)* The forms decided in [C13](../c13-presentation/README.md) — **`view`, `view_extension`, `clause`**, the mark **`formatted`**, the pointer **`clauses`**, and the example's **`shows`** and **`cites`** — written here as the system's other forms are. **Version 1 of each; its exact writing may still change at implementation, before any version of it is frozen** ([§6](../../6-implementation.md#notes)). Their reasons are in C13; this section only writes them.
 
 #### The view
 
@@ -1369,8 +1374,8 @@ Every item and part may carry **`name`** (its address in the view, never used ag
 
 ### One writing, and the fingerprint
 
-- **The canonical form** follows RFC 8785 (JSON Canonicalization Scheme; informational, June 2020; checked 14 Nov 2026 at [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc8785)): no space between tokens, the keys of every object sorted, text as it is, UTF-8. Its two hard parts never arise here: the writing of numbers (principle 2) and the order of keys beyond ASCII (principle 8). RFC 8785 keeps text as it is and does not normalise it; the normal form NFC is this draft's own rule.
-- **The fingerprint** is SHA-256 over the canonical form. *An assumption of the draft, kept:* no other hash has been chosen.
+- **The canonical form** follows RFC 8785 (JSON Canonicalization Scheme; informational, June 2020; checked 14 Nov 2026 at [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc8785)): no space between tokens, the keys of every object sorted, text as it is, UTF-8. Its two hard parts never arise here: the writing of numbers (principle 2) and the order of keys beyond ASCII (principle 8). RFC 8785 keeps text as it is and does not normalise it; the normal form NFC is this format's own rule.
+- **The fingerprint** is SHA-256 over the canonical form. *An assumption:* no other hash has been chosen.
 - **In a file** a document is kept sorted and indented, for people and for git. The fingerprint is always computed over the canonical form, never over the file.
 
 ### What the document does not keep
