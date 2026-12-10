@@ -63,7 +63,7 @@ Tested on five situations: authoring and freezing in Community OS; installing on
 | 2 | **The format is in the specification** — [the module text format](12-module-text-format.md) (D-152); *D-370:* how a change of it is proposed and approved is in [C2 — for building](../../../implementation/components/c2-model-store.md#the-compiler-inside) |
 | 3 | **Tested on cases from many domains:** every module of the standard's conformance cases is translated into the format, and its results must stay exactly the same; *(D-132)* the system's own forms to the same bar, on their own suite of examples |
 | 4 | **There and back:** from the standard's notation to the document and back to the view, the meaning must not change, and the fingerprint must always be the same |
-| 5 | **The system's owner sees the draft as cards and examples** before the compiler uses it |
+| 5 | **A draft of a form is read as cards and examples before the compiler uses it** — how, in [C2 — for building](../../../implementation/components/c2-model-store.md#the-compiler-inside) (D-370) |
 
 - **A trap to guard, as an example:** many JSON readers take a number as inexact; the standard requires exact numbers (VALUE-4), so a number is written as text.
 - **The translator from the standard's notation** (point 3 above) is an importer, never a second compiler. *D-370:* what it is built on, and how CI runs it: [C2 — for building](../../../implementation/components/c2-model-store.md#the-compiler-inside).
