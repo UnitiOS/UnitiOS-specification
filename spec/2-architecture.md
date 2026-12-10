@@ -110,6 +110,7 @@ The terms the system adds, each with one sentence taken from the specification a
 | **Harness of conformance** | Drives conformance in stage 1, in CI: for each example, the module lifecycle makes a bare example kernel and the evaluator's door 6 runs it | [§6 what stage 1 takes](6-implementation.md#what-stage-1-takes-from-later-stages) |
 | **Independent session** | A session that confirms an expected result of an example without seeing the rule, as the PoC's "accountant"; the freeze record notes whether a person or such a session confirmed | [C10 quality](3-components/c10-module-lifecycle.md#quality), point 3 |
 | **Preview; production** | The two environments: the preview, live during the staged implementation, may be reset until the format of the data is frozen; production, the kernel of Uniti, is never reset | [§6 the frame of implementation](6-implementation.md#the-frame-of-implementation) |
+| **The system's owner** | The one who answers for Uniti OS as a whole: approves the expected results of tests in the words of the business, judges the visual design by looking, approves each merge from its report, signs each release with the key of releases, receives the alarms, and supervises the coding agents through tests and results; also the operator of Uniti's own installation. Today one person. **Always written in full** — not the owner of a module, a concept, or a property (D-357) | [§6 handing over](6-implementation.md#handing-over-to-implementation) |
 
 **The shell**
 

@@ -182,21 +182,20 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 |---|---|
 | **The specification is wrong** — a contradiction, something that cannot be built as written | A finding → a decision → the specification changed → **only then the code** |
 | **The specification is silent** about a behaviour | The same |
-| **A matter left to implementation is ready** — [its list](#notes) | Its evidence — a prototype, a measure — → a decision Fareza approves |
+| **A matter left to implementation is ready** — [its list](#notes) | Its evidence — a prototype, a measure — → a decision recorded here |
 | **Something about the standard** | [`standard-findings.md`](../standard-findings.md), then the standard's own gate of findings |
 | **A new idea** | The list [out of scope](1-scope.md#out-of-scope) of §1 — **never into the stage under way** |
 | **An update of a library** | Looked at, the conformance suite passed (D-222) — by a separate session of an agent, its report attached to the request to merge (D-329; [operations](#operations)) |
 
 - **Every piece of work names the part of the specification it implements**; work that names none is parked.
-- **Who decides** *(D-356: the line of the specification's own rules of work, stated here so that the coding agents have it)*: **the keeper of the specification decides** what follows directly from the specification or the standard, an established pattern applied to a new case, small details cheap to change, and stale text — each recorded in full, with an ID, marked "decided by Claude". **Fareza decides** scope; direction and principles; what is kept for ever and costly to reverse — the shape of facts, addresses, promises of compatibility; security, privacy and law; a choice that trades one value for another; a change to a decision he took; and **whatever the keeper is unsure of, or where the sources conflict**.
 
 **Three choices** (D-293):
 
 | # | Decision | *Not chosen* |
 |---|---|---|
-| 1 | **The line is behaviour.** Whatever a person, an agent, a module's author, or another component can observe — results, refusals, contracts, forms, what is kept — belongs to the specification. **The inner structure of the code is the coding agent's**, as long as the conformance suite and the system's tests are unchanged and pass. *Why:* the agents can work quickly, and Fareza supervises through tests and results, as he does | A coding agent deciding nothing without asking — safest, very slow; a coding agent deciding small matters of the specification too — quick, but the specification drifts |
+| 1 | **The line is behaviour.** Whatever a person, an agent, a module's author, or another component can observe — results, refusals, contracts, forms, what is kept — belongs to the specification. **The inner structure of the code is the coding agent's**, as long as the conformance suite and the system's tests are unchanged and pass. *Why:* the agents can work quickly, and the system's owner supervises through tests and results | A coding agent deciding nothing without asking — safest, very slow; a coding agent deciding small matters of the specification too — quick, but the specification drifts |
 | 2 | **A finding parks only the part it touches**; other work goes on, and the parked part is shown | The whole stage stopping until it is decided — stricter, but one question could hold everything |
-| 3 | **Findings are kept here**, as open questions under **Open** of the section that will answer them, as now; small ones decided and recorded by Claude at once, only those that are Fareza's left open. **The repository of implementation links to them.** *Why:* one fact in one place, the checker guarding it | The tracker of issues of the repository of implementation, the specification receiving only decisions — familiar to coding agents, but the reasons kept apart from the specification |
+| 3 | **Findings are kept here**, as open questions under **Open** of the section that will answer them, as now; small ones decided and recorded at once, the others left open until decided. **The repository of implementation links to them.** *Why:* one fact in one place, the checker guarding it | The tracker of issues of the repository of implementation, the specification receiving only decisions — familiar to coding agents, but the reasons kept apart from the specification |
 
 ### The frame of implementation
 
@@ -414,7 +413,7 @@ Root question: **how do the coding agents read a specification of about 227,000 
 
 | Part | Holds |
 |---|---|
-| **Rules of work** (its `CLAUDE.md`) | Every piece of work names its part of the specification (D-292); a finding goes to the specification first, never decided in silence; the line is behaviour (D-293); components, door crates, and manifests (D-323 – D-325); testing (D-03, D-132) |
+| **Rules of work** (its `CLAUDE.md`) | Every piece of work names its part of the specification (D-292); a finding goes to the specification first, never decided in silence; the line is behaviour (D-293); components, door crates, and manifests (D-323 – D-325); testing (D-03, D-132); **who decides which matter** — kept there, not in the specification (D-358) |
 | **Practice of coding** | Short files; one crate, one purpose; each crate explained, with a link to its part of the specification; tests beside the code; codes of errors from [the catalogue](4-cross-cutting.md#the-catalogue-of-codes); the technical log as [§4](4-cross-cutting.md#what-the-operator-sees); strict formatting and lints; no unchecked code without a reason |
 | **Hooks** | Formatting, checks, and the checker of manifests run by themselves |
 | **Agents of their own** | The reviewer of an update of a library (D-329); the runner of the outside agent's test (D-326); the writer of findings into the specification |
@@ -450,10 +449,10 @@ No open question.
 
 Not decided:
 
-- **Who builds v1:** coding agents implement it, with Fareza as supervisor, through tests and results, not reading the code; the specification must be usable by them. **A consideration, not a binding limit.** Claude's reading of what it suggests: languages and tools that are widely known; as few separate systems to run as possible; specifications and tests sharp enough for an agent to check itself — the standard's conformance cases and reference calculator above all. Used in weighing the language (D-123), and in the judge of the system's own forms: examples in the words of the business, which Fareza can check (D-128).
+- **Who builds v1:** coding agents implement it, with the system's owner as supervisor, through tests and results, not reading the code; the specification must be usable by them. **A consideration, not a binding limit.** What it suggests: languages and tools that are widely known; as few separate systems to run as possible; specifications and tests sharp enough for an agent to check itself — the standard's conformance cases and reference calculator above all. Used in weighing the language (D-123), and in the judge of the system's own forms: examples in the words of the business, which the system's owner can check (D-128).
 
 - The specification is written at the level of behaviour, not implementation detail, and within a time limit.
-- **Decided at implementation:** some matters get a surer answer from a prototype or a measure than on paper — numbers, the visual design and interaction, the exact writing of a form whose principle is fixed, heuristics. **They are decided at implementation, never left to a coding agent:** each is recorded as a decision Fareza approves, through the change control of this section. **Their list, kept here until each is decided** — what, and the evidence it needs:
+- **Decided at implementation:** some matters get a surer answer from a prototype or a measure than on paper — numbers, the visual design and interaction, the exact writing of a form whose principle is fixed, heuristics. **They are decided at implementation, never left to a coding agent:** each is recorded as a decision, through the change control of this section. **Their list, kept here until each is decided** — what, and the evidence it needs:
 
   | Matter | From | Evidence | Stage *(D-322)* |
   |---|---|---|---|
