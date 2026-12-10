@@ -11,7 +11,7 @@
 | Part | Where |
 |---|---|
 | **The base** — principles, the document, values, cards, formulas, examples, one writing and the fingerprint: everything the standard's forms need | **Here** |
-| **The forms of the system** — the mark for settings, the kind of action, the extensions of the rule language, the read rule, the reaction, the incoming and outgoing mappings, the agent workflow, the hold for a duty of law, the forms of presentation | **Here:** [the first three](#three-of-the-systems-forms) (D-161); [the read rule](#the-read-rule) (D-181); [the reaction](#the-reaction) (D-193); [the incoming mapping](#the-incoming-mapping) and [the agent workflow](#the-agent-workflow) (D-206); [the outgoing mapping](#the-outgoing-mapping) (D-214); [the hold for a duty of law](#the-hold-for-a-duty-of-law) (D-231); [the forms of presentation](#the-forms-of-presentation) — view, view extension, clause, formatted text, the pointer to a clause (D-287) |
+| **The forms of the system** — the mark for settings, the kind of action, the extensions of the rule language, the read rule, the reaction, the incoming and outgoing mappings, the agent workflow, the hold for a duty of law, the forms of presentation, the navigation | **Here:** [the first three](#three-of-the-systems-forms) (D-161); [the read rule](#the-read-rule) (D-181); [the reaction](#the-reaction) (D-193); [the incoming mapping](#the-incoming-mapping) and [the agent workflow](#the-agent-workflow) (D-206); [the outgoing mapping](#the-outgoing-mapping) (D-214); [the hold for a duty of law](#the-hold-for-a-duty-of-law) (D-231); [the forms of presentation](#the-forms-of-presentation) — view, view extension, clause, formatted text, the pointer to a clause (D-287); [the navigation](#the-navigation) (D-372) |
 | **Its conformance suite** | The standard's forms: the standard's conformance cases. The system's forms: their example documents in [the system's own conformance suites](../../conformance/README.md), each entering with its form (D-135) |
 
 ### Principles
@@ -26,7 +26,7 @@
 | 6 | **The document keeps what the author wrote, and looks nothing up.** A short name stays a short name; "facts as in" stays a reference. One exception: the value of a fact in an example names its kind | A translator that judges meaning before the fingerprint is taken: a second compiler |
 | 7 | **Well formed is not complete.** A half-done draft is a well-formed document; completeness is checked by the compiler | Writing tools that cannot save a draft |
 | 8 | **Keys are plain ASCII; text is in the Unicode normal form NFC.** A key written twice is refused | Two texts that look the same with two fingerprints |
-| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written`, `late` in an example, `when_new`, `about`, `closes`, `named_only`, `visible`, `direct`, `used_by_people`, `propose`, `proposal` — *D-370:* and `published`, `guidance_only`, `formatted` — appear only as `true`; the mode of a part, the way a reaction is late, the change "direct", and a scale of 1 appear only when not the usual one. Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
+| 9 | **"No" and the usual case are left out, never written.** `required`, `many`, `setting`, `repeats`, `narrower`, `as_written`, `late` in an example, `when_new`, `about`, `closes`, `named_only`, `visible`, `direct`, `used_by_people`, `propose`, `proposal` — *D-370:* and `published`, `guidance_only`, `formatted`; *D-372:* `by_default` — appear only as `true`; the mode of a part, the way a reaction is late, the change "direct", and a scale of 1 appear only when not the usual one. Not for a part where "no" is a statement of its own: `personal`, `open` | One meaning written two ways: `"required": false` beside nothing at all |
 
 ### The document
 
@@ -39,9 +39,9 @@
 | `content` | The cards, by name. Every card names its `form` | `{"Rental": {"form": "concept"}}` |
 | `applies_to` | By concept, then by property; `required` where it is | `{"Rental": {"item": {"required": true}}}` |
 
-Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`, `reaction`, `outgoing_mapping`, `incoming_mapping`, `read_rule`, `agent_workflow`, *D-231:* `hold`, *D-236:* `reading` (D-198); the extensions of the rule language, each a form of its own: `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices`; *D-370:* the forms of presentation (D-287): `view`, `view_extension`, `clause`, `formatted`, `clauses`, and *D-289:* `title` ([the sources of the form versions](#the-sources-of-the-form-versions)).
+Forms of version 1 — the standard's: `module`, `concept`, `property`, `choice_list`, `choice`, `applies_to`, `computed`, `helper`, `constraint`, `contribution`, `example`, `formula`. The system's: `setting`, `action_kind`, `reaction`, `outgoing_mapping`, `incoming_mapping`, `read_rule`, `agent_workflow`, *D-231:* `hold`, *D-236:* `reading` (D-198); the extensions of the rule language, each a form of its own: `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices`; *D-370:* the forms of presentation (D-287): `view`, `view_extension`, `clause`, `formatted`, `clauses`, and *D-289:* `title`; *D-372:* `navigation` ([the sources of the form versions](#the-sources-of-the-form-versions)).
 
-**A form used is a form stated.** A document that holds a card of a form, "applies to", the mark for settings, an example that names a kind of action, an example of the kind `react`, an example of a message, an example of the kind `sees`, a message with closed parts, or an example of the kind `agent`, without stating that form, is refused. So is a form or a version the reader does not know: it is never guessed.
+**A form used is a form stated.** A document that holds a card of a form, "applies to", the mark for settings, an example that names a kind of action, an example of the kind `react`, an example of a message, an example of the kind `sees`, a message with closed parts, an example of the kind `agent`, or *D-372:* an example of the kind `navigates`, without stating that form, is refused. So is a form or a version the reader does not know: it is never guessed.
 
 *(D-233)* **Versions of forms** ([§4](../../4-cross-cutting.md#the-versions-of-the-module-text-format)): every change of what is written in a form is a new version number; old documents read for ever by their own readers; the Studio and agents write the newest; **a form taken into the standard enters as the next version of the same name**, a table of sources naming where each version comes from; **the rules of a module mean what the version of the standard its form versions name means**. **The checks of the format are named by form and number** — `reaction.3` — never reused, never renumbered.
 
@@ -84,6 +84,7 @@ Parts every card may have: `label` and `definition` (by language), `includes`, `
 | `agent_workflow` | The system's. See [below](#the-agent-workflow) |
 | `hold` | *D-231:* the system's — `concept`, `properties`, `until` (a formula giving a date), `reason` (by language). See [below](#the-hold-for-a-duty-of-law) |
 | `view`, `view_extension`, `clause` | *D-287:* the system's. See [below](#the-forms-of-presentation) |
+| `navigation` | *D-372:* the system's — a card of the application. See [below](#the-navigation) |
 
 *D-262:* **every card of a rule may carry `clauses`**, a list of clause addresses ([below](#the-clause)).
 
@@ -100,7 +101,7 @@ Every node is an object with its `op`. A number written in a formula is never ne
 | `value` | `value` | `50,000 IDR/day`, `5%`, `"text"`, `yes`, `6 Oct 2026` |
 | `name` | `name` | A local name, a choice, or a unit — decided by the compiler |
 | `this`, `T`, `this_action`, `contributions` | — | The same words |
-| `reader`, `question_time` | — | The system's, in the condition of [a read rule](#the-read-rule) only; `question_time` also in what [a workflow](#the-agent-workflow) may see. No notation |
+| `reader`, `question_time` | — | The system's, in the condition of [a read rule](#the-read-rule) only; `question_time` also in what [a workflow](#the-agent-workflow) may see; *D-372:* `reader` also in a role's condition of [the navigation](#the-navigation). No notation |
 | `subject`, `subject_key` | — | The system's, in what [a workflow](#the-agent-workflow) may see only. No notation |
 | `get` | `from`, `name`, `args` (if called with arguments) | `x.s`, `x.s(…)` |
 | `call` | `name`, `args`, `named` | A core operation: `sum(k, x: x.amount)`, `split(r, step: 1 month)` |
@@ -148,7 +149,7 @@ The measure is the standard's reader itself: every document of the corpus that t
 
 | Part | Content |
 |---|---|
-| `kind` | `compute`, `accept`, `reject`, as the standard names them; the system's: `call`, `react`, `message_in`, `message_out`, `answer`, `sees`, `agent`, *D-257:* `shows` ([below](#the-example-of-a-view-shows)) |
+| `kind` | `compute`, `accept`, `reject`, as the standard names them; the system's: `call`, `react`, `message_in`, `message_out`, `answer`, `sees`, `agent`, *D-257:* `shows` ([below](#the-example-of-a-view-shows)), *D-372:* `navigates` ([below](#the-example-of-a-navigation-navigates)) |
 | `title`, `explanation`, `domain` | As the standard names them |
 | `zone` | The default zone, as an offset: `"+07:00"` |
 | `status`, `reason`, `replaced_by` | For an example that is replaced |
@@ -157,9 +158,9 @@ The measure is the standard's reader itself: every document of the corpus that t
 | `call` | The system's: a call of a kind of action, with its result ([below](#the-example-of-a-kind-of-action-a-call)) |
 | `steps` | The system's: the steps of an example of a reaction, each with the firings it sets off ([below](#the-example-of-a-reaction)) |
 | `message`, `send`, `result` | The system's: a message received, a decision to send, and what the message becomes ([below](#the-example-of-a-message-in); `send`, and the kinds `message_out` and `answer`, [below](#the-example-of-a-message-out), D-214) |
-| `reader`, `read_at` | The system's: who reads, and when, in an example of the kind `sees` ([below](#the-example-of-a-read-rule-sees)) |
+| `reader`, `read_at` | The system's: who reads, and when, in an example of the kind `sees` ([below](#the-example-of-a-read-rule-sees)); *D-372:* also of the kind `navigates` ([below](#the-example-of-a-navigation-navigates)) |
 | `tasks`, `attempts` | The system's: the tasks of agents, and what they try, in order, in an example of the kind `agent` ([below](#the-example-of-a-workflow-agent)) |
-| `view`, `with`, `expect` | *D-257:* the system's: the view, its parameters, and what it must show, in an example of the kind `shows` ([below](#the-example-of-a-view-shows)) |
+| `view`, `with`, `expect` | *D-257:* the system's: the view, its parameters, and what it must show, in an example of the kind `shows` ([below](#the-example-of-a-view-shows)); *D-372:* `expect` also in an example of the kind `navigates` — the reader's entries ([below](#the-example-of-a-navigation-navigates)) |
 | `questions` | A list; each has `entity`, `property`, `args`, `T`, `R`, and its `result`. *D-264:* in an example `compute`, a question may state **`cites`** — the clauses expected on the path of its trace. In an example of the kind `sees`: no `args`, `property` may be left out, and the result is visible, or closed with its reason ([below](#the-example-of-a-read-rule-sees)) |
 
 A **fact**: `label`, `entity`, `property`, `value`, `valid`, and where written `recorded`, `kind` (`replacement`, `ending`, `correction`, `retraction`, `redaction`) with its `target`. A time is a date or an instant; a date where an instant is expected means the start of that day in the example's zone, as the standard says (appendix A §2.9; VALUE-10).
@@ -511,7 +512,7 @@ In an example, the action states them as it states its actor: `"action_kind": "a
 | 8 | **Which rules apply** — whether the entity is of the concept a rule names — is read at the two times of the question, not at the time of reading |
 | 9 | **A rule for a concept holds for the concepts below it** |
 | 10 | **The condition is always written.** "Open to everyone" is a condition that is yes. A card with no condition is a half-done draft, and opens nothing |
-| 11 | **`reader` and `question_time` are written in the condition of a read rule, and nowhere else**; *in "may see" of an agent workflow too, with its own two values ([below](#the-agent-workflow))*. *D-257:* **`reader` also** in the parameters of a named reading (D-198), and in a view — its conditions for showing and its sources of values ([C13](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof), D-255). A condition shared by several rules is a helper that takes the reader as a parameter |
+| 11 | **`reader` and `question_time` are written in the condition of a read rule, and nowhere else**; *in "may see" of an agent workflow too, with its own two values ([below](#the-agent-workflow))*. *D-257:* **`reader` also** in the parameters of a named reading (D-198), and in a view — its conditions for showing and its sources of values ([C13](../c13-presentation/02-form-of-a-view.md#the-written-form-and-its-proof), D-255). *D-372:* **`reader` also** in a role's condition of [the navigation](#the-navigation). A condition shared by several rules is a helper that takes the reader as a parameter |
 | 12 | **The organisation's own modules** — where a closing may be written — are those whose owner is the organisation's account ([C10](../c10-module-lifecycle.md#installing), D-39); checked for a set of modules when it is installed |
 
 Refused by form: what a rule applies to written as one text with a dot; a list of properties with no member, or one that names a property twice; `closes` written as `false`; a condition written as text; a list of readers on the card; an unknown value in a formula; `named_only` written as `false`.
@@ -1245,6 +1246,59 @@ Every item and part may carry **`name`** (its address in the view, never used ag
 
 **The pointer** (*D-262*): every card of a rule — `computed`, `helper`, `constraint`, `contribution`, `read_rule`, `reaction`, `action_kind`, `agent_workflow`, `hold` — may carry **`clauses`**, a list of clause addresses. **An example `compute`** may state, on a question, **`cites`** — the clauses expected on the path of its trace (D-264).
 
+### The navigation
+
+*(D-372)* **The navigation per role** ([C13 E](../c13-presentation/05-composition-and-life-cycle.md#composition-and-life-cycle), point 1) — **the form `navigation`, version 1: a card of the application.** It changes no computed result, so the application holds it (D-87; [the application](11-base-modules.md#base-modules-the-application-and-the-birth-package)).
+
+```json
+"navigation": {"form": "navigation",
+ "roles": [
+   {"name": "claims_handlers",
+    "condition": {"op": "get", "name": "handles_claims", "from": {"op": "reader"}},
+    "entries": [{"view": "claims_to_approve"}, {"model": "Claim"}]},
+   {"name": "everyone",
+    "condition": {"op": "value", "value": {"yes_no": true}},
+    "entries": [{"model": "Customer"}]}]}
+```
+
+| Part | Content |
+|---|---|
+| `roles` | A list, in order. Each role has a `name`, a `condition`, and its `entries` |
+| `condition` | A formula that gives yes or no — **a condition over the reader, as in a read rule**: `{"op": "reader"}` is the entity that reads ([the read rule](#the-read-rule)) |
+| `entries` | A list, in order. Each is `{"view": …}` — a view of a view module in the set — or `{"model": …}` — a part of the generated base by its model address: the list of a concept, the form of a kind of action, the list of a named reading ([C13 D](../c13-presentation/04-generated-base.md#the-generated-base), D-267). Named as every name is, by the standard's rules of address |
+
+**What the card means.**
+
+| # | Rule |
+|---|---|
+| 1 | **A role fits a reader** when its condition gives yes at the time of reading. It is judged through the read gate as a free question, as a view's condition for showing ([C13 B3](../c13-presentation/02-form-of-a-view.md#pointing-and-conditions)). A condition that cannot tell does not fit, as an opening does not open (read rule, rule 6) |
+| 2 | **A reader's entries:** those of every role that fits, in the order of the roles; an entry already given is not given again |
+| 3 | **No role fits, or no card `navigation`:** the navigation by default ([C13 D](../c13-presentation/04-generated-base.md#the-generated-base), point 6) |
+| 4 | **Checked for the set at installing:** every entry exists in the set; **a view not installed is refused**, naming the role and the entry |
+
+Refused by form: a condition written as text; a role with no entry; a role's name written twice; an entry written twice in one role.
+
+#### The example of a navigation: navigates
+
+**The kind `navigates`** — "reader *X* sees these entries":
+
+| Part | Content |
+|---|---|
+| `facts` | The starting facts, as in every example |
+| `reader` | The entity that reads |
+| `read_at` | The time of reading |
+| `expect` | `entries` — the reader's entries, in order, written as on the card; or `by_default`, written only as `true` — no role fits the reader |
+
+```json
+"hana_sees_the_claims_entries": {"form": "example", "kind": "navigates",
+ "facts": {"recorded": "2026-12-01", "rows": [ … ]}, "reader": "hana", "read_at": "2026-12-07",
+ "expect": {"entries": [{"view": "claims_to_approve"}, {"model": "Claim"}, {"model": "Customer"}]}}
+```
+
+**Compared exactly, the order included.** An example of the kind `navigates` holds only these parts — never a value. It is an example of the application, run as an acceptance test before installing (D-77), by the module lifecycle's runner of examples ([C10](../c10-module-lifecycle.md#its-doors), door 4), through presentation's door 5 ([C13](../c13-presentation/01-concept.md#its-doors)).
+
+**Its conformance suite:** no samples yet ([known debt](../../conformance/README.md#known-debt)).
+
 ### The sources of the form versions
 
 *(D-236)* For every version of every form: where it comes from, and the first release of the system that reads it (D-233, D-235). A form taken into the standard is added here as the next version of its name. *D-245:* **every freeze record names the first release that reads every form version it uses**, from this table, so an older release reads it from the package ([§4](../../4-cross-cutting.md#closing-of-the-cross-cutting-section)).
@@ -1256,6 +1310,7 @@ Every item and part may carry **`name`** (its address in the view, never used ag
 | `iterate`, `text_operations`, `functions`, `order_and_filter`, `action_parts`, `ordered_choices` | 1 | The system | 1.0.0 |
 | `view`, `view_extension`, `clause`, `formatted`, `clauses` — *D-287* | 1 | The system | 1.0.0 |
 | `title` — *D-289* | 1 | The system | 1.0.0 |
+| `navigation` — *D-372* | 1 | The system | 1.0.0 |
 
 ### The checks of the format
 
@@ -1273,7 +1328,7 @@ Every item and part may carry **`name`** (its address in the view, never used ag
 | `formula.2` | The parts of a record have different names | [Formulas](#formulas); CF-40 |
 | `formula.3` | A unit has a code above the line | [Formulas](#formulas); appendix A §2.4 |
 | `formula.4` | A number written in a formula is never negative: a negative is `negate` | [Formulas](#formulas) |
-| `formula.5` | `reader` and `question_time` only in the condition of a read rule, and in what a workflow may see — *D-257:* `reader` also in a named reading's parameters and in a view; `subject` and `subject_key` only in what a workflow may see | [Formulas](#formulas); [the read rule](#the-read-rule), rule 11 |
+| `formula.5` | `reader` and `question_time` only in the condition of a read rule, and in what a workflow may see — *D-257:* `reader` also in a named reading's parameters and in a view; `subject` and `subject_key` only in what a workflow may see; *D-372:* `reader` also in a role's condition of the navigation | [Formulas](#formulas); [the read rule](#the-read-rule), rule 11 |
 | `formula.6` | An argument is a node, a binding, or a unit; a named argument is one of the list | [Formulas](#formulas) |
 | `property.1` | `searchable` only on a property of type text | [Cards](#cards) (D-198) |
 | `computed.1` | A computed property that passes a personal value on unchanged is not marked "not personal" | [Cards](#cards) (D-160) |
@@ -1281,7 +1336,7 @@ Every item and part may carry **`name`** (its address in the view, never used ag
 | `setting.1` | The default fits its property — value type, unit and quantity, choice list, direction | [The mark for settings](#the-mark-for-settings); [settings](06-settings.md) |
 | `setting.2` | A computed property is no setting | [The mark for settings](#the-mark-for-settings) |
 | `example.1` | A label is written twice in no example, nor along a chain of `as_in`, across modules | [Examples](#examples) (D-160) |
-| `example.2` | An example holds only the parts of its kind — `sees` no action, call, steps, message, or send; `react` no action, call, or questions; `message_in`, `message_out`, and `answer` no action, call, steps, or questions; *D-257:* `shows` only its parts | [Examples](#examples) and the examples of each form |
+| `example.2` | An example holds only the parts of its kind — `sees` no action, call, steps, message, or send; `react` no action, call, or questions; `message_in`, `message_out`, and `answer` no action, call, steps, or questions; *D-257:* `shows` only its parts; *D-372:* `navigates` only its parts | [Examples](#examples) and the examples of each form |
 | `action_kind.1` | Its concepts and properties exist in the module set and apply | [Kinds of action](04-vocabulary.md#kinds-of-action) |
 | `action_kind.2` | Its fixed facts fit their properties | [Kinds of action](04-vocabulary.md#kinds-of-action) |
 | `action_kind.3` | The parts the caller gives are properties that apply | [Kinds of action](04-vocabulary.md#kinds-of-action) |
@@ -1371,6 +1426,10 @@ Every item and part may carry **`name`** (its address in the view, never used ag
 | `view.14` | A citation points to a computed value — checked for the set at installing | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
 | `example.3` | `cites` only in an example `compute`, and only clauses | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
 | `title.1` | `title` names a property the same module applies to the concept, with one value, of the type text, number, date, or instant | [Cards](#cards); [C13](../c13-presentation/04-generated-base.md#the-generated-base) (D-289) |
+| `navigation.1` | Only in an application, at most one card `navigation` — checked at installing | [The navigation](#the-navigation) (D-372) |
+| `navigation.2` | Every role has a name, written once in the card, a condition, and at least one entry; no entry twice in one role | [The navigation](#the-navigation) (D-372) |
+| `navigation.3` | A role's condition is a formula, never a text, and gives yes or no | [The navigation](#the-navigation) (D-372) |
+| `navigation.4` | Every entry is a view or a model address of the generated base, and exists in the set; a view not installed is refused — checked for the set at installing | [The navigation](#the-navigation), rule 4 (D-372) |
 
 ### One writing, and the fingerprint
 

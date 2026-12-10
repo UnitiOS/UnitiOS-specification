@@ -15,7 +15,7 @@
 | Group | Part | In short | From | Where |
 |---|---|---|---|---|
 | Module | **Module header** | Module address; modules used with exact versions (CHANGE-14); versions of the forms used (D-61) | Standard, plus the form versions | [module](05-rules-and-examples.md#the-module-as-a-whole-and-its-examples) |
-| | Examples as proof | Three kinds in the standard: compute, accept, reject (`form/08`); *D-370:* eleven with the system's own — `call`, `react`, `message_in`, `message_out`, `answer`, `sees`, `agent`, `shows` ([the format](12-module-text-format.md#examples)) | Standard, plus the system's kinds | [module](05-rules-and-examples.md#the-module-as-a-whole-and-its-examples) |
+| | Examples as proof | Three kinds in the standard: compute, accept, reject (`form/08`); *D-370, D-372:* twelve with the system's own — `call`, `react`, `message_in`, `message_out`, `answer`, `sees`, `agent`, `shows`, `navigates` ([the format](12-module-text-format.md#examples)) | Standard, plus the system's kinds | [module](05-rules-and-examples.md#the-module-as-a-whole-and-its-examples) |
 | Vocabulary | Concept card | Label, definition, includes, excludes, one parent (`form/04`) | Standard | [concepts and properties](#concepts-and-properties) |
 | | Property card | Value type, number of values, quantity and direction for numbers, personal data mark; the system's mark "opened only when named" ([format](12-module-text-format.md#the-read-rule), D-181) | Standard | [concepts and properties](#concepts-and-properties) |
 | | "Applies to", and required | | Standard | [concepts and properties](#concepts-and-properties) |

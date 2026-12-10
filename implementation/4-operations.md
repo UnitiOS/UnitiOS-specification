@@ -1,6 +1,6 @@
 # Operations
 
-*In short:* this file holds how Uniti's own installations are run, and who holds which key. The root key is kept offline on two hardware security keys, one in a sealed custody; the key of releases is held by the system's owner, and builds for the preview are signed by a working key of CI (D-303, D-305, D-314). A release is built twice, on CI and on a clean machine apart, and signed only if the two are equal (D-308). Security releases, the review of libraries, backups off the machine, and notices to the operator are carried out as below (D-328 – D-331); a second person guards against the system's owner's absence (D-332), and what cannot be made again is written down when made (D-315).
+*In short:* this file holds how Uniti's own installations are run, and who holds which key. The root key is kept offline on two hardware security keys, one in a sealed custody; the key of releases is held by the system's owner, *D-371:* as is the key of the home of the base modules until Community OS takes it over, and builds for the preview are signed by a working key of CI (D-303, D-305, D-314). A release is built twice, on CI and on a clean machine apart, and signed only if the two are equal (D-308). Security releases, the review of libraries, backups off the machine, and notices to the operator are carried out as below (D-328 – D-331); a second person guards against the system's owner's absence (D-332), and what cannot be made again is written down when made (D-315).
 
 ## Keys and releases
 
@@ -11,7 +11,7 @@ The chain of signatures every installation checks — the root, the working keys
 | | |
 |---|---|
 | **The root key** | **Offline, on two hardware security keys kept in two places** — one of them in a sealed custody, its PIN sealed apart ([the second person](#the-second-person), D-332) —, used rarely: only to certify the working keys and to revoke them |
-| **The working keys** | **Community OS's key for the community modules, in its vault** (as D-218); **the key of the system's releases, held by the system's owner**; **the key of names** — who holds it: D-314, below; **the working key of CI**, for the preview only (D-305) |
+| **The working keys** | **Community OS's key for the community modules, in its vault** (as D-218); **the key of the system's releases, held by the system's owner**; **the key of names** — who holds it: D-314, below; *D-371:* **the key of the home of the base modules** — who holds it: below; **the working key of CI**, for the preview only (D-305) |
 | **Its cost** | Two hardware security keys; a small ceremony whenever a working key is replaced |
 
 *(D-314)* **Who holds the key of names**, with D-312.
@@ -21,6 +21,15 @@ The chain of signatures every installation checks — the root, the working keys
 | **Until Community OS is live** | **Held by the system's owner, on a hardware security key**, as the key of releases. Few organisations are founded in production then — at first Uniti alone |
 | **When Community OS is live** | The root certifies **a new key of names in Community OS's vault**; the key of names the system's owner held is **retired, not revoked**, so the certificates it issued stay valid |
 | *Not chosen* | The key of names in the vault of the organisation Uniti from the start — easier, but on a server that is online, the weakness that took the root offline (D-303) |
+
+*(D-371)* **The key of the home of the base modules**, a working key with its own purpose, on the pattern of the key of names (D-316). What it may sign: [§5](../spec/5-technology.md#the-chain-of-signatures).
+
+| | |
+|---|---|
+| **Made** | **In stage 0**, beside CI's working key; certified by the root for the base modules only; written on the sheet of the keys (D-315) |
+| **Until Community OS is built** | **Held by the system's owner, on a hardware security key**, as the key of names (D-314). **From stage 1 it signs every version of `uniti-base`**, frozen at build time with its freeze record — the system's owner named as who froze and who confirmed each expected result ([C2 base modules](../spec/3-components/c2-model-store/11-base-modules.md#base-modules-the-application-and-the-birth-package)) |
+| **When Community OS is built** | **Community OS takes it over as the signer of `uniti-base`**; every version signed before stays valid |
+| *Not chosen* | The release's signature, then the base modules frozen again when the kernel of Uniti is born — that kernel cannot sign its own birth package; the base modules as part of the release — exports carrying them with no home's signature |
 
 *(D-305)* **Two kinds of release**, so that the preview is installed by itself while the key of releases stays in the system's owner's hands (D-303). What each is trusted by: [§5](../spec/5-technology.md#releases).
 

@@ -271,6 +271,7 @@ Duties of the module lifecycle decided in other files: [§2 Module lifecycle](..
 | `react` | C5's door 3, the starting facts and each step's action recorded through the write gate, the clock set through C5's door 1 ([C5](c5-reactions-and-clock.md#its-doors)) |
 | `sees` | The read gate's door 1, the reader taken from the example and the time of reading its `read_at` ([C12](c12-read-gate.md#its-doors)) |
 | `shows` | Presentation's door 5, given the example kernel prepared by door 3 ([C13](c13-presentation/01-concept.md#its-doors)) |
+| `navigates` | *D-372:* presentation's door 5, widened, given the example kernel prepared by door 3: the reader's entries compared in order ([C13](c13-presentation/01-concept.md#its-doors); [the format](c2-model-store/12-module-text-format.md#the-example-of-a-navigation-navigates)) |
 | `agent` | *D-365:* each attempt submitted through the write gate with the example's task and workflow; the write gate's fences and the read gate's door 9 judge it ([the format](c2-model-store/12-module-text-format.md#the-example-of-a-workflow-agent)) |
 | `message_in` | *D-365:* the doors in's door 1, "apply an incoming mapping" ([C6](c6-doors-in.md#its-doors)), then the write gate ([the format](c2-model-store/12-module-text-format.md#the-example-of-a-message-in)) |
 | `message_out` | *D-365:* the decision to send recorded through the write gate, then the read gate's doors 10 and 11 on the example kernel ([C12](c12-read-gate.md#its-doors); [the format](c2-model-store/12-module-text-format.md#the-example-of-a-message-out)) |
