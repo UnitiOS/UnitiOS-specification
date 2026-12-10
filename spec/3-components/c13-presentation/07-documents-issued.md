@@ -8,7 +8,7 @@
 
 *(D-272, D-273)* Root question: **what is recorded when a document is issued, and as whom is its content read?**
 
-**What follows** — *D-272, decided by Claude:*
+**What follows** — *D-272:*
 
 | # | Decision | From |
 |---|---|---|
@@ -23,7 +23,7 @@
 
 **How an issue is carried out** — *D-354:* **as the doors out deliver a decision to send.** Presentation reads the decisions to issue recorded, and those with no result, through the evaluator's door 13; asks the read gate's door 12 for the content ([C12](../c12-read-gate.md#its-doors)); renders; stores the file through the kernel's door 7; and submits the fact of result through the write gate — door 2 of [its doors](01-concept.md#its-doors).
 
-**Who the reader is** — *D-273, decided by Fareza:* **the recipient, as for a message out** ([C11](../c11-doors-out.md); D-184, D-186). With no recipient — an internal report — **the issuer**; a reaction with no recipient — **its responsible person**. **A part closed to the reader: the document is not issued**, and the issuer is told which parts — never their values. **The issuer's preview** shows what the issuer may see, the rest locked.
+**Who the reader is** — *D-273:* **the recipient, as for a message out** ([C11](../c11-doors-out.md); D-184, D-186). With no recipient — an internal report — **the issuer**; a reaction with no recipient — **its responsible person**. **A part closed to the reader: the document is not issued**, and the issuer is told which parts — never their values. **The issuer's preview** shows what the issuer may see, the rest locked.
 
 - **So:** what leaves is guarded by the read rules of **the one it goes to**. A letter to a customer holds only what that customer may see.
 - **A consequence** (D-262): **a clause of a private module cited in a letter must be opened to the recipient by a read rule** — the policy wording to its holders —, or the letter is refused, naming the clause. *D-298:* the opening is a read rule over the meta view whose condition relates the reader to the wording — "the reader holds a policy on this wording" ([C2 read rules](../c2-model-store/09-read-rules.md#read-rules), point 7).
@@ -45,7 +45,7 @@
 
 *(D-274, D-275)* Root question: **how does a document from outside — a scanned invoice, a lab result, a signed contract — become facts that can be traced to their place in the file?**
 
-**What follows** — *D-274, decided by Claude:*
+**What follows** — *D-274:*
 
 | # | Decision | From |
 |---|---|---|
@@ -56,11 +56,11 @@
 | 5 | **Reading the file follows the read rules of the facts that refer to it** — *D-290:* the document's own, its file marked personal (D-277); a pointer opens nothing more | D-34 |
 | 6 | **A document changing roles:** a contract drafted inside and issued, then signed and uploaded again — **a new file and a new document**, referring to the one issued as "signed copy of" | Finding I |
 
-**The kinds of place** — *D-275, decided by Fareza:* **a closed list — a page, or an area on a page**, the area in fractions of the page's width and height, so that it does not depend on resolution. **No place means the whole file.** A file with no pages — a spreadsheet, audio — is pointed to only as a whole in v1. **No text of the file is copied into a pointer.** The list may grow later — a quotation, say —; a kind once used is never removed. *Not chosen:* a quotation of the text — readable without opening the file, but copying content, often personal, into every pointer, so that redaction would have to reach pointers too; positions of characters in the document's text — precise, but broken when the text is extracted again by another tool, and not checkable by a person.
+**The kinds of place** — *D-275:* **a closed list — a page, or an area on a page**, the area in fractions of the page's width and height, so that it does not depend on resolution. **No place means the whole file.** A file with no pages — a spreadsheet, audio — is pointed to only as a whole in v1. **No text of the file is copied into a pointer.** The list may grow later — a quotation, say —; a kind once used is never removed. *Not chosen:* a quotation of the text — readable without opening the file, but copying content, often personal, into every pointer, so that redaction would have to reach pointers too; positions of characters in the document's text — precise, but broken when the text is extracted again by another tool, and not checkable by a person.
 
-**A document's text marked personal** — *D-275, decided by Fareza:* **always.** Closed unless opened by a read rule — an organisation opens it per kind of document —; within the reach of erasing a person ([below](#erasing-within-a-document-issued-and-discussion-as-facts)). It follows v1's rule: marked "yes" when its owner may be a person (CF-21). *Not chosen:* the organisation choosing per kind — more flexible, but open by default and easily forgotten.
+**A document's text marked personal** — *D-275:* **always.** Closed unless opened by a read rule — an organisation opens it per kind of document —; within the reach of erasing a person ([below](#erasing-within-a-document-issued-and-discussion-as-facts)). It follows v1's rule: marked "yes" when its owner may be a person (CF-21). *Not chosen:* the organisation choosing per kind — more flexible, but open by default and easily forgotten.
 
-**What a pointer names** — *D-290, decided by Fareza* ([the blind paper test](../../../appendix/presentation-blind-test.md)): **the document entity, not its file**, with its place. The write gate checks that the document exists and is open to the actor; the file is reached only through the document and its read rules. *Why:* it points through meaning, as the rest of the system does; whoever approves need not attach the file again; the rule "only the one who uploads attaches" stays. *Not chosen:* letting an approving action attach a file already in the store — it would loosen that rule.
+**What a pointer names** — *D-290* ([the blind paper test](../../../appendix/presentation-blind-test.md)): **the document entity, not its file**, with its place. The write gate checks that the document exists and is open to the actor; the file is reached only through the document and its read rules. *Why:* it points through meaning, as the rest of the system does; whoever approves need not attach the file again; the rule "only the one who uploads attaches" stays. *Not chosen:* letting an approving action attach a file already in the store — it would loosen that rule.
 
 **Checked against the cases:**
 
@@ -78,7 +78,7 @@
 
 **A fact of the standard:** it has **no top concept** — "a concept without a parent stands at the top; the form does not provide one top concept for all entities" (`form/04` §2.4) —, and a reference names its concept (VALUE-16). So "a comment on any entity" cannot be written in the standard's forms.
 
-**What follows** — *D-276, decided by Claude:*
+**What follows** — *D-276:*
 
 | # | Decision | From |
 |---|---|---|
@@ -90,9 +90,9 @@
 | 6 | **Approved minutes are a document issued**; their decisions and follow-ups facts; private drafts after v1 | Case 4 of the [documents exploration](../../../explore/documents.md) |
 | 7 | **The text of a discussion** formatted, marked personal, never removed whole | D-259, D-275; the kernel only adds |
 
-**Erasing within a document issued** — *D-277, decided by Fareza:* **within reach.** A document issued **whose recipient is the person, or whose subject refers to them**, enters the reach of "erase a person" — grouped by the property through which it refers, chosen by the confirming person, as every group is ([§4](../../4-cross-cutting.md#the-rights-of-the-person-the-data-is-about)). **The file's content is destroyed; its fingerprint and frame stay.** So **a document's file is marked personal, as its text** (D-275). **A hold for a duty of law blocks it while in force.** The person's name written freely in the prose of others stays **a limit stated openly** (D-228). *Not chosen:* the legal copy always whole — simpler, but personal data kept in files for ever after any duty of law has ended.
+**Erasing within a document issued** — *D-277:* **within reach.** A document issued **whose recipient is the person, or whose subject refers to them**, enters the reach of "erase a person" — grouped by the property through which it refers, chosen by the confirming person, as every group is ([§4](../../4-cross-cutting.md#the-rights-of-the-person-the-data-is-about)). **The file's content is destroyed; its fingerprint and frame stay.** So **a document's file is marked personal, as its text** (D-275). **A hold for a duty of law blocks it while in force.** The person's name written freely in the prose of others stays **a limit stated openly** (D-228). *Not chosen:* the legal copy always whole — simpler, but personal data kept in files for ever after any duty of law has ended.
 
-**A comment on any entity** — *D-277, decided by Fareza:* **no new mechanism.** The Studio has a pattern **"add a discussion to this concept"**: it makes a concept of comment that refers to the concept, with read rules following the concept's own. **Comments then show by themselves as a related list in the detail page** of the generated base (D-266). A discussion of a module in Community OS uses a module of Community OS's own. *Why:* [§1](../../1-scope.md#documents) promises discussion as facts with no new mechanism; the read rules stay ordinary. *Not chosen:* a base module "Discussion" with a reference to any entity — one panel on every detail page, but **an extension of the standard's forms** (no top concept) and read rules over an entity whose concept is unknown.
+**A comment on any entity** — *D-277:* **no new mechanism.** The Studio has a pattern **"add a discussion to this concept"**: it makes a concept of comment that refers to the concept, with read rules following the concept's own. **Comments then show by themselves as a related list in the detail page** of the generated base (D-266). A discussion of a module in Community OS uses a module of Community OS's own. *Why:* [§1](../../1-scope.md#documents) promises discussion as facts with no new mechanism; the read rules stay ordinary. *Not chosen:* a base module "Discussion" with a reference to any entity — one panel on every detail page, but **an extension of the standard's forms** (no top concept) and read rules over an entity whose concept is unknown.
 
 **Checked against the cases:**
 
@@ -104,4 +104,4 @@
 | A discussion of a tax module in Community OS | ✓ Community OS's own module |
 | The minutes of a board meeting | ✓ Decisions as facts; the approved minutes a document issued |
 
-**Work and communication beyond v1** — *D-278, decided by Fareza:* communication between people inside — chat, sending documents, notifications, a forum —, a space of work alone or in groups — documents, spreadsheets, reports —, and Uniti's own agent runtime **stay outside v1** ([§1](../../1-scope.md#out-of-scope)); **their shape is sketched in [after v1](11-after-v1.md#after-v1--the-sketch-and-what-v1-guards-now)**, so that v1 does not block them. The analysis is kept in the topic [work and communication](../../../explore/work-and-communication.md) — not a decision.
+**Work and communication beyond v1** — *D-278:* communication between people inside — chat, sending documents, notifications, a forum —, a space of work alone or in groups — documents, spreadsheets, reports —, and Uniti's own agent runtime **stay outside v1** ([§1](../../1-scope.md#out-of-scope)); **their shape is sketched in [after v1](11-after-v1.md#after-v1--the-sketch-and-what-v1-guards-now)**, so that v1 does not block them. The analysis is kept in the topic [work and communication](../../../explore/work-and-communication.md) — not a decision.

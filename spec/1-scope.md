@@ -161,7 +161,7 @@ No open question.
 
 ## Notes
 
-**Direction stated by Fareza.**
+**The direction.**
 
 - The new system is **not a revision of the PoC**. It is built from the Uniti Standard.
 - **Its intelligence is designed from the start**, following the AI-native principle. In the PoC, agents were like an added component, even though many foundation decisions were made with agents in mind; the final layer and its impact were never visible because the agents were never the focus.

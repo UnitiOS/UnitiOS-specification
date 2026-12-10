@@ -8,9 +8,9 @@
 
 *(D-284 – D-286)* Root question: **what must v1 guard now, so that what comes after it can enter with no foundation taken apart?**
 
-**One meaning, several places of keeping** — *D-285, decided by Fareza:* **v1 stays exactly as it is — the graph and the kernel the only places of content** ([§2](../../2-architecture.md#places-of-content-and-mechanisms), D-06). **After v1, a third place — the space of work —** for content that is neither meaning nor testimony: conversations, drafts, scratch work, work in groups, with a step **"make it a record"**. **It is not a place outside meaning:** its content speaks the same language — a chat naming "sales" or "claim K-102" **points to addresses and entities**; a draft uses the one model of prose, slots by address; a sheet uses **the standard's formula language** and concepts of the graph. **Only its keeping differs** — not testimony, so edited and deleted. *Not chosen:* keeping it only in `explore/` — free, but v1 could close the way by accident. The analysis: [work and communication](../../../explore/work-and-communication.md).
+**One meaning, several places of keeping** — *D-285:* **v1 stays exactly as it is — the graph and the kernel the only places of content** ([§2](../../2-architecture.md#places-of-content-and-mechanisms), D-06). **After v1, a third place — the space of work —** for content that is neither meaning nor testimony: conversations, drafts, scratch work, work in groups, with a step **"make it a record"**. **It is not a place outside meaning:** its content speaks the same language — a chat naming "sales" or "claim K-102" **points to addresses and entities**; a draft uses the one model of prose, slots by address; a sheet uses **the standard's formula language** and concepts of the graph. **Only its keeping differs** — not testimony, so edited and deleted. *Not chosen:* keeping it only in `explore/` — free, but v1 could close the way by accident. The analysis: [work and communication](../../../explore/work-and-communication.md).
 
-**The guards that bind v1 now** — *D-284, decided by Claude*, each following from an invariant that exists:
+**The guards that bind v1 now** — *D-284*, each following from an invariant that exists:
 
 | # | Guard | From |
 |---|---|---|
@@ -35,4 +35,4 @@
 | Uniti's own agent runtime; a conversation in the shell | A client inside; its conversations items of a space |
 | Public surfaces; a phone application | Later, as clients of the same doors |
 
-**The picture, sharpened** — *D-286, decided by Fareza:* a sixth belief, in [§2](../../2-architecture.md#the-picture--direction-stated-by-fareza).
+**The picture, sharpened** — *D-286:* a sixth belief, in [§2](../../2-architecture.md#the-picture--the-direction).

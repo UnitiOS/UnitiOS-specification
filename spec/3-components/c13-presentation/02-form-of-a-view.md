@@ -42,7 +42,7 @@
 
 *(D-254)* Root question: **how much of a page does a view decide, and how much does the shell lock — so that views can be assembled, extended, and combined like logic modules, and still look as one?**
 
-**The principle: the form fixed, the content open and growing, the style locked** — the principle of logic modules, applied to views (stated by Fareza):
+**The principle: the form fixed, the content open and growing, the style locked** — the principle of logic modules, applied to views:
 
 | | **Logic modules** (as they are) | **View modules** |
 |---|---|---|

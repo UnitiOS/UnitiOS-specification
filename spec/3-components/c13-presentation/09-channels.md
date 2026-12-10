@@ -8,7 +8,7 @@
 
 *(D-281)* Root question: **how does one view reach a person through every channel — the web shell, MCP Apps in an agent's session, a document issued — with no rule that differs by channel?**
 
-**What follows** — *D-281, decided by Claude:*
+**What follows** — *D-281:*
 
 | # | Decision | From |
 |---|---|---|

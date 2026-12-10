@@ -8,7 +8,7 @@
 
 *(D-279, D-280)* Root question: **what must the write gate, identity, and the doors add so that the shell is good to use — with no judge weakened?**
 
-**What follows** — *D-279, decided by Claude:*
+**What follows** — *D-279:*
 
 | # | Decision | Component | From |
 |---|---|---|---|
@@ -21,7 +21,7 @@
 | 7 | **A pointer to a place:** the write gate checks — *D-290:* — that its document exists and is open to the actor, and the place's form — a page ≥ 1, an area within 0 – 1. **The gate never reads a file's content** | C4 | D-274, D-275, D-290 |
 | 8 | **The confirmations of review of a changed clause** shown on the confirmation page of freezing — one confirmation | C7, [C10](../c10-module-lifecycle.md#freezing) | D-263 |
 
-**Approving several with one confirmation** — *D-280, decided by Fareza:* **one confirmation of will for a list.** The confirmation page shows **every item**, with its main values, and the totals; **the fingerprint confirmed covers the whole list** (D-173). **Every approval is still recorded apart**, each referring to the same confirmation. **The most items per list is a number at implementation** ([§6](../../6-implementation.md#notes)). **Never through an agent's door** (D-26). Advance approvals with limits stay available beside it (D-21). *Made clear (D-291; [the blind paper test](../../../appendix/presentation-blind-test.md)):* **an approval here is that of D-21** — of a proposal, by the one responsible; a module's own action named "approve" is an ordinary action, done on several rows by a list's action on several rows ([B2](02-form-of-a-view.md#page-patterns-and-their-regions)). **An agent may gather the list and hand the person the link** (D-173); only the person confirms. **A list longer than the most items is confirmed in parts.** **One approval refused by the write gate leaves the others recorded**; the page shows which. *Why:* real work — a claims handler approving 200 a day — becomes possible, each item still seen and recorded. *Not chosen:* one by one, with advance approvals for volume — stricter on paper, but pushing organisations to looser automatic approvals.
+**Approving several with one confirmation** — *D-280:* **one confirmation of will for a list.** The confirmation page shows **every item**, with its main values, and the totals; **the fingerprint confirmed covers the whole list** (D-173). **Every approval is still recorded apart**, each referring to the same confirmation. **The most items per list is a number at implementation** ([§6](../../6-implementation.md#notes)). **Never through an agent's door** (D-26). Advance approvals with limits stay available beside it (D-21). *Made clear (D-291; [the blind paper test](../../../appendix/presentation-blind-test.md)):* **an approval here is that of D-21** — of a proposal, by the one responsible; a module's own action named "approve" is an ordinary action, done on several rows by a list's action on several rows ([B2](02-form-of-a-view.md#page-patterns-and-their-regions)). **An agent may gather the list and hand the person the link** (D-173); only the person confirms. **A list longer than the most items is confirmed in parts.** **One approval refused by the write gate leaves the others recorded**; the page shows which. *Why:* real work — a claims handler approving 200 a day — becomes possible, each item still seen and recorded. *Not chosen:* one by one, with advance approvals for volume — stricter on paper, but pushing organisations to looser automatic approvals.
 
 **Checked against the cases:**
 

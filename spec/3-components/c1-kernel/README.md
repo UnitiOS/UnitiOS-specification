@@ -23,7 +23,7 @@ No open question.
 
 ### Product facts checked for part S3 (13 Nov 2026)
 
-Checked by Claude against the sources named, on 13 Nov 2026. Facts, not decisions.
+Checked against the sources named, on 13 Nov 2026. Facts, not decisions.
 
 | Product | Facts | Source |
 |---|---|---|
@@ -35,7 +35,7 @@ Checked by Claude against the sources named, on 13 Nov 2026. Facts, not decision
 | XTDB | MPL 2.0; JUXT, its company, has been acquired by Grid Dynamics | [GitHub](https://github.com/xtdb/xtdb), [announcement](https://discuss.xtdb.com/t/ann-juxt-to-become-part-of-grid-dynamics/497) |
 | MCP SDKs | Official SDKs exist for Go and for Rust; their tiers were not verified | [SDK tiers](https://modelcontextprotocol.io/community/sdk-tiers) |
 
-**Not checked:** that SQLite's file format has been stable for over twenty years — from Claude's memory.
+**Not checked:** that SQLite's file format has been stable for over twenty years — stated from memory, with no source.
 
 ### From the architecture discussion
 

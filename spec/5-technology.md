@@ -2,7 +2,7 @@
 
 **Status: Done.**
 
-*In short:* this section chooses the technology for what the components decided, through **two filters**: everything v1 is built from is open source under a permissive licence, with nothing resting on one small vendor — two named exceptions —, and v1 runs both in the cloud and on an organisation's own servers. **The stack of v1:** Rust, with the compiler in the same language; **stack B** — a journal of our own with SQLite and DuckDB embedded, one folder per organisation — and stack A, PostgreSQL, the written fallback; the module text in JSON; the web shell in TypeScript and React; a document issued as PDF/A, made by Typst on the server. **v1 itself is open source under Apache-2.0**, and no code of the PoC is used. **The keys are in two levels** — a root offline on hardware security keys, and working keys each certified for one purpose; a release is built twice and signed by Fareza, while builds for the preview are signed by CI. v1 runs on an ordinary Linux server, its CI written as plain scripts, installed by pull.
+*In short:* this section chooses the technology for what the components decided, through **two filters**: everything v1 is built from is open source under a permissive licence, with nothing resting on one small vendor — two named exceptions —, and v1 runs both in the cloud and on an organisation's own servers. **The stack of v1:** Rust, with the compiler in the same language; **stack B** — a journal of our own with SQLite and DuckDB embedded, one folder per organisation — and stack A, PostgreSQL, the written fallback; the module text in JSON; the web shell in TypeScript and React; a document issued as PDF/A, made by Typst on the server. **v1 itself is open source under Apache-2.0**, and no code of the PoC is used. **The keys are in two levels** — a root offline on hardware security keys, and working keys each certified for one purpose; a release is built twice and signed by the system's owner, while builds for the preview are signed by CI. v1 runs on an ordinary Linux server, its CI written as plain scripts, installed by pull.
 
 ## Specification
 
@@ -83,7 +83,7 @@ Every component is designed, and none asks for what the stack cannot give: the d
 | | |
 |---|---|
 | **The root key** | **Offline, on two hardware security keys kept in two places** — one of them in a sealed custody, its PIN sealed apart ([§6 operations](6-implementation.md#operations), D-332) —, used rarely: only to certify the working keys and to revoke them. **Every installation trusts the root key**: the public key that comes with every installation is the root's, not Community OS's working key (D-218) |
-| **The working keys** | Sign day by day, each certified by the root: **Community OS's key for the community modules, in its vault** (as D-218); **the key of the system's releases, held by Fareza**; **the key of names**, signing certificates of name ([§2](2-architecture.md#community-oss-place-and-owner-names), D-312, D-316) — who holds it: D-314, below; **the working key of CI**, for the preview only (D-305) |
+| **The working keys** | Sign day by day, each certified by the root: **Community OS's key for the community modules, in its vault** (as D-218); **the key of the system's releases, held by the system's owner**; **the key of names**, signing certificates of name ([§2](2-architecture.md#community-oss-place-and-owner-names), D-312, D-316) — who holds it: D-314, below; **the working key of CI**, for the preview only (D-305) |
 | **A working key leaked** | The root revokes it and certifies a new one; installations need no change, those offline included once they receive the statement. Versions under the revoked key checked again (D-218) |
 | **Why** | The weakest point of D-218 — one key guarding every community module — **its root** not on a server that is online; the working key of Community OS still is, so its theft is contained by D-307, not prevented (D-309). The common pattern for keys that guard many parties |
 | **Its cost** | Two hardware security keys; a small ceremony whenever a working key is replaced |
@@ -105,11 +105,11 @@ Every component is designed, and none asks for what the stack cannot give: the d
 
 | | |
 |---|---|
-| **Until Community OS is live** | **Held by Fareza, on a hardware security key**, as the key of releases. Few organisations are founded in production then — at first Uniti alone |
-| **When Community OS is live** | The root certifies **a new key of names in Community OS's vault**; Fareza's key is **retired, not revoked**, so the certificates it issued stay valid |
+| **Until Community OS is live** | **Held by the system's owner, on a hardware security key**, as the key of releases. Few organisations are founded in production then — at first Uniti alone |
+| **When Community OS is live** | The root certifies **a new key of names in Community OS's vault**; the key of names the system's owner held is **retired, not revoked**, so the certificates it issued stay valid |
 | *Not chosen* | The key of names in the vault of the organisation Uniti from the start — easier, but on a server that is online, the weakness that took the root offline (D-303) |
 
-*(D-304)* **The tools that guard code of others** — *decided by Claude*, applying the five principles of libraries (D-222).
+*(D-304)* **The tools that guard code of others**, applying the five principles of libraries (D-222).
 
 | # | Decision |
 |---|---|
@@ -120,25 +120,25 @@ Every component is designed, and none asks for what the stack cannot give: the d
 | 5 | **A new version of a library taken only after a waiting period**, its length at implementation; who reviews an update in [§6 notes](6-implementation.md#notes) (D-309) |
 | 6 | **A library patched in an emergency:** only through change control, recorded in the list of libraries with its report to the maintainers, removed when they release the fix; the exception of D-300 holds for it; **not cryptography of our own** (D-222, principle 4: no primitive or protocol written anew). **The process of security releases** — a fix kept private until published, how operators learn of it — in [§6 notes](6-implementation.md#notes) (D-292, D-309) |
 
-*(D-305)* **Two kinds of release**, so that the preview is installed by itself while the key of releases stays in Fareza's hands (D-303).
+*(D-305)* **Two kinds of release**, so that the preview is installed by itself while the key of releases stays in the system's owner's hands (D-303).
 
 | Kind | Signed by | Trusted by |
 |---|---|---|
 | **A build for the preview** | **A working key of CI**, certified by the root **for the preview only**; made by itself at every merge | **The preview only** — installed by pull within minutes ([explore: running](../explore/running.md#cicd)) |
-| **A release** | **Fareza, with the key of releases on a hardware security key**, once it is built twice (D-308, below) | **Production and every organisation's installation** |
+| **A release** | **The system's owner, with the key of releases on a hardware security key**, once it is built twice (D-308, below) | **Production and every organisation's installation** |
 
 | | |
 |---|---|
-| **Why** | The working rhythm of the agents and Fareza's supervision through results kept; a CI broken into reaches only the preview, which may be reset; what reaches production and organisations bears only Fareza's signature. One more working key of D-303, of narrow reach |
-| **Not chosen** | Every build signed by Fareza — the strictest, but a touch of the hardware key after every build slows the agents' work; the key of releases kept in CI — against D-303: a CI broken into would reach every installation |
+| **Why** | The working rhythm of the agents and the system's owner's supervision through results kept; a CI broken into reaches only the preview, which may be reset; what reaches production and organisations bears only the system's owner's signature. One more working key of D-303, of narrow reach |
+| **Not chosen** | Every build signed by the system's owner — the strictest, but a touch of the hardware key after every build slows the agents' work; the key of releases kept in CI — against D-303: a CI broken into would reach every installation |
 
-*(D-308)* **A release is built twice.** CI builds it; **a second, clean machine apart builds it again from the same source**; **Fareza signs only if the fingerprints of the two are equal.** The build made reproducible in implementation. Builds for the preview stay as D-305.
+*(D-308)* **A release is built twice.** CI builds it; **a second, clean machine apart builds it again from the same source**; **The system's owner signs only if the fingerprints of the two are equal.** The build made reproducible in implementation. Builds for the preview stay as D-305.
 
-*Why:* a signature proves where a release comes from, not what it holds; a CI broken into would otherwise reach production with Fareza's signature. Releases are few, and the check is mechanical — supervision through results. *Not chosen:* building only on Fareza's machine — the machine becomes the target, and he runs the builds; signing what CI built, the risk stated — production resting wholly on CI.
+*Why:* a signature proves where a release comes from, not what it holds; a CI broken into would otherwise reach production with the system's owner's signature. Releases are few, and the check is mechanical — supervision through results. *Not chosen:* building only on the system's owner's machine — the machine becomes the target, and the system's owner runs the builds; signing what CI built, the risk stated — production resting wholly on CI.
 
 *(D-234)* **Releases** numbered in three parts — fixes, additions, and a first part kept for a removal the system never makes; signed (D-222); what a release may change: [§4](4-cross-cutting.md#the-versions-of-the-system).
 
-*(D-306)* **Where v1 runs, CI, and the store of files** — *decided by Claude*, landing the plan agreed by Fareza ([explore: running](../explore/running.md#the-plan)) within D-120, D-299, and D-305.
+*(D-306)* **Where v1 runs, CI, and the store of files** — landing the plan of [explore: running](../explore/running.md#the-plan) within D-120, D-299, and D-305.
 
 | # | Decision |
 |---|---|
@@ -151,7 +151,7 @@ Every component is designed, and none asks for what the stack cannot give: the d
 
 ### Closing of the technology section
 
-Closed by a blind paper test of nine cases, by a fresh agent with only the specification and the standard ([the test](../appendix/technology-blind-test.md)): every case ended as expected; 39 notes. The holes and gaps it found are decided in the sections above — the rules of the keys (D-307), a release built twice (D-308), and *(D-309)* the notes, *decided by Claude*, marked D-309. Found as designed or decided elsewhere: the licence of community content — the standard's open question (`form/02-addresses.md`); the end of a hold — the module's author.
+Closed by a blind paper test of nine cases, by a fresh agent with only the specification and the standard ([the test](../appendix/technology-blind-test.md)): every case ended as expected; 39 notes. The holes and gaps it found are decided in the sections above — the rules of the keys (D-307), a release built twice (D-308), and *(D-309)* the notes, marked D-309. Found as designed or decided elsewhere: the licence of community content — the standard's open question (`form/02-addresses.md`); the end of a hold — the module's author.
 
 ## Open
 
@@ -159,5 +159,5 @@ No open question.
 
 ## Notes
 
-- **Growth, as Fareza stated ("grow far")** — a direction agreed, with no decision of its own: v1 starts on one server, and **no decision may block splitting across many machines later**; one kernel per organisation is already a natural cut for that.
+- **Growth ("grow far")** — a direction agreed, with no decision of its own: v1 starts on one server, and **no decision may block splitting across many machines later**; one kernel per organisation is already a natural cut for that.
 - **Limits from the standard:** it names no software, database, programming language, or storage format (`00-principles.md` §2). Its reference calculator is written in Python, but it is not normative and is deliberately simple; it is no basis for choosing a production language.

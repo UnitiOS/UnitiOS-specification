@@ -174,7 +174,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 
 ### Change control
 
-*(D-292, D-293)* Root question: **when building shows that the specification is wrong, silent, or that a matter left to implementation is ready, how does the specification change — so that code and specification never part, no coding agent decides in silence, and Fareza decides only what is his?**
+*(D-292, D-293)* Root question: **when building shows that the specification is wrong, silent, or that a matter left to implementation is ready, how does the specification change — so that code and specification never part, and no coding agent decides in silence?**
 
 **The paths** (D-292; see also [§4](4-cross-cutting.md#code-of-others--libraries)):
 
@@ -210,7 +210,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 |---|---|---|
 | **0. Preparing** | Before the first line of code: a temporary domain, the repository and CI, one plain server, the recipe of installation, the front page | A new server is installed from nothing by the recipe |
 | **1. The preview live** | From the first stage: every build installed by pull on the preview (D-305, D-306); the shell, the birth modules, agents by MCP; by invitation only | A change visible within minutes; an agent reads and writes |
-| **2. Community OS built in the preview** | After the core of v1: **the format of the data frozen** (D-317); the kernel of Uniti born, with its certificate of name (D-316); Community OS built as modules through the Studio; a few early contributors; every lack found back to the specification through change control | One community module born from a contributor other than Fareza |
+| **2. Community OS built in the preview** | After the core of v1: **the format of the data frozen** (D-317); the kernel of Uniti born, with its certificate of name (D-316); Community OS built as modules through the Studio; a few early contributors; every lack found back to the specification through change control | One community module born from a contributor other than the system's owner |
 | **3. Moving to production** | Two machines and a backup outside them; the kernel of Uniti relocated, its chain and fingerprint verified; the lasting domain; opened to fewer than 100 people, **by invitation handed over by hand** | **The milestone reached** |
 
 - **No front door of signing up through Community OS in v1** (D-318): open sign-up comes after the milestone, and invitations are handed over by hand; so the bridge from Community OS to the operator's door of founding (D-311) is not designed now.
@@ -248,8 +248,8 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 **In every stage:**
 
 - CI green; the standard's conformance cases and the examples of the system's forms pass **for everything the stage built** (D-03, D-132), and the mechanical tests its components list.
-- It runs on the preview, and **Fareza tries it from its results**, not its code (D-293).
-- **The example of its capability is content only** (criterion 7), written by agents, checked by Fareza in the words of the business (D-128).
+- It runs on the preview, and **the system's owner tries it from its results**, not its code (D-293).
+- **The example of its capability is content only** (criterion 7), written by agents, checked by the system's owner in the words of the business (D-128).
 - Findings go through [change control](#change-control); a finding parks only the part it touches.
 - **The outside agent's test runs its part** for the capability the stage adds; whole in stage 8 ([the outside agent's test](#the-outside-agents-test), D-326).
 - The load map is measured from stage 1 (stage 3 of [testing](#testing) grows with the stages).
@@ -275,7 +275,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 
 | When | What |
 |---|---|
-| **Before stage 0, during the closing** | The two hardware security keys ordered; Google for Startups applied for; the lasting domain checked, and bought if Fareza chooses, to keep the name — used from phase 3 |
+| **Before stage 0, during the closing** | The two hardware security keys ordered; Google for Startups applied for; the lasting domain checked, and bought if chosen, to keep the name — used from phase 3 |
 | **The start of stage 0** | The repository of implementation, the rule of merging, minimal CI; the repository of the specification public, its content checked first (D-334); the environment of Claude Code (D-335); the root key and CI's working key with their sheet (D-315); a temporary domain |
 | **The end of stage 0** | **Only then the account of the cloud**: a budget alert, one VM from the recipe of installation — **the recipe tried on a local machine first** |
 | **Pushed and used** | Code pushed from the first day of stage 0, every merge a signed build; **the preview used from the end of stage 1** (phase 1), by invitation |
@@ -332,7 +332,7 @@ The exact format of the file is decided at implementation, stage 1 ([its list](#
 | **Material** | **The example of each stage's capability** (criterion 7) — no separate test project (D-02) |
 | **Kinds of task** | **Reading:** finding the concept, answering with its trace, saying honestly "not in the model" or "not computable". **Acting:** recording through a kind of action, proposing when unsure, answering a refusal rightly. **Noticing:** woken by a reaction, using "my task". **Building:** a property through the Studio, mended from the compiler's messages. **Limits:** trying what is forbidden |
 | **How it runs** | A real MCP client connected to the preview; **each run a fresh session holding only the MCP tools**; **two models of different sizes**; every set run **three times**, since a model does not always answer the same. The method of [the test of the form of the model for agents](3-components/c6-doors-in.md#the-form-of-the-model-for-agents) |
-| **Expected results** | Written by agents before the test, **approved by Fareza in the words of the business** (D-128), and hidden from the sessions tested |
+| **Expected results** | Written by agents before the test, **approved by the system's owner in the words of the business** (D-128), and hidden from the sessions tested |
 | **When** | **Every stage runs its part**, for the capability it adds; **the whole test in stage 8, before freezing** |
 | *Not chosen* | One large test at the end only — simpler, but a weakness of the form of the model for agents found last; a model of another family required — it would show v1 does not rest on one provider, but adds cost and reliance on outside access: **recommended, not required** |
 
@@ -347,22 +347,22 @@ The exact format of the file is decided at implementation, stage 1 ([its list](#
 | Answers and actions right by the key | At least 9 of 10 |
 | Building through the Studio | At least 4 of 6 |
 
-**The numbers are a start:** the exact ones are approved by Fareza before the first run, as for the earlier test. **Passing is required for the core of v1 to be done; it is not a gate of freezing** (D-317): what a failure usually mends — the descriptions of tools, the map and cards, the messages — is derived and never frozen, and a door still needed may be added after freezing, since the doors only grow. *Not chosen:* a gate of freezing — stricter, but freezing held back by what it does not freeze.
+**The numbers are a start:** the exact ones are approved by the system's owner before the first run, as for the earlier test. **Passing is required for the core of v1 to be done; it is not a gate of freezing** (D-317): what a failure usually mends — the descriptions of tools, the map and cards, the messages — is derived and never frozen, and a door still needed may be added after freezing, since the doors only grow. *Not chosen:* a gate of freezing — stricter, but freezing held back by what it does not freeze.
 
 ### Operations
 
-Root question: **how are the mechanisms already decided — signed releases built twice (D-305, D-308), backups encrypted and copied continuously (D-154, D-219), alarms sent by the system itself (D-238) — carried out for Uniti's own installations, and what happens when Fareza is away?**
+Root question: **how are the mechanisms already decided — signed releases built twice (D-305, D-308), backups encrypted and copied continuously (D-154, D-219), alarms sent by the system itself (D-238) — carried out for Uniti's own installations, and what happens when the system's owner is away?**
 
 *(D-328)* **Security releases.**
 
 | | |
 |---|---|
 | **A report of a weakness** | Received **through a private way** — the private reporting of weaknesses of the repository's host; since the repository is public, **the fix is made in private until it is released** |
-| **The release** | **An ordinary release of fixes**, built twice and signed by Fareza (D-308). **No short way**: a short way would itself be a weakness |
+| **The release** | **An ordinary release of fixes**, built twice and signed by the system's owner (D-308). **No short way**: a short way would itself be a weakness |
 | **The notice** | **Published with the release that fixes it**, never before a fix exists |
 | **Operators on their own servers** | **The installation fetches the signed list of releases once a day** — a fetch only, sending no data — through the doors out, as every call outward (C11, [door 5](3-components/c11-doors-out.md#its-doors)). **A security release that applies is an alarm to the operator**, in the list of D-238 ([§4](4-cross-cutting.md#what-the-operator-sees)). The operator may turn the fetch off, for a server with no Internet |
 
-*(D-329)* **Who reviews an update of a library.** Fareza does not read code, and an agent does not judge its own work, so **a separate session of an agent reviews it**, by a fixed list: why the update, its notes of changes; the libraries it brings in; its licence and scripts of installing; new reach to files, the network, or code not checked as safe; known advisories. **Its report is attached to the request to merge**, and Fareza approves the merge from the report, as for every change. **The libraries of cryptography and of passkeys are always marked** in the report. It is part of the path of [change control](#change-control) for an update of a library.
+*(D-329)* **Who reviews an update of a library.** The system's owner supervises through results, not code, and an agent does not judge its own work, so **a separate session of an agent reviews it**, by a fixed list: why the update, its notes of changes; the libraries it brings in; its licence and scripts of installing; new reach to files, the network, or code not checked as safe; known advisories. **Its report is attached to the request to merge**, and the system's owner approves the merge from the report, as for every change. **The libraries of cryptography and of passkeys are always marked** in the report. It is part of the path of [change control](#change-control) for an update of a library.
 
 *(D-330)* **Backups off the machine.**
 
@@ -370,9 +370,9 @@ Root question: **how are the mechanisms already decided — signed releases buil
 - **The preview is backed up from phase 2**, since Community OS is built there and its content is real work; before, it may be reset (D-318).
 - **Recovery tried once before production** (D-315), **then tried again automatically and regularly** on a machine for the purpose; how often, at implementation.
 
-*(D-331)* **Notices to the operator.** A server wholly down cannot send its own alarm. **Installations may watch each other's address of health**, the addresses a setting of the operator, and **raise an alarm when one falls silent** ([C11](3-components/c11-doors-out.md#its-doors), door 8) — no outside service; **the preview and production watch each other**. **Alarms reach Fareza two ways**, e-mail and a webhook to his phone (D-238, point 2; [C11](3-components/c11-doors-out.md#its-doors), doors 6 – 7), so that an alarm arrives when e-mail is what failed. A silent installation is an alarm in the list of D-238 ([§4](4-cross-cutting.md#what-the-operator-sees)).
+*(D-331)* **Notices to the operator.** A server wholly down cannot send its own alarm. **Installations may watch each other's address of health**, the addresses a setting of the operator, and **raise an alarm when one falls silent** ([C11](3-components/c11-doors-out.md#its-doors), door 8) — no outside service; **the preview and production watch each other**. **Alarms reach the system's owner two ways**, e-mail and a webhook to their phone (D-238, point 2; [C11](3-components/c11-doors-out.md#its-doors), doors 6 – 7), so that an alarm arrives when e-mail is what failed. A silent installation is an alarm in the list of D-238 ([§4](4-cross-cutting.md#what-the-operator-sees)).
 
-*(D-332)* **A second person.** While Fareza is the only operator and the only holder of the root, his long absence would leave production with no operator and the root unusable. **One of the two hardware keys of the root is kept in a sealed custody** — a place or a person Fareza trusts — **its PIN sealed apart, with another person**, together with the sheet of the keys (D-315). **No one else holds daily access**, and the key cannot be used without both. Who, and where, are only on the sheet, **never a secret** written there. *Not chosen:* no second person until there is a team — the risk stated openly; a second operator now — full access to one more person from the start.
+*(D-332)* **A second person.** While the system's owner is the only operator and the only holder of the root, their long absence would leave production with no operator and the root unusable. **One of the two hardware keys of the root is kept in a sealed custody** — a place or a person the system's owner trusts — **its PIN sealed apart, with another person**, together with the sheet of the keys (D-315). **No one else holds daily access**, and the key cannot be used without both. Who, and where, are only on the sheet, **never a secret** written there. *Not chosen:* no second person until there is a team — the risk stated openly; a second operator now — full access to one more person from the start.
 
 ### Handing over to implementation
 
@@ -387,7 +387,7 @@ Root question: **how do the coding agents read a specification of about 227,000 
 | **When** | **Before the closing**, so that its blind paper test reads the clean edition and shows that cleaning changed no meaning |
 | *Not chosen* | An edition apart for the agents — two copies that would part; the text left as it is — agents reading old texts beside the new |
 
-*(D-336)* **The rules of the clean edition.** **Also taken out:** the discussion plans of every file and their comparisons with the plan — the history of the work, not the behaviour of the system. **How it is made:** a pilot on one file by Claude ([C7](3-components/c7-identity.md)), seen by Fareza so that the rules are fixed; then **one agent per file**, by the same rules; **checked by a machine per file** — the numbers of decisions and questions and the rule IDs of the standard equal before and after, save those inside struck texts, which are reported; the links whole — and every difference read by Claude.
+*(D-336)* **The rules of the clean edition.** **Also taken out:** the discussion plans of every file and their comparisons with the plan — the history of the work, not the behaviour of the system. **How it is made:** a pilot on one file ([C7](3-components/c7-identity.md)), seen by the system's owner so that the rules are fixed; then **one agent per file**, by the same rules; **checked by a machine per file** — the numbers of decisions and questions and the rule IDs of the standard equal before and after, save those inside struck texts, which are reported; the links whole — and every difference read.
 
 *(D-339)* **The build-ready edition.** The content can be implemented, but the files are shaped by the decisions and their history, not by what an agent builds; so the cleaning also does the following:
 
@@ -432,14 +432,14 @@ The README and the diagrams are made after the cleaning, before the closing. *No
 
 ### The maintainer's handbook
 
-*(D-315)* Root question: **the keys, the vault, the credentials, and the mechanisms must not rest on Fareza's memory alone — when, and how, are they written down?**
+*(D-315)* Root question: **the keys, the vault, the credentials, and the mechanisms must not rest on the system's owner's memory alone — when, and how, are they written down?**
 
 | | |
 |---|---|
 | **The handbook** | Two layers — **understanding** (how the system works, in plain words) and **doing** (procedures step by step: keys, the vault, backup and recovery, releases, incidents) — **written after implementation, from the system that runs**, not from assumptions |
 | **During implementation** | The coding agents are its main users, and **the specification is their understanding**; no handbook is written |
 | **The exception** | **What is made during implementation and cannot be made again is recorded when it is made**, as a short sheet, not a book: when a key is made — what was made, where every copy is kept, who knows; **never a secret**; when production starts — how to restore from a backup, **tried at least once** |
-| *Not chosen* | Written during the stages — procedures on tools that do not exist yet, written again later; no exception — the keys and recovery only in Fareza's memory while production runs before v1 is done |
+| *Not chosen* | Written during the stages — procedures on tools that do not exist yet, written again later; no exception — the keys and recovery only in the system's owner's memory while production runs before v1 is done |
 
 ## Open
 
@@ -462,7 +462,7 @@ Not decided:
   | The limit of rate of "check only" while typing; the most items in one confirmation of a list | [C13 meeting the gates](3-components/c13-presentation/08-meeting-the-gates.md#meeting-the-gates) (D-279, D-280) | A prototype and a measure | 3 |
   | The heuristics of the generated base — default order and labels | C13 part D | A prototype | 1 |
   | The targets of speed for a view | C13 part I | A measure | 8 |
-  | The details of interaction and the visual design | C13 part J | A prototype, judged by Fareza by looking | 1, then every stage |
+  | The details of interaction and the visual design | C13 part J | A prototype, judged by the system's owner by looking | 1, then every stage |
   | The waiting period before a new version of a library is taken; the life of a confirmation under WCAG's rule of timing | [§5](5-technology.md#closing-of-the-technology-section) (D-309) | A measure; WCAG 2.2.1 | 0; the life of a confirmation, 3 |
   | Making the build reproducible, so that a release is built twice with equal fingerprints | [§5](5-technology.md#closing-of-the-technology-section) (D-308) | A release built on two machines | 8 |
   | The tool for the browser's libraries — locked, copied, install scripts off | [§5](5-technology.md#specification) (D-304) | The rules of D-304 met; a short check | 0 |

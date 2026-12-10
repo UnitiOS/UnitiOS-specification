@@ -60,10 +60,10 @@ Tested on five situations: authoring and freezing in Community OS; installing on
 | # | Guard |
 |---|---|
 | 1 | **Every module states the versions of the forms it uses** (point 5 above): a format found lacking gets a new version, and old modules stay readable |
-| 2 | **A draft first, the specification later.** The exact format of each form — decided as a list of parts, in the four boxes of its section — is written as a draft of the check; it enters the specification only after it has proved itself and Fareza asks |
+| 2 | **A draft first, the specification later.** The exact format of each form — decided as a list of parts, in the four boxes of its section — is written as a draft of the check; it enters the specification only after it has proved itself and the system's owner asks |
 | 3 | **Tested on cases from many domains:** every module of the standard's conformance cases is translated into the format, and its results must stay exactly the same; *(D-132)* the system's own forms to the same bar, on their own suite of examples |
 | 4 | **There and back:** from the standard's notation to the document and back to the view, the meaning must not change, and the fingerprint must always be the same |
-| 5 | **Fareza sees the draft as cards and examples** before the compiler uses it |
+| 5 | **The system's owner sees the draft as cards and examples** before the compiler uses it |
 
 - **A trap to guard, as an example:** many JSON readers take a number as inexact; the standard requires exact numbers (VALUE-4), so a number is written as text.
 - **The translator from the standard's notation** (point 3 above) is a Python tool built on the reference calculator's reader — an importer, never a second compiler.

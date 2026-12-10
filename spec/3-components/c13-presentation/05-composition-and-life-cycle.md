@@ -8,7 +8,7 @@
 
 *(D-268, D-269)* Root question: **how is a view module installed, updated, and removed beside the logic modules it shows — with nothing breaking in silence?**
 
-**How a view is bound to the versions of what it uses** — *D-268, decided by Fareza:* **a view module records the version of every module it was written against, and is checked at installation.** It may be installed with **any version of a module it uses that passes the view's checks of installation and its examples `shows`** ([B5](02-form-of-a-view.md#the-written-form-and-its-proof)); one that does not is refused, naming the part. **The same for a view module extending another view.**
+**How a view is bound to the versions of what it uses** — *D-268:* **a view module records the version of every module it was written against, and is checked at installation.** It may be installed with **any version of a module it uses that passes the view's checks of installation and its examples `shows`** ([B5](02-form-of-a-view.md#the-written-form-and-its-proof)); one that does not is refused, naming the part. **The same for a view module extending another view.**
 
 - **The page stays determined:** the module set fixes every version ([determinism](01-concept.md#concept-and-boundaries), point 4).
 - **A meaning never changes in silence under a view:** a meaning changed at its root takes a new address (ADDRESS-9); a label changed shows as changed.
@@ -17,7 +17,7 @@
 - *Not chosen:* exact versions, as for logic modules — one rule with the standard, at that cost.
 - **What can really break a view** — *D-291* ([the blind paper test](../../../appendix/presentation-blind-test.md)): **not a new version of the same module** — an address never disappears and never changes its meaning (CHANGE-6, CHANGE-7, ADDRESS-8), so a property removed is refused already at the freeze gate of its home. A view breaks when **a module it uses leaves the set**; when **it is installed with a version older than the one it was written against**; when **a statement "applies to" it relies on is no longer in the set** — whether a later version may drop one, the standard does not say (`form/04` §2.9 names it in neither list: a hole of the standard); or when **a part not published of another view** it extends moves ([B4](02-form-of-a-view.md#addresses-of-parts-and-extending)). **A property deprecated** (CHANGE-8 – CHANGE-10) still shows; the report of installation and the Studio name it with its replacement — advice, never a refusal.
 
-**What follows** — *D-269, decided by Claude:*
+**What follows** — *D-269:*
 
 | # | Decision | From |
 |---|---|---|

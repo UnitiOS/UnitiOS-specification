@@ -448,7 +448,7 @@ Installation in three phases:
 - **A floor that never depends on content.** The mechanism of the lifecycle — the closed steps and the one judge — is code and always works without the Studio module, so a broken Studio version can always be replaced through the floor (as "always at least one administrator" guards against lock-out, D-54).
 - **Rules that refuse freezing** live in the configuration layer (mandatory quality rules), so that removing the Studio never removes them; the Studio keeps advice, its workflow, and health measures (D-86). *(D-166)* Health is read against one installed set and never refuses; the correctness of numbers comes only from examples; an expected result written by an agent alone refuses freezing ([C10 Quality](3-components/c10-module-lifecycle.md#quality)).
 - **One judge still.** Checks the Studio adds are run by the same judge, never by a second checker (D-52). How such checks are written: the meta view (D-73).
-- **Kept tightly:** controlled mainly by Fareza; standard in character, needing few changes. If it cannot be made to fit the rules of other modules, it may be treated differently — every such difference named openly as an exception (D-356).
+- **Kept tightly:** controlled mainly by the system's owner; standard in character, needing few changes. If it cannot be made to fit the rules of other modules, it may be treated differently — every such difference named openly as an exception (D-356).
 - **Read rules** likewise live in modules; the read and write gates enforce them (D-25).
 
 ### Read permissions
@@ -672,7 +672,7 @@ No open question. The questions of the architecture that belong to components ar
 | C6 Doors in | A door that pushes changes to the shell; views delivered through MCP Apps |
 | C12 Read gate | A condition for showing judged as a free question; the record of releases at issue |
 
-### The picture — direction stated by Fareza
+### The picture — the direction
 
 At the centre is the **graph**: the place where all of an organisation's logic, flows, rules, and permission rules are written. Beneath it is the **kernel**: the memory that records every event and never erases anything. **Agents** reason on top of the graph. People, agents, and other systems come in and go out through **doors (an API and MCP) generated from the graph**. People decide when the graph is built, and the graph decides what needs approval while the system runs.
 

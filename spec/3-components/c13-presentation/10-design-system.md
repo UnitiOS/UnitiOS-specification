@@ -8,7 +8,7 @@
 
 *(D-282, D-283)* Root question: **which components does v1 need, and how does each behave, so that parts A – I show in one visual language?**
 
-**What follows** — *D-282, decided by Claude:*
+**What follows** — *D-282:*
 
 | # | Decision | From |
 |---|---|---|
@@ -20,11 +20,11 @@
 | 6 | **How the locked signals behave:** each has a fixed look, can never be hidden, and **can always be opened** to its explanation — why closed, as of which time, a proposal or a fact | [F](06-preferences-and-signals.md#preferences-and-locked-signals) (D-270) |
 | 7 | **The patterns of the two times:** the control of time in the frame; when not "now", **a fixed band "as we knew it on …"** across the page; "then and now" side by side through a composed page (D-101). **A proposal always told apart from a fact. Every number has "explain"** | D-101; D-254; D-270 |
 | 8 | **The keyboard first:** every action reachable by the keyboard; the order of focus follows the view's order; the shortcuts by the prototype | The scope of the design system: forms that put the keyboard first |
-| 9 | **The prototype in [`test/`](../../../test/README.md):** sample pages of the nine patterns, the locked signals, and forms, judged by Fareza by looking — a short check (D-03); its visual decisions recorded through the change control of [§6](../../6-implementation.md#notes) | Decided at implementation, with a prototype |
+| 9 | **The prototype in [`test/`](../../../test/README.md):** sample pages of the nine patterns, the locked signals, and forms, judged by the system's owner by looking — a short check (D-03); its visual decisions recorded through the change control of [§6](../../6-implementation.md#notes) | Decided at implementation, with a prototype |
 
-**The level of accessibility** — *D-283, decided by Fareza:* **WCAG 2.2, level AA.** Among others: a contrast of 4.5 : 1 for text and 3 : 1 for components — **the threshold of the brand's colour** ([F](06-preferences-and-signals.md#preferences-and-locked-signals), point 8); fully usable by the keyboard; readable by a screen reader. *Not chosen:* level AAA — the most inclusive, but some criteria hard to meet in dense pages of data, a contrast of 7 : 1 among them; no level promised — against the preferences of accessibility ([F](06-preferences-and-signals.md#preferences-and-locked-signals)).
+**The level of accessibility** — *D-283:* **WCAG 2.2, level AA.** Among others: a contrast of 4.5 : 1 for text and 3 : 1 for components — **the threshold of the brand's colour** ([F](06-preferences-and-signals.md#preferences-and-locked-signals), point 8); fully usable by the keyboard; readable by a screen reader. *Not chosen:* level AAA — the most inclusive, but some criteria hard to meet in dense pages of data, a contrast of 7 : 1 among them; no level promised — against the preferences of accessibility ([F](06-preferences-and-signals.md#preferences-and-locked-signals)).
 
-**The shell on a phone** — *D-283, decided by Fareza:* **every page pattern usable in a phone's browser.** The heavy components for editing — the graph of modules, the editor of drafts, the comparison of versions — are designed for a desktop first and **only read on a phone**. A phone application stays later ([§1](../../1-scope.md#the-shell)). *Why:* approving and filling forms are the work most often done from a phone. *Not chosen:* a desktop only in v1 — quicker to build, but daily work in the field, approving on the way, not served.
+**The shell on a phone** — *D-283:* **every page pattern usable in a phone's browser.** The heavy components for editing — the graph of modules, the editor of drafts, the comparison of versions — are designed for a desktop first and **only read on a phone**. A phone application stays later ([§1](../../1-scope.md#the-shell)). *Why:* approving and filling forms are the work most often done from a phone. *Not chosen:* a desktop only in v1 — quicker to build, but daily work in the field, approving on the way, not served.
 
 **Checked against the cases:**
 
