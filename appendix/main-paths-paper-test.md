@@ -595,3 +595,81 @@ About **2 working days**, the brake at **3**: the inputs about half a day; the b
     - **And:** "a correction is a new issue" is left to the controller; nothing tells her or proposes it, since the signal only shows on the document's page.
 27. **S27 (case 8) — the "corrections" door's period.**
     - **The texts:** the door counts corrections "per period" without saying whether the period is by **recorded time** or by **valid time** (D-205 pt 1). A backdated correction of last month made this month falls in different periods depending on which. The auditor's view of the door depends entirely on read rules opening the sale values; the texts give no default for auditors.
+
+## Third run — the closing (11 Dec 2026)
+
+*Planned 11 Dec 2026, agreed by Fareza.* The blind paper test at the closing of the specification (CLAUDE.md §8, item 15 (e)). **Two aims:** show that `spec/` alone, after the build-ready cleaning and the split from `implementation/` (D-333 – D-340, D-359 – D-363), still carries the whole meaning end to end; and that the seams decided since the second run (D-295 – D-374) hold.
+
+**Method:** as the second run — a fresh session in a folder outside this repository (`claude -p --restricted`, tools Read, Glob, Grep only), with a copy of `spec/` (the 97 blocks of "Tested"/"Checked" and the 2 "Traced" removed, checked by a search and a diff) and the standard's normative text; no log, no guide, no expected results. The expected results were written from the specification before the run, approved by Fareza, and kept outside the folder. **New measure:** every link from `spec/` into a folder not copied — 107 links, 55 into `implementation/` — leads nowhere; a step answerable only behind one is a finding "lost in the split".
+
+**Nine stories:** the second run's eight, story 5 widened — the letter from a view of the insurer's **private** module to an outside recipient (D-373) — and **story 9, new**: a view module built with the Studio's agent, previewed, frozen, and installed with a navigation for nurses (D-353 – D-355, D-364 – D-366, D-372, D-374).
+
+**Three holes expected before the run:** A — community modules before Community OS; B — the navigation card checked only at installing; C — "would be rejected now" on identity's page with no door.
+
+**Budget:** about one working day, the brake at one and a half.
+
+### Result of the third run
+
+*Run 11 Dec 2026. Decided the same day (D-375 – D-379).*
+
+**The run.** The fresh session traced the nine stories from the copy alone and reported **37 notes**. It read §1, §2 and eight components whole, and the others by the sections the stories touch.
+
+| # | Expected | Traced |
+|---|---|---|
+| 1 | Founded by the operator's command; the birth package; four checks, the community set signed by its home; one confirmation; default navigation; the title the one personal column | ✓ — *found:* no base kind records a staff person (D-379); the default navigation against §2 "then the community's views" (D-378); a clinic in its own installation founded unregistered, as D-312 says |
+| 2 | The correction in; late by the day of recording; the doctor told by e-mail, a part closed → `closed`; the fingerprint by identity | ✓ — the stale text of C5 ("follows 'not sent'") met and not seen (D-375) |
+| 3 | Gathering; the token per attempt; the fences; five approved in one confirmation, recorded apart; the orders sent by a reaction; the answer in | ✓ — *not reached:* who computes "would be rejected now" on identity's page (hole C, D-375) |
+| 4 | Issued by a reaction, the holder the reader, `not_issued`; the Stripe payment | **Partly** — the tracer chose a kind of action and a mapping, an author's choice; *found:* how a reaction's issue gives *T* and *R* (D-375) |
+| 5 | Preview as the issuer; issued as the holder; the view's text, labels and brand out by the issuer's act, a private name leaking, stated openly; the clause by a read rule; erasure with a hold | ✓ — *found:* no check keeps views apart from logic (D-375); rights when produced again (D-375); who is told of `not_issued` (D-375) |
+| 6 | The copy frozen at its home; the insurer's review at stage 6; the views checked | **Partly** — *found by the tracer:* the copy "a community module" has no home before Community OS (hole A, D-376); the copy is the association's own module (D-377) |
+| 7 | Read as the agent's session; the proposal covered by the one-time permission; approval only through identity's page | ✓ — the page tool missing from C6's list (D-375); hole C not reached |
+| 8 | *T* by presentation's door; the report frozen; the signal at the document's *T*; corrections by recorded time | ✓ |
+| 9 | Drafted by operations; `shows` confirmed by a person; preview through the module lifecycle; frozen from the confirmation page; installed with `navigation` in the application, `navigates` as acceptance tests | **Partly** — the card put in the right module, so hole B not met as foreseen; *found:* how a card enters the application's draft, draft operations not listed for views, no home in the navigation (D-375) |
+
+**Every story ran end to end from `spec/` alone.** Hole A confirmed and met by the tracer; holes B and C confirmed in the text, not met. **Nothing lost in the split:** of three steps the tracer placed behind missing links, two are answered in `spec/`, one is on no story's path. The order of phases — Community OS built before production — was stated only in the implementation guide; its observable part enters `spec/` with D-376.
+
+**The notes sorted:**
+
+| # | Note | Sort | Done |
+|---|---|---|---|
+| 1 | Files at the folder's root | Method | — |
+| 2 | A certificate for an installation of its own | Already stated | D-312 rule 3 |
+| 3 | "An unregistered organisation has none" | Unclear | D-375: a key, no certificate |
+| 4 | No base kind records a staff person | **Hole** | **D-379** |
+| 5 | A module set has no form | Already stated | D-247 |
+| 6 | Community views against the default navigation | **Contradiction** | **D-378** |
+| 7 | The birth package's navigation | Already stated | No card: the default |
+| 8 | No code for a second birth | Already stated | Only the module lifecycle submits it |
+| 9 | `late` | Content | — |
+| 10 | Which module holds the lab's mapping | Content | — |
+| 11 | No sending service set | Already stated | A setting with no value |
+| 12 | One wake or two | Content | — |
+| 13 | How a proposal reaches its approver | Already stated | D-375: one sentence |
+| 14 | A confirmation by e-mail | Scope | §1, Later |
+| 15 | The ceiling at an insurer's volume | Limit stated | A setting |
+| 16 | An issue by a reaction | Unclear | D-375: *T* = *since*, *R* = the decision |
+| 17 | Base content not written | Scope | At implementation |
+| 18 | Steps behind missing files | Lost in the split — not confirmed | D-375: a stale pointer |
+| 19 | A view in a logic module | Unclear | D-375: checked at freezing |
+| 20 | "Its own logo" | Already stated | The organisation's brand |
+| 21 | Who is told of `not_issued` | Unclear | D-375: the issuer's "my list" |
+| 22 | An erasure asked from outside | Limit stated | — |
+| 23 | Rights when a document is produced again | Unclear | D-375: at the decision |
+| 24 | The home of the association's copy | **Hole** | **D-376**; **D-377** |
+| 25 | Where the limit lives | Content | — |
+| 26 | The page tool missing from the list | Stale | D-375 |
+| 27 | Sari approving her own agent | Content | PROOF-32 |
+| 28 | Moving a valid time | Already stated | The general door |
+| 29 | The report's reader | Content | — |
+| 30 | The auditor and the record of releases | Already stated | D-186 |
+| 31 | "The door for corrections" | Already stated | C6 |
+| 32 | Agent-written `shows` | Already stated | C10 quality |
+| 33 | Draft operations omit newer forms | Stale | D-375 |
+| 34 | How a card enters the application's draft | Unclear | D-375 |
+| 35 | Where the preview appears | Already stated | — |
+| 36 | Dewi's rights | Already stated | Permissions |
+| 37 | No home in the navigation | Stale | D-375: the first entry |
+
+**Found by the comparison besides:** hole B — `navigation.1` checked only at installing (D-375, with note 19); hole C — the confirmation page asks "check only" and the read gate's door 4, as presentation does (D-375); the key of presentation's fact of result (D-375).
+
+**Decided by Fareza:** no organisation lives before Community OS, so the specification keeps no mechanism for a time before it, and the preview's tests sign their community modules with the preview's own key (D-376); an association's copy of a regulator's text is the association's own module, as D-263 says (D-377); the views of installed view modules in the default navigation (D-378); a base kind recording a person (D-379). **The rest by Claude** (D-375). **The closing test is done.**

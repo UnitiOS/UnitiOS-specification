@@ -8,7 +8,7 @@ This directory produces one thing: **the specification and implementation guide*
 
 ## Status
 
-The specification is **complete in its build-ready edition**: every component cleaned to state only what holds now, each with its numbered doors; **kept apart from the implementation guide** (D-359 – D-361), so that it states only what can be observed or relied on from outside the system. **Next:** its closing — a blind paper test and a final check of consistency; then building starts, as [the implementation guide](implementation/README.md) sets out.
+The specification is **closed** (11 Dec 2026), in its build-ready edition: every component states only what holds now, each with its numbered doors, and every component has passed a test of readiness; it is **kept apart from the implementation guide** (D-359 – D-361), so that it states only what can be observed or relied on from outside the system. **The closing blind paper test** traced nine stories end to end from the specification and the standard alone — six as expected, three in part, none failing, and no meaning lost in the split; its seams were settled (D-375 – D-379; [the third run](appendix/main-paths-paper-test.md#third-run--the-closing-11-dec-2026)). **Next:** building starts at stage 0, after the preparations in [the order of preparing](implementation/2-stages.md#the-order-of-preparing), as [the implementation guide](implementation/README.md) sets out.
 
 **The progress of implementation:** kept in the README of the repository of implementation *(link added when stage 0 creates it)*.
 

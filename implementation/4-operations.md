@@ -35,7 +35,7 @@ The chain of signatures every installation checks — the root, the working keys
 
 | Kind | Signed by |
 |---|---|
-| **A build for the preview** | **A working key of CI**, certified by the root **for the preview only**; made by itself at every merge, installed by pull within minutes ([explore: running](../explore/running.md#cicd)) |
+| **A build for the preview** | **A working key of CI**, certified by the root **for the preview only**; made by itself at every merge, installed by pull within minutes ([explore: running](../explore/running.md#cicd)). *D-376:* **in stages 1 – 8 it also signs the community modules the preview's tests need**, gone with its reset (D-317) |
 | **A release** | **The system's owner, with the key of releases on a hardware security key**, once it is built twice (D-308, below) |
 
 | | |

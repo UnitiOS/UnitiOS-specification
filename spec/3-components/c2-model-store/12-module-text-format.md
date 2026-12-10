@@ -1273,7 +1273,7 @@ Every item and part may carry **`name`** (its address in the view, never used ag
 |---|---|
 | 1 | **A role fits a reader** when its condition gives yes at the time of reading. It is judged through the read gate as a free question, as a view's condition for showing ([C13 B3](../c13-presentation/02-form-of-a-view.md#pointing-and-conditions)). A condition that cannot tell does not fit, as an opening does not open (read rule, rule 6) |
 | 2 | **A reader's entries:** those of every role that fits, in the order of the roles; an entry already given is not given again. *D-375:* **the first entry is the page opened first** — the reader's home ([C13 B2](../c13-presentation/02-form-of-a-view.md#page-patterns-and-their-regions)) |
-| 3 | **No role fits, or no card `navigation`:** the navigation by default ([C13 D](../c13-presentation/04-generated-base.md#the-generated-base), point 6) |
+| 3 | **No role fits, or no card `navigation`:** the navigation by default ([C13 D](../c13-presentation/04-generated-base.md#the-generated-base), point 6) — *D-378:* the generated base, then the views of the view modules installed, grouped by module. A role that fits replaces it for that reader |
 | 4 | **Checked for the set at installing:** every entry exists in the set; **a view not installed is refused**, naming the role and the entry. *D-375:* where the card may be, and that there is one at most, is checked at freezing (`navigation.1`) |
 
 Refused by form: a condition written as text; a role with no entry; a role's name written twice; an entry written twice in one role.
