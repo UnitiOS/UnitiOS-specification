@@ -603,6 +603,7 @@ A decision to send goes on as path 6 (D-110).
 - *Woken by a reaction:* the reaction records the decision (one task); by path 6, C11 calls the agent platform carrying **only the task and the one-time permission, no business data** (D-110); the agent comes in through MCP with it and may do only what its workflow module states; every action names the task.
 - **An approved proposal is recorded by the write gate automatically when the approval comes in**, with the proposer as actor and the approver as approver. All constraints are checked at that moment. If it is rejected (for example the stock is gone), the proposer and the approver are told; the proposal is then ended, and trying again is a new proposal (D-94).
 - **"Does the condition still hold"**, shown when a proposal is read (D-85), is meaning out: C12 asks C3 for it on path 2 (D-110).
+- *D-375:* **"Would be rejected now"**, shown to the approver before approving, is the write gate's "check only" (D-98), its answer filtered by C12 with the approver as reader — on a proposal's card (C13, D-368) and on identity's confirmation page ([C7](3-components/c7-identity.md#its-doors), door 12).
 
 **5. Installing a version**
 
@@ -637,10 +638,10 @@ Preparation (C10, C3, C6) → the cut, one fact in the order of C4 → clean-up 
 
 | # | Component | What happens |
 |---|---|---|
-| 1 | C4 | The action "issue" is recorded — the view and its version, parameters, the position (*T*, *R*), fields of prose — by a person after a preview (path 7), or by a reaction (path 3) |
+| 1 | C4 | The action "issue" is recorded — the view and its version, parameters, the position (*T*, *R*), fields of prose — by a person after a preview (path 7), or by a reaction (path 3) — *D-375:* its *T* = *since*, its *R* the position of the decision ([C13](3-components/c13-presentation/07-documents-issued.md#the-action-issue-and-its-reader), point 5) |
 | 2 | C13, C12, C3 | *D-354:* C13 reads the action through C3's door 13, as the doors out read a decision to send, and asks C12's door 12 for the content ([C13](3-components/c13-presentation/01-concept.md#its-doors), door 2; [C12](3-components/c12-read-gate.md#its-doors)). The content is computed **at the position of the decision**, as a frozen rule, never cut (D-102, D-107), and released by C12 — *D-273:* **as the recipient**, as for a message out; with none, the issuer; for a reaction with none, its responsible person; a part closed, not issued ([C13](3-components/c13-presentation/07-documents-issued.md#the-action-issue-and-its-reader)) |
 | 3 | C13 | Renders the file and computes its fingerprint |
-| 4 | C13, C1, C4 | *D-354:* C13 stores the file through C1's door 7 and submits **a fact of result** through C4, which attaches the file to the decision; **the legal copy is the file whose fingerprint is recorded** (D-249). *D-298:* or the result **"not issued"** (`not_issued`, D-368), naming the parts closed, never their values — as a message out not sent (path 6) |
+| 4 | C13, C1, C4 | *D-354:* C13 stores the file through C1's door 7 and submits **a fact of result** through C4 — *D-375:* its request key derived from the decision —, which attaches the file to the decision; **the legal copy is the file whose fingerprint is recorded** (D-249). *D-298:* or the result **"not issued"** (`not_issued`, D-368), naming the parts closed, never their values — as a message out not sent (path 6); *D-375:* on the issuer's "my list" ([§4](4-cross-cutting.md#what-the-organisation-sees)) |
 
 Writing from the shell is path 1; an approval leads to identity's confirmation page (D-173).
 

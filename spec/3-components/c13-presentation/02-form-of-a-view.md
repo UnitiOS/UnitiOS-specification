@@ -79,7 +79,7 @@
 |---|---|
 | **Moving a card, dropping on a calendar** | **The view names one kind of action** whose part takes the new value — "change the status", "move the appointment". **None named: read only.** The action goes through the write gate as any; refused, the card returns with its reason; one that needs approval shows the signal "proposed" |
 | **Nested pages** | **A whole page is never embedded in another** — a dependence on another page's structure, the failure of Odoo, and a loop. **A section published by a view module may be used again by its address** — a patient's card from the clinic's module, used in an organisation's page for triage — as a helper is used by other modules; **the compiler refuses a loop**. Related lists are ordinary items pointing to a reading or to "what refers to it", with a link to the full view. Details in B4 |
-| **A home with no subject** | **A composed page with no subject**; the home per role is set by the application (D-249) |
+| **A home with no subject** | **A composed page with no subject**; the home per role is set by the application (D-249) — *D-375:* **the page opened first is the first entry of the reader's navigation** ([the format](../c2-model-store/12-module-text-format.md#the-navigation), rule 2; D-372); with the navigation by default, a heuristic ([D](04-generated-base.md#the-generated-base), point 6) |
 | **A chart** | A chart section = **a reading + which of its columns are the category, the value, and the series** — content of the view; **its kind** from the closed list of the vocabulary (part J) |
 
 ### Pointing and conditions
@@ -236,6 +236,7 @@
 
 - **A view module is an ordinary module document** — the same head, the forms it uses stated, its version, its fingerprint. No second path (D-249).
 - **Two forms of the system's own:** **`view`** — one card, one page; **`view_extension`** — the operations on another view (D-256).
+- *D-375:* **A view module holds views and view extensions, with their examples, and no card of logic**; an application holds no view (`module.7`). **The card `navigation` is the application's**, at most one (`navigation.1`). Both are checked at freezing ([the format](../c2-model-store/12-module-text-format.md#the-checks-of-the-format)).
 - **One kind of example: `shows`**, a sibling of the read rule's `sees`.
 - **The mark `published`** is written only as `true` ([principle 9](../c2-model-store/12-module-text-format.md#principles)).
 - **Sources of values are nodes of the formula family**, so that a condition for showing reads them with no second language:

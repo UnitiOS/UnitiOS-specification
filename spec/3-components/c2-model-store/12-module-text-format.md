@@ -1070,7 +1070,7 @@ An example of the kind `agent` — decided as "starting facts, a workflow, a tas
 
 ### The forms of presentation
 
-*(D-287)* The forms decided in [C13](../c13-presentation/README.md) — **`view`, `view_extension`, `clause`**, the mark **`formatted`**, the pointer **`clauses`**, and the example's **`shows`** and **`cites`** — written here as the system's other forms are. **Version 1 of each; its exact writing may still change at implementation, before any version of it is frozen** ([§6](../../6-targets-and-conformance.md#not-fixed-by-this-specification)). Their reasons are in C13; this section only writes them.
+*(D-287)* The forms decided in [C13](../c13-presentation/README.md) — **`view`, `view_extension`, `clause`**, the mark **`formatted`**, the pointer **`clauses`**, and the example's **`shows`** and **`cites`** — written here as the system's other forms are. **Version 1 of each; its exact writing may still change at implementation, before any version of it is frozen** ([§6](../../6-targets-and-conformance.md#not-fixed-by-this-specification)). Their reasons are in C13; this section only writes them. *D-375:* **`view` and `view_extension` live only in a view module**, which holds no card of logic; an application holds neither (`module.7`, checked at freezing).
 
 #### The view
 
@@ -1248,7 +1248,7 @@ Every item and part may carry **`name`** (its address in the view, never used ag
 
 ### The navigation
 
-*(D-372)* **The navigation per role** ([C13 E](../c13-presentation/05-composition-and-life-cycle.md#composition-and-life-cycle), point 1) — **the form `navigation`, version 1: a card of the application.** It changes no computed result, so the application holds it (D-87; [the application](11-base-modules.md#base-modules-the-application-and-the-birth-package)).
+*(D-372)* **The navigation per role** ([C13 E](../c13-presentation/05-composition-and-life-cycle.md#composition-and-life-cycle), point 1) — **the form `navigation`, version 1: a card of the application.** It changes no computed result, so the application holds it (D-87; [the application](11-base-modules.md#base-modules-the-application-and-the-birth-package)). *D-375:* **only in an application, at most one — checked at freezing** (`navigation.1`), so that no other module is frozen with it.
 
 ```json
 "navigation": {"form": "navigation",
@@ -1272,9 +1272,9 @@ Every item and part may carry **`name`** (its address in the view, never used ag
 | # | Rule |
 |---|---|
 | 1 | **A role fits a reader** when its condition gives yes at the time of reading. It is judged through the read gate as a free question, as a view's condition for showing ([C13 B3](../c13-presentation/02-form-of-a-view.md#pointing-and-conditions)). A condition that cannot tell does not fit, as an opening does not open (read rule, rule 6) |
-| 2 | **A reader's entries:** those of every role that fits, in the order of the roles; an entry already given is not given again |
+| 2 | **A reader's entries:** those of every role that fits, in the order of the roles; an entry already given is not given again. *D-375:* **the first entry is the page opened first** — the reader's home ([C13 B2](../c13-presentation/02-form-of-a-view.md#page-patterns-and-their-regions)) |
 | 3 | **No role fits, or no card `navigation`:** the navigation by default ([C13 D](../c13-presentation/04-generated-base.md#the-generated-base), point 6) |
-| 4 | **Checked for the set at installing:** every entry exists in the set; **a view not installed is refused**, naming the role and the entry |
+| 4 | **Checked for the set at installing:** every entry exists in the set; **a view not installed is refused**, naming the role and the entry. *D-375:* where the card may be, and that there is one at most, is checked at freezing (`navigation.1`) |
 
 Refused by form: a condition written as text; a role with no entry; a role's name written twice; an entry written twice in one role.
 
@@ -1324,6 +1324,7 @@ Refused by form: a condition written as text; a role with no entry; a role's nam
 | `module.4` | A form, or a version of a form, the reader does not know is refused, never guessed | [The document](#the-document) |
 | `module.5` | A mark that is "no", or a usual case, is not written — `false` written for a mark of principle 9 is refused — *D-370:* `published` and `guidance_only` among them | [Principles](#principles), 9 |
 | `module.6` | The module's own chain of dependencies holds no two versions of one module — *D-268:* a view module's `uses` excepted | [Module header](05-rules-and-examples.md#the-module-as-a-whole-and-its-examples) |
+| `module.7` | *D-375:* A module holding a card `view` or `view_extension` holds no card of logic — `concept`, `property`, `choice_list`, `choice`, `computed`, `helper`, `constraint`, `contribution`, `action_kind`, `reaction`, `incoming_mapping`, `outgoing_mapping`, `read_rule`, `reading`, `agent_workflow`, `hold`, `clause`; an application holds no `view` and no `view_extension` | [The forms of presentation](#the-forms-of-presentation); [§2 Presentation](../../2-architecture.md#presentation) |
 | `formula.1` | A name in a formula, after a dot, of a record part, and in "applies to" is written as the notation writes a name; a local name in small letters, digits, and underscores; neither a word of the notation nor the name of an operation | [Formulas](#formulas); appendix A §2.5, §2.7 |
 | `formula.2` | The parts of a record have different names | [Formulas](#formulas); CF-40 |
 | `formula.3` | A unit has a code above the line | [Formulas](#formulas); appendix A §2.4 |
@@ -1426,7 +1427,7 @@ Refused by form: a condition written as text; a role with no entry; a role's nam
 | `view.14` | A citation points to a computed value — checked for the set at installing | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
 | `example.3` | `cites` only in an example `compute`, and only clauses | [The clause](#the-clause); [C13 C5](../c13-presentation/03-text.md#import-and-proof) |
 | `title.1` | `title` names a property the same module applies to the concept, with one value, of the type text, number, date, or instant | [Cards](#cards); [C13](../c13-presentation/04-generated-base.md#the-generated-base) (D-289) |
-| `navigation.1` | Only in an application, at most one card `navigation` — checked at installing | [The navigation](#the-navigation) (D-372) |
+| `navigation.1` | Only in an application, at most one card `navigation` — *D-375:* checked at freezing, stage 1 | [The navigation](#the-navigation) (D-372, D-375) |
 | `navigation.2` | Every role has a name, written once in the card, a condition, and at least one entry; no entry twice in one role | [The navigation](#the-navigation) (D-372) |
 | `navigation.3` | A role's condition is a formula, never a text, and gives yes or no | [The navigation](#the-navigation) (D-372) |
 | `navigation.4` | Every entry is a view or a model address of the generated base, and exists in the set; a view not installed is refused — checked for the set at installing | [The navigation](#the-navigation), rule 4 (D-372) |

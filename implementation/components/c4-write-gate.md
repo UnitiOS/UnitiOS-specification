@@ -24,7 +24,7 @@ From [its doors](../../spec/3-components/c4-write-gate.md#its-doors) (D-367), de
 |---|---|---|
 | 1 | **Submit** | **1** — persons through the doors in, identity's acts, the birth action, and the examples of an example kernel (D-350); from the other callers with their stage: reactions and the doors out, **4**; the cut of an installation with its reports, **5**; presentation's result of an issue, **7** (D-354) |
 | 2 | **The result by request key** | **1** — request keys (D-28) |
-| 3 | **Check only** | **3** — the approver, and "would be rejected now" (D-368); with the next set, **5**; a form before saving: not stated |
+| 3 | **Check only** | **3** — the approver, and "would be rejected now" for presentation (D-368) and on identity's confirmation page (D-375); with the next set, **5**; a form before saving: not stated |
 
 ## By stage
 

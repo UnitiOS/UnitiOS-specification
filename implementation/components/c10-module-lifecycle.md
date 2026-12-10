@@ -30,7 +30,7 @@ From [its doors](../../spec/3-components/c10-module-lifecycle.md#its-doors) (D-3
 | 6 | **Draft operations** | **5** |
 | 7 | **The one judge, asked first** | **5** |
 | 8 | **Freeze; confirm an expected result** | **5**. The graph's door 49 is used from **1**, to bring the birth package into the local store (D-350, D-366) — *D-371:* its versions frozen at build time and signed with the key of the home of the base modules, their signature checked from **1** ([what stage 1 takes from later stages](../2-stages.md#what-stage-1-takes-from-later-stages)) |
-| 9 | **Install** | **1** — the parts of installing that the birth package's permissions need (D-322); **5** in full |
+| 9 | **Install** | **1** — the parts of installing that the birth package's permissions need (D-322); **5** in full; *D-375:* the application's own cards drafted with it — read rules and examples **5**, the card `navigation` **7** |
 | 10 | **Bring in a package** | **5** |
 | 11 | **Send a draft or an offer to its home; publish** | **5** |
 
