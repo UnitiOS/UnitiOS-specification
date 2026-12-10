@@ -24,7 +24,7 @@ Not in it: storage, the two times, reading rights, the compiler.
 
 ## Thresholds
 
-The numbers are Claude's assumptions, derived from the [targets](../../spec/6-implementation.md#targets-and-failure-criteria), agreed by Fareza.
+The numbers are Claude's assumptions, derived from the [targets](../../spec/6-targets-and-conformance.md#targets-and-failure-criteria), agreed by Fareza.
 
 | Measure | Passes if |
 |---|---|
@@ -46,7 +46,7 @@ The work stops here. First the cause is judged: the language, or the design — 
 
 ## Result
 
-Run on 13 Nov 2026. Raw output: [`runs.txt`](runs.txt). **The gate passed** *(D-129, judged by Fareza on 13 Nov 2026)*: four thresholds passed; the fifth, pauses, cannot be judged on this machine as it was written, and was restated *(D-130)*: 9,999 in 10,000 actions within 1 ms with about 30 GB in memory, set against a control — measured 0.22 – 0.31 ms. The longest pause is left to the load test at the insurer's scale in full ([§6](../../spec/6-implementation.md#targets-and-failure-criteria)).
+Run on 13 Nov 2026. Raw output: [`runs.txt`](runs.txt). **The gate passed** *(D-129, judged by Fareza on 13 Nov 2026)*: four thresholds passed; the fifth, pauses, cannot be judged on this machine as it was written, and was restated *(D-130)*: 9,999 in 10,000 actions within 1 ms with about 30 GB in memory, set against a control — measured 0.22 – 0.31 ms. The longest pause is left to the load test at the insurer's scale in full ([§6](../../spec/6-targets-and-conformance.md#targets-and-failure-criteria)).
 
 | Measure | Passes if | Measured | Verdict |
 |---|---|---|---|
@@ -99,7 +99,7 @@ Noted in the specification on 13 Nov 2026, with Fareza's consent.
 |---|---|
 | **A long iteration must not reduce its fraction at every step.** With the usual open-source library for large numbers in Rust, that costs 18–41 ms; reducing once at the end gives the same number in 0.15–0.33 ms. CALC-19 allows any way of calculating that gives the identical result. Faster libraries for large numbers exist but are, from memory and not checked, under the LGPL, which the licence filter (D-120) does not accept | The evaluator (C3) |
 | **Kept values must grow in small pieces**, or in a structure that never moves what it holds | The evaluator (C3) and the kernel's value store (C1), part S5 of the joint session |
-| **This bench cannot judge a longest time**, only shares (99 in 100, 9,999 in 10,000) set against a control | The conditions of measuring ([§6](../../spec/6-implementation.md#testing)), step 5 of the six steps |
+| **This bench cannot judge a longest time**, only shares (99 in 100, 9,999 in 10,000) set against a control | The conditions of measuring ([§6](../../implementation/3-testing.md#the-method)), step 5 of the six steps |
 | Finding a value by key costs about 3 times the memory and 1.6 times the time of finding it by position | The evaluator (C3), part S5 |
 
 ### How to run it again

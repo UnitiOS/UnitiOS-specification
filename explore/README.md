@@ -22,4 +22,4 @@ A place for discussions that may widen or re-evaluate the system's design, **bef
 
 **The order agreed by Fareza (6 Dec 2026):** running, interface, documents, each made ready to land; then landed, and their new components designed in full, before §5 and §6 — the [order of work](../README.md).
 
-**All three topics are on the critical path before the stages of implementation are set** in [§6](../spec/6-implementation.md) (6 Dec 2026): the shell is live from the first stage, and Community OS, the first trial, needs the interface and part of documents.
+**All three topics are on the critical path before the stages of implementation are set** in [§6](../spec/6-targets-and-conformance.md) (6 Dec 2026): the shell is live from the first stage, and Community OS, the first trial, needs the interface and part of documents.

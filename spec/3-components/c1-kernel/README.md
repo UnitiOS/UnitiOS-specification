@@ -13,7 +13,7 @@ The specification of the component, one file per part, in reading order.
 | [`03-content.md`](03-content.md) | [Action and fact](03-content.md#action-and-fact); [Fact kinds, values, and entities](03-content.md#fact-kinds-values-and-entities); [Reading at two times](03-content.md#reading-at-two-times); [Relation to the model](03-content.md#relation-to-the-model); [Example: one day in Nusantara](03-content.md#example-one-day-in-nusantara) |
 | [`04-doors.md`](04-doors.md) | [Doors](04-doors.md#doors) |
 | [`05-physical-form.md`](05-physical-form.md) | [Physical form](05-physical-form.md#physical-form) *(D-153)*; [Replication and the standby machine](05-physical-form.md#replication-and-the-standby-machine) *(D-154)* |
-| [`06-closing.md`](06-closing.md) | [Closing](06-closing.md#closing) of the joint session on storage and speed *(D-155)*; [Build sheet](06-closing.md#build-sheet) |
+| [`06-closing.md`](06-closing.md) | [Closing](06-closing.md#closing) of the joint session on storage and speed *(D-155)* |
 
 ## Open
 

@@ -31,7 +31,7 @@ For the full design; the others were answered by the landing (D-248 – D-250).
 |---|---|---|
 | The components widened ([§2](../spec/2-architecture.md#widening-to-come)) and C13 | Parts A – G of [the outline](#the-outline-of-the-full-design-for-step-5) | Step 5 |
 | [§5 technology](../spec/5-technology.md) | The format of a file issued — PDF or self-contained HTML | Step 6 |
-| [§6 implementation](../spec/6-implementation.md) | In which stage | Step 7 |
+| [§6 implementation](../spec/6-targets-and-conformance.md) | In which stage | Step 7 |
 | [`standard-findings.md`](../standard-findings.md) | Formatted text, perhaps the form of a clause, once they prove themselves | After step 5 |
 
 ## Step 3a — prior work

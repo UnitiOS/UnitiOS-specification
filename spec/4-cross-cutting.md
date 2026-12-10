@@ -33,12 +33,12 @@ Root question: **who may attack what, and what does the system promise against e
 *(D-218)* Root question: **how does a local store know that a version was frozen by its home, and not forged?** A fingerprint proves a package is whole, not who froze it (D-62).
 
 1. **Signed by the home.** Every home has a signing key: Community OS signs the community modules; every organisation signs its private modules. **What is signed:** every frozen version with its freeze record, and the owner's statements "deprecated" and "withdrawn" — otherwise a forged "withdrawn" could block a module in use. **The signer is the home, not a person**: the freeze record already names who froze; the signature adds "this home froze it". *Not chosen:* asking the home online for each version — installing must not need the home (D-38, D-62); a warning only — warnings are ignored.
-2. **The keys.** **The public key of Community OS's root comes with every installation**; the root certifies Community OS's working key (D-303, [§5](5-technology.md#specification)). Every organisation has a signing key from its founding (D-176); **its public key is registered in Community OS with its account** (D-39) and **named in its certificate of name**, signed by the key of names, so it is checked offline by the root alone (D-313); a key replaced needs a new certificate from the registry; an unregistered organisation has none, its modules never leaving its installation ([§2](2-architecture.md#community-oss-place-and-owner-names), D-312). **An organisation's private signing key lives in the vault** (D-177, D-178), and so moves with a relocation. **Replacing and revoking a key are signed by the root and carried by Community OS** (D-307, [§5](5-technology.md#specification)); versions signed by a revoked key are checked again, against Community OS's record of what it froze.
+2. **The keys.** **The public key of Community OS's root comes with every installation**; the root certifies Community OS's working key (D-303, [§5](5-technology.md#the-chain-of-signatures)). Every organisation has a signing key from its founding (D-176); **its public key is registered in Community OS with its account** (D-39) and **named in its certificate of name**, signed by the key of names, so it is checked offline by the root alone (D-313); a key replaced needs a new certificate from the registry; an unregistered organisation has none, its modules never leaving its installation ([§2](2-architecture.md#community-oss-place-and-owner-names), D-312). **An organisation's private signing key lives in the vault** (D-177, D-178), and so moves with a relocation. **Replacing and revoking a key are signed by the root and carried by Community OS** (D-307, [§5](5-technology.md#the-chain-of-signatures)); versions signed by a revoked key are checked again, against Community OS's record of what it froze.
 3. **The fourth check.** A package enters a local store after **four checks** — the three of D-62 and **the signature** — judged by the module lifecycle (D-163). The package carries its certificate, and a signature outside its key's purpose is refused (D-307).
    - **A signature checked and wrong: always refused.** No way round it.
    - **A signature that cannot be checked yet** — the home's key not known, for an organisation with no connection: **brought in only by an explicit decision of a person who may install**, recorded, and **checked again when connected**; found false, the administrators are told, as for a version withdrawn (D-62, point 5). *Not chosen:* always refused until checked — an organisation without a connection could install nothing from outside.
    - **Two different versions with the same number, both signed validly by one home: both refused, the administrators told** — the home's key may have leaked.
-4. **The weakest point, stated openly:** one key guards every community module. How it is kept is §5's (D-303): two levels, the root offline on hardware security keys, so that a leaked working key is revoked with no change to installations; builds for the preview signed by a working key of CI trusted by the preview only (D-305).
+4. **The weakest point, stated openly:** one key guards every community module. How it is kept is §5's (D-303): two levels, the root offline, so that a leaked working key is revoked with no change to installations; builds for the preview signed by a working key trusted by the preview only (D-305).
 
 **Tested on six cases:**
 
@@ -127,17 +127,17 @@ Root question: **who may attack what, and what does the system promise against e
 
 #### Code of others — libraries
 
-*(D-222)* Root question: **code of others runs inside the system with all its power — how is it chosen and kept honest?** **Kept:** everything v1 is built from is open source under a permissive licence — or a licence binding only its own files, for a library used unmodified with no permissive library of the same maturity (D-300) —, and nothing rests on one small vendor (D-120); the stack of v1 in Rust (D-151). Decided at the level of principles; the tools are §5's.
+*(D-222)* Root question: **code of others runs inside the system with all its power — how is it chosen and kept honest?** **Kept:** everything v1 is built from is open source under a permissive licence — or a licence binding only its own files, for a library used unmodified with no permissive library of the same maturity (D-300) —, and nothing rests on one small vendor (D-120). Decided at the level of principles.
 
 | # | Principle | Meaning |
 |---|---|---|
-| 1 | **Few, each with its reason** | Every direct library is in **one list**, with its reason and who maintains it. Rust's standard library first; a new library only where writing it ourselves is clearly riskier or dearer |
+| 1 | **Few, each with its reason** | Every direct library is in **one list**, with its reason and who maintains it. The language's standard library first; a new library only where writing it ourselves is clearly riskier or dearer |
 | 2 | **Locked and copied** | Exact versions and their fingerprints locked; **their sources copied into our own repository**, so a build rests on no outside server and a new version that was tampered with cannot come in unseen |
-| 3 | **Updated on purpose** | No automatic update; every update's changes looked at, and the whole conformance suite passed; the advisories of a database of vulnerabilities checked at every build. The tools: [§5](5-technology.md#specification) (D-304) |
+| 3 | **Updated on purpose** | No automatic update; every update's changes looked at, and the whole conformance suite passed; the advisories of a database of vulnerabilities checked at every build. |
 | 4 | **No cryptography of our own** | Encryption and signatures from widely tested libraries — the one place where relying on others is the safer way |
 | 5 | **The system's own releases signed** | An operator can check that the program installed is ours — the mirror of the [authenticity of module packages](#the-authenticity-of-module-packages) (D-218) |
 
-**A limit stated openly:** a library cannot be shut in — code in one Rust process cannot cheaply be limited in its power. The defence is in **choosing and locking**, not in confining. *Not chosen:* only locking versions and checking advisories — a build would still rest on outside servers, and libraries could grow with no reason recorded.
+**A limit stated openly:** a library cannot be shut in — code in one process cannot cheaply be limited in its power. The defence is in **choosing and locking**, not in confining. *Not chosen:* only locking versions and checking advisories — a build would still rest on outside servers, and libraries could grow with no reason recorded.
 
 **Tested on five cases:**
 
@@ -395,7 +395,7 @@ Root question: **when something does not succeed, what does whoever caused it le
 | **Facts** | Personal values erased by time through a reaction and a person's confirmation (below) | Content — the organisation's modules |
 | **Files**, raw messages kept as evidence among them | **No period of their own**: they follow the facts that refer to them, destroyed with their redaction (D-55); a raw message is kept only where a mapping marks it (D-196) | Following the facts |
 | **Rejection records** | After a period, **their personal values destroyed by the system itself**, the frame kept, so that rejections still count. Not a redaction of a fact: no person present needed | A setting of the organisation, **default 1 year** |
-| **The record of releases** | **Kept**, since it holds no value and is the proof of "who received my data" (D-228); an organisation may set a period. Its volume measured in the load test ([§6](6-implementation.md)) | A setting of the organisation, **default kept** |
+| **The record of releases** | **Kept**, since it holds no value and is the proof of "who received my data" (D-228); an organisation may set a period. | A setting of the organisation, **default kept** |
 | **The technical log** | Removed whole after a period; its addresses of origin after 30 days (D-230, [below](#the-address-of-origin)) | A setting of the installation, by the operator, **default 90 days** |
 | **Summaries of attacks** | Facts, so as facts; they never hold the address of origin (D-220) | As facts |
 | Backups | At most 30 days (D-55, D-153), already decided | — |
@@ -611,10 +611,10 @@ The defaults of 1 year and 90 days are the system's own choice, not taken from a
 | **The check of the journal's chain**, per organisation — on start, in the background within 7 days, and by the standby (D-243, [targets for the paths with none](#targets-for-the-paths-with-none)) | A failure is an alarm |
 | **The queue of the doors out**: the age of the oldest message waiting ([C11](3-components/c11-doors-out.md#its-doors), door 9) | 1 hour |
 | **Faults of the system**, per component | Over a threshold, an alarm |
-| **Speed against the targets** ([§6](6-implementation.md#reference-loads)) | Watched |
+| **Speed against the targets** ([§6](6-targets-and-conformance.md#reference-loads)) | Watched |
 | The limit of kept values in memory reached (D-150) | Watched |
 | **A certificate of encrypted connections near its end** | 14 days |
-| **A security release that applies** — from the signed list of releases, fetched once a day (D-328, [§6 operations](6-implementation.md#operations); [C11](3-components/c11-doors-out.md#its-doors), door 5) | An alarm |
+| **A security release that applies** — from the signed list of releases, fetched once a day (D-328, [§5](5-technology.md#releases); [C11](3-components/c11-doors-out.md#its-doors), door 5) | An alarm |
 | **Another installation watched falls silent** — its address of health, a setting of the operator (D-331) | An alarm |
 
 2. **How the operator learns it.** **Two levels**: an **alarm** — act now —, and **watch** — a trend. **Alarms sent by the system itself**, by e-mail to the operator's addresses in the installation's settings, **through the installation's own sending service**, a setting of the operator ([C11](3-components/c11-doors-out.md#its-doors), door 6; D-245); a webhook may be added as a second way — the doors out's doors 6 and 7 ([C11](3-components/c11-doors-out.md#its-doors)). The organisation's own e-mails go through its own sending service (D-209); with none set, a sending fails and is on "my list" (D-245). **A status page, or command, on the server** shows every measure. **An endpoint of metrics in an open standard format** for operators with their own tools — **a choice, never a dependence**.
@@ -711,19 +711,19 @@ The defaults of 1 year and 90 days are the system's own choice, not taken from a
 
 #### What targets exist
 
-*(D-242)* Root question: **which paths have a target, which do not, and what is still at risk?** Gathered from [§6](6-implementation.md#targets-and-failure-criteria) and the components. Not new rules. **Every target is written in [§6](6-implementation.md#targets-and-failure-criteria)**, in its tables — one fact, one place; this part holds the inventory and points there. The holes are decided in [targets for the paths with none](#targets-for-the-paths-with-none) (D-243).
+*(D-242)* Root question: **which paths have a target, which do not, and what is still at risk?** Gathered from [§6](6-targets-and-conformance.md#targets-and-failure-criteria) and the components. Not new rules. **Every target is written in [§6](6-targets-and-conformance.md#targets-and-failure-criteria)**, in its tables — one fact, one place; this part holds the inventory and points there. The holes are decided in [targets for the paths with none](#targets-for-the-paths-with-none) (D-243).
 
 **Decided and in step:**
 
 | What | Where |
 |---|---|
-| The reference loads — a small organisation, Nusantara, the insurer, 1,000 organisations on one infrastructure | [§6](6-implementation.md#reference-loads) (D-114) |
-| The targets per path **of the core** — the kernel, the write gate, the evaluator —, three outcomes, growth, ten failure criteria | [§6](6-implementation.md#targets-and-failure-criteria) (D-115) |
+| The reference loads — a small organisation, Nusantara, the insurer, 1,000 organisations on one infrastructure | [§6](6-targets-and-conformance.md#reference-loads) (D-114) |
+| The targets per path **of the core** — the kernel, the write gate, the evaluator —, three outcomes, growth, ten failure criteria | [§6](6-targets-and-conformance.md#targets-and-failure-criteria) (D-115) |
 | The read gate: within the targets for reading, met only once measured in the load test | [C12](3-components/c12-read-gate.md#speed) (D-134, D-185) |
 | The doors out: at most 5 seconds behind, measured on our side only | [C11](3-components/c11-doors-out.md#limits-and-kinds-of-kernel) (D-213) |
 | The thresholds of the operator's health — a backup 1 hour, the queue 1 hour, speed watched | [What the operator sees](#what-the-operator-sees) (D-238): an alarm far past a target, so in step |
 
-**Risks still open, each with its trigger** ([C1 closing](3-components/c1-kernel/06-closing.md)): Nusantara's heavy report, 66 – 74 s against 10 s (D-148); writing one after another in little memory, 42 actions a second (D-150); the insurer's valuation, about 1.4 – 5.8 hours against 1 hour (D-147); the reliability of stack B, designed on paper (D-153, D-154). **Numbers left to implementation:** the limit "too costly", when hot items are queued, what counts as cheap.
+**Risks still open, each with its trigger** ([C1 closing](3-components/c1-kernel/06-closing.md)): Nusantara's heavy report, 66 – 74 s against 10 s (D-148); writing one after another in little memory, 42 actions a second (D-150); the insurer's valuation, about 1.4 – 5.8 hours against 1 hour (D-147); the reliability of the storage, designed on paper (D-153, D-154). **Numbers left to implementation:** the limit "too costly", when hot items are queued, what counts as cheap.
 
 **Holes found** — paths of the components with no target in D-115, each decided in [targets for the paths with none](#targets-for-the-paths-with-none):
 
@@ -739,7 +739,7 @@ The defaults of 1 year and 90 days are the system's own choice, not taken from a
 
 #### Targets for the paths with none
 
-*(D-243)* Root question: **what must each path with no target promise, without new numbers where an old one holds?** **Every number is an assumption, measured in the load test**, and written in [§6](6-implementation.md#targets-and-failure-criteria), its table of targets per path.
+*(D-243)* Root question: **what must each path with no target promise, without new numbers where an old one holds?** **Every number is an assumption, measured in the load test**, and written in [§6](6-targets-and-conformance.md#targets-and-failure-criteria), its table of targets per path.
 
 1. **The chain checked in the background, not whole on start** (hole 7; D-153). A check on start only is also weak: damage to a disk may come at any time, and a machine running for months would hide it for months.
    - **On start:** only **the open segment and the links between segments** are checked — quick.
@@ -763,7 +763,7 @@ The defaults of 1 year and 90 days are the system's own choice, not taken from a
 
 *Stated openly:* **recovery to a point in time may take the insurer up to 24 hours** — rare; when a machine fails, the standby takes over within 15 minutes.
 
-3. **What is measured, and failing** (D-244). **The targets of D-115 are measured on the core; those of this section in the load test of the whole system**, the network outside the server not counted ([§6](6-implementation.md#targets-and-failure-criteria)). **The three outcomes hold for them too**: met; missed, at most 3 times slower, tuned; **failed: the mechanism of the component concerned reopened first — never the meaning**.
+3. **What is measured, and failing** (D-244). **The targets of D-115 are measured on the core; those of this section in the load test of the whole system**, the network outside the server not counted ([§6](6-targets-and-conformance.md#targets-and-failure-criteria)). **The three outcomes hold for them too**: met; missed, at most 3 times slower, tuned; **failed: the mechanism of the component concerned reopened first — never the meaning**.
 4. **Erasing a group** (D-244) — the retention of many former customers ending at once ([erasure by time](#how-long-things-are-kept), D-229) does not fit "1 hour a person". **A group is rewritten in one pass, within the time of rebuilding derived storage**: Nusantara ≤ 1 hour, the insurer ≤ 24 hours — stated openly.
 
 #### Closing of part F

@@ -20,7 +20,7 @@ Fareza (6 Dec 2026), before implementation starts:
 |---|---|
 | v1 runs **both in the cloud and on an organisation's own servers**, on an ordinary Linux server; the cloud treated as rented servers; no service of one cloud only | [§5](../spec/5-technology.md#specification) (D-120) |
 | **The stack:** one Rust program, a journal file of our own, SQLite and DuckDB embedded, **one folder per organisation** | [§5](../spec/5-technology.md#specification) (D-151) |
-| Reference machines: a small server (4 cores, 16 GB) for a medium organisation; **one large server** (32 cores, 256 GB) plus one copy for a large insurer | [§6](../spec/6-implementation.md#targets-and-failure-criteria) |
+| Reference machines: a small server (4 cores, 16 GB) for a medium organisation; **one large server** (32 cores, 256 GB) plus one copy for a large insurer | [§6](../spec/6-targets-and-conformance.md#targets-and-failure-criteria) |
 | **Reliability:** the copy to the standby machine synchronous, switching by a person | [C1 physical form](../spec/3-components/c1-kernel/05-physical-form.md#replication-and-the-standby-machine) (D-154) |
 | **Export and relocation that can be verified**, by the chain of the journal and the fingerprint of the state | [C1 physical form](../spec/3-components/c1-kernel/05-physical-form.md) (D-58, D-153) |
 | A passkey is bound to a domain; **a relocation to another domain makes an invitation to register again for every person** | [C7](../spec/3-components/c7-identity.md) (D-174, D-178) |
@@ -28,7 +28,7 @@ Fareza (6 Dec 2026), before implementation starts:
 | An MCP server reached over the internet uses OAuth: the person logs in on the server's own page and allows the agent | [C7](../spec/3-components/c7-identity.md) |
 | **Community OS is itself an organisation, with its own kernel**, and **the home of community modules**, where they are frozen and signed | [§2](../spec/2-architecture.md) (D-38, D-39); [C10](../spec/3-components/c10-module-lifecycle.md) (D-62, D-218) |
 | Releases of the system **signed**; how, chosen in §5 | [§5](../spec/5-technology.md) (D-222, D-234) |
-| **Who builds v1:** coding agents, with Fareza supervising **through tests and results, not by reading code** | [§6 notes](../spec/6-implementation.md#notes) |
+| **Who builds v1:** coding agents, with Fareza supervising **through tests and results, not by reading code** | [§6 notes](../implementation/2-stages.md#matters-decided-at-implementation) |
 
 ## The analysis
 
@@ -257,10 +257,10 @@ Forcing it would mean storage in an outside PostgreSQL — the written fallback 
 
    | Item | Decided in |
    |---|---|
-   | ~~The point of freezing the format of the data~~ — *decided, D-317* | [§6](../spec/6-implementation.md#the-frame-of-implementation) |
+   | ~~The point of freezing the format of the data~~ — *decided, D-317* | [§6](../implementation/2-stages.md#the-frame-of-implementation) |
    | ~~Whether v1 is open source, now with a cost of CI~~ — *decided, D-299:* Apache-2.0 | [§5](../spec/5-technology.md#specification) |
    | ~~The tools of CI; how releases are signed~~ — *landed, D-303 – D-306* | [§5](../spec/5-technology.md#specification) |
-   | ~~Where backups go off the machine; how notices reach the operator~~ — *decided, D-330, D-331* | [§6](../spec/6-implementation.md#operations) |
+   | ~~Where backups go off the machine; how notices reach the operator~~ — *decided, D-330, D-331* | [§6](../implementation/4-operations.md#unitis-own-installations) |
    | Open sign-up with onboarding | Later, after the milestone |
    | What is not verified — Google for Startups in 2026, an e2-micro, Vercel's terms | Checked before buying, in phase 0 |
 
@@ -268,7 +268,7 @@ Forcing it would mean storage in an outside PostgreSQL — the written fallback 
 
 - **[Interface](interface.md):** the shell must be live from phase 1, so the interface must be mature enough **before the stages of implementation are set**.
 - **[Documents](documents.md):** Community OS's discussion is facts, its guide text of meaning (D-248).
-- **All three topics are now on the critical path before the stages of implementation** are set in [§6](../spec/6-implementation.md).
+- **All three topics are now on the critical path before the stages of implementation** are set in [§6](../spec/6-targets-and-conformance.md).
 
 ## Landing map
 
@@ -277,7 +277,7 @@ Forcing it would mean storage in an outside PostgreSQL — the written fallback 
 | [§1 scope](../spec/1-scope.md) and [§2 architecture](../spec/2-architecture.md) — step 4 | **Landed** (D-246, D-247) |
 | The module lifecycle — step 5 | The door for fetching a module package from its home |
 | [§5 technology](../spec/5-technology.md) — step 6 | Where v1 runs: a plain VM, the cloud as a rented server; free static hosting for the front page and documentation only; the tools of CI; how releases are signed; whether v1 is open source — ***landed*** *(D-299, D-303 – D-306)* |
-| [§6 implementation](../spec/6-implementation.md) — step 7 | ***Landed:*** *the two environments, the four phases as the frame, the point of freezing the format (D-317, D-318); backups off the machine and notices to the operator (D-330, D-331).* Still to land: the pipeline, installing by pull, as the way Fareza supervises; invitations handed over by hand in the milestone |
+| [§6 implementation](../spec/6-targets-and-conformance.md) — step 7 | ***Landed:*** *the two environments, the four phases as the frame, the point of freezing the format (D-317, D-318); backups off the machine and notices to the operator (D-330, D-331).* Still to land: the pipeline, installing by pull, as the way Fareza supervises; invitations handed over by hand in the milestone |
 | Later | Open sign-up; e-mail for invitations; the local way, desktop, phone |
 
 ## Next step

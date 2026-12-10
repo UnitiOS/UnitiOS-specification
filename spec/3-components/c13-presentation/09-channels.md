@@ -20,7 +20,7 @@
 | 6 | **The reader's language** in the order that exists — the person's choice, the organisation's language, English. **A label or text missing in it shows in a language it has, that language marked**, never empty in silence. A document issued in the language its action "issue" names, by the same rule | [§4](../../4-cross-cutting.md) (D-225); [G1](07-documents-issued.md#the-action-issue-and-its-reader) (D-272) |
 | 7 | **Notices in the frame** — the system's notices and the count of things to handle — refreshed through the door pushing "changed" | [H](08-meeting-the-gates.md#meeting-the-gates) (D-279) |
 | 8 | **A personal value shown through any channel** is written in the record of releases, MCP Apps included | [C12](../c12-read-gate.md) (D-179) |
-| 9 | **Targets of speed for a view measured at implementation** — in the list of [§6](../../6-implementation.md#notes) | Decided at implementation, with a measure |
+| 9 | **Targets of speed for a view** — not fixed by this specification ([§6](../../6-targets-and-conformance.md#not-fixed-by-this-specification)) | — |
 
 **Checked against the cases:**
 

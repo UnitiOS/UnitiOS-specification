@@ -1069,7 +1069,7 @@ An example of the kind `agent` — decided as "starting facts, a workflow, a tas
 
 ### The forms of presentation
 
-*(D-287)* The forms decided in [C13](../c13-presentation/README.md) — **`view`, `view_extension`, `clause`**, the mark **`formatted`**, the pointer **`clauses`**, and the example's **`shows`** and **`cites`** — written here as the system's other forms are. **Version 1 of each; its exact writing may still change at implementation, before any version of it is frozen** ([§6](../../6-implementation.md#notes)). Their reasons are in C13; this section only writes them.
+*(D-287)* The forms decided in [C13](../c13-presentation/README.md) — **`view`, `view_extension`, `clause`**, the mark **`formatted`**, the pointer **`clauses`**, and the example's **`shows`** and **`cites`** — written here as the system's other forms are. **Version 1 of each; its exact writing may still change at implementation, before any version of it is frozen** ([§6](../../6-targets-and-conformance.md#not-fixed-by-this-specification)). Their reasons are in C13; this section only writes them.
 
 #### The view
 

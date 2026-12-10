@@ -115,7 +115,7 @@ The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.
 
 - **Every other character is an ordinary letter**: Markdown beyond these — tables, links, underscores — **is not refused, it shows as written**. So refusals are rare.
 - **One meaning, one writing.**
-- **What does not parse is refused by the write gate** — a star with no pair, for example ([meeting the gates](08-meeting-the-gates.md#meeting-the-gates), point 5). The exact grammar is decided at implementation ([§6, the list](../../6-implementation.md#notes)).
+- **What does not parse is refused by the write gate** — a star with no pair, for example ([meeting the gates](08-meeting-the-gates.md#meeting-the-gates), point 5). The exact grammar is not fixed by this specification ([§6](../../6-targets-and-conformance.md#not-fixed-by-this-specification)).
 - **An exception to principle 4, named openly:** a second small language, held by its few marks, every other character a letter, and testing to the bar of the system's forms (D-132).
 - **Rules read the value as written** — text, as the standard reads it — so the evaluator does not change and every result of the standard stays identical; the Studio advises against computing on prose.
 
@@ -137,7 +137,7 @@ The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.
 | The format of numbers and dates | The shell's, by the reader's language |
 | A slot holding formatted prose | Only as **a whole section**, never inside a sentence |
 
-**A limit of size:** no limit exists yet on **any** value of text in the system — not only formatted text. **One limit for every value of text**: checked by the write gate (D-279), its number in [§6](../../6-implementation.md).
+**A limit of size:** no limit exists yet on **any** value of text in the system — not only formatted text. **One limit for every value of text**: checked by the write gate (D-279), its number not fixed by this specification ([§6](../../6-targets-and-conformance.md#not-fixed-by-this-specification)).
 
 **Checked against the cases:**
 
@@ -236,7 +236,7 @@ The list of v1 — "paragraphs, headings, lists, emphasis" ([§1](../../1-scope.
 
 | # | Decision | From |
 |---|---|---|
-| 1 | **Import needs no mechanism of its own.** The Studio's agent turns a file into draft operations — add a clause, and the rest, derived from the forms; a person sees the cards beside the original file, and freezes. **How a file is split into clauses is a heuristic — decided at implementation** ([§6](../../6-implementation.md#notes)) | D-164 |
+| 1 | **Import needs no mechanism of its own.** The Studio's agent turns a file into draft operations — add a clause, and the rest, derived from the forms; a person sees the cards beside the original file, and freezes. **How a file is split into clauses is a heuristic — not fixed by this specification** ([§6](../../6-targets-and-conformance.md#not-fixed-by-this-specification)) | D-164 |
 | 2 | **Numbered checks for a clause** — the table below. **Two clauses under one parent never share a number**, since a citation would be ambiguous | D-260, D-261, D-263; the pattern of `view.9` |
 | 3 | **No slot in a clause.** A clause has no subject, so a slot would have nothing to point to; slots live in views and documents | D-259, D-260 |
 | 4 | **Checks for the pointer `clauses` and for the item "citation"** | D-262 |

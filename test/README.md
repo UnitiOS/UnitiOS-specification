@@ -13,7 +13,7 @@ A place for **short, time-boxed checks** allowed by D-03: only when a decision i
 
 ## The joint session on storage and speed
 
-*(D-112)* For that session only, these rules are looser ([§6](../spec/6-implementation.md#testing)):
+*(D-112)* For that session only, these rules are looser ([§6](../implementation/3-testing.md#the-method)):
 
 - **Rule 1:** a check may also confirm an analysis, or compare choices side by side; several checks may answer one question. Each check still names its open question, and the part of the [session's plan](../spec/3-components/c1-kernel/06-closing.md#closing) it serves.
 - **Rule 3:** a check also states its **failure criterion** before it starts.

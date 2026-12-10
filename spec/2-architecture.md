@@ -6,7 +6,7 @@
 
 ### The system's own terms
 
-The terms the system adds, each with one sentence taken from the specification and a link to where it is defined. **Derived from the sections of the specification; no new decision.** Placed first because the invariants below already use them. The standard's own terms — fact, action, actor, approver, valid time, recorded time, module, module set, draft, freeze, install, projection, rejection, rejection record, example, and the rest — are in [its glossary](../../uniti-standard/01-glossary.md) and are not repeated. Where a term has several meanings, each is named.
+The terms the system adds, each with one sentence taken from the specification and a link to where it is defined. **Derived from the sections of the specification; no new decision.** Placed first because the invariants below already use them. The terms of building and running v1 — stage, manifest, preview and production, the system's owner — are in [the implementation guide](../implementation/README.md#terms). The standard's own terms — fact, action, actor, approver, valid time, recorded time, module, module set, draft, freeze, install, projection, rejection, rejection record, example, and the rest — are in [its glossary](../../uniti-standard/01-glossary.md) and are not repeated. Where a term has several meanings, each is named.
 
 **Time and order**
 
@@ -27,7 +27,7 @@ The terms the system adds, each with one sentence taken from the specification a
 
 | Term | Meaning | Defined in |
 |---|---|---|
-| **Uniti OS; an installation** | **Uniti OS** is the system this specification describes, as an organisation uses it; v1 is its first version. **An installation** is one running copy of it on a server, serving one or many organisations — not to be confused with installing a version of a module (D-356) | [§1](1-scope.md); [§6, operations](6-implementation.md#operations) |
+| **Uniti OS; an installation** | **Uniti OS** is the system this specification describes, as an organisation uses it; v1 is its first version. **An installation** is one running copy of it on a server, serving one or many organisations — not to be confused with installing a version of a module (D-356) | [§1](1-scope.md) |
 | **Kinds of kernel** | One mechanism, four kinds, set when a kernel is born and never changed: **main** — real testimony, never discarded; **test** — test data, effects only to test destinations; **scenario** — assumptions, nothing leaves; **example** — a module's example data, rebuilt from the module | [C1 kinds of kernel](3-components/c1-kernel/02-boundaries-and-life-cycle.md#kinds-of-kernel) |
 | **Scenario layer** | A scenario is a layer on the main kernel at one *R*, holding facts of assumption; the base stays at that *R*, and a scenario has no birth action of its own | [C1 kinds of kernel](3-components/c1-kernel/02-boundaries-and-life-cycle.md#kinds-of-kernel); [life cycle](3-components/c1-kernel/02-boundaries-and-life-cycle.md#life-cycle) |
 | **Birth action** | The first action of a main kernel: it installs one frozen version of the birth package and records the defaults of its settings, the organisation itself, its founder as administrator, its default time zone, and the system entity | [C1 life cycle](3-components/c1-kernel/02-boundaries-and-life-cycle.md#life-cycle) |
@@ -52,12 +52,10 @@ The terms the system adds, each with one sentence taken from the specification a
 | **Crossing** | One of three ways across the system's boundary — facts in, the model in, meaning out — each with one judge | [Main paths](#main-paths) |
 | **Judge** | The one component that makes a crossing: the write gate (C4) for facts in, the module lifecycle (C10) for the model in, the read gate (C12) for meaning out | [Main paths](#main-paths), rules 1 and 6 |
 | **Trigger** | What starts an activity: a request from outside, knowledge growing, or time passing | [Main paths](#main-paths) |
-| **Door** | Two meanings: **the system's doors** — the API and MCP generated from the graph, in (C6) and out (C11), which carry and change shape and never judge meaning; and **a component's doors** — what it offers other components, each a door of its door crate, numbered in its build sheet | [Places of content and mechanisms](#places-of-content-and-mechanisms); [Main paths](#main-paths), rule 3; [§6 component manifests](6-implementation.md#component-manifests) |
-| **Door crate** | The one crate of a component's folder that is its door: the only part other components may use | [§6 component manifests](6-implementation.md#component-manifests) |
-| **Manifest** | One file per component stating, among others, its role, the doors it offers and uses, the crossing it judges, the content addresses it relies on, and its reach outside the process; checked by the checker in CI | [§6 component manifests](6-implementation.md#component-manifests) |
+| **Door** | Two meanings: **the system's doors** — the API and MCP generated from the graph, in (C6) and out (C11), which carry and change shape and never judge meaning; and **a component's doors** — what it offers other components, numbered in its table "Its doors" (D-361) | [Places of content and mechanisms](#places-of-content-and-mechanisms); [Main paths](#main-paths), rule 3 |
 | **Fixed doors** | The doors not generated from the module set — upload a file, the login pages, the general door; they only grow | [§4 the versions of the system](4-cross-cutting.md#the-versions-of-the-system), point 2 |
 | **General door** | The door "add facts", for an action with no kind of action: for imports, migration, and people holding the right "may add facts directly" | [Agents](#agents); [C4 checking one action](3-components/c4-write-gate.md#checking-one-action) |
-| **Stage** | Three meanings: **the stages of the write gate** — 0 admission, 1 frame, 2 fact form and fit of values, 3 fences, 4 structure, 5 constraints, 6 proof of approval, 7 outcome; **the stages of a module** — draft, freezing, installation; **the stages of implementation**, 0 – 8 | [C4 checking one action](3-components/c4-write-gate.md#checking-one-action); [Module lifecycle](#module-lifecycle); [§6 stages](6-implementation.md#stages) |
+| **Stage** | Two meanings: **the stages of the write gate** — 0 admission, 1 frame, 2 fact form and fit of values, 3 fences, 4 structure, 5 constraints, 6 proof of approval, 7 outcome; **the stages of a module** — draft, freezing, installation | [C4 checking one action](3-components/c4-write-gate.md#checking-one-action); [Module lifecycle](#module-lifecycle) |
 | **Fence** | A check of the write gate's stage 3: the kind of action exists and the action fits it; attachments exist; a workflow's fences — kind allowed, the task alive, limits per task; every check of limits; no approval through an agent's door | [C4 checking one action](3-components/c4-write-gate.md#checking-one-action) |
 | **Error at the door** | A request with no login, or one that cannot be read as an action: not recorded, so the kernel cannot be flooded | [C4 concept](3-components/c4-write-gate.md#concept-and-boundaries) |
 | **Refusal, rejection** | **A refusal at the door** is for a mechanism — not recognised, a rate limit, a size, not readable — and is kept in the technical log only, nothing recorded and no request key used; **a rejection by the write gate** — a constraint failed, a fact's form wrong, a fence — is kept in a rejection record, apart from the facts; the module lifecycle also refuses, at freezing and for a package | [§4 the inventory](4-cross-cutting.md#the-inventory-and-one-catalogue-of-codes); [C6 limits of mechanism](3-components/c6-doors-in.md#limits-of-mechanism) |
@@ -102,15 +100,12 @@ The terms the system adds, each with one sentence taken from the specification a
 | **Destination** | Where and to whom a mapping sends — accounts and base addresses as settings, a secret only by name; each destination has its own queue and limit, and an address inside the server's own network is refused unless the operator opens it | [C2 mappings](3-components/c2-model-store/08-mappings.md#mappings); [C11 channels](3-components/c11-doors-out.md#channels-and-the-shape-of-a-call), point 4; [C11 limits](3-components/c11-doors-out.md#limits-and-kinds-of-kernel) |
 | **Held messages** | Messages over a mapping's ceiling per day, held until an administrator releases or cancels them, each an action recorded through the write gate | [C11 limits](3-components/c11-doors-out.md#limits-and-kinds-of-kernel), point 2 |
 
-**Testing and building**
+**Testing**
 
 | Term | Meaning | Defined in |
 |---|---|---|
-| **Runner of examples** | The module lifecycle's runner of a module's examples — compute, accept, and reject through the evaluator, `react` through reactions and clock, `shows` through presentation, `sees` through the read gate — at freezing, and in stage 1 under the harness of conformance | [C10 freezing](3-components/c10-module-lifecycle.md#freezing) |
-| **Harness of conformance** | Drives conformance in stage 1, in CI: for each example, the module lifecycle makes a bare example kernel and the evaluator's door 6 runs it | [§6 what stage 1 takes](6-implementation.md#what-stage-1-takes-from-later-stages) |
+| **Runner of examples** | The module lifecycle's runner of a module's examples — compute, accept, and reject through the evaluator, `react` through reactions and clock, `shows` through presentation, `sees` through the read gate — at freezing, and when the system's conformance suites run ([§6](6-targets-and-conformance.md#conformance)) | [C10 freezing](3-components/c10-module-lifecycle.md#freezing) |
 | **Independent session** | A session that confirms an expected result of an example without seeing the rule, as the PoC's "accountant"; the freeze record notes whether a person or such a session confirmed | [C10 quality](3-components/c10-module-lifecycle.md#quality), point 3 |
-| **Preview; production** | The two environments: the preview, live during the staged implementation, may be reset until the format of the data is frozen; production, the kernel of Uniti, is never reset | [§6 the frame of implementation](6-implementation.md#the-frame-of-implementation) |
-| **The system's owner** | The one who answers for Uniti OS as a whole: approves the expected results of tests in the words of the business, judges the visual design by looking, approves each merge from its report, signs each release with the key of releases, receives the alarms, and supervises the coding agents through tests and results; also the operator of Uniti's own installation. Today one person. **Always written in full** — not the owner of a module, a concept, or a property (D-357) | [§6 handing over](6-implementation.md#handing-over-to-implementation) |
 
 **The shell**
 
@@ -159,7 +154,7 @@ The terms the system adds, each with one sentence taken from the specification a
 | ID | Invariant | Source |
 |---|---|---|
 | I-S1 | The approver is always a person. For work done with no person present (for example at capability level 6), a person may give the approval in advance, within limits; the gate checks that this approval exists. This is stricter than the standard, which does not require the approver to be a person. How it is recorded and checked: [Approval](#approval) (D-21) | D-19 |
-| I-S2 | Every component declares what it offers and what it uses. The form of the declaration: a manifest per component, checked in CI ([§6](6-implementation.md#component-manifests)) | D-10, D-324 |
+| I-S2 | Every component declares what it offers and what it uses. The form of the declaration: a manifest per component, checked by a machine ([the implementation guide](../implementation/2-stages.md#component-manifests)) | D-10, D-324 |
 | I-S3 | The actor is always taken from the login, never from the content of a request. *Only exception:* an example kernel takes the actor, the approver, and the recorded time as an example states them, since it holds no testimony ([C1](3-components/c1-kernel/03-content.md#action-and-fact), D-88) | D-21, D-88 |
 | I-S4 | **Mechanisms now; procedures as content later.** The system provides the mechanisms likely to be needed; procedures and policies (migration steps, recovery steps, retention, governance, the law) are content in modules, adjusted when the need is known | D-53 |
 
@@ -186,8 +181,6 @@ The terms the system adds, each with one sentence taken from the specification a
 | Presentation | Gives meaning a form for people: a view composed for one reader, a document issued ([Presentation](#presentation), D-249) |
 
 The components that carry these mechanisms are listed in [Components](#components) (D-20), with one more that this table does not name: the **model store** with its one compiler (C2, D-60). Presentation is carried by two components, C13 and C14 (D-250). Knowing what changed is the evaluator's (C3, D-109).
-
-Plus one **build tool**, not part of the running system: a checker that compares component declarations with the code (see [Component declarations](#component-declarations); [§6](6-implementation.md#component-manifests), D-325).
 
 ### Kernels, modules, and projections
 
@@ -271,7 +264,7 @@ Plus one **build tool**, not part of the running system: a checker that compares
 - Every component of v1 and its code is declared, so that a graph of the system can be derived from the declarations.
 - **Every component also declares the content addresses it relies on** (D-84), so that the code's dependence on content is visible, as small as possible, and checked when a base module is frozen ([C2](3-components/c2-model-store/11-base-modules.md#base-modules-the-application-and-the-birth-package)).
 - The interface that shows and works with that graph (combining code hosting, boards, discussion) belongs to Community OS.
-- *D-323 – D-325:* **one component is one folder of crates with one door crate; one manifest per component; a checker in CI from stage 1.** Community OS derives its map from the sources, not from v1's kernel or doors — the repository (manifests and code), Git hosting, CI, and its own workspaces. See [§6, component manifests](6-implementation.md#component-manifests).
+- *D-323 – D-325:* **one manifest per component, checked against the code by a machine.** Community OS derives its map from the sources, not from v1's kernel or doors — the repository (manifests and code), Git hosting, CI, and its own workspaces. What a manifest states: [the implementation guide](../implementation/2-stages.md#component-manifests).
 
 ### Components
 
@@ -420,8 +413,8 @@ Installation in three phases:
 | | |
 |---|---|
 | **What Community OS is to organisations** | **The registry of owner names** and **the home of community modules**. It is not a parent with authority over organisations: it sees only the account (D-38), never enters a kernel, and an organisation runs without it |
-| **Where an organisation is born** | By v1's door "found an organisation", in its own installation (D-295). In the installation hosted by Uniti, Community OS may be the front door of signing up — *D-318:* **not in v1**, open sign-up coming after the milestone, so the bridge from it to the operator's door is not designed now ([§6](6-implementation.md#the-frame-of-implementation)) |
-| **The organisation Uniti** | Born first — Community OS is a set of modules in its kernel (D-247), so it cannot be the place of Uniti's own birth. **It differs only in trust:** its owner name `uniti` is reserved by the standard (ADDRESS-7), and the keys of [§5](5-technology.md#specification). **No path of code of its own**; its work runs on the mechanisms of any organisation |
+| **Where an organisation is born** | By v1's door "found an organisation", in its own installation (D-295). In the installation hosted by Uniti, Community OS may be the front door of signing up — *D-318:* **not in v1**, open sign-up coming later, so the bridge from it to the operator's door is not designed now |
+| **The organisation Uniti** | Born first — Community OS is a set of modules in its kernel (D-247), so it cannot be the place of Uniti's own birth. **It differs only in trust:** its owner name `uniti` is reserved by the standard (ADDRESS-7), and the keys of [§5](5-technology.md#the-chain-of-signatures). **No path of code of its own**; its work runs on the mechanisms of any organisation |
 | *Not chosen* | Community OS as a parent: every organisation born and registered through it, an installation of its own included — every installation then depends on Community OS at birth, and no organisation could be born before it, Uniti included (D-38, D-295) |
 
 *(D-312)* **An owner name is unique by a signed certificate of name.** *Why:* an owner name enters every address of its modules, and an address once frozen never changes (ADDRESS-8); every organisation normally has its own application, a private module under its name (D-39, D-87), and installing it is a fact (D-24) — so **a name is fixed from the first private module**, long before any module leaves, and a clash found then could never be mended. The standard asks names to be unique and leaves their registration to its v0.2 (ADDRESS-5; [decision 0048](../../uniti-standard/decisions/0048-ownership-to-v02.md)): the system fills the hole.
@@ -432,14 +425,13 @@ Installation in three phases:
 | 2 | **One namespace** for organisations and for members who make modules |
 | 3 | **The registry by phase.** The preview: none needed, its data may be reset. Production before Community OS is live: the installation hosted by Uniti, the only one founding real organisations — its list of organisations is the registry. Once Community OS is live: Community OS, **the list carried over** as its first entries |
 | 4 | **An organisation founded unregistered**, for trying v1 on a laptop or a server of one's own with no connection: marked "unregistered"; **its modules never leave its installation** — no publishing, no package out, no draft sent home — and **it cannot relocate to another installation**. So a clash stays impossible |
-| 5 | *D-313:* **the certificate of name also names the organisation's public key**, so its private modules are checked offline through the chain root → key of names → the organisation's key ([§4](4-cross-cutting.md#the-authenticity-of-module-packages)); *D-314:* who holds the key of names ([§5](5-technology.md#specification)) |
+| 5 | *D-313:* **the certificate of name also names the organisation's public key**, so its private modules are checked offline through the chain root → key of names → the organisation's key ([§4](4-cross-cutting.md#the-authenticity-of-module-packages)); *D-314:* the key of names retired, not revoked, when replaced ([§5](5-technology.md#the-chain-of-signatures)) |
 | *Not chosen* | A name local first, registered only when a module leaves — simplest now, but a clash found then could never be mended; a name carrying its installation — against the form of an address (`form/02` §2.4), long, and changed by a relocation |
 
 *(D-316)* Following from D-311, D-312, D-303, and D-307:
 
-1. **The kernel of Uniti is founded with its certificate already in the preview**, since it moves to production by relocation ([explore: running](../explore/running.md#the-plan)), which an unregistered organisation cannot do. So the key that signs names exists from its birth.
-2. **An unregistered organisation becomes registered** when a certificate is issued for its own name, if the name is still free; otherwise it stays unregistered.
-3. **The key that signs names is a working key with a purpose of its own, "owner names"**, certified by the root ([§5](5-technology.md#specification)).
+1. **An unregistered organisation becomes registered** when a certificate is issued for its own name, if the name is still free; otherwise it stays unregistered.
+2. **The key that signs names is a working key with a purpose of its own, "owner names"**, certified by the root ([§5](5-technology.md#the-chain-of-signatures)).
 
 *Left to governance* ([`ecosystem.md`](../ecosystem.md)), not decided here: disputes over a name — someone registering the name of another's brand.
 
@@ -448,7 +440,7 @@ Installation in three phases:
 - **A floor that never depends on content.** The mechanism of the lifecycle — the closed steps and the one judge — is code and always works without the Studio module, so a broken Studio version can always be replaced through the floor (as "always at least one administrator" guards against lock-out, D-54).
 - **Rules that refuse freezing** live in the configuration layer (mandatory quality rules), so that removing the Studio never removes them; the Studio keeps advice, its workflow, and health measures (D-86). *(D-166)* Health is read against one installed set and never refuses; the correctness of numbers comes only from examples; an expected result written by an agent alone refuses freezing ([C10 Quality](3-components/c10-module-lifecycle.md#quality)).
 - **One judge still.** Checks the Studio adds are run by the same judge, never by a second checker (D-52). How such checks are written: the meta view (D-73).
-- **Kept tightly:** controlled mainly by the system's owner; standard in character, needing few changes. If it cannot be made to fit the rules of other modules, it may be treated differently — every such difference named openly as an exception (D-356).
+- **Kept tightly:** controlled mainly by the owner of the base modules, `uniti-base`; standard in character, needing few changes. If it cannot be made to fit the rules of other modules, it may be treated differently — every such difference named openly as an exception (D-356).
 - **Read rules** likewise live in modules; the read and write gates enforce them (D-25).
 
 ### Read permissions
@@ -481,11 +473,11 @@ Installation in three phases:
 
 *(D-29)*
 
-- **The steps of a migration are an assumption, not a decision** (D-53): rehearse in a test kernel; migrate before real use; if real use must go on, import in time-ordered batches while real writing pauses for each batch ([paper test](../appendix/kernel-graph-paper-test.md) case 9). *Hypothesis, to be measured* (D-117): **imports and real writing run together** — for a large insurer a pause would stop claims for a weekend at every wave; collisions are handled by "still valid?" and checking again; kept values not read by rules, and the cards, are built at the end ([C1 physical form](3-components/c1-kernel/05-physical-form.md#physical-form), path 5). Tested in implementation (D-155, [§6](6-implementation.md#testing), stage 3).
+- **The steps of a migration are an assumption, not a decision** (D-53): rehearse in a test kernel; migrate before real use; if real use must go on, import in time-ordered batches while real writing pauses for each batch ([paper test](../appendix/kernel-graph-paper-test.md) case 9). *Hypothesis, to be measured* (D-117): **imports and real writing run together** — for a large insurer a pause would stop claims for a weekend at every wave; collisions are handled by "still valid?" and checking again; kept values not read by rules, and the cards, are built at the end ([C1 physical form](3-components/c1-kernel/05-physical-form.md#physical-form), path 5). Tested in the load test of the whole system (D-155).
 - **Migration is a procedure, not a component.** It uses what exists: incoming mappings (D-27), request keys (D-28), bulk mode for projections (D-20), installing a loose version of the rules before a strict one (`form/06` §2.12 step 4), and installing modules with reactions after the import. The procedure can be written as a workflow module run by an agent with a person's approval.
 - **Imports are ordered by valid time.** An action into the past re-checks all later times (`form/06` §2.12 step 2).
 - **A limit explained openly to users:** what was known before the migration cannot be read at its original times; everything is recorded on the import date. The old system's recorded time may be kept as an ordinary property.
-- **Speed is a measurable target**, not a guess: the targets of [§6](6-implementation.md#targets-and-failure-criteria) (D-115, D-155). The standard asks for the result of checking actions one at a time, in order; an implementation may check unrelated actions in parallel if the result is exactly the same (`form/06` §2.12; CALC-19).
+- **Speed is a measurable target**, not a guess: the targets of [§6](6-targets-and-conformance.md#targets-and-failure-criteria) (D-115, D-155). The standard asks for the result of checking actions one at a time, in order; an implementation may check unrelated actions in parallel if the result is exactly the same (`form/06` §2.12; CALC-19).
 
 ### Main paths
 
@@ -518,7 +510,7 @@ Installation in three phases:
 | 3 | **Doors carry; they never judge meaning.** C6 and C11 carry and change shape — protocols, mappings, delivery never twice where the recipient cannot tell (D-208). A door may refuse for a **mechanism** — no login, a rate limit, a size, an effect from a scenario — **never for meaning** |
 | 4 | **The system's own initiative is recorded first.** Whatever leaves on the system's initiative is preceded by a fact of decision through the write gate (D-22). An answer to a request is not recorded |
 | 5 | **Modules only fill.** The forms of content state *what*; triggers and crossings state *how*. A new path comes only with a new form of the system, and is named openly as widening |
-| 6 | **Only the judge makes a crossing.** Stated in the components' manifests and checked by the checker in CI ([Component declarations](#component-declarations)), as "only C12 calls the evaluator for outside askers" already is (D-107) |
+| 6 | **Only the judge makes a crossing.** Stated in the components' manifests and checked by a machine ([Component declarations](#component-declarations)), as "only C12 calls the evaluator for outside askers" already is (D-107) |
 | 7 | **Only the boundary.** Cooperation inside goes on through declared doors between components — C4 asking C3, C5 asking C3 for the changes of conditions — not through paths |
 
 - **A judge decides a release; it need not carry every byte.** A whole item — a file, an export — passes whole once C12 has decided. Meaning that may be partly closed — answers, traces, rejection records, the content of a message — is filtered by C12.

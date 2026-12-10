@@ -20,7 +20,7 @@ The specification of the component, one file per part, in reading order.
 | [`10-agent-workflows.md`](10-agent-workflows.md) | [Agent workflows](10-agent-workflows.md#agent-workflows) |
 | [`11-base-modules.md`](11-base-modules.md) | [Base modules, the application, and the birth package](11-base-modules.md#base-modules-the-application-and-the-birth-package) |
 | [`12-module-text-format.md`](12-module-text-format.md) | [The format of the module text](12-module-text-format.md#specification), the base: principles, the document, values, cards, formulas, examples, one writing and the fingerprint *(D-152)* |
-| [`13-closing.md`](13-closing.md) | [Closing](13-closing.md#closing); [Load map](13-closing.md#load-map) *(D-171)*; [Build sheet](13-closing.md#build-sheet) |
+| [`13-closing.md`](13-closing.md) | [Closing](13-closing.md#closing); [Load map](13-closing.md#load-map) *(D-171)* |
 
 ## Open
 

@@ -36,7 +36,7 @@ So **a basic interface can be generated with nothing written by a module**; a mo
 |---|---|---|
 | C13, C14, and the components widened ([§2](../spec/2-architecture.md#widening-to-come)) | Parts A – H of [the outline](#step-2d--the-outline-of-the-full-design), the five gaps | Step 5 |
 | [§5 technology](../spec/5-technology.md) | The shell's technology in the browser | Step 6 |
-| [§6 implementation](../spec/6-implementation.md) | In which stage; the visual design approved before implementation | Step 7 |
+| [§6 implementation](../spec/6-targets-and-conformance.md) | In which stage; the visual design approved before implementation | Step 7 |
 | [`standard-findings.md`](../standard-findings.md) | A display profile, once it proves itself | After step 5 |
 
 ## Step 2a — the scope of v1 and prior work
