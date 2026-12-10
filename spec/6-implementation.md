@@ -1,6 +1,6 @@
 # §6 — Implementation
 
-**Status: In discussion.** Testing is decided (D-03); the rest is filled last. *Step 7, from 9 Dec 2026:* by [its discussion plan](#discussion-plan) (D-310), parts A – F and a closing; part A started — Community OS's place and owner names (D-311 – D-314, D-316, in [§2](2-architecture.md#community-oss-place-and-owner-names) and [§5](5-technology.md#specification)), the maintainer's handbook (D-315), the frame and the point of freezing the format of the data (D-317, D-318); the last resort of recovery (D-319). **Part A done.**
+*In short:* this section is how v1 is built, checked, run, and handed over. Testing is mostly mechanical (D-03): the standard's conformance cases, the system's own conformance suites to the same bar (D-132), each component's mechanical tests, speed measured against [reference loads](#reference-loads) and [targets](#targets-and-failure-criteria), and one test of a real outside agent (D-14). The work runs in [a frame](#the-frame-of-implementation) of a preview and production, through [stages](#stages) 0 – 8 cut by capability, each a vertical slice through every layer; stage 1 takes a thin part of some later components, and the format of the data is frozen at the end of stage 8, only when its gates pass (D-317, D-320 – D-322). The code keeps the specification's components, checked in CI through [manifests](#component-manifests) (D-323 – D-325); when building shows the specification wrong or silent, [change control](#change-control) changes the specification first (D-292, D-293). [Operations](#operations), [handing over](#handing-over-to-implementation), and [the maintainer's handbook](#the-maintainers-handbook) follow; the matters decided at implementation are listed, each with its stage, under [Notes](#notes).
 
 ## Specification
 
@@ -9,38 +9,26 @@
 *(D-03)*
 
 - **As few tests as possible, and mostly mechanical.**
-- **"Correct" for v1** means *(D-132, which widened D-03)*: the standard's conformance tests ([`conformance/`](../../uniti-standard/conformance/README.md)); **the system's conformance suite** — for each of the system's own forms, a suite of examples as its contract, with a reference judge and the same proofs, **to the same bar as the standard's forms**; and the mechanical tests each component file lists. A part of a form whose meaning is not decided yet is tested to the same bar once it is decided.
+- **"Correct" for v1** means *(D-132)*: the standard's conformance tests ([`conformance/`](../../uniti-standard/conformance/README.md)); **the system's conformance suite** — for each of the system's own forms, a suite of examples as its contract, with a reference judge and the same proofs, **to the same bar as the standard's forms**; and the mechanical tests each component file lists. A part of a form whose meaning is not decided yet is tested to the same bar once it is decided.
 - **No separate test projects**, reference cases, pilot organisations, or evaluation tracks (D-02).
 - **One exception:** when a decision truly cannot be made by analysis, a small, time-boxed mechanical check is allowed, in [`test/`](../test/README.md) under its rules. Otherwise the decision is made by analysis and the risk is written down.
-- **Added by D-49: speed and load are measured, as part of the mechanical tests** — not a new test track, and no longer left to analysis alone:
+- **Speed and load are measured, as part of the mechanical tests** (D-49) — not a new test track, and not left to analysis alone:
 
 | Stage | When | What |
 |---|---|---|
 | 1. A load map on paper | From the kernel on, in every component as it is designed | Each component lists its operations, how often they run, the size of their data, and which are expensive |
-| 2. A thin slice measured | In the joint session on storage and speed (D-47), before the physical design is locked; by its [plan](3-components/c1-kernel/06-closing.md#closing) (D-111) | A small prototype of the core — kernel, write gate, part of the evaluator — filled with data of a reference load, to measure instead of guessing |
-| 3. A load test of the whole system | During implementation | All components together, with several organisations at once. *Added by D-124 and D-125:* **the insurer's scale in full, on a reference machine, before v1 is offered to a large organisation** — the joint session reaches it only as an estimate; and what that session left out: work lists, search, the indexes by action, reading one's own writes, and the tests of reliability. *Added by D-148:* **Nusantara's heavy report** against its 10 seconds, with summaries kept ready, and the speed of the evaluator's computing. *Added by D-150:* **writing one after another at the insurer's scale**, with kept values limited in memory and kept on disk past the limit. *Added by D-155:* what the joint session did not measure — the copy machine at most 5 seconds behind, a giant action, imports beside real writing, many organisations (sleep and wake, a noisy neighbour, the fixed cost per organisation), and the four reading needs of D-119 — and the numbers left to it: "too costly", when hot items are queued, what counts as cheap ([C1 closing](3-components/c1-kernel/06-closing.md#closing)). *Added by D-153, D-154:* **the tests of reliability** named in [the kernel's physical form](3-components/c1-kernel/05-physical-form.md) — among them cutting the power and crashes, no confirmed action lost when a machine fails, the switch to the standby within 15 minutes, recovery to a point in time, redaction, and export verified. *Added by D-151:* **the trigger for stack A** — if stack B fails cutting the power and crashes, replication, or the insurer's scale in full, only the technology of storage is reopened ([§5](5-technology.md#specification)). *Added by D-199:* **the limits of mechanism of the doors** — their starting numbers are assumptions, measured here, the limit per organisation among many organisations above all ([C6](3-components/c6-doors-in.md#limits-of-mechanism)) |
+| 2. A thin slice measured | In the joint session on storage and speed (D-47, D-111), before the physical design was locked ([C1 closing](3-components/c1-kernel/06-closing.md#closing)) | A small prototype of the core — kernel, write gate, part of the evaluator — filled with data of a reference load, to measure instead of guessing |
+| 3. A load test of the whole system | During implementation | All components together, with several organisations at once. It holds: **the insurer's scale in full, on a reference machine, before v1 is offered to a large organisation** — the joint session reached it only as an estimate — and what that session left out: work lists, search, the indexes by action, reading one's own writes, and the tests of reliability (D-124, D-125). **Nusantara's heavy report** against its 10 seconds, with summaries kept ready, and the speed of the evaluator's computing (D-148). **Writing one after another at the insurer's scale**, with kept values limited in memory and kept on disk past the limit (D-150). What the joint session did not measure — the copy machine at most 5 seconds behind, a giant action, imports beside real writing, many organisations (sleep and wake, a noisy neighbour, the fixed cost per organisation), and the four reading needs of D-119 — and the numbers left to it: "too costly", when hot items are queued, what counts as cheap (D-155; [C1 closing](3-components/c1-kernel/06-closing.md#closing)). **The tests of reliability** named in [the kernel's physical form](3-components/c1-kernel/05-physical-form.md) — among them cutting the power and crashes, no confirmed action lost when a machine fails, the switch to the standby within 15 minutes, recovery to a point in time, redaction, and export verified (D-153, D-154). **The trigger for stack A** — if stack B fails cutting the power and crashes, replication, or the insurer's scale in full, only the technology of storage is reopened (D-151; [§5](5-technology.md#specification)). **The limits of mechanism of the doors** — their starting numbers are assumptions, measured here, the limit per organisation among many organisations above all (D-199; [C6](3-components/c6-doors-in.md#limits-of-mechanism)) |
 
-  **Four reference loads**, the same for every component: a small organisation; Nusantara; a large insurer; and many organisations on one infrastructure. Set in [Reference loads](#reference-loads) (D-114), with their [targets and failure criteria](#targets-and-failure-criteria) (D-115); the thin slice is measured first at Nusantara's size, then at the insurer's. *Since D-124:* then as a curve above Nusantara's volume, on the one machine of the session.
-- **Added by D-112: looser rules for the joint session on storage and speed, for that session only.**
-
-  | Rule | Under D-03 | In the joint session |
-  |---|---|---|
-  | When a check is made | Only when analysis cannot decide | Also to **confirm** an analysis, and to **compare choices** side by side |
-  | Number of checks | One per question | Several per question |
-  | Code | Discarded after its check | **Shared tools** (a data generator, measuring tools) reused across checks until the session closes; never product code. *Since D-135:* kept as a reference when the session closes, not discarded |
-  | Scope | One question | **Kept:** each check names its question, its time limit, and its failure criterion before it starts |
-  | What is touched | — | Only the core already designed: the kernel, the write gate, the evaluator, the graph's compiler. *Since D-133:* for correctness, stand-ins for components not designed apply only what is decided; their speed is not measured (D-134) |
-  | Result | A decision in the specification | **Kept:** decisions and numbers, never a prototype |
-
-  When the session closes, D-03 holds again unchanged.
-- **Added by D-135: the results of the session's checks are kept**, not discarded. The example documents with their expected results become the system's conformance suite (D-132), placed in the specification with their forms; the Python judges stay as its **reference judge** — where they differ from the specification, the specification wins; the translator from the standard's notation stays. The Rust prototype is kept in git **as a reference, never the starting code base of v1** (D-02). *D-152:* the suite of the system's forms enters with each form, when the component that owns it is designed ([the module text format](3-components/c2-model-store/12-module-text-format.md#specification)).
+  **Four reference loads**, the same for every component: a small organisation; Nusantara; a large insurer; and many organisations on one infrastructure. Set in [Reference loads](#reference-loads) (D-114), with their [targets and failure criteria](#targets-and-failure-criteria) (D-115); the thin slice was measured first at Nusantara's size, then at the insurer's as a curve above Nusantara's volume, on the one machine of the session (D-124).
+- **The joint session on storage and speed, which ran its checks under looser rules of its own (D-112), is closed (D-155); D-03 holds unchanged, and the results of the session's checks are kept as a reference** (D-135), not discarded. The example documents with their expected results become the system's conformance suite (D-132), placed in the specification with their forms; the Python judges stay as its **reference judge** — where they differ from the specification, the specification wins; the translator from the standard's notation stays. The Rust prototype is kept in git **as a reference, never the starting code base of v1** (D-02). The suite of the system's forms enters with each form, when the component that owns it is designed (D-152; [the module text format](3-components/c2-model-store/12-module-text-format.md#specification)).
 - *(D-351)* **The system's own conformance suites are part of the specification**, in [`spec/conformance/`](conformance/README.md): the example documents of every system form, with the debts of each and the stage that brings them in line. *Why:* the coding agents read only the specification and the standard (D-334); a suite kept in `test/` would be out of their reach. *Not chosen:* leaving them in `test/` with an exception for the agents — a second place to read, and a check's record mixed with the specification.
   **The method of proof**, from [the module format](../test/Q-15-module-format/README.md): there and back, with the meaning and the fingerprint unchanged; every example giving the same result on the reference judge; one writing, whatever the order of keys and the spacing; and faults planted on purpose, which the proofs must catch.
-- **Added by D-14:** the outside agent's capability is tested, and must pass, as a completion criterion of v1 ([§1](1-scope.md#when-v1-is-done), criterion 8). This is the one test beyond the mechanical tests. *How, and what counts as passing:* [the outside agent's test](#the-outside-agents-test) (D-326, D-327).
+- **The outside agent's capability is tested, and must pass**, as a completion criterion of v1 (D-14; [§1](1-scope.md#when-v1-is-done), criterion 8). This is the one test beyond the mechanical tests. *How, and what counts as passing:* [the outside agent's test](#the-outside-agents-test) (D-326, D-327).
 
 ### Reference loads
 
-*(D-114)* Set in part S1 of the joint session on storage and speed ([plan](3-components/c1-kernel/06-closing.md#closing)), 9 Nov 2026. Replaces the sketch of D-49 (for the insurer: about 200,000–500,000 actions and 5–15 million facts a day). Calibrated at Fareza's request against public data from outside Indonesia. Every number is marked as from a **source** or as an **assumption**.
+*(D-114)* Set in the joint session on storage and speed ([C1 closing](3-components/c1-kernel/06-closing.md#closing)), calibrated against public data from outside Indonesia. Every number is marked as from a **source** or as an **assumption**.
 
 **A small organisation.** 5–20 people, about 100 actions a day (assumption).
 
@@ -69,7 +57,7 @@ Reads, by reader:
 | **Total** | **About 3 million** | **About 10 million** | About 10 reads per action |
 
 - **Three kinds of reader:** people, agents, and **partners' machines**. In the US, checks of cover outnumber claims.
-- **Three kinds of read** (assumptions): **light** — one item, now — about 85%; **medium** — one item's history, or one item at a past time — about 14%; **heavy** — many items at once — 1% or less, but it dominates the work of the machine. Heavy reads at a past time are routine: IFRS 17 measures groups of insurance contracts at every reporting date, computed again after corrections. *Added by D-119:* **work lists** — many items now, filtered and sorted by computed values, one page at a time — are not heavy, since a person waits; and **searches by written values**. Their shares are not estimated.
+- **Three kinds of read** (assumptions): **light** — one item, now — about 85%; **medium** — one item's history, or one item at a past time — about 14%; **heavy** — many items at once — 1% or less, but it dominates the work of the machine. Heavy reads at a past time are routine: IFRS 17 measures groups of insurance contracts at every reporting date, computed again after corrections. **Work lists** — many items now, filtered and sorted by computed values, one page at a time — are not heavy, since a person waits; and **searches by written values** (D-119). Their shares are not estimated.
 - **Agents** tend to ask free questions, the most costly kind, which cannot be kept ready: for them the limit on cost per question (D-102) matters more than their number.
 
 **Many organisations on one infrastructure.** Every organisation has its own kernel (D-38), so they never mix logically; this load is about the machine.
@@ -89,19 +77,19 @@ Sources: [HCSC at a glance 2024](https://www.hcsc.com/documents/hcsc-glance_2024
 
 ### Targets and failure criteria
 
-*(D-115)* Set in part S1 of the joint session, 9 Nov 2026, for the [reference loads](#reference-loads). All numbers are Claude's proposals, agreed by Fareza, unless marked as from a source.
+*(D-115)* For the [reference loads](#reference-loads). Every number is a target set here, unless marked as from a source.
 
 **Conditions of measuring**
 
 | Condition | Rule |
 |---|---|
-| What is measured | The core only: the kernel, the write gate, the evaluator. Not the network, the doors, or display — *D-244:* for the targets of D-115; **those of D-243 in the load test of the whole system**, the network outside the server not counted ([§4](4-cross-cutting.md#closing-of-part-f)) |
+| What is measured | The core only: the kernel, the write gate, the evaluator — not the network, the doors, or display — for the targets of D-115; **those of D-243 in the load test of the whole system**, the network outside the server not counted (D-244; [§4](4-cross-cutting.md#closing-of-part-f)) |
 | How speed is stated | **99 of 100 requests** under the number (p99); an average hides the slow ones |
 | Reference machines | Nusantara: a small server (4 cores, 16 GB). The insurer: **one large server** (32 cores, 256 GB, fast SSD) plus one copy. Many machines only if one fails the targets — as little reliance on outside systems as possible |
 | Correct first | A result different from the reference calculator is a failure, however fast ([plan](3-components/c1-kernel/06-closing.md#closing), S4) |
-| Where the joint session measures *(D-124)* | The reference machines above stay the reference. The session has **one machine only** (10 cores, about 48 GB, a consumer SSD) and **at most 3 hours per process**: it is limited to 4 cores and 16 GB for Nusantara; the insurer's numbers are **estimates from a curve**, not proofs — [C1, result of part S4](3-components/c1-kernel/06-closing.md#closing) |
+| Where the joint session measures *(D-124)* | The reference machines above stay the reference. The session had **one machine only** (10 cores, about 48 GB, a consumer SSD) and **at most 3 hours per process**: it was limited to 4 cores and 16 GB for Nusantara; the insurer's numbers are **estimates from a curve**, not proofs — [C1, result of part S4](3-components/c1-kernel/06-closing.md#closing) |
 | What the session's machine cannot judge *(D-130)* | **A longest time.** The machine is a desktop PC with Linux in a virtual machine: a thread with no memory and no work is stopped for 10 – 11 ms now and then (measured in [the gate for Rust](../test/Q-15-rust-gate/README.md#the-pauses)). So on this machine speed and pauses are stated as **shares** — 99 in 100; for pauses, 9,999 in 10,000 actions within 1 ms with about 30 GB in memory — and **set against a control** run on the same machine. The longest pause is measured in the load test at the insurer's scale in full ([stage 3 above](#testing)) |
-| Headroom *(D-124)* | The read gate and reactions are not measured in the prototype (their correctness is run, D-133), and both add work per read and per write: a target must be met with room to spare. *D-134:* **the targets for reading count as met only after the read gate is designed and its read rules measured** — *D-185:* designed; measured in the load test of the whole system ([C12](3-components/c12-read-gate.md#speed)) |
+| Headroom *(D-124)* | The read gate and reactions are not measured in the prototype (their correctness is run, D-133), and both add work per read and per write: a target must be met with room to spare. **The targets for reading count as met only after the read gate's read rules are measured** (D-134), in the load test of the whole system (D-185; [C12](3-components/c12-read-gate.md#speed)) |
 
 Anchors (sources): Nielsen's limits — 0.1 second feels instant, 1 second keeps the flow of thought, 10 seconds holds attention — so if a person may wait 1 second, the core gets about 200 ms; CAQH CORE allows a real-time check of cover 20 seconds for the round trip, with 4 seconds or less per hop recommended — the tight targets come from people, not partners; the median monthly close takes about 6 calendar days (APQC, 2017) — the system must not be what slows it.
 
@@ -123,21 +111,21 @@ Anchors (sources): Nielsen's limits — 0.1 second feels instant, 1 second keeps
 | One set of month-end or regulator reports | ≤ **4 hours**, within one night |
 | A free question from an agent | Answered, or "not answered" (D-102), within ≤ **30 seconds** |
 | Kept values read by the write gate | **Never behind** (D-106); their cost is part of writing |
-| Other kept values, the analytical copy, the doors out | p99 ≤ **5 seconds** behind in normal work, ≤ 1 minute during a batch; caught up ≤ 10 minutes after a burst. *D-213:* for the doors out, measured on our side only — a wait the outside imposes, their own limits, or the ceiling counted apart ([C11](3-components/c11-doors-out.md#limits-and-kinds-of-kernel)) |
+| Other kept values, the analytical copy, the doors out | p99 ≤ **5 seconds** behind in normal work, ≤ 1 minute during a batch; caught up ≤ 10 minutes after a burst. For the doors out, measured on our side only — a wait the outside imposes, their own limits, or the ceiling counted apart (D-213; [C11](3-components/c11-doors-out.md#limits-and-kinds-of-kernel)) |
 | Migration, Nusantara | Three years in one weekend, about 40 actions a second ([Q-25](3-components/c4-write-gate.md#open)) |
 | Migration, the insurer | A wave of 300,000–400,000 policies per weekend; with about 500 actions per policy (an assumption), **≥ 1,000 actions a second** in the bulk mode |
 | An idle organisation | No memory; disk only |
 | Waking from idle | First answer ≤ **5 seconds** |
 | A noisy neighbour | While one organisation migrates or runs a heavy report, the others stay within their targets |
 | Peaks at the same time | Month-end reports of 1,000 organisations on one night, done in ≤ **8 hours** |
-| Rebuilding derived storage — *an addition beyond the plan's list*: "can be dropped and rebuilt" holds only if rebuilding is quick | Nusantara ≤ 1 hour; the insurer ≤ 24 hours |
-| Reliability — *an addition: planned for part S7, set here because targets come first* | **No confirmed action is ever lost**, also when a machine fails; recovery after a machine fails ≤ 15 minutes; recovery to any point in the last 30 days |
-| *D-243 — the paths of the components designed since, every number an assumption ([§4](4-cross-cutting.md#targets-for-the-paths-with-none)):* **One whole request at the doors in** | The doors and identity's check add **≤ 50 ms** (p99) to the core's target; the read gate counted in the targets for reading |
+| Rebuilding derived storage — "can be dropped and rebuilt" holds only if rebuilding is quick | Nusantara ≤ 1 hour; the insurer ≤ 24 hours |
+| Reliability | **No confirmed action is ever lost**, also when a machine fails; recovery after a machine fails ≤ 15 minutes; recovery to any point in the last 30 days |
+| *The paths of the other components (D-243), every number an assumption ([§4](4-cross-cutting.md#targets-for-the-paths-with-none)):* **One whole request at the doors in** | The doors and identity's check add **≤ 50 ms** (p99) to the core's target; the read gate counted in the targets for reading |
 | A message from outside | As one whole request: it is writing through a door |
 | A reaction | Set off by an action: **≤ 5 seconds**, as the other followers of the stream; set off by time: **the next tick (1 minute) + 5 seconds** |
 | Waking an agent | ≤ 5 seconds, on our side only, as the doors out (D-213) |
-| Installing a module version | **The cut holds writing ≤ 1 second**; the behaviour-change report, in the preparation, as a heavy report: Nusantara ≤ 1 minute, the insurer ≤ 1 hour — *D-245:* the whole preparation as rebuilding derived storage; the clean-up holds nothing, with no bound ([§4](4-cross-cutting.md#closing-of-the-cross-cutting-section)) |
-| Erasing one person's data | Every derived storage rewritten within **1 hour** — *D-244:* **a group** (D-229) rewritten in one pass, within the time of rebuilding derived storage ([§4](4-cross-cutting.md#closing-of-part-f)) |
+| Installing a module version | **The cut holds writing ≤ 1 second**; the behaviour-change report, in the preparation, as a heavy report: Nusantara ≤ 1 minute, the insurer ≤ 1 hour; the whole preparation as rebuilding derived storage; the clean-up holds nothing, with no bound (D-245; [§4](4-cross-cutting.md#closing-of-the-cross-cutting-section)) |
+| Erasing one person's data | Every derived storage rewritten within **1 hour**; **a group** (D-229) rewritten in one pass, within the time of rebuilding derived storage (D-244; [§4](4-cross-cutting.md#closing-of-part-f)) |
 | Export, relocation, recovery to a point in time | As rebuilding derived storage: Nusantara ≤ 1 hour, **the insurer ≤ 24 hours** — rare; a failed machine is taken over by the standby within 15 minutes |
 | The chain checked again | On start, the open segment and the links only; **every closed segment within 7 days**, in the background |
 
@@ -147,9 +135,9 @@ Anchors (sources): Nielsen's limits — 0.1 second feels instant, 1 second keeps
 |---|---|---|
 | **Met** | The target is reached | Go on |
 | **Missed** | At most 3 times slower than the target | Tuned — indexes, partitions, hardware. **No decision is reopened** |
-| **Failed** | More than 3 times slower **after tuning, on every finalist** *(since D-125: on the stack measured, and then on the written fallback)*, or worse than the growth of data | A named decision is reopened |
+| **Failed** | More than 3 times slower **after tuning, on the stack measured, and then on the written fallback** (D-125), or worse than the growth of data | A named decision is reopened |
 
-The factor 3 is coarse — fair for writing and light reads, perhaps tight for heavy reads, which depend on hardware — and kept for one simple rule for all. *D-244:* **the three outcomes hold for the targets of D-243 too**; failed, the mechanism of the component concerned is reopened first — never the meaning ([§4](4-cross-cutting.md#closing-of-part-f)).
+The factor 3 is coarse — fair for writing and light reads, perhaps tight for heavy reads, which depend on hardware — and kept for one simple rule for all. **The three outcomes hold for the targets of D-243 too** (D-244); failed, the mechanism of the component concerned is reopened first — never the meaning ([§4](4-cross-cutting.md#closing-of-part-f)).
 
 **What is reopened, from the shallowest:** (1) the physical form — tables, indexes, partitions; (2) the technology of storage; (3) the kernel's form of the storage of truth — a row per fact, or a record per action; (4) the mechanisms — the order, kept values, reading rights; (5) **never: the meaning** — results identical to the reference calculator, facts only added, two times, a write gate that never judges with a value behind. **The architecture has failed** if a target can be met only by touching level 5.
 
@@ -170,9 +158,9 @@ The factor 3 is coarse — fair for writing and light reads, perhaps tight for h
 | 1 | **Correctness** | **One** result differs from the reference calculator or a conformance case | The finalist is dropped at once | — |
 | 2 | **Writing** | p99 > 1 second, or throughput below about 55 actions a second (the base peak) | **The order:** how much must be one at a time, the grain of the read set, the queue for hot items (D-48, D-97) | The form of the storage of truth |
 | 3 | **Kept values not keeping up** | Updating the values read by the write gate takes most of the time of writing | Which values are kept, and how they are updated — by a difference or computed again (D-106) | Those values computed when needed. **Not reopened:** the write gate judging with a value behind |
-| 4 | **Light or medium reads** *(widened by D-119: work lists and searches)* | Light > 250 ms, or medium, a page of a work list, or a search > 1.5 seconds | The form of derived storage | The form of the storage of truth — never its meaning |
+| 4 | **Light or medium reads**, work lists and searches *(D-119)* | Light > 250 ms, or medium, a page of a work list, or a search > 1.5 seconds | The form of derived storage | The form of the storage of truth — never its meaning |
 | 5 | **Heavy reads** | The insurer's valuation > 4 hours, or Nusantara's report > 60 seconds | The analytical copy (a columnar form), and who computes — the evaluator in memory, or rules translated for the database | How far evaluation is incremental |
-| 6 | **Reading rights in two layers** | Checking rights adds more than 50% to the cost of a read or a report | *D-185:* first, keeping per reader the verdicts of rules that read only the reader ([C12](3-components/c12-read-gate.md#speed)); then the second layer, checked per cell (D-107) | How the compiler marks what a formula may read |
+| 6 | **Reading rights in two layers** | Checking rights adds more than 50% to the cost of a read or a report | First, keeping per reader the verdicts of rules that read only the reader (D-185; [C12](3-components/c12-read-gate.md#speed)); then the second layer, checked per cell (D-107) | How the compiler marks what a formula may read |
 | 7 | **Followers of the stream** | At the base load, the lag keeps growing and never catches up | How the evaluator and the doors out follow the stream (D-109) | The kernel's door for the stream of changes (D-48) |
 | 8 | **Migration** | Nusantara below 40 actions a second, or one insurer wave not done in two weekends | The steps of migration — cheap to change, still an assumption (D-53) | The bulk mode of the write gate |
 | 9 | **Many organisations** | An idle organisation holds memory, waking takes > 30 seconds, or a noisy neighbour breaks another's targets | How kernels are mapped to machines (physical) | **Never:** one organisation = one kernel, logically (D-38) |
@@ -188,21 +176,21 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 
 *(D-292, D-293)* Root question: **when building shows that the specification is wrong, silent, or that a matter left to implementation is ready, how does the specification change — so that code and specification never part, no coding agent decides in silence, and Fareza decides only what is his?**
 
-**The paths** — *D-292, decided by Claude* (from the notes of this section, [§4](4-cross-cutting.md#code-of-others--libraries), and [`CLAUDE.md`](../CLAUDE.md) §8):
+**The paths** (D-292; see also [§4](4-cross-cutting.md#code-of-others--libraries) and [`CLAUDE.md`](../CLAUDE.md) §8):
 
 | What is found | Its path |
 |---|---|
 | **The specification is wrong** — a contradiction, something that cannot be built as written | A finding → a decision → the specification changed → **only then the code** |
 | **The specification is silent** about a behaviour | The same |
-| **A matter left to implementation is ready** — [its list](#notes) | Its evidence — a prototype, a measure — → a decision Fareza approves (agreed 7 Dec 2026) |
+| **A matter left to implementation is ready** — [its list](#notes) | Its evidence — a prototype, a measure — → a decision Fareza approves |
 | **Something about the standard** | [`standard-findings.md`](../standard-findings.md), then the standard's own gate of findings |
 | **A new idea** | The list [out of scope](1-scope.md#out-of-scope) of §1 — **never into the stage under way** |
-| **An update of a library** | Looked at, the conformance suite passed (D-222) — *D-329:* by a separate session of an agent, its report attached to the request to merge ([operations](#operations)) |
+| **An update of a library** | Looked at, the conformance suite passed (D-222) — by a separate session of an agent, its report attached to the request to merge (D-329; [operations](#operations)) |
 
 - **Every piece of work names the part of the specification it implements**; work that names none is parked.
 - **Who decides is the line of [`CLAUDE.md`](../CLAUDE.md) §8, item 15**, unchanged: Claude, as keeper of the specification, decides what follows from it and what is small, recorded in full and marked; Fareza what is his.
 
-**Three choices** — *D-293, decided by Fareza:*
+**Three choices** (D-293):
 
 | # | Decision | *Not chosen* |
 |---|---|---|
@@ -212,7 +200,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 
 ### The frame of implementation
 
-*(D-318)* **Two environments and four phases** — *decided by Claude*, landing the plan Fareza agreed on 6 Dec 2026 ([explore: running](../explore/running.md#the-plan)); the stages of part B are laid in this frame.
+*(D-318)* **Two environments and four phases**, from [explore: running](../explore/running.md#the-plan); the [stages](#stages) are laid in this frame.
 
 | Environment | When | Nature |
 |---|---|---|
@@ -226,13 +214,13 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 | **2. Community OS built in the preview** | After the core of v1: **the format of the data frozen** (D-317); the kernel of Uniti born, with its certificate of name (D-316); Community OS built as modules through the Studio; a few early contributors; every lack found back to the specification through change control | One community module born from a contributor other than Fareza |
 | **3. Moving to production** | Two machines and a backup outside them; the kernel of Uniti relocated, its chain and fingerprint verified; the lasting domain; opened to fewer than 100 people, **by invitation handed over by hand** | **The milestone reached** |
 
-- **No front door of signing up through Community OS in v1** — *decided by Claude* (D-318): open sign-up was agreed to come after the milestone, and invitations are handed over by hand; so the bridge from Community OS to the operator's door of founding (D-311) is not designed now.
+- **No front door of signing up through Community OS in v1** (D-318): open sign-up comes after the milestone, and invitations are handed over by hand; so the bridge from Community OS to the operator's door of founding (D-311) is not designed now.
 
 *(D-317)* **The point of freezing the format of the data.** Root question: **from when must every change of format be a new version, the old carried for ever — and what must be known before?**
 
 | | |
 |---|---|
-| **What freezing means** | Not that nothing changes: **from that point the promises of versions bind** — a record of the journal carries its format's version, old ones read for ever (D-153); form versions and their contracts never change (D-233, D-234); exports read by every release; the fixed doors and the catalogue only grow; addresses and owner names fixed — *D-342:* the base modules' owner, `uniti-base`, among them, so its name is final by then. **Before it, the preview may be reset** and any format changed. Derived storage, the shell's look, and the inner structure of the code are never frozen |
+| **What freezing means** | Not that nothing changes: **from that point the promises of versions bind** — a record of the journal carries its format's version, old ones read for ever (D-153); form versions and their contracts never change (D-233, D-234); exports read by every release; the fixed doors and the catalogue only grow; addresses and owner names fixed — the base modules' owner, `uniti-base`, among them, so its name is final by then (D-342). **Before it, the preview may be reset** and any format changed. Derived storage, the shell's look, and the inner structure of the code are never frozen |
 | **When** | **At the end of the core of v1, before the kernel of Uniti is born** — since that kernel moves to production with the same journal unchanged (D-58) |
 | **Its gates** — the format is declared stable only when | (1) **the standard's conformance at all three levels and the examples of the system's forms pass**; (2) **the tests of reliability that can reopen the technology of storage pass** — cutting the power, crashes, replication (D-151); (3) **the load test at Nusantara's size passes**. Until then, freezing waits |
 | **Stated openly** | **The insurer's scale in full is not a gate** — it needs a large machine and is due only before v1 is offered to a large organisation (D-124). If it fails and the technology of storage is reopened (D-151), the kernel of Uniti is converted — costly, possible |
@@ -242,18 +230,18 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 
 *(D-320)* **Stages cut by capability, each a vertical slice.** Every stage adds one capability of the system — Remember; Understand, Answer & Explain; Act; Notice; Learn and build; Anticipate — and **cuts through every layer**: the kernel, the gates, the evaluator, the doors of API and MCP, the shell, and agents; each layer built only as far as that capability needs. *Why:* the seams between components are found from the first stage; progress is seen and tried in the preview; every stage ends with the example of its capability from [§1](1-scope.md#when-v1-is-done), criterion 7. *Not chosen:* by component, the foundation first — tidy for coding agents, but nothing seen for long and the seams found last; by the needs of Community OS — quick to it, but the order of one case.
 
-*(D-321)* **The core of v1 is every stage, 1 – 8 (D-322), before the format of the data is frozen** (D-317) and Community OS is built (phase 2). After it remains only the insurer's scale in full. *Changed by D-325 and D-327:* the checker of the manifests runs from stage 1, and the outside agent's test is run in every stage and whole in stage 8 — neither after the core. *Why:* freezing is the costliest decision; the forms are frozen only after every one has been built — presentation and documents the newest and least tried. *Not chosen:* only what Community OS uses before freezing, presentation and documents after it — Community OS sooner, but a change those forms ask of a frozen one would be a new version for ever.
+*(D-321)* **The core of v1 is every stage, 1 – 8 (D-322), before the format of the data is frozen** (D-317) and Community OS is built (phase 2). After it remains only the insurer's scale in full. The checker of the manifests runs from stage 1 (D-325), and the outside agent's test is run in every stage and whole in stage 8 (D-327) — neither after the core. *Why:* freezing is the costliest decision; the forms are frozen only after every one has been built — presentation and documents the newest and least tried. *Not chosen:* only what Community OS uses before freezing, presentation and documents after it — Community OS sooner, but a change those forms ask of a frozen one would be a new version for ever.
 
-*(D-322)* **The stages.** Agreed by Fareza; stage 0 is phase 0, stages 1 – 8 the core of v1. Each stage builds every layer only as far as its capability needs — stage 1 already holds the parts of the evaluator, the read gate, and installing that the birth package's permissions need.
+*(D-322)* **The stages.** Stage 0 is phase 0, stages 1 – 8 the core of v1. Each stage builds every layer only as far as its capability needs — stage 1 already holds the parts of the evaluator, the read gate, and installing that the birth package's permissions need.
 
 | Stage | Capability | Scope | Done when |
 |---|---|---|---|
 | **0** | Preparing — phase 0 | The repository and minimal CI; **the repository of the specification public, its content checked first, and the environment of Claude Code** (D-334, D-335); **the root key and CI's working key made**, with their sheet (D-315); the server from the recipe; the front page | A server installed from nothing; a signed build installs itself on the preview |
-| **1** | **Remember** | The kernel — the journal, the value store, two times, corrections ([C1](3-components/c1-kernel/README.md)); the graph's compiler and the birth package ([C2](3-components/c2-model-store/README.md)); the write gate's stages ([C4](3-components/c4-write-gate.md)); the API and MCP generated ([C6](3-components/c6-doors-in.md)); founding — unregistered in the preview (D-312) —, invitations, passkeys, agents' login ([C7](3-components/c7-identity.md)); *D-341:* **the confirmation page for one act**, so that an invitation is confirmed and a person approves an agent's writing at once ([C7](3-components/c7-identity.md#a-persons-own-door), [C4](3-components/c4-write-gate.md#who-acts-and-approval)); the shell with the generated base ([C14](3-components/c14-web-shell.md), [C13 part D](3-components/c13-presentation/04-generated-base.md)) | The standard's conformance cases with no calculation rule pass; **a person records and reads in the shell, and an agent on an outside platform reads and writes through MCP**; reading at two times |
+| **1** | **Remember** | The kernel — the journal, the value store, two times, corrections ([C1](3-components/c1-kernel/README.md)); the graph's compiler and the birth package ([C2](3-components/c2-model-store/README.md)); the write gate's stages ([C4](3-components/c4-write-gate.md)); the API and MCP generated ([C6](3-components/c6-doors-in.md)); founding — unregistered in the preview (D-312) —, invitations, passkeys, agents' login ([C7](3-components/c7-identity.md)); **the confirmation page for one act** (D-341), so that an invitation is confirmed and a person approves an agent's writing at once ([C7](3-components/c7-identity.md#a-persons-own-door), [C4](3-components/c4-write-gate.md#who-acts-and-approval)); the shell with the generated base ([C14](3-components/c14-web-shell.md), [C13 part D](3-components/c13-presentation/04-generated-base.md)) | The standard's conformance cases with no calculation rule pass; **a person records and reads in the shell, and an agent on an outside platform reads and writes through MCP**; reading at two times |
 | **2** | **Understand, Answer & Explain** | Calculation rules and constraints at all three levels and beyond; traces and explanations; free questions and their limit of cost; yes/no questions; kept values ([C3](3-components/c3-evaluator.md)); read rules in full, both layers ([C12](3-components/c12-read-gate.md)) | **The standard's conformance at all three levels** ([§1](1-scope.md#when-v1-is-done), criterion 1); every answer carries its trace, or a reason for what cannot be computed |
-| **3** | **Act** | Approval later and in advance, *D-341:* at once already in stage 1; one confirmation for a list (D-280); proposals; agents and workflows at the gate; special actions ([C4](3-components/c4-write-gate.md)); "my list"; the confirmation page for a list (D-280) ([C7](3-components/c7-identity.md#a-persons-own-door)) | An agent writes through the gate with an approver; a proposal ends in an approval |
+| **3** | **Act** | Approval later and in advance (approval at once is already in stage 1, D-341); one confirmation for a list (D-280); proposals; agents and workflows at the gate; special actions ([C4](3-components/c4-write-gate.md)); "my list"; the confirmation page for a list (D-280) ([C7](3-components/c7-identity.md#a-persons-own-door)) | An agent writes through the gate with an approver; a proposal ends in an approval |
 | **4** | **Notice** | Reactions and the clock; gathering and waking agents ([C5](3-components/c5-reactions-and-clock.md)); the doors out, HTTP and e-mail, delivering once ([C11](3-components/c11-doors-out.md)); messages from outside ([C6](3-components/c6-doors-in.md#messages-from-outside)) | Reactions fire from data and from time (criterion 4); a proposal → an approval → a reaction that continues the work; delivering once holds through a crash |
-| **5** | **Learn and build** | The module lifecycle in full — drafts, freezing, quality, installing with its reports, packages, signatures ([C10](3-components/c10-module-lifecycle.md)); certificates of name and statements of recovery (D-312, D-319); the Studio; the learning loop; the door to fetch a package. *D-354:* **what the Studio's own views need of view modules** — each layer only as far as its capability needs (D-322); the rest of view modules stays in stage 7 | Criterion 6; an agent drafts through the Studio, a person freezes, and the change takes effect only then; a package moves between installations, checked offline |
+| **5** | **Learn and build** | The module lifecycle in full — drafts, freezing, quality, installing with its reports, packages, signatures ([C10](3-components/c10-module-lifecycle.md)); certificates of name and statements of recovery (D-312, D-319); the Studio; the learning loop; the door to fetch a package; **what the Studio's own views need of view modules** (D-354) — each layer only as far as its capability needs (D-322); the rest of view modules stays in stage 7 | Criterion 6; an agent drafts through the Studio, a person freezes, and the change takes effect only then; a package moves between installations, checked offline |
 | **6** | **Anticipate** | A future *T*; scenario kernels; what-if; a preview with a chosen module set ([C3](3-components/c3-evaluator.md#anticipating-and-testing), [C1](3-components/c1-kernel/02-boundaries-and-life-cycle.md#kinds-of-kernel)) | Scenarios never mix with real facts |
 | **7** | **Presentation and documents** | View modules and extensions; formatted text; clauses and pointers; documents issued as PDF/A; evidence; preferences and locked signals; the design system in full; MCP Apps ([C13](3-components/c13-presentation/README.md), [C14](3-components/c14-web-shell.md)) | **Criteria 9 and 10:** the organisation's work done through the shell; a document issued and produced again exactly |
 | **8** | **Hardening and freezing** | The tests of reliability; the load test at Nusantara's size and the targets of D-243; many organisations on one server; export and relocation verified; erasure and retention; observability ([C1](3-components/c1-kernel/05-physical-form.md), [§4](4-cross-cutting.md)); **the outside agent's test in full** (D-326) | **The gates of D-317 pass → the format frozen**; the outside agent's test passes (D-327) **→ the core of v1 done** |
@@ -271,7 +259,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 
 #### What stage 1 takes from later stages
 
-*(D-350)* **Stage 1 builds a thin part of some components before their own stage**, because the birth package already holds formulas — the constraint that one administrator always remains, the rights, the default read rules, the generated lists — and because the write gate and the read gate read the time from the clock. Agreed by Fareza after the tests of readiness. Each part is only what stage 1's capability needs; the rest stays in its stage.
+*(D-350)* **Stage 1 builds a thin part of some components before their own stage**, because the birth package already holds formulas — the constraint that one administrator always remains, the rights, the default read rules, the generated lists — and because the write gate and the read gate read the time from the clock. Each part is only what stage 1's capability needs; the rest stays in its stage.
 
 | Component | Built in stage 1, ahead of its own stage | Why |
 |---|---|---|
@@ -307,7 +295,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 | **Between components** | **Only through the door crate.** The Rust compiler refuses a use not declared as a dependency; the checker refuses one not in the manifest (D-325) |
 | **The shared folder** | One, for types of data and helpers only: **no doors, no reach outside** — no files, no tables, no network — and it uses no component |
 | **The shell** | One TypeScript package; it reaches the server **only through the doors** (I-B5) and uses no server code. A component with a part in the browser keeps that part in a folder of the same name inside the package |
-| **The rules of coding practice** | The length of files, documentation per crate, patterns of tests: **guidance for the agents, not behaviour** — placed in [part F](#discussion-plan), in the environment of Claude Code |
+| **The rules of coding practice** | The length of files, documentation per crate, patterns of tests: **guidance for the agents, not behaviour** — placed in the environment of Claude Code ([handing over](#handing-over-to-implementation), D-335) |
 | *Not chosen* | One component, one crate — large crates, slow to compile, hard to navigate; components split or merged by the agents — freer, but the map leaves the specification and the boundaries the guarantees rest on cannot be checked by a machine |
 
 *(D-324)* **The manifest: one per component, a file in its folder**, stating what the checker and the map of Community OS need (D-10):
@@ -319,7 +307,7 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 5. **The content addresses it relies on** (D-84), as few as possible.
 6. **Its reach outside the process:** files, tables of storage, the network.
 
-*(D-352)* **The doors a component offers are written as a numbered table in its build sheet** — each door with its callers, what is given and what is answered, and the stage that first builds it — as the kernel, the graph and the evaluator already do. A door that another component's text calls is listed by its owner. Agreed by Fareza after the tests of readiness, where the seams were where agents most had to guess. Written from the decided texts for reactions and the clock, identity, the doors out, the read gate and presentation, and for the doors not yet named, then tested again for readiness. *Not chosen:* the agents of each stage writing them into the manifests — two agents could give one door two shapes.
+*(D-352)* **The doors a component offers are written as a numbered table in its build sheet** — each door with its callers, what is given and what is answered, and the stage that first builds it — as the kernel, the graph and the evaluator do. A door that another component's text calls is listed by its owner. *Why:* in the tests of readiness, the seams were where agents most had to guess. *Not chosen:* the agents of each stage writing them into the manifests — two agents could give one door two shapes.
 
 The exact format of the file is decided at implementation, stage 1 ([its list](#notes)).
 
@@ -334,11 +322,11 @@ The exact format of the file is decided at implementation, stage 1 ([its list](#
 | **A reach outside not declared** | A component opening a table or a network connection its manifest does not name; the shared folder reaching outside at all |
 | **The shell using server code**, or a server address other than the doors | — |
 
-**It runs from stage 1**, as the first components are made; a refusal fails CI like a failed test. Community OS derives its map from the manifests and the code ([§2](2-architecture.md#component-declarations)). *Not chosen:* after the core of v1 (D-321 as first written) — a boundary crossed in the stages found only at the end, when it is costly to undo.
+**It runs from stage 1**, as the first components are made; a refusal fails CI like a failed test. Community OS derives its map from the manifests and the code ([§2](2-architecture.md#component-declarations)). *Not chosen:* after the core of v1 — a boundary crossed in the stages found only at the end, when it is costly to undo.
 
 ### The outside agent's test
 
-*(D-326)* Root question: **beyond criterion 3, which checks mechanically that an outside agent can read and write under the gates, can a real agent do good work through v1?** Answers Q-23 ([§1](1-scope.md#when-v1-is-done), criterion 8). **What is judged is the part of the system an agent meets** — the map and cards (D-202), the list of tools and their descriptions, "my task", the messages of refusals and errors (D-200, D-201) — **not the model**: when an agent fails, the system is what is fixed.
+*(D-326)* Root question: **beyond criterion 3, which checks mechanically that an outside agent can read and write under the gates, can a real agent do good work through v1?** ([§1](1-scope.md#when-v1-is-done), criterion 8.) **What is judged is the part of the system an agent meets** — the map and cards (D-202), the list of tools and their descriptions, "my task", the messages of refusals and errors (D-200, D-201) — **not the model**: when an agent fails, the system is what is fixed.
 
 | | |
 |---|---|
@@ -364,7 +352,7 @@ The exact format of the file is decided at implementation, stage 1 ([its list](#
 
 ### Operations
 
-Root question: **how are the mechanisms already decided — signed releases built twice (D-305, D-308), backups encrypted and copied continuously (D-154, D-219), alarms sent by the system itself (D-238) — carried out for Uniti's own installations, and what happens when Fareza is away?** Agreed by Fareza in part E.
+Root question: **how are the mechanisms already decided — signed releases built twice (D-305, D-308), backups encrypted and copied continuously (D-154, D-219), alarms sent by the system itself (D-238) — carried out for Uniti's own installations, and what happens when Fareza is away?**
 
 *(D-328)* **Security releases.**
 
@@ -373,9 +361,9 @@ Root question: **how are the mechanisms already decided — signed releases buil
 | **A report of a weakness** | Received **through a private way** — the private reporting of weaknesses of the repository's host; since the repository is public, **the fix is made in private until it is released** |
 | **The release** | **An ordinary release of fixes**, built twice and signed by Fareza (D-308). **No short way**: a short way would itself be a weakness |
 | **The notice** | **Published with the release that fixes it**, never before a fix exists |
-| **Operators on their own servers** | **The installation fetches the signed list of releases once a day** — a fetch only, sending no data — through the doors out, as every call outward (C11, [door 5](3-components/c11-doors-out.md#its-doors)). **A security release that applies is an alarm to the operator** ([§4](4-cross-cutting.md#what-the-operator-sees); *widens D-238's fixed list, named openly*). The operator may turn the fetch off, for a server with no Internet |
+| **Operators on their own servers** | **The installation fetches the signed list of releases once a day** — a fetch only, sending no data — through the doors out, as every call outward (C11, [door 5](3-components/c11-doors-out.md#its-doors)). **A security release that applies is an alarm to the operator**, in the list of D-238 ([§4](4-cross-cutting.md#what-the-operator-sees)). The operator may turn the fetch off, for a server with no Internet |
 
-*(D-329)* **Who reviews an update of a library.** Fareza does not read code, and an agent does not judge its own work, so **a separate session of an agent reviews it**, by a fixed list: why the update, its notes of changes; the libraries it brings in; its licence and scripts of installing; new reach to files, the network, or code not checked as safe; known advisories. **Its report is attached to the request to merge**, and Fareza approves the merge from the report, as for every change. **The libraries of cryptography and of passkeys are always marked** in the report. *Widens the path of [change control](#change-control) for an update of a library.*
+*(D-329)* **Who reviews an update of a library.** Fareza does not read code, and an agent does not judge its own work, so **a separate session of an agent reviews it**, by a fixed list: why the update, its notes of changes; the libraries it brings in; its licence and scripts of installing; new reach to files, the network, or code not checked as safe; known advisories. **Its report is attached to the request to merge**, and Fareza approves the merge from the report, as for every change. **The libraries of cryptography and of passkeys are always marked** in the report. It is part of the path of [change control](#change-control) for an update of a library.
 
 *(D-330)* **Backups off the machine.**
 
@@ -383,13 +371,13 @@ Root question: **how are the mechanisms already decided — signed releases buil
 - **The preview is backed up from phase 2**, since Community OS is built there and its content is real work; before, it may be reset (D-318).
 - **Recovery tried once before production** (D-315), **then tried again automatically and regularly** on a machine for the purpose; how often, at implementation.
 
-*(D-331)* **Notices to the operator.** A server wholly down cannot send its own alarm. **Installations may watch each other's address of health**, the addresses a setting of the operator, and **raise an alarm when one falls silent** ([C11](3-components/c11-doors-out.md#its-doors), door 8) — no outside service; **the preview and production watch each other**. **Alarms reach Fareza two ways**, e-mail and a webhook to his phone (D-238, point 2; [C11](3-components/c11-doors-out.md#its-doors), doors 6 – 7), so that an alarm arrives when e-mail is what failed. *Widens D-238's fixed list, named openly.*
+*(D-331)* **Notices to the operator.** A server wholly down cannot send its own alarm. **Installations may watch each other's address of health**, the addresses a setting of the operator, and **raise an alarm when one falls silent** ([C11](3-components/c11-doors-out.md#its-doors), door 8) — no outside service; **the preview and production watch each other**. **Alarms reach Fareza two ways**, e-mail and a webhook to his phone (D-238, point 2; [C11](3-components/c11-doors-out.md#its-doors), doors 6 – 7), so that an alarm arrives when e-mail is what failed. A silent installation is an alarm in the list of D-238 ([§4](4-cross-cutting.md#what-the-operator-sees)).
 
 *(D-332)* **A second person.** While Fareza is the only operator and the only holder of the root, his long absence would leave production with no operator and the root unusable. **One of the two hardware keys of the root is kept in a sealed custody** — a place or a person Fareza trusts — **its PIN sealed apart, with another person**, together with the sheet of the keys (D-315). **No one else holds daily access**, and the key cannot be used without both. Who, and where, are only on the sheet, **never a secret** written there. *Not chosen:* no second person until there is a team — the risk stated openly; a second operator now — full access to one more person from the start.
 
 ### Handing over to implementation
 
-Root question: **how do the coding agents read a specification of about 227,000 words in 47 files, carrying its own history, without mistaking an old text for the one in force?** Agreed by Fareza in part F.
+Root question: **how do the coding agents read a specification of about 227,000 words in 47 files, carrying its own history, without mistaking an old text for the one in force?**
 
 *(D-333)* **A clean edition, made in place.** **One specification**, cleaned before the closing: its text states only what holds now; **the history stays in [`log.md`](../log.md) and in git**.
 
@@ -400,9 +388,9 @@ Root question: **how do the coding agents read a specification of about 227,000 
 | **When** | **Before the closing**, so that its blind paper test reads the clean edition and shows that cleaning changed no meaning |
 | *Not chosen* | An edition apart for the agents — two copies that would part; the text left as it is — agents reading old texts beside the new |
 
-*(D-336)* **The clean edition made precise.** **Also taken out:** the discussion plans of every file and their comparisons with the plan — the history of the work, not the behaviour of the system. **How it is made:** a pilot on one file by Claude ([C7](3-components/c7-identity.md)), seen by Fareza so that the rules are fixed; then **one agent per file**, by the same rules; **checked by a machine per file** — the numbers of decisions and questions and the rule IDs of the standard equal before and after, save those inside struck texts, which are reported; the links whole — and every difference read by Claude.
+*(D-336)* **The rules of the clean edition.** **Also taken out:** the discussion plans of every file and their comparisons with the plan — the history of the work, not the behaviour of the system. **How it is made:** a pilot on one file by Claude ([C7](3-components/c7-identity.md)), seen by Fareza so that the rules are fixed; then **one agent per file**, by the same rules; **checked by a machine per file** — the numbers of decisions and questions and the rule IDs of the standard equal before and after, save those inside struck texts, which are reported; the links whole — and every difference read by Claude.
 
-*(D-339)* **The clean edition widened to a build-ready one.** The content can be implemented, but the files are shaped by the decisions and their history, not by what an agent builds. So the cleaning also:
+*(D-339)* **The build-ready edition.** The content can be implemented, but the files are shaped by the decisions and their history, not by what an agent builds; so the cleaning also does the following:
 
 | # | Adds | Why |
 |---|---|---|
@@ -413,7 +401,7 @@ Root question: **how do the coding agents read a specification of about 227,000 
 
 **A test of readiness first, on [C7](3-components/c7-identity.md):** restructured by A and B, then **a fresh agent plans its implementation for stage 1, writes its manifest, and lists what it cannot answer from the documents**; the number and kind of its questions measure readiness, before the other files.
 
-*(D-340)* **A test of readiness for every component.** Run on C7, it found seven questions that block building and eight that are ambiguous — many at the seams between components and between stages, which the blind paper tests, tracing stories, do not reach. So **after the cleaning of each component, a fresh agent runs the same test**; **the questions that block building are answered before the closing**, the ambiguous ones made clear, those of inner structure left to the agents (D-293).
+*(D-340)* **A test of readiness for every component:** **after the cleaning of each component, a fresh agent runs the same test**; **the questions that block building are answered before the closing**, the ambiguous ones made clear, those of inner structure left to the agents (D-293). *Why:* on C7 the test found seven questions that block building and eight that are ambiguous, many at the seams between components and between stages, which the blind paper tests, tracing stories, do not reach.
 
 *(D-334)* **How the repository of implementation reaches the specification.**
 
@@ -456,47 +444,21 @@ The README and the diagrams are made after the cleaning, before the closing. *No
 
 ## Open
 
-| ID | Question |
-|---|---|
-
-Still to answer in this section:
-
-1. ~~**Stages**~~ — *decided, D-320 – D-322:* see [stages](#stages).
-2. ~~**Change control during implementation**~~ — *decided, D-292, D-293:* see [change control](#change-control).
-
-*Answered in part D:* Q-23 (how the outside agent's capability is tested, and what counts as passing) — by D-326, D-327 ([the outside agent's test](#the-outside-agents-test)).
-
-*Answered in part C:* Q-19 (what counts as one component, the form of the manifest, its checker) — by D-323 – D-325 ([component manifests](#component-manifests)).
-
-*Answered in part A:* Q-38 (owner names unique across the ecosystem), opened in [C7](3-components/c7-identity.md#open) and taken here since its answer rests on the phases — by D-312 ([§2](2-architecture.md#community-oss-place-and-owner-names)).
-
-### Discussion plan
-
-*(D-310)* Agreed by Fareza on 9 Dec 2026, as step 7 of the order of work. One part at a time, closed with clear decisions, by analysis from the specification; a short check in [`test/`](../test/README.md) only when a decision cannot be made otherwise (D-03). The frame first, since the stages are laid in it; the manifests and the agent's test only shape the exit of the last stage, so they follow the stages.
-
-| Part | Main question | Taken from |
-|---|---|---|
-| **A. The frame** | The two environments, the four phases to a live Community OS, **the point of freezing the format of the data** — **decided (D-317, D-318)**; see [the frame](#the-frame-of-implementation); *added:* Community OS's place and owner names — **decided (D-311 – D-314, D-316)**; the maintainer's handbook — **decided (D-315)**; the last resort of recovery — **decided (D-319)**. **Part A done**; compared with the plan: Community OS's place, owner names, the handbook, and recovery were added to it, each agreed when raised | [explore: running](../explore/running.md); Q-38 |
-| **B. The stages** | The ordered list, each with its scope and exit criteria; the first stage cutting through every layer, agents included; the matters decided at implementation placed in their stage — **decided (D-320 – D-322); part B done**; see [stages](#stages) | Item 1 above; [Notes](#notes) |
-| **C. The component manifests** | What counts as one component; the form of the manifest; its checker in CI — **decided (D-323 – D-325); part C done**; see [component manifests](#component-manifests) | Q-19 |
-| **D. The outside agent's test** | How the outside agent's capability is tested, and what counts as passing — **decided (D-326, D-327); part D done**; see [the outside agent's test](#the-outside-agents-test) | Q-23 |
-| **E. Operations** | The process of security releases; who reviews an update of a library; backups off the machine; how notices reach the operator — **decided (D-328 – D-331)**; *added:* a second person — **decided (D-332)**; **part E done**; see [operations](#operations) | [Notes](#notes) (D-309); [explore: running](../explore/running.md) |
-| **F. Handing over to implementation** | A clean edition of the specification; the directory made tidier for coding agents; the environment of Claude Code — **decided (D-333 – D-335); part F done**; see [handing over](#handing-over-to-implementation) | [Notes](#notes) |
-| **Closing** | A blind paper test and a consistency check; then the specification is complete | — |
+No open question.
 
 ## Notes
 
-Proposed during the discussion, not decided:
+Not decided:
 
-- **Who builds v1** (stated by Fareza, 10 Nov 2026): coding agents implement it, with Fareza as supervisor; the specification must be usable by them. **A consideration, not a binding limit.** Claude's reading of what it suggests: languages and tools that are widely known; as few separate systems to run as possible; specifications and tests sharp enough for an agent to check itself — the standard's conformance cases and reference calculator above all. *Added 13 Nov 2026:* Fareza supervises through tests and results, and does not read the code; used in weighing the language (D-123), and in the judge of the system's own forms: examples in the words of the business, which Fareza can check (D-128).
+- **Who builds v1:** coding agents implement it, with Fareza as supervisor, through tests and results, not reading the code; the specification must be usable by them. **A consideration, not a binding limit.** Claude's reading of what it suggests: languages and tools that are widely known; as few separate systems to run as possible; specifications and tests sharp enough for an agent to check itself — the standard's conformance cases and reference calculator above all. Used in weighing the language (D-123), and in the judge of the system's own forms: examples in the words of the business, which Fareza can check (D-128).
 
 - The specification is written at the level of behaviour, not implementation detail, and within a time limit.
-- **Decided at implementation** (Fareza, 7 Dec 2026, with C13): some matters get a surer answer from a prototype or a measure than on paper — numbers, the visual design and interaction, the exact writing of a form whose principle is fixed, heuristics. **They are decided at implementation, never left to a coding agent:** each is recorded as a decision Fareza approves, through the change control of this section. **Their list, kept here until each is decided** — what, and the evidence it needs:
+- **Decided at implementation:** some matters get a surer answer from a prototype or a measure than on paper — numbers, the visual design and interaction, the exact writing of a form whose principle is fixed, heuristics. **They are decided at implementation, never left to a coding agent:** each is recorded as a decision Fareza approves, through the change control of this section. **Their list, kept here until each is decided** — what, and the evidence it needs:
 
   | Matter | From | Evidence | Stage *(D-322)* |
   |---|---|---|---|
   | The exact grammar of the writing of formatted text | [C13 text](3-components/c13-presentation/03-text.md#formatted-text) (D-259) | Tests over examples of prose | 7 |
-  | The limit of size for every value of text — its number; *D-274:* it must fit a document's text | [C13 text](3-components/c13-presentation/03-text.md#formatted-text) (D-259); [C13 evidence](3-components/c13-presentation/07-documents-issued.md#evidence) | A measure | 7 |
+  | The limit of size for every value of text — its number, which must fit a document's text (D-274) | [C13 text](3-components/c13-presentation/03-text.md#formatted-text) (D-259); [C13 evidence](3-components/c13-presentation/07-documents-issued.md#evidence) | A measure | 7 |
   | How an imported file is split into clauses | [C13 text](3-components/c13-presentation/03-text.md#import-and-proof) (D-264) | Tests over real policies and circulars | 7 |
   | The limit of rate of "check only" while typing; the most items in one confirmation of a list | [C13 meeting the gates](3-components/c13-presentation/08-meeting-the-gates.md#meeting-the-gates) (D-279, D-280) | A prototype and a measure | 3 |
   | The heuristics of the generated base — default order and labels | C13 part D | A prototype | 1 |
@@ -506,21 +468,18 @@ Proposed during the discussion, not decided:
   | Making the build reproducible, so that a release is built twice with equal fingerprints | [§5](5-technology.md#closing-of-the-technology-section) (D-308) | A release built on two machines | 8 |
   | The tool for the browser's libraries — locked, copied, install scripts off | [§5](5-technology.md#specification) (D-304) | The rules of D-304 met; a short check | 0 |
   | The waiting period of a recovery by the registry | [C7](3-components/c7-identity.md#the-life-of-an-identity) (D-319) | Long enough to be seen and cancelled, short enough for a locked-out organisation | 5 |
-  | *D-347:* the exact form of the page description, versioned with the shell | [C13 concept](3-components/c13-presentation/01-concept.md), point 3 (D-252) | The examples of the generated base rendered | 1 |
+  | The exact form of the page description, versioned with the shell (D-347) | [C13 concept](3-components/c13-presentation/01-concept.md), point 3 (D-252) | The examples of the generated base rendered | 1 |
   | The exact format of a component's manifest file | [Component manifests](#component-manifests) (D-324) | Read by the checker and by the reader of the repository of Community OS | 1 |
   | The provider of the store of backups off the machine, and its country | [Operations](#operations) (D-330) | Checked before buying | 0 |
   | How often recovery from a backup is tried again automatically | [Operations](#operations) (D-330) | A measure of the time a recovery takes | 8 |
-  | *D-343:* the life of an invitation; the life of a person's token, and logging out; how the wait after a failed passkey grows | [C7](3-components/c7-identity.md) | A prototype; the advice of WebAuthn and OAuth | 1 |
-  | *D-343:* the longest and the default life of a chat task with no workflow | [C7](3-components/c7-identity.md#agents-and-outside-systems), point 1 | A prototype | 1 |
-  | *D-343:* the content of the base modules — the parts of their kinds of action, identity's among them — written with the birth package; their addresses final before freezing (D-342) | [C2 base modules](3-components/c2-model-store/11-base-modules.md) | The examples of the system's forms (D-132) | 1, then as each stage needs |
+  | The life of an invitation; the life of a person's token, and logging out; how the wait after a failed passkey grows (D-343) | [C7](3-components/c7-identity.md) | A prototype; the advice of WebAuthn and OAuth | 1 |
+  | The longest and the default life of a chat task with no workflow (D-343) | [C7](3-components/c7-identity.md#agents-and-outside-systems), point 1 | A prototype | 1 |
+  | The content of the base modules — the parts of their kinds of action, identity's among them — written with the birth package; their addresses final before freezing (D-342, D-343) | [C2 base modules](3-components/c2-model-store/11-base-modules.md) | The examples of the system's forms (D-132) | 1, then as each stage needs |
   | The format of the signature of a release — checkable offline with a common tool | [§5](5-technology.md#specification) (D-303, D-304) | The condition met; works with hardware security keys | 0 |
   | Whether a document issued must also be PDF/UA, and how, with PDF/A | [§5](5-technology.md#specification) (D-302) | What the law asks of accessible documents; what Typst supports then | 7 |
-  | *D-354:* the shape of the operator's webhook call; how often another installation's health is watched | [C11](3-components/c11-doors-out.md#its-doors), doors 7, 8 | — | 8 |
-  | *D-354:* who brings in a statement of recovery | [C7](3-components/c7-identity.md#its-doors), door 14 (D-319) | — | 5 |
-  | *D-354:* what tells the doors in that a page changed — the push of "this page changed" | [C13](3-components/c13-presentation/01-concept.md#its-doors) (D-279) | — | 7 |
-  | *D-354:* the answers of sending a package, a draft or an offer, and what fetching the items waiting in Community OS is given | [C11](3-components/c11-doors-out.md#its-doors), doors 1, 2, 4 | The interface of Community OS | 5 |
-  | *D-354:* which component carries an export to the person's own door | [C12](3-components/c12-read-gate.md#its-doors), door 13 | — | 8 |
-  | *D-355:* the closed list of schemes of `body_signature` — of signing a body, at least one with a shared secret over a time and the body | [C7](3-components/c7-identity.md#agents-and-outside-systems), point 4; [C11 channels](3-components/c11-doors-out.md#channels-and-the-shape-of-a-call), point 2 | The schemes of the outside systems of the examples | 4 |
-
-  **So change control is decided early:** after C13 and before the paper test across the main paths (step 5a), not with the stages at the end — *decided, D-292, D-293:* see [change control](#change-control).
-- **The environment of Claude Code for implementation** (Fareza, 6 Dec 2026): its `CLAUDE.md`, the skills needed, the repository, and the rest that implementation needs — set up in this section. *Why:* so that implementation runs smoothly, with little further discussion, since the specification is mature (the reason Fareza gave for completing the specification before building).
+  | The shape of the operator's webhook call; how often another installation's health is watched (D-354) | [C11](3-components/c11-doors-out.md#its-doors), doors 7, 8 | — | 8 |
+  | Who brings in a statement of recovery (D-354) | [C7](3-components/c7-identity.md#its-doors), door 14 (D-319) | — | 5 |
+  | What tells the doors in that a page changed — the push of "this page changed" (D-354) | [C13](3-components/c13-presentation/01-concept.md#its-doors) (D-279) | — | 7 |
+  | The answers of sending a package, a draft or an offer, and what fetching the items waiting in Community OS is given (D-354) | [C11](3-components/c11-doors-out.md#its-doors), doors 1, 2, 4 | The interface of Community OS | 5 |
+  | Which component carries an export to the person's own door (D-354) | [C12](3-components/c12-read-gate.md#its-doors), door 13 | — | 8 |
+  | The closed list of schemes of `body_signature` — of signing a body, at least one with a shared secret over a time and the body (D-355) | [C7](3-components/c7-identity.md#agents-and-outside-systems), point 4; [C11 channels](3-components/c11-doors-out.md#channels-and-the-shape-of-a-call), point 2 | The schemes of the outside systems of the examples | 4 |
