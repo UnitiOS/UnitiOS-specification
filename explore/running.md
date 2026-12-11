@@ -12,7 +12,7 @@ Fareza (6 Dec 2026), before implementation starts:
 - **The form:** a web application, a native application, or something else.
 - **The milestone.** Implementation in stages, **live from the start** so its progress can be seen — the shell included, at first showing only the birth modules and the core modules, such as the Studio. When the core of v1 is done, the first trial: **building Community OS through the Studio on the live core.** Community OS is like a super module, the place where the community's modules are born, registered with **Uniti as its organisation**. It must be live and run its kernel: people of the community join, log in, are onboarded, and can contribute — build modules, with MCP connected to their own agents. **Fewer than 100 people** at this stage.
 - **Infrastructure for now:** a provider such as Vercel, or free credits such as Google Cloud's, with a cheap domain for the time being; the live Community OS moved to other infrastructure later.
-- **CI/CD** during implementation, so each change can be seen at once. Fareza asked for it to be explained first, having little experience of it.
+- **CI/CD** during implementation, so each change can be seen at once. Fareza asked for it to be explained first.
 
 ## What exists today
 
