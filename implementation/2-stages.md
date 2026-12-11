@@ -73,8 +73,8 @@ The system's suites ([`spec/conformance/`](../spec/conformance/README.md), D-351
 |---|---|
 | **Before stage 0, during the closing** | *D-385:* no hardware security keys for now; Google for Startups applied for; the lasting domain checked, and bought if chosen, to keep the name — used from phase 3 |
 | **The start of stage 0** | The repository of implementation, the rule of merging, minimal CI; the repository of the specification public, its content checked first (D-334); the coding agents' environment (D-335); the root key, CI's working key, and *D-371:* the key of the home of the base modules, with their sheet (D-315) — *D-385:* in software |
-| **The end of stage 0** | *D-386:* **The recipe tried on a local virtual machine**, and a signed build installed there by itself, fetched from the repository's host |
-| **When the preview is opened to others** | *D-386:* **the account of the cloud and a temporary domain** — not tied to a stage: a budget alert, one VM from the recipe, the front page put on line |
+| **The end of stage 0** | *D-386:* **The recipe tried on a local virtual machine**, and a signed build installed there by itself, fetched from the repository's host — *D-390:* then the same on **the cloud's one VM** |
+| **When the preview is opened to others** | *D-386:* **a temporary domain** — not tied to a stage — and the front page put on line; *D-390:* the account of the cloud is already open, its VM made at the end of stage 0 |
 | **Pushed and used** | Code pushed from the first day of stage 0, every merge a signed build; *D-386:* **each stage tried on a local installation until the preview is opened**; then the preview used by invitation |
 
 *Stated openly:* stages 1 – 8 will outlast 90 days; the recipe makes moving to a small rented server, or to startup credits, a matter of hours. The preview and production keep **two domains**, so that their passkeys stay apart.
@@ -89,6 +89,18 @@ The system's suites ([`spec/conformance/`](../spec/conformance/README.md), D-351
 | **Stated openly** | An MCP client that runs on a platform's own servers cannot reach a local machine; if one is needed before the preview, a tunnel serves |
 | *Why* | No account and no money are needed until someone else uses Uniti; the trial credit's 90 days start only then |
 | *Not chosen* | The account of the cloud at the end of stage 0 and the domain at its start (D-338) — paid for, and the credit's days spent, before anyone uses the preview |
+
+*(D-390)* **The cloud: AWS, its credit already running.** Google Cloud's credit was not granted; the system's owner's AWS account was opened before stage 0, on AWS's free plan, which **ends about three months from stage 0** — its exact date on the sheet.
+
+| | |
+|---|---|
+| **What it holds** | **One plain VM** from the recipe, at the end of stage 0 (D-386's local try first): a small machine (2 vCPU, 2 GB), raised when a stage needs it; a budget alert; nothing of one cloud only (D-120) |
+| **Where** | The cheapest region, and of those the nearest to the system's owner; the front page is static and served to the world, so its region does not matter |
+| **The front page and the domain** | Later, **outside the cloud**: the domain bought from a registrar apart, so that it outlives the account; the front page on free static hosting (D-306) |
+| **The coding agents' access** | **A user of their own in the account, signed in from the system's owner's machine** by the CLI's console login — short-lived credentials, never a stored key; **every service, but not users, permissions, or the account's settings** (joining an organisation would end the free plan); ended by the system's owner at any time. The agents ask before making anything that spends the credit or is public (as D-335) |
+| **When the free plan ends** | Its account closes unless moved to a paid plan; **the system's owner chooses a few weeks before**: a paid plan, or the recipe on a local machine or a small rented server — a matter of hours |
+| *Why* | The credit's days are already running; spent on the preview's VM, they are not lost |
+| *Not chosen* | Waiting until the preview is opened (D-386) — the credit would end unused. The front page on the same account — it would close with the free plan |
 
 ## The frame of implementation
 
