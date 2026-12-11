@@ -1,6 +1,6 @@
 # System Design — The First System Built on the Uniti Standard
 
-This directory produces one thing: **the specification and implementation guide** for the first system built on the [Uniti Standard](../uniti-standard/README.md) ([D-01](log.md)). Working rules are in [`CLAUDE.md`](CLAUDE.md).
+This directory produces one thing: **the specification and implementation guide** for the first system built on the [Uniti Standard](../uniti-standard/README.md) ([D-01](log.md)).
 
 ## Uniti in plain words
 
@@ -93,7 +93,6 @@ Statuses: **Not started**, **In discussion**, **Done**. A section is done when i
 | Place | Contents | Kind |
 |---|---|---|
 | [`README.md`](README.md) | The front door: Uniti in plain words, the status, the components, ways of reading, the map of topics | Guide |
-| [`CLAUDE.md`](CLAUDE.md) | Working rules: sources of truth, accuracy, where things go, how the directory may grow | Rules of this directory |
 | [`spec/`](spec/) | One file per section; a component is a file, or a folder when it outgrew one | **The specification** |
 | [`spec/conformance/`](spec/conformance/README.md) | The system's own conformance suites: the samples of its forms | **The specification** |
 | [`implementation/`](implementation/README.md) | How v1 is built and run: stages, the inner technology, testing method, change control, operations, handing over, a build sheet per component | **The implementation guide** — not specification |
@@ -107,7 +106,7 @@ Statuses: **Not started**, **In discussion**, **Done**. A section is done when i
 
 ## Map of topics
 
-Where each topic is decided: **one main place** per topic. Search [`log.md`](log.md) for the decisions behind it. When a section or a part file is added, it is added here ([`CLAUDE.md`](CLAUDE.md) §5).
+Where each topic is decided: **one main place** per topic. Search [`log.md`](log.md) for the decisions behind it. When a section or a part file is added, it is added here.
 
 **Scope and architecture**
 
@@ -372,6 +371,6 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 
 ## Related directories
 
-- [`uniti-standard/`](../uniti-standard/README.md) — the standard this system is built on. Where it defines a result, the system follows it; where it is silent or has holes, the system decides and records a candidate finding ([`CLAUDE.md`](CLAUDE.md) §2).
+- [`uniti-standard/`](../uniti-standard/README.md) — the standard this system is built on. Where it defines a result, the system follows it; where it is silent or has holes, the system decides and records a candidate finding in [`standard-findings.md`](standard-findings.md).
 - [`PoC/`](../PoC/README.md) — the closed prototypes: a source of lessons, not a code base.
 - [`doc/`](../doc/) — vision documents (PDF).

@@ -29,7 +29,7 @@
 2. **A blind trace by a fresh agent**, as at the closings of the write gate (D-99) and the evaluator (D-108). It reads only the system's specification, the standard's normative text, [the draft format](../test/Q-15-module-format/format.md) as the reference for the system's forms (D-152), and the sample modules with the results of their examples removed. Not: the results in the conformance files, the reference calculator, the guides, the decisions, or the reports of the checks. Cases are given without title, explanation, or result.
 3. **The agent reports, per case:** the steps, component by component, by [the main paths](../spec/2-architecture.md#main-paths); the outcome; the facts recorded; and every point where the specification is silent, contradicts itself, or relies on a component not designed.
 4. **Compared** with the expected results. Differences and gaps discussed with Fareza; fixes and holes brought as cards, each with a proposed answer, agreed together.
-5. **Closing:** the three forms into the specification; the promises into the notes of the components not designed; a consistency check ([`CLAUDE.md`](../CLAUDE.md) §8, rule 11); a comparison with this plan.
+5. **Closing:** the three forms into the specification; the promises into the notes of the components not designed; a consistency check; a comparison with this plan.
 
 **Where the expected results come from:**
 
@@ -598,7 +598,7 @@ About **2 working days**, the brake at **3**: the inputs about half a day; the b
 
 ## Third run — the closing (11 Dec 2026)
 
-*Planned 11 Dec 2026, agreed by Fareza.* The blind paper test at the closing of the specification (CLAUDE.md §8, item 15 (e)). **Two aims:** show that `spec/` alone, after the build-ready cleaning and the split from `implementation/` (D-333 – D-340, D-359 – D-363), still carries the whole meaning end to end; and that the seams decided since the second run (D-295 – D-374) hold.
+*Planned 11 Dec 2026, agreed by Fareza.* The blind paper test at the closing of the specification. **Two aims:** show that `spec/` alone, after the build-ready cleaning and the split from `implementation/` (D-333 – D-340, D-359 – D-363), still carries the whole meaning end to end; and that the seams decided since the second run (D-295 – D-374) hold.
 
 **Method:** as the second run — a fresh session in a folder outside this repository (`claude -p --restricted`, tools Read, Glob, Grep only), with a copy of `spec/` (the 97 blocks of "Tested"/"Checked" and the 2 "Traced" removed, checked by a search and a diff) and the standard's normative text; no log, no guide, no expected results. The expected results were written from the specification before the run, approved by Fareza, and kept outside the folder. **New measure:** every link from `spec/` into a folder not copied — 107 links, 55 into `implementation/` — leads nowhere; a step answerable only behind one is a finding "lost in the split".
 
