@@ -176,9 +176,8 @@ The checker is **a build tool, not part of the running system**: it compares com
 | The heuristics of the generated base — default order and labels | [C13 part D](../spec/3-components/c13-presentation/04-generated-base.md#the-generated-base) | A prototype | 1 |
 | The targets of speed for a view | [C13 part I](../spec/3-components/c13-presentation/09-channels.md#channels) | A measure | 8 |
 | The details of interaction and the visual design | [C13 part J](../spec/3-components/c13-presentation/10-design-system.md#the-design-system) | A prototype, judged by the system's owner by looking | 1, then every stage |
-| The waiting period before a new version of a library is taken; the life of a confirmation under WCAG's rule of timing | [Libraries](1-technology.md#libraries) (D-304); [§5 the web shell](../spec/5-technology.md#the-web-shell) (D-309) | A measure; WCAG 2.2.1 | 0; the life of a confirmation, 3 |
+| The life of a confirmation under WCAG's rule of timing | [§5 the web shell](../spec/5-technology.md#the-web-shell) (D-309) | WCAG 2.2.1 | 3 |
 | Making the build reproducible, so that a release is built twice with equal fingerprints | [Keys and releases](4-operations.md#keys-and-releases) (D-308) | A release built on two machines | 8 |
-| The tool for the browser's libraries — locked, copied, install scripts off | [Libraries](1-technology.md#libraries) (D-304) | The rules of D-304 met; a short check | 0 |
 | The waiting period of a recovery by the registry | [C7](../spec/3-components/c7-identity.md#the-life-of-an-identity) (D-319) | Long enough to be seen and cancelled, short enough for a locked-out organisation | 5 |
 | The exact form of the page description, versioned with the shell (D-347) | [C13 concept](../spec/3-components/c13-presentation/01-concept.md), point 3 (D-252) | The examples of the generated base rendered | 1 |
 | The exact format of a component's manifest file | [Component manifests](#component-manifests) (D-324) | Read by the checker and by the reader of the repository of Community OS | 1 |
