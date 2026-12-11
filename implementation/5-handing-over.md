@@ -52,11 +52,12 @@ The README and the diagrams are made after the cleaning, before the closing. *No
 
 | | |
 |---|---|
-| **An account of their own** | The coding agents work on the repository's host under **a machine account of their own**, apart from the system's owner's, with the right to write to branches |
-| **The main branch protected** | A change reaches it **only through a request to merge**, with CI green and **the system's owner's approval** given on the repository's host; the coding agents' account cannot approve or bypass it |
-| **Branches** | The coding agents push their working branches and open requests to merge on their own; **they never merge** |
-| *Why* | An agent working under the system's owner's account could approve its own request and merge it: the approval would be only a promise. Apart, the rule is kept by the host |
-| *Not chosen* | The system's owner's account, the rule kept only by the rules of work; every push waiting for the system's owner — slow |
+| **The account** | **For now, the coding agents work under the system's owner's account** on the repository's host; an account of their own may come later, with a team |
+| **The main branch protected** | A change reaches it **only through a request to merge**, never by a push, also for administrators; no push by force |
+| **Who merges** | **Only the system's owner**, from the request's report. **The coding agents never merge** — a rule of work, since under one account the host cannot tell them apart |
+| **Branches** | The coding agents push their working branches and open requests to merge on their own |
+| **Stated openly** | Under one account the host cannot stop an agent from merging; the rule rests on the rules of work, and every merge is seen in the history of the repository |
+| *Not chosen now* | A machine account of the agents' own, the rule kept by the host — one more account to keep; every push waiting for the system's owner — slow |
 
 ## The rules of the clean edition
 
