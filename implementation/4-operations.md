@@ -1,6 +1,6 @@
 # Operations
 
-*In short:* this file holds how Uniti's own installations are run, and who holds which key. The root key is kept offline on two hardware security keys, one in a sealed custody, and the working keys the system's owner holds on a third (D-381); the key of releases is held by the system's owner, *D-371:* as is the key of the home of the base modules until Community OS takes it over, and builds for the preview are signed by a working key of CI (D-303, D-305, D-314). A release is built twice, on CI and on a clean machine apart, and signed only if the two are equal (D-308). Security releases, the review of libraries, backups off the machine, and notices to the operator are carried out as below (D-328 – D-331); a second person guards against the system's owner's absence (D-332), and what cannot be made again is written down when made (D-315).
+*In short:* this file holds how Uniti's own installations are run, and who holds which key. *D-385:* **for now every key is held in software**, encrypted with a passphrase, the root's copies kept offline — no hardware and no cost — until revisited before any installation outside Uniti's own trusts the root; the key of releases is held by the system's owner, *D-371:* as is the key of the home of the base modules until Community OS takes it over, and builds for the preview are signed by a working key of CI (D-303, D-305, D-314). A release is built twice, on CI and on a clean machine apart, and signed only if the two are equal (D-308). Security releases, the review of libraries, backups off the machine, and notices to the operator are carried out as below (D-328 – D-331); a second person guards against the system's owner's absence — postponed with the hardware (D-332, D-385) —, and what cannot be made again is written down when made (D-315).
 
 ## Keys and releases
 
@@ -10,25 +10,28 @@ The chain of signatures every installation checks — the root, the working keys
 
 | | |
 |---|---|
-| **The root key** | **Offline, on two hardware security keys kept in two places** — one of them in a sealed custody, its PIN sealed apart ([the second person](#the-second-person), D-332) —, used rarely: only to certify the working keys and to revoke them |
+| **The root key** | *D-385:* **a file encrypted with a passphrase, its copies kept offline in two places**, used rarely: only to certify the working keys and to revoke them |
 | **The working keys** | **Community OS's key for the community modules, in its vault** (as D-218); **the key of the system's releases, held by the system's owner**; **the key of names** — who holds it: D-314, below; *D-371:* **the key of the home of the base modules** — who holds it: below; **the working key of CI**, for the preview only (D-305) |
-| **Its cost** | *D-381:* three hardware security keys; a small ceremony whenever a working key is replaced |
+| **Its cost** | *D-385:* none — the keys in software; a small ceremony whenever a working key is replaced |
 
-*(D-381)* **Three hardware security keys, the root apart from the working keys.**
+*(D-385)* **The keys in software, for now.**
 
 | | |
 |---|---|
-| **Two keys hold the root only** | The same root on both; each used only on a machine kept offline, to certify and to revoke |
-| **A third key holds the working keys the system's owner holds** | The key of releases, the key of names (D-314), and the key of the home of the base modules (D-371). It is used day by day, on a machine that is online — from stage 1 for every version of `uniti-base` |
-| **If the third key is lost** | The root revokes its working keys and certifies new ones (D-307); it needs no copy |
-| *Why* | Were the working keys on a key of the root, the root would be plugged into an online machine at every signing of the base modules — against a root kept offline and used rarely (D-303) |
-| *Not chosen* | Two keys, the working keys on one of the root's — one key less, the root weakened |
+| **Every key** | Made with OpenSSH (D-380), **in software, its private half encrypted with a passphrase** the system's owner alone knows; made by the system's owner on their own machine, from a script of the repository of implementation — **the coding agents never see a passphrase or a private key** |
+| **The root** | Its copies **kept offline, in two places**, on media not left plugged in; used only to certify and to revoke |
+| **CI's working key** | In the CI service's encrypted secrets, certified for the preview only (D-305) |
+| **The working keys the system's owner holds** | In software, encrypted: the key of the home of the base modules made in stage 0 with the root (D-371); the key of names and the key of releases when first needed |
+| **Revisited** | **Before any installation outside Uniti's own trusts the root** — the first release, or the first organisation's own installation — or sooner, when there are funds: whether the root and the working keys move to hardware security keys, and the second person (D-332) |
+| **Stated openly** | A key in software is copied by whoever reaches its file and its passphrase. Until revisited, the worst case reaches only Uniti's own installations; before freezing, the preview may be reset (D-317). **The root must not be lost**: it is replaced only by itself signing its successor (D-307, rule 5) |
+| *Why* | No one outside Uniti will trust the root for a long time; the system must first run; hardware bought now buys little |
+| *Not chosen* | Three hardware security keys now (D-381, withdrawn the same day) — their price before any user; a root apart for the preview only — a second root to replace later, with no gain while every key is in software |
 
 *(D-314)* **Who holds the key of names**, with D-312.
 
 | | |
 |---|---|
-| **Until Community OS is live** | **Held by the system's owner, on a hardware security key**, as the key of releases. Few organisations are founded in production then — at first Uniti alone |
+| **Until Community OS is live** | **Held by the system's owner**, as the key of releases (D-385). Few organisations are founded in production then — at first Uniti alone |
 | **When Community OS is live** | The root certifies **a new key of names in Community OS's vault**; the key of names the system's owner held is **retired, not revoked**, so the certificates it issued stay valid |
 | *Not chosen* | The key of names in the vault of the organisation Uniti from the start — easier, but on a server that is online, the weakness that took the root offline (D-303) |
 
@@ -37,7 +40,7 @@ The chain of signatures every installation checks — the root, the working keys
 | | |
 |---|---|
 | **Made** | **In stage 0**, beside CI's working key; certified by the root for the base modules only; written on the sheet of the keys (D-315) |
-| **Until Community OS is built** | **Held by the system's owner, on a hardware security key**, as the key of names (D-314). **From stage 1 it signs every version of `uniti-base`**, frozen at build time with its freeze record — the system's owner named as who froze and who confirmed each expected result ([C2 base modules](../spec/3-components/c2-model-store/11-base-modules.md#base-modules-the-application-and-the-birth-package)) |
+| **Until Community OS is built** | **Held by the system's owner**, as the key of names (D-314, D-385). **From stage 1 it signs every version of `uniti-base`**, frozen at build time with its freeze record — the system's owner named as who froze and who confirmed each expected result ([C2 base modules](../spec/3-components/c2-model-store/11-base-modules.md#base-modules-the-application-and-the-birth-package)) |
 | **When Community OS is built** | **Community OS takes it over as the signer of `uniti-base`**; every version signed before stays valid |
 | *Not chosen* | The release's signature, then the base modules frozen again when the kernel of Uniti is born — that kernel cannot sign its own birth package; the base modules as part of the release — exports carrying them with no home's signature |
 
@@ -46,7 +49,7 @@ The chain of signatures every installation checks — the root, the working keys
 | Kind | Signed by |
 |---|---|
 | **A build for the preview** | **A working key of CI**, certified by the root **for the preview only**; made by itself at every merge, installed by pull within minutes ([explore: running](../explore/running.md#cicd)). *D-376:* **in stages 1 – 8 it also signs the community modules the preview's tests need**, gone with its reset (D-317) |
-| **A release** | **The system's owner, with the key of releases on a hardware security key**, once it is built twice (D-308, below) |
+| **A release** | **The system's owner, with the key of releases** (D-385), once it is built twice (D-308, below) |
 
 | | |
 |---|---|
@@ -79,7 +82,7 @@ Root question: **how are the mechanisms already decided — signed releases buil
 
 ## The second person
 
-*(D-332)* **A second person.** While the system's owner is the only operator and the only holder of the root, their long absence would leave production with no operator and the root unusable. **One of the two hardware keys of the root is kept in a sealed custody** — a place or a person the system's owner trusts — **its PIN sealed apart, with another person**, together with the sheet of the keys (D-315). **No one else holds daily access**, and the key cannot be used without both. Who, and where, are only on the sheet, **never a secret** written there. *Not chosen:* no second person until there is a team — the risk stated openly; a second operator now — full access to one more person from the start.
+*D-385:* **Postponed with the hardware security keys**, until the keys are revisited; until then the sheet (D-315) says where the root's copies are kept. *(D-332)* **A second person.** While the system's owner is the only operator and the only holder of the root, their long absence would leave production with no operator and the root unusable. **One of the two hardware keys of the root is kept in a sealed custody** — a place or a person the system's owner trusts — **its PIN sealed apart, with another person**, together with the sheet of the keys (D-315). **No one else holds daily access**, and the key cannot be used without both. Who, and where, are only on the sheet, **never a secret** written there. *Not chosen:* no second person until there is a team — the risk stated openly; a second operator now — full access to one more person from the start.
 
 ## The maintainer's handbook
 

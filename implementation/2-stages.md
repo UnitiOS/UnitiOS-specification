@@ -12,7 +12,7 @@
 
 | Stage | Capability | Scope | Done when |
 |---|---|---|---|
-| **0** | Preparing — phase 0 | The repository and minimal CI; **the repository of the specification public, its content checked first, and the coding agents' environment** (D-334, D-335); **the root key, CI's working key, and *D-371:* the key of the home of the base modules made**, with their sheet (D-315); the server from the recipe; the front page | A server installed from nothing; a signed build installs itself on the preview |
+| **0** | Preparing — phase 0 | The repository and minimal CI; **the repository of the specification public, its content checked first, and the coding agents' environment** (D-334, D-335); **the root key, CI's working key, and *D-371:* the key of the home of the base modules made** — *D-385:* in software —, with their sheet (D-315); the server from the recipe — *D-386:* on a local virtual machine; the front page, prepared, put on line with the domain | A server installed from nothing; a signed build installs itself — *D-386:* on a local virtual machine standing for the preview, the build fetched from the repository's host |
 | **1** | **Remember** | The kernel — the journal, the value store, two times, corrections ([C1](../spec/3-components/c1-kernel/README.md)); the graph's compiler and the birth package ([C2](../spec/3-components/c2-model-store/README.md)); the write gate's stages ([C4](../spec/3-components/c4-write-gate.md)); the API and MCP generated ([C6](../spec/3-components/c6-doors-in.md)); founding — unregistered in the preview (D-312) —, *D-379:* recording a person ("record a person" in System), invitations, passkeys, agents' login ([C7](../spec/3-components/c7-identity.md)); **the confirmation page for one act** (D-341), so that an invitation is confirmed and a person approves an agent's writing at once ([C7](../spec/3-components/c7-identity.md#a-persons-own-door), [C4](../spec/3-components/c4-write-gate.md#who-acts-and-approval)); the shell with the generated base ([C14](../spec/3-components/c14-web-shell.md), [C13 part D](../spec/3-components/c13-presentation/04-generated-base.md)) | The standard's conformance cases with no calculation rule pass; **a person records and reads in the shell, and an agent on an outside platform reads and writes through MCP**; reading at two times |
 | **2** | **Understand, Answer & Explain** | Calculation rules and constraints at all three levels and beyond; traces and explanations; free questions and their limit of cost; yes/no questions; kept values ([C3](../spec/3-components/c3-evaluator.md)); read rules in full, both layers ([C12](../spec/3-components/c12-read-gate.md)) | **The standard's conformance at all three levels** ([§1](../spec/1-scope.md#when-v1-is-done), criterion 1); every answer carries its trace, or a reason for what cannot be computed |
 | **3** | **Act** | Approval later and in advance (approval at once is already in stage 1, D-341); one confirmation for a list (D-280); proposals; agents and workflows at the gate; special actions ([C4](../spec/3-components/c4-write-gate.md)); "my list"; the confirmation page for a list (D-280) ([C7](../spec/3-components/c7-identity.md#a-persons-own-door)) | An agent writes through the gate with an approver; a proposal ends in an approval |
@@ -25,7 +25,7 @@
 **In every stage:**
 
 - CI green; the standard's conformance cases and the examples of the system's forms pass **for everything the stage built** (D-03, D-132), and the mechanical tests its components list.
-- It runs on the preview, and **the system's owner tries it from its results**, not its code (D-293).
+- It runs on the preview — *D-386:* on a local installation until the preview is opened —, and **the system's owner tries it from its results**, not its code (D-293). The outside agent reaches it through an MCP client on the same machine.
 - **The example of its capability is content only** (criterion 7), written by agents, checked by the system's owner in the words of the business (D-128).
 - Findings go through [change control](3-testing.md#change-control); a finding parks only the part it touches.
 - **The outside agent's test runs its part** for the capability the stage adds; whole in stage 8 ([the outside agent's test](3-testing.md#the-outside-agents-test), D-326).
@@ -71,12 +71,24 @@ The system's suites ([`spec/conformance/`](../spec/conformance/README.md), D-351
 
 | When | What |
 |---|---|
-| **Before stage 0, during the closing** | *D-381:* the three hardware security keys ordered; Google for Startups applied for; the lasting domain checked, and bought if chosen, to keep the name — used from phase 3 |
-| **The start of stage 0** | The repository of implementation, the rule of merging, minimal CI; the repository of the specification public, its content checked first (D-334); the coding agents' environment (D-335); the root key, CI's working key, and *D-371:* the key of the home of the base modules, with their sheet (D-315); a temporary domain |
-| **The end of stage 0** | **Only then the account of the cloud**: a budget alert, one VM from the recipe of installation — **the recipe tried on a local machine first** |
-| **Pushed and used** | Code pushed from the first day of stage 0, every merge a signed build; **the preview used from the end of stage 1** (phase 1), by invitation |
+| **Before stage 0, during the closing** | *D-385:* no hardware security keys for now; Google for Startups applied for; the lasting domain checked, and bought if chosen, to keep the name — used from phase 3 |
+| **The start of stage 0** | The repository of implementation, the rule of merging, minimal CI; the repository of the specification public, its content checked first (D-334); the coding agents' environment (D-335); the root key, CI's working key, and *D-371:* the key of the home of the base modules, with their sheet (D-315) — *D-385:* in software |
+| **The end of stage 0** | *D-386:* **The recipe tried on a local virtual machine**, and a signed build installed there by itself, fetched from the repository's host |
+| **When the preview is opened to others** | *D-386:* **the account of the cloud and a temporary domain** — not tied to a stage: a budget alert, one VM from the recipe, the front page put on line |
+| **Pushed and used** | Code pushed from the first day of stage 0, every merge a signed build; *D-386:* **each stage tried on a local installation until the preview is opened**; then the preview used by invitation |
 
 *Stated openly:* stages 1 – 8 will outlast 90 days; the recipe makes moving to a small rented server, or to startup credits, a matter of hours. The preview and production keep **two domains**, so that their passkeys stay apart.
+
+*(D-386)* **The cloud and the domain apart from the stages.** Until the preview is opened to others, Uniti runs on a local machine and the repository's host alone.
+
+| | |
+|---|---|
+| **Stage 0** | Done on **a local virtual machine standing for the preview**: installed from nothing by the recipe, then a signed build fetched from the repository's host and installed by itself |
+| **Every stage** | Tried by the system's owner on a local installation; **the outside agent reaches it through an MCP client on the same machine**, as an outside platform does; passkeys work on `localhost` |
+| **The cloud and a temporary domain** | Taken **when the preview is opened to others** — not at a stage |
+| **Stated openly** | An MCP client that runs on a platform's own servers cannot reach a local machine; if one is needed before the preview, a tunnel serves |
+| *Why* | No account and no money are needed until someone else uses Uniti; the trial credit's 90 days start only then |
+| *Not chosen* | The account of the cloud at the end of stage 0 and the domain at its start (D-338) — paid for, and the credit's days spent, before anyone uses the preview |
 
 ## The frame of implementation
 
@@ -89,8 +101,8 @@ The system's suites ([`spec/conformance/`](../spec/conformance/README.md), D-351
 
 | Phase | What | Done when |
 |---|---|---|
-| **0. Preparing** | Before the first line of code: a temporary domain, the repository and CI, one plain server, the recipe of installation, the front page | A new server is installed from nothing by the recipe |
-| **1. The preview live** | From the first stage: every build installed by pull on the preview (D-305, D-306); the shell, the birth modules, agents by MCP; by invitation only | A change visible within minutes; an agent reads and writes |
+| **0. Preparing** | Before the first line of code: the repository and CI, one plain server — *D-386:* a local virtual machine —, the recipe of installation, the front page prepared | A new server is installed from nothing by the recipe |
+| **1. The preview live** | *D-386:* From when the cloud and the domain are taken — until then the same on a local installation, with no one invited:  every build installed by pull on the preview (D-305, D-306); the shell, the birth modules, agents by MCP; by invitation only | A change visible within minutes; an agent reads and writes |
 | **2. Community OS built in the preview** | After the core of v1: **the format of the data frozen** (D-317); the kernel of Uniti born, with its certificate of name (D-316); Community OS built as modules through the Studio; a few early contributors; every lack found back to the specification through change control | One community module born from a contributor other than the system's owner |
 | **3. Moving to production** | Two machines and a backup outside them; the kernel of Uniti relocated, its chain and fingerprint verified; the lasting domain; opened to fewer than 100 people, **by invitation handed over by hand** | **The milestone reached** |
 

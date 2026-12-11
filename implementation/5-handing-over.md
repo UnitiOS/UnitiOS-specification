@@ -59,6 +59,8 @@ The README and the diagrams are made after the cleaning, before the closing. *No
 | **Stated openly** | Under one account the host cannot stop an agent from merging; the rule rests on the rules of work, and every merge is seen in the history of the repository |
 | *Not chosen now* | A machine account of the agents' own, the rule kept by the host — one more account to keep; every push waiting for the system's owner — slow |
 
+*(D-387)* **Commits carry the private address the repository's host gives** (its "noreply" address), never a personal e-mail, in every repository of Uniti from 11 Dec 2026. Earlier commits of the specification's repository are left as they are: rewriting a public history breaks its tags and every copy taken.
+
 ## The rules of the clean edition
 
 *(D-336)* **The rules of the clean edition.** **Also taken out:** the discussion plans of every file and their comparisons with the plan — the history of the work, not the behaviour of the system. **How it is made:** a pilot on one file ([C7](../spec/3-components/c7-identity.md)), seen by the system's owner so that the rules are fixed; then **one agent per file**, by the same rules; **checked by a machine per file** — the numbers of decisions and questions and the rule IDs of the standard equal before and after, save those inside struck texts, which are reported; the links whole — and every difference read.

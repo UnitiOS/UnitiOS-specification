@@ -103,7 +103,7 @@
 | **A certificate's purpose** (D-307, rule 1) | Named twice: as the certificate's principal, and as the namespace its key signs under — one namespace per purpose, for example `uniti-preview-build` and `uniti-release`. A signature checked under another purpose is refused |
 | **The certificate travels** | Inside each signature, so that it is checked with no connection, by the root alone (D-307, rule 2) |
 | **A statement of revoking or replacing a key** (D-307, rule 3) | Signed by the root itself, under a namespace of its own |
-| **The type of key** | One that the hardware security keys hold and OpenSSH reads: Ed25519, or ECDSA P-256 where the hardware holds no Ed25519 — fixed when the keys are made, and written on their sheet |
+| **The type of key** | Ed25519 |
 | *Why* | A tool present on every common system — Linux, macOS, Windows; a purpose built into its certificates; works with hardware security keys; libraries under permissive licences |
 | *Not chosen* | OpenPGP — its most mature Rust library under the LGPL, against the first filter (D-120), and a purpose not natural to its keys; X.509 with OpenSSL — purposes built in, but the heaviest to make and to check |
 
