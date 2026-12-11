@@ -178,7 +178,6 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 | The life of an invitation; the life of a person's token, and logging out; how the wait after a failed passkey grows (D-343) | [C7](3-components/c7-identity.md) |
 | The longest and the default life of a chat task with no workflow (D-343) | [C7](3-components/c7-identity.md#agents-and-outside-systems), point 1 |
 | The content of the base modules — the parts of their kinds of action, identity's among them — written with the birth package; their addresses final before freezing (D-342, D-343) | [C2 base modules](3-components/c2-model-store/11-base-modules.md) |
-| The format of the signature of a release — checkable offline with a common tool | [§5 releases](5-technology.md#releases) (D-303, D-304) |
 | Whether a document issued must also be PDF/UA, and how, with PDF/A | [§5 documents issued](5-technology.md#documents-issued) (D-302) |
 | The shape of the operator's webhook call; how often another installation's health is watched (D-354) | [C11](3-components/c11-doors-out.md#its-doors), doors 7, 8 |
 | Who brings in a statement of recovery (D-354) | [C7](3-components/c7-identity.md#its-doors), door 14 (D-319) |

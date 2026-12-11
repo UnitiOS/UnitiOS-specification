@@ -71,7 +71,7 @@ The system's suites ([`spec/conformance/`](../spec/conformance/README.md), D-351
 
 | When | What |
 |---|---|
-| **Before stage 0, during the closing** | The two hardware security keys ordered; Google for Startups applied for; the lasting domain checked, and bought if chosen, to keep the name — used from phase 3 |
+| **Before stage 0, during the closing** | *D-381:* the three hardware security keys ordered; Google for Startups applied for; the lasting domain checked, and bought if chosen, to keep the name — used from phase 3 |
 | **The start of stage 0** | The repository of implementation, the rule of merging, minimal CI; the repository of the specification public, its content checked first (D-334); the coding agents' environment (D-335); the root key, CI's working key, and *D-371:* the key of the home of the base modules, with their sheet (D-315); a temporary domain |
 | **The end of stage 0** | **Only then the account of the cloud**: a budget alert, one VM from the recipe of installation — **the recipe tried on a local machine first** |
 | **Pushed and used** | Code pushed from the first day of stage 0, every merge a signed build; **the preview used from the end of stage 1** (phase 1), by invitation |
@@ -175,7 +175,6 @@ The checker is **a build tool, not part of the running system**: it compares com
 | The life of an invitation; the life of a person's token, and logging out; how the wait after a failed passkey grows (D-343) | [C7](../spec/3-components/c7-identity.md) | A prototype; the advice of WebAuthn and OAuth | 1 |
 | The longest and the default life of a chat task with no workflow (D-343) | [C7](../spec/3-components/c7-identity.md#agents-and-outside-systems), point 1 | A prototype | 1 |
 | The content of the base modules — the parts of their kinds of action, identity's among them — written with the birth package; their addresses final before freezing (D-342, D-343). *D-370:* written with the birth package, **before stage 1's coding of the birth package begins**; a first content only as far as stage 1's capability needs, grown by each stage; never written by a coding agent; approved as the rules of work say (D-358) | [C2 base modules](../spec/3-components/c2-model-store/11-base-modules.md) | The examples of the system's forms (D-132) | 1, then as each stage needs |
-| The format of the signature of a release — checkable offline with a common tool | [§5 releases](../spec/5-technology.md#releases) (D-303, D-304) | The condition met; works with hardware security keys | 0 |
 | Whether a document issued must also be PDF/UA, and how, with PDF/A | [§5 documents issued](../spec/5-technology.md#documents-issued) (D-302) | What the law asks of accessible documents; what Typst supports then | 7 |
 | The shape of the operator's webhook call; how often another installation's health is watched (D-354) | [C11](../spec/3-components/c11-doors-out.md#its-doors), doors 7, 8 | — | 8 |
 | Who brings in a statement of recovery (D-354) | [C7](../spec/3-components/c7-identity.md#its-doors), door 14 (D-319) | — | 5 |

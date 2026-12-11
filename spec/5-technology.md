@@ -93,7 +93,19 @@
 | **A build for the preview** — Uniti's installation where builds are tried | **A working key certified by the root for the preview only** | **The preview only** |
 | **A release** | **The key of releases** | **Production and every organisation's installation** |
 
-*(D-304)* **The signature of a release is checkable offline with a common tool**, under a working key of D-303; its format is [not fixed by this specification](6-targets-and-conformance.md#not-fixed-by-this-specification).
+*(D-304)* **The signature of a release is checkable offline with a common tool**, under a working key of D-303.
+
+*(D-380)* **The format: OpenSSH's signatures and certificates.** A build for the preview and a release are signed with an OpenSSH signature (`ssh-keygen -Y sign`), and checked offline with `ssh-keygen -Y verify` and a list of allowed signers that names the root alone.
+
+| | |
+|---|---|
+| **The root** | An OpenSSH certificate authority: it certifies each working key with an OpenSSH certificate |
+| **A certificate's purpose** (D-307, rule 1) | Named twice: as the certificate's principal, and as the namespace its key signs under — one namespace per purpose, for example `uniti-preview-build` and `uniti-release`. A signature checked under another purpose is refused |
+| **The certificate travels** | Inside each signature, so that it is checked with no connection, by the root alone (D-307, rule 2) |
+| **A statement of revoking or replacing a key** (D-307, rule 3) | Signed by the root itself, under a namespace of its own |
+| **The type of key** | One that the hardware security keys hold and OpenSSH reads: Ed25519, or ECDSA P-256 where the hardware holds no Ed25519 — fixed when the keys are made, and written on their sheet |
+| *Why* | A tool present on every common system — Linux, macOS, Windows; a purpose built into its certificates; works with hardware security keys; libraries under permissive licences |
+| *Not chosen* | OpenPGP — its most mature Rust library under the LGPL, against the first filter (D-120), and a purpose not natural to its keys; X.509 with OpenSSL — purposes built in, but the heaviest to make and to check |
 
 *(D-328)* **Security releases**, as an operator sees them:
 

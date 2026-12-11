@@ -1,6 +1,6 @@
 # Operations
 
-*In short:* this file holds how Uniti's own installations are run, and who holds which key. The root key is kept offline on two hardware security keys, one in a sealed custody; the key of releases is held by the system's owner, *D-371:* as is the key of the home of the base modules until Community OS takes it over, and builds for the preview are signed by a working key of CI (D-303, D-305, D-314). A release is built twice, on CI and on a clean machine apart, and signed only if the two are equal (D-308). Security releases, the review of libraries, backups off the machine, and notices to the operator are carried out as below (D-328 – D-331); a second person guards against the system's owner's absence (D-332), and what cannot be made again is written down when made (D-315).
+*In short:* this file holds how Uniti's own installations are run, and who holds which key. The root key is kept offline on two hardware security keys, one in a sealed custody, and the working keys the system's owner holds on a third (D-381); the key of releases is held by the system's owner, *D-371:* as is the key of the home of the base modules until Community OS takes it over, and builds for the preview are signed by a working key of CI (D-303, D-305, D-314). A release is built twice, on CI and on a clean machine apart, and signed only if the two are equal (D-308). Security releases, the review of libraries, backups off the machine, and notices to the operator are carried out as below (D-328 – D-331); a second person guards against the system's owner's absence (D-332), and what cannot be made again is written down when made (D-315).
 
 ## Keys and releases
 
@@ -12,7 +12,17 @@ The chain of signatures every installation checks — the root, the working keys
 |---|---|
 | **The root key** | **Offline, on two hardware security keys kept in two places** — one of them in a sealed custody, its PIN sealed apart ([the second person](#the-second-person), D-332) —, used rarely: only to certify the working keys and to revoke them |
 | **The working keys** | **Community OS's key for the community modules, in its vault** (as D-218); **the key of the system's releases, held by the system's owner**; **the key of names** — who holds it: D-314, below; *D-371:* **the key of the home of the base modules** — who holds it: below; **the working key of CI**, for the preview only (D-305) |
-| **Its cost** | Two hardware security keys; a small ceremony whenever a working key is replaced |
+| **Its cost** | *D-381:* three hardware security keys; a small ceremony whenever a working key is replaced |
+
+*(D-381)* **Three hardware security keys, the root apart from the working keys.**
+
+| | |
+|---|---|
+| **Two keys hold the root only** | The same root on both; each used only on a machine kept offline, to certify and to revoke |
+| **A third key holds the working keys the system's owner holds** | The key of releases, the key of names (D-314), and the key of the home of the base modules (D-371). It is used day by day, on a machine that is online — from stage 1 for every version of `uniti-base` |
+| **If the third key is lost** | The root revokes its working keys and certifies new ones (D-307); it needs no copy |
+| *Why* | Were the working keys on a key of the root, the root would be plugged into an online machine at every signing of the base modules — against a root kept offline and used rarely (D-303) |
+| *Not chosen* | Two keys, the working keys on one of the root's — one key less, the root weakened |
 
 *(D-314)* **Who holds the key of names**, with D-312.
 

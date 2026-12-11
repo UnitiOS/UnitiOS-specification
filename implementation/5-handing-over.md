@@ -22,6 +22,7 @@ Root question: **how do the coding agents read a specification of about 227,000 
 - **The specification and the standard are referred to from the repository of implementation at a locked version**; every change of the code names the version of the specification it implements.
 - **CI reads the examples and the conformance cases from there**, never from a copy.
 - **The agents of implementation read `spec/`, this guide, and the standard.** `log.md`, `explore/`, `appendix/`, and `test/` are background, opened only to find a reason.
+- *(D-383)* **The locked version is a tag.** The repository of implementation holds the specification and the standard as git submodules, each at a tag, their addresses relative, so that no name of the organisation on the repository's host is written in them. **Every change that lands in the specification or this guide through [change control](3-testing.md#change-control) is tagged** — after `v1.0`, `v1.0.1`, `v1.0.2`, and so on — and the repository of implementation moves its lock to it in the change of code that follows.
 - **The repository of the specification is public from stage 0**, since the repository of code and its free CI are public (D-299) and contributors need the reasons too; **its content checked once before it is opened**.
 
 *(D-337)* **Fit for coding agents and for readers outside.** The coding agents are its main users; others will read it to follow Uniti's progress or to understand it. **One specification with two ways in** — what helps a person understand also helps an agent choose what to read:
@@ -46,6 +47,16 @@ The README and the diagrams are made after the cleaning, before the closing. *No
 | **Practice of coding** | Short files; one crate, one purpose; each crate explained, with a link to its part of the specification; tests beside the code; codes of errors from [the catalogue](../spec/4-cross-cutting.md#the-catalogue-of-codes); the technical log as [§4](../spec/4-cross-cutting.md#what-the-operator-sees); strict formatting and lints; no unchecked code without a reason |
 | **Hooks** | Formatting, checks, and the checker of manifests run by themselves |
 | **Agents of their own** | The reviewer of an update of a library (D-329); the runner of the outside agent's test (D-326); the writer of findings into the specification |
+
+*(D-382)* **The coding agents' account and the rule of merging.**
+
+| | |
+|---|---|
+| **An account of their own** | The coding agents work on the repository's host under **a machine account of their own**, apart from the system's owner's, with the right to write to branches |
+| **The main branch protected** | A change reaches it **only through a request to merge**, with CI green and **the system's owner's approval** given on the repository's host; the coding agents' account cannot approve or bypass it |
+| **Branches** | The coding agents push their working branches and open requests to merge on their own; **they never merge** |
+| *Why* | An agent working under the system's owner's account could approve its own request and merge it: the approval would be only a promise. Apart, the rule is kept by the host |
+| *Not chosen* | The system's owner's account, the rule kept only by the rules of work; every push waiting for the system's owner — slow |
 
 ## The rules of the clean edition
 
