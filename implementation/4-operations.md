@@ -74,7 +74,7 @@ Root question: **how are the mechanisms already decided — signed releases buil
 
 *(D-330)* **Backups off the machine.**
 
-- **A store of objects at a provider other than the machines'**, so that one account or one provider in trouble does not take both. The provider and its country chosen and checked in phase 0, before buying ([its list](2-stages.md#matters-decided-at-implementation)).
+- **A store of objects at a provider other than the machines'**, so that one account or one provider in trouble does not take both. *D-393:* The provider and its country chosen and checked **before phase 2**, when the preview is first backed up, before buying ([its list](2-stages.md#matters-decided-at-implementation)).
 - **The preview is backed up from phase 2**, since Community OS is built there and its content is real work; before, it may be reset (D-318).
 - **Recovery tried once before production** (D-315), **then tried again automatically and regularly** on a machine for the purpose; how often, at implementation.
 

@@ -172,6 +172,19 @@ The MCP tools per workflow: [C6](c6-doors-in.md#mcp-tools) (D-200). The credenti
 | 5 | Operations | A cloud operator is asked to look at a wrong report | ✓ An administrator invites the operator for two hours; the access is recorded |
 | 6 | Clinic | A patient who also uses the portal asks for erasure | ✓ The erasure ends the login in the same act |
 
+*(D-391)* **The numbers of logging in**, left to implementation by D-343 and decided before stage 1's work on identity:
+
+| | |
+|---|---|
+| **An invitation** | Used once, **valid for 72 hours** from when it is made; an invitation not used by then is refused, and the administrator makes a new one |
+| **A person's access token** | **Lives 15 minutes**, renewed by the client while the person is active |
+| **A person's session** | **Ends after 12 hours with no activity, and at most 7 days after the passkey was used**; then the person logs in again with a passkey |
+| **Logging out** | Ends the session on that device **at once** — its tokens refused from that moment; ending every session of a login is "ending a login" (stage 3) |
+| **A failed passkey** | Counted per login; **from the third failure in a row, a wait of 1 second, doubled at each further failure, at most 15 minutes**, answered `slowed`; the count is cleared by a success; **never a lock** (D-199) |
+| **A chat task with no workflow** | **Lives 8 hours by default; at most 30 days**, chosen by the person on the page "allow this client" ([agents and outside systems](#agents-and-outside-systems), point 1) |
+| *Why* | An invitation lets whoever holds it register a passkey for the person, so it is short — three days still spans a weekend; short tokens follow the advice of OAuth for access tokens; logging in again costs a person only a passkey, so a session may be strict; a lock would let anyone lock a person out, so only the wait grows |
+| *Not chosen* | An invitation of 7 or 30 days, as many services — longer in the wrong hands; tokens of an hour or more; a lock after N failures |
+
 ### The vault
 
 *(D-177)* Root question: **secrets for outside systems — API keys, signing keys — must be usable by the machine, yet never leak. How?** **Kept:** the vault is identity's (D-27, D-172); content names a secret, never holds it; secrets per kind of kernel under the same name (D-57); the vault moves with a relocation and goes with a destruction (D-58); secrets never leave in an export (D-41); used by C11 to call out and by identity to check incoming signatures (D-172, D-175).

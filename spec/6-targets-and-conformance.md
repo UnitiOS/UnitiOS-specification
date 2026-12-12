@@ -175,8 +175,6 @@ Sources: [Nielsen Norman Group, response times](https://www.nngroup.com/articles
 | The life of a confirmation under WCAG's rule of timing | [§5 the web shell](5-technology.md#the-web-shell) (D-309) |
 | The waiting period of a recovery by the registry | [C7](3-components/c7-identity.md#the-life-of-an-identity) (D-319) |
 | The exact form of the page description, versioned with the shell (D-347) | [C13 concept](3-components/c13-presentation/01-concept.md), point 3 (D-252) |
-| The life of an invitation; the life of a person's token, and logging out; how the wait after a failed passkey grows (D-343) | [C7](3-components/c7-identity.md) |
-| The longest and the default life of a chat task with no workflow (D-343) | [C7](3-components/c7-identity.md#agents-and-outside-systems), point 1 |
 | The content of the base modules — the parts of their kinds of action, identity's among them — written with the birth package; their addresses final before freezing (D-342, D-343) | [C2 base modules](3-components/c2-model-store/11-base-modules.md) |
 | Whether a document issued must also be PDF/UA, and how, with PDF/A | [§5 documents issued](5-technology.md#documents-issued) (D-302) |
 | The shape of the operator's webhook call; how often another installation's health is watched (D-354) | [C11](3-components/c11-doors-out.md#its-doors), doors 7, 8 |
