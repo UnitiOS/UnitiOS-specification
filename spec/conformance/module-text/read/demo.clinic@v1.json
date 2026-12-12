@@ -1493,7 +1493,7 @@
           "T": "2026-11-16",
           "entity": "r1",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -1502,7 +1502,7 @@
           "entity": "r1",
           "property": "reading",
           "result": {
-            "closed": true
+            "closed": "not_there"
           }
         },
         {
@@ -1528,7 +1528,7 @@
           "T": "2026-11-16",
           "entity": "dr_adi",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -2680,7 +2680,7 @@
           "entity": "r2",
           "property": "patient_label",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -2688,7 +2688,7 @@
           "T": "2026-11-16",
           "entity": "p2",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -2697,7 +2697,7 @@
           "entity": "p2",
           "property": "patient_name",
           "result": {
-            "closed": true
+            "closed": "not_there"
           }
         },
         {

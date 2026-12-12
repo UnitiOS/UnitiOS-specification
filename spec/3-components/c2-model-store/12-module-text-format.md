@@ -548,7 +548,7 @@ An example of the kind `sees` has no `action`, `call`, `steps`, `message`, or `s
 
 **Quality.** A read rule that no example sees — dropped from the set, no example fails — is a health measure, never a refusal ([C10 Quality](../c10-module-lifecycle.md#quality)). *D-182:* the Studio warns where a closing reads a value that may be empty, and advises where an example shows a value visible and the entity it refers to not there ([C12](../c12-read-gate.md#how-it-judges)).
 
-**Its conformance suite:** the six documents of [`module-text/read/`](../../conformance/module-text/read/demo.hr@v1.json) (D-135); what they still lack: [known debt](../../conformance/README.md#known-debt).
+**Its conformance suite:** the six documents of [`module-text/read/`](../../conformance/module-text/read/demo.hr@v1.json) (D-135). *D-396:* every closed answer states its reason, as the stand-in for the read gate gives it, and a reason changed is caught.
 
 ### The reaction
 

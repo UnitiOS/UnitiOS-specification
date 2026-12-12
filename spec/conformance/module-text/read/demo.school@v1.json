@@ -108,7 +108,7 @@
           "entity": "g1",
           "property": "score",
           "result": {
-            "closed": true
+            "closed": "not_there"
           }
         },
         {
@@ -117,7 +117,7 @@
           "entity": "g2",
           "property": "score",
           "result": {
-            "closed": true
+            "closed": "not_there"
           }
         },
         {
@@ -125,7 +125,7 @@
           "T": "2026-03-15",
           "entity": "g2",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -133,7 +133,7 @@
           "T": "2026-11-16",
           "entity": "kiki",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -142,7 +142,7 @@
           "entity": "kiki",
           "property": "pupil_name",
           "result": {
-            "closed": true
+            "closed": "not_there"
           }
         }
       ],
@@ -503,7 +503,7 @@
           "T": "2026-11-16",
           "entity": "lala",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -512,7 +512,7 @@
           "entity": "lala",
           "property": "pupil_name",
           "result": {
-            "closed": true
+            "closed": "not_there"
           }
         },
         {
@@ -520,7 +520,7 @@
           "T": "2026-11-16",
           "entity": "g3",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -529,7 +529,7 @@
           "entity": "g3",
           "property": "score",
           "result": {
-            "closed": true
+            "closed": "not_there"
           }
         },
         {
@@ -546,7 +546,7 @@
           "T": "2026-11-16",
           "entity": "pak_joko",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -643,7 +643,7 @@
           "T": "2026-11-16",
           "entity": "bu_sari",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -651,7 +651,7 @@
           "T": "2026-11-16",
           "entity": "kiki",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         }
       ],

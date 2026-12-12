@@ -26,7 +26,6 @@ The samples below lag behind decisions taken after they were written:
 
 | Folder | What is behind |
 |---|---|
-| `read/` | The closed answers of the examples are not yet given their reasons (`no_opening`, `closed_by`, `not_there`, `floor`) |
 | `workflows/` | They know neither `beyond_subject`, `outside_subject`, nor `not_there` |
 | `reactions/` | `once_per` is written as an amount of time, not as a period of the calendar; the variants "fires at installing with `fire_existing`" and "a firing on the list of corrections" have no example yet |
 | `navigation` | *D-372:* the form [`navigation`](../3-components/c2-model-store/12-module-text-format.md#the-navigation) has no samples yet, nor its examples `navigates` |

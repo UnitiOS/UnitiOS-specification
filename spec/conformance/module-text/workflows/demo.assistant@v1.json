@@ -837,7 +837,7 @@
           "T": "2026-11-16T09:05:00+07:00",
           "entity": "q2",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -845,7 +845,7 @@
           "T": "2026-11-16T09:05:00+07:00",
           "entity": "toko_b",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {

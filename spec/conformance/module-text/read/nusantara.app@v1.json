@@ -28,7 +28,7 @@
           "entity": "gita",
           "property": "salary",
           "result": {
-            "closed": true
+            "closed_by": "directors_salaries_are_closed_to_finance"
           }
         },
         {
@@ -98,7 +98,7 @@
           "entity": "ani",
           "property": "salary",
           "result": {
-            "closed": true
+            "closed": "not_there"
           }
         },
         {
@@ -106,7 +106,7 @@
           "T": "2026-11-16",
           "entity": "ani",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         }
       ],
@@ -129,7 +129,7 @@
           "T": "2026-11-16",
           "entity": "eko",
           "result": {
-            "closed": true
+            "closed_by": "restricted_records_are_closed"
           }
         },
         {
@@ -138,7 +138,7 @@
           "entity": "eko",
           "property": "full_name",
           "result": {
-            "closed": true
+            "closed_by": "restricted_records_are_closed"
           }
         },
         {
@@ -147,7 +147,7 @@
           "entity": "eko",
           "property": "department",
           "result": {
-            "closed": true
+            "closed_by": "restricted_records_are_closed"
           }
         },
         {
@@ -385,7 +385,7 @@
           "entity": "hana",
           "property": "pay_grade",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -394,7 +394,7 @@
           "entity": "ani",
           "property": "restricted",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         }
       ],
@@ -450,7 +450,7 @@
           "entity": "dewi",
           "property": "salary",
           "result": {
-            "closed": true
+            "closed_by": "directors_salaries_are_closed_to_finance"
           }
         },
         {

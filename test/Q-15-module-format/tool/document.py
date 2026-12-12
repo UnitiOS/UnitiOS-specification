@@ -96,6 +96,8 @@ PROOF_WAYS = ("header_key", "name_and_password", "body_signature", "secret_addre
               "google_service_account")
 EMAIL_FIELDS = ("subject", "text")        # D-210: the fields of an e-mail
 NOT_SENT = ("not_computable", "no_address")  # D-210; "closed" has its own part (D-184)
+# D-181, D-186: a closed answer of an example `sees` always states why.
+CLOSED_WHY = ("no_opening", "not_there", "floor")
 TIME_FORMATS = ("iso_date", "iso_instant", "unix_seconds", "unix_milliseconds")
 # Why a mapping rejects a message, before any action exists.
 REJECTIONS = ("not_readable", "no_mapping", "several_mappings", "field_missing", "not_a_value",
@@ -842,14 +844,21 @@ class _Check:
             if "propose" not in x and "proposal" in call["result"]:
                 self.bad(path, "a call becomes a proposal only where the agent proposes it")
 
-    def sees_question(self, path, x):
+    def sees_question(self, path, x, why=False):
         """A question of an example of the kind `sees`: an entity - with a
         property, or without one for "is it there for the reader" - the two
-        times, and visible or closed."""
+        times, and visible or closed. With `why` - the kind `sees` - a closed
+        answer states its reason (D-181, D-186); an agent's question is
+        answered visible or closed (D-209)."""
         def result(p, v):
-            self.obj(p, v, {"visible": self.flag, "closed": self.flag})
+            if why:
+                self.obj(p, v, {"visible": self.flag,
+                                "closed": lambda q, w: self.one_of(q, w, CLOSED_WHY),
+                                "closed_by": self.text})
+            else:
+                self.obj(p, v, {"visible": self.flag, "closed": self.flag})
             if isinstance(v, dict) and len(v) != 1:
-                self.bad(p, "a result is one of: visible, closed")
+                self.bad(p, "a result is one of: visible, closed" + (", closed_by" if why else ""))
         self.obj(path, x, {"entity": self.text, "property": self.text,
                            "T": self.time, "R": self.time, "result": result})
 
@@ -1055,7 +1064,8 @@ class _Check:
             "reader": t, "read_at": self.time,
             "tasks": lambda p, v: self.map(p, v, self.task, _LABEL),
             "attempts": lambda p, v: self.many(p, v, self.attempt),
-            "questions": (lambda p, v: self.many(p, v, self.sees_question)) if x.get("kind") == "sees"
+            "questions": (lambda p, v: self.many(p, v, lambda q, w: self.sees_question(q, w, why=True)))
+            if x.get("kind") == "sees"
             else lambda p, v: self.many(p, v, lambda q, w: self.obj(q, w, {
                 "entity": t, "property": t, "args": lambda r, s: self.many(r, s, self.node),
                 "T": self.time, "R": self.time, "result": self.result})),

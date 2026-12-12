@@ -692,7 +692,7 @@
           "entity": "hana",
           "property": "salary",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -701,7 +701,7 @@
           "entity": "hana",
           "property": "birth_date",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -760,7 +760,7 @@
           "entity": "ani",
           "property": "salary",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -769,7 +769,7 @@
           "entity": "ani",
           "property": "salary",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -908,7 +908,7 @@
           "entity": "citra",
           "property": "salary",
           "result": {
-            "closed": true
+            "closed": "not_there"
           }
         },
         {
@@ -916,7 +916,7 @@
           "T": "2026-11-05",
           "entity": "citra",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -1102,7 +1102,7 @@
           "entity": "ani",
           "property": "salary",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -1145,7 +1145,7 @@
           "T": "2026-11-16",
           "entity": "hana",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -1154,7 +1154,7 @@
           "entity": "hana",
           "property": "full_name",
           "result": {
-            "closed": true
+            "closed": "not_there"
           }
         },
         {
@@ -1162,7 +1162,7 @@
           "T": "2026-11-16",
           "entity": "d_personnel",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -1171,7 +1171,7 @@
           "entity": "d_personnel",
           "property": "function",
           "result": {
-            "closed": true
+            "closed": "not_there"
           }
         }
       ],
@@ -1257,7 +1257,7 @@
           "entity": "hana",
           "property": "salary",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -1266,7 +1266,7 @@
           "entity": "ani",
           "property": "birth_date",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         }
       ],

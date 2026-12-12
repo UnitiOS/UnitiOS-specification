@@ -296,9 +296,10 @@ class Reading:
             raise Problem(f"{rule.name}: the condition gives no yes or no")
         return v
 
-    def judge(self, reader, now, entity, prop: str | None, T, R) -> tuple[bool, str]:
-        """Visible or closed, and why. `prop` is an address, or None for "is
-        the entity there for the reader"."""
+    def judge(self, reader, now, entity, prop: str | None, T, R) -> tuple[bool, str, dict]:
+        """Visible or closed, and why: in words, and as an example states it
+        (D-181, D-186). `prop` is an address, or None for "is the entity there
+        for the reader"."""
         applies = [r for r in self.rules if self._is(r, entity, now, T, R)]
         yes = lambda r: self._holds(r, entity, reader, now, T) is True
 
@@ -306,17 +307,23 @@ class Reading:
             held = self._holds(r, entity, reader, now, T)
             return held is True or (held is None and self.options.closing_cannot_tell)
 
+        def closed_by(rules):
+            r = next(r for r in rules if r.closes and closes(r))
+            return {"closed_by": self.written(r)}
+
         whole = [r for r in applies if r.properties is None]
         there = any(yes(r) for r in whole if not r.closes)
         hidden = any(closes(r) for r in whole if r.closes)
         if prop is None:
             if not there:
-                return False, "no rule opens the entity"
-            return (False, "the organisation closes the entity") if hidden else (True, "open")
+                return False, "no rule opens the entity", {"closed": "no_opening"}
+            if hidden:
+                return False, "the organisation closes the entity", closed_by(whole)
+            return True, "open", {"visible": True}
         if hidden:
-            return False, "the organisation closes the entity"
+            return False, "the organisation closes the entity", closed_by(whole)
         if self.options.existence_needed and not there:
-            return False, "the entity is not there for the reader"
+            return False, "the entity is not there for the reader", {"closed": "not_there"}
         personal = self.i.personal(prop)
 
         def covers(r):
@@ -325,10 +332,18 @@ class Reading:
             return not personal and (not self.options.known_only or self.i.knows(r.module, prop))
 
         if not any(yes(r) for r in applies if not r.closes and covers(r)):
-            return False, "no rule opens the property"
-        if any(closes(r) for r in applies if r.closes and r.properties is not None and covers(r)):
-            return False, "the organisation closes the property"
-        return True, "open"
+            return False, "no rule opens the property", {"closed": "no_opening"}
+        named = [r for r in applies if r.closes and r.properties is not None and covers(r)]
+        if any(closes(r) for r in named):
+            return False, "the organisation closes the property", closed_by(named)
+        return True, "open", {"visible": True}
+
+    def written(self, rule: ReadRule) -> str:
+        """A rule named as the example's module names it (principle 6): by
+        its name in the same module, by its address otherwise."""
+        if rule.module.address == self.run.module.address:
+            return rule.name
+        return f"{rule.module.address}/{rule.name}"
 
     # An example of the kind `sees`
 
@@ -349,14 +364,17 @@ class Reading:
                 found.append(f"question {k}: asked as known after the time of reading")
                 self.outcomes.append({"problem": True})
                 continue
-            visible, why = self.judge(reader, now, self.entity(q["entity"]),
-                                      self.property(q["property"]) if "property" in q else None, T, R)
+            visible, why, answer = self.judge(reader, now, self.entity(q["entity"]),
+                                              self.property(q["property"]) if "property" in q else None, T, R)
             self.asked["questions"] += 1
             self.asked["answers: " + why] += 1
             self.outcomes.append({"visible": visible, "why": why})
             if visible != ("visible" in q["result"]):
                 found.append(f"question {k}: {what} is {'visible' if visible else 'closed'} ({why}), "
                              "and the example states the other")
+            elif q["result"] != answer:
+                found.append(f"question {k}: {what} is closed ({why}), and the example states another "
+                             f"reason: {json.dumps(q['result'])}")
         return found
 
     # A message out, with the one who receives it as the reader
@@ -759,7 +777,10 @@ NOT_WELL_FORMED = [
      _card('{"form":"reaction","condition":' + READER + '}', '"reaction":"1","formula":"1","read_rule":"1"')),
     ("the reader in a helper",
      _card('{"form":"helper","formula":' + READER + '}', '"helper":"1","formula":"1","read_rule":"1"')),
-    ("a result that is visible and closed", _sees('"questions":[{"result":{"visible":true,"closed":true}}]')),
+    ("a result that is visible and closed", _sees('"questions":[{"result":{"visible":true,"closed":"no_opening"}}]')),
+    ("a closed answer with no reason", _sees('"questions":[{"result":{"closed":true}}]')),
+    ("a closed answer with a reason not on the list", _sees('"questions":[{"result":{"closed":"secret"}}]')),
+    ("a closed answer closed by no rule named", _sees('"questions":[{"result":{"closed_by":true}}]')),
     ("a result that is neither", _sees('"questions":[{"result":{}}]')),
     ("'visible' written as false", _sees('"questions":[{"result":{"visible":false}}]')),
     ("a result that is a value", _sees('"questions":[{"result":{"value":{"op":"this"}}}]')),
@@ -904,11 +925,21 @@ def main() -> int:
                 for k, q in enumerate(c["questions"]):
                     changed = copy.deepcopy(members)
                     changed[i]["content"][name]["questions"][k]["result"] = (
-                        {"closed": True} if "visible" in q["result"] else {"visible": True})
+                        {"closed": "no_opening"} if "visible" in q["result"] else {"visible": True})
                     count["V7. answers stated the other way"] += 1
                     if not caught(changed):
                         different["V7. fault not caught"] += 1
                         print(f"  NOT CAUGHT {d['module']} {name}: question {k + 1} stated the other way")
+                    if "visible" in q["result"]:
+                        continue
+                    # D-181: an answer closed for another reason than the example states fails.
+                    other = {"closed": "not_there"} if q["result"] == {"closed": "no_opening"} else {"closed": "no_opening"}
+                    changed = copy.deepcopy(members)
+                    changed[i]["content"][name]["questions"][k]["result"] = other
+                    count["V7. reasons of a closed answer changed"] += 1
+                    if not caught(changed):
+                        different["V7. fault not caught"] += 1
+                        print(f"  NOT CAUGHT {d['module']} {name}: question {k + 1} with another reason")
     for title, what, options in STAND_IN:
         count["V7. readings of the stand-in turned the other way"] += 1
         if not caught(sets[title], options):

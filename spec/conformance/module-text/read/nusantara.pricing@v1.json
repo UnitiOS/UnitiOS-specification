@@ -115,7 +115,7 @@
           "T": "2026-11-16",
           "entity": "tent",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -124,7 +124,7 @@
           "entity": "tent",
           "property": "price",
           "result": {
-            "closed": true
+            "closed": "not_there"
           }
         },
         {
@@ -132,7 +132,7 @@
           "T": "2026-11-16",
           "entity": "q2",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -149,7 +149,7 @@
           "T": "2026-11-16",
           "entity": "warung",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -157,7 +157,7 @@
           "T": "2026-11-16",
           "entity": "sinta",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         }
       ],
@@ -911,7 +911,7 @@
           "entity": "tent",
           "property": "cost",
           "result": {
-            "closed": true
+            "closed_by": "cost_is_for_purchasing"
           }
         },
         {
@@ -920,7 +920,7 @@
           "entity": "tent",
           "property": "markup",
           "result": {
-            "closed": true
+            "closed_by": "cost_is_for_purchasing"
           }
         },
         {
@@ -978,7 +978,7 @@
           "T": "2026-11-16",
           "entity": "tent",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -987,7 +987,7 @@
           "entity": "tent",
           "property": "price",
           "result": {
-            "closed": true
+            "closed": "not_there"
           }
         },
         {
@@ -995,7 +995,7 @@
           "T": "2026-11-16",
           "entity": "q1",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         }
       ],

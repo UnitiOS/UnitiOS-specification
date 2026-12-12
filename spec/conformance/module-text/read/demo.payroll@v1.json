@@ -21,7 +21,7 @@
           "entity": "hana",
           "property": "pay_grade",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -54,7 +54,7 @@
           "entity": "ani",
           "property": "pay_grade",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -63,7 +63,7 @@
           "entity": "ani",
           "property": "bank_account",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
@@ -286,7 +286,7 @@
           "entity": "ani",
           "property": "birth_date",
           "result": {
-            "closed": true
+            "closed": "no_opening"
           }
         },
         {
